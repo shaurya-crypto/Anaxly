@@ -109,6 +109,7 @@ RETURNS TABLE (
 )
 LANGUAGE sql
 STABLE
+SET search_path = public, extensions
 AS $$
   WITH scoped AS (
     SELECT bc.*
