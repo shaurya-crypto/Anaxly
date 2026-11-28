@@ -3,7 +3,7 @@
  * Guarantees zero text spillage outside card boundaries (CBSE/ICSE/IB layouts)
  */
 
-import { cleanChalkboardTypography } from './chalkboardTypography'
+import { cleanChalkboardTypography, hasMathUnicode } from './chalkboardTypography'
 
 export { cleanChalkboardTypography }
 
@@ -71,10 +71,10 @@ export function formatChalkboardSteps(text: string, maxCharsPerLine = 60): strin
   const atomicChunks: { text: string; isArrowTransition: boolean }[] = []
 
   // Comprehensive list of academic, textbook, and exam section headers that demand their own line
-  const MAJOR_HEADER_REGEX = /^(?:Boxed\s+Answer|Final\s+Answer|Model\s+Problem|Practice\s+Problem|Sample\s+Problem|Checkpoint\s+Question|Given(?:\s+that)?|Formula|Theorem|Law|To\s+(?:Find|Prove|Evaluate|Calculate|Determine)|Construction|Proof|Substitution|Calculation|Working|Rough|Problem|Question|Answer|Ans|Case\s*\d+|Hence\s+Proved|Result|Therefore|Step\s*\d+|Step\s*[A-Za-z]|\([ivxlcdm\d]+\)|\([a-z]\)|\d+[\.\)])\s*[:\.\-]/i
+  const MAJOR_HEADER_REGEX = /^(?:Boxed\s+Answer|Final\s+Answer|Model\s+Problem|Practice\s+Problem|Sample\s+Problem|Checkpoint\s+Question|Given(?:\s+that)?|Formula|Theorem|Law|To\s+(?:Find|Prove|Evaluate|Calculate|Determine|Show)|Construction|Proof|Substitution|Calculation|Simplification|Working|Rough|Verify|Conclusion|Observation|Inference|Apparatus|Problem|Question|Answer|Ans|Case\s*\d+|Hence\s+Proved|Result|Therefore|Step\s*\d+|Step\s*[A-Za-z]|\([ivxlcdm\d]+\)|\([a-z]\)|\d+[\.\)])\s*[:\.\-]/i
 
   // Delimiter for splitting concatenated inline step headers without breaking compound labels like "Boxed Answer:" or "Model Problem:"
-  const INLINE_STEP_REGEX = /(?<=[^\s])(?<!\bBoxed)(?<!\bFinal)(?<!\bModel)(?<!\bPractice)(?<!\bSample)(?<!\bCheckpoint)\s+(?=(?:Boxed\s+Answer|Final\s+Answer|Model\s+Problem|Practice\s+Problem|Sample\s+Problem|Checkpoint\s+Question|Step\s*\d+|Step\s*[A-Za-z]|Given(?:\s+that)?|To\s+(?:Find|Prove|Evaluate|Calculate|Determine)|Formula|Theorem|Law|Construction|Proof|Substitution|Calculation|Working|Rough|Answer|Ans|Problem|Question|Case\s*\d+|Hence\s+Proved|Therefore|Result|\([ivxlcdm\d]+\)|\([a-z]\)|\d+[\.\)])\s*[:\.\-])/i
+  const INLINE_STEP_REGEX = /(?<=[^\s])(?<!\bBoxed)(?<!\bFinal)(?<!\bModel)(?<!\bPractice)(?<!\bSample)(?<!\bCheckpoint)(?<!\bTo)(?<!\bHence)\s+(?=(?:Boxed\s+Answer|Final\s+Answer|Model\s+Problem|Practice\s+Problem|Sample\s+Problem|Checkpoint\s+Question|Step\s*\d+|Step\s*[A-Za-z]|Given(?:\s+that)?|To\s+(?:Find|Prove|Evaluate|Calculate|Determine|Show)|Formula|Theorem|Law|Construction|Proof|Substitution|Calculation|Simplification|Working|Rough|Verify|Conclusion|Observation|Inference|Apparatus|Answer|Ans|Problem|Question|Case\s*\d+|Hence\s+Proved|Therefore|Result|\([ivxlcdm\d]+\)|\([a-z]\)|\d+[\.\)])\s*[:\.\-])/i
 
   // Delimiter for splitting explicit step delimiters: semicolons and pipe separators (surrounded by whitespace)
   // Preserves mathematical modulus (|x|) and parallel geometry (|| or ∥)
@@ -93,8 +93,11 @@ export function formatChalkboardSteps(text: string, maxCharsPerLine = 60): strin
       const inlineParts = part.split(INLINE_STEP_REGEX).filter(Boolean)
 
       for (const ip of inlineParts) {
-        // 3. Chained implications (e.g. A => B => C => D)
-        const arrowParts = ip.split(/\s*(?:=>|⇒|→)\s*/).filter(Boolean)
+        // 3. Chained implications (e.g. A => B => C) — preserve single chemical/limit arrow `→` intact!
+        const hasImplicationArrow = /=>|⇒/.test(ip) || (ip.match(/→/g) || []).length >= 2
+        const arrowParts = hasImplicationArrow
+          ? ip.split(/\s*(?:=>|⇒|→)\s*/).filter(Boolean)
+          : [ip]
         if (arrowParts.length >= 2) {
           arrowParts.forEach((ap, idx) => {
             atomicChunks.push({ text: ap.trim(), isArrowTransition: idx > 0 })
@@ -163,7 +166,8 @@ export function formatChalkboardSteps(text: string, maxCharsPerLine = 60): strin
 let measureCtx: CanvasRenderingContext2D | null | undefined
 
 /**
- * Measures text width in px using the board's primary typography (Excalidraw Excalifont).
+ * Measures text width in px matching Excalidraw's board font selection:
+ * Liberation Sans for lines containing mathematical/scientific Unicode symbols, Excalifont for prose.
  * Falls back to a conservative per-character estimate when no canvas is available (SSR).
  */
 export function measureBoardText(text: string, fontSize: number): number {
@@ -171,7 +175,9 @@ export function measureBoardText(text: string, fontSize: number): number {
     measureCtx = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null
   }
   if (!measureCtx) return text.length * fontSize * 0.65
-  measureCtx.font = `${fontSize}px Excalifont, Xiaolai, "Segoe UI Emoji", sans-serif`
+  measureCtx.font = hasMathUnicode(text)
+    ? `${fontSize}px "Liberation Sans", "Segoe UI", Arial, sans-serif`
+    : `${fontSize}px Excalifont, Xiaolai, "Segoe UI Emoji", sans-serif`
   // Small safety margin so Excalidraw never clips multi-line, math fallback, or hand-drawn jitter boxes
   return measureCtx.measureText(text).width * 1.07
 }

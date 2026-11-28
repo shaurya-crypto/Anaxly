@@ -502,6 +502,12 @@ html {
 
 .font-chalk {
   font-family: 'Excalifont', 'Virgil', 'Segoe UI', Arial, sans-serif !important;
+  font-size-adjust: from-font;
+}
+@supports not (font-size-adjust: from-font) {
+  .font-chalk {
+    font-size-adjust: 0.5;
+  }
 }
 
 @keyframes scholasticShimmer {

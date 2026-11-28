@@ -66,6 +66,7 @@ export function useGeminiLive() {
       studentMessage: string;
       struggleCount?: number;
     }) => Promise<any>;
+    onUserTranscript?: (text: string) => void;
   } | null>(null);
 
   useEffect(() => {
@@ -322,6 +323,7 @@ export function useGeminiLive() {
           onTranscript: (text, sender) => {
             if (sender === "user") {
               pedagogicalStateManager.current.handleUserCommand(text);
+              opts.onUserTranscript?.(text);
             }
             addTranscript(text, sender);
           },
@@ -415,7 +417,8 @@ export function useGeminiLive() {
       questionOrTopic: string;
       studentMessage: string;
       struggleCount?: number;
-    }) => Promise<any>
+    }) => Promise<any>,
+    onUserTranscript?: (text: string) => void
   ) => {
     setErrorMessage(null);
     setConnectionState("CONNECTING");
@@ -436,6 +439,7 @@ export function useGeminiLive() {
       onGetBoardContent,
       onHighlightText,
       onPlanTeachingMove,
+      onUserTranscript,
     };
     activeSessionOptionsRef.current = opts;
 

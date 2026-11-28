@@ -734,11 +734,8 @@ export async function POST(req: Request) {
       rawSyllabusText = '',
     } = bodyData
 
-    // Invariant 1: School students Class 6 to 12 only
+    // Invariant 1: School students Class 9 to 12 only
     const validClasses = [
-      'Class 6',
-      'Class 7',
-      'Class 8',
       'Class 9',
       'Class 10',
       'Class 11',
@@ -746,7 +743,7 @@ export async function POST(req: Request) {
     ]
     if (classLevel && !validClasses.includes(classLevel.trim())) {
       return NextResponse.json(
-        { error: 'Platform scope is strictly Classes 6 through 12. College and entrance curricula are excluded.' },
+        { error: 'Platform scope is strictly Classes 9 through 12. College and entrance curricula are excluded.' },
         { status: 400 }
       )
     }
@@ -919,7 +916,7 @@ FOR SCIENCE (DEEP EXPLANATION FIRST, CHAPTER QUESTIONS AT LAST):
 
 TARGET ACADEMIC SPECIFICATION:
 - Educational Board: "${board}" (NCERT standard structure, zero calculators for Class 10/CBSE, 50% NEP 2020 competency questions)
-- Target Class: "${classLevel || existingCurriculum?.class_level || 'Class 10'}" (Strictly school level 6-12)
+- Target Class: "${classLevel || existingCurriculum?.class_level || 'Class 10'}" (Strictly school level 9-12)
 - Subject / Discipline: "${category || existingCurriculum?.category || 'General'}"
 - Chapter: "${targetChapterTitle}"
 - 20-MINUTE CAPSULE DURATION INVARIANT: Every capsule is a full 20-minute comprehensive masterclass covering every detail, derivation, law, and examination nuance in the textbook.
@@ -1276,7 +1273,7 @@ Your task is to analyze the provided syllabus (document or text), identify all o
 
 TARGET ACADEMIC CONTEXT:
 - Educational Board: "${board}" (${boardDescription})
-- Target Class / Level: "${classLevel}" (Strictly Class 6 through Class 12)
+- Target Class / Level: "${classLevel}" (Strictly Class 9 through Class 12)
 - Discipline / Subject: "${category}"
 
 ${

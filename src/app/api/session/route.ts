@@ -84,8 +84,8 @@ export async function GET(req: Request) {
     const supportedLanguages = langVoiceConfig.supportedLanguageCodes || ['en-IN', 'hi-IN']
     const languageCode = langVoiceConfig.primaryLanguageCode || 'en-IN'
 
-    // 5. Mint single-use ephemeral auth token for live classroom session
-    const ai = new GoogleGenAI({ apiKey })
+    // 5. Mint single-use ephemeral auth token for live classroom session (v1alpha required by @google/genai@2.27.0)
+    const ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: 'v1alpha' } })
     const token = await ai.authTokens.create({
       config: {
         uses: 1, // Single-use session token

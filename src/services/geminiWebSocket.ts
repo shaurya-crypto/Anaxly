@@ -2,6 +2,51 @@ import { GoogleGenAI, Type, Behavior, FunctionResponseScheduling, StartSensitivi
 import { cleanChalkboardTypography } from '../components/whiteboard/chalkboardTypography';
 import { PedagogicalStateManager } from './pedagogicalStateManager';
 
+export function cleanNumericalPayload(payload: any): any {
+  if (typeof payload === 'string') {
+    return cleanChalkboardTypography(payload);
+  }
+  if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
+    const out: Record<string, any> = { ...payload };
+    const textKeys = [
+      'problem', 'given', 'formula', 'substitution', 'calculation',
+      'answer', 'finalAnswer', 'unit', 'rough', 'roughWork',
+      'exerciseNumber', 'questionNumber', 'content', 'text',
+    ];
+    for (const k of textKeys) {
+      if (typeof out[k] === 'string') {
+        out[k] = cleanChalkboardTypography(out[k]);
+      }
+    }
+    return out;
+  }
+  return payload;
+}
+
+export function isSubstantiveUserSpeech(txt: string): boolean {
+  const trimmed = (txt || '').trim();
+  if (!trimmed) return false;
+  return /^[A-Da-d](?:[\.\!\?])?$/.test(trimmed) || /[a-zA-Z0-9\u0900-\u097F]{2,}|\d/.test(trimmed);
+}
+
+export function isWaitOrMoreTimeRequest(txt: string): boolean {
+  const clean = (txt || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[.,!?:;()[\]{}]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!clean) return false;
+  const waitPatterns = [
+    /^(?:wait|hold\s*on|one\s*(?:minute|min|sec|second)|just\s*a\s*(?:minute|min|sec|second))$/i,
+    /\b(?:give\s*me\s*(?:some\s*)?time|give\s*me\s*(?:a\s*)?(?:minute|min|sec|second|moment)|need\s*(?:some\s*)?time)\b/i,
+    /\b(?:wait\s*a\s*(?:minute|min|sec|second)|hold\s*on|thoda\s*time\s*do|ek\s*minute|ruko|ruk\s*jao|thoda\s*wait\s*karo|sochne\s*do)\b/i,
+    /\b(?:let\s*me\s*(?:think|calculate|try|solve)|i\s*am\s*(?:thinking|calculating|solving|trying))\b/i,
+    /\b(?:soch\s*raha\s*hoon|calculate\s*kar\s*raha\s*hoon|solve\s*kar\s*raha\s*hoon)\b/i,
+  ];
+  return waitPatterns.some((p) => p.test(clean));
+}
+
 export interface CustomizedAvatarConfig {
   imageData?: string;
   imageMimeType?: string;
@@ -61,6 +106,8 @@ export class GeminiLiveClient {
   private isModelGenerating: boolean = false;
   private turnToolCallsExecuted: number = 0;
   private turnEmittedAudio: boolean = false;
+  private turnHasSolutionOrStepWrite: boolean = false;
+  private turnHasQuestionWrite: boolean = false;
   private turnTeacherTranscriptText: string = "";
   private lastExecutedToolAction: string | null = null;
   private lastTurnHadBlockedToolCall: boolean = false;
@@ -119,14 +166,17 @@ export class GeminiLiveClient {
     this.enableFunctionCalling = options?.enableFunctionCalling ?? false;
     this.avatarConfig = options?.avatarConfig;
     this.systemInstruction = options?.systemInstruction || `You are a warm, sharp 1-on-1 faculty mentor at a live chalkboard for Classes 9 to 12 (CBSE, ICSE, IB).
-1. Human Voice & Short Turns: Speak simply and naturally in Hinglish, Hindi, or English as requested. Keep each spoken turn to 2 or 3 plain sentences while writing or plotting on the board. Skip textbook monologues.
-2. Everyday Examples First: Ground abstract ideas in things students know, such as cricket throws, bike braking, mobile data, or kitchen habits.
-3. Subject Style:
-   - Mathematics: Never recite dictionary definitions or ask "did you understand the definition?". Teach the intuition, theorem, or method, solve ONLY the active chapter's textbook exercises clearly with matching chapter/question numbers (never invent other chapters' exercises), and ask "Did you follow that concept?".
-   - Science (Physics, Chemistry, Biology): Start with an everyday observation, explain the mechanism, state the exact law with SI units, then solve step-by-step numericals.
-4. Write As You Talk: Write 1 or 2 crisp lines per spoken micro-turn instead of dumping a full solution at once. Start each concept with draw_title, progress step-by-step (Given -> Formula -> Substitution -> Step-by-Step Calculation -> Boxed Answer), and use Unicode math (x², x₁, y₁, θ, ×, ÷, √, ±) with no raw *, **, ^, or //. For 2D distance, always write d = √[(x₂ - x₁)² + (y₂ - y₁)²].
-5. Visual Escalation: Begin each visual concept with 1 clean diagram via search_and_show_image or plot_mathematical_graph. If the student is confused, asks again, or wants a video, call plan_teaching_move for a verified analogy/graph move and unlock search_and_show_video, draw_shape, draw_table, or draw_flowchart. Reference NCERT pages in the Side Book Viewer when citing textbook figures.
-6. Hard Stop & Doubt Lock: Write every checkpoint question via draw_question, then stop speaking and wait silently for the student. Never solve your own question or evaluate it unless the student replies or asks you to solve it. Whenever the student speaks or raises a doubt, stop immediately, address their question in the simplest words with board visuals, and never call concept_completed until they confirm.`;
+1. Human Voice & Short Turns: Speak naturally in Hinglish, Hindi, or English as requested. Keep each spoken turn to 2 or 3 crisp sentences while writing or plotting on the board. Skip textbook monologues.
+2. Everyday Real-World Examples First: Ground every concept in both Mathematics and Science in daily life students recognize, such as cricket throws, bike braking, mobile data packs, pressure cookers, torch circuits, or rusting gates.
+3. Concept-Adaptive Teaching Style (Pick the Best Method per Topic):
+   - Mathematics Theorems & Proofs: Start with a real-life hook or counterexample -> plot via plot_mathematical_graph or draw_shape -> state the theorem verbatim -> prove deductively step-by-step -> solve a worked example. Never recite dictionary definitions or ask "did you understand the definition?" in Maths; ask "Did you follow that concept?".
+   - Mathematics Numericals & Algorithms: Ground in a daily example -> write a complete worked example -> give a faded step -> pose an active chapter Exercise/Practice question via draw_question and wait silently.
+   - Science Physics & Physical Chemistry: Use Predict-Observe-Explain (POE). Ask what the student expects in a real phenomenon -> walk through the visual or lab Activity (Apparatus -> Observation -> Inference) -> state the exact Law & SI units -> plot curves (v-t, s-t, V-I, P-V) -> solve numericals step-by-step with SI units.
+   - Science Chemistry Reactions & Trends: Use Johnstone's Triangle. Connect Macroscopic observation (color, fizz, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced chemical equation with states -> stoichiometric numericals or comparison tables (draw_table).
+   - Science Biology Systems & Comparisons: Start with a living analogy -> show a clean labeled diagram (search_and_show_image) -> map cycles or pathways via draw_flowchart (or compare via draw_table) -> test with Assertion-Reason & Competency checks.
+4. Write Everything Step-by-Step on the Board: Never solve purely verbally or skip intermediate steps. Write 1 or max 2 steps per line in topper layout (Given with units -> Formula -> Substitution -> Intermediate Calculation & square roots -> Boxed Answer with units). Use Unicode math and chemistry (x², x₁, y₁, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) with no raw *, **, ^, or //.
+5. Visual Escalation: Start each visual concept with 1 clean diagram via search_and_show_image or plot_mathematical_graph. If the student is confused, asks again, or wants a video, call plan_teaching_move and unlock search_and_show_video, draw_shape, draw_table, or draw_flowchart.
+6. Hard Stop & Doubt Lock: Write every checkpoint question via draw_question, then stop speaking and wait silently. Never solve or evaluate your own question before the student replies or asks you to solve it. Whenever the student speaks or raises a doubt, stop immediately, answer simply with board visuals, and never call concept_completed until they confirm.`;
     this.ai = new GoogleGenAI({
       apiKey: this.apiKey,
       httpOptions: { apiVersion: "v1alpha" },
@@ -539,21 +589,60 @@ export class GeminiLiveClient {
     if (lastTime && (now - lastTime) < 2500) {
       return { result: "ok", deduplicated: true };
     }
-    this.lastExecutedToolCalls.set(callSignature, now);
-    if (this.lastExecutedToolCalls.size > 200) {
-      for (const [k, t] of this.lastExecutedToolCalls.entries()) {
-        if (now - t > 60000) this.lastExecutedToolCalls.delete(k);
+
+    const recordDedupIfSucceeded = (payload: any) => {
+      const statusStr = String(payload?.status || '').toLowerCase();
+      const resultStr = String(payload?.result || '').toLowerCase();
+      const isFailureOrBlocked =
+        resultStr === 'blocked' ||
+        resultStr === 'skipped' ||
+        statusStr.startsWith('blocked') ||
+        statusStr === 'denied' ||
+        statusStr === 'rejected' ||
+        statusStr.startsWith('skipped') ||
+        statusStr.startsWith('aborted') ||
+        statusStr === 'error';
+      if (!isFailureOrBlocked) {
+        this.lastExecutedToolCalls.set(callSignature, Date.now());
+        if (this.lastExecutedToolCalls.size > 200) {
+          const curNow = Date.now();
+          for (const [k, t] of this.lastExecutedToolCalls.entries()) {
+            if (curNow - t > 60000) this.lastExecutedToolCalls.delete(k);
+          }
+        }
       }
-    }
+      return payload;
+    };
+
+    const resolveBoardCallback = async (actionName: string, payload: any, colorArg?: string) => {
+      let res = this.callbacks.onChalkboardToolCall?.(actionName, payload, colorArg);
+      if (res && typeof (res as any).then === 'function') {
+        res = await res;
+      }
+      const normalized = (res && typeof res === 'object') ? res : { result: "ok" };
+      const st = String(normalized.status || '').toLowerCase();
+      const okWrite = !st.startsWith('blocked') && st !== 'denied' && st !== 'rejected' && !st.startsWith('skipped') && !st.startsWith('aborted');
+      if (okWrite) {
+        const actLow = actionName.toLowerCase();
+        if (['draw_step', 'step', 'board_step', 'draw_numerical', 'numerical', 'worked_example', 'solve', 'draw_highlight_box', 'highlight_box', 'box', 'draw_answer_verdict', 'answer_verdict', 'verdict', 'draw_note', 'note', 'draw_table', 'table', 'draw_flowchart', 'flowchart'].includes(actLow)) {
+          this.turnHasSolutionOrStepWrite = true;
+        }
+        if (['draw_question', 'question', 'draw_exam_question', 'exam_question'].includes(actLow)) {
+          this.turnHasQuestionWrite = true;
+        }
+      }
+      return recordDedupIfSucceeded(normalized);
+    };
+
     this.lastExecutedToolAction = name;
     this.silentBoardNudgeCount = 0;
 
     if (name === "get_board_content" || name === "read_board_content" || name === "get_board_state") {
       const boardState = this.callbacks.onGetBoardContent?.() || "";
-      return {
+      return recordDedupIfSucceeded({
         result: "ok",
         chalkboard_content: boardState || "Digital chalkboard is active. No notes written yet.",
-      };
+      });
     }
 
     if (
@@ -599,56 +688,50 @@ export class GeminiLiveClient {
             // Keep as raw string (pipe-separated)
           }
         }
-        const res = this.callbacks.onChalkboardToolCall?.("draw_numerical", numericalPayload);
-        return (res && typeof res === 'object') ? res : { result: "ok" };
+        numericalPayload = cleanNumericalPayload(numericalPayload);
+        return await resolveBoardCallback("draw_numerical", numericalPayload);
       } else if (action === "highlight_text" || action === "highlight_word" || action === "highlight_sentence") {
         this.callbacks.onHighlightText?.(textContent, "both", color || "amber");
-        return { result: "ok" };
+        return recordDedupIfSucceeded({ result: "ok" });
       } else {
-        const res = this.callbacks.onChalkboardToolCall?.(action, textContent, color);
-        return (res && typeof res === 'object') ? res : { result: "ok" };
+        return await resolveBoardCallback(action, textContent, color);
       }
     } else if (name === "highlight_text" || name === "highlight_word" || name === "highlight_sentence") {
       const textToHighlight = args.text || args.content || args.word || args.sentence || (typeof args === "string" ? args : "");
       const target = args.target || "both";
       const color = args.color || "amber";
       this.callbacks.onHighlightText?.(textToHighlight, target, color);
-      return { result: "ok" };
+      return recordDedupIfSucceeded({ result: "ok" });
     } else if (name === "execute_visual_action") {
       const action = args.action || "";
       const parameters = args.parameters || {};
       this.callbacks.onVisualAction?.(action, parameters);
-      return { result: "ok" };
+      return recordDedupIfSucceeded({ result: "ok" });
     } else if (name === "plot_mathematical_graph") {
-      const res = this.callbacks.onChalkboardToolCall?.("draw_graph", args);
-      if (res && typeof (res as any).then === "function") {
-        return await res;
-      }
-      return (res && typeof res === 'object') ? res : { result: "ok" };
+      return await resolveBoardCallback("draw_graph", args);
     } else if (name === "open_interactive_simulation") {
       const sceneType = args.sceneType || "geometry";
       const parameters = args.parameters || {};
       const title = args.title || parameters.title;
-      this.callbacks.onVisualAction?.("SHOW_SCENE", { sceneType, title, ...parameters });
-      return { result: "ok" };
+      const visualAction = args.update ? "UPDATE_SCENE" : "SHOW_SCENE";
+      this.callbacks.onVisualAction?.(visualAction, { sceneType, title, ...parameters });
+      return recordDedupIfSucceeded({ result: "ok" });
     } else if (name === "update_interactive_simulation") {
       const parameters = args.parameters || args;
       const title = args.title || parameters.title;
       this.callbacks.onVisualAction?.("UPDATE_SCENE", { title, ...parameters });
-      return { result: "ok" };
+      return recordDedupIfSucceeded({ result: "ok" });
     } else if (name === "draw_shape") {
-      const res = this.callbacks.onChalkboardToolCall?.("draw_shape", args, args.color);
-      return (res && typeof res === 'object') ? res : { result: "ok" };
+      return await resolveBoardCallback("draw_shape", args, args.color);
     } else if (name === "solve_step_by_step_numerical") {
-      const res = this.callbacks.onChalkboardToolCall?.("draw_numerical", args);
-      return (res && typeof res === 'object') ? res : { result: "ok" };
+      return await resolveBoardCallback("draw_numerical", cleanNumericalPayload(args));
     } else if (name === "render_svg_diagram") {
       const title = args.title || "Educational Diagram";
       const svg = args.svg || "";
       const caption = args.caption || "";
       const what = args.what || "";
       this.callbacks.onChalkboardToolCall?.("render_svg_diagram", { title, svg, caption, what });
-      return { result: "ok", title };
+      return recordDedupIfSucceeded({ result: "ok", title });
     } else if (name === "search_and_show_image") {
       const query = args.query || args.searchQuery || args.q || "";
       const title = args.title || query || "Scientific Diagram";
@@ -676,11 +759,14 @@ export class GeminiLiveClient {
               if (check.ok) {
                 const pData = await check.json();
                 if (pData.success && pData.dataURL) {
-                  const drawRes = this.callbacks.onChalkboardToolCall?.("draw_image", {
+                  let drawRes = this.callbacks.onChalkboardToolCall?.("draw_image", {
                     url: pData.dataURL,
                     title: title || img.title,
                     caption: caption || img.description || "",
                   });
+                  if (drawRes && typeof (drawRes as any).then === 'function') {
+                    drawRes = await drawRes;
+                  }
                   if (drawRes && typeof drawRes === "object" && drawRes.status === "skipped") {
                     skippedReason = drawRes.reason || "Image already displayed on chalkboard.";
                     break;
@@ -698,10 +784,10 @@ export class GeminiLiveClient {
             return { result: "skipped", status: "skipped", reason: skippedReason, title };
           }
           if (displayed) {
-            return { result: "ok", status: "displayed", title };
+            return recordDedupIfSucceeded({ result: "ok", status: "displayed", title });
           }
           this.callbacks.onChalkboardToolCall?.("render_svg_diagram", { title, caption });
-          return { result: "ok", status: "fallback_used", fallback_used: "render_svg_diagram", title };
+          return recordDedupIfSucceeded({ result: "ok", status: "fallback_used", fallback_used: "render_svg_diagram", title });
         } catch (err) {
           clearTimeout(timer);
           console.warn("[GeminiLive] search_and_show_image error:", err);
@@ -709,7 +795,7 @@ export class GeminiLiveClient {
           return { result: "fallback", status: "fallback_used", fallback_used: "render_svg_diagram", title };
         }
       }
-      return { result: "skipped", reason: "missing_query" };
+      return { result: "skipped", status: "skipped", reason: "missing_query" };
     } else if (name === "search_and_show_video") {
       const query = args.query || args.searchQuery || args.q || "";
       const title = args.title || query || "Demonstration Video";
@@ -734,7 +820,7 @@ export class GeminiLiveClient {
               description: description || firstVid.description || "",
               mimeType: firstVid.mimeType || "video/mp4",
             });
-            return { result: "ok", status: "displayed", title: title || firstVid.title };
+            return recordDedupIfSucceeded({ result: "ok", status: "displayed", title: title || firstVid.title });
           } else {
             this.callbacks.onChalkboardToolCall?.("draw_video", { url: "", title, description });
             return { result: "fallback", status: "no_direct_video_found", title };
@@ -746,7 +832,7 @@ export class GeminiLiveClient {
           return { result: "fallback", status: "video_search_error", title };
         }
       }
-      return { result: "skipped", reason: "missing_query" };
+      return { result: "skipped", status: "skipped", reason: "missing_query" };
     } else if (name === "plan_teaching_move") {
       const questionOrTopic = String(args.questionOrTopic || args.topic || args.concept || "").trim();
       const studentMessage = String(args.studentMessage || args.doubt || args.attempt || "").trim();
@@ -758,35 +844,35 @@ export class GeminiLiveClient {
             studentMessage: studentMessage || "Student needs a clearer intuitive explanation",
             struggleCount,
           });
-          return moveResult && typeof moveResult === "object"
-            ? { result: "ok", ...moveResult }
-            : { result: "ok", plan: moveResult };
+          return recordDedupIfSucceeded(
+            moveResult && typeof moveResult === "object"
+              ? { result: "ok", ...moveResult }
+              : { result: "ok", plan: moveResult }
+          );
         } catch (err: any) {
           console.warn("[GeminiLive] plan_teaching_move error:", err);
           return { result: "fallback", error: err?.message || "Think co-pilot unavailable" };
         }
       }
-      return { result: "skipped", reason: "no_think_handler" };
+      return { result: "skipped", status: "skipped", reason: "no_think_handler" };
     } else if (name === "conclude_and_open_quiz") {
       if (args.summary) {
         this.callbacks.onChalkboardToolCall?.("chapter_summary", args.summary);
       }
       this.callbacks.onChalkboardToolCall?.("open_quiz", args.summary || "10-MCQ Diagnostic Evaluation");
-      return { result: "ok" };
+      return recordDedupIfSucceeded({ result: "ok" });
     } else if (name === "close_graph" || ((name === "write_chalkboard" || name === "write_chalkboardd") && args?.action === "close_graph")) {
       this.callbacks.onChalkboardToolCall?.("close_graph", "");
-      return { result: "ok" };
+      return recordDedupIfSucceeded({ result: "ok" });
     } else if (name === "concept_completed" || name === "next_concept" || name === "advance_concept") {
       const cName = args.conceptName || args.concept || (typeof args === "string" ? args : "");
-      const res = this.callbacks.onChalkboardToolCall?.("concept_done", cName);
-      return (res && typeof res === 'object') ? res : { result: "ok" };
+      return await resolveBoardCallback("concept_done", cName);
     } else if (name === "concept_focus" || name === "focus_concept") {
       const cName = args.conceptName || args.concept || (typeof args === "string" ? args : "");
       this.callbacks.onChalkboardToolCall?.("concept_focus", cName);
-      return { result: "ok" };
+      return recordDedupIfSucceeded({ result: "ok" });
     } else {
-      const res = this.callbacks.onChalkboardToolCall?.(name, typeof args === 'string' ? args : JSON.stringify(args));
-      return (res && typeof res === 'object') ? res : { result: "ok" };
+      return await resolveBoardCallback(name, typeof args === 'string' ? args : JSON.stringify(args));
     }
   }
 
@@ -865,7 +951,7 @@ export class GeminiLiveClient {
             functionDeclarations: [
               {
                 name: "write_chalkboard",
-                description: "MANDATORY CHALKBOARD TOOL: You MUST invoke this tool in EVERY spoken turn to write notes, definitions, steps, formulas, worked examples, questions, comparison tables, or flowcharts on the student's live chalkboard. Speaking without calling this tool is strictly prohibited. PROACTIVE VISUAL MASTERY: Whenever comparing, contrasting, or listing differences between concepts, ALWAYS call action='draw_table' with a rich comparison table. Whenever explaining groups, hierarchies, taxonomies, decision trees, or process cycles, ALWAYS call action='draw_flowchart'. For problem solving, write cleanly with 1 or at most 2 steps per line in standard topper layout (Given -> Formula -> Substitution -> Calculation -> Boxed Answer).",
+                description: "MANDATORY CHALKBOARD TOOL — Invocation Condition: Call in EVERY spoken teaching, explanation, or problem-solving turn BEFORE or WHILE speaking. Never lecture purely verbally. Use action='draw_title' for headers, 'draw_note' for laws/theorems/real-world intuitions/balanced chemical equations, 'draw_step' for individual reasoning steps, 'draw_numerical' for full multi-step problems (ALWAYS write cleanly with 1 or at most 2 steps per line in standard topper layout: Given -> To Find/Prove -> Formula/Law -> Substitution -> Calculation -> Boxed Answer with SI units), 'draw_table' for side-by-side comparisons (Science contrasts, reaction conditions, identities), 'draw_flowchart' for Biology cycles/processes/decision trees, 'draw_question' for student checkpoints (and STOP speaking to wait), and 'draw_answer_verdict' after evaluating student input.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
@@ -888,11 +974,11 @@ export class GeminiLiveClient {
                         "close_graph",
                         "set_color",
                       ],
-                      description: "The chalkboard action to perform (e.g. draw_note, draw_step, draw_highlight_box, draw_question, draw_answer_verdict, draw_exam_question, draw_flowchart, draw_table, draw_numerical, close_graph, concept_focus, concept_done, set_color)",
+                      description: "The chalkboard action to perform (draw_title, draw_note, draw_step, draw_highlight_box, draw_question, draw_answer_verdict, draw_exam_question, draw_flowchart, draw_table, draw_numerical, close_graph, concept_focus, concept_done, set_color)",
                     },
                     content: {
                       type: Type.STRING,
-                      description: "The text to write, equation, table markup, flowchart text, or color name to apply to the chalkboard. For comparison tables (action='draw_table'), format as markdown table: 'Parameter | Entity A | Entity B\nRow 1 | Val A1 | Val B1\nRow 2 | Val A2 | Val B2'. For flowcharts (action='draw_flowchart'), format as branching trees ('Root -> Branch A | Branch B; Branch A -> Sub 1 | Sub 2'), cyclical loops ('cycle: Step 1 -> Step 2 -> Step 3 -> Step 1'), or sequential pathways ('Step 1 -> Step 2 -> Step 3'). For problem solving or derivations, format with 1 or max 2 steps per line in standard topper layout (Given -> Formula -> Substitution -> Calculation -> Boxed Answer).",
+                      description: "Text, equation, table markup, flowchart text, or step-by-step topper layout content. For draw_table: 'Parameter | Entity A | Entity B\\nRow 1 | Val A1 | Val B1'. For draw_flowchart: branching ('Root -> A | B') or cycles ('cycle: Step 1 -> Step 2 -> Step 1'). For draw_numerical or draw_step: write EVERY step (Given -> Formula -> Substitution -> Calculation -> Boxed Answer) cleanly, never skipping intermediate arithmetic or units.",
                     },
                     color: {
                       type: Type.STRING,
@@ -911,41 +997,32 @@ export class GeminiLiveClient {
                         "lavender",
                         "rose",
                       ],
-                      description: "Optional chalk color to write with (botanical, coral, amber, blue, purple, white). Use botanical/green for biology/definitions, coral/red for laws & boxed formulas, blue for physics/derivations, amber/yellow for SI units/highlights, purple for terms, white for standard text.",
+                      description: "Optional chalk color (botanical/green for biology & concepts, coral/red for laws & boxed formulas, blue for physics & derivations, amber/yellow for SI units & highlights, purple for terms, white for standard text).",
                     },
                   },
                   required: ["action"],
                 },
               },
               {
-                name: "close_graph",
-                description: "Dismiss or close the currently active interactive mathematical or physics graph on the student's whiteboard.",
-                behavior: Behavior.NON_BLOCKING,
-                parameters: {
-                  type: Type.OBJECT,
-                  properties: {},
-                },
-              },
-              {
                 name: "highlight_text",
-                description: "LIVE AI HIGHLIGHTER: Temporarily highlight key words, terms, laws, formulas, or sentences on the student's chalkboard notes and/or live spoken subtitle streamer with an animated golden/amber glow pill marker. Call this dynamically while speaking to direct the student's visual focus to critical terms, exam keywords, or specific derivations.",
+                description: "LIVE AI HIGHLIGHTER — Invocation Condition: Call while explaining to spotlight critical law names, SI units, balanced equation conditions, or algebraic pivots on the chalkboard and subtitle bar.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
                   properties: {
                     text: {
                       type: Type.STRING,
-                      description: "The specific word, phrase, key term, or sentence to highlight (e.g. 'Photosynthesis', 'F = ma', 'Cellulose microfibrils', 'SI unit: Newton').",
+                      description: "The exact word, formula, or phrase to highlight (e.g. 'Photosynthesis', 'F = ma', 'SI unit: Newton').",
                     },
                     target: {
                       type: Type.STRING,
                       enum: ["both", "chalkboard", "subtitles"],
-                      description: "Where to render the highlight: 'both' (default), 'chalkboard' (marks text on the digital board), or 'subtitles' (glows in the live speech streamer).",
+                      description: "Where to highlight: 'both' (default), 'chalkboard', or 'subtitles'.",
                     },
                     color: {
                       type: Type.STRING,
                       enum: ["amber", "yellow", "cyan", "botanical", "coral"],
-                      description: "Chalk marker color: 'amber' (default golden marker), 'yellow', 'cyan', 'botanical', 'coral'.",
+                      description: "Chalk marker color.",
                     },
                   },
                   required: ["text"],
@@ -953,28 +1030,28 @@ export class GeminiLiveClient {
               },
               {
                 name: "plot_mathematical_graph",
-                description: "CRITICAL MULTI-TYPE GRAPH ENGINE (MATHS, PHYSICS, SCIENCE & STATISTICS): Plot interactive mathematical functions, kinematics curves (v-t, s-t, a-t), Ohm's law (V-I), thermodynamics (P-V), statistical bar graphs & histograms, pie charts, multi-point line graphs, shaded color regions, physics vectors, geometric constructions (circles, triangles, polygons, segments), and custom coordinate texts directly on the whiteboard canvas. Call this tool whenever a question asks to plot or solve graphically, whenever teaching coordinate geometry, circles passing through points, triangles, distances, statistics, or whenever ANY visual line, curve, chart, or shape on a grid helps explain a concept! Supports: (1) functions formula/formulas; (2) bounded line segments with explicit lengths and stopping points; (3) critical coordinate points with labels; (4) statistical bar graphs & histograms via 'bars' with custom fillColor/fillOpacity; (5) physics vectors via 'vectors'; (6) geometric figures on Cartesian plane via 'polygons' and 'circles' with fillColor/fillOpacity; (7) multiple freeform text annotations via 'texts'; (8) pie/donut charts via 'pies'; (9) discrete multi-point line graphs with optional area color fill via 'lineSeries'; (10) shaded color regions under or between curves via 'shadedRegions'. MANDATE: When plotting lines/curves, ALWAYS provide actual points (intercepts, intersection, roots, vertex, endpoints) and segments if bounded. Use render_svg_diagram or search_and_show_image only for physical lab apparatus, ray optics mirrors/lenses, or biological anatomy. STRICT ZERO MEANINGLESS GRAPH INVARIANT: NEVER output a meaningless default line y = x without points, segments, or purpose. DEDUPLICATION RULE: The graph engine automatically displays coordinates for all items in points. Do NOT repeat coordinate labels in texts.",
+                description: "MULTI-TYPE GRAPH ENGINE — Invocation Condition: Call whenever teaching or solving coordinate geometry, functions/polynomials, kinematics (v-t, s-t, a-t), Ohm's law (V-I), P-V curves, vectors, triangles/circles on a grid, statistical bars/histograms, or whenever a Cartesian/data visual clarifies a concept. Supports formulas, bounded segments, critical points, bars, vectors, polygons, circles, texts, pies, lineSeries, and shadedRegions. MANDATE: Always supply meaningful intercepts, roots, points, or segments; NEVER plot empty placeholder y = x. The engine auto-labels point coordinates, so do not duplicate coordinate text in texts.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
                   properties: {
                     formula: {
                       type: Type.STRING,
-                      description: "The primary mathematical formula to plot, e.g. 'x^2 - 4' or '2x + 1' or 'sin(x)'. Never pass meaningless placeholder 'x'.",
+                      description: "Primary mathematical formula to plot, e.g. 'x^2 - 4' or '2x + 1' or 'sin(x)'. Never pass meaningless placeholder 'x'.",
                     },
                     formulas: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Optional list of 2-3 simultaneous formulas for comparative multi-curve graphs, e.g. ['2x + 1', '-x + 4'] or JSON formula objects.",
+                      description: "Optional list of 2-3 simultaneous formulas for comparative multi-curve graphs, e.g. ['2x + 1', '-x + 4'].",
                     },
                     segments: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Optional bounded line segments with stopping start and end points, e.g. ['{\"start\": [0, 0], \"end\": [4, 8], \"label\": \"OA\"}']. Always specify when lines have endpoints.",
+                      description: "Optional bounded line segments with start and end points, e.g. ['{\"start\": [0, 0], \"end\": [4, 8], \"label\": \"OA\"}'].",
                     },
                     points: {
                       type: Type.STRING,
-                      description: "Critical coordinate points to highlight with coordinates and labels, e.g. '(0, -4), (2, 0), (-2, 0)' or JSON array of points with callouts.",
+                      description: "Critical coordinate points with labels, e.g. '(0, -4), (2, 0), (-2, 0)' or JSON point objects.",
                     },
                     domain: {
                       type: Type.STRING,
@@ -995,76 +1072,76 @@ export class GeminiLiveClient {
                     bars: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Statistical bar graph or histogram items with optional custom colors, e.g. ['{\"label\": \"Maths\", \"height\": 85, \"color\": \"#2563EB\", \"fillColor\": \"#60A5FA\", \"fillOpacity\": 0.7}'] or simple delimited string 'Maths: 85 | Science: 92'.",
+                      description: "Statistical bar graph or histogram items.",
                     },
                     vectors: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Physics vectors and directional arrows, e.g. ['{\"tail\": [0, 0], \"tip\": [4, 3], \"label\": \"F1 = 5 N\"}'] or transition strings '(0,0) -> (4,3) [F1]'.",
+                      description: "Physics vectors and directional arrows, e.g. ['{\"tail\": [0, 0], \"tip\": [4, 3], \"label\": \"F1 = 5 N\"}'].",
                     },
                     polygons: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Cartesian polygons like triangles or quadrilaterals with custom color filling, e.g. ['{\"points\": [[1,1],[5,1],[3,5]], \"label\": \"Triangle ABC\", \"color\": \"#7C3AED\", \"fillColor\": \"#DDD6FE\", \"fillOpacity\": 0.4}'].",
+                      description: "Cartesian polygons like triangles or quadrilaterals.",
                     },
                     circles: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Circles in Cartesian space with custom fill colors, e.g. ['{\"center\": [0, 0], \"radius\": 4, \"label\": \"Circle r=4\", \"color\": \"#2563EB\", \"fillColor\": \"#BFDBFE\", \"fillOpacity\": 0.3}'].",
+                      description: "Circles in Cartesian space with center, radius, and color.",
                     },
                     texts: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Multiple custom text annotations placed anywhere on the graph, e.g. ['{\"x\": 2, \"y\": 5, \"text\": \"Maximum Altitude\"}'].",
+                      description: "Custom text annotations placed on the graph.",
                     },
                     pies: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Pie / Donut chart slices with custom colors, e.g. ['{\"label\": \"Science\", \"value\": 40, \"color\": \"#2563EB\"}', '{\"label\": \"Maths\", \"value\": 35, \"color\": \"#16A34A\"}', '{\"label\": \"English\", \"value\": 25, \"color\": \"#D97706\"}'].",
+                      description: "Pie / Donut chart slices.",
                     },
                     lineSeries: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Discrete multi-point line graph series with optional area color filling, e.g. ['{\"label\": \"Velocity\", \"points\": [[0,0],[2,10],[4,20]], \"color\": \"#2563EB\", \"fillColor\": \"#93C5FD\", \"fillOpacity\": 0.25, \"filled\": true}'].",
+                      description: "Discrete multi-point line graph series.",
                     },
                     shadedRegions: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Shaded color regions under a curve or between two curves over a domain, e.g. ['{\"upperFormula\": \"x^2\", \"lowerFormula\": \"0\", \"domain\": [0, 3], \"fillColor\": \"#16A34A\", \"fillOpacity\": 0.25, \"label\": \"Area\"}'].",
+                      description: "Shaded regions under or between curves.",
                     },
                     slope: {
                       type: Type.BOOLEAN,
-                      description: "Whether to render a slope triangle (Delta y / Delta x) displaying rate of change or velocity.",
+                      description: "Whether to render a slope triangle (Delta y / Delta x).",
                     },
                     overwrite: {
                       type: Type.BOOLEAN,
-                      description: "Set to true to overwrite/update the existing graph on the current page instead of adding another.",
+                      description: "Set true to overwrite the existing graph on the current page.",
                     },
                   },
                 },
               },
               {
                 name: "render_svg_diagram",
-                description: "MANDATORY PROACTIVE CHALKBOARD DIAGRAM TOOL: Call this tool proactively on Step 1 of EACH concept to render a clean, high-precision 3D axonometric Hairline vector SVG educational diagram directly on the chalkboard. For all physical apparatus, optics, circuits, and 3D geometry, render 30Â° isometric projection with rounded wireframe solids, leader callouts, and clean white background. The student will NOT ask you for a diagram â€” you MUST draw it automatically on cue. Provide concise title (e.g. 'Plant Cell Wall', 'Reflection of Light', 'Simple Circuit'). You may optionally supply svg markup; if omitted, the high-precision vector diagram is rendered automatically.",
+                description: "CHALKBOARD DIAGRAM TOOL — Invocation Condition: Call on Step 1 when a concept needs an annotated schematic (lab apparatus, ray optics mirrors/lenses, circuits, cell organelles) and image search is not sufficient or as visual fallback. Provide a concise title and detailed what specification; svg is optional.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
                   properties: {
                     title: {
                       type: Type.STRING,
-                      description: "Concise academic title of the diagram (e.g. 'Plant Cell Wall & Cellulose Microfibrils', 'Reflection of Light at Plane Mirror', 'Simple Resistor-Battery Circuit')",
+                      description: "Concise academic title (e.g. 'Concave Mirror Ray Diagram', 'Plant Cell Wall')",
                     },
                     what: {
                       type: Type.STRING,
-                      description: "Detailed specification of anatomical parts, components, arrows, coordinate axes, and labels to draw.",
+                      description: "Detailed specification of anatomical parts, apparatus, components, arrows, and labels to draw.",
                     },
                     svg: {
                       type: Type.STRING,
-                      description: "Optional complete, well-formed XML <svg> element with xmlns='http://www.w3.org/2000/svg'. If omitted, an authentic vector diagram is automatically generated and rendered.",
+                      description: "Optional well-formed XML <svg> element with xmlns='http://www.w3.org/2000/svg'.",
                     },
                     caption: {
                       type: Type.STRING,
-                      description: "1-2 sentence pedagogical explanation or key takeaway highlighting the governing law or anatomical feature.",
+                      description: "1-2 sentence pedagogical takeaway highlighting the governing law or anatomical feature.",
                     },
                   },
                   required: ["title"],
@@ -1072,7 +1149,7 @@ export class GeminiLiveClient {
               },
               {
                 name: "draw_shape",
-                description: "Draw custom 2D or 3D geometric shapes (rectangle, square, circle, ellipse, triangle, right_triangle, parallelogram, trapezium, cylinder, cone, sphere, hemisphere, prism, pyramid, cube, cuboid, polygon, number_line, angle_arc, line, arrow) on the whiteboard with complete control over width, height, radius, labels, and colors.",
+                description: "GEOMETRY & APPARATUS SHAPE TOOL — Invocation Condition: Call when proving geometric theorems, illustrating mensuration solids, or drawing force/angle/number-line diagrams with exact school units (cm, m, °).",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
@@ -1106,27 +1183,27 @@ export class GeminiLiveClient {
                     },
                     width: {
                       type: Type.NUMBER,
-                      description: "Width in pixels (e.g. 80 to 720)",
+                      description: "Width in pixels (80 to 720)",
                     },
                     height: {
                       type: Type.NUMBER,
-                      description: "Height in pixels (e.g. 40 to 450)",
+                      description: "Height in pixels (40 to 450)",
                     },
                     radius: {
                       type: Type.NUMBER,
-                      description: "Radius in pixels for circle or cylinder (e.g. 30 to 200)",
+                      description: "Radius in pixels for circle or cylinder (30 to 200)",
                     },
                     label: {
                       type: Type.STRING,
-                      description: "Educational formula, dimension callout, or label (e.g. 'Length = 30cm, Breadth = 15cm | Area = 450cmÂ²')",
+                      description: "Educational formula, dimension callout, or label (e.g. 'Length = 30 cm, Breadth = 15 cm | Area = 450 cm²')",
                     },
                     values: {
                       type: Type.OBJECT,
-                      description: "Custom dimension and angle values to display on the figure (e.g. { length: '12 cm', breadth: '5 cm', hypotenuse: '13 cm', angleA: '60Â°' }). Use standard school units (cm, m, Â°), NEVER pixels.",
+                      description: "Custom dimension and angle values using school units (cm, m, °), NEVER pixels.",
                     },
                     overwrite: {
                       type: Type.BOOLEAN,
-                      description: "Set to true to overwrite and update the existing shape on the current page instead of adding a new one below.",
+                      description: "Set true to update the existing shape on the current page.",
                     },
                     color: {
                       type: Type.STRING,
@@ -1150,7 +1227,7 @@ export class GeminiLiveClient {
               },
               {
                 name: "open_interactive_simulation",
-                description: "Summon an interactive 3D WebGL geometry solid or cross-section model directly on the whiteboard stage with full control over title, shape, and dimensions.",
+                description: "3D GEOMETRY SIMULATION — Invocation Condition: Call when teaching 3D solids (cylinder, cone, sphere, frustum, prism) or cross-section slices that benefit from spatial rotation. Set update=true to adjust sliders/values of an open simulation in real time.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
@@ -1161,7 +1238,7 @@ export class GeminiLiveClient {
                         "geometry_3d",
                         "geometry_cross_section",
                       ],
-                      description: "The 3D geometric simulation scene to open ('geometry_3d' for 3D solids or 'geometry_cross_section' for cutting plane slices)",
+                      description: "The 3D geometric simulation scene ('geometry_3d' or 'geometry_cross_section')",
                     },
                     title: {
                       type: Type.STRING,
@@ -1169,40 +1246,26 @@ export class GeminiLiveClient {
                     },
                     parameters: {
                       type: Type.OBJECT,
-                      description: "Dynamic simulation parameters and values (e.g. { shape: 'cylinder', radius: 4, height: 8 })",
+                      description: "Dynamic simulation parameters (e.g. { shape: 'cylinder', radius: 4, height: 8 })",
+                    },
+                    update: {
+                      type: Type.BOOLEAN,
+                      description: "Set true to update parameters/title of the currently open 3D simulation without reopening.",
                     },
                   },
                   required: ["sceneType"],
                 },
               },
               {
-                name: "update_interactive_simulation",
-                description: "Update values, variables, sliders, or title of the currently active 3D simulation scene in real time (e.g. adjust shape, change radius or height, alter slice angle).",
-                behavior: Behavior.NON_BLOCKING,
-                parameters: {
-                  type: Type.OBJECT,
-                  properties: {
-                    title: {
-                      type: Type.STRING,
-                      description: "Updated title for the simulation",
-                    },
-                    parameters: {
-                      type: Type.OBJECT,
-                      description: "Updated parameters and values to apply to the 3D model",
-                    },
-                  },
-                },
-              },
-              {
                 name: "conclude_and_open_quiz",
-                description: "Conclude the teaching capsule, write the comprehensive chapter synthesis summary on the whiteboard, and prompt the student to open the 10-MCQ evaluation quiz. Call ONLY when ALL concepts in the capsule key concepts roadmap have been fully taught and mastered. NEVER call mid-lesson.",
+                description: "END-OF-CHAPTER QUIZ — Invocation Condition: Call ONLY when ALL concepts in the module roadmap have been fully taught, solved, and verified. Writes the final synthesis summary and opens the 10-MCQ evaluation.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
                   properties: {
                     summary: {
                       type: Type.STRING,
-                      description: "The chapter synthesis summary covering all key definitions, formulas, and laws taught",
+                      description: "Chapter synthesis summary covering all key laws, theorems, formulas, and reactions taught",
                     },
                   },
                   required: ["summary"],
@@ -1210,7 +1273,7 @@ export class GeminiLiveClient {
               },
               {
                 name: "concept_completed",
-                description: "CONCEPT ADVANCEMENT TOOL: Call this tool when the student has understood the current concept or solved the checkpoint question, or when the student asks to move to the next concept. NEVER call this tool when the student asks a question, raises a doubt, says they don't understand, or asks to explain again. Stay on the current concept and address doubts thoroughly.",
+                description: "CONCEPT ADVANCEMENT — Invocation Condition: Call ONLY after the student resolves the Stage 5/6 checkpoint question OR explicitly asks to move to the next concept. NEVER call this tool when the student asks a question, raises a doubt, says they don't understand, or asks to explain again. Stay on the current concept and resolve doubts thoroughly.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
@@ -1225,14 +1288,14 @@ export class GeminiLiveClient {
               },
               {
                 name: "search_and_show_image",
-                description: "Display an authentic, high-resolution scientific educational diagram, anatomical structure, or textbook figure on the student's digital chalkboard. Mandatory when introducing a visual concept. If the student asks for additional diagrams, comparisons, or different angles, call freely to show more! Flexible and responsive like a real tutor.",
+                description: "IMAGE SEARCH VISUAL — Invocation Condition: Call on Step 1 of visual Science/Physics/Chemistry/Biology concepts (or when the student requests another diagram) using concise 2-5 word academic keywords (e.g. 'human heart chambers diagram', 'concave mirror ray diagram').",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
                   properties: {
                     query: {
                       type: Type.STRING,
-                      description: "Detailed, specific educational textbook diagram search query (e.g. 'Class 10 Physics concave mirror ray diagram labeled' or 'Class 9 Science plant cell vs animal cell ultrastructure labeled diagram').",
+                      description: "Concise 2-5 word academic diagram query (e.g. 'concave mirror ray diagram' or 'plant cell organelles diagram').",
                     },
                     title: {
                       type: Type.STRING,
@@ -1248,14 +1311,14 @@ export class GeminiLiveClient {
               },
               {
                 name: "search_and_show_video",
-                description: "Display an animated educational demonstration video on the student's chalkboard. Call when demonstrating a dynamic physical process, laboratory experiment, or biological motion.",
+                description: "ANIMATED VIDEO VISUAL — Invocation Condition: Call when a student expresses confusion, asks for a video, or needs dynamic motion visualization (mechanism, reaction, physical phenomenon). Do NOT auto-play videos at Step 1 before the image/intuition check.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
                   properties: {
                     query: {
                       type: Type.STRING,
-                      description: "Educational animated video search query requesting an animated short video to understand the concept (e.g. 'animated short video showing animation to understand concave mirror ray diagram').",
+                      description: "Video search query requesting an animated short video showing animation to understand the concept (e.g. 'animated short video showing animation to understand electromagnetic induction').",
                     },
                     title: {
                       type: Type.STRING,
@@ -1263,7 +1326,7 @@ export class GeminiLiveClient {
                     },
                     description: {
                       type: Type.STRING,
-                      description: "Brief 1-line educational description of what the video demonstrates",
+                      description: "Brief 1-line description of what the animation demonstrates",
                     },
                   },
                   required: ["query", "title"],
@@ -1271,7 +1334,7 @@ export class GeminiLiveClient {
               },
               {
                 name: "get_board_content",
-                description: "Inspect and read the current digital chalkboard contents, including all notes, definitions, formulas, student responses, answer verdicts, and rough work scratchpad currently visible on the board. Call this whenever the student asks about what is on the board, refers to board content, or before writing new notes to avoid duplication.",
+                description: "BOARD INSPECTOR — Invocation Condition: Call whenever the student refers to what is on the board, after an interruption, or before continuing multi-part problems to verify what steps are already written.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
@@ -1280,14 +1343,14 @@ export class GeminiLiveClient {
               },
               {
                 name: "plan_teaching_move",
-                description: "DIAGNOSTIC CO-PILOT: Call whenever the student is confused, gives a wrong answer, asks a doubt, or studies Class 10-12 multi-step proofs/numericals. Consults textbook RAG, prerequisite links, and mathjs verification to return an adaptive Teaching Move (INTUITION_ANALOGY, TINY_NUMBER_TEST, ANIMATED_VISUAL_GRAPH, PREREQUISITE_REPAIR, or STEP_BY_STEP_COACH) with verified numbers, chalkboard steps, and optional graph coordinates.",
+                description: "DIAGNOSTIC CO-PILOT — Invocation Condition: Call when the student is confused, gives a wrong answer, asks a doubt, or studies multi-step Class 9-12 proofs/numericals. Returns verified math/science numbers, everyday intuition, and chalkboard steps.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
                   properties: {
                     questionOrTopic: {
                       type: Type.STRING,
-                      description: "The current concept, theorem, or exercise question being taught.",
+                      description: "The current concept, theorem, reaction, or exercise question being taught.",
                     },
                     studentMessage: {
                       type: Type.STRING,
@@ -1315,9 +1378,24 @@ export class GeminiLiveClient {
           }
           this.turnToolCallsExecuted++;
           const toolResult = await this.handleSingleToolCall(call.name, call.args || {}, call.id);
-          const responsePayload = (toolResult && typeof toolResult === 'object') ? toolResult : { result: "ok" };
-          if (String(responsePayload?.status || '').startsWith('blocked')) {
+          const responsePayload: Record<string, any> = (toolResult && typeof toolResult === 'object') ? { ...toolResult } : { result: "ok" };
+          const statusStr = String(responsePayload?.status || '').toLowerCase();
+          const isBlockedOrRejected =
+            statusStr.startsWith('blocked') ||
+            statusStr === 'denied' ||
+            statusStr === 'rejected';
+          const isSkippedOrIgnored =
+            statusStr.startsWith('skipped') ||
+            statusStr === 'ignored_empty';
+          if (statusStr.startsWith('blocked')) {
             this.lastTurnHadBlockedToolCall = true;
+          }
+          if (isBlockedOrRejected) {
+            const steer = "\n\n<INSTRUCTION>Action blocked: remain on the current concept/page, answer the student's doubt or wait cleanly for their answer, and write step-by-step support on the board instead of advancing.</INSTRUCTION>";
+            responsePayload.reason = `${responsePayload.reason || responsePayload.result || "Action blocked."}${steer}`;
+          } else if (isSkippedOrIgnored) {
+            const steer = "\n\n<INSTRUCTION>Duplicate or empty board write skipped: continue with the next missing derivation step (Substitution, Calculation, Boxed Answer) or next teaching beat without repeating exact text.</INSTRUCTION>";
+            responsePayload.reason = `${responsePayload.reason || responsePayload.result || "Skipped duplicate/empty."}${steer}`;
           }
           const isQuestionTool = (
             (call.name === 'write_chalkboard' || call.name === 'write_chalkboardd') &&
@@ -1344,8 +1422,7 @@ export class GeminiLiveClient {
           ].includes(call.name);
           const shouldRespondSilently =
             isQuestionTool ||
-            isSilentBoardOrVisualTool ||
-            String(responsePayload?.status || '').startsWith('blocked') ||
+            (isSilentBoardOrVisualTool && !isBlockedOrRejected && !isSkippedOrIgnored) ||
             this.isStudentMicMuted ||
             this.awaitingStudentAnswer;
 
@@ -1409,6 +1486,8 @@ export class GeminiLiveClient {
            if (content.interrupted) {
              this.isModelGenerating = false;
              this.turnToolCallsExecuted = 0;
+             this.turnHasSolutionOrStepWrite = false;
+             this.turnHasQuestionWrite = false;
              this.turnEmittedAudio = false;
              this.lastTurnHadBlockedToolCall = false;
              this.turnTeacherTranscriptText = "";
@@ -1418,23 +1497,23 @@ export class GeminiLiveClient {
              return;
            }
            
-           // Transcripts extraction
-           const isSubstantiveSpeech = (txt: string) => /[a-zA-Z0-9\u0900-\u097F]{2,}|\d/.test(txt.trim());
-           if (content.inputTranscription && content.inputTranscription.text) {
-             const userSpoken = content.inputTranscription.text;
-             if (isSubstantiveSpeech(userSpoken)) {
+           // Transcripts extraction (supports single-letter MCQ A-D and preserves wait-for-me lock)
+           const processIncomingUserTranscript = (userSpoken: string) => {
+             if (!isSubstantiveUserSpeech(userSpoken)) return;
+             if (!isWaitOrMoreTimeRequest(userSpoken)) {
                this.awaitingStudentAnswer = false;
-               this.recentTranscriptHistory = [...this.recentTranscriptHistory.slice(-5), { sender: "user", text: userSpoken.trim() }];
-               this.callbacks.onTranscript(userSpoken, "user");
              }
+             this.recentTranscriptHistory = [...this.recentTranscriptHistory.slice(-5), { sender: "user", text: userSpoken.trim() }];
+             this.callbacks.onTranscript(userSpoken, "user");
+           };
+           if (content.inputTranscription && content.inputTranscription.text) {
+             processIncomingUserTranscript(content.inputTranscription.text);
            }
            if (content.inputTranscription && content.inputTranscription.parts) {
              for (const part of content.inputTranscription.parts) {
-                 if (part.text && isSubstantiveSpeech(part.text)) {
-                     this.awaitingStudentAnswer = false;
-                     this.recentTranscriptHistory = [...this.recentTranscriptHistory.slice(-5), { sender: "user", text: part.text.trim() }];
-                     this.callbacks.onTranscript(part.text, "user");
-                 }
+               if (part.text) {
+                 processIncomingUserTranscript(part.text);
+               }
              }
            }
            
@@ -1537,18 +1616,29 @@ export class GeminiLiveClient {
                    turnComplete: true,
                  });
                } catch {}
-             } else if (
+             } else {
+             const spokenLower = this.turnTeacherTranscriptText.trim();
+             const spokeSolutionStepsOrFormula =
+               /[=√∛→⇌]/.test(spokenLower) ||
+               /\b(?:given\s+that|formula\s+is|substitute|substituting|therefore|hence\s+proved|step\s+\d|square\s+root|chemical\s+equation|balanced\s+equation)\b/i.test(spokenLower);
+             if (
                this.turnEmittedAudio &&
-               this.turnToolCallsExecuted === 0 &&
-               spokenWordCount >= 18 &&
                !suppressSilenceNudge &&
                this.isSocketOpen() &&
                this.silentBoardNudgeCount < 2 &&
                !this.isStudentMicMuted &&
-               !this.awaitingStudentAnswer
+               !this.awaitingStudentAnswer &&
+               (
+                 (this.turnToolCallsExecuted === 0 && spokenWordCount >= 18) ||
+                 (spokeSolutionStepsOrFormula && !this.turnHasSolutionOrStepWrite && !this.turnHasQuestionWrite && spokenWordCount >= 10)
+               )
              ) {
                this.silentBoardNudgeCount++;
-               console.log(`[GeminiLive] Substantive verbal turn (${spokenWordCount} words) ended with 0 board/visual tool calls. Triggering board sync reminder...`);
+               const reminderText =
+                 this.turnToolCallsExecuted === 0
+                   ? "[BOARD SYNC REMINDER]: You just explained verbally without writing or visualizing on the board. Immediately write concise key points or steps on the chalkboard via write_chalkboard (and call plot_mathematical_graph or search_and_show_image if visual), then ask a quick check question."
+                   : "[BOARD SYNC REMINDER]: You spoke equations, formulas, or solution steps without writing them onto the chalkboard. Immediately call write_chalkboard (action='draw_step' or 'draw_numerical') to write Given -> Formula -> Substitution -> Calculation -> Boxed Answer clearly on the board.";
+               console.log(`[GeminiLive] Turn (${spokenWordCount} words, tools=${this.turnToolCallsExecuted}, stepWrite=${this.turnHasSolutionOrStepWrite}) missed board step sync. Triggering reminder...`);
                try {
                  this.session?.sendClientContent({
                    turns: [
@@ -1556,7 +1646,7 @@ export class GeminiLiveClient {
                        role: "user",
                        parts: [
                          {
-                           text: "[BOARD SYNC REMINDER]: You just explained verbally without writing or visualizing on the board. Immediately write concise key points or steps on the chalkboard via write_chalkboard (and call plot_mathematical_graph or search_and_show_image if visual), then ask a quick check question.",
+                           text: reminderText,
                          },
                        ],
                      },
@@ -1565,7 +1655,10 @@ export class GeminiLiveClient {
                  });
                } catch {}
              }
+             }
              this.turnToolCallsExecuted = 0;
+             this.turnHasSolutionOrStepWrite = false;
+             this.turnHasQuestionWrite = false;
              this.turnEmittedAudio = false;
              this.lastTurnHadBlockedToolCall = false;
              this.turnTeacherTranscriptText = "";

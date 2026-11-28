@@ -70,22 +70,38 @@ export class PedagogicalStateManager {
       return false;
     }
 
-    // 2. Dynamic stage advancement based on chalkboard tools (never advance stage on draw_title alone)
+    // 2. Dynamic stage progression allowing flexible concept-adaptive teaching orders
+    // (e.g., POE predict-observe-explain, Johnstone's triangle, Problem-First induction, or Theorem-Proof-Example)
+    // while strictly preserving Checkpoint Hard Stop at CHECK_UNDERSTANDING before concept_completed.
     if (act === 'draw_title' || act === 'title' || act === 'board_title') {
       return true;
     }
 
-    if (act === 'draw_highlight_box' || /\b(?:theorem|property|axiom|corollary|definition)\b|law:|formula:|concept\s*:/i.test(contentStr)) {
-      if (this.getStageIndex() < 1) {
-        this.currentStage = 'CONCEPT_FORMULATION';
-        console.log(`[PedagogicalStateManager] Tool triggered stage -> CONCEPT_FORMULATION`);
-      }
-    } else if (act === 'draw_note' && /example|application|pitfall/i.test(contentStr)) {
+    if (act === 'draw_table' || act === 'draw_flowchart') {
       if (this.getStageIndex() < 2) {
         this.currentStage = 'PRECISE_EXAMPLE';
         console.log(`[PedagogicalStateManager] Tool triggered stage -> PRECISE_EXAMPLE`);
       }
-    } else if (act === 'draw_numerical' || act === 'draw_step' || act === 'draw_rough_work' || act === 'numerical') {
+    } else if (act === 'draw_highlight_box' || /\b(?:theorem|property|axiom|corollary|definition|equation|reaction)\b|law:|formula:|concept\s*:/i.test(contentStr)) {
+      if (this.getStageIndex() < 1) {
+        this.currentStage = 'CONCEPT_FORMULATION';
+        console.log(`[PedagogicalStateManager] Tool triggered stage -> CONCEPT_FORMULATION`);
+      }
+    } else if (
+      act === 'draw_note' &&
+      /example|application|pitfall|activity|observation|inference|apparatus|macroscopic|microscopic|analogy/i.test(contentStr)
+    ) {
+      if (this.getStageIndex() < 2) {
+        this.currentStage = 'PRECISE_EXAMPLE';
+        console.log(`[PedagogicalStateManager] Tool triggered stage -> PRECISE_EXAMPLE`);
+      }
+    } else if (
+      act === 'draw_numerical' ||
+      act === 'draw_step' ||
+      act === 'draw_rough_work' ||
+      act === 'numerical' ||
+      act === 'solve_step_by_step_numerical'
+    ) {
       if (this.getStageIndex() < 3) {
         this.currentStage = 'BOARD_NUMERICAL';
         console.log(`[PedagogicalStateManager] Tool triggered stage -> BOARD_NUMERICAL`);

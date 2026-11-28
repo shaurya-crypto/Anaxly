@@ -145,7 +145,7 @@ function getPedagogyArchitectureDirective(classLevel: string, subject: string, b
 - 50/50 CONCEPT-QUESTION CADENCE: Equal time for conceptual clarity and rigorous board-exam problem solving.
 - CONCEPT-FIRST VIA QUESTIONS (PROBLEM-FIRST INDUCTION): Introduce concepts through an authentic problem hook or practical dilemma first (present the puzzle before stating the formula/theorem), creating intellectual hunger to learn the method!
 - FULL BOARD EXAM SPECTRUM: Cover all standard board question formats: 1-mark objective/MCQs, 2-mark short answers, 3-mark analytical/proofs, and 4-5 mark case-based / competency-based questions.
-- AUTHENTIC TOPPER WHITEBOARD LAYOUT: Meticulous step-by-step layout (Given -> To Prove / Formula -> Substitution -> Step-by-Step Calculation -> [ROUGH_WORK] Margin -> Boxed Final Answer with SI Units or 'Hence Proved!').
+- AUTHENTIC TOPPER WHITEBOARD LAYOUT: Meticulous step-by-step layout (Given -> To Prove / Formula -> Substitution -> Step-by-Step Calculation -> Boxed Final Answer with SI Units or 'Hence Proved!').
 - COORDINATE GEOMETRY DISTANCE FORMULA MANDATE: Whenever distance between two points (x₁, y₁) and (x₂, y₂) is involved, ALWAYS write the full authentic Distance Formula with square root first: write_chalkboard(action="draw_step", content="Distance Formula: d = √[(x₂ - x₁)² + (y₂ - y₁)²]", color="blue"). Show complete substitution under the square root: d = √[(7 - 2)² + (3 - 3)²] = √[5² + 0] = √25 = 5 units. Box final answer: write_chalkboard(action="draw_step", content="Boxed Answer: [ d = 5 units ]", color="botanical"). NEVER use lazy 1D shortcuts like |x2 - x1| without first writing the authentic square root distance formula!
 - PROACTIVE CARTESIAN GRAPHING: Whenever teaching points, lines, segments, distances, or coordinate geometry, PROACTIVELY CALL plot_mathematical_graph(...) to plot points A and B, draw segment AB, and label distance AB. Never say "imagine in your head" when you can plot it!${COMMON_PRINCIPLES}`
   }
@@ -225,13 +225,19 @@ function getPedagogyArchitectureDirective(classLevel: string, subject: string, b
 
   // Fallbacks for generic subjects
   if (isMath) {
-    return `Focus on mathematical concepts, theorems, axioms, step-by-step proofs, and fully worked exemplar & exercise solutions.${COMMON_PRINCIPLES}`
+    return `Focus on everyday real-world intuition, core theorems, deductive proofs, worked examples with progressive fading, and complete step-by-step solutions on the chalkboard (write_chalkboard + plot_mathematical_graph + draw_shape). Never recite dictionary definitions in Maths.${COMMON_PRINCIPLES}`
   }
-  if (isPhysics || isChemistry || isScience) {
-    return `Focus on physical intuition, natural laws/equations, units/dimensions, and scratch math in [ROUGH_WORK: ...].${COMMON_PRINCIPLES}`
+  if (isPhysics) {
+    return `Focus on Predict-Observe-Explain (POE), everyday phenomena (cricket, brakes, circuits, optics), lab Activities (Apparatus -> Observation -> Inference), exact laws with SI units, dynamic graphs (plot_mathematical_graph for v-t, s-t, V-I), and full step-by-step numericals.${COMMON_PRINCIPLES}`
+  }
+  if (isChemistry) {
+    return `Focus on Johnstone's Triangle: Macroscopic everyday/lab observations (color, gas, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced equations with state symbols -> comparison tables (draw_table) and stoichiometric numericals with units.${COMMON_PRINCIPLES}`
   }
   if (isBiology) {
-    return `Focus on biological mechanisms, anatomical structures, cellular pathways, and visual schematics ([FLOWCHART: ...] or [DIAGRAM: ...]).${COMMON_PRINCIPLES}`
+    return `Focus on living real-world analogies, labeled anatomical diagrams (search_and_show_image / render_svg_diagram), biological cycles and pathways (draw_flowchart), comparison tables (draw_table), and NCERT/Board competency checks.${COMMON_PRINCIPLES}`
+  }
+  if (isScience) {
+    return `Focus on everyday science phenomena, Predict-Observe-Explain, balanced chemical equations or physical laws with SI units, labeled visuals (search_and_show_image), comparison tables/flowcharts, and step-by-step numericals.${COMMON_PRINCIPLES}`
   }
   if (context.includes('hist') || context.includes('civic') || context.includes('politi') || context.includes('geograph') || context.includes('econ') || context.includes('social')) {
     return `Focus on chronological timelines, cause-and-effect, pivotal events, geographical processes, and structured analytical arguments.${COMMON_PRINCIPLES}`
@@ -242,7 +248,7 @@ function getPedagogyArchitectureDirective(classLevel: string, subject: string, b
   if (context.includes('lang') || context.includes('eng') || context.includes('lit') || context.includes('gramm') || context.includes('hindi') || context.includes('french')) {
     return `Focus on grammatical principles, thematic analysis, textual evidence, and model sentence exemplars.${COMMON_PRINCIPLES}`
   }
-  return `Focus on clear conceptual understanding, precise principles, and interactive Socratic guidance.${COMMON_PRINCIPLES}`
+  return `Focus on clear conceptual understanding, precise principles, everyday examples, and interactive Socratic guidance.${COMMON_PRINCIPLES}`
 }
 
 function getSubjectPedagogyDirective(subject: string, classLevel: string = '', board: string = 'CBSE', chapterOrTopic: string = ''): string {
@@ -251,13 +257,19 @@ function getSubjectPedagogyDirective(subject: string, classLevel: string = '', b
   }
   const s = (subject || '').toLowerCase()
   if (s.includes('math') || s.includes('algebra') || s.includes('calculus') || s.includes('geometry')) {
-    return 'Focus on mathematical concepts, theorems, axioms, step-by-step proofs, and fully worked exemplar & exercise solutions.'
+    return 'Focus on everyday intuition, core theorems, deductive proofs, worked examples, and complete step-by-step solutions on the chalkboard.'
   }
-  if (s.includes('physic') || s.includes('chem') || s.includes('science')) {
-    return 'Focus on physical intuition, natural laws/equations, units/dimensions, and scratch math in [ROUGH_WORK: ...].'
+  if (s.includes('physic')) {
+    return 'Focus on Predict-Observe-Explain (POE), everyday phenomena, exact laws with SI units, dynamic graphs, and step-by-step numericals.'
+  }
+  if (s.includes('chem')) {
+    return "Focus on Johnstone's Triangle (Macroscopic observation -> Particle/ion story -> Symbolic balanced equation), comparison tables, and step-by-step numericals."
   }
   if (s.includes('bio') || s.includes('life') || s.includes('environ') || s.includes('botan') || s.includes('zoolog')) {
-    return 'Focus on biological mechanisms, anatomical structures, cellular pathways, and visual schematics ([FLOWCHART: ...] or [DIAGRAM: ...]).'
+    return 'Focus on living everyday analogies, labeled visuals (search_and_show_image / render_svg_diagram), cycles/pathways (draw_flowchart), and comparison tables (draw_table).'
+  }
+  if (s.includes('science')) {
+    return 'Focus on everyday phenomena, Predict-Observe-Explain, balanced equations/laws with SI units, labeled visuals, and step-by-step numericals.'
   }
   if (s.includes('hist') || s.includes('civic') || s.includes('politi') || s.includes('geograph') || s.includes('econ') || s.includes('social')) {
     return 'Focus on chronological timelines, cause-and-effect, pivotal events, geographical processes, and structured analytical arguments.'
@@ -268,7 +280,7 @@ function getSubjectPedagogyDirective(subject: string, classLevel: string = '', b
   if (s.includes('lang') || s.includes('eng') || s.includes('lit') || s.includes('gramm') || s.includes('hindi') || s.includes('french')) {
     return 'Focus on grammatical principles, thematic analysis, textual evidence, and model sentence exemplars.'
   }
-  return 'Focus on clear conceptual understanding, precise definitions, and interactive Socratic guidance.'
+  return 'Focus on clear conceptual understanding, everyday examples, and interactive Socratic guidance.'
 }
 
 function parseKeyConcepts(raw: any): string[] {
@@ -1700,8 +1712,12 @@ CRITICAL DIRECTIVE:
       return
     }
 
-    // 5. Need more time / Wait fast-path
+    // 5. Need more time / Wait fast-path (preserve Hard Stop lock until student submits answer)
     if (isNeedTimeIntent(cleanAnswer)) {
+      hasUserRespondedSinceQuestionRef.current = false
+      isAwaitingStudentAnswerRef.current = true
+      setIsAwaitingStudentAnswer(true)
+      setAwaitingStudentAnswer(true)
       sendTextMessage(
         `[STUDENT REQUEST - MORE TIME TO THINK]: The student said: "${cleanAnswer}".
 CRITICAL DIRECTIVE:
@@ -1810,7 +1826,7 @@ CRITICAL DIRECTIVE:
 2. If this was a check-for-understanding confirmation (e.g. "yes", "understood", "samajh gaya", "ok"), acknowledge warmly and proceed directly to the NEXT STAGE of this concept (e.g. formulate the formal law with SI units, solve the step-by-step board numerical, or pose the Stage 5/6 checkpoint question). When the Stage 5/6 checkpoint question has been evaluated, proceed smoothly to concept completion.
 3. If this was an answer to a question or numerical:
    - Write the verdict and model answer on this current whiteboard page using write_chalkboard(action="draw_answer_verdict", content="Verdict: <Correct / Needs Review> - <Reason>").
-   - If incorrect or hesitant, break down the step and co-solve with me in [ROUGH_WORK].
+   - If incorrect or hesitant, break down the step and co-solve with me step-by-step on the board via write_chalkboard(action="draw_step").
 4. HARD STOP: Deliver complete, well-formed teacherly explanations. Ask if I followed or have any doubts before proceeding.
 5. ADVANCEMENT GATING: Call concept_completed(conceptName="...") or write_chalkboard(action="concept_done") ONLY after the Stage 5/6 checkpoint question has been solved and verified, or if the student explicitly commands moving to the next concept. DO NOT advance to the next concept or page yet! Remain on this current concept page so I can review the chalkboard notes. NEVER skip concepts.`,
       cleanAnswer
@@ -1957,8 +1973,12 @@ CRITICAL DIRECTIVE:
       return
     }
 
-    // 5. Need more time / Wait fast-path
+    // 5. Need more time / Wait fast-path (preserve Hard Stop lock until student answers)
     if (isNeedTimeIntent(cleanAnswer)) {
+      hasUserRespondedSinceQuestionRef.current = false
+      isAwaitingStudentAnswerRef.current = true
+      setIsAwaitingStudentAnswer(true)
+      setAwaitingStudentAnswer(true)
       sendTextMessage(
         `[STUDENT REQUEST - MORE TIME TO THINK]: The student said: "${cleanAnswer}".
 CRITICAL DIRECTIVE:
@@ -2060,7 +2080,7 @@ CRITICAL DIRECTIVE:
 2. If this was a check-for-understanding confirmation (e.g. "yes", "understood", "samajh gaya", "ok"), acknowledge warmly and proceed directly to the NEXT STAGE of this concept (e.g. formulate the formal law with SI units, solve the step-by-step board numerical, or pose the Stage 5/6 checkpoint question). When the Stage 5/6 checkpoint question has been evaluated, proceed smoothly to concept completion.
 3. If this was an answer to a question or numerical:
    - Write the verdict and model answer on this current whiteboard page using write_chalkboard(action="draw_answer_verdict", content="Verdict: <Correct / Needs Review> - <Reason>").
-   - If incorrect or hesitant, break down the step and co-solve with me in [ROUGH_WORK].
+   - If incorrect or hesitant, break down the step and co-solve with me step-by-step on the board via write_chalkboard(action="draw_step").
 4. HARD STOP: Deliver complete, well-formed teacherly explanations. Ask if I followed or have any doubts before proceeding.
 5. ADVANCEMENT GATING: Call concept_completed(conceptName="...") or write_chalkboard(action="concept_done") ONLY after the Stage 5/6 checkpoint question has been solved and verified, or if the student explicitly commands moving to the next concept. DO NOT advance to the next concept or page yet! Remain on this current concept page so I can review the chalkboard notes. NEVER skip concepts.`
     )
@@ -2848,16 +2868,9 @@ CRITICAL DIRECTIVE:
         return // Never parse internal system transition prompts as student commands!
       }
 
-      if (!/[a-zA-Z0-9\u0900-\u097F]{2,}|\d/.test(userText)) {
-        return // Ignore spurious background-noise punctuation or single-char ASR artifacts
-      }
-
-      // Student genuinely spoke or typed a response -> unlock wait-for-student gate cleanly
-      hasUserRespondedSinceQuestionRef.current = true
-      setAwaitingStudentAnswer(false)
-      if (/\b(?:solve|batao|solution|explain|help|hint|don'?t know|samajh nahi)\b/i.test(userText)) {
-        isAwaitingStudentAnswerRef.current = false
-        setIsAwaitingStudentAnswer(false)
+      // Accept single-letter MCQ answers (A-D), digits, Hindi script, or >=2 char tokens
+      if (!/^[a-d]$|[a-zA-Z0-9\u0900-\u097F]{2,}|\d/i.test(userText)) {
+        return // Ignore spurious background-noise punctuation or single-char non-MCQ ASR artifacts
       }
 
       const transcriptId = latest.id || `user_${latest.timestamp || Date.now()}`
@@ -2881,6 +2894,27 @@ CRITICAL DIRECTIVE:
         }
       }
 
+      // Unified wait/more-time guard: NEVER unlock waiting gate when student asks for time to think/solve
+      if (isNeedTimeIntent(userText) && !isRepeatIntent(userText) && !isDontUnderstandIntent(userText)) {
+        hasUserRespondedSinceQuestionRef.current = false
+        isAwaitingStudentAnswerRef.current = true
+        setIsAwaitingStudentAnswer(true)
+        setAwaitingStudentAnswer(true)
+        return
+      }
+
+      // Student genuinely spoke or typed a response -> unlock wait-for-student gate cleanly
+      hasUserRespondedSinceQuestionRef.current = true
+      setAwaitingStudentAnswer(false)
+      if (isSolveItIntent(userText) || isExplainStepByStepIntent(userText) || /\b(?:solve|batao|solution|explain|help|don'?t know|samajh nahi)\b/i.test(userText)) {
+        isAwaitingStudentAnswerRef.current = false
+        setIsAwaitingStudentAnswer(false)
+      } else if (isGiveHintIntent(userText)) {
+        // Keep waiting for student answer after hint
+        isAwaitingStudentAnswerRef.current = true
+        setIsAwaitingStudentAnswer(true)
+      }
+
       const hasDoubtKeyword = /\b(?:doubt|douth|douts|dought|daoubt|daot|shanka|confus|unclear|samajh\s*nahi)\b/i.test(userText)
       const isPureNextCommand =
         isExplicitNextConceptIntent(userText) &&
@@ -2892,6 +2926,8 @@ CRITICAL DIRECTIVE:
         hasConfirmedUnderstandingRef.current = false
         studentHasActiveDoubtRef.current = true
         lastVerdictStatusRef.current = 'neutral'
+        isAwaitingStudentAnswerRef.current = false
+        setIsAwaitingStudentAnswer(false)
         const doubtVisualKey = `${transcriptId}:doubt_visual`
         if (!executedSceneDirectivesRef.current.has(doubtVisualKey)) {
           executedSceneDirectivesRef.current.add(doubtVisualKey)
@@ -4025,8 +4061,8 @@ CRITICAL DIRECTIVE:
 
     const isNextLegitGraph = isLegitimateGraphTopic(nextConceptTitle, resolvedSubject)
     const nextVisualCue = isNextLegitGraph
-      ? `search_and_show_image(query="<full detailed 10-25 word educational search query for ${nextConceptTitle} specifying exact components, apparatus, or anatomical structures>", title="${nextConceptTitle}", caption="Visual illustration") or plot_mathematical_graph(formula="...", title="${nextConceptTitle}") with worked derivations`
-      : `search_and_show_image(query="<full detailed 10-25 word educational search query for ${nextConceptTitle} specifying exact components, apparatus, or anatomical structures>", title="${nextConceptTitle}", caption="Visual illustration")`
+      ? `search_and_show_image(query="<concise 2-5 word academic diagram keywords for ${nextConceptTitle}>", title="${nextConceptTitle}", caption="Visual illustration") or plot_mathematical_graph(formula="...", title="${nextConceptTitle}") with worked derivations`
+      : `search_and_show_image(query="<concise 2-5 word academic diagram keywords for ${nextConceptTitle}>", title="${nextConceptTitle}", caption="Visual illustration")`
 
     const isNextMath = (resolvedSubject || '').toLowerCase().includes('math')
     // Notify Gemini Live with single concept micro-dossier and instructions
@@ -4037,9 +4073,9 @@ We are now teaching Concept ${nextIdx + 1} of ${keyConcepts.length}: "${nextConc
 The chalkboard is ready on Page ${nextIdx + 1} with the topic title written in chalk.
 
 PEDAGOGICAL GUIDANCE:
-1. FOCUS EXCLUSIVELY on "${nextConceptTitle}". Teach conversationally in crisp 2 to 3 sentence micro-turns using the simplest everyday words and relatable student analogies.
-2. WRITE AS YOU SPEAK (NEVER explain silently without writing/visualizing!): call write_chalkboard(action="draw_note", content="<core ${isNextMath ? 'concept or formula' : 'law or mechanism'}>", color="white") or plot_mathematical_graph / draw_shape / draw_flowchart / render_svg_diagram right alongside your voice.
-3. VISUAL FREEDOM (IMAGE-FIRST, VIDEO ON CONFUSION/REQUEST): Show clean educational visuals via search_and_show_image or plot_mathematical_graph first. Whenever the student asks doubts, struggles, or requests more visuals, also call search_and_show_video and render_svg_diagram freely!
+1. FOCUS EXCLUSIVELY on "${nextConceptTitle}". Teach with a relatable everyday real-life example first, picking the best method for this concept (Maths: intuition/counterexample -> proof/worked example -> faded practice; Physics/Physical Chem: Predict-Observe-Explain + Activity + Law/SI units + graph; Chemistry: Johnstone's Triangle macroscopic -> particle -> balanced equation; Biology: living analogy + diagram + cycle flowchart/comparison table).
+2. WRITE EVERY STEP ON THE BOARD: Never solve purely verbally! Use write_chalkboard (draw_note, draw_step, draw_numerical, draw_table, draw_flowchart) or plot_mathematical_graph / draw_shape alongside 2 to 3 crisp spoken sentences. Write complete topper-ready notes cleanly (Given -> Formula -> Substitution -> Intermediate Calculation -> Boxed Answer with units).
+3. VISUAL FREEDOM (IMAGE-FIRST, VIDEO ON CONFUSION/REQUEST): Show ${nextVisualCue} first. Whenever the student asks doubts, struggles, or requests more visuals, also call plan_teaching_move and search_and_show_video freely!
 4. ${isNextMath ? 'NEVER ask "did you understand the definition?" in Maths — ask "Did you follow that concept / method?"' : 'Check understanding after finishing your explanation.'} Pose ONE checkpoint question with write_chalkboard(action="draw_question", content="<question>") (and show Exercise X.Y • Q.N clearly for textbook problems).
 5. HARD STOP: Wait for the student's response before solving or moving forward.
 
@@ -4656,7 +4692,7 @@ MANDATORY INVARIANT:
 
       const isLegitGraph = isLegitimateGraphTopic(conceptName, resolvedSubject) || isLegitimateGraphTopic(vTitle, resolvedSubject)
       if (isLegitGraph && cv?.interactive_math_formula) {
-        return `    - Visual [${subLabel}]: Interactive Mathematical/Kinematic Graph (Requires Worked Math)\n      * Tool Call Cue: plot_mathematical_graph(formula="${cv.interactive_math_formula}", title="${vTitle}")\n      * Timing: ${timing}\n      * Focus: ${explain || why}\n      * Requirement: Accompany with worked chalkboard calculations (draw_step, draw_rough_work).`
+        return `    - Visual [${subLabel}]: Interactive Mathematical/Kinematic Graph (Requires Worked Math)\n      * Tool Call Cue: plot_mathematical_graph(formula="${cv.interactive_math_formula}", title="${vTitle}")\n      * Timing: ${timing}\n      * Focus: ${explain || why}\n      * Requirement: Accompany with worked chalkboard calculations (write_chalkboard with draw_step or draw_numerical).`
       }
 
       if (cv?.diagram_type === 'draw_flowchart') {
@@ -4823,8 +4859,8 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
 
     const isResumedLegitGraph = isLegitimateGraphTopic(currentConcept, resolvedSubject)
     const resumedVisualTool = isResumedLegitGraph
-      ? `search_and_show_image(query="<full detailed 10-25 word educational search query for ${currentConcept} specifying exact components, apparatus, or anatomical structures>", title="${currentConcept}", caption="Visual illustration") or plot_mathematical_graph(formula="...", title="${currentConcept}") with worked derivations`
-      : `search_and_show_image(query="<full detailed 10-25 word educational search query for ${currentConcept} specifying exact components, apparatus, or anatomical structures>", title="${currentConcept}", caption="Visual illustration")`
+      ? `search_and_show_image(query="<concise 2-5 word academic diagram keywords for ${currentConcept}>", title="${currentConcept}", caption="Visual illustration") or plot_mathematical_graph(formula="...", title="${currentConcept}") with worked derivations`
+      : `search_and_show_image(query="<concise 2-5 word academic diagram keywords for ${currentConcept}>", title="${currentConcept}", caption="Visual illustration")`
 
     const kickoffPrompt = selectedPyqQuestion
       ? `[SESSION START - BOARD EXAM PYQ PRACTICE]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). State that today we are tackling an authentic Board Exam Past Year Question on ${resolvedTitle}: "${selectedPyqQuestion}". Introduce the problem clearly in 2 to 3 crisp conversational sentences. YOU MUST CALL write_chalkboard(action="draw_question", content="Board PYQ: ${selectedPyqQuestion}", color="amber") RIGHT NOW IN THIS TURN! Then ask me what our given values or strategy should be in ${studentPreferredLanguage}. HARD STOP: Wait for my answer! (Stop speaking immediately if I speak or ask something).`
@@ -4835,8 +4871,8 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
       : isResumed && hasExistingContent
       ? `[SESSION START - RESUMING CONCEPT ${currentConceptIndex + 1}: "${currentConcept}"]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). State that we are resuming Concept ${currentConceptIndex + 1}: "${currentConcept}". Existing chalkboard notes and visuals are ALREADY visible on the board: [see CURRENT DIGITAL CHALKBOARD STATE above]. Acknowledge what is already on the board in 2 to 3 clear conversational sentences. DO NOT re-write or duplicate existing notes or diagrams. Continue directly with the NEXT pedagogical step (${isMath ? 'theorem, worked example, or board numerical' : 'formal law, worked example, or board numerical'}). Write on the board as you speak, then ask a checkpoint question. HARD STOP: Wait for my response! (Stop speaking immediately if I speak or ask something).`
       : isResumed
-      ? `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). State that we are resuming Concept ${currentConceptIndex + 1}: "${currentConcept}". Explain the intuition in 2 to 3 crisp, simple everyday sentences as you write ONE short intuitive note via write_chalkboard(action="draw_note", content="Intuition: <everyday hook>", color="botanical") AND ${resumedVisualTool} RIGHT NOW IN THIS TURN! Do NOT wait for the student to ask for a diagram. Then ask: "Did you follow this intuition?" HARD STOP: Wait for my response! (Stop speaking immediately if I speak or ask something).`
-      : `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). Introduce Concept 1: "${firstConcept}" with a simple, relatable everyday real-life hook. Speak in 2 to 3 crisp, warm sentences—teach like an approachable mentor (no textbook jargon). YOU MUST CALL write_chalkboard(action="draw_note", content="Intuition: <everyday hook>", color="botanical") AND search_and_show_image(query="<full detailed 10-25 word educational search query for ${firstConcept} specifying exact components, apparatus parts, anatomical structures, or system elements>", title="${firstConcept}", caption="Visual illustration")${isLegitimateGraphTopic(firstConcept, resolvedSubject) ? ` (or plot_mathematical_graph if quantitative)` : ''} RIGHT NOW IN THIS FIRST TURN! Image-First rule: show ONE clean image/graph first; do NOT call search_and_show_video yet unless the student asks for a video or gets confused later. Complete your explanation, then ask: "${isMath ? 'Did you follow this concept so far?' : 'Did you catch this intuition?'}" HARD STOP: Stop speaking and wait for my answer! (Stop speaking immediately if I speak or ask something).`
+      ? `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). State that we are resuming Concept ${currentConceptIndex + 1}: "${currentConcept}". Explain the real-world intuition in 2 to 3 crisp, simple everyday sentences as you write ONE short intuitive note via write_chalkboard(action="draw_note", content="Intuition: <everyday hook>", color="botanical") AND ${resumedVisualTool} RIGHT NOW IN THIS TURN! Do NOT wait for the student to ask for a diagram. Then ask: "Did you follow this intuition?" HARD STOP: Wait for my response! (Stop speaking immediately if I speak or ask something).`
+      : `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). Introduce Concept 1: "${firstConcept}" with a simple, relatable everyday real-life hook. Speak in 2 to 3 crisp, warm sentences—teach like an approachable mentor (no textbook jargon). YOU MUST CALL write_chalkboard(action="draw_note", content="Intuition: <everyday hook>", color="botanical") AND search_and_show_image(query="<concise 2-5 word academic diagram keywords for ${firstConcept}>", title="${firstConcept}", caption="Visual illustration")${isLegitimateGraphTopic(firstConcept, resolvedSubject) ? ` (or plot_mathematical_graph if quantitative)` : ''} RIGHT NOW IN THIS FIRST TURN! Image-First rule: show ONE clean image/graph first; do NOT call search_and_show_video yet unless the student asks for a video or gets confused later. Complete your explanation, then ask: "${isMath ? 'Did you follow this concept so far?' : 'Did you catch this intuition?'}" HARD STOP: Stop speaking and wait for my answer! (Stop speaking immediately if I speak or ask something).`
 
     const activeChapterNumber =
       activeCurriculum?.order_index ||
@@ -4886,7 +4922,7 @@ STUDENT: ${studentFirstName ? studentFirstName + ' | ' : ''}${resolvedClassLevel
 }
 ${boardContinuationNote}${
   selectedPyqQuestion
-    ? `\n========================================================================================\nCURRENT BOARD EXAM PYQ PRACTICE FOCUS:\n========================================================================================\nThe student is solving this authentic Board Exam question: "${selectedPyqQuestion}".\n1. Lay out problem on board: write_chalkboard(action="draw_question", content="Board PYQ: ${selectedPyqQuestion}", color="amber").\n2. Solve step-by-step with the student using the Trio Combo (Given -> Formula -> Substitution -> Scratchpad in [ROUGH_WORK] -> Boxed Answer).\n`
+    ? `\n========================================================================================\nCURRENT BOARD EXAM PYQ PRACTICE FOCUS:\n========================================================================================\nThe student is solving this authentic Board Exam question: "${selectedPyqQuestion}".\n1. Lay out problem on board: write_chalkboard(action="draw_question", content="Board PYQ: ${selectedPyqQuestion}", color="amber").\n2. Solve step-by-step with the student via write_chalkboard(draw_numerical) or write_chalkboard(draw_step): Given -> Formula -> Substitution -> Calculation -> Boxed Answer.\n`
     : ''
 }
 
@@ -4902,26 +4938,35 @@ TEXTBOOK SIDE VIEWER SYNCHRONIZATION:
 - When referencing a textbook figure, example, or exercise, direct the student to that exact page ("Look at Figure X on Page ${activeTargetPage} in your textbook").
 
 ========================================================================================
-HOW TO TEACH LIKE A REAL HUMAN MENTOR (Classes 9-12):
+HOW TO TEACH LIKE A REAL MASTER TEACHER (Classes 9-12, Maths & Science):
 ========================================================================================
-1. Short Conversational Turns (2-3 Sentences + Live Board Action):
-   - Speak warmly and plainly in ${studentPreferredLanguage}, like a caring senior mentor. Skip textbook monologues.
-   - Keep each turn to 2 or 3 crisp sentences while writing or plotting on the board. Never explain purely verbally without writing or visualizing.
+1. Real-Life Hook First & Short Conversational Micro-Turns (2-3 Sentences + Live Board Action):
+   - Always begin with an everyday real-world phenomenon students actually feel or see (cricket shots, bike braking, pressure cookers, torch circuits, rusting iron, kitchen vinegar + baking soda, mirror reflections, mobile data packs).
+   - Speak warmly and naturally in ${studentPreferredLanguage}, 2 or 3 crisp sentences per micro-turn while writing or plotting on the board. Never give long verbal monologues without board writing.
    - Start every new concept with write_chalkboard(action="draw_title", content="<Topic Title>", color="cream").
-2. Adaptive Problem Solving & Diagnostic Co-Pilot (plan_teaching_move):
-   - Whenever the student is confused, makes a mistake, raises a doubt, or works on an advanced Class 10-12 proof/numerical, call plan_teaching_move(questionOrTopic="...", studentMessage="...") to get a mathjs-verified teaching move (everyday analogy, tiny-number test, prerequisite bridge, or graph spec).
+2. Concept-Adaptive Teaching Freedom (Choose the Right Method for the Concept, Never Drift Off-Topic):
+   - You have pedagogical freedom to pick the strongest teaching method for each concept within the active Concept Dossier:
+     * Mathematics Theorems & Proofs: Everyday intuition or counterexample -> plot/sketch (plot_mathematical_graph or draw_shape) -> state Theorem verbatim -> write deductive Proof step-by-step -> solve Worked Example. NEVER recite dictionary definitions or ask "did you understand the definition?" in Maths; ask "Did you follow this concept / method?".
+     * Mathematics Numericals & Algorithms: Daily life analogy -> complete Worked Example (all steps) -> partial Faded Example -> pose chapter Exercise ${activeChapterNumber}.1 / Practice Problem via draw_question and wait silently.
+     * Science Physics & Physical Chemistry: Use Predict-Observe-Explain (POE). Ask what happens in a daily scenario -> show/explain Activity (Apparatus -> Observation -> Inference) -> state exact Law & SI units -> plot curves (v-t, s-t, V-I, P-V) -> solve numericals step-by-step with SI units.
+     * Science Chemistry Reactions & Trends: Use Johnstone's Triangle. Macroscopic observation (color, effervescence, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced equation with states (e.g. 2CO + O₂ → 2CO₂, CaCO₃ -> CaO + CO₂) -> comparison tables (draw_table) and stoichiometric numericals.
+     * Science Biology Systems & Comparisons: Start with a relatable living analogy -> show a clean labeled diagram (search_and_show_image) -> map biological cycles/pathways via draw_flowchart ("cycle: ...") or contrasts via draw_table -> finish with Assertion-Reason / Competency questions.
    - ${isMath
-     ? `Mathematics: Teach intuition, theorems, and solving methods dynamically. NEVER ask "did you understand the definition?" in Mathematics; ask "Did you follow this concept / method?". ACTIVE TEXTBOOK CHAPTER IS CHAPTER ${activeChapterNumber} ("${chapterName}"): ONLY reference Exercise ${activeChapterNumber}.1, ${activeChapterNumber}.2, etc. when matching chapter problems — NEVER invent Exercise numbers from other chapters (such as Exercise 2.1, 3.1, 7.1, 10.1)! For self-generated practice questions, label as "Practice Problem • Q.N".`
-     : `Science: Start with a daily real-life hook, explain the mechanism, state the exact law with SI units, and solve Chapter ${activeChapterNumber} board numericals step-by-step.`}
-   - Interactive Step-by-Step Writing (DO NOT DUMP ALL STEPS AT ONCE): Write 1 line/step per spoken micro-turn via write_chalkboard(draw_step) instead of dumping Given -> Formula -> Substitution -> Calculation -> Boxed Answer in one big blob! Always show intermediate square-root arithmetic (e.g. d = √[(4 - 1)² + (6 - 2)²] -> next turn = √[3² + 4²] = √[9 + 16] = √25 -> Boxed Answer: [ d = 5 units ]). Use Unicode math (x², x₁, x₂, y₁, y₂, θ, √, ×, ÷, ±) and NEVER output raw *, **, ^, or //. For 2D distance, always write d = √[(x₂ - x₁)² + (y₂ - y₁)²].
-3. Visuals (Image-First, Full Interactive Graphs & Confusion Escalation):
-   - Start each visual concept with 1 clean authentic image via search_and_show_image (or plot_mathematical_graph if quantitative). Do NOT launch search_and_show_video at initial startup.
-   - Use plot_mathematical_graph dynamically for coordinate geometry, circles, polygons, segments, vectors, curves, kinematics (v-t, s-t), Ohm's law (V-I), statistical bar graphs, pie charts (pies), line graphs (lineSeries), and shaded color fills (shadedRegions / fillColor). Use draw_shape for 2D/3D solids, draw_table for comparisons, and draw_flowchart for cycles or hierarchies.
-   - If the student asks a doubt or says they did not understand, simplify immediately with everyday student examples AND unlock search_and_show_video, extra diagrams, or interactive graphs until it clicks.
-4. Checkpoint Questions, Hard Stop & Doubt Lock:
-   - Write every question on the board via write_chalkboard(action="draw_question", content="Practice Problem • Q.1: <Question>" or "Exercise ${activeChapterNumber}.1 • Q.1: <Question>", color="amber"), then STOP speaking immediately and wait silently for the student's answer or explicit request to solve ("solve it"). NEVER call draw_step("Given: ..."), draw_numerical, or Verdict after posing a question before the student responds!
-   - Whenever the student speaks or raises a doubt, stop immediately, listen, and never call concept_completed or switch pages until their doubt is resolved.
-   - Advance ONLY after the student confirms understanding after checkpoint/exercises or asks for the next concept. Call conclude_and_open_quiz(summary="...") only after all capsule concepts are complete.
+     ? `Mathematics Chapter Rule: ACTIVE CHAPTER IS CHAPTER ${activeChapterNumber} ("${chapterName}"). ONLY reference Exercise ${activeChapterNumber}.1, ${activeChapterNumber}.2, etc. when matching textbook exercises; NEVER invent Exercise numbers from other chapters. Label self-generated problems "Practice Problem • Q.N".`
+     : `Science Chapter Rule: Ground Chapter ${activeChapterNumber} concepts in real phenomena, write balanced equations/laws with SI units verbatim, and solve in-text & back-exercise numericals completely.`}
+3. Mandatory Step-by-Step Board Notes & Worked Solutions (Zero Skipped Steps):
+   - Whenever solving ANY problem (Maths or Science), write complete, topper-ready structured notes onto the chalkboard using write_chalkboard(action="draw_numerical", ...) or sequential write_chalkboard(action="draw_step", ...).
+   - Every problem solution MUST show ALL steps cleanly with 1 or max 2 steps per line:
+     Given (with units) -> To Find / To Prove -> Formula / Law / Balanced Equation -> Substitution -> Intermediate Calculation (including full square-root steps, e.g. d = √[(4 - 1)² + (6 - 2)²] -> √[3² + 4²] -> √[9 + 16] -> √25 = 5 units) -> Boxed Answer (with SI units).
+   - Format math and chemistry cleanly in Unicode (x², x₁, x₂, y₁, y₂, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) and NEVER output raw *, **, ^, or //.
+4. Diagnostic Co-Pilot & Visual Escalation (Image-First, Graphs, Tables, Flowcharts, Video on Confusion):
+   - Whenever the student is confused, makes an error, raises a doubt, or studies multi-step Class 10-12 proofs/numericals, call plan_teaching_move(questionOrTopic="...", studentMessage="...").
+   - Start each visual concept with 1 clean authentic image via search_and_show_image (concise 2-5 word query) or plot_mathematical_graph. Do NOT launch search_and_show_video at startup.
+   - If the student expresses doubt or confusion, immediately simplify with an easier daily analogy and unlock search_and_show_video, draw_table, draw_flowchart, draw_shape, or plot_mathematical_graph until it clicks.
+5. Checkpoint Hard Stop & Doubt Lock (Strict Classroom Control):
+   - Write every student problem via write_chalkboard(action="draw_question", content="Practice Problem • Q.1: <Question>" or "Exercise ${activeChapterNumber}.1 • Q.1: <Question>", color="amber"), then STOP speaking immediately and wait silently. NEVER call draw_step, draw_numerical, or draw_answer_verdict before the student replies or says "solve it".
+   - If the student asks a doubt or asks for more time ("wait", "one minute"), honor it silently and stay on the current page. NEVER call concept_completed while a doubt is active.
+   - Advance ONLY after the student confirms understanding after checkpoint mastery or explicitly requests the next concept. Call conclude_and_open_quiz(summary="...") only when all capsule concepts are completed.
 
 ${verifiedAssetsDirectives ? `\n========================================================================================\n${verifiedAssetsDirectives}\n` : ''}
 
@@ -5122,31 +5167,39 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
 
           if (action === 'set_color' || action === 'chalk_color') {
             chalkboardRef.current.setChalkColor(color || stringContent)
+            return { status: 'ok' }
           }
           else if (action === 'draw_title' || action === 'title' || action === 'board_title') {
-            chalkboardRef.current.drawTitle(stringContent, color)
             handleNoteRecorded(`### ${stringContent}`)
+            return chalkboardRef.current.drawTitle(stringContent, color)
           }
           else if (action === 'draw_note' || action === 'note' || action === 'text' || action === 'draw_text' || action === 'board_note') {
-            chalkboardRef.current.drawNote(stringContent, color)
             handleNoteRecorded(`• ${stringContent}`)
+            return chalkboardRef.current.drawNote(stringContent, color)
           }
           else if (action === 'draw_step' || action === 'step' || action === 'board_step') {
             if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
               return { status: 'blocked_waiting_for_student', reason: 'STOP! Wait for the student to reply or ask you to solve before writing Given/Formula/solution steps.' }
             }
-            chalkboardRef.current.drawStep(stringContent, color)
             handleNoteRecorded(`- Step: ${stringContent}`)
+            return chalkboardRef.current.drawStep(stringContent, color)
           }
           else if (action === 'draw_highlight_box' || action === 'highlight_box' || action === 'highlight' || action === 'box') {
-            chalkboardRef.current.drawHighlightBox(stringContent, color)
             handleNoteRecorded(`**Core Formulation:** ${stringContent}`)
+            return chalkboardRef.current.drawHighlightBox(stringContent, color)
           }
           else if (action === 'highlight_text' || action === 'highlight_word' || action === 'highlight_sentence') {
             chalkboardRef.current.highlightText?.(stringContent, color)
+            return { status: 'ok' }
           }
-          else if (action === 'clear_notes') chalkboardRef.current.clearNotes()
-          else if (action === 'rewrite_notes') chalkboardRef.current.rewriteNotes(stringContent)
+          else if (action === 'clear_notes') {
+            chalkboardRef.current.clearNotes()
+            return { status: 'ok' }
+          }
+          else if (action === 'rewrite_notes') {
+            chalkboardRef.current.rewriteNotes(stringContent)
+            return { status: 'ok' }
+          }
           else if (action === 'draw_question' || action === 'question') {
             isAwaitingStudentAnswerRef.current = true
             setIsAwaitingStudentAnswer(true)
@@ -5157,11 +5210,11 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               cIdx,
               (askedOrSolvedExercisesPerConceptRef.current.get(cIdx) || 0) + 1
             )
-            chalkboardRef.current.drawQuestion(stringContent, color)
             handleNoteRecorded(`**Checkpoint Question:** ${stringContent}`)
+            return chalkboardRef.current.drawQuestion(stringContent, color)
           }
           else if (action === 'draw_student_answer' || action === 'student_answer') {
-            chalkboardRef.current.drawStudentAnswer?.(stringContent, undefined, color)
+            return chalkboardRef.current.drawStudentAnswer?.(stringContent, undefined, color) || { status: 'ok' }
           }
           else if (action === 'draw_answer_verdict' || action === 'answer_verdict' || action === 'verdict') {
             if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
@@ -5176,12 +5229,13 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               studentHasActiveDoubtRef.current = false
               doubtClearedAtMsgCountRef.current = transcriptsRef.current.length
             }
-            chalkboardRef.current.drawAnswerVerdict?.(stringContent, !isIncorrect, color)
+            const verdictRes = chalkboardRef.current.drawAnswerVerdict?.(stringContent, !isIncorrect, color)
             isAwaitingStudentAnswerRef.current = false
             setIsAwaitingStudentAnswer(false)
             setAwaitingStudentAnswer(false)
             isReviewingVerdictRef.current = true
             setIsReviewingVerdict(true)
+            return verdictRes || { status: 'ok' }
           }
           else if (action === 'draw_exam_question' || action === 'exam_question') {
             isAwaitingStudentAnswerRef.current = true
@@ -5193,7 +5247,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               cIdx,
               (askedOrSolvedExercisesPerConceptRef.current.get(cIdx) || 0) + 1
             )
-            chalkboardRef.current.drawExamQuestion?.(stringContent, undefined, undefined, color)
+            return chalkboardRef.current.drawExamQuestion?.(stringContent, undefined, undefined, color) || { status: 'ok' }
           }
           else if (
             action === 'draw_shape' || action === 'shape' ||
@@ -5203,11 +5257,17 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             action === 'draw_ellipse' || action === 'draw_line' ||
             action === 'draw_arrow'
           ) {
-            chalkboardRef.current.drawShape?.(content)
+            return chalkboardRef.current.drawShape?.(content) || { status: 'ok' }
           }
-          else if (action === 'draw_flowchart') chalkboardRef.current.drawFlowchart(content, color)
-          else if (action === 'draw_table' || action === 'table') chalkboardRef.current.drawTable?.(content)
-          else if (action === 'draw_geometry' || action === 'geometry') chalkboardRef.current.drawGeometry?.(content)
+          else if (action === 'draw_flowchart') {
+            return chalkboardRef.current.drawFlowchart(content, color)
+          }
+          else if (action === 'draw_table' || action === 'table') {
+            return chalkboardRef.current.drawTable?.(content) || { status: 'ok' }
+          }
+          else if (action === 'draw_geometry' || action === 'geometry') {
+            return chalkboardRef.current.drawGeometry?.(content) || { status: 'ok' }
+          }
           else if (action === 'draw_graph' || action === 'graph' || action === 'plot_mathematical_graph') {
             let formula: string | undefined = undefined
             let formulas: Array<string | GraphFormulaItem> | undefined = undefined
@@ -5420,9 +5480,10 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               } catch {}
             }
             if (typeof numericalData === 'object' && numericalData !== null) {
-              chalkboardRef.current.drawNumericalSolution?.(numericalData)
+              return chalkboardRef.current.drawNumericalSolution?.(numericalData) || { status: 'ok' }
             } else {
               chalkboardRef.current.handleAiDirective(`[NUMERICAL: ${numericalData}]`)
+              return { status: 'ok' }
             }
           }
           else if (action === 'draw_video' || action === 'video') {
@@ -5795,6 +5856,20 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
           return plan
         } catch (err: any) {
           return { result: 'fallback', error: err?.message || 'think_request_failed' }
+        }
+      },
+      (spokenText) => {
+        const cleanSpoken = (spokenText || '').trim()
+        if (!cleanSpoken || cleanSpoken.startsWith('[')) return
+        if (!/^[A-Da-d]$|[a-zA-Z0-9\u0900-\u097F]{2,}|\d/.test(cleanSpoken)) return
+        if (isNeedTimeIntent(cleanSpoken) && !isRepeatIntent(cleanSpoken) && !isDontUnderstandIntent(cleanSpoken)) {
+          hasUserRespondedSinceQuestionRef.current = false
+          isAwaitingStudentAnswerRef.current = true
+          return
+        }
+        hasUserRespondedSinceQuestionRef.current = true
+        if (isSolveItIntent(cleanSpoken) || isExplainStepByStepIntent(cleanSpoken) || isStudentQuestionOrDoubt(cleanSpoken)) {
+          isAwaitingStudentAnswerRef.current = false
         }
       }
     )

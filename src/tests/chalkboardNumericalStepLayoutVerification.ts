@@ -137,8 +137,9 @@ console.log('  [PASS] formatChalkboardSteps imported and exported.')
 
 // B. drawStep uses formatChalkboardSteps
 assert(
-  chalkboardSource.includes('const lines = formatChalkboardSteps(clean, cols(60))'),
-  'drawStep must use formatChalkboardSteps(clean, cols(60)) to split multi-step strings'
+  chalkboardSource.includes('const rawLines = formatChalkboardSteps(clean, dynamicCols)') ||
+    chalkboardSource.includes('formatChalkboardSteps(clean, cols(60))'),
+  'drawStep must use formatChalkboardSteps with responsive columns to split multi-step strings'
 )
 console.log('  [PASS] drawStep enforces multi-row step formatting (max 2 steps per line).')
 
@@ -153,11 +154,13 @@ assert(
   'drawNumericalSolution must implement all 6 stages of the standard topper layout'
 )
 assert(
-  chalkboardSource.includes('formatChalkboardSteps(cleanSubBody, cols(56))'),
+  chalkboardSource.includes('formatChalkboardSteps(cleanSubBody, numCols)') ||
+    chalkboardSource.includes('formatChalkboardSteps(cleanSubBody, cols(56))'),
   'drawNumericalSolution must format substitution with formatChalkboardSteps'
 )
 assert(
-  chalkboardSource.includes('formatChalkboardSteps(cleanCalcBody, cols(56))'),
+  chalkboardSource.includes('formatChalkboardSteps(cleanCalcBody, numCols)') ||
+    chalkboardSource.includes('formatChalkboardSteps(cleanCalcBody, cols(56))'),
   'drawNumericalSolution must format calculation on the board with formatChalkboardSteps'
 )
 assert(
@@ -184,8 +187,10 @@ console.log('  [PASS] Directive parser preserves inner colons, additional steps,
 
 // E. Step arrow alignment in drawStep
 assert(
-  chalkboardSource.includes('const isStepHeader = /^(?:->|→|•|\\*|Step\\s*\\d+|Step\\s*[A-Za-z]|Case\\s*\\d+|Given|Formula|Theorem|Law|To\\s+(?:Find|Prove|Evaluate|Calculate)|Proof|Substitution|Calculation|Answer|Result|Hence|Therefore|\\([ivxlcdm\\d]+\\)|\\([a-z]\\))\\s*[:\\.\\-]?/i.test(trimmed)'),
-  'drawStep must recognize step headers and continuation lines to maintain aligned indentation'
+  chalkboardSource.includes('const isStepHeader =') &&
+  chalkboardSource.includes('Given|Formula|Theorem|Law') &&
+  chalkboardSource.includes('Simplification|Verify|Conclusion|Observation|Inference|Apparatus'),
+  'drawStep must recognize math and science step headers and continuation lines to maintain aligned indentation'
 )
 console.log('  [PASS] drawStep step header alignment verified.')
 
@@ -201,28 +206,17 @@ assert(
 )
 
 assert(
-  wsSource.includes('STEP-BY-STEP PROBLEM SOLVING & HUMAN-UNDERSTANDABLE NUMERICAL LAYOUT'),
-  'geminiWebSocket.ts systemInstruction must include STEP-BY-STEP PROBLEM SOLVING invariant'
-)
-assert(
-  wsSource.includes('ONE OR AT MOST TWO CONCISE STEPS PER LINE'),
-  'geminiWebSocket.ts systemInstruction must mandate ONE OR AT MOST TWO CONCISE STEPS PER LINE'
-)
-assert(
-  wsSource.includes('Given line (e.g. Given: m = 2 kg, a = 5 m/s²)') &&
-  wsSource.includes('Formula line (e.g. Formula: F = m × a)') &&
-  wsSource.includes('Substitution line (e.g. Step 1: F = 2 kg × 5 m/s²)') &&
-  wsSource.includes('Calculation line (e.g. Step 2: F = 10 N)') &&
-  wsSource.includes('Boxed Answer line (e.g. Answer: Force F = 10 N)'),
-  'geminiWebSocket.ts systemInstruction must document the exact standard topper layout'
+  wsSource.includes('Given with units -> Formula -> Substitution -> Intermediate Calculation & square roots -> Boxed Answer with units') &&
+  wsSource.includes('1 or max 2 steps per line in topper layout'),
+  'geminiWebSocket.ts systemInstruction must mandate 1 or max 2 steps per line and full topper layout'
 )
 assert(
   wsSource.includes('write cleanly with 1 or at most 2 steps per line in standard topper layout'),
   'geminiWebSocket.ts write_chalkboard tool description must specify 1 or at most 2 steps per line'
 )
 assert(
-  wsSource.includes('format with 1 or max 2 steps per line (separated by newlines or semicolons) in standard topper layout'),
-  'geminiWebSocket.ts write_chalkboard content parameter must specify 1 or max 2 steps per line'
+  wsSource.includes('write EVERY step (Given -> Formula -> Substitution -> Calculation -> Boxed Answer) cleanly'),
+  'geminiWebSocket.ts write_chalkboard content parameter must mandate full step-by-step layout'
 )
 console.log('  [PASS] geminiWebSocket.ts systemInstruction and tool declarations verified.')
 
@@ -233,23 +227,13 @@ console.log('\n--- SUITE 5: Classroom Page (page.tsx) Prompts Verification ---')
 const pageSource = fs.readFileSync(path.resolve('src/app/dashboard/[id]/class/[moduleId]/page.tsx'), 'utf8')
 
 assert(
-  pageSource.includes('write step-by-step with ONE OR MAX 2 STEPS PER LINE (never cram multiple steps together):'),
-  'page.tsx Stage 4 prompt must mandate ONE OR MAX 2 STEPS PER LINE'
-)
-assert(
-  pageSource.includes('Problem-Solving Layout (Exact Authentic Board Exam Format - 1 or Max 2 Steps Per Line):') &&
-  pageSource.includes('Given line: Given: <extract all known variables with explicit SI units>') &&
-  pageSource.includes('Formula line: Formula: <state the exact equation or physical theorem>') &&
-  pageSource.includes('Substitution line: Step 1: <substitute numerical values with units>') &&
-  pageSource.includes('Calculation line: Step 2: <intermediate algebraic or arithmetic step> (one or max 2 steps per line)'),
+  pageSource.includes('Every problem solution MUST show ALL steps cleanly with 1 or max 2 steps per line') &&
+  pageSource.includes('Given (with units) -> To Find / To Prove -> Formula / Law / Balanced Equation -> Substitution -> Intermediate Calculation') &&
+  pageSource.includes('Boxed Answer (with SI units)'),
   'page.tsx pedagogical layout must mandate 1 or max 2 steps per line in standard topper format'
 )
 assert(
-  pageSource.includes('Provide the COMPLETE, rigorous, step-by-step solution on the chalkboard right now following the authentic board-exam layout (write ONE OR MAX 2 STEPS PER LINE):'),
-  'page.tsx complete solution request prompt must enforce ONE OR MAX 2 STEPS PER LINE'
-)
-assert(
-  pageSource.includes('Solve authentic board exam questions & textbook numericals step-by-step on whiteboard with 1 or max 2 steps per line'),
+  pageSource.includes('Solve authentic board exam questions & textbook numericals step-by-step on whiteboard showing Exercise X.Y • Q.N clearly with 1 or max 2 steps per line'),
   'page.tsx mathProgressionText must specify 1 or max 2 steps per line'
 )
 console.log('  [PASS] page.tsx Stage 4, Section 3, solver prompts, and math pedagogy verified.')

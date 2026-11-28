@@ -37,9 +37,87 @@ export function toSubscript(str: string): string {
  * Strips raw markdown asterisks, converts ^ exponents to Unicode powers, cleans up division/multiplication,
  * renders vectors with combining arrows, and translates LaTeX Greek symbols into clean Unicode glyphs.
  */
+function replaceBalancedLatexCommand(
+  input: string,
+  command: string,
+  formatter: (inner: string) => string
+): string {
+  let out = input
+  let safety = 0
+  while (safety++ < 25) {
+    const idx = out.search(new RegExp(`${command.replace(/\\/g, '\\\\')}\\s*\\{`, 'i'))
+    if (idx === -1) break
+    const braceStart = out.indexOf('{', idx)
+    if (braceStart === -1) break
+    let depth = 0
+    let braceEnd = -1
+    for (let i = braceStart; i < out.length; i++) {
+      if (out[i] === '{') depth++
+      else if (out[i] === '}') {
+        depth--
+        if (depth === 0) {
+          braceEnd = i
+          break
+        }
+      }
+    }
+    if (braceEnd === -1) break
+    const inner = out.slice(braceStart + 1, braceEnd)
+    const replacement = formatter(inner)
+    out = out.slice(0, idx) + replacement + out.slice(braceEnd + 1)
+  }
+  return out
+}
+
+function replaceBalancedLatexFrac(input: string): string {
+  let out = input
+  let safety = 0
+  while (safety++ < 25) {
+    const idx = out.search(/\\(?:d|t)?frac\s*\{/i)
+    if (idx === -1) break
+    const numStart = out.indexOf('{', idx)
+    if (numStart === -1) break
+    let depth = 0
+    let numEnd = -1
+    for (let i = numStart; i < out.length; i++) {
+      if (out[i] === '{') depth++
+      else if (out[i] === '}') {
+        depth--
+        if (depth === 0) {
+          numEnd = i
+          break
+        }
+      }
+    }
+    if (numEnd === -1) break
+    let restIdx = numEnd + 1
+    while (restIdx < out.length && /\s/.test(out[restIdx])) restIdx++
+    if (out[restIdx] !== '{') break
+    const denStart = restIdx
+    depth = 0
+    let denEnd = -1
+    for (let i = denStart; i < out.length; i++) {
+      if (out[i] === '{') depth++
+      else if (out[i] === '}') {
+        depth--
+        if (depth === 0) {
+          denEnd = i
+          break
+        }
+      }
+    }
+    if (denEnd === -1) break
+    const num = out.slice(numStart + 1, numEnd)
+    const den = out.slice(denStart + 1, denEnd)
+    out = out.slice(0, idx) + `(${num})/(${den})` + out.slice(denEnd + 1)
+  }
+  return out
+}
+
 export function cleanChalkboardTypography(text: string): string {
   if (!text || typeof text !== 'string') return text || ''
-  let out = text
+  // Normalize to NFC and strip zero-width characters so NFD mojibake (e.g. A\u0303[) heals reliably
+  let out = text.normalize('NFC').replace(/[\u200B-\u200D\uFEFF]/g, '')
 
   // 1. Preserve URLs so their slashes, underscores, and characters are never altered
   const urls: string[] = []
@@ -48,11 +126,19 @@ export function cleanChalkboardTypography(text: string): string {
     return `###URLHOLDER${urls.length - 1}###`
   })
 
-  // 2. Remove markdown code backticks & heal mojibake square-root glyphs (Ã( -> √()
+  // 2. Remove markdown code backticks, collapse double-escaped LaTeX backslashes, and heal mojibake square-root glyphs
   out = out.replace(/`([^`]+)`/g, '$1')
-  out = out.replace(/\u00C3\s*(?=[\(\[])/g, '√')
+  out = out.replace(/\\\\(?=[A-Za-z])/g, '\\')
+  out = out.replace(/âˆ›/g, '∛').replace(/âˆš/g, '√')
+  out = out.replace(/\u00C3\s*(?=[\(\[\{\dA-Za-z√])/g, '√')
 
-  // 3. LaTeX Greek and mathematical replacements
+  // 3. Balanced-brace LaTeX nth-root, square-root, and fraction conversions (handles nested ^{2} cleanly)
+  out = out.replace(/\\sqrt\s*\[\s*3\s*\]\s*\{/gi, '\\cbrt{')
+  out = replaceBalancedLatexCommand(out, '\\cbrt', (inner) => `∛(${inner})`)
+  out = replaceBalancedLatexCommand(out, '\\sqrt', (inner) => `√(${inner})`)
+  out = replaceBalancedLatexFrac(out)
+
+  // 4. LaTeX Greek and mathematical replacements
   const latexReplacements: [RegExp, string][] = [
     [/\\theta/gi, 'θ'],
     [/\\alpha/gi, 'α'],
@@ -98,53 +184,120 @@ export function cleanChalkboardTypography(text: string): string {
     [/\\times/gi, '×'],
     [/\\cdot/gi, '·'],
     [/\\div/gi, '÷'],
+    [/\\rightleftharpoons|\\leftrightharpoons/gi, '⇌'],
+    [/\\rightarrow|\\to(?![a-zA-Z])/gi, '→'],
+    [/\\Rightarrow/gi, '⇒'],
     [/\\hat\{i\}|\\hat\s+i/gi, 'î'],
     [/\\hat\{j\}|\\hat\s+j/gi, 'ĵ'],
     [/\\hat\{k\}|\\hat\s+k/gi, 'k̂'],
     [/\\vec\{([A-Za-z])\}/g, '$1\u20D7'],
     [/\\vec\s+([A-Za-z])/g, '$1\u20D7'],
-    [/\\sqrt\{([^}]+)\}/g, '√($1)'],
     [/\\sqrt\s*([0-9a-zA-Z]+)/g, '√$1'],
-    [/sqrt\(([^)]+)\)/gi, '√($1)'],
-    [/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)'],
+    [/\bsqrt\s*\(/gi, '√('],
+    [/\\left\s*([\(\[\|])/g, '$1'],
+    [/\\right\s*([\)\]\|])/g, '$1'],
   ]
 
   for (const [regex, rep] of latexReplacements) {
     out = out.replace(regex, rep)
   }
 
-  // 4. Bullet lists at the start of a line or paragraph: * Item -> • Item
+  // 5. Bullet lists at the start of a line or paragraph: * Item -> • Item
   out = out.replace(/(^|\n)\s*\*\s+/g, '$1• ')
 
-  // 5. Degree syntax: ^o, ^\circ, ^deg -> °
+  // 6. Degree syntax: ^o, ^\circ, ^deg -> °
   out = out.replace(/\^(?:o|deg|\circ)/gi, '°')
 
-  // 6. Exponent / Power conversions:
-  // Parenthesized exponents: ^( -11 ) or ^(2)
+  // 7. Exponent / Power conversions (braced ^{...}, parenthesized ^(...), and bare ^n):
+  out = out.replace(/\^\{([\+\-]?[0-9a-zA-Z\+\-\*\/]+)\}/g, (_match, p1) => toSuperscript(p1))
   out = out.replace(/\^\(([\+\-]?[0-9a-zA-Z\+\-\*\/]+)\)/g, (_match, p1) => toSuperscript(p1))
-
-  // Signed/unsigned numeric or variable exponents: ^2, ^-11, ^3, ^n, ^-1, ^-2
   out = out.replace(/\^([\+\-]?[0-9]+|[a-zA-Z])(?=[^0-9a-zA-Z]|$)/g, (_match, p1) => toSuperscript(p1))
 
-  // 7. Subscript conversions:
-  // e.g. v_0, m_1, m_2, r_1, F_{net}, a_c, lambda_0
+  // 8. Subscript conversions (explicit _{...}, variable_idx, physics/math variables, and safe chemical formulas):
   out = out.replace(/_\{([0-9a-zA-Z\+\-]+)\}/g, (_match, p1) => toSubscript(p1))
   out = out.replace(/(?<=[a-zA-Z\u20D7α-ωΑ-Ω])_([0-9a-zA-Z]{1,3})(?=[^0-9a-zA-Z]|$)/g, (_match, p1) => {
     return toSubscript(p1)
   })
-  // Common coordinate and kinematic indices without underscore: x1, x2, y1, y2, z1, z2, v0, t1, t2
-  out = out.replace(/\b([xyzvtr])([0-9])\b/gi, (_match, varName, digit) => {
-    return `${varName}${toSubscript(digit)}`
-  })
+  // Coordinate and kinematic/physics indices without underscore: x1, y1, z1, v0, t1, r1 (case-insensitive)
+  // plus m1, u1, a1, q1, k1, n1 (lowercase) and F1, R1, I1, V1, P1, T1 (uppercase, never touching Q1/B1/etc.)
+  out = out.replace(/\b([xyzvtr])([0-9])\b/gi, (_match, varName, digit) => `${varName}${toSubscript(digit)}`)
+  out = out.replace(/\b([muaqknFRIVPT])([0-9])\b/g, (_match, varName, digit) => `${varName}${toSubscript(digit)}`)
 
-  // 8. Double slashes: // -> ÷ (with clean spacing)
+  // Safe chemical formula subscripting (preserves stoichiometric coefficients like 2CO, 2H2O -> 2H₂O)
+  const chemFormulaMap: Array<[RegExp, string | ((m: string, coeff: string, mol: string) => string)]> = [
+    [/\b(H2SO4)\b/g, 'H₂SO₄'],
+    [/\b(H2SO3)\b/g, 'H₂SO₃'],
+    [/\b(HNO3)\b/g, 'HNO₃'],
+    [/\b(H2CO3)\b/g, 'H₂CO₃'],
+    [/\b(H3PO4)\b/g, 'H₃PO₄'],
+    [/\b(H2O2)\b/g, 'H₂O₂'],
+    [/\b(H2O)\b/g, 'H₂O'],
+    [/\b(CO2)\b/g, 'CO₂'],
+    [/\b(SO2)\b/g, 'SO₂'],
+    [/\b(SO3)\b/g, 'SO₃'],
+    [/\b(NO2)\b/g, 'NO₂'],
+    [/\b(N2O)\b/g, 'N₂O'],
+    [/\b(NH3)\b/g, 'NH₃'],
+    [/\b(NH4)\b/g, 'NH₄'],
+    [/\b(CH4)\b/g, 'CH₄'],
+    [/\b(C2H6)\b/g, 'C₂H₆'],
+    [/\b(C2H4)\b/g, 'C₂H₄'],
+    [/\b(C2H2)\b/g, 'C₂H₂'],
+    [/\b(C3H8)\b/g, 'C₃H₈'],
+    [/\b(C6H6)\b/g, 'C₆H₆'],
+    [/\b(C6H12O6)\b/g, 'C₆H₁₂O₆'],
+    [/\b(C12H22O11)\b/g, 'C₁₂H₂₂O₁₁'],
+    [/\b(CaCO3)\b/g, 'CaCO₃'],
+    [/\b(Na2CO3)\b/g, 'Na₂CO₃'],
+    [/\b(NaHCO3)\b/g, 'NaHCO₃'],
+    [/\b(Ca\(OH\)2)\b/g, 'Ca(OH)₂'],
+    [/\b(Mg\(OH\)2)\b/g, 'Mg(OH)₂'],
+    [/\b(Al\(OH\)3)\b/g, 'Al(OH)₃'],
+    [/\b(Fe\(OH\)3)\b/g, 'Fe(OH)₃'],
+    [/\b(Pb\(NO3\)2)\b/g, 'Pb(NO₃)₂'],
+    [/\b(Ca\(NO3\)2)\b/g, 'Ca(NO₃)₂'],
+    [/\b(AgNO3)\b/g, 'AgNO₃'],
+    [/\b(CuSO4)\b/g, 'CuSO₄'],
+    [/\b(FeSO4)\b/g, 'FeSO₄'],
+    [/\b(ZnSO4)\b/g, 'ZnSO₄'],
+    [/\b(BaSO4)\b/g, 'BaSO₄'],
+    [/\b(Na2SO4)\b/g, 'Na₂SO₄'],
+    [/\b(Al2\(SO4\)3)\b/g, 'Al₂(SO₄)₃'],
+    [/\b(Al2O3)\b/g, 'Al₂O₃'],
+    [/\b(Fe2O3)\b/g, 'Fe₂O₃'],
+    [/\b(Fe3O4)\b/g, 'Fe₃O₄'],
+    [/\b(MnO2)\b/g, 'MnO₂'],
+    [/\b(SiO2)\b/g, 'SiO₂'],
+    [/\b(P4O10)\b/g, 'P₄O₁₀'],
+    [/\b(P2O5)\b/g, 'P₂O₅'],
+    [/\b(KMnO4)\b/g, 'KMnO₄'],
+    [/\b(K2Cr2O7)\b/g, 'K₂Cr₂O₇'],
+    [/\b(KClO3)\b/g, 'KClO₃'],
+    [/\b(CaCl2)\b/g, 'CaCl₂'],
+    [/\b(MgCl2)\b/g, 'MgCl₂'],
+    [/\b(BaCl2)\b/g, 'BaCl₂'],
+    [/\b(AlCl3)\b/g, 'AlCl₃'],
+    [/\b(FeCl3)\b/g, 'FeCl₃'],
+    [/\b(NH4Cl)\b/g, 'NH₄Cl'],
+    [/\b(Cu2O)\b/g, 'Cu₂O'],
+    [/\b(Ag2S)\b/g, 'Ag₂S'],
+    [/\b(\d*)(O2|N2|H2|Cl2|Br2|I2|F2|O3|CO2|H2O|H2SO4|HNO3|NH3|CH4|SO2|NO2)\b/g, (_m: string, coeff: string, mol: string) => {
+      const subMol = mol.replace(/\d+/g, (d: string) => toSubscript(d))
+      return `${coeff}${subMol}`
+    }],
+  ]
+  for (const [chemRx, chemRep] of chemFormulaMap) {
+    out = out.replace(chemRx, chemRep as any)
+  }
+
+  // 9. Double slashes: // -> ÷ (with clean spacing)
   out = out.replace(/\s*\/\/\s*/g, ' ÷ ')
 
-  // 9. Markdown Bold / Italic removal: ***bold italic*** -> bold italic, **bold** -> bold, *italic* -> italic
+  // 10. Markdown Bold / Italic removal: ***bold italic*** -> bold italic, **bold** -> bold, *italic* -> italic
   out = out.replace(/\*\*\*([^*]+)\*\*\*/g, '$1')
   out = out.replace(/\*\*([^*]+)\*\*/g, '$1')
 
-  // 10. Asterisks / Multiplications:
+  // 11. Asterisks / Multiplications:
   // Number * Number -> Number × Number (e.g. 5 * 10 -> 5 × 10, 6.67 * 10⁻¹¹ -> 6.67 × 10⁻¹¹)
   out = out.replace(/([0-9\.\)\]])\s*\*\s*([0-9\(\[\+\-])/g, '$1 × $2')
   // Variable * Variable -> Variable · Variable (e.g. m * a -> m · a, u * t -> u · t)
@@ -159,7 +312,7 @@ export function cleanChalkboardTypography(text: string): string {
   // Guarantee zero stray raw asterisks on chalkboard
   out = out.replace(/\*/g, '·')
 
-  // 11. Common math symbols & comparisons:
+  // 12. Common math symbols & comparisons:
   out = out.replace(/(?<=[a-zA-Z0-9\s])\|\|(?=[a-zA-Z0-9\s])/g, ' ∥ ')
   out = out.replace(/<=\s*/g, '≤ ')
   out = out.replace(/>=\s*/g, '≥ ')
@@ -174,7 +327,7 @@ export function cleanChalkboardTypography(text: string): string {
   out = out.replace(/^(\s*[→\->]\s*)?Model\s*$/gim, '$1Worked Example:')
   out = out.replace(/^(\s*[→\->]\s*)?Model\s*[:\-]\s*/gim, '$1Worked Example: ')
 
-  // 12. Standalone common fractions: (1/2) -> ½, 1/2 -> ½, 1/4 -> ¼, 3/4 -> ¾, 1/3 -> ⅓, 2/3 -> ⅔
+  // 13. Standalone common fractions: (1/2) -> ½, 1/2 -> ½, 1/4 -> ¼, 3/4 -> ¾, 1/3 -> ⅓, 2/3 -> ⅔
   out = out.replace(/(^|[\s\(\+\-\=])1\/2(?=[\s\)\+\-\*·×]|$)/g, '$1½')
   out = out.replace(/(^|[\s\(\+\-\=])1\/4(?=[\s\)\+\-\*·×]|$)/g, '$1¼')
   out = out.replace(/(^|[\s\(\+\-\=])3\/4(?=[\s\)\+\-\*·×]|$)/g, '$1¾')
@@ -185,7 +338,7 @@ export function cleanChalkboardTypography(text: string): string {
   out = out.replace(/\^([0-9a-zA-Z]+)/g, (_match, p1) => toSuperscript(p1))
   out = out.replace(/\^/g, '')
 
-  // 13. Restore URLs
+  // 14. Restore URLs
   urls.forEach((url, i) => {
     out = out.split(`###URLHOLDER${i}###`).join(url)
   })
@@ -194,10 +347,10 @@ export function cleanChalkboardTypography(text: string): string {
 }
 
 /**
- * Returns true if text contains mathematical symbols/roots/scripts where crisp
- * sans-serif typography guarantees faithful glyph rendering (e.g. √, ∫, θ, x₂).
+ * Returns true if text contains mathematical or scientific symbols/roots/scripts where crisp
+ * sans-serif typography guarantees faithful glyph rendering (e.g. √, ∫, θ, x₂, H₂O, ⇌).
  */
 export function hasMathUnicode(text: string): boolean {
   if (!text) return false
-  return /[√∛∜∫∬∮∑∏∂∇θΔλπΩαβγστφω±×÷·≤≥≠≈→⇒↔⇌⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]/.test(text)
+  return /[√∛∜∫∬∮∑∏∂∇θΔλπΩαβγστφω±×÷·≤≥≠≈→⇒↔⇌∠⊥∥∞∝∓°½¼¾⅓⅔⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]/.test(text)
 }
