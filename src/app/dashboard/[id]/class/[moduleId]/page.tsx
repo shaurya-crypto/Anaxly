@@ -24,7 +24,19 @@ const WhiteboardWorkspace = dynamicImport(
 import { VisualizationSceneType } from '@/components/whiteboard/scenes/sceneTypes'
 import { resolveSceneType, parseSceneParams } from '@/components/whiteboard/scenes/sceneRegistry'
 import { getLanguageVoiceConfig } from '@/lib/voiceAndLanguageConfig'
-import { isLegitimateGraphTopic, isValidGraphPayload, GraphFormulaItem, GraphSegmentItem, GraphPointItem } from '@/lib/graphGating'
+import {
+  isLegitimateGraphTopic,
+  isValidGraphPayload,
+  buildGraphPayloadFromMafsConfig,
+  GraphFormulaItem,
+  GraphSegmentItem,
+  GraphPointItem,
+} from '@/lib/graphGating'
+import {
+  extractBracketDirectives,
+  parseNumericalSolutionPayload,
+  stripSpeechControlArtifacts,
+} from '@/components/whiteboard/chalkboardTypography'
 import { saveSessionState, loadSessionState, clearSessionState, pruneExpiredSessions } from '@/lib/sessionStateManager'
 import { isSchemaError } from '@/lib/utils'
 import type { MafsGraphCanvasProps } from '@/components/whiteboard/MafsGraphCanvas'
@@ -997,12 +1009,13 @@ function buildSingleConceptMicroDossier(
   const diagramTitle = matchedCv?.diagram_title || matchedCv?.concept_title || conceptName
   const whatSpec = matchedCv?.what_to_make || whatToMake || `Publication-grade scientific vector diagram illustrating ${conceptName} with precise components, axes, vectors, callout pointer dots, and SI unit annotations`
 
-  const { image_search_query: fullImgQuery, video_search_query: fullVidQuery } = buildDetailedEducationalQueries(
+  const { image_search_query: rawImgQuery, video_search_query: fullVidQuery } = buildDetailedEducationalQueries(
     conceptName,
     chapterName || activeModule?.title || '',
     matchedCv,
     resolvedSubject
   )
+  const fullImgQuery = extractConciseSearchKeyword(rawImgQuery) || rawImgQuery
 
   let visualDirective = ''
   if (isGraph && matchedCv?.interactive_math_formula) {
@@ -1696,6 +1709,7 @@ CRITICAL DIRECTIVE:
       hasConfirmedUnderstandingRef.current = false
       isAwaitingStudentAnswerRef.current = true
       setIsAwaitingStudentAnswer(true)
+      setAwaitingStudentAnswer(true)
       isReviewingVerdictRef.current = false
       setIsReviewingVerdict(false)
 
@@ -1958,6 +1972,7 @@ CRITICAL DIRECTIVE:
       hasConfirmedUnderstandingRef.current = false
       isAwaitingStudentAnswerRef.current = true
       setIsAwaitingStudentAnswer(true)
+      setAwaitingStudentAnswer(true)
       isReviewingVerdictRef.current = false
       setIsReviewingVerdict(false)
 
@@ -2100,7 +2115,7 @@ CRITICAL DIRECTIVE:
       : []
     const keyConceptsList = parseKeyConcepts(activeModule.key_concepts)
 
-    const moduleStorageKey = `prefetched_imgs_${activeModule.id}`
+    const moduleStorageKey = `prefetched_imgs_v2_${activeModule.id}`
     let localCached: Record<number, any> = {}
     if (typeof window !== 'undefined') {
       try {
@@ -2109,7 +2124,7 @@ CRITICAL DIRECTIVE:
       } catch {}
     }
 
-    // Filter out any stale, low-quality slide decks or blog URLs that were previously cached in localStorage
+    // Filter out any stale, low-quality slide decks, homework mills, or watermarked stock URLs
     Object.keys(localCached).forEach((k) => {
       const item = localCached[Number(k)]
       if (
@@ -2118,6 +2133,12 @@ CRITICAL DIRECTIVE:
           item.url.includes('slideshare') ||
           item.url.includes('slideplayer') ||
           item.url.includes('factmyth') ||
+          item.url.includes('chegg') ||
+          item.url.includes('brainly') ||
+          item.url.includes('coursehero') ||
+          item.url.includes('studocu') ||
+          item.url.includes('vecteezy') ||
+          item.url.includes('pngtree') ||
           item.url.includes('Alpha'))
       ) {
         delete localCached[Number(k)]
@@ -2140,12 +2161,22 @@ CRITICAL DIRECTIVE:
           setVerifiedAssetsDirectives(data.aiDirectives)
         }
         if (data.success && Array.isArray(data.verifiedImages)) {
-          data.verifiedImages.forEach((vImg: any, idx: number) => {
+          data.verifiedImages.forEach((vImg: any, vIdx: number) => {
             if (vImg.url && vImg.verified) {
-              localCached[idx] = {
-                url: vImg.url,
-                title: vImg.title || keyConceptsList[idx] || 'Diagram',
-                caption: vImg.description || '',
+              // Match verified image to its true concept index instead of assuming 1:1 raw array index
+              let targetIdx = keyConceptsList.findIndex((c) => {
+                const cv = findMatchingConceptVisual([vImg], c, keyConceptsList, -1)
+                return Boolean(cv)
+              })
+              if (targetIdx === -1 && vIdx < keyConceptsList.length) {
+                targetIdx = vIdx
+              }
+              if (targetIdx >= 0) {
+                localCached[targetIdx] = {
+                  url: vImg.url,
+                  title: vImg.title || keyConceptsList[targetIdx] || 'Diagram',
+                  caption: vImg.description || '',
+                }
               }
             }
           })
@@ -2163,7 +2194,7 @@ CRITICAL DIRECTIVE:
     const prefetchPromises = keyConceptsList.map(async (concept, idx) => {
       if (localCached[idx]?.url) return
 
-      const cv = conceptVisuals[idx] || {}
+      const cv = findMatchingConceptVisual(conceptVisuals, concept, keyConceptsList, idx) || {}
       const rawSearchQuery = cv.image_search_query || cv.image_query || cv.diagram_title || concept
       const searchQuery = extractConciseSearchKeyword(rawSearchQuery) || rawSearchQuery
       if (!searchQuery) return
@@ -2492,8 +2523,9 @@ CRITICAL DIRECTIVE:
               moduleIndex: typeof mod.order_index === 'number' ? mod.order_index - 1 : 0,
               totalModules: 6,
               totalPages: resolvedBook.totalPages,
+              allowApproximatePage: false,
             })
-            setBookCurrentPage(initialPage)
+            setBookCurrentPage(initialPage || 1)
           }
 
           // Load or generate structured visual lesson plan
@@ -2545,8 +2577,9 @@ CRITICAL DIRECTIVE:
                 moduleIndex: typeof mod.order_index === 'number' ? mod.order_index - 1 : 0,
                 totalModules: sibs.length,
                 totalPages: resolvedBook.totalPages,
+                allowApproximatePage: false,
               })
-              setBookCurrentPage(pageWithSibs)
+              if (pageWithSibs) setBookCurrentPage(pageWithSibs)
             }
           }
 
@@ -2776,31 +2809,37 @@ CRITICAL DIRECTIVE:
       // Directives execution tracking to prevent repeated triggers during text streaming
       const transcriptId = latest.id || 'turn'
 
-      // Check for [SCENE: <sceneType> | <parameters>]
-      const sceneMatches = Array.from(latest.text.matchAll(/\[SCENE:\s*([a-zA-Z0-9_\-]+)(?:\s*\|\s*([^\]]+))?\]/gi))
-      for (const sm of sceneMatches) {
-        const tag = sm[0]
-        const key = `${transcriptId}:${tag}`
-        if (!executedSceneDirectivesRef.current.has(key)) {
+      // Check for [SCENE: <sceneType> | <parameters>], [UPDATE_SCENE: ...], [QUESTION...], [VERDICT...] via balanced scanner
+      const balancedDirs = extractBracketDirectives(latest.text)
+      for (const dir of balancedDirs) {
+        const key = `${transcriptId}:${dir.tagType}:${dir.payload}`
+        if (executedSceneDirectivesRef.current.has(key)) continue
+        if (dir.tagType === 'SCENE') {
           executedSceneDirectivesRef.current.add(key)
-          const rawType = sm[1].trim()
+          const pipeIdx = dir.payload.indexOf('|')
+          const rawType = (pipeIdx !== -1 ? dir.payload.slice(0, pipeIdx) : dir.payload).trim()
+          const rawParams = pipeIdx !== -1 ? dir.payload.slice(pipeIdx + 1).trim() : ''
           const resolvedType = resolveSceneType(rawType)
-          const rawParams = sm[2] || ''
           const parsedParams = parseSceneParams(rawParams)
           setActiveSceneType(resolvedType)
           setActiveSceneParams(parsedParams)
-        }
-      }
-
-      // Check for [UPDATE_SCENE: <parameters>] to dynamically alter values/shapes in active 3D scene
-      const updateMatches = Array.from(latest.text.matchAll(/\[UPDATE_SCENE:\s*([^\]]+)\]/gi))
-      for (const um of updateMatches) {
-        const tag = um[0]
-        const key = `${transcriptId}:${tag}`
-        if (!executedSceneDirectivesRef.current.has(key)) {
+        } else if (dir.tagType === 'UPDATE_SCENE') {
           executedSceneDirectivesRef.current.add(key)
-          const updateParams = parseSceneParams(um[1])
+          const updateParams = parseSceneParams(dir.payload)
           setActiveSceneParams((prev) => ({ ...prev, ...updateParams }))
+        } else if (dir.tagType === 'QUESTION' || dir.tagType === 'CHECKPOINT_QUESTION' || dir.tagType === 'BOARD_QUESTION') {
+          executedSceneDirectivesRef.current.add(key)
+          isAwaitingStudentAnswerRef.current = true
+          setIsAwaitingStudentAnswer(true)
+          hasUserRespondedSinceQuestionRef.current = false
+          setAwaitingStudentAnswer(true)
+        } else if (dir.tagType === 'VERDICT' || dir.tagType === 'ANSWER_VERDICT' || dir.tagType === 'CORRECTION') {
+          executedSceneDirectivesRef.current.add(key)
+          isAwaitingStudentAnswerRef.current = false
+          setIsAwaitingStudentAnswer(false)
+          setAwaitingStudentAnswer(false)
+          isReviewingVerdictRef.current = true
+          setIsReviewingVerdict(true)
         }
       }
 
@@ -2823,9 +2862,8 @@ CRITICAL DIRECTIVE:
         }
       }
 
-      // Check for question directives that require student response (sets awaiting answer guard)
-      const questionRegex = /\[(?:QUESTION|CHECKPOINT_QUESTION|BOARD_QUESTION)(?::\s*([^\]]*))?\]|write_chalkboard\s*\(\s*(?:action\s*=\s*)?["']?(?:draw_question|question)["']?/gi
-      const questionMatches = Array.from(latest.text.matchAll(questionRegex))
+      // Check for tool-call style question / verdict mentions in transcript
+      const questionMatches = Array.from(latest.text.matchAll(/write_chalkboard\s*\(\s*(?:action\s*=\s*)?["']?(?:draw_question|question)["']?/gi))
       for (const qm of questionMatches) {
         const tag = qm[0]
         const key = `${transcriptId}:${tag}`
@@ -2838,9 +2876,7 @@ CRITICAL DIRECTIVE:
         }
       }
 
-      // Check for answer verdict directives that resolve question & enter verdict review state
-      const verdictRegex = /\[(?:VERDICT|ANSWER_VERDICT|CORRECTION)(?::\s*([^\]]*))?\]|write_chalkboard\s*\(\s*(?:action\s*=\s*)?["']?(?:draw_answer_verdict|answer_verdict|verdict)["']?/gi
-      const verdictMatches = Array.from(latest.text.matchAll(verdictRegex))
+      const verdictMatches = Array.from(latest.text.matchAll(/write_chalkboard\s*\(\s*(?:action\s*=\s*)?["']?(?:draw_answer_verdict|answer_verdict|verdict)["']?/gi))
       for (const vm of verdictMatches) {
         const tag = vm[0]
         const key = `${transcriptId}:${tag}`
@@ -2979,6 +3015,7 @@ CRITICAL DIRECTIVE:
       moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
       totalModules: Math.max(1, siblingModules.length),
       totalPages: totalPgs,
+      allowApproximatePage: false,
     })
     if (target && target >= 1 && target <= totalPgs) {
       setBookCurrentPage(target)
@@ -3009,6 +3046,7 @@ CRITICAL DIRECTIVE:
             totalModules: Math.max(1, siblingModules.length),
             conceptIndex: currentConceptIndexRef.current || 0,
             totalConcepts: keyConceptsList.length || 1,
+            allowApproximatePage: false,
           })
           if (target && target >= 1 && target <= totalPgs && target !== bookCurrentPage) {
             setBookCurrentPage(target)
@@ -3152,13 +3190,12 @@ CRITICAL DIRECTIVE:
       : Array.isArray(activeModule?.concept_visuals)
       ? activeModule.concept_visuals
       : []
-    const matchedConceptVisual =
-      conceptVisuals[conceptIdx] ||
-      conceptVisuals.find((cv: any) =>
-        cv.concept_title?.toLowerCase().includes(targetConcept.toLowerCase()) ||
-        targetConcept.toLowerCase().includes(cv.concept_title?.toLowerCase()) ||
-        cv.diagram_title?.toLowerCase().includes(targetConcept.toLowerCase())
-      )
+    const matchedConceptVisual = findMatchingConceptVisual(
+      conceptVisuals,
+      targetConcept,
+      keyConceptsList,
+      conceptIdx
+    )
 
     const { video_search_query: vidQuery } = buildDetailedEducationalQueries(
       targetConcept,
@@ -3216,7 +3253,22 @@ CRITICAL DIRECTIVE:
       const conceptSvg = matchedConceptVisual?.svg || matchedConceptVisual?.diagram_svg || customPlan?.steps?.[conceptIdx]?.content?.diagram?.svg
       const conceptTitle = matchedConceptVisual?.diagram_title || matchedConceptVisual?.concept_title || targetConcept
       const conceptCaption = matchedConceptVisual?.what_to_make || targetConcept
-      const isLegitGraph = isLegitimateGraphTopic(targetConcept, resolvedSubject)
+      const isLegitGraph = isLegitimateGraphTopic(targetConcept, resolvedSubject, matchedConceptVisual?.mafs_graph_config)
+      const mafsPayload =
+        matchedConceptVisual?.mafs_graph_config && isLegitGraph
+          ? buildGraphPayloadFromMafsConfig(
+              matchedConceptVisual.mafs_graph_config,
+              conceptTitle,
+              matchedConceptVisual.what_to_explain || conceptCaption
+            )
+          : null
+
+      if (mafsPayload) {
+        setActiveGraph(mafsPayload)
+        triggerBackgroundSvgPregeneration(conceptIdx)
+        return
+      }
+
       const isGraph = Boolean(
         matchedConceptVisual &&
         (matchedConceptVisual.diagram_type === 'graph' || matchedConceptVisual.interactive_math_formula) &&
@@ -3237,43 +3289,6 @@ CRITICAL DIRECTIVE:
         return
       }
 
-      if (existingImgCount === 0 && !conceptSvg && !isFlowchart) {
-        const { image_search_query: startImgQuery } = buildDetailedEducationalQueries(
-          targetConcept,
-          activeCurriculum?.title || resolvedTitle,
-          matchedConceptVisual,
-          resolvedSubject
-        )
-        if (startImgQuery) {
-          imagesRenderedPerConceptRef.current.set(conceptIdx, 1)
-          fetch('/api/diagram/search-image', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ query: startImgQuery, limit: 4 }),
-          })
-            .then((r) => (r.ok ? r.json() : null))
-            .then(async (data) => {
-              const candidateImages: any[] = data?.images || []
-              for (const img of candidateImages) {
-                if (!img?.url) continue
-                try {
-                  const check = await fetch(`/api/diagram/proxy?dataUrl=true&url=${encodeURIComponent(img.url)}`)
-                  if (check.ok) {
-                    const pData = await check.json()
-                    if (pData?.success && pData?.dataURL) {
-                      chalkboardRef.current?.drawImage?.(pData.dataURL, conceptTitle, conceptCaption)
-                      return
-                    }
-                  }
-                } catch {}
-              }
-              triggerBackgroundSvgPregeneration(conceptIdx)
-            })
-            .catch(() => triggerBackgroundSvgPregeneration(conceptIdx))
-          return
-        }
-      }
-
       if (isGraph) {
         // Do NOT auto-popup graph before initial image; tutor opens MafsGraphCanvas dynamically via plot_mathematical_graph.
         triggerBackgroundSvgPregeneration(conceptIdx)
@@ -3288,7 +3303,6 @@ CRITICAL DIRECTIVE:
 
       if (conceptSvg && typeof conceptSvg === 'string' && conceptSvg.includes('<svg')) {
         chalkboardRef.current.drawSvgDiagram?.(conceptTitle, conceptSvg, conceptCaption)
-        // Also trigger background pregeneration for next concepts
         triggerBackgroundSvgPregeneration(conceptIdx)
         return
       }
@@ -3301,71 +3315,9 @@ CRITICAL DIRECTIVE:
         return
       }
 
-      const applyDirectiveFallback = (targetConceptName: string, captionText: string) => {
-        if (!chalkboardRef.current) return
-        const directive = inferConceptVisualDirective(
-          targetConceptName,
-          resolvedSubject,
-          activeCurriculum?.title || resolvedTitle
-        )
-
-        if (directive.toolCallAction === 'execute_visual_action' && directive.sceneType) {
-          const resolved = resolveSceneType(directive.sceneType)
-          setActiveSceneType(resolved)
-          setActiveSceneParams(directive.sceneParams || {})
-        }
-
-        if (directive.chalkboardAction === 'draw_diagram' && directive.chalkboardContent) {
-          chalkboardRef.current.handleAiDirective(`[DIAGRAM: ${directive.chalkboardContent}]`)
-        } else if (directive.chalkboardAction === 'draw_graph' && directive.chalkboardContent) {
-          if (isLegitimateGraphTopic(targetConceptName, resolvedSubject)) {
-            setActiveGraph({
-              formula: directive.chalkboardContent,
-              title: targetConceptName,
-            })
-          } else {
-            chalkboardRef.current.drawSvgDiagram?.(targetConceptName, '', captionText)
-          }
-        } else if (directive.chalkboardAction === 'draw_geometry' && directive.chalkboardContent) {
-          chalkboardRef.current.drawGeometry?.(directive.chalkboardContent)
-        } else if (directive.chalkboardAction === 'draw_flowchart' && directive.chalkboardContent) {
-          chalkboardRef.current.drawFlowchart(directive.chalkboardContent)
-        } else if (directive.chalkboardAction === 'draw_table' && directive.chalkboardContent) {
-          chalkboardRef.current.drawTable?.(directive.chalkboardContent)
-        } else if (
-          (directive.chalkboardAction === 'draw_numerical' || directive.chalkboardAction === 'numerical') &&
-          directive.chalkboardContent
-        ) {
-          chalkboardRef.current.handleAiDirective(`[NUMERICAL: ${directive.chalkboardContent}]`)
-        } else if (
-          (directive.chalkboardAction === 'render_svg_diagram' || directive.chalkboardAction === 'draw_svg') &&
-          directive.chalkboardContent
-        ) {
-          const rawContent = directive.chalkboardContent.trim()
-          if (rawContent.includes('|') && rawContent.includes('<svg')) {
-            const firstPipe = rawContent.indexOf('|')
-            const lastPipe = rawContent.lastIndexOf('|')
-            if (firstPipe !== -1 && lastPipe !== -1 && lastPipe > firstPipe) {
-              const title = rawContent.substring(0, firstPipe).trim()
-              const svg = rawContent.substring(firstPipe + 1, lastPipe).trim()
-              const caption = rawContent.substring(lastPipe + 1).trim()
-              chalkboardRef.current.drawSvgDiagram?.(
-                title || targetConceptName,
-                svg || '',
-                caption || ''
-              )
-            } else {
-              chalkboardRef.current.drawSvgDiagram?.(targetConceptName, rawContent, captionText)
-            }
-          } else if (rawContent.includes('<svg')) {
-            chalkboardRef.current.drawSvgDiagram?.(targetConceptName, rawContent, captionText)
-          }
-        }
-      }
-
-      // 2. Image-First policy: only fetch & render clean educational image on concept start (video unlocked on doubt/confusion/request)
-      // 2b. Search online authentic scientific images via /api/diagram/search-image
-      if (typeof window !== 'undefined') {
+      // 2. Image-First policy: fetch & render clean educational image on concept start (video unlocked on doubt/confusion/request);
+      //    only mark image rendered once proxy succeeds, and fall back to bespoke SVG generation if online search yields none.
+      if (existingImgCount === 0 && typeof window !== 'undefined') {
         const handleSuccessData = (data: any) => {
           if (data?.svg && chalkboardRef.current) {
             chalkboardRef.current.drawSvgDiagram?.(
@@ -3374,7 +3326,6 @@ CRITICAL DIRECTIVE:
               data.caption || data.what_to_explain || targetConcept,
               true
             )
-
           } else {
             chalkboardRef.current?.clearDiagramSkeleton?.(targetConcept)
           }
@@ -3390,7 +3341,7 @@ CRITICAL DIRECTIVE:
           setGeneratingDiagramTitle(targetConcept)
 
           const genController = new AbortController()
-          const genTimer = setTimeout(() => genController.abort(), 25000)
+          const genTimer = setTimeout(() => genController.abort(), 18000)
 
           fetch('/api/diagram/generate', {
             method: 'POST',
@@ -3429,37 +3380,35 @@ CRITICAL DIRECTIVE:
 
         const searchQuery = extractConciseSearchKeyword(rawSearchQuery) || rawSearchQuery
 
-        fetch(`/api/diagram/search-image?q=${encodeURIComponent(searchQuery)}&limit=3`)
+        fetch(`/api/diagram/search-image?q=${encodeURIComponent(searchQuery)}&limit=4`)
           .then((res) => (res.ok ? res.json() : null))
           .then(async (data) => {
             const candidateImages: any[] = data?.images || []
-            if (candidateImages.length > 0 && chalkboardRef.current) {
-              for (const img of candidateImages) {
-                if (!img?.url) continue
-                try {
-                  const check = await fetch(`/api/diagram/proxy?dataUrl=true&url=${encodeURIComponent(img.url)}`)
-                  if (check.ok) {
-                    const proxyData = await check.json()
-                    if (proxyData.success && proxyData.dataURL) {
-                      prefetchedImagesRef.current[conceptIdx] = {
-                        url: proxyData.dataURL,
-                        title: matchedConceptVisual?.diagram_title || img.title || targetConcept,
-                        caption: matchedConceptVisual?.what_to_make || img.description || conceptCaption,
-                      }
-                      if ((imagesRenderedPerConceptRef.current.get(conceptIdx) || 0) === 0) {
-                        imagesRenderedPerConceptRef.current.set(conceptIdx, 1)
-                        chalkboardRef.current.drawImage?.(
-                          proxyData.dataURL,
-                          matchedConceptVisual?.diagram_title || img.title || targetConcept,
-                          matchedConceptVisual?.what_to_make || img.description || conceptCaption
-                        )
-                      }
-                      return
+            for (const img of candidateImages) {
+              if (!img?.url) continue
+              try {
+                const check = await fetch(`/api/diagram/proxy?dataUrl=true&url=${encodeURIComponent(img.url)}`)
+                if (check.ok) {
+                  const proxyData = await check.json()
+                  if (proxyData?.success && proxyData?.dataURL) {
+                    prefetchedImagesRef.current[conceptIdx] = {
+                      url: proxyData.dataURL,
+                      title: matchedConceptVisual?.diagram_title || img.title || targetConcept,
+                      caption: matchedConceptVisual?.what_to_make || img.description || conceptCaption,
                     }
+                    if ((imagesRenderedPerConceptRef.current.get(conceptIdx) || 0) === 0 && chalkboardRef.current) {
+                      imagesRenderedPerConceptRef.current.set(conceptIdx, 1)
+                      chalkboardRef.current.drawImage?.(
+                        proxyData.dataURL,
+                        matchedConceptVisual?.diagram_title || img.title || targetConcept,
+                        matchedConceptVisual?.what_to_make || img.description || conceptCaption
+                      )
+                    }
+                    return
                   }
-                } catch {
-                  // Try next candidate image
                 }
+              } catch {
+                // Try next candidate image
               }
             }
 
@@ -3917,6 +3866,7 @@ CRITICAL DIRECTIVE:
     setIsReviewingVerdict(false)
     isAwaitingStudentAnswerRef.current = false
     setIsAwaitingStudentAnswer(false)
+    setAwaitingStudentAnswer(false)
     hasConfirmedUnderstandingRef.current = false
     studentHasActiveDoubtRef.current = false
     doubtClearedAtMsgCountRef.current = transcriptsRef.current.length
@@ -3941,8 +3891,11 @@ CRITICAL DIRECTIVE:
         moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
         totalModules: Math.max(1, siblingModules.length),
         totalPages: totalPgs,
+        allowApproximatePage: false,
       })
-      setBookCurrentPage(targetPg)
+      if (targetPg && targetPg >= 1 && targetPg <= totalPgs) {
+        setBookCurrentPage(targetPg)
+      }
     }
 
     const norm = (s: string) =>
@@ -4121,6 +4074,7 @@ ${nextDossier}`
     setIsReviewingVerdict(false)
     isAwaitingStudentAnswerRef.current = false
     setIsAwaitingStudentAnswer(false)
+    setAwaitingStudentAnswer(false)
     hasConfirmedUnderstandingRef.current = false
     studentHasActiveDoubtRef.current = false
     doubtClearedAtMsgCountRef.current = transcriptsRef.current.length
@@ -4145,8 +4099,11 @@ ${nextDossier}`
         moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
         totalModules: Math.max(1, siblingModules.length),
         totalPages: totalPgs,
+        allowApproximatePage: false,
       })
-      setBookCurrentPage(targetPg)
+      if (targetPg && targetPg >= 1 && targetPg <= totalPgs) {
+        setBookCurrentPage(targetPg)
+      }
     }
 
     // Whiteboard 1-Concept-Per-Page: Switch to concept's dedicated page
@@ -4581,6 +4538,7 @@ MANDATORY INVARIANT:
     setIsReviewingVerdict(false)
     isAwaitingStudentAnswerRef.current = false
     setIsAwaitingStudentAnswer(false)
+    setAwaitingStudentAnswer(false)
     hasConfirmedUnderstandingRef.current = false
 
     const keyConcepts: string[] = parseKeyConcepts(activeModule?.key_concepts)
@@ -4690,7 +4648,13 @@ MANDATORY INVARIANT:
       const why = cv?.why_needed || 'Visual grounding of core principles'
       const explain = cv?.what_to_explain || cv?.what_to_make || ''
 
-      const isLegitGraph = isLegitimateGraphTopic(conceptName, resolvedSubject) || isLegitimateGraphTopic(vTitle, resolvedSubject)
+      const isLegitGraph = isLegitimateGraphTopic(conceptName, resolvedSubject, cv?.mafs_graph_config) || isLegitimateGraphTopic(vTitle, resolvedSubject, cv?.mafs_graph_config)
+      if (isLegitGraph && cv?.mafs_graph_config) {
+        const cfgPayload = buildGraphPayloadFromMafsConfig(cv.mafs_graph_config, vTitle, explain || why)
+        if (cfgPayload) {
+          return `    - Visual [${subLabel}]: Pre-designed Coordinate/Function Graph\n      * Tool Call Cue: plot_mathematical_graph(${JSON.stringify(cfgPayload)})\n      * Timing: ${timing}\n      * Focus: ${explain || why}`
+        }
+      }
       if (isLegitGraph && cv?.interactive_math_formula) {
         return `    - Visual [${subLabel}]: Interactive Mathematical/Kinematic Graph (Requires Worked Math)\n      * Tool Call Cue: plot_mathematical_graph(formula="${cv.interactive_math_formula}", title="${vTitle}")\n      * Timing: ${timing}\n      * Focus: ${explain || why}\n      * Requirement: Accompany with worked chalkboard calculations (write_chalkboard with draw_step or draw_numerical).`
       }
@@ -4704,22 +4668,14 @@ MANDATORY INVARIANT:
       }
 
       // Image-First Authentic Educational Diagram - strictly dynamic, zero hardcoded URLs
-      const { image_search_query: fullImgQ, video_search_query: fullVidQ } = buildDetailedEducationalQueries(
+      const { image_search_query: rawImgQ, video_search_query: fullVidQ } = buildDetailedEducationalQueries(
         conceptName,
         activeModule?.title || '',
         cv,
         resolvedSubject
       )
+      const fullImgQ = extractConciseSearchKeyword(rawImgQ) || rawImgQ
       return `    - Visual [${subLabel}]: Image-First Educational Visual (Video on Doubt/Request Only)\n      * Image Search Cue: search_and_show_image(query="${fullImgQ}", title="${vTitle}", caption="${explain || why}")\n      * Confusion/Request Video Cue (ONLY if student didn't understand or asks for video): search_and_show_video(query="${fullVidQ}", title="${vTitle}")\n      * Vector SVG Fallback: render_svg_diagram(title="${vTitle}", what="${explain || why}") if online diagram is unavailable or for bespoke vector illustration\n      * Proactive Visual: Start with ONE clean image (or graph) first; unlock video & extra diagrams/shapes when student asks doubts or gets confused\n      * Timing: ${timing}`
-
-      const hasSvg = Boolean(cv?.svg || cv?.diagram_svg)
-      if (!cv || (!hasSvg && !cv?.interactive_math_formula && cv?.diagram_type !== 'draw_flowchart' && cv?.diagram_type !== 'draw_shape' && cv?.diagram_type !== 'image')) {
-        const whatSpec = cv?.what_to_make || `Publication-grade scientific vector diagram illustrating ${conceptName}`
-        return `    - Visual [${subLabel}]: On-Demand Bespoke Vector Generation\n      * Tool Call Cue: render_svg_diagram(title="${conceptName}", what="${whatSpec}")\n      * Timing: ${timing}\n      * Notice: Digital chalkboard will display a live progress card and generate this diagram on-demand.`
-      }
-
-      const isAnimated = cv?.visual_type === 'animation' || /wave|current|flow|circuit|motion/i.test(vTitle)
-      return `    - Visual [${subLabel}]: ${isAnimated ? 'Animated Vector Visualization' : 'Tier 2 Publication-Grade Vector SVG'}\n      * Tool Call Cue: render_svg_diagram(title="${vTitle}", caption="${explain || why}")\n      * Timing: ${timing}\n      * Why Needed: ${why}`
     }
 
     // Strict Single-Concept Isolation: build visual roadmap ONLY for the currently active concept (zero future concept leakage!)
@@ -4911,6 +4867,7 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
       totalModules: Math.max(1, siblingModules.length),
       conceptIndex: currentConceptIndex,
       totalConcepts: keyConcepts.length,
+      allowApproximatePage: false,
     }) || bookCurrentPage || 1
 
     const lessonPrompt = `ROLE: Senior Academic Topper Tutor & Master Faculty Mentor (1-on-1 spoken class with live interactive chalkboard).
@@ -4959,10 +4916,11 @@ HOW TO TEACH LIKE A REAL MASTER TEACHER (Classes 9-12, Maths & Science):
    - Every problem solution MUST show ALL steps cleanly with 1 or max 2 steps per line:
      Given (with units) -> To Find / To Prove -> Formula / Law / Balanced Equation -> Substitution -> Intermediate Calculation (including full square-root steps, e.g. d = √[(4 - 1)² + (6 - 2)²] -> √[3² + 4²] -> √[9 + 16] -> √25 = 5 units) -> Boxed Answer (with SI units).
    - Format math and chemistry cleanly in Unicode (x², x₁, x₂, y₁, y₂, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) and NEVER output raw *, **, ^, or //.
-4. Diagnostic Co-Pilot & Visual Escalation (Image-First, Graphs, Tables, Flowcharts, Video on Confusion):
+4. Diagnostic Co-Pilot & Visual Escalation (Image-First, Animated Multi-Type Graphs, Highlights, Shapes, Video on Confusion):
    - Whenever the student is confused, makes an error, raises a doubt, or studies multi-step Class 10-12 proofs/numericals, call plan_teaching_move(questionOrTopic="...", studentMessage="...").
-   - Start each visual concept with 1 clean authentic image via search_and_show_image (concise 2-5 word query) or plot_mathematical_graph. Do NOT launch search_and_show_video at startup.
-   - If the student expresses doubt or confusion, immediately simplify with an easier daily analogy and unlock search_and_show_video, draw_table, draw_flowchart, draw_shape, or plot_mathematical_graph until it clicks.
+   - Start each visual concept with 1 clean authentic image via search_and_show_image (concise 2-5 word query) OR plot_mathematical_graph (for equations, coordinate geometry, bar/pie/line graphs, vectors, polygons, circles, shaded areas/fills, slope triangles) or draw_shape (pure geometry solids/angles). Do NOT launch search_and_show_video at startup.
+   - Use highlight_text(text="...", target="both", color="amber") when emphasizing a critical law, formula pivot, or SI unit aloud.
+   - If the student expresses doubt, confusion, or asks for an animation/video, immediately simplify with an easier daily analogy and unlock search_and_show_video, draw_table, draw_flowchart, draw_shape, or plot_mathematical_graph until it clicks.
 5. Checkpoint Hard Stop & Doubt Lock (Strict Classroom Control):
    - Write every student problem via write_chalkboard(action="draw_question", content="Practice Problem • Q.1: <Question>" or "Exercise ${activeChapterNumber}.1 • Q.1: <Question>", color="amber"), then STOP speaking immediately and wait silently. NEVER call draw_step, draw_numerical, or draw_answer_verdict before the student replies or says "solve it".
    - If the student asks a doubt or asks for more time ("wait", "one minute"), honor it silently and stay on the current page. NEVER call concept_completed while a doubt is active.
@@ -5042,9 +5000,13 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
           // Convert content to string for text-based chalkboard drawing
           const stringContent = typeof content === 'string' ? content : (content?.content || content?.text || content?.note || (content ? JSON.stringify(content) : ''))
 
-          // Auto-scroll docked textbook when tutor teaches a topic, question, or diagram
+          // Auto-scroll docked textbook ONLY when written content explicitly cites a page, exercise, example, theorem, or figure
           const totalPgs = bookTotalPagesRef.current || bookTotalPages
-          if (totalPgs && stringContent) {
+          const hasExplicitTextbookCitation = Boolean(
+            stringContent &&
+            /\b(?:page|pg\.?|p\.|exercise|ex\.?|example|eg\.?|theorem|fig(?:ure)?\.?)\s*\d+/i.test(stringContent)
+          )
+          if (totalPgs && hasExplicitTextbookCitation) {
             const activeConcepts = parseKeyConcepts(activeModule?.key_concepts)
             const activeConceptName = activeConcepts[currentConceptIndexRef.current || 0] || activeModule?.title
             const resolvedTargetPage = resolveTargetPageForLesson({
@@ -5060,6 +5022,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               totalModules: Math.max(1, siblingModules.length),
               conceptIndex: currentConceptIndexRef.current || 0,
               totalConcepts: activeConcepts.length || 1,
+              allowApproximatePage: false,
             })
             if (resolvedTargetPage && resolvedTargetPage >= 1 && resolvedTargetPage <= totalPgs) {
               setBookCurrentPage(resolvedTargetPage)
@@ -5285,13 +5248,17 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             let pies: any = undefined
             let lineSeries: any = undefined
             let shadedRegions: any = undefined
+            let slope: boolean | undefined = undefined
 
             if (typeof content === 'object' && content !== null) {
               formula = typeof content.formula === 'string' ? content.formula : undefined
-              if (Array.isArray(content.formulas)) {
+              if (typeof content.slope === 'boolean') {
+                slope = content.slope
+              }
+              if (content.formulas) {
                 formulas = content.formulas
               }
-              if (Array.isArray(content.segments)) {
+              if (content.segments) {
                 segments = content.segments
               }
               if (content.points) {
@@ -5321,7 +5288,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               if (content.shadedRegions || content.fills) {
                 shadedRegions = content.shadedRegions || content.fills
               }
-              title = content.title || (formula ? `Graph: y = ${formula}` : (formulas && formulas.length > 0 ? 'Comparative Graphs' : (segments && segments.length > 0 ? 'Coordinate Segments' : (pies ? 'Pie Chart Distribution' : (lineSeries ? 'Line Graph' : (bars ? 'Statistical Bar Graph' : (vectors ? 'Physics Vector Diagram' : (circles ? 'Geometric Circle' : 'Mathematical Graph'))))))))
+              title = content.title || (formula ? `Graph: y = ${formula}` : (formulas ? 'Comparative Graphs' : (segments ? 'Coordinate Segments' : (shadedRegions ? 'Shaded Area Graph' : (polygons ? 'Geometric Polygon' : (pies ? 'Pie Chart Distribution' : (lineSeries ? 'Line Graph' : (bars ? 'Statistical Bar Graph' : (vectors ? 'Physics Vector Diagram' : (circles ? 'Geometric Circle' : 'Mathematical Graph'))))))))))
               callout = content.callout || ''
               if (content.domain) {
                 if (Array.isArray(content.domain)) domain = [Number(content.domain[0]), Number(content.domain[1])]
@@ -5407,13 +5374,15 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
                 } else if (p.startsWith('range=')) {
                   const m = p.match(/\[\s*([\-\d\.]+)\s*,\s*([\-\d\.]+)\s*\]/)
                   if (m) range = [parseFloat(m[1]), parseFloat(m[2])]
+                } else if (p.startsWith('slope=')) {
+                  slope = p.substring(6).trim().toLowerCase() === 'true'
                 } else if (!formula && (p.includes('x') || p.includes('^') || p.includes('sin') || p.includes('cos'))) {
                   formula = p
                 }
               })
             }
 
-            const candidatePayload = { formula, formulas, segments, points, bars, vectors, polygons, circles, texts, pies, lineSeries, shadedRegions, domain, range, title, callout }
+            const candidatePayload = { formula, formulas, segments, points, bars, vectors, polygons, circles, texts, pies, lineSeries, shadedRegions, slope, domain, range, title, callout }
             const isAllowedGraph = isLegitimateGraphTopic(title || formula || '', resolvedSubject, candidatePayload)
             if (!isAllowedGraph) {
               console.log(`[Classroom Graph Gating] Denied graph plot for non-mathematical topic "${title || formula}" in subject ${resolvedSubject}. Rendering search-engine diagram instead.`)
@@ -5482,8 +5451,8 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             if (typeof numericalData === 'object' && numericalData !== null) {
               return chalkboardRef.current.drawNumericalSolution?.(numericalData) || { status: 'ok' }
             } else {
-              chalkboardRef.current.handleAiDirective(`[NUMERICAL: ${numericalData}]`)
-              return { status: 'ok' }
+              const parsedNumerical = parseNumericalSolutionPayload(String(numericalData || ''))
+              return chalkboardRef.current.drawNumericalSolution?.(parsedNumerical) || { status: 'ok' }
             }
           }
           else if (action === 'draw_video' || action === 'video') {
@@ -5552,7 +5521,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             )
             const isConfusionOrFollowUp = Boolean(studentHasActiveDoubtRef.current) || isExplicitStudentImageRequest
 
-            if ((existingImgCount >= 1 && !isConfusionOrFollowUp) || existingImgCount >= 3) {
+            if ((existingImgCount >= 2 && !isConfusionOrFollowUp) || existingImgCount >= 4) {
               console.log(`[Classroom Visual Guard] Concept ${currConceptIdx + 1} already has ${existingImgCount} educational image(s). Skipped duplicate.`)
               return { status: 'skipped', reason: 'Image already displayed on chalkboard.' }
             }
@@ -5592,7 +5561,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             }
 
             if (imgUrl) {
-              chalkboardRef.current?.drawImage?.(imgUrl, imgTitle, imgCaption)
+              return chalkboardRef.current?.drawImage?.(imgUrl, imgTitle, imgCaption) || { status: 'ok' }
             } else {
               fetch('/api/diagram/search-image', {
                 method: 'POST',
@@ -5628,9 +5597,12 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             action === 'draw_svg' ||
             action === 'draw_svg_diagram'
           ) {
-            const supabase = createClient()
             const vPlan = (activeModule?.visual_lesson_plan as any) || {}
-            const conceptVisuals: any[] = Array.isArray(vPlan.concept_visuals) ? vPlan.concept_visuals : []
+            const conceptVisuals: any[] = Array.isArray(vPlan.concept_visuals)
+              ? vPlan.concept_visuals
+              : Array.isArray(activeModule?.concept_visuals)
+              ? activeModule.concept_visuals
+              : []
             const moduleDefaultSvg = vPlan.diagram_svg || ''
 
             let queryTitle = 'Educational Diagram'
@@ -5775,6 +5747,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             setIsReviewingVerdict(false)
             isAwaitingStudentAnswerRef.current = false
             setIsAwaitingStudentAnswer(false)
+            setAwaitingStudentAnswer(false)
             const cleanContent = content.replace(/^[\s\(\[\{]+|[\s\)\]\}]+$/g, '').trim()
             if (cleanContent) {
               handleConceptFocus(cleanContent)
@@ -5859,7 +5832,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
         }
       },
       (spokenText) => {
-        const cleanSpoken = (spokenText || '').trim()
+        const cleanSpoken = stripSpeechControlArtifacts(spokenText || '').trim()
         if (!cleanSpoken || cleanSpoken.startsWith('[')) return
         if (!/^[A-Da-d]$|[a-zA-Z0-9\u0900-\u097F]{2,}|\d/.test(cleanSpoken)) return
         if (isNeedTimeIntent(cleanSpoken) && !isRepeatIntent(cleanSpoken) && !isDontUnderstandIntent(cleanSpoken)) {
@@ -5870,6 +5843,8 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
         hasUserRespondedSinceQuestionRef.current = true
         if (isSolveItIntent(cleanSpoken) || isExplainStepByStepIntent(cleanSpoken) || isStudentQuestionOrDoubt(cleanSpoken)) {
           isAwaitingStudentAnswerRef.current = false
+          setIsAwaitingStudentAnswer(false)
+          setAwaitingStudentAnswer(false)
         }
       }
     )
@@ -6057,7 +6032,6 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
   )
 
   const elapsedLabel = `${String(Math.floor(elapsedSec / 60)).padStart(2, '0')}:${String(elapsedSec % 60).padStart(2, '0')}`
-  const teacherCaption = [...transcripts].reverse().find((t) => t.sender === 'teacher')?.text || ''
   const inSession = isCallActive || isPaused
   const togglePanel = (panel: 'chat' | 'concepts') => {
     if (typeof window !== 'undefined' && window.innerWidth < 768 && panel === 'concepts') {
@@ -6207,6 +6181,9 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               setActiveGraph(null)
               isReviewingVerdictRef.current = false
               setIsReviewingVerdict(false)
+              isAwaitingStudentAnswerRef.current = false
+              setIsAwaitingStudentAnswer(false)
+              setAwaitingStudentAnswer(false)
               currentConceptIndexRef.current = pageIdx
               setCurrentConceptIndex(pageIdx)
               const targetConceptTitle = keyConceptsList[pageIdx] || `Concept ${pageIdx + 1}`
@@ -6225,8 +6202,11 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
                   moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
                   totalModules: Math.max(1, siblingModules.length),
                   totalPages: totalPgs,
+                  allowApproximatePage: false,
                 })
-                setBookCurrentPage(targetPg)
+                if (targetPg && targetPg >= 1 && targetPg <= totalPgs) {
+                  setBookCurrentPage(targetPg)
+                }
               }
               if (moduleId) {
                 saveSessionState(moduleId, {
@@ -6274,6 +6254,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             onVoiceStudentAnswer={handleStudentVoiceAnswer}
             generatingDiagramTitle={generatingDiagramTitle}
             activeHighlight={activeHighlight}
+            captionsOn={captionsOn}
             isBookOpen={isBookOpen}
             bookPdfUrl={bookPdfUrl}
             bookCurrentPage={bookCurrentPage}
@@ -6282,15 +6263,6 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             onCloseBook={() => setIsBookOpen(false)}
             onBookPageChange={(page) => setBookCurrentPage(page)}
           />
-
-          {/* Live captions */}
-          {captionsOn && isCallActive && teacherCaption && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-3 z-40 flex justify-center px-3">
-              <p className="max-w-3xl rounded-lg bg-black/75 px-4 py-2 text-center text-sm leading-snug text-white line-clamp-2 sm:text-base">
-                {teacherCaption.slice(-220)}
-              </p>
-            </div>
-          )}
 
           {/* Mobile: floating tiles over the board */}
           {inSession && (
@@ -6499,7 +6471,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
                             t.sender === 'user' ? 'bg-[var(--accent-primary)] text-white' : 'bg-stone-100'
                           }`}
                         >
-                          {t.text}
+                          {stripSpeechControlArtifacts(t.text)}
                         </p>
                       </div>
                     ))}

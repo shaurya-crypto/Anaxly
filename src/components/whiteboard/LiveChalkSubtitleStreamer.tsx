@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { Volume2 } from 'lucide-react'
-import { cleanChalkboardTypography } from './chalkboardTypography'
+import { cleanChalkboardTypography, stripBracketDirectives, stripSpeechControlArtifacts } from './chalkboardTypography'
 
 export interface ActiveHighlight {
   text: string
@@ -15,6 +15,7 @@ interface LiveChalkSubtitleStreamerProps {
   latestTranscript?: string
   isTeacherSpeaking?: boolean
   activeHighlight?: ActiveHighlight | null
+  captionsOn?: boolean
 }
 
 /**
@@ -27,6 +28,7 @@ export const LiveChalkSubtitleStreamer: React.FC<LiveChalkSubtitleStreamerProps>
   latestTranscript = '',
   isTeacherSpeaking = false,
   activeHighlight = null,
+  captionsOn = true,
 }) => {
   const [displayedWords, setDisplayedWords] = useState<string[]>([])
   const [isVisible, setIsVisible] = useState(false)
@@ -34,9 +36,11 @@ export const LiveChalkSubtitleStreamer: React.FC<LiveChalkSubtitleStreamerProps>
   const lastTextRef = useRef<string>('')
 
   // Clean raw transcript from directives and tool calls, and format clean math typography
-  const rawClean = latestTranscript
-    .replace(/\[[A-Z_]+(?::\s*[^\]]+)?\]/gi, '')
-    .replace(/(?:write_chalkboard|write_board|highlight_text|highlight_word|highlight_sentence|plot_mathematical_graph|draw_shape|render_svg_diagram)\s*\([^)]*\)/gi, '')
+  const rawClean = stripSpeechControlArtifacts(
+    stripBracketDirectives(latestTranscript)
+      .replace(/\[[A-Z_]+(?::\s*[^\]]+)?\]/gi, '')
+      .replace(/(?:write_chalkboard|write_chalkboardd|write_board|highlight_text|highlight_word|highlight_sentence|plot_mathematical_graph|draw_shape|render_svg_diagram)\s*\([^)]*\)/gi, '')
+  )
     .replace(/\s+/g, ' ')
     .trim()
   const clean = cleanChalkboardTypography(rawClean)
@@ -85,13 +89,22 @@ export const LiveChalkSubtitleStreamer: React.FC<LiveChalkSubtitleStreamerProps>
     const elapsed = Date.now() - activeHighlight.timestamp
     if (elapsed > 4500) return false
 
-    const cleanWord = word.toLowerCase().replace(/[^a-z0-9]/g, '')
-    if (!cleanWord || cleanWord.length < 2) return false
+    const stripEdgePunct = (w: string) =>
+      w
+        .toLowerCase()
+        .replace(/^[.,!?;:'"()[\]{}]+|[.,!?;:'"()[\]{}]+$/g, '')
+    const cleanWord = stripEdgePunct(cleanChalkboardTypography(word))
+    if (!cleanWord) return false
 
-    const target = activeHighlight.text.toLowerCase()
-    const targetWords = target.split(/\s+/).map((w) => w.replace(/[^a-z0-9]/g, '')).filter(Boolean)
+    const target = cleanChalkboardTypography(activeHighlight.text).toLowerCase()
+    const targetWords = target.split(/\s+/).map(stripEdgePunct).filter(Boolean)
+    if (cleanWord.length < 2 && !/[√²³¹⁰⁴⁵⁶⁷⁸⁹₀-₉πθ]/u.test(cleanWord)) {
+      return targetWords.includes(cleanWord)
+    }
     return targetWords.includes(cleanWord) || (cleanWord.length > 3 && target.includes(cleanWord))
   }
+
+  if (!captionsOn) return null
 
   return (
     <AnimatePresence>

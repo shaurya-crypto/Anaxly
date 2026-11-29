@@ -66,6 +66,7 @@ export interface WhiteboardWorkspaceProps {
   onOpenGraphRequest?: (payload: MafsGraphCanvasProps) => void
   generatingDiagramTitle?: string | null
   activeHighlight?: ActiveHighlight | null
+  captionsOn?: boolean
   isBookOpen?: boolean
   bookPdfUrl?: string | null
   bookCurrentPage?: number
@@ -111,6 +112,7 @@ export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWork
       onOpenGraphRequest,
       generatingDiagramTitle = null,
       activeHighlight = null,
+      captionsOn = true,
       isBookOpen = false,
       bookPdfUrl = null,
       bookCurrentPage = 1,
@@ -278,6 +280,7 @@ export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWork
             latestTranscript={latestTranscript}
             isTeacherSpeaking={isTeacherSpeaking}
             activeHighlight={activeHighlight}
+            captionsOn={captionsOn}
           />
 
           {/* In-Whiteboard 3D Simulation Box (Rendered directly inside whiteboard area) */}

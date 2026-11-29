@@ -92,6 +92,7 @@ export interface ResolveTargetPageForLessonParams {
   pdfPath?: string
   content?: string
   extractedPage?: number
+  allowApproximatePage?: boolean
 }
 
 function normalizeStr(s: string): string {
@@ -450,18 +451,26 @@ export function resolveTextbookTarget(query: TextbookResolveQuery): ResolvedText
   // 4. Topic / Concept Title Matching
   const topicQuery = query.conceptName || query.conceptTitle || query.topic || query.capsuleTitle
   if (topicQuery) {
+    // Prefer heading before colon (e.g. "Origin Distance: Finding distance from (0,0)" -> "Origin Distance")
+    const headingPart = topicQuery.includes(':') ? topicQuery.split(':')[0].trim() : topicQuery
+    const normHeading = normalizeStr(headingPart)
     const normTopic = normalizeStr(topicQuery)
-    const topicTokens = normTopic.split(' ').filter((t) => t.length > 2)
+    const topicTokens = (normHeading || normTopic).split(' ').filter((t) => t.length > 2)
 
     let bestItem: TextbookIndexItem | null = null
     let bestScore = 0
 
     // Check sections
     for (const sec of chapter.sections) {
+      const normSecTitle = normalizeStr(sec.title)
       const normSec = normalizeStr(`${sec.number} ${sec.title}`)
       let score = 0
-      if (normSec === normTopic || normSec.includes(normTopic) || normTopic.includes(normSec)) {
-        score = 0.95
+      if (normHeading && (normSecTitle === normHeading || normSec === normHeading)) {
+        score = 0.99
+      } else if (normHeading && (normSecTitle.includes(normHeading) || normHeading.includes(normSecTitle))) {
+        score = 0.96
+      } else if (normSec === normTopic || normSec.includes(normTopic) || normTopic.includes(normSec)) {
+        score = 0.92
       } else if (topicTokens.length > 0) {
         const matches = topicTokens.filter((tok) => normSec.includes(tok)).length
         score = (matches / topicTokens.length) * 0.8
@@ -586,17 +595,19 @@ export function resolveTargetPageForLesson(params: ResolveTargetPageForLessonPar
     classLevel,
     subject,
     pdfPath,
+    allowApproximatePage = true,
   } = params
 
   const effectiveTotalPages = Math.max(1, totalPages || 20)
 
   // 1. Explicit tutor directive: "Page 12", "page 5", "pg. 8"
+  // Ignore printed book page numbers larger than the chapter PDF page count instead of clamping to the final page.
   if (content) {
     const pageMatch = content.match(/\b(?:page|pg\.?|p\.)\s*(\d+)\b/i)
     if (pageMatch) {
       const parsed = parseInt(pageMatch[1], 10)
-      if (!isNaN(parsed) && parsed > 0) {
-        return Math.max(1, Math.min(effectiveTotalPages, parsed))
+      if (!isNaN(parsed) && parsed >= 1 && parsed <= effectiveTotalPages) {
+        return parsed
       }
     }
   }
@@ -699,6 +710,10 @@ export function resolveTargetPageForLesson(params: ResolveTargetPageForLessonPar
     if (matched && matched.matchType !== 'chapter_first_page' && matched.confidence >= 0.4) {
       return Math.max(1, Math.min(effectiveTotalPages, matched.page))
     }
+  }
+
+  if (!allowApproximatePage) {
+    return 0
   }
 
   // 6. Mathematical concept progression interpolation across modules:

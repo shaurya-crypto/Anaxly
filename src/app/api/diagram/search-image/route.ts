@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { GoogleGenAI } from '@google/genai'
+import { isImageRelevantToQuery, isSafeEducationalImage } from '@/lib/diagramImageFilter'
 
 interface ImageResult {
   url: string
@@ -118,85 +119,6 @@ async function verifyImageLink(url: string): Promise<boolean> {
   } catch {
     return false
   }
-}
-
-/**
- * Strict Pedagogical Relevance Filter:
- * Ensures the retrieved image is genuinely about the requested curriculum concept,
- * preventing cross-topic ad or carousel images (e.g. CH4 hybridization returned for cell peel).
- */
-function isImageRelevantToQuery(query: string, title: string, url: string): boolean {
-  if (!query || !query.trim()) return true
-
-  const stopWords = new Set([
-    'the', 'and', 'for', 'with', 'under', 'from', 'into', 'class', 'ncert', 'cbse',
-    'diagram', 'figure', 'image', 'picture', 'photo', 'drawing', 'illustration', 'activity',
-    'module', 'chapter', 'part', 'step', 'experiment', 'lab', 'section'
-  ])
-
-  // Extract substantive tokens (at least 3 characters)
-  const queryTokens = query
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .split(/\s+/)
-    .filter((w) => w.length >= 3 && !stopWords.has(w))
-
-  if (queryTokens.length === 0) return true
-
-  const target = `${title} ${url}`.toLowerCase()
-
-  // Match count of query keywords
-  const matchedTokens = queryTokens.filter((token) => target.includes(token))
-
-  // Precision gate: If query has >= 2 substantive tokens, require at least 2 matches (or >= 35% match for longer queries)
-  // This eliminates random images matching only 1 generic word (e.g. matching only 'mirror' for 'concave mirror ray diagram')
-  const minRequiredMatches = queryTokens.length >= 4 ? 2 : queryTokens.length >= 2 ? 2 : 1;
-  if (matchedTokens.length < minRequiredMatches) {
-    return false;
-  }
-
-  // Cross-domain mismatch guards
-  const isBiologyQuery = /cell|tissue|organelle|plant|animal|onion|cheek|microscope|epiderm|stomata|xylem|phloem/i.test(query)
-  if (isBiologyQuery && /hybridization|ch4|alkane|benzene|car|automobile|actor|movie|song|fashion|dress|crypto/i.test(target)) {
-    return false
-  }
-
-  const isPhysicsOpticsQuery = /mirror|lens|refraction|reflection|prism|light|ray|focal/i.test(query)
-  if (isPhysicsOpticsQuery && /cell|tissue|blood|bacteria|organelle/i.test(target)) {
-    return false
-  }
-
-  // Reject political / election results when query is educational math/science/logic
-  if (/\b(?:proposition\s*\d+|ballot|election|referendum|county results|voter|campaign|caucus|primary)\b/i.test(target)) {
-    if (!/election|ballot|vote|referendum|politics/i.test(query)) {
-      return false
-    }
-  }
-
-  return true
-}
-
-/**
- * Strict Content Safety and Watermark/Anti-Hotlink Filter:
- * Ensures harmful, adult, gambling, violence, or broken watermarked stock images are never returned.
- */
-const HARMFUL_IMAGE_PATTERNS = [
-  /\b(?:porn|pornography|sex|sexual|nsfw|erotic|nude|nudity|escort|dating|bikini|lingerie)\b/i,
-  /\b(?:gore|murder|corpse|execution|suicide|decapitat|mutilat|bloodshed)\b/i,
-  /\b(?:casino|gambling|betting|poker|slots|crypto|bitcoin|forex)\b/i,
-  /\b(?:shutterstock|gettyimages|alamy|dreamstime|123rf|istockphoto|stock-photo|depositphotos|freepik|vectorstock|canva|cleanpng|vecteezy|pngtree)\b/i,
-  /\b(?:pinterest\.com|pinimg\.com)\b/i,
-  /(?:math-only-math\.com|onlinemath4all\.com|aplustopper\.com|tiwariacademy\.com|slideserve\.com|slideshare|slideplayer|slidetodoc|brainly|chegg|coursehero|studocu)/i,
-]
-
-function isSafeEducationalImage(title: string, url: string): boolean {
-  const combined = `${title} ${url}`.toLowerCase()
-  for (const pattern of HARMFUL_IMAGE_PATTERNS) {
-    if (pattern.test(combined)) {
-      return false
-    }
-  }
-  return true
 }
 
 /**
@@ -603,6 +525,9 @@ async function searchWikipediaPageImages(query: string, limit: number = 6): Prom
       if (!thumbUrl || isDisallowedExtension(thumbUrl)) continue
 
       const title = sanitizeTitle(page.title || query)
+      if (!isSafeEducationalImage(title, thumbUrl)) {
+        continue
+      }
       if (!isImageRelevantToQuery(query, title, thumbUrl)) {
         continue
       }

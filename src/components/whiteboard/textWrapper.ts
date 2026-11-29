@@ -167,7 +167,7 @@ let measureCtx: CanvasRenderingContext2D | null | undefined
 
 /**
  * Measures text width in px matching Excalidraw's board font selection:
- * Liberation Sans for lines containing mathematical/scientific Unicode symbols, Excalifont for prose.
+ * Always measures in Excalifont (BOARD_FONT_FAMILY = 5) for consistent handwritten wrapping across prose and math.
  * Falls back to a conservative per-character estimate when no canvas is available (SSR).
  */
 export function measureBoardText(text: string, fontSize: number): number {
@@ -175,9 +175,7 @@ export function measureBoardText(text: string, fontSize: number): number {
     measureCtx = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null
   }
   if (!measureCtx) return text.length * fontSize * 0.65
-  measureCtx.font = hasMathUnicode(text)
-    ? `${fontSize}px "Liberation Sans", "Segoe UI", Arial, sans-serif`
-    : `${fontSize}px Excalifont, Xiaolai, "Segoe UI Emoji", sans-serif`
+  measureCtx.font = `${fontSize}px Excalifont, "Segoe UI Emoji", "Segoe UI", Arial, sans-serif`
   // Small safety margin so Excalidraw never clips multi-line, math fallback, or hand-drawn jitter boxes
   return measureCtx.measureText(text).width * 1.07
 }

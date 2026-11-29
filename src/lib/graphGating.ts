@@ -127,6 +127,7 @@ export interface GraphPayload {
   pies?: Array<GraphPieSliceItem | [string, number] | string | any> | string
   lineSeries?: Array<GraphLineSeriesItem | [number, number][] | string | any> | string
   shadedRegions?: Array<GraphShadedRegionItem | string | any> | string
+  slope?: boolean
   domain?: [number, number]
   range?: [number, number]
   title?: string
@@ -395,6 +396,13 @@ export function parseGraphFormulas(formula?: any, formulas?: any): GraphFormulaI
           const d0 = Number(item.domain[0])
           const d1 = Number(item.domain[1])
           if (!isNaN(d0) && !isNaN(d1)) domain = [d0, d1]
+        } else if (typeof item.domain === 'string') {
+          const dm = item.domain.match(/\[\s*([\-\d\.]+)\s*,\s*([\-\d\.]+)\s*\]/)
+          if (dm) {
+            const d0 = parseFloat(dm[1])
+            const d1 = parseFloat(dm[2])
+            if (!isNaN(d0) && !isNaN(d1)) domain = [d0, d1]
+          }
         }
         result.push({
           formula: fStr,
@@ -646,37 +654,62 @@ export function parseGraphPolygons(raw: any): GraphPolygonItem[] {
           }
         } catch {}
       }
-      return
-    }
-
-    if (Array.isArray(p) && p.length >= 3 && Array.isArray(p[0])) {
-      const pts: [number, number][] = []
-      for (const pt of p) {
-        if (Array.isArray(pt) && pt.length >= 2) {
-          const x = Number(pt[0])
-          const y = Number(pt[1])
-          if (!isNaN(x) && !isNaN(y)) pts.push([x, y])
+      const tupleMatches = Array.from(trimmed.matchAll(/\(\s*([\-\d\.]+)\s*,\s*([\-\d\.]+)\s*\)/g))
+      if (tupleMatches.length >= 3) {
+        const pts: [number, number][] = tupleMatches
+          .map((m) => [parseFloat(m[1]), parseFloat(m[2])] as [number, number])
+          .filter(([x, y]) => !isNaN(x) && !isNaN(y))
+        if (pts.length >= 3) {
+          result.push({ points: pts })
         }
       }
-      if (pts.length >= 3) {
-        result.push({ points: pts })
-      }
       return
     }
 
-    if (typeof p === 'object' && p !== null && Array.isArray(p.points)) {
+    const extractVertexList = (src: any): [number, number][] => {
       const pts: [number, number][] = []
-      for (const pt of p.points) {
+      if (typeof src === 'string') {
+        const tupleMatches = Array.from(src.matchAll(/\(\s*([\-\d\.]+)\s*,\s*([\-\d\.]+)\s*\)/g))
+        for (const m of tupleMatches) {
+          const x = parseFloat(m[1])
+          const y = parseFloat(m[2])
+          if (!isNaN(x) && !isNaN(y)) pts.push([x, y])
+        }
+        return pts
+      }
+      if (!Array.isArray(src)) return pts
+      for (const pt of src) {
         if (Array.isArray(pt) && pt.length >= 2) {
           const x = Number(pt[0])
           const y = Number(pt[1])
           if (!isNaN(x) && !isNaN(y)) pts.push([x, y])
+        } else if (typeof pt === 'string') {
+          const tupleMatch = pt.match(/\(\s*([\-\d\.]+)\s*,\s*([\-\d\.]+)\s*\)/)
+          if (tupleMatch) {
+            const x = parseFloat(tupleMatch[1])
+            const y = parseFloat(tupleMatch[2])
+            if (!isNaN(x) && !isNaN(y)) pts.push([x, y])
+          }
         } else if (typeof pt === 'object' && pt !== null && 'x' in pt && 'y' in pt) {
           const x = Number(pt.x)
           const y = Number(pt.y)
           if (!isNaN(x) && !isNaN(y)) pts.push([x, y])
         }
       }
+      return pts
+    }
+
+    if (Array.isArray(p) && p.length >= 3 && (Array.isArray(p[0]) || typeof p[0] === 'string' || (typeof p[0] === 'object' && p[0] !== null && 'x' in p[0] && 'y' in p[0]))) {
+      const pts = extractVertexList(p)
+      if (pts.length >= 3) {
+        result.push({ points: pts })
+      }
+      return
+    }
+
+    const ptsSource = p?.points ?? p?.vertices ?? null
+    if (typeof p === 'object' && p !== null && ptsSource) {
+      const pts = extractVertexList(ptsSource)
       if (pts.length >= 3) {
         result.push({
           points: pts,
@@ -696,6 +729,19 @@ export function parseGraphPolygons(raw: any): GraphPolygonItem[] {
     }
     raw.forEach(parseSinglePolygon)
     return result
+  }
+
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim()
+    if (trimmed.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(trimmed)
+        if (Array.isArray(parsed)) return parseGraphPolygons(parsed)
+      } catch {}
+    }
+    parseSinglePolygon(trimmed)
+  } else if (typeof raw === 'object' && raw !== null) {
+    parseSinglePolygon(raw)
   }
 
   return result
@@ -961,8 +1007,9 @@ export function parseGraphLineSeries(raw: any): GraphLineSeriesItem[] {
       if (pts.length >= 2) result.push({ points: pts })
       return
     }
-    if (typeof item === 'object' && Array.isArray(item.points)) {
-      const pts = extractPts(item.points)
+    const rawSeriesPts = Array.isArray(item?.points) ? item.points : Array.isArray(item?.data) ? item.data : Array.isArray(item?.values) ? item.values : null
+    if (typeof item === 'object' && rawSeriesPts) {
+      const pts = extractPts(rawSeriesPts)
       if (pts.length >= 2) {
         result.push({
           points: pts,
@@ -1009,13 +1056,29 @@ export function parseGraphShadedRegions(raw: any): GraphShadedRegionItem[] {
       return
     }
     if (typeof r === 'object') {
-      const formula = typeof r.formula === 'string' ? r.formula : undefined
-      const upperFormula = typeof r.upperFormula === 'string' ? r.upperFormula : formula
-      const lowerFormula = typeof r.lowerFormula === 'string' ? r.lowerFormula : undefined
+      const formula = typeof r.formula === 'string' ? r.formula : (typeof r.fn === 'string' ? r.fn : undefined)
+      const upperFormula = typeof r.upperFormula === 'string'
+        ? r.upperFormula
+        : (typeof r.upper === 'string' ? r.upper : formula)
+      const lowerFormula = typeof r.lowerFormula === 'string'
+        ? r.lowerFormula
+        : (typeof r.lower === 'string' ? r.lower : undefined)
       if (!upperFormula) return
       let domain: [number, number] | undefined
       if (Array.isArray(r.domain) && r.domain.length >= 2) {
         const d0 = Number(r.domain[0]); const d1 = Number(r.domain[1])
+        if (!isNaN(d0) && !isNaN(d1)) domain = [d0, d1]
+      } else if (typeof r.domain === 'string') {
+        const dm = r.domain.match(/\[\s*([\-\d\.]+)\s*,\s*([\-\d\.]+)\s*\]/)
+        if (dm) {
+          const d0 = parseFloat(dm[1]); const d1 = parseFloat(dm[2])
+          if (!isNaN(d0) && !isNaN(d1)) domain = [d0, d1]
+        }
+      } else if (r.from !== undefined && r.to !== undefined) {
+        const d0 = Number(r.from); const d1 = Number(r.to)
+        if (!isNaN(d0) && !isNaN(d1)) domain = [d0, d1]
+      } else if (r.xMin !== undefined && r.xMax !== undefined) {
+        const d0 = Number(r.xMin); const d1 = Number(r.xMax)
         if (!isNaN(d0) && !isNaN(d1)) domain = [d0, d1]
       }
       result.push({
@@ -1102,9 +1165,10 @@ export function isValidGraphPayload(payload?: GraphPayload | null): boolean {
   }
 
   const allAreMeaningless = cleanFormulas.length > 0 && cleanFormulas.every(isMeaninglessLine)
+  const hasFilledOrSlopeCurve = parsedFormulas.some((f) => f.filled) || Boolean(payload.slope && cleanFormulas.length > 0)
 
-  // If the formulas are solely meaningless y = x lines AND there are no points or segments, reject!
-  if (allAreMeaningless && !hasPoints) {
+  // If the formulas are solely meaningless y = x lines AND there are no points, segments, fills, or slope teaching context, reject!
+  if (allAreMeaningless && !hasPoints && !hasFilledOrSlopeCurve) {
     return false
   }
 
@@ -1152,8 +1216,17 @@ export function isLegitimateGraphTopic(
     t.includes('titrat') || t.includes('phase') || t.includes('temperature') || t.includes('boyle') || t.includes('charles') ||
     Boolean(payload && isValidGraphPayload(payload))
   );
+  const isBioDataChart = s.includes('bio') && Boolean(
+    payload && (
+      parseGraphBars(payload.bars).length > 0 ||
+      parseGraphPies(payload.pies).length > 0 ||
+      parseGraphLineSeries(payload.lineSeries).length > 0 ||
+      parseGraphShadedRegions(payload.shadedRegions).length > 0 ||
+      (/\b(?:rate|growth|activity|population|distribution|concentration|enzyme|photosynthesis|transpiration)\b/i.test(t) && isValidGraphPayload(payload))
+    )
+  );
 
-  if (!isMathSubject && !isPhysicsSubject && !isChemistryPhysical) {
+  if (!isMathSubject && !isPhysicsSubject && !isChemistryPhysical && !isBioDataChart) {
     return false;
   }
 
@@ -1206,4 +1279,81 @@ export function isLegitimateGraphTopic(
 
   // Allow dynamic graph calls for both Mathematics and Physics topics without rigid keyword allowlists
   return true;
+}
+
+/**
+ * Converts curriculum JSON `mafs_graph_config` objects into a `GraphPayload`
+ * for `MafsGraphCanvas` (supports lines->segments, curves->formulas, points, circles, polygons, vectors, bars).
+ */
+export function buildGraphPayloadFromMafsConfig(
+  cfg: any,
+  title?: string,
+  callout?: string
+): GraphPayload | null {
+  if (!cfg || typeof cfg !== 'object') return null
+
+  const domain: [number, number] | undefined =
+    Array.isArray(cfg.x_range) && cfg.x_range.length >= 2
+      ? [Number(cfg.x_range[0]), Number(cfg.x_range[1])]
+      : Array.isArray(cfg.domain) && cfg.domain.length >= 2
+      ? [Number(cfg.domain[0]), Number(cfg.domain[1])]
+      : undefined
+
+  const range: [number, number] | undefined =
+    Array.isArray(cfg.y_range) && cfg.y_range.length >= 2
+      ? [Number(cfg.y_range[0]), Number(cfg.y_range[1])]
+      : Array.isArray(cfg.range) && cfg.range.length >= 2
+      ? [Number(cfg.range[0]), Number(cfg.range[1])]
+      : undefined
+
+  const segments: GraphSegmentItem[] = Array.isArray(cfg.lines)
+    ? cfg.lines
+        .filter((l: any) => l && l.x1 !== undefined && l.y1 !== undefined && l.x2 !== undefined && l.y2 !== undefined)
+        .map((l: any) => ({
+          start: [Number(l.x1), Number(l.y1)] as [number, number],
+          end: [Number(l.x2), Number(l.y2)] as [number, number],
+          label: typeof l.label === 'string' ? l.label : undefined,
+          color: typeof l.color === 'string' ? l.color : undefined,
+          dashed: Boolean(l.dashed),
+        }))
+    : Array.isArray(cfg.segments)
+    ? cfg.segments
+    : []
+
+  const formulas: GraphFormulaItem[] = Array.isArray(cfg.curves)
+    ? cfg.curves
+        .filter((c: any) => c && (typeof c.fn === 'string' || typeof c.formula === 'string'))
+        .map((c: any) => ({
+          formula: String(c.fn || c.formula),
+          color: typeof c.color === 'string' ? c.color : undefined,
+          label: typeof c.label === 'string' ? c.label : undefined,
+          filled: Boolean(c.filled || c.fillColor),
+          fillColor: typeof c.fillColor === 'string' ? c.fillColor : undefined,
+          fillOpacity: typeof c.fillOpacity === 'number' ? c.fillOpacity : undefined,
+          domain: Array.isArray(c.domain) && c.domain.length >= 2 ? [Number(c.domain[0]), Number(c.domain[1])] : undefined,
+        }))
+    : Array.isArray(cfg.formulas)
+    ? cfg.formulas
+    : []
+
+  const payload: GraphPayload = {
+    ...(typeof cfg.formula === 'string' ? { formula: cfg.formula } : {}),
+    ...(formulas.length > 0 ? { formulas } : {}),
+    ...(segments.length > 0 ? { segments } : {}),
+    ...(cfg.points ? { points: cfg.points } : {}),
+    ...(cfg.circles ? { circles: cfg.circles } : {}),
+    ...(cfg.polygons ? { polygons: cfg.polygons } : {}),
+    ...(cfg.vectors ? { vectors: cfg.vectors } : {}),
+    ...(cfg.bars ? { bars: cfg.bars } : {}),
+    ...(cfg.texts ? { texts: cfg.texts } : {}),
+    ...(cfg.pies ? { pies: cfg.pies } : {}),
+    ...(cfg.lineSeries ? { lineSeries: cfg.lineSeries } : {}),
+    ...(cfg.shadedRegions ? { shadedRegions: cfg.shadedRegions } : {}),
+    ...(domain ? { domain } : {}),
+    ...(range ? { range } : {}),
+    title: title || cfg.title || 'Coordinate Visualization',
+    callout: callout || cfg.callout || '',
+  }
+
+  return isValidGraphPayload(payload) ? payload : null
 }

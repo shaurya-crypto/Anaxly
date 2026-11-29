@@ -18,6 +18,7 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import { WritingPositionInfo } from './GreenChalkboard'
+import { stripSpeechControlArtifacts } from './chalkboardTypography'
 
 const SobiAvatar = createAvatar(avatarDefinition as any)
 
@@ -112,8 +113,8 @@ export function SobiCompanion({
       safePlay('listening')
       safeExpression('attentive-left')
       if (latestTranscript) {
-        // Strip tags and trim
-        const clean = latestTranscript.replace(/\[[^\]]+\]/g, '').trim()
+        // Strip speech artifacts, bracket directives and trim
+        const clean = stripSpeechControlArtifacts(latestTranscript.replace(/\[[^\]]+\]/g, '')).trim()
         if (clean) {
           setLastSpeechBubble(clean.length > 120 ? clean.slice(-120) + '...' : clean)
           setSpeechBubbleOpen(true)

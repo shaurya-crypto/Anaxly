@@ -72,6 +72,7 @@ export interface MafsGraphCanvasProps {
   pies?: Array<GraphPieSliceItem | string | any> | string
   lineSeries?: Array<GraphLineSeriesItem | any> | string
   shadedRegions?: Array<GraphShadedRegionItem | any> | string
+  slope?: boolean
   domain?: [number, number]
   range?: [number, number]
   title?: string
@@ -212,6 +213,7 @@ export function MafsGraphCanvas({
   pies,
   lineSeries,
   shadedRegions,
+  slope = false,
   domain = [-5, 5],
   range = [-5, 5],
   title,
@@ -359,14 +361,42 @@ export function MafsGraphCanvas({
     })
 
     parsedShadedRegions.forEach((reg) => {
-      if (reg.domain) {
-        xs.push(reg.domain[0], reg.domain[1])
+      const regDomain = reg.domain || domain
+      xs.push(regDomain[0], regDomain[1])
+      const uFn = compileFormulaFn(reg.upperFormula || reg.formula || '')
+      const lFn = reg.lowerFormula ? compileFormulaFn(reg.lowerFormula) : null
+      if (uFn) {
+        for (let i = 0; i <= 12; i++) {
+          const sx = regDomain[0] + (regDomain[1] - regDomain[0]) * (i / 12)
+          const uy = uFn(sx)
+          if (Number.isFinite(uy) && Math.abs(uy) <= 100) ys.push(uy)
+          if (lFn) {
+            const ly = lFn(sx)
+            if (Number.isFinite(ly) && Math.abs(ly) <= 100) ys.push(ly)
+          } else {
+            ys.push(0)
+          }
+        }
       }
     })
 
     rawFormulasList.forEach((f) => {
+      const fDomain = f.domain || (xs.length >= 2 ? [Math.min(...xs), Math.max(...xs)] : domain)
       if (f.domain) {
         xs.push(f.domain[0], f.domain[1])
+      } else if (xs.length === 0) {
+        xs.push(domain[0], domain[1])
+      }
+      const fn = compileFormulaFn(f.formula)
+      if (fn) {
+        for (let i = 0; i <= 12; i++) {
+          const sx = fDomain[0] + (fDomain[1] - fDomain[0]) * (i / 12)
+          const sy = fn(sx)
+          if (Number.isFinite(sy) && Math.abs(sy) <= 100) ys.push(sy)
+        }
+        if (f.filled || f.fillColor) {
+          ys.push(0)
+        }
       }
     })
 
@@ -645,6 +675,7 @@ export function MafsGraphCanvas({
 
   const resolvedHeight =
     height || (displayMode === 'maximized' ? 640 : displayMode === 'docked' ? 500 : 400)
+  const yLabelOffset = Math.max(0.35, (viewRange[1] - viewRange[0]) * 0.045)
 
   const pieTotal = parsedPies.reduce((sum, s) => sum + Math.max(0, s.value), 0)
 
@@ -1003,6 +1034,8 @@ export function MafsGraphCanvas({
             if (polyPts.length < 3) return null
             const midX = (regDomain[0] + regDomain[1]) / 2
             const midY = reg.upperFn(midX)
+            const lowY = reg.lowerFn ? reg.lowerFn(midX) : 0
+            const labelY = Number.isFinite(lowY) ? (midY + lowY) / 2 : midY * 0.5
             return (
               <React.Fragment key={`shaded-region-${idx}`}>
                 <Polygon
@@ -1012,7 +1045,7 @@ export function MafsGraphCanvas({
                   weight={0}
                 />
                 {reg.label && animT >= 0.8 && Number.isFinite(midY) && (
-                  <Text x={midX} y={midY * 0.5} color="#0F172A" size={11}>
+                  <Text x={midX} y={labelY} color="#0F172A" size={11}>
                     {reg.label}
                   </Text>
                 )}
@@ -1222,6 +1255,77 @@ export function MafsGraphCanvas({
             />
           )}
 
+          {/* Optional Slope Triangle Indicator (Δy / Δx) across Curves, Segments, or Line Series */}
+          {slope && animT >= 0.5 && (() => {
+            const spanX = Math.max(1, viewDomain[1] - viewDomain[0])
+            let x0 = 0
+            let x1 = 0
+            let y0 = NaN
+            let y1 = NaN
+
+            if (primaryFn) {
+              const dx = Math.max(0.5, Math.min(2, Number((spanX * 0.16).toFixed(2))))
+              x0 = 1 >= viewDomain[0] + 0.5 && 1 + dx <= viewDomain[1] - 0.5
+                ? 1
+                : Number(((viewDomain[0] + viewDomain[1]) / 2 - dx / 2).toFixed(2))
+              x1 = x0 + dx
+              y0 = primaryFn(x0)
+              y1 = primaryFn(x1)
+            } else if (parsedSegments[0] && parsedSegments[0].end[0] !== parsedSegments[0].start[0]) {
+              const s = parsedSegments[0]
+              x0 = s.start[0]
+              y0 = s.start[1]
+              x1 = s.end[0]
+              y1 = s.end[1]
+            } else if (parsedLineSeries[0]?.points?.length >= 2) {
+              const pts = parsedLineSeries[0].points
+              const seg = pts.slice(0, -1).find((p, i) => pts[i + 1][0] !== p[0])
+              const idxSeg = seg ? pts.indexOf(seg) : 0
+              const pA = pts[idxSeg]
+              const pB = pts[idxSeg + 1]
+              if (pA && pB && pB[0] !== pA[0]) {
+                x0 = pA[0]
+                y0 = pA[1]
+                x1 = pB[0]
+                y1 = pB[1]
+              }
+            }
+
+            const dx = x1 - x0
+            if (dx === 0 || !Number.isFinite(y0) || !Number.isFinite(y1)) return null
+            const dy = y1 - y0
+            const slopeVal = dy / dx
+            const runLabel = Number.isInteger(dx) ? String(dx) : dx.toFixed(1)
+            const riseLabel = Number.isInteger(dy) ? String(dy) : dy.toFixed(2)
+            const mLabel = Number.isInteger(slopeVal) ? String(slopeVal) : slopeVal.toFixed(2)
+            return (
+              <React.Fragment>
+                <Line.Segment
+                  point1={[x0, y0]}
+                  point2={[x1, y0]}
+                  color="#F59E0B"
+                  style="dashed"
+                  weight={2}
+                />
+                <Line.Segment
+                  point1={[x1, y0]}
+                  point2={[x1, y1]}
+                  color="#F59E0B"
+                  style="dashed"
+                  weight={2}
+                />
+                <Point x={x0} y={y0} color="#F59E0B" svgCircleProps={{ r: 4 }} />
+                <Point x={x1} y={y1} color="#F59E0B" svgCircleProps={{ r: 4 }} />
+                <Text x={(x0 + x1) / 2} y={y0 - yLabelOffset * 0.9} color="#B45309" size={11}>
+                  {`Δx = ${runLabel}`}
+                </Text>
+                <Text x={x1 + Math.max(0.4, spanX * 0.05)} y={(y0 + y1) / 2} color="#B45309" size={11}>
+                  {`Δy = ${riseLabel} (m = ${mLabel})`}
+                </Text>
+              </React.Fragment>
+            )
+          })()}
+
           {/* Key Critical Points with Staged Reveal */}
           {parsedPoints.map((pt, idx) => {
             const pointT = prefersReducedMotion ? 1 : Math.min(1, Math.max(0, (animT - idx * 0.05) * 1.8))
@@ -1251,7 +1355,7 @@ export function MafsGraphCanvas({
                 {pointT >= 0.6 && (
                   <Text
                     x={pt.x}
-                    y={pt.y + 0.45}
+                    y={pt.y + yLabelOffset}
                     color="#0F172A"
                     size={12}
                   >
@@ -1313,7 +1417,7 @@ export function MafsGraphCanvas({
                 {barT >= 0.8 && (
                   <Text
                     x={midX}
-                    y={bar.height + (bar.height >= 0 ? 0.45 : -0.45)}
+                    y={bar.height + (bar.height >= 0 ? yLabelOffset : -yLabelOffset)}
                     color="#0F172A"
                     size={12}
                   >
@@ -1323,7 +1427,7 @@ export function MafsGraphCanvas({
                 {bar.label && (
                   <Text
                     x={midX}
-                    y={-0.5}
+                    y={-yLabelOffset * 1.15}
                     color="#475569"
                     size={11}
                   >
@@ -1482,7 +1586,7 @@ export function MafsGraphCanvas({
                   {c.label && (
                     <Text
                       x={c.center[0]}
-                      y={c.center[1] + c.radius + 0.4}
+                      y={c.center[1] + c.radius + yLabelOffset * 0.9}
                       color="#0F172A"
                       size={12}
                     >
@@ -1531,7 +1635,7 @@ export function MafsGraphCanvas({
                 {c.label && animT >= 0.75 && (
                   <Text
                     x={c.center[0]}
-                    y={c.center[1] + c.radius + 0.4}
+                    y={c.center[1] + c.radius + yLabelOffset * 0.9}
                     color="#0F172A"
                     size={12}
                   >

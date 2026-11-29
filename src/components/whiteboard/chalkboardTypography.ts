@@ -114,6 +114,20 @@ function replaceBalancedLatexFrac(input: string): string {
   return out
 }
 
+/**
+ * Strips Gemini Live native audio prosody / ASR control artifacts
+ * (e.g. `<no-speech>`, `{pause}`, `[inaudible]`, `<|no_speech|>`) across chunks.
+ */
+export function stripSpeechControlArtifacts(text: string): string {
+  if (!text || typeof text !== 'string') return ''
+  return text
+    .replace(/[<\[]\s*(?:no[-_ ]?speech|silence|noise|laughter|music|inaudible|pause)\s*[>\]]/gi, ' ')
+    .replace(/\{\s*(?:pause|silence|noise|no[-_ ]?speech)\s*\}/gi, ' ')
+    .replace(/<\|(?:no_speech|pause|audio_sentinel|end_of_task|silence)\|>/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 export function cleanChalkboardTypography(text: string): string {
   if (!text || typeof text !== 'string') return text || ''
   // Normalize to NFC and strip zero-width characters so NFD mojibake (e.g. A\u0303[) heals reliably
@@ -193,7 +207,7 @@ export function cleanChalkboardTypography(text: string): string {
     [/\\vec\{([A-Za-z])\}/g, '$1\u20D7'],
     [/\\vec\s+([A-Za-z])/g, '$1\u20D7'],
     [/\\sqrt\s*([0-9a-zA-Z]+)/g, '√$1'],
-    [/\bsqrt\s*\(/gi, '√('],
+    [/\bsqrt(?=[0-9a-zA-Z\(])/gi, '√'],
     [/\\left\s*([\(\[\|])/g, '$1'],
     [/\\right\s*([\)\]\|])/g, '$1'],
   ]
@@ -201,6 +215,14 @@ export function cleanChalkboardTypography(text: string): string {
   for (const [regex, rep] of latexReplacements) {
     out = out.replace(regex, rep)
   }
+
+  // 4b. Decode literal escaped newlines (\n, \r\n, \r) and standalone /n line breaks AFTER LaTeX
+  // commands (\nu, \nabla, \neq, \rightarrow, \rho) have already converted to Unicode symbols.
+  out = out.replace(/\\r\\n|\\n|\\r/g, '\n')
+  out = out.replace(
+    /\s*\/n\s*(?=(?:Problem|Question|Given|To\s+(?:Find|Prove)|Formula|Theorem|Law|Substitution|Calculation|Rough|Answer|Final|Boxed|Step\s*\d+|[A-Z•\-]))|(?<=^|\s)\/n(?=\s|$)/g,
+    '\n'
+  )
 
   // 5. Bullet lists at the start of a line or paragraph: * Item -> • Item
   out = out.replace(/(^|\n)\s*\*\s+/g, '$1• ')
@@ -353,4 +375,204 @@ export function cleanChalkboardTypography(text: string): string {
 export function hasMathUnicode(text: string): boolean {
   if (!text) return false
   return /[√∛∜∫∬∮∑∏∂∇θΔλπΩαβγστφω±×÷·≤≥≠≈→⇒↔⇌∠⊥∥∞∝∓°½¼¾⅓⅔⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]/.test(text)
+}
+
+export interface ParsedBracketDirective {
+  fullMatch: string
+  tagType: string
+  payload: string
+  start: number
+  end: number
+}
+
+const KNOWN_DIRECTIVE_TAG_SET = new Set([
+  'NEW_PAGE', 'PAGE_NEW', 'NEXT_PAGE', 'CLEAR_ROUGH', 'CLEAR_NOTES', 'REWRITE_NOTES',
+  'CLEAR_BOARD', 'ERASE_BOARD', 'BOARD_TITLE', 'TITLE', 'BOARD_NOTE', 'NOTE',
+  'WRITE_BOARD', 'WRITE_CHALKBOARD', 'CHALKBOARD', 'BOARD', 'DRAW_NOTE', 'TEXT',
+  'BOARD_STEP', 'STEP', 'HIGHLIGHT_BOX', 'FLOWCHART', 'HIGHLIGHT', 'HIGHLIGHT_WORD',
+  'HIGHLIGHT_SENTENCE', 'FOCUS_WORD', 'FOCUS_PHRASE', 'ROUGH_WORK', 'ROUGH',
+  'SET_COLOR', 'CHALK_COLOR', 'COLOR', 'NUMERICAL', 'WORKED_EXAMPLE', 'SOLVE',
+  'MATH_SOLVE', 'BOARD_NUMERICAL', 'GIVEN', 'BOARD_GIVEN', 'FORMULA', 'BOARD_FORMULA',
+  'SUBSTITUTION', 'SUBSTITUTE', 'CALCULATION', 'FINAL_ANSWER', 'BOXED_ANSWER',
+  'TABLE', 'COMPARISON_TABLE', 'GEOMETRY', 'SHAPE', 'POLYGON', 'DRAW_SHAPE',
+  'QUESTION', 'CHECKPOINT_QUESTION', 'BOARD_QUESTION', 'STUDENT_ANSWER',
+  'STUDENT_RESPONSE', 'STUDENT', 'VERDICT', 'ANSWER_VERDICT', 'CORRECTION',
+  'EXAM_QUESTION', 'TIMELINE', 'SVG', 'SVG_DIAGRAM', 'RENDER_SVG', 'RENDER_SVG_DIAGRAM',
+  'GRAPH', 'DRAW_GRAPH', 'DIAGRAM', 'DRAW_DIAGRAM', 'IMAGE', 'DRAW_IMAGE',
+  'VIDEO', 'DRAW_VIDEO', 'CONFIRM_END_CHAPTER', 'START_QUIZ', 'OPEN_QUIZ',
+  'CHAPTER_SUMMARY', 'MODULE_DONE', 'LESSON_COMPLETE', 'CONCEPT_FOCUS', 'FOCUS',
+  'CONCEPT_DONE', 'CONCEPT_MASTERED', 'MASTERED', 'CONCEPT_GOTO', 'GOTO_CONCEPT',
+  'RESET_MODULE_PROGRESS', 'TEACH_FROM_START', 'INTUITION', 'INSIGHT',
+  'DEFINITION', 'LAW', 'EXAMPLE', 'ILLUSTRATION', 'DERIVATION', 'SCENE',
+  'UPDATE_SCENE', 'CLOSE_SCENE', 'STAGE', 'PHASE', 'CHECKPOINT', 'CONCEPT',
+])
+
+/**
+ * Extracts `[TAG]` and `[TAG: payload]` directives with balanced square-bracket depth tracking
+ * so nested brackets in math (e.g. `√[(4 - 1)²]` or `Boxed Answer: [ OP = 13 ]`) never truncate.
+ */
+export function extractBracketDirectives(rawText: string): ParsedBracketDirective[] {
+  if (!rawText) return []
+  const results: ParsedBracketDirective[] = []
+  const len = rawText.length
+  let i = 0
+
+  while (i < len) {
+    if (rawText[i] === '[') {
+      const tagMatch = rawText.slice(i + 1).match(/^([A-Z][A-Z0-9_]*)\s*(?::([\s\S]*)|(\]))/)
+      if (tagMatch) {
+        const tagType = tagMatch[1].toUpperCase()
+        if (KNOWN_DIRECTIVE_TAG_SET.has(tagType)) {
+          const afterTagIdx = i + 1 + tagMatch[1].length
+          let j = afterTagIdx
+          while (j < len && /\s/.test(rawText[j])) j++
+          if (rawText[j] === ']') {
+            results.push({
+              fullMatch: rawText.slice(i, j + 1),
+              tagType,
+              payload: '',
+              start: i,
+              end: j + 1,
+            })
+            i = j + 1
+            continue
+          }
+          if (rawText[j] === ':') {
+            let depth = 1
+            let k = j + 1
+            while (k < len && depth > 0) {
+              if (rawText[k] === '[') depth++
+              else if (rawText[k] === ']') depth--
+              k++
+            }
+            if (depth === 0) {
+              const payload = rawText.slice(j + 1, k - 1).trim()
+              results.push({
+                fullMatch: rawText.slice(i, k),
+                tagType,
+                payload,
+                start: i,
+                end: k,
+              })
+              i = k
+              continue
+            }
+          }
+        }
+      }
+    }
+    i++
+  }
+  return results
+}
+
+export function stripBracketDirectives(rawText: string): string {
+  if (!rawText) return ''
+  const directives = extractBracketDirectives(rawText)
+  if (directives.length === 0) return rawText
+  let out = ''
+  let cursor = 0
+  for (const d of directives) {
+    out += rawText.slice(cursor, d.start)
+    cursor = d.end
+  }
+  out += rawText.slice(cursor)
+  return out
+}
+
+export interface ParsedNumericalSolution {
+  problem?: string
+  toFind?: string
+  given?: string
+  formula?: string
+  substitution?: string
+  calculation?: string
+  rough?: string
+  answer: string
+  unit?: string
+}
+
+export function parseNumericalSolutionPayload(payload: string): ParsedNumericalSolution {
+  const solutionData: ParsedNumericalSolution = { answer: '' }
+  if (!payload || !payload.trim()) return solutionData
+
+  // Decode escaped \n or standalone /n before splitting sections
+  const normalized = payload
+    .replace(/\\r\\n|\\n|\\r/g, '\n')
+    .replace(
+      /\s*\/n\s*(?=(?:Problem|Question|Given|To\s+(?:Find|Prove)|Formula|Theorem|Law|Substitution|Calculation|Rough|Answer|Final|Boxed|Step\s*\d+|[A-Z•\-]))|(?<=^|\s)\/n(?=\s|$)/g,
+      '\n'
+    )
+
+  const parts = normalized
+    .split(/(?<!\|)\|(?!\|)|\n|;\s*(?=(?:problem|to\s+find|to\s+prove|given|formula|theorem|law|substitution|sub|calculation|rough|step\s*\d+|answer|final|boxed\s*answer|unit)\s*[:\.\-])/i)
+    .map((s) => s.trim())
+    .filter(Boolean)
+
+  for (const p of parts) {
+    const lower = p.toLowerCase()
+    const colonIdx = p.indexOf(':')
+    const valAfterColon = colonIdx >= 0 ? p.substring(colonIdx + 1).trim() : ''
+
+    if (lower.startsWith('problem:') || lower.startsWith('question:')) {
+      solutionData.problem = valAfterColon
+    } else if (lower.startsWith('to find:') || lower.startsWith('to prove:')) {
+      solutionData.toFind = p
+    } else if (lower.startsWith('given:')) {
+      solutionData.given = valAfterColon
+    } else if (lower.startsWith('formula:') || lower.startsWith('theorem:') || lower.startsWith('law:')) {
+      solutionData.formula = valAfterColon
+    } else if (
+      lower.startsWith('substitution:') ||
+      lower.startsWith('sub:') ||
+      lower.startsWith('step 1:') ||
+      lower.startsWith('step1:')
+    ) {
+      solutionData.substitution = solutionData.substitution
+        ? `${solutionData.substitution}\n${valAfterColon}`
+        : valAfterColon
+    } else if (
+      lower.startsWith('calculation:') ||
+      lower.startsWith('step 2:') ||
+      lower.startsWith('step2:')
+    ) {
+      solutionData.calculation = solutionData.calculation
+        ? `${solutionData.calculation}\n${valAfterColon}`
+        : valAfterColon
+    } else if (/^step\s*\d+\s*:/i.test(lower)) {
+      solutionData.calculation = solutionData.calculation
+        ? `${solutionData.calculation}\n${p}`
+        : valAfterColon
+    } else if (lower.startsWith('rough:') || lower.startsWith('rough work:')) {
+      solutionData.rough = valAfterColon
+    } else if (
+      lower.startsWith('boxed answer:') ||
+      lower.startsWith('final answer:') ||
+      lower.startsWith('answer:') ||
+      lower.startsWith('final:') ||
+      lower.startsWith('ans:')
+    ) {
+      solutionData.answer = valAfterColon
+    } else if (lower.startsWith('unit:') || lower.startsWith('units:')) {
+      solutionData.unit = valAfterColon
+    } else if (!solutionData.problem && !solutionData.given && !solutionData.formula) {
+      solutionData.problem = p
+    } else if (solutionData.substitution && !solutionData.answer && /^(?:therefore|hence|so|ans)\b|=/i.test(lower)) {
+      solutionData.calculation = solutionData.calculation ? `${solutionData.calculation}\n${p}` : p
+    } else if (!solutionData.answer) {
+      solutionData.answer = p
+    } else {
+      solutionData.calculation = solutionData.calculation ? `${solutionData.calculation}\n${p}` : p
+    }
+  }
+
+  // If the last calculation line holds the final equality/result and answer is still empty, promote it cleanly
+  if (!solutionData.answer && solutionData.calculation) {
+    const calcLines = solutionData.calculation.split('\n').map((l) => l.trim()).filter(Boolean)
+    if (calcLines.length > 0) {
+      solutionData.answer = calcLines[calcLines.length - 1]
+    }
+  }
+
+  return solutionData
 }

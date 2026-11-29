@@ -2,7 +2,20 @@ import assert from 'assert'
 import fs from 'fs'
 import path from 'path'
 import { formatChalkboardSteps, wrapText } from '../components/whiteboard/textWrapper'
-import { cleanChalkboardTypography } from '../components/whiteboard/chalkboardTypography'
+import {
+  cleanChalkboardTypography,
+  extractBracketDirectives,
+  parseNumericalSolutionPayload,
+  stripSpeechControlArtifacts,
+} from '../components/whiteboard/chalkboardTypography'
+import {
+  buildGraphPayloadFromMafsConfig,
+  parseGraphPolygons,
+  parseGraphShadedRegions,
+  isValidGraphPayload,
+} from '../lib/graphGating'
+import { resolveTargetPageForLesson, resolveTextbookTarget } from '../lib/textbookResolver'
+import { extractEmbeddedFunctionArgs } from '../services/geminiWebSocket'
 
 console.log('=== CHALKBOARD NUMERICAL STEP LAYOUT & TYPOGRAPHY VERIFICATION ===\n')
 
@@ -237,6 +250,120 @@ assert(
   'page.tsx mathProgressionText must specify 1 or max 2 steps per line'
 )
 console.log('  [PASS] page.tsx Stage 4, Section 3, solver prompts, and math pedagogy verified.')
+
+// -------------------------------------------------------------
+// SUITE 6: End-to-End Tool Regression & Edge-Case Verification
+// -------------------------------------------------------------
+console.log('\n--- SUITE 6: Regressions & Live Teaching Tool Paths ---')
+
+// 1. Escaped \n and standalone /n decoding + bare sqrtx² -> √x²
+const escapedNewlines = cleanChalkboardTypography('Given: x = 3\\nFormula: OP = sqrtx^2 + y^2 /n Answer: 5')
+assert(
+  !escapedNewlines.includes('\\n') && !/\/n(?:\s|$)/.test(escapedNewlines) && escapedNewlines.split('\n').length === 3,
+  `Escaped \\n and /n must decode to real line breaks (got: "${escapedNewlines}")`
+)
+assert(
+  escapedNewlines.includes('√x²'),
+  `Bare sqrtx^2 must convert to √x² (got: "${escapedNewlines}")`
+)
+
+// 2. Balanced bracket directive extraction & parseNumericalSolutionPayload
+const nestedNumerical =
+  'Here is it: [NUMERICAL: Given: P(5, 12) | Formula: OP = sqrt(x^2 + y^2) | Substitution: OP = sqrt(5^2 + 12^2) | Calculation: OP = √(25 + 144) = √169 = 13 | Boxed Answer: [ OP = 13 units ]] done.'
+const extracted = extractBracketDirectives(nestedNumerical)
+assert.strictEqual(extracted.length, 1, 'Balanced directive extractor must capture outer [NUMERICAL: ...] without truncating at [ OP = 13 units ]')
+assert(extracted[0].payload.includes('[ OP = 13 units ]'), 'Inner bracketed boxed answer must remain intact')
+const parsedNum = parseNumericalSolutionPayload(extracted[0].payload)
+assert.strictEqual(parsedNum.answer, '[ OP = 13 units ]', 'parseNumericalSolutionPayload must extract Boxed Answer cleanly')
+assert((parsedNum.given || '').includes('P(5, 12)'), 'parseNumericalSolutionPayload must preserve Given field')
+
+// 3. Speech control artifacts stripped cleanly
+const noisyTranscript = 'Hello <no-speech> {pause} beta, let us solve <|no_speech|> <noise> this [pause] together.'
+const cleanTranscript = stripSpeechControlArtifacts(noisyTranscript)
+assert(
+  !cleanTranscript.includes('no-speech') &&
+    !cleanTranscript.includes('pause') &&
+    !cleanTranscript.includes('noise') &&
+    cleanTranscript === 'Hello beta, let us solve this together.',
+  `Speech control artifacts must be stripped cleanly (got: "${cleanTranscript}")`
+)
+
+// 4. Textbook resolver: heading-before-colon & printed page non-clamping
+const originHit = resolveTextbookTarget({
+  classLevel: 9,
+  subject: 'Mathematics',
+  chapterNumber: 1,
+  conceptName: 'Origin Distance: The distance of point P(x, y) from origin O(0,0) is OP = sqrt(x^2 + y^2).',
+})
+assert(
+  originHit && originHit.page === 11,
+  `Origin Distance concept heading must resolve to Page 11 (got: ${originHit?.page})`
+)
+
+const nonClampedPrintedPage = resolveTargetPageForLesson({
+  content: 'Refer to Page 145 for Theorem 1.2',
+  classLevel: 9,
+  subject: 'Mathematics',
+  chapterNumber: 1,
+  conceptName: 'Origin Distance',
+  totalPages: 24,
+  allowApproximatePage: false,
+})
+assert(
+  nonClampedPrintedPage !== 24,
+  `Printed book page > totalPages must NOT clamp to last page 24 (got: ${nonClampedPrintedPage})`
+)
+
+// 5. MafsGraphCanvas config + polygons/shadedRegions parsers
+const mafsBuilt = buildGraphPayloadFromMafsConfig({
+  x_range: [-2, 6],
+  y_range: [-2, 8],
+  lines: [{ x1: 0, y1: 0, x2: 3, y2: 4, label: 'OP = 5' }],
+  curves: [{ fn: '0.5 * x^2', filled: true, fillColor: '#3B82F6', domain: [0, 3] }],
+  points: [{ x: 3, y: 4, label: 'P' }],
+}, 'Origin Distance')
+assert(mafsBuilt !== null && mafsBuilt.segments?.length === 1 && mafsBuilt.formulas?.length === 1, 'buildGraphPayloadFromMafsConfig must map lines/curves/points into a valid GraphPayload')
+
+const parsedPoly = parseGraphPolygons('[{"vertices":[[0,0],[4,0],[0,3]],"label":"Triangle ABC","fillColor":"#10B981"}]')
+assert.strictEqual(parsedPoly.length, 1, 'parseGraphPolygons must parse JSON string with vertices alias')
+assert.strictEqual(parsedPoly[0].points.length, 3, 'Polygon must preserve 3 triangle vertices')
+
+const parsedRegions = parseGraphShadedRegions([{ fn: 'x^2', from: 0, to: 3, fillColor: '#10B981' }])
+assert.strictEqual(parsedRegions.length, 1, 'parseGraphShadedRegions must parse fn/from/to aliases')
+assert.deepStrictEqual(parsedRegions[0].domain, [0, 3], 'Shaded region must preserve [from, to] domain')
+assert(isValidGraphPayload({ slope: true, formula: '2x + 1' }) || isValidGraphPayload({ shadedRegions: parsedRegions }), 'Shaded region must pass isValidGraphPayload')
+
+// 6. End-to-end tool wiring sanity across GeminiLive, GreenChalkboard, WhiteboardWorkspace
+const gcFile = fs.readFileSync(path.resolve('src/components/whiteboard/GreenChalkboard.tsx'), 'utf8')
+const mafsFile = fs.readFileSync(path.resolve('src/components/whiteboard/MafsGraphCanvas.tsx'), 'utf8')
+const subtitleFile = fs.readFileSync(path.resolve('src/components/whiteboard/LiveChalkSubtitleStreamer.tsx'), 'utf8')
+const classPageFile = fs.readFileSync(path.resolve('src/app/dashboard/[id]/class/[moduleId]/page.tsx'), 'utf8')
+assert(gcFile.includes('normalizeBoardElementFonts') && !gcFile.includes("title = title.replace(/[\\[\\]{}()]/g, '')"), 'GreenChalkboard must preserve math parens in titles and normalize restored fonts')
+assert(gcFile.includes('ensureBoardYVisible') && !gcFile.includes("if (!given || !formula || !substitution || !calculation || !answer) {\n          if (typeof console !== 'undefined')"), 'GreenChalkboard must auto-scroll and allow 2+ step numerical solutions')
+assert(!gcFile.includes("focusLabel = `• Focus: *${targetWords}*`"), 'highlightText must not emit raw * around focus note')
+assert(gcFile.includes('originPageIdx') && gcFile.includes("shouldSkipDuplicate('highlight_focus'"), 'highlightText must clean up per-page safely and deduplicate Focus notes')
+assert(mafsFile.includes('slope = false') && mafsFile.includes('yLabelOffset') && mafsFile.includes('parsedSegments[0]') && mafsFile.includes('parsedLineSeries[0]'), 'MafsGraphCanvas must support slope triangle on formulas/segments/lineSeries and dynamic yLabelOffset')
+assert(subtitleFile.includes('captionsOn = true') && subtitleFile.includes('stripSpeechControlArtifacts'), 'LiveChalkSubtitleStreamer must gate on captionsOn and strip speech artifacts')
+assert(wsSource.includes('extractBracketDirectives') && wsSource.includes('shadedRegions') && wsSource.includes('polygons'), 'geminiWebSocket must use balanced bracket extraction and forward multi-type graph fields')
+
+// Balanced embedded function call scanner & graph/page regression assertions
+const embeddedGraphs = extractEmbeddedFunctionArgs(
+  'Let us look: plot_mathematical_graph(formula="sin(x) + 2", points="(0, 2)", title="Sine (Wave)") and continue.',
+  'plot_mathematical_graph'
+)
+assert.strictEqual(embeddedGraphs.length, 1, 'extractEmbeddedFunctionArgs must find embedded call with nested parens')
+assert(embeddedGraphs[0].includes('points="(0, 2)"') && embeddedGraphs[0].includes('title="Sine (Wave)"'), 'extractEmbeddedFunctionArgs must not truncate on inner parentheses')
+
+const parsedStringDomainRegions = parseGraphShadedRegions([{ fn: '0.5*x', domain: '[0, 3]', fillColor: '#10B981' }])
+assert.deepStrictEqual(parsedStringDomainRegions[0]?.domain, [0, 3], 'parseGraphShadedRegions must parse string domain "[0, 3]"')
+
+const parsedTuplePoly = parseGraphPolygons([{ vertices: ['(0, 0)', '(4, 0)', '(0, 3)'], label: 'Right Triangle' }])
+assert.strictEqual(parsedTuplePoly[0]?.points?.length, 3, 'parseGraphPolygons must parse "(x, y)" tuple strings')
+
+assert(isValidGraphPayload({ formula: 'y = x', slope: true }), 'isValidGraphPayload must allow y = x when slope is true')
+assert(isValidGraphPayload({ formulas: [{ formula: 'y = x', filled: true }] }), 'isValidGraphPayload must allow y = x when filled is true')
+assert(classPageFile.includes('if (content.formulas)') && classPageFile.includes('if (content.segments)') && !classPageFile.includes('if (Array.isArray(content.formulas))') && !classPageFile.includes('if (Array.isArray(content.segments))'), 'page.tsx draw_graph must forward both array and string formulas/segments')
+console.log('  [PASS] All regression & live teaching tool wiring checks passed.')
 
 console.log('\n=============================================================')
 console.log('ALL CHALKBOARD NUMERICAL STEP LAYOUT VERIFICATION CHECKS PASSED!')

@@ -1,5 +1,5 @@
 import { GoogleGenAI, Type, Behavior, FunctionResponseScheduling, StartSensitivity, EndSensitivity } from '@google/genai';
-import { cleanChalkboardTypography } from '../components/whiteboard/chalkboardTypography';
+import { cleanChalkboardTypography, extractBracketDirectives, stripBracketDirectives, stripSpeechControlArtifacts } from '../components/whiteboard/chalkboardTypography';
 import { PedagogicalStateManager } from './pedagogicalStateManager';
 
 export function cleanNumericalPayload(payload: any): any {
@@ -23,8 +23,50 @@ export function cleanNumericalPayload(payload: any): any {
   return payload;
 }
 
+export function extractEmbeddedFunctionArgs(rawText: string, fnName: string): string[] {
+  if (!rawText || !fnName) return [];
+  const results: string[] = [];
+  const rx = new RegExp(`\\b${fnName}\\s*\\(`, 'gi');
+  let m: RegExpExecArray | null;
+  while ((m = rx.exec(rawText)) !== null) {
+    const openIdx = m.index + m[0].length - 1;
+    let depth = 1;
+    let quote: '"' | "'" | null = null;
+    let escaped = false;
+    let i = openIdx + 1;
+    for (; i < rawText.length && depth > 0; i++) {
+      const ch = rawText[i];
+      if (escaped) {
+        escaped = false;
+        continue;
+      }
+      if (ch === '\\') {
+        escaped = true;
+        continue;
+      }
+      if (quote) {
+        if (ch === quote) quote = null;
+        continue;
+      }
+      if (ch === '"' || ch === "'") {
+        quote = ch;
+      } else if (ch === '(') {
+        depth++;
+      } else if (ch === ')') {
+        depth--;
+      }
+    }
+    if (depth === 0) {
+      results.push(rawText.slice(openIdx + 1, i - 1));
+      rx.lastIndex = i;
+    }
+  }
+  return results;
+}
+
 export function isSubstantiveUserSpeech(txt: string): boolean {
-  const trimmed = (txt || '').trim();
+  // Room noise arrives as ASR control tokens (<no-speech>, {pause}, <noise>); never treat them as a student reply.
+  const trimmed = stripSpeechControlArtifacts(txt || '').trim();
   if (!trimmed) return false;
   return /^[A-Da-d](?:[\.\!\?])?$/.test(trimmed) || /[a-zA-Z0-9\u0900-\u097F]{2,}|\d/.test(trimmed);
 }
@@ -107,6 +149,7 @@ export class GeminiLiveClient {
   private turnToolCallsExecuted: number = 0;
   private turnEmittedAudio: boolean = false;
   private turnHasSolutionOrStepWrite: boolean = false;
+  private turnHasFormulaBoardWrite: boolean = false;
   private turnHasQuestionWrite: boolean = false;
   private turnTeacherTranscriptText: string = "";
   private lastExecutedToolAction: string | null = null;
@@ -174,8 +217,9 @@ export class GeminiLiveClient {
    - Science Physics & Physical Chemistry: Use Predict-Observe-Explain (POE). Ask what the student expects in a real phenomenon -> walk through the visual or lab Activity (Apparatus -> Observation -> Inference) -> state the exact Law & SI units -> plot curves (v-t, s-t, V-I, P-V) -> solve numericals step-by-step with SI units.
    - Science Chemistry Reactions & Trends: Use Johnstone's Triangle. Connect Macroscopic observation (color, fizz, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced chemical equation with states -> stoichiometric numericals or comparison tables (draw_table).
    - Science Biology Systems & Comparisons: Start with a living analogy -> show a clean labeled diagram (search_and_show_image) -> map cycles or pathways via draw_flowchart (or compare via draw_table) -> test with Assertion-Reason & Competency checks.
-4. Write Everything Step-by-Step on the Board: Never solve purely verbally or skip intermediate steps. Write 1 or max 2 steps per line in topper layout (Given with units -> Formula -> Substitution -> Intermediate Calculation & square roots -> Boxed Answer with units). Use Unicode math and chemistry (x², x₁, y₁, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) with no raw *, **, ^, or //.
-5. Visual Escalation: Start each visual concept with 1 clean diagram via search_and_show_image or plot_mathematical_graph. If the student is confused, asks again, or wants a video, call plan_teaching_move and unlock search_and_show_video, draw_shape, draw_table, or draw_flowchart.
+4. Write Everything Step-by-Step on the Board: Never solve purely verbally or skip intermediate steps. Write 1 or max 2 steps per line in topper layout (Given with units -> Formula -> Substitution -> Intermediate Calculation & square roots -> Boxed Answer with units). Use Unicode math and chemistry (x², x₁, y₁, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) with no raw *, **, ^, or //. Use highlight_text when emphasizing a key word, law, SI unit, or crucial algebraic pivot.
+4a. Numerical Write Contract: Send Given, Formula, Substitution, Calculation, and Answer as separate structured fields; never join them with literal escaped newline text. Write the complete numerical solution before explaining its calculation aloud. If the board reports incomplete or failed, correct and retry before continuing. Never call a problem solved when any required step or final answer is missing. For roots, keep the full expression inside balanced notation such as \\sqrt{(−5)^2 + 12^2}.
+5. Visual Escalation: Start each visual concept with 1 clean authentic diagram via search_and_show_image (for biology, apparatus, real-world phenomena) OR plot_mathematical_graph (for equations, coordinate geometry, bar/line/pie charts, vectors, triangles/circles on a grid, shaded areas/fills, slope triangles) or draw_shape (pure geometry solids/angles). If the student is confused, asks again, or wants a video, call plan_teaching_move and unlock search_and_show_video, draw_shape, draw_table, or draw_flowchart.
 6. Hard Stop & Doubt Lock: Write every checkpoint question via draw_question, then stop speaking and wait silently. Never solve or evaluate your own question before the student replies or asks you to solve it. Whenever the student speaks or raises a doubt, stop immediately, answer simply with board visuals, and never call concept_completed until they confirm.`;
     this.ai = new GoogleGenAI({
       apiKey: this.apiKey,
@@ -245,37 +289,35 @@ export class GeminiLiveClient {
       }
     }
 
-    // 1b. Match bracket directives: [NOTE: ...], [STEP: ...], [DEFINITION: ...], [HIGHLIGHT: ...], etc.
-    const bracketRegex = /\[(NOTE|INTUITION|INSIGHT|DEFINITION|LAW|FORMULA|HIGHLIGHT|HIGHLIGHT_WORD|HIGHLIGHT_SENTENCE|FOCUS_WORD|FOCUS_PHRASE|EXAMPLE|ILLUSTRATION|STEP|DERIVATION|CALCULATION|QUESTION|CHECKPOINT_QUESTION|BOARD_QUESTION|STUDENT_ANSWER|STUDENT|VERDICT|ANSWER_VERDICT|CORRECTION|CONCEPT_FOCUS|NUMERICAL|BOARD_NUMERICAL|WORKED_EXAMPLE|SOLVE|MATH_SOLVE):\s*([^\]]+)\]/gi;
-    let bm;
-    while ((bm = bracketRegex.exec(rawText)) !== null) {
-      const type = bm[1]?.toUpperCase() || "";
-      const content = bm[2]?.trim() || "";
+    // 1b. Match bracket directives (handles NOTE|STEP|QUESTION|VERDICT|NUMERICAL|BOARD_NUMERICAL|WORKED_EXAMPLE|SOLVE|MATH_SOLVE etc.) with balanced scanner so nested [...] inside math/answers never truncates
+    for (const directive of extractBracketDirectives(rawText)) {
+      const type = directive.tagType;
+      const content = directive.payload.trim();
       if (!content) continue;
       if (type === "NOTE" || type === "INTUITION" || type === "INSIGHT") {
-        this.handleSingleToolCall("write_chalkboardd", { action: "draw_note", content: type === "INTUITION" ? `Intuition: ${content}` : content, color: "botanical" });
+        this.handleSingleToolCall("write_chalkboard", { action: "draw_note", content: type === "INTUITION" ? `Intuition: ${content}` : content, color: "botanical" });
       } else if (type === "HIGHLIGHT_WORD" || type === "HIGHLIGHT_SENTENCE" || type === "FOCUS_WORD" || type === "FOCUS_PHRASE") {
         this.handleSingleToolCall("highlight_text", { text: content, target: "both", color: "amber" });
       } else if (type === "HIGHLIGHT") {
         if (content.length <= 45) {
           this.handleSingleToolCall("highlight_text", { text: content, target: "both", color: "amber" });
         } else {
-          this.handleSingleToolCall("write_chalkboardd", { action: "draw_highlight_box", content: content, color: "coral" });
+          this.handleSingleToolCall("write_chalkboard", { action: "draw_highlight_box", content: content, color: "coral" });
         }
       } else if (type === "DEFINITION" || type === "LAW" || type === "FORMULA") {
-        this.handleSingleToolCall("write_chalkboardd", { action: "draw_highlight_box", content: content, color: "coral" });
+        this.handleSingleToolCall("write_chalkboard", { action: "draw_highlight_box", content: content, color: "coral" });
       } else if (type === "EXAMPLE" || type === "ILLUSTRATION") {
-        this.handleSingleToolCall("write_chalkboardd", { action: "draw_note", content: `Example: ${content}`, color: "blue" });
+        this.handleSingleToolCall("write_chalkboard", { action: "draw_note", content: `Example: ${content}`, color: "blue" });
       } else if (type === "STEP" || type === "DERIVATION" || type === "CALCULATION") {
-        this.handleSingleToolCall("write_chalkboardd", { action: "draw_step", content: content, color: "amber" });
+        this.handleSingleToolCall("write_chalkboard", { action: "draw_step", content: content, color: "amber" });
       } else if (type === "QUESTION" || type === "CHECKPOINT_QUESTION" || type === "BOARD_QUESTION") {
-        this.handleSingleToolCall("write_chalkboardd", { action: "draw_question", content: content, color: "amber" });
+        this.handleSingleToolCall("write_chalkboard", { action: "draw_question", content: content, color: "amber" });
       } else if (type === "STUDENT_ANSWER" || type === "STUDENT") {
-        this.handleSingleToolCall("write_chalkboardd", { action: "draw_student_answer", content: content, color: "blue" });
+        this.handleSingleToolCall("write_chalkboard", { action: "draw_student_answer", content: content, color: "blue" });
       } else if (type === "VERDICT" || type === "ANSWER_VERDICT" || type === "CORRECTION") {
-        this.handleSingleToolCall("write_chalkboardd", { action: "draw_answer_verdict", content: content, color: "botanical" });
+        this.handleSingleToolCall("write_chalkboard", { action: "draw_answer_verdict", content: content, color: "botanical" });
       } else if (type === "NUMERICAL" || type === "BOARD_NUMERICAL" || type === "WORKED_EXAMPLE" || type === "SOLVE" || type === "MATH_SOLVE") {
-        this.handleSingleToolCall("write_chalkboardd", { action: "draw_numerical", content: content });
+        this.handleSingleToolCall("write_chalkboard", { action: "draw_numerical", content: content });
       } else if (type === "CONCEPT_FOCUS") {
         this.handleSingleToolCall("concept_focus", { conceptName: content });
       }
@@ -300,25 +342,22 @@ export class GeminiLiveClient {
       }
     }
 
-    // 3. Match draw_shape(...)
-    const shapeRegex = /draw_shape\s*\(\s*([^()]+)\)/gi;
-    let sm;
-    while ((sm = shapeRegex.exec(rawText)) !== null) {
-      const argStr = sm[1];
+    // 3. Match draw_shape(...) with balanced-paren scanner
+    for (const rawArg of extractEmbeddedFunctionArgs(rawText, 'draw_shape')) {
+      const argStr = rawArg.trim();
+      if (!argStr) continue;
       try {
-        if (argStr.trim().startsWith('{')) {
-          this.handleSingleToolCall("draw_shape", JSON.parse(argStr.trim()));
+        if (argStr.startsWith('{')) {
+          this.handleSingleToolCall("draw_shape", JSON.parse(argStr));
         } else {
-          this.handleSingleToolCall("draw_shape", { shape: argStr.trim() });
+          this.handleSingleToolCall("draw_shape", { shape: argStr });
         }
       } catch {}
     }
 
-    // 3b. Match plot_mathematical_graph(...)
-    const graphRegex = /plot_mathematical_graph\s*\(([\s\S]*?)\)/gi;
-    let gm;
-    while ((gm = graphRegex.exec(rawText)) !== null) {
-      const body = gm[1]?.trim() || "";
+    // 3b. Match plot_mathematical_graph(...) with balanced-paren scanner (handles sin(x), P(3,4), nested JSON)
+    for (const rawBody of extractEmbeddedFunctionArgs(rawText, 'plot_mathematical_graph')) {
+      const body = rawBody.trim();
       if (!body) continue;
       if (body.startsWith("{")) {
         try {
@@ -359,23 +398,27 @@ export class GeminiLiveClient {
           }
         }
 
-        let formulas: any = undefined;
-        const balancedFormulas = extractBalancedBracket(body, 'formulas');
-        if (balancedFormulas) {
-          try { formulas = JSON.parse(balancedFormulas); } catch { formulas = balancedFormulas; }
-        } else {
-          const explicitFormulasStr = body.match(/\bformulas\s*=\s*["']([^"']*)["']/i);
-          if (explicitFormulasStr) formulas = explicitFormulasStr[1];
-        }
+        const parseBalancedField = (fieldName: string) => {
+          const balanced = extractBalancedBracket(body, fieldName);
+          if (balanced) {
+            try { return JSON.parse(balanced); } catch { return balanced; }
+          }
+          const explicitStr = body.match(new RegExp(`\\b${fieldName}\\s*=\\s*["']([^"']*)["']`, 'i'));
+          return explicitStr ? explicitStr[1] : undefined;
+        };
 
-        let segments: any = undefined;
-        const balancedSegments = extractBalancedBracket(body, 'segments');
-        if (balancedSegments) {
-          try { segments = JSON.parse(balancedSegments); } catch { segments = balancedSegments; }
-        } else {
-          const explicitSegmentsStr = body.match(/\bsegments\s*=\s*["']([^"']*)["']/i);
-          if (explicitSegmentsStr) segments = explicitSegmentsStr[1];
-        }
+        const formulas = parseBalancedField('formulas');
+        const segments = parseBalancedField('segments');
+        const bars = parseBalancedField('bars');
+        const vectors = parseBalancedField('vectors');
+        const polygons = parseBalancedField('polygons');
+        const circles = parseBalancedField('circles');
+        const texts = parseBalancedField('texts');
+        const pies = parseBalancedField('pies');
+        const lineSeries = parseBalancedField('lineSeries');
+        const shadedRegions = parseBalancedField('shadedRegions');
+        const slopeMatch = body.match(/\bslope\s*=\s*(true|false)/i);
+        const slope = slopeMatch ? slopeMatch[1].toLowerCase() === 'true' : undefined;
 
         const formula = explicitFormula ? explicitFormula[1] : body.split(',')[0]?.replace(/^["']|["']$/g, '').trim() || undefined;
 
@@ -383,6 +426,15 @@ export class GeminiLiveClient {
           formula,
           formulas,
           segments,
+          bars,
+          vectors,
+          polygons,
+          circles,
+          texts,
+          pies,
+          lineSeries,
+          shadedRegions,
+          slope,
           title: explicitTitle ? explicitTitle[1] : undefined,
           domain: explicitDomain ? explicitDomain[1] : undefined,
           range: explicitRange ? explicitRange[1] : undefined,
@@ -392,11 +444,9 @@ export class GeminiLiveClient {
       }
     }
 
-    // 4. Match render_svg_diagram(...)
-    const svgRegex = /render_svg_diagram\s*\(([\s\S]*?)\)/gi;
-    let svgm;
-    while ((svgm = svgRegex.exec(rawText)) !== null) {
-      const body = svgm[1]?.trim() || "";
+    // 4. Match render_svg_diagram(...) with balanced-paren scanner
+    for (const rawBody of extractEmbeddedFunctionArgs(rawText, 'render_svg_diagram')) {
+      const body = rawBody.trim();
       if (!body) continue;
       if (body.startsWith("{")) {
         try {
@@ -434,11 +484,9 @@ export class GeminiLiveClient {
       }
     }
 
-    // 4a2. Match search_and_show_image(...)
-    const searchImgRegex = /search_and_show_image\s*\(([\s\S]*?)\)/gi;
-    let sim;
-    while ((sim = searchImgRegex.exec(rawText)) !== null) {
-      const body = sim[1]?.trim() || "";
+    // 4a2. Match search_and_show_image(...) with balanced-paren scanner
+    for (const rawBody of extractEmbeddedFunctionArgs(rawText, 'search_and_show_image')) {
+      const body = rawBody.trim();
       if (!body) continue;
       if (body.startsWith("{")) {
         try {
@@ -458,11 +506,9 @@ export class GeminiLiveClient {
       }
     }
 
-    // 4a3. Match search_and_show_video(...)
-    const searchVidRegex = /search_and_show_video\s*\(([\s\S]*?)\)/gi;
-    let svm;
-    while ((svm = searchVidRegex.exec(rawText)) !== null) {
-      const body = svm[1]?.trim() || "";
+    // 4a3. Match search_and_show_video(...) with balanced-paren scanner
+    for (const rawBody of extractEmbeddedFunctionArgs(rawText, 'search_and_show_video')) {
+      const body = rawBody.trim();
       if (!body) continue;
       if (body.startsWith("{")) {
         try {
@@ -492,39 +538,29 @@ export class GeminiLiveClient {
     }
 
     // 5. Strip any leaked tool calls and bracket directives from spoken transcript text
-    const stripCall = (name: string) => new RegExp(`${name}\\s*\\((?:'[^']*'|"[^"]*"|[^()]*|\\([^()]*\\))*\\)`, "gi");
-    return rawText
-      .replace(stripCall("write_chalkboard"), "")
-      .replace(stripCall("write_chalkboardd"), "")
-      .replace(stripCall("write_board"), "")
-      .replace(stripCall("draw_board"), "")
-      .replace(stripCall("chalkboard"), "")
-      .replace(stripCall("execute_visual_action"), "")
-      .replace(stripCall("plot_mathematical_graph"), "")
-      .replace(stripCall("open_interactive_simulation"), "")
-      .replace(stripCall("update_interactive_simulation"), "")
-      .replace(stripCall("draw_shape"), "")
-      .replace(stripCall("solve_step_by_step_numerical"), "")
-      .replace(stripCall("conclude_and_open_quiz"), "")
-      .replace(stripCall("concept_completed"), "")
-      .replace(stripCall("concept_done"), "")
-      .replace(stripCall("next_concept"), "")
-      .replace(stripCall("advance_concept"), "")
-      .replace(stripCall("concept_focus"), "")
-      .replace(stripCall("focus_concept"), "")
-      .replace(stripCall("highlight_text"), "")
-      .replace(stripCall("highlight_word"), "")
-      .replace(stripCall("highlight_sentence"), "")
-      .replace(stripCall("render_svg_diagram"), "")
-      .replace(/render_svg_diagram\s*\([\s\S]*?\)/gi, "")
-      .replace(stripCall("search_and_show_image"), "")
-      .replace(/search_and_show_image\s*\([\s\S]*?\)/gi, "")
-      .replace(stripCall("search_and_show_video"), "")
-      .replace(/search_and_show_video\s*\([\s\S]*?\)/gi, "")
-      .replace(/\[(?:STAGE|PHASE|NOTE|STEP|DEFINITION|LAW|FORMULA|HIGHLIGHT|QUESTION|CHECKPOINT|VERDICT|NUMERICAL|CONCEPT)[^\]]*\]/gi, "")
-      .replace(/\[[A-Z_]+(?::\s*[^\]]*)?\]/gi, "")
-      .replace(/(?:^|\n|\.\s+)(?:Now\s+(?:in|entering|moving\s+to)\s+)?(?:Stage|Phase)\s*\d+\s*[:\-–—]\s*/gi, "$1")
-      .replace(/\b(?:Executing|Calling|Triggering|Running)\s+(?:tool\s+|function\s+)?(?:write_chalkboard|write_chalkboardd|write_board|draw_board|draw_step|draw_note|draw_question|draw_answer_verdict|draw_numerical|plot_mathematical_graph|search_and_show_image|search_and_show_video|render_svg_diagram|concept_completed|highlight_text)\b(?:\([^)]*\))?[:\-–—.]?\s*/gi, "")
+    const toolNamesToStrip = [
+      "write_chalkboard", "write_chalkboardd", "write_board", "draw_board", "chalkboard",
+      "execute_visual_action", "plot_mathematical_graph", "open_interactive_simulation",
+      "update_interactive_simulation", "draw_shape", "solve_step_by_step_numerical",
+      "conclude_and_open_quiz", "concept_completed", "concept_done", "next_concept",
+      "advance_concept", "concept_focus", "focus_concept", "highlight_text",
+      "highlight_word", "highlight_sentence", "render_svg_diagram",
+      "search_and_show_image", "search_and_show_video",
+    ];
+    let cleanedText = stripBracketDirectives(rawText);
+    for (const fnName of toolNamesToStrip) {
+      for (const body of extractEmbeddedFunctionArgs(cleanedText, fnName)) {
+        const escaped = body.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        cleanedText = cleanedText.replace(new RegExp(`\\b${fnName}\\s*\\(${escaped}\\)`, 'i'), '');
+      }
+    }
+    return stripSpeechControlArtifacts(
+      cleanedText
+        .replace(/\[(?:STAGE|PHASE|CONCEPT)[^\]]*\]/gi, "")
+        .replace(/\[[A-Z_]+(?::\s*[^\]]*)?\]/gi, "")
+        .replace(/(?:^|\n|\.\s+)(?:Now\s+(?:in|entering|moving\s+to)\s+)?(?:Stage|Phase)\s*\d+\s*[:\-–—]\s*/gi, "$1")
+        .replace(/\b(?:Executing|Calling|Triggering|Running)\s+(?:tool\s+|function\s+)?(?:write_chalkboard|write_chalkboardd|write_board|draw_board|draw_step|draw_note|draw_question|draw_answer_verdict|draw_numerical|plot_mathematical_graph|search_and_show_image|search_and_show_video|render_svg_diagram|concept_completed|highlight_text)\b(?:\([^)]*\))?[:\-–—.]?\s*/gi, "")
+    )
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -621,9 +657,13 @@ export class GeminiLiveClient {
       }
       const normalized = (res && typeof res === 'object') ? res : { result: "ok" };
       const st = String(normalized.status || '').toLowerCase();
-      const okWrite = !st.startsWith('blocked') && st !== 'denied' && st !== 'rejected' && !st.startsWith('skipped') && !st.startsWith('aborted');
+      const okWrite = !st.startsWith('blocked') && st !== 'denied' && st !== 'rejected' && !st.startsWith('skipped') && !st.startsWith('aborted') && !st.startsWith('incomplete') && !st.startsWith('failed') && st !== 'error';
       if (okWrite) {
         const actLow = actionName.toLowerCase();
+        const written = typeof payload === 'string' ? payload : JSON.stringify(payload ?? '');
+        if (/(?:=|√|\\sqrt|\b(?:given|formula|substitution|calculation|answer|theorem)\b)/i.test(written)) {
+          this.turnHasFormulaBoardWrite = true;
+        }
         if (['draw_step', 'step', 'board_step', 'draw_numerical', 'numerical', 'worked_example', 'solve', 'draw_highlight_box', 'highlight_box', 'box', 'draw_answer_verdict', 'answer_verdict', 'verdict', 'draw_note', 'note', 'draw_table', 'table', 'draw_flowchart', 'flowchart'].includes(actLow)) {
           this.turnHasSolutionOrStepWrite = true;
         }
@@ -677,7 +717,11 @@ export class GeminiLiveClient {
       }
 
       if (action === "draw_numerical" || action === "numerical") {
-        let numericalPayload: any = args.content !== undefined ? args.content : args;
+        const numericalFieldNames = ['problem', 'given', 'formula', 'substitution', 'calculation', 'answer', 'unit', 'exerciseNumber', 'questionNumber', 'rough']
+        const hasStructuredNumericalFields = numericalFieldNames.some((field) => typeof args[field] === 'string' && args[field].trim())
+        let numericalPayload: any = hasStructuredNumericalFields
+          ? Object.fromEntries(numericalFieldNames.filter((field) => args[field] !== undefined).map((field) => [field, args[field]]))
+          : args.content !== undefined ? args.content : args
         if (typeof numericalPayload === 'string') {
           try {
             const parsed = JSON.parse(numericalPayload);
@@ -951,7 +995,7 @@ export class GeminiLiveClient {
             functionDeclarations: [
               {
                 name: "write_chalkboard",
-                description: "MANDATORY CHALKBOARD TOOL — Invocation Condition: Call in EVERY spoken teaching, explanation, or problem-solving turn BEFORE or WHILE speaking. Never lecture purely verbally. Use action='draw_title' for headers, 'draw_note' for laws/theorems/real-world intuitions/balanced chemical equations, 'draw_step' for individual reasoning steps, 'draw_numerical' for full multi-step problems (ALWAYS write cleanly with 1 or at most 2 steps per line in standard topper layout: Given -> To Find/Prove -> Formula/Law -> Substitution -> Calculation -> Boxed Answer with SI units), 'draw_table' for side-by-side comparisons (Science contrasts, reaction conditions, identities), 'draw_flowchart' for Biology cycles/processes/decision trees, 'draw_question' for student checkpoints (and STOP speaking to wait), and 'draw_answer_verdict' after evaluating student input.",
+                description: "MANDATORY CHALKBOARD TOOL — Invocation Condition: Call in EVERY spoken teaching, explanation, or problem-solving turn while you speak. If you say a fact, formula, law, real-life example, or step aloud, write it on the board too. Never lecture purely verbally. Use action='draw_title' for headers, 'draw_note' for laws/theorems/real-world intuitions/balanced chemical equations, 'draw_step' for individual reasoning steps, 'draw_numerical' for full multi-step problems (ALWAYS write cleanly with 1 or at most 2 steps per line in standard topper layout: Given -> To Find/Prove -> Formula/Law -> Substitution -> Calculation -> Boxed Answer with SI units), 'draw_table' for side-by-side comparisons (Science contrasts, reaction conditions, identities), 'draw_flowchart' for Biology cycles/processes/decision trees, 'draw_question' for student checkpoints (and STOP speaking to wait), and 'draw_answer_verdict' after evaluating student input. For draw_numerical, provide problem/given/formula/substitution/calculation/answer as separate fields.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
@@ -980,6 +1024,13 @@ export class GeminiLiveClient {
                       type: Type.STRING,
                       description: "Text, equation, table markup, flowchart text, or step-by-step topper layout content. For draw_table: 'Parameter | Entity A | Entity B\\nRow 1 | Val A1 | Val B1'. For draw_flowchart: branching ('Root -> A | B') or cycles ('cycle: Step 1 -> Step 2 -> Step 1'). For draw_numerical or draw_step: write EVERY step (Given -> Formula -> Substitution -> Calculation -> Boxed Answer) cleanly, never skipping intermediate arithmetic or units.",
                     },
+                    problem: { type: Type.STRING, description: "Numerical solution problem statement." },
+                    given: { type: Type.STRING, description: "All given values and units, in a separate field." },
+                    formula: { type: Type.STRING, description: "Named formula or theorem, in a separate field." },
+                    substitution: { type: Type.STRING, description: "Values substituted into the formula, in a separate field." },
+                    calculation: { type: Type.STRING, description: "Every intermediate algebraic and arithmetic step, in a separate field." },
+                    answer: { type: Type.STRING, description: "The final answer, in a separate field. Required for numerical solutions." },
+                    unit: { type: Type.STRING, description: "Final SI or mathematical unit, when applicable." },
                     color: {
                       type: Type.STRING,
                       enum: [
@@ -1042,7 +1093,7 @@ export class GeminiLiveClient {
                     formulas: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Optional list of 2-3 simultaneous formulas for comparative multi-curve graphs, e.g. ['2x + 1', '-x + 4'].",
+                      description: "List of 1-3 formula strings or JSON objects with optional fill under curve, e.g. ['2x + 1', '-x + 4'] or ['{\"formula\":\"x^2\",\"filled\":true,\"fillColor\":\"#3B82F6\",\"domain\":[0,3]}'].",
                     },
                     segments: {
                       type: Type.ARRAY,
@@ -1072,7 +1123,7 @@ export class GeminiLiveClient {
                     bars: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Statistical bar graph or histogram items.",
+                      description: "Statistical bar graph or histogram items as JSON strings, e.g. ['{\"label\":\"0-10\",\"height\":5,\"fillColor\":\"#3B82F6\"}','{\"label\":\"10-20\",\"height\":8,\"fillColor\":\"#10B981\"}'].",
                     },
                     vectors: {
                       type: Type.ARRAY,
@@ -1082,36 +1133,36 @@ export class GeminiLiveClient {
                     polygons: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Cartesian polygons like triangles or quadrilaterals.",
+                      description: "Cartesian polygons (triangles/quads) with fill as JSON strings, e.g. ['{\"points\":[[0,0],[4,0],[0,3]],\"label\":\"Triangle ABC\",\"fillColor\":\"#10B981\",\"fillOpacity\":0.25}'].",
                     },
                     circles: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Circles in Cartesian space with center, radius, and color.",
+                      description: "Circles in Cartesian space as JSON strings, e.g. ['{\"center\":[0,0],\"radius\":5,\"label\":\"r = 5\",\"fillColor\":\"#3B82F6\",\"fillOpacity\":0.15}'].",
                     },
                     texts: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Custom text annotations placed on the graph.",
+                      description: "Custom text annotations placed on the graph, e.g. ['{\"x\":2,\"y\":3,\"text\":\"Area = 12 sq units\"}'].",
                     },
                     pies: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Pie / Donut chart slices.",
+                      description: "Pie / Donut chart slices as JSON strings, e.g. ['{\"label\":\"Nitrogen\",\"value\":78,\"color\":\"#2563EB\"}','{\"label\":\"Oxygen\",\"value\":21,\"color\":\"#10B981\"}'].",
                     },
                     lineSeries: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Discrete multi-point line graph series.",
+                      description: "Discrete multi-point line graph series with optional fill under line, e.g. ['{\"label\":\"Velocity\",\"points\":[[0,0],[2,4],[4,8]],\"filled\":true,\"fillColor\":\"#3B82F6\"}'].",
                     },
                     shadedRegions: {
                       type: Type.ARRAY,
                       items: { type: Type.STRING },
-                      description: "Shaded regions under or between curves.",
+                      description: "Shaded fill regions under or between curves, e.g. ['{\"upperFormula\":\"x^2\",\"lowerFormula\":\"0\",\"domain\":[0,3],\"fillColor\":\"#10B981\",\"fillOpacity\":0.3,\"label\":\"Area\"}'].",
                     },
                     slope: {
                       type: Type.BOOLEAN,
-                      description: "Whether to render a slope triangle (Delta y / Delta x).",
+                      description: "Set true to draw an animated slope triangle (Delta y / Delta x) on the primary curve.",
                     },
                     overwrite: {
                       type: Type.BOOLEAN,
@@ -1387,6 +1438,10 @@ export class GeminiLiveClient {
           const isSkippedOrIgnored =
             statusStr.startsWith('skipped') ||
             statusStr === 'ignored_empty';
+          const isIncompleteOrFailed =
+            statusStr.startsWith('incomplete') ||
+            statusStr.startsWith('failed') ||
+            statusStr === 'error';
           if (statusStr.startsWith('blocked')) {
             this.lastTurnHadBlockedToolCall = true;
           }
@@ -1396,6 +1451,10 @@ export class GeminiLiveClient {
           } else if (isSkippedOrIgnored) {
             const steer = "\n\n<INSTRUCTION>Duplicate or empty board write skipped: continue with the next missing derivation step (Substitution, Calculation, Boxed Answer) or next teaching beat without repeating exact text.</INSTRUCTION>";
             responsePayload.reason = `${responsePayload.reason || responsePayload.result || "Skipped duplicate/empty."}${steer}`;
+          } else if (isIncompleteOrFailed) {
+            this.lastTurnHadBlockedToolCall = true;
+            const steer = "\n\n<INSTRUCTION>The chalkboard rejected an incomplete or failed solution. Fill every missing field, retry the board write, and do not say the problem is solved until the complete worked solution appears.</INSTRUCTION>";
+            responsePayload.reason = `${responsePayload.reason || responsePayload.result || "Board write incomplete."}${steer}`;
           }
           const isQuestionTool = (
             (call.name === 'write_chalkboard' || call.name === 'write_chalkboardd') &&
@@ -1420,11 +1479,17 @@ export class GeminiLiveClient {
             'concept_completed',
             'close_graph',
           ].includes(call.name);
+          // Blocked / incomplete / failed writes carry a corrective steer the model must act on,
+          // so they are never silenced (SILENT means "ignore for now").
+          const needsCorrection = isBlockedOrRejected || isIncompleteOrFailed;
           const shouldRespondSilently =
-            isQuestionTool ||
-            (isSilentBoardOrVisualTool && !isBlockedOrRejected && !isSkippedOrIgnored) ||
-            this.isStudentMicMuted ||
-            this.awaitingStudentAnswer;
+            !needsCorrection &&
+            (
+              isQuestionTool ||
+              (isSilentBoardOrVisualTool && !isSkippedOrIgnored) ||
+              this.isStudentMicMuted ||
+              this.awaitingStudentAnswer
+            );
 
           responses.push({
             id: call.id,
@@ -1487,6 +1552,7 @@ export class GeminiLiveClient {
              this.isModelGenerating = false;
              this.turnToolCallsExecuted = 0;
              this.turnHasSolutionOrStepWrite = false;
+             this.turnHasFormulaBoardWrite = false;
              this.turnHasQuestionWrite = false;
              this.turnEmittedAudio = false;
              this.lastTurnHadBlockedToolCall = false;
@@ -1498,7 +1564,7 @@ export class GeminiLiveClient {
            }
            
            // Transcripts extraction (supports single-letter MCQ A-D and preserves wait-for-me lock)
-           const processIncomingUserTranscript = (userSpoken: string) => {
+           const processIncomingUserTranscript = (rawSpoken: string) => { const userSpoken = stripSpeechControlArtifacts(rawSpoken);
              if (!isSubstantiveUserSpeech(userSpoken)) return;
              if (!isWaitOrMoreTimeRequest(userSpoken)) {
                this.awaitingStudentAnswer = false;
@@ -1519,7 +1585,7 @@ export class GeminiLiveClient {
            
            let hasTeacherTranscript = false;
            if (content.outputTranscription && content.outputTranscription.text) {
-             const cleaned = this.extractAndExecuteEmbeddedToolCalls(content.outputTranscription.text);
+             const cleaned = stripSpeechControlArtifacts(this.extractAndExecuteEmbeddedToolCalls(content.outputTranscription.text) || '');
              if (cleaned) {
                this.turnTeacherTranscriptText += ` ${cleaned}`;
                this.callbacks.onTranscript(cleaned, "teacher");
@@ -1528,7 +1594,7 @@ export class GeminiLiveClient {
            } else if (content.outputTranscription && content.outputTranscription.parts) {
              for (const part of content.outputTranscription.parts) {
                if (part.text) {
-                 const cleaned = this.extractAndExecuteEmbeddedToolCalls(part.text);
+                 const cleaned = stripSpeechControlArtifacts(this.extractAndExecuteEmbeddedToolCalls(part.text) || '');
                  if (cleaned) {
                    this.turnTeacherTranscriptText += ` ${cleaned}`;
                    this.callbacks.onTranscript(cleaned, "teacher");
@@ -1557,7 +1623,7 @@ export class GeminiLiveClient {
                }
                // Deliver model turn text if it contains chalkboard bracket tags or if no audio transcript was emitted
                if (part.text) {
-                 const cleaned = this.extractAndExecuteEmbeddedToolCalls(part.text);
+                 const cleaned = stripSpeechControlArtifacts(this.extractAndExecuteEmbeddedToolCalls(part.text) || '');
                  if (cleaned && (part.text.includes("[") || part.text.includes("write_chalkboard") || part.text.includes("write_chalkboardd") || !hasTeacherTranscript)) {
                    this.turnTeacherTranscriptText += ` ${cleaned}`;
                    this.callbacks.onTranscript(cleaned, "teacher");
@@ -1620,7 +1686,7 @@ export class GeminiLiveClient {
              const spokenLower = this.turnTeacherTranscriptText.trim();
              const spokeSolutionStepsOrFormula =
                /[=√∛→⇌]/.test(spokenLower) ||
-               /\b(?:given\s+that|formula\s+is|substitute|substituting|therefore|hence\s+proved|step\s+\d|square\s+root|chemical\s+equation|balanced\s+equation)\b/i.test(spokenLower);
+               /\b(?:given\s+that|formula|substitute|substituting|therefore|hence|step\s+\d|square\s+root|squared|cubed|equals|is\s+equal\s+to|divided\s+by|multiplied\s+by|theorem|law\s+of|equation|si\s+unit|barabar|sutra)\b/i.test(spokenLower);
              if (
                this.turnEmittedAudio &&
                !suppressSilenceNudge &&
@@ -1629,8 +1695,8 @@ export class GeminiLiveClient {
                !this.isStudentMicMuted &&
                !this.awaitingStudentAnswer &&
                (
-                 (this.turnToolCallsExecuted === 0 && spokenWordCount >= 18) ||
-                 (spokeSolutionStepsOrFormula && !this.turnHasSolutionOrStepWrite && !this.turnHasQuestionWrite && spokenWordCount >= 10)
+                 (this.turnToolCallsExecuted === 0 && spokenWordCount >= 18) || (!this.turnHasSolutionOrStepWrite && !this.turnHasQuestionWrite && spokenWordCount >= 24) ||
+                 (spokeSolutionStepsOrFormula && !this.turnHasFormulaBoardWrite && !this.turnHasQuestionWrite && spokenWordCount >= 10)
                )
              ) {
                this.silentBoardNudgeCount++;
@@ -1638,7 +1704,7 @@ export class GeminiLiveClient {
                  this.turnToolCallsExecuted === 0
                    ? "[BOARD SYNC REMINDER]: You just explained verbally without writing or visualizing on the board. Immediately write concise key points or steps on the chalkboard via write_chalkboard (and call plot_mathematical_graph or search_and_show_image if visual), then ask a quick check question."
                    : "[BOARD SYNC REMINDER]: You spoke equations, formulas, or solution steps without writing them onto the chalkboard. Immediately call write_chalkboard (action='draw_step' or 'draw_numerical') to write Given -> Formula -> Substitution -> Calculation -> Boxed Answer clearly on the board.";
-               console.log(`[GeminiLive] Turn (${spokenWordCount} words, tools=${this.turnToolCallsExecuted}, stepWrite=${this.turnHasSolutionOrStepWrite}) missed board step sync. Triggering reminder...`);
+               console.log(`[GeminiLive] Turn (${spokenWordCount} words, tools=${this.turnToolCallsExecuted}, formulaWrite=${this.turnHasFormulaBoardWrite}) missed board step sync. Triggering reminder...`);
                try {
                  this.session?.sendClientContent({
                    turns: [
@@ -1658,6 +1724,7 @@ export class GeminiLiveClient {
              }
              this.turnToolCallsExecuted = 0;
              this.turnHasSolutionOrStepWrite = false;
+             this.turnHasFormulaBoardWrite = false;
              this.turnHasQuestionWrite = false;
              this.turnEmittedAudio = false;
              this.lastTurnHadBlockedToolCall = false;

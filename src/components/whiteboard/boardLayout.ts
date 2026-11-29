@@ -71,7 +71,10 @@ export function getRightDockedBounds(elements: any[]): BoardRect | null {
   if (!Array.isArray(elements) || elements.length === 0) return null
   for (const el of elements) {
     if (!el || el.isDeleted) continue
-    if (el.customData?.isRightDocked === true || (el.type === 'image' && typeof el.x === 'number' && el.x >= 440)) {
+    if (
+      el.customData?.isRightDocked === true ||
+      (el.customData?.isRightDocked !== false && el.type === 'image' && typeof el.x === 'number' && el.x >= 440)
+    ) {
       const x = Number(el.x || 0)
       const y = Number(el.y || 0)
       const w = estimateElementWidth(el)
@@ -102,24 +105,27 @@ export function computeImagePlacement(params: {
     imgHeight,
     maxInlineWidth,
     wrapFactor,
-    canvasWidth = 900,
+    canvasWidth = 1120,
   } = params
 
   const titleBottomY = getTitleBottomY(existingElements)
   const hasRightImage = Boolean(getRightDockedBounds(existingElements))
   const minClearY = Math.max(titleBottomY + 22, 102)
 
-  // Only dock side-by-side on sufficiently wide boards where two columns won't cramp text
+  // Wide boards (>= 1120px) dock compactly top-right so notes keep >= 680px width;
+  // narrower boards (< 1120px) place the visual inline below the title so text uses 100% width.
   const canTryRightDock =
+    canvasWidth >= 1120 &&
     wrapFactor >= 0.72 &&
     !hasRightImage &&
     startY <= Math.max(titleBottomY + 200, 280)
 
   if (canTryRightDock) {
-    const dockW = Math.min(370, imgWidth)
-    const dockH = Math.min(270, Math.round(imgHeight * (dockW / Math.max(1, imgWidth))))
-    // On extra-wide screens shift image slightly right so left notes get generous horizontal room
-    const rightX = Math.max(490, Math.min(680, Math.round(canvasWidth - dockW - 24)))
+    const dockW = Math.min(300, imgWidth)
+    const dockH = Math.min(200, Math.round(imgHeight * (dockW / Math.max(1, imgWidth))))
+    const scaledDockW = Math.max(60, Math.round(imgWidth * (dockH / Math.max(1, imgHeight))))
+    const finalDockW = Math.min(dockW, scaledDockW)
+    const rightX = Math.max(490, Math.min(800, Math.round(canvasWidth - finalDockW - 24)))
     let dockY = minClearY
 
     // Advance dockY past any non-title content whose horizontal bounds enter the right zone
@@ -130,7 +136,7 @@ export function computeImagePlacement(params: {
       }
       if (typeof el.x !== 'number' || typeof el.y !== 'number') return false
       const elRight = el.x + estimateElementWidth(el)
-      return el.x < rightX + dockW + 12 && elRight > rightX - 18
+      return el.x < rightX + finalDockW + 12 && elRight > rightX - 18
     })
 
     let adjusted = true
@@ -150,7 +156,7 @@ export function computeImagePlacement(params: {
       return {
         x: rightX,
         y: dockY,
-        width: dockW,
+        width: finalDockW,
         height: dockH,
         dockedRight: true,
         titleBottomY,
@@ -158,13 +164,16 @@ export function computeImagePlacement(params: {
     }
   }
 
+  const inlineMaxW = Math.min(maxInlineWidth, 340, Math.max(180, canvasWidth - startX - 60))
+  const scale = Math.min(1, inlineMaxW / Math.max(1, imgWidth), 200 / Math.max(1, imgHeight))
+  const finalW = Math.max(60, Math.round(imgWidth * scale))
+  const finalH = Math.max(60, Math.round(imgHeight * scale))
   const finalY = Math.max(inlineStartY, minClearY)
-  const finalX = startX + Math.max(0, Math.round((maxInlineWidth - imgWidth) / 2))
   return {
-    x: finalX,
+    x: startX,
     y: finalY,
-    width: imgWidth,
-    height: imgHeight,
+    width: finalW,
+    height: finalH,
     dockedRight: false,
     titleBottomY,
   }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { isImageRelevantToQuery, isSafeEducationalImage } from '@/lib/diagramImageFilter'
 
 const BROWSER_USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
@@ -88,11 +89,11 @@ async function searchLiveImage(query: string): Promise<string | null> {
       .replace(/\s+/g, ' ')
       .trim()
 
-    // 1. Tier 1A: Search broad web images via Bing Images Async
+    // 1. Tier 1A: Search broad web images via Bing Images Async (strict SafeSearch + watermark/relevance filter)
     try {
       const controller = new AbortController()
       const timer = setTimeout(() => controller.abort(), 2200)
-      const bUrl = `https://www.bing.com/images/async?q=${encodeURIComponent(cleanQ)}&first=1&count=10&mmasync=1`
+      const bUrl = `https://www.bing.com/images/async?q=${encodeURIComponent(cleanQ)}&first=1&count=12&mmasync=1&adlt=strict`
       const bRes = await fetch(bUrl, {
         signal: controller.signal,
         headers: {
@@ -104,13 +105,19 @@ async function searchLiveImage(query: string): Promise<string | null> {
 
       if (bRes.ok) {
         const html = await bRes.text()
-        const murls = [...html.matchAll(/&quot;murl&quot;:&quot;(https?:\/\/[^&"]+)&quot;/g)]
-        for (const match of murls.slice(0, 5)) {
-          const imgUrl = match[1]
-          if (imgUrl && !imgUrl.toLowerCase().endsWith('.tif') && !imgUrl.toLowerCase().endsWith('.tiff')) {
-            const ok = await verifyUrl(imgUrl, false)
-            if (ok) return imgUrl
-          }
+        const matches = [...html.matchAll(/&quot;murl&quot;:&quot;(https?:\/\/[^&"]+)&quot;[\s\S]*?&quot;t&quot;:&quot;([^&"]*)&quot;/g)]
+        const altMatches = [...html.matchAll(/&quot;t&quot;:&quot;([^&"]*)&quot;[\s\S]*?&quot;murl&quot;:&quot;(https?:\/\/[^&"]+)&quot;/g)]
+        const candidates = [
+          ...matches.map((m) => ({ url: m[1], title: m[2] || cleanQ })),
+          ...altMatches.map((m) => ({ url: m[2], title: m[1] || cleanQ })),
+        ]
+        for (const cand of candidates.slice(0, 8)) {
+          const imgUrl = cand.url
+          if (!imgUrl || imgUrl.toLowerCase().endsWith('.tif') || imgUrl.toLowerCase().endsWith('.tiff')) continue
+          if (!isSafeEducationalImage(cand.title, imgUrl)) continue
+          if (!isImageRelevantToQuery(cleanQ, cand.title, imgUrl)) continue
+          const ok = await verifyUrl(imgUrl, false)
+          if (ok) return imgUrl
         }
       }
     } catch {
@@ -135,7 +142,13 @@ async function searchLiveImage(query: string): Promise<string | null> {
         const pages = Object.values<any>(data.query?.pages || {})
         for (const page of pages) {
           const thumbUrl = page.thumbnail?.source
-          if (thumbUrl && (await verifyUrl(thumbUrl, false))) {
+          const title = String(page.title || cleanQ)
+          if (
+            thumbUrl &&
+            isSafeEducationalImage(title, thumbUrl) &&
+            isImageRelevantToQuery(cleanQ, title, thumbUrl) &&
+            (await verifyUrl(thumbUrl, false))
+          ) {
             return thumbUrl
           }
         }
@@ -161,6 +174,9 @@ async function searchLiveImage(query: string): Promise<string | null> {
       if (!info?.url) continue
       const mime = (info.mime || '').toLowerCase()
       if (!mime.startsWith('image/') || mime.includes('tiff') || mime.includes('djvu')) continue
+      const title = String(page.title || cleanQ)
+      if (!isSafeEducationalImage(title, info.url)) continue
+      if (!isImageRelevantToQuery(cleanQ, title, info.url)) continue
 
       const isOk = await verifyUrl(info.url, false)
       if (isOk) return info.url
@@ -250,7 +266,10 @@ export async function POST(req: NextRequest) {
     const verifiedImages: Array<MediaItem & { verified: boolean; replaced?: boolean }> = []
     for (const img of rawImages) {
       const initialUrl = img.url || ''
-      const isInitialValid = initialUrl ? await verifyUrl(initialUrl, false) : false
+      const isInitialValid =
+        initialUrl && isSafeEducationalImage(img.title || '', initialUrl)
+          ? await verifyUrl(initialUrl, false)
+          : false
 
       if (isInitialValid) {
         verifiedImages.push({

@@ -7,6 +7,7 @@ import { AudioStreamer } from "@/services/audioStreamer";
 import { GeminiLiveClient, LiveAvatarConfig } from "@/services/geminiWebSocket";
 import { PedagogicalStateManager } from "@/services/pedagogicalStateManager";
 import { SessionController } from "@/services/sessionController";
+import { stripSpeechControlArtifacts } from "@/components/whiteboard/chalkboardTypography";
 
 export function useGeminiLive() {
   const [connectionState, setConnectionState] = useState<ConnectionState>("IDLE");
@@ -125,17 +126,21 @@ export function useGeminiLive() {
     setTranscripts((prev) => {
       let updated = [...prev];
       for (const item of queue) {
+        const cleanChunk = stripSpeechControlArtifacts(item.text);
+        if (!cleanChunk) continue;
         const last = updated[updated.length - 1];
         if (last && last.sender === item.sender && Date.now() - last.timestamp < 3500) {
+          const combined = stripSpeechControlArtifacts(`${last.text} ${cleanChunk}`);
+          if (!combined) continue;
           updated[updated.length - 1] = {
             ...last,
-            text: `${last.text} ${item.text.trim()}`,
+            text: combined,
             id: `${last.id.split('_')[0]}_${Date.now()}`,
           };
         } else {
           updated = [
             ...updated.slice(-8),
-            { id: `${Math.random().toString(36).substring(7)}_${Date.now()}`, sender: item.sender, text: item.text.trim(), timestamp: Date.now() },
+            { id: `${Math.random().toString(36).substring(7)}_${Date.now()}`, sender: item.sender, text: cleanChunk, timestamp: Date.now() },
           ];
         }
       }

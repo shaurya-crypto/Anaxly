@@ -134,21 +134,21 @@ NCERT_TITLES = {
     (9, "Science", 12): "Improvement in Food Resources",
     (9, "Science", 13): "Earth as a System: Energy, Matter, and Life",
 
-    # Class 9 Mathematics
+    # Class 9 Mathematics (Ganita Prakash / Ganita Manjari)
     (9, "Mathematics", 1): "Orienting Yourself: The Use of Coordinates",
     (9, "Mathematics", 2): "Introduction to Linear Polynomials",
     (9, "Mathematics", 3): "The World of Numbers",
-    (9, "Mathematics", 4): "Lines and Angles",
-    (9, "Mathematics", 5): "Triangles",
-    (9, "Mathematics", 6): "Linear Equations in Two Variables",
-    (9, "Mathematics", 7): "Coordinate Geometry",
-    (9, "Mathematics", 8): "Heron's Formula",
+    (9, "Mathematics", 4): "Exploring Algebraic Identities",
+    (9, "Mathematics", 5): "I'm Up and Down, and Round and Round",
+    (9, "Mathematics", 6): "Measuring Space: Perimeter and Area",
+    (9, "Mathematics", 7): "The Mathematics of Maybe: Introduction to Probability",
+    (9, "Mathematics", 8): "Predicting What Comes Next: Exploring Sequences and Progressions",
     (9, "Mathematics", 9): "Propositions and their Converses",
     (9, "Mathematics", 10): "How Quantities Combine: Understanding Data",
     (9, "Mathematics", 11): "The World of Algorithms",
     (9, "Mathematics", 12): "Quadrilaterals",
     (9, "Mathematics", 13): "Two Variables, One Line",
-    (9, "Mathematics", 14): "Circles",
+    (9, "Mathematics", 14): "Math of Space: Surface Area and Volume",
 
     # Class 11 Biology
     (11, "Biology", 1): "The Living World",
