@@ -15,7 +15,9 @@ import { Label } from '@/components/ui/label'
 import { signOutAction, updatePreferencesAction, enrollCurriculumAction } from '@/app/dashboard/actions'
 import { triggerCompanionGuidance } from '@/components/mascot/companionEvents'
 import { MasteryQuizModal } from '@/components/quiz/MasteryQuizModal'
-import { StudyPlannerCard, StudyPlanData } from './StudyPlannerCard'
+import { StudyPlanData } from './StudyPlannerCard'
+import { ScheduleView } from './schedule/ScheduleView'
+import { HomeExtras } from './HomeExtras'
 import { WeakConceptsReviewCard } from './WeakConceptsReviewCard'
 import { VOICE_OPTIONS } from '@/lib/voiceAndLanguageConfig'
 import { DashboardNav, NavItem } from './DashboardNav'
@@ -915,19 +917,19 @@ export function StitchDashboardView({
           </section>
 
           </>)}
-          {(view === 'schedule') && (<>
-{/* SECTION 2B: DYNAMIC ADAPTIVE EXAM STUDY PLANNER */}
-          <StudyPlannerCard
-            userId={user.id}
-            studyPlan={studyPlan}
-            totalModulesCount={modules.length}
-            completedModulesCount={totalCompletedModules}
-            nextModuleId={activeModule?.id || null}
-            onModuleClick={handleModuleClick}
-          />
-
-          </>)}
-          {(view === 'home' || view === 'schedule') && (<>
+          {(view === 'schedule') && (
+            <ScheduleView
+              userId={user.id}
+              planExamDate={studyPlan?.target_exam_date || null}
+              chapters={enrolledCurriculums.flatMap((c) =>
+                modules
+                  .filter((m) => m.curriculum_id === c.id)
+                  .sort((a, b) => a.order_index - b.order_index)
+                  .map((m) => ({ moduleId: m.id, title: m.title, subject: c.title, completed: isModuleComplete(m.id) }))
+              )}
+            />
+          )}
+          {(view === 'home') && (<>
           {/* SECTION 3: TODAY'S STRUCTURED LEARNING PLAN */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-12 space-y-4">
@@ -1061,6 +1063,8 @@ export function StitchDashboardView({
               )}
             </div>
           </section>
+
+          <HomeExtras userId={user.id} onOpenQuiz={() => setQuizModalOpen(true)} />
 
           </>)}
           {(view === 'home' || view === 'practice') && (<>
