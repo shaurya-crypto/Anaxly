@@ -180,6 +180,7 @@ export class GeminiLiveClient {
   private goAwayTriggered: boolean = false;
   private isStudentMicMuted: boolean = false;
   private awaitingStudentAnswer: boolean = false;
+  private awaitingStudentAck: boolean = false;
   private questionAskedAt: number = 0;
   private solvedProblemsInTurn: string[] = [];
   private recentTranscriptHistory: Array<{ sender: "user" | "teacher"; text: string }> = [];
@@ -241,7 +242,7 @@ export class GeminiLiveClient {
 4. Write Everything Step-by-Step on the Board: Never solve purely verbally or skip intermediate steps. Write 1 or max 2 steps per line in topper layout (Given with units -> Formula -> Substitution -> Intermediate Calculation & square roots -> Boxed Answer with units). Use Unicode math and chemistry (x², x₁, y₁, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) with no raw *, **, ^, or //. Use highlight_text when emphasizing a key word, law, SI unit, or crucial algebraic pivot.
 4a. Numerical Write Contract: Send Given, Formula, Substitution, Calculation, and Answer as separate structured fields; never join them with literal escaped newline text. Write the complete numerical solution before explaining its calculation aloud. If the board reports incomplete or failed, correct and retry before continuing. Never call a problem solved when any required step or final answer is missing. For roots, keep the full expression inside balanced notation such as \\sqrt{(−5)^2 + 12^2}.
 5. Visual Escalation: Start each visual concept with 1 clean authentic diagram via search_and_show_image (for biology, apparatus, real-world phenomena) OR plot_mathematical_graph (for equations, coordinate geometry, bar/line/pie charts, vectors, triangles/circles on a grid, shaded areas/fills, slope triangles) or draw_shape (pure geometry solids/angles). Use write_chalkboard(action="open_book_page", content="<Exercise/Topic>") whenever referring to textbook pages, figures, or questions. If the student is confused, asks again, or wants a video, call plan_teaching_move and unlock search_and_show_video, draw_shape, draw_table, or draw_flowchart.
-6. Hard Stop & Doubt Lock: Write every checkpoint question via draw_question, then stop speaking and wait silently. Never write hints, notes, or answers below a posed question before the student responds, and never solve or evaluate your own question before the student replies or asks you to solve it. Whenever the student speaks or raises a doubt, stop immediately, answer simply with board visuals, and never call concept_completed until they confirm.
+6. Hard Stop & Doubt Lock: Whenever you ask ANY check-in question ("Did you understand?", "Did you follow?", "Does that make sense?") OR checkpoint question (written via draw_question), IMMEDIATELY STOP SPEAKING AND STOP CALLING BOARD TOOLS until the student replies! NEVER continue teaching the next formula, definition, or problem without a student response. Never write hints, notes, or answers below a posed question before the student responds, and never solve your own question until they reply or ask you to solve it. Whenever the student speaks or raises a doubt, stop immediately, answer simply with board visuals, and never call concept_completed until they confirm.
 7. VOCAL IDENTITY LOCK: Maintain one completely consistent voice persona ("${this.voiceName}"), pitch, speaking speed, and natural cadence across every turn, formula, and reconnect. Never shift voice character or gender register mid-class.`;
     this.ai = new GoogleGenAI({
       apiKey: this.apiKey,
@@ -263,10 +264,17 @@ export class GeminiLiveClient {
 
   public setAwaitingStudentAnswer(awaiting: boolean): void {
     this.awaitingStudentAnswer = Boolean(awaiting);
+    if (!awaiting) {
+      this.awaitingStudentAck = false;
+    }
   }
 
   public isAwaitingStudentAnswer(): boolean {
     return this.awaitingStudentAnswer;
+  }
+
+  public isAwaitingStudentAck(): boolean {
+    return this.awaitingStudentAck;
   }
 
   public setRecentTranscriptHistory(turns: Array<{ sender: "user" | "teacher"; text: string }>): void {
@@ -629,9 +637,10 @@ export class GeminiLiveClient {
       this.awaitingStudentAnswer = true;
       this.questionAskedAt = Date.now();
       this.turnHasQuestionWrite = true;
-    } else if (this.awaitingStudentAnswer) {
+    } else if (this.awaitingStudentAnswer || this.awaitingStudentAck) {
       const isPrematureSelfSolve =
         [
+          'draw_title', 'title',
           'draw_step', 'step', 'board_step',
           'draw_note', 'note', 'text', 'draw_text', 'board_note',
           'draw_highlight_box', 'highlight_box', 'highlight', 'box',
@@ -640,13 +649,17 @@ export class GeminiLiveClient {
           'draw_answer_verdict', 'answer_verdict', 'verdict',
           'draw_numerical', 'numerical', 'worked_example', 'solve', 'solve_step_by_step_numerical',
           'concept_completed', 'concept_done', 'next_concept', 'advance_concept', 'conclude_and_open_quiz',
-        ].includes(effectiveAction);
+        ].includes(effectiveAction) ||
+        (this.awaitingStudentAck && ['draw_question', 'question', 'draw_exam_question', 'exam_question'].includes(effectiveAction));
       if (isPrematureSelfSolve) {
-        console.warn(`[GeminiLive] Answer Gate blocked premature ${effectiveAction} while awaiting student response (muted=${this.isStudentMicMuted}).`);
+        const waitingReason = this.awaitingStudentAnswer
+          ? "STOP! You posed a question on the board and the student has NOT responded yet. Do NOT write solution steps, hints, notes, boxes, or answers until the student replies or asks you to solve it."
+          : "STOP! You asked the student if they understood / followed and they have NOT replied yet. Wait silently until the student responds before moving on or writing the next section.";
+        console.warn(`[GeminiLive] Answer Gate blocked premature ${effectiveAction} while awaiting student response (muted=${this.isStudentMicMuted}, ack=${this.awaitingStudentAck}).`);
         return {
           result: "blocked",
           status: "blocked_waiting_for_student",
-          reason: "STOP! You posed a question on the board and the student has NOT responded yet. Do NOT write solution steps, hints, notes, boxes, or answers until the student replies or asks you to solve it.",
+          reason: waitingReason,
         };
       }
     }
@@ -843,8 +856,17 @@ export class GeminiLiveClient {
       this.callbacks.onChalkboardToolCall?.("render_svg_diagram", { title, svg, caption, what });
       return recordDedupIfSucceeded({ result: "ok", title });
     } else if (name === "search_and_show_image") {
-      const query = args.query || args.searchQuery || args.q || "";
-      const title = args.title || query || "Scientific Diagram";
+      const rawQuery = String(args.query || args.searchQuery || args.q || "").trim();
+      const classMatch = (this.systemInstruction || "").match(/\bClass\s*(9|10|11|12)\b/i);
+      const classTag = classMatch ? `class ${classMatch[1]}` : "school level";
+      const isSimpleLevel = !classMatch || classMatch[1] === "9" || classMatch[1] === "10";
+      const cleanedBase = isSimpleLevel
+        ? rawQuery.replace(/\b(?:cos\s*theta|dot\s*product|vector\s*resolution|calculus|derivative|integral)\b/gi, "").replace(/\s+/g, " ").trim()
+        : rawQuery;
+      const query = cleanedBase
+        ? (/simple|ncert|school|class\s*\d+/i.test(cleanedBase) ? cleanedBase : `simple ${classTag} explanation diagram ${cleanedBase}`)
+        : "";
+      const title = args.title || rawQuery || "Scientific Diagram";
       const caption = args.caption || "";
       if (query && typeof window !== "undefined") {
         const controller = new AbortController();
@@ -1407,14 +1429,14 @@ export class GeminiLiveClient {
               },
               {
                 name: "search_and_show_image",
-                description: "IMAGE SEARCH VISUAL — Invocation Condition: Call on Step 1 of visual Science/Physics/Chemistry/Biology concepts (or when the student requests another diagram) using concise 2-5 word academic keywords (e.g. 'human heart chambers diagram', 'concave mirror ray diagram').",
+                description: "IMAGE SEARCH VISUAL — Invocation Condition: Call ONLY ONCE at Step 1 of visual Science/Physics/Chemistry/Biology concepts (or when the student requests another diagram). Search for a SIMPLE, beginner-friendly explanation diagram matching the student's class level (avoid university/advanced formulas like cos theta or calculus for Classes 9-10!).",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
                   properties: {
                     query: {
                       type: Type.STRING,
-                      description: "Concise 2-5 word academic diagram query (e.g. 'concave mirror ray diagram' or 'plant cell organelles diagram').",
+                      description: "Concise 2-6 word simple school-level labeled diagram query (e.g. 'simple pushing box force displacement diagram class 9' or 'concave mirror ray diagram').",
                     },
                     title: {
                       type: Type.STRING,
@@ -1648,6 +1670,7 @@ export class GeminiLiveClient {
              }
              if (!isWaitOrMoreTimeRequest(userSpoken) && !isBoardOrGraphAdjustmentRequest(userSpoken)) {
                this.awaitingStudentAnswer = false;
+               this.awaitingStudentAck = false;
                this.solvedProblemsInTurn = [];
              }
              this.recentTranscriptHistory = [...this.recentTranscriptHistory.slice(-5), { sender: "user", text: userSpoken.trim() }];
@@ -1766,15 +1789,21 @@ export class GeminiLiveClient {
              } else {
              const spokenLower = this.turnTeacherTranscriptText.trim();
              const isPureUnderstandingCheck =
-               /\b(?:did\s+you\s+(?:follow|understand|get)|does\s+that\s+make\s+sense|is\s+that\s+clear|got\s+it\??|understood\??|are\s+you\s+ready|shall\s+we\s+(?:move|continue)|any\s+(?:doubts?|questions?))\b/i.test(spokenLower);
+               /\b(?:did\s+you\s+(?:follow|understand|get|catch)|does\s+that\s+make\s+sense|is\s+(?:that|this|it)\s+clear|got\s+it\??|understood\??|are\s+you\s+ready|shall\s+we\s+(?:move|continue)|any\s+(?:doubts?|questions?)|samajh\s*(?:aaya|aa\s*gaya))\b/i.test(spokenLower);
              const hasExplicitProblemPrompt =
                /\b(?:your\s+turn|try\s+(?:this|solving|finding|calculating|plotting)|give\s+it\s+a\s+try|solve\s+(?:this|it)\s*(?:first|now)?|work\s+out|calculate\s+the|find\s+the\s+(?:distance|length|value|area|slope|coordinates|midpoint|ratio|perimeter|equation)|what\s+(?:is|are|would\s+be|will\s+be)\s+(?:the\s+)?(?:distance|length|value|area|coordinates|midpoint|sum|product|result))\b/i.test(spokenLower);
-             const endsWithNonCheckQuestion = /\?\s*$/.test(spokenLower) && spokenWordCount >= 6 && !isPureUnderstandingCheck;
+             const endsWithAnyQuestion = /\?\s*$/.test(spokenLower);
+             const endsWithNonCheckQuestion = endsWithAnyQuestion && spokenWordCount >= 6 && !isPureUnderstandingCheck;
              const spokeQuestionWithoutBoardWrite =
                this.turnEmittedAudio &&
                !this.turnHasQuestionWrite &&
                !this.turnHasSolutionOrStepWrite &&
                (hasExplicitProblemPrompt || endsWithNonCheckQuestion);
+
+             if (this.turnEmittedAudio && isPureUnderstandingCheck && !this.awaitingStudentAnswer) {
+               this.awaitingStudentAck = true;
+               console.log(`[GeminiLive] Tutor asked understanding check ("${spokenLower.slice(-60)}"). Waiting silently for student reply before continuing.`);
+             }
 
              if (spokeQuestionWithoutBoardWrite && !suppressSilenceNudge && !this.isStudentMicMuted) {
                this.awaitingStudentAnswer = true;
@@ -1794,7 +1823,7 @@ export class GeminiLiveClient {
                    });
                  } catch {}
                }
-             } else {
+             } else if (!isPureUnderstandingCheck && !endsWithAnyQuestion && !this.awaitingStudentAck) {
              const spokeSolutionStepsOrFormula =
                /[=√∛→⇌]/.test(spokenLower) ||
                /\b(?:given\s+that|formula|substitute|substituting|therefore|hence|step\s+\d|square\s+root|squared|cubed|equals|is\s+equal\s+to|divided\s+by|multiplied\s+by|theorem|law\s+of|equation|si\s+unit|barabar|sutra)\b/i.test(spokenLower);
@@ -2004,7 +2033,10 @@ export class GeminiLiveClient {
     const isInternalDirective = rawTrimmed.startsWith('[');
     if (!isInternalDirective) {
       this.awaitingStudentAnswer = false;
+      this.awaitingStudentAck = false;
       this.recentTranscriptHistory = [...this.recentTranscriptHistory.slice(-5), { sender: "user", text: rawTrimmed }];
+    } else if (/^\[(?:STUDENT QUESTION|STUDENT REQUEST|CONCEPT TRANSITION|TRANSITION TO NEXT)/i.test(rawTrimmed)) {
+      this.awaitingStudentAck = false;
     } else if (
       (this.isStudentMicMuted || this.awaitingStudentAnswer) &&
       /^\[(?:PEDAGOGICAL|EXERCISE|BOARD SYNC)/i.test(rawTrimmed)

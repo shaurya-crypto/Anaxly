@@ -762,11 +762,27 @@ function buildConceptMicroDossiers(
  * Gating invariant: Provides 100% textbook facts, SI units, governing equations,
  * and 4-6 authentic board-exam questions for ONLY the single active concept being taught.
  */
+function simplifyDiagramQueryForGrade(rawQuery: string, classLevel: string = ''): string {
+  const q = (rawQuery || '').trim()
+  if (!q) return ''
+  const clsMatch = (classLevel || '').match(/\b(9|10|11|12)\b/)
+  const clsNum = clsMatch ? clsMatch[1] : ''
+  const isJunior = clsNum === '9' || clsNum === '10'
+  let cleaned = isJunior
+    ? q.replace(/\b(?:cos\s*theta|F\s*cos\s*theta|dot\s*product|vector\s*resolution|calculus|integral|derivative)\b/gi, '').replace(/\s+/g, ' ').trim()
+    : q
+  if (!/\b(?:simple|beginner|school|ncert|class\s*\d+)\b/i.test(cleaned)) {
+    cleaned = clsNum ? `simple class ${clsNum} NCERT ${cleaned}` : `simple school ${cleaned}`
+  }
+  return cleaned.replace(/\s+/g, ' ').trim()
+}
+
 function buildDetailedEducationalQueries(
   conceptTitle: string,
   moduleTitle: string,
   cv?: any,
-  subject: string = 'Science'
+  subject: string = 'Science',
+  classLevel: string = ''
 ): { image_search_query: string; video_search_query: string } {
   const existingImg = (cv?.image_search_query || cv?.image_query || '').trim()
   const existingVid = (cv?.video_search_query || cv?.video_query || '').trim()
@@ -836,12 +852,12 @@ function buildDetailedEducationalQueries(
       if (!descriptiveCore || descriptiveCore.length < 10) {
         descriptiveCore = baseDiagram || baseConcept
       }
-      imgQuery = imgQuery || `${descriptiveCore} textbook educational diagram with labeled parts and clear annotations`
+      imgQuery = imgQuery || `${descriptiveCore} simple school textbook diagram with clear labels`
       vidQuery = vidQuery || `animated short video showing animation to understand ${baseDiagram || baseConcept}`
     }
   }
 
-  imgQuery = imgQuery.replace(/\s+/g, ' ').replace(/\.{2,}/g, '.').trim()
+  imgQuery = simplifyDiagramQueryForGrade(imgQuery.replace(/\s+/g, ' ').replace(/\.{2,}/g, '.').trim(), classLevel)
   vidQuery = vidQuery.replace(/\s+/g, ' ').replace(/\.{2,}/g, '.').trim()
 
   return {
@@ -1077,7 +1093,8 @@ function buildSingleConceptMicroDossier(
     conceptName,
     chapterName || activeModule?.title || '',
     matchedCv,
-    resolvedSubject
+    resolvedSubject,
+    resolvedClassLevel
   )
   const fullImgQuery = extractConciseSearchKeyword(rawImgQuery) || rawImgQuery
 
@@ -3621,7 +3638,10 @@ CRITICAL DIRECTIVE:
           matchedConceptVisual?.diagram_title ||
           targetConcept
 
-        const searchQuery = extractConciseSearchKeyword(rawSearchQuery) || rawSearchQuery
+        const searchQuery = simplifyDiagramQueryForGrade(
+          extractConciseSearchKeyword(rawSearchQuery) || rawSearchQuery,
+          resolvedClassLevel
+        )
 
         fetch(`/api/diagram/search-image?q=${encodeURIComponent(searchQuery)}&limit=4`)
           .then((res) => (res.ok ? res.json() : null))
@@ -4917,7 +4937,8 @@ MANDATORY INVARIANT:
         conceptName,
         activeModule?.title || '',
         cv,
-        resolvedSubject
+        resolvedSubject,
+        resolvedClassLevel
       )
       const fullImgQ = extractConciseSearchKeyword(rawImgQ) || rawImgQ
       return `    - Visual [${subLabel}]: Image-First Educational Visual (Video on Doubt/Request Only)\n      * Image Search Cue: search_and_show_image(query="${fullImgQ}", title="${vTitle}", caption="${explain || why}")\n      * Confusion/Request Video Cue (ONLY if student didn't understand or asks for video): search_and_show_video(query="${fullVidQ}", title="${vTitle}")\n      * Vector SVG Fallback: render_svg_diagram(title="${vTitle}", what="${explain || why}") if online diagram is unavailable or for bespoke vector illustration\n      * Proactive Visual: Start with ONE clean image (or graph) first; unlock video & extra diagrams/shapes when student asks doubts or gets confused\n      * Timing: ${timing}`
@@ -5169,12 +5190,13 @@ HOW TO TEACH LIKE A REAL MASTER TEACHER (Classes 9-12, Maths & Science):
    - Format math and chemistry cleanly in Unicode (x², x₁, x₂, y₁, y₂, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) and NEVER output raw *, **, ^, or //.
 4. Diagnostic Co-Pilot & Visual Escalation (Image-First, Animated Multi-Type Graphs, Highlights, Shapes, Video on Confusion):
    - Whenever the student is confused, makes an error, raises a doubt, or studies multi-step Class 10-12 proofs/numericals, call plan_teaching_move(questionOrTopic="...", studentMessage="...").
-   - Start each visual concept with 1 clean authentic image via search_and_show_image (concise 2-5 word query) OR plot_mathematical_graph (for equations, coordinate geometry, bar/pie/line graphs, vectors, polygons, circles, shaded areas/fills, slope triangles) or draw_shape (pure geometry solids/angles). Do NOT launch search_and_show_video at startup.
+   - Start each visual concept with ONE clean, simple, grade-appropriate diagram via search_and_show_image (pass a concise 2-6 word simple school-level query — NEVER duplicate an image that is already visible, and avoid advanced college formulas like cos theta in Classes 9-10) OR plot_mathematical_graph (for equations, coordinate geometry, bar/pie/line graphs, vectors, polygons, circles, shaded areas/fills, slope triangles) or draw_shape (pure geometry solids/angles). Do NOT launch search_and_show_video at startup.
    - Use highlight_text(text="...", target="both", color="amber") when emphasizing a critical law, formula pivot, or SI unit aloud.
    - If the student expresses doubt, confusion, or asks for an animation/video, immediately simplify with an easier daily analogy and unlock search_and_show_video, draw_table, draw_flowchart, draw_shape, or plot_mathematical_graph until it clicks.
-5. Mandatory Question-Write, Student-First Solving & Graph-Adjustment Lock (Strict Classroom Control):
+5. Mandatory Question-Write, Student-First Solving & Check-In Wait Lock (Strict Classroom Control):
    - Always go through textbook exercise parts STRICTLY IN SEQUENCE starting from the first question (#1 / Q(i) -> Q(ii) -> Q(iii)...) — NEVER skip earlier parts unless the student asks for a specific question number.
-   - ALWAYS CALL write_chalkboard(action="draw_question", content="...", color="amber") BEFORE or AS you ask ANY question aloud! Never speak a problem/exercise without writing it on the board.
+   - WAIT SILENTLY AFTER EVERY UNDERSTANDING CHECK: Whenever you ask "Did you understand?", "Did you follow?", "Does that make sense?", or ANY check question, IMMEDIATELY STOP SPEAKING AND STOP WRITING. Do NOT continue to the next formula, definition, or example until the student actually replies ("yes", "ok", doubt)!
+   - ALWAYS CALL write_chalkboard(action="draw_question", content="...", color="amber") BEFORE or AS you ask ANY exercise/practice question aloud! Never speak a problem/exercise without writing it on the board.
    - TELL STUDENT TO TRY FIRST & HARD STOP: After calling draw_question (using "Textbook Pg. <N> • <Exact Book Heading>: <Question>" or "Practice Question: <Question>"), read ONLY the question aloud in 1-2 short sentences, tell the student to try solving it first ("Try solving this first and tell me when you are ready"), and IMMEDIATELY STOP SPEAKING. NEVER write steps/formulas/hints and NEVER solve the question yourself!
    - GRAPH / TIME REQUESTS KEEP QUESTION LOCKED: If the student asks you to update the graph ("join them on graph", "zoom in") or says they are still working ("wait", "I'm doing it"), execute ONLY that graph/board adjustment, briefly say "Updated — take your time solving!", and STOP immediately without solving or explaining the active question!
    - If the student asks a doubt or asks for more time ("wait", "one minute"), honor it silently and stay on the current page. NEVER call concept_completed while a doubt is active.
@@ -5919,7 +5941,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             )
             const isConfusionOrFollowUp = Boolean(studentHasActiveDoubtRef.current) || isExplicitStudentImageRequest
 
-            if ((existingImgCount >= 2 && !isConfusionOrFollowUp) || existingImgCount >= 4) {
+            if ((existingImgCount >= 1 && !isConfusionOrFollowUp) || existingImgCount >= 3) {
               console.log(`[Classroom Visual Guard] Concept ${currConceptIdx + 1} already has ${existingImgCount} educational image(s). Skipped duplicate.`)
               return { status: 'skipped', reason: 'Image already displayed on chalkboard.' }
             }
@@ -5964,7 +5986,9 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               fetch('/api/diagram/search-image', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ query: extractConciseSearchKeyword(imgTitle) || imgTitle }),
+                body: JSON.stringify({
+                  query: simplifyDiagramQueryForGrade(extractConciseSearchKeyword(imgTitle) || imgTitle, resolvedClassLevel),
+                }),
               })
                 .then((r) => r.json())
                 .then(async (data) => {

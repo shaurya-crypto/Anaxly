@@ -535,6 +535,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     const activeChalkColorRef = useRef<string>(INK_PRIMARY)
     const lastDrawnStudentAnswerRef = useRef<{ text: string; time: number } | null>(null)
     const lastExecutedActionTimeRef = useRef<Map<string, number>>(new Map())
+    const inFlightImageKeysRef = useRef<Set<string>>(new Set())
     const activeProblemKeyRef = useRef<string>('prob_0_0')
     const problemScopeCounterRef = useRef<number>(0)
     const advanceProblemScope = () => {
@@ -5400,8 +5401,26 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       const cleanUrl = urlOrDataUrl.trim()
       const resolvedTitle = (title || '').trim() || 'Educational Image'
       const resolvedCaption = (caption || '').trim()
+      const normTitle = resolvedTitle.toLowerCase().replace(/[^a-z0-9]/g, '')
+      const urlSig = cleanUrl.startsWith('data:') ? `data:${cleanUrl.length}:${cleanUrl.slice(0, 80)}` : cleanUrl
 
-      if (shouldSkipDuplicate('draw_image', `${resolvedTitle}:${cleanUrl}`)) return
+      if (shouldSkipDuplicate('draw_image', `${normTitle}:${urlSig}`)) return
+
+      const currentElsBefore = getCurrentElements()
+      const alreadyHasSameImageOnPage = currentElsBefore.some((el: any) => {
+        if (!el || el.isDeleted || el.type !== 'image') return false
+        const existingTitle = String(el.customData?.title || '').toLowerCase().replace(/[^a-z0-9]/g, '')
+        const existingFullUrl = String(el.customData?.fullUrl || '')
+        const existingImageUrl = String(el.customData?.imageUrl || '')
+        if (existingFullUrl === cleanUrl || existingImageUrl === cleanUrl) return true
+        if (normTitle.length >= 4 && existingTitle === normTitle) return true
+        return false
+      })
+      if (alreadyHasSameImageOnPage) return
+
+      const inflightKey = `${currentPageIndexRef.current}:${normTitle || urlSig}`
+      if (inFlightImageKeysRef.current.has(inflightKey)) return
+      inFlightImageKeysRef.current.add(inflightKey)
 
       await checkAutoPageOverflow(440)
       try {
@@ -5690,6 +5709,8 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         onNoteRecorded?.(`[Image]: ${resolvedTitle}${resolvedCaption ? ` - ${resolvedCaption}` : ''}`)
       } catch (err) {
         console.error('drawImage error:', err)
+      } finally {
+        inFlightImageKeysRef.current.delete(inflightKey)
       }
     }
 
@@ -6683,25 +6704,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           })()}
         </div>
 
-        {/* Floating Top-Right Whiteboard Controls: Clear Board Action */}
-        <div className="absolute top-3 right-32 sm:right-36 z-30 flex items-center gap-2 pointer-events-auto">
-          <button
-            type="button"
-            onClick={() => {
-              if (typeof window !== 'undefined' && window.confirm('Clear all notes and drawings from the whiteboard?')) {
-                clearBoard()
-              }
-            }}
-            className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#E5E3DB] bg-white/95 backdrop-blur-md text-[#555852] hover:text-[#DC2626] hover:border-[#DC2626]/40 hover:bg-[#FEF2F2] transition-all shadow-xs hover:shadow-sm cursor-pointer active:scale-95 text-xs font-mono select-none"
-            title="Clear all board notes & drawings"
-            aria-label="Clear all board"
-          >
-            <Trash2 className="w-3.5 h-3.5 text-[#7A7C75] group-hover:text-[#DC2626] transition-colors" />
-            <span className="hidden sm:inline font-medium">Clear Board</span>
-          </button>
-        </div>
-
-        {/* Minimalist Bottom Bar: Multi-Page Navigation, Chalk Swatches, and Page Counter */}
+        {/* Minimalist Bottom Bar: Multi-Page Navigation and Page Counter */}
         <div className="relative z-20 py-1.5 px-3 bg-[#FAF8F4] border-t border-[#E5E3DB] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#7A7C75] select-none">
           {/* Multi-Page Navigation Bar */}
           <div className="flex items-center gap-1.5 bg-white px-2 py-0.5 rounded-lg border border-[#E5E3DB] shadow-xs">
@@ -6731,33 +6734,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             </button>
           </div>
 
-          {/* Multi-Color Chalk Palette */}
-          <div className="flex items-center gap-1.5 bg-white px-2 py-1 rounded-lg border border-[#E5E3DB] shadow-xs">
-            <span className="hidden sm:inline text-[10px] text-[#7A7C75] font-mono mr-0.5">Chalk:</span>
-            {[
-              { name: 'Charcoal', value: INK_PRIMARY, title: 'Charcoal / Primary Ink' },
-              { name: 'Botanical', value: INK_BOTANICAL, title: 'Botanical Green' },
-              { name: 'Coral', value: INK_CORAL, title: 'Coral / Red' },
-              { name: 'Amber', value: INK_AMBER, title: 'Amber / Gold' },
-              { name: 'Blue', value: INK_BLUE, title: 'Ocean Blue' },
-              { name: 'Purple', value: INK_PURPLE, title: 'Amethyst Purple' },
-            ].map((swatch) => (
-              <button
-                key={swatch.name}
-                type="button"
-                onClick={() => setChalkColor(swatch.value)}
-                className={`w-3 h-3 rounded-full transition-all cursor-pointer border ${activeChalkColor === swatch.value
-                  ? 'scale-125 ring-2 ring-[#52715D] ring-offset-1 border-white shadow-xs'
-                  : 'border-black/10 hover:scale-115'
-                  }`}
-                style={{ backgroundColor: swatch.value }}
-                title={swatch.title}
-                aria-label={swatch.title}
-              />
-            ))}
-          </div>
-
-          {/* Page Counter, Clear Button & Status */}
+          {/* Page Counter & Status */}
           <div className="flex items-center gap-2 sm:gap-3">
             <span className="text-[#52715D] font-bold text-[11px]">{currentPageIndex + 1}/{pages.length}</span>
           </div>

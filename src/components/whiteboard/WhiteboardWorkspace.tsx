@@ -204,10 +204,10 @@ export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWork
     return (
       <div 
         ref={workspaceContainerRef} 
-        className="relative w-full h-full flex flex-row overflow-hidden bg-[#13211B]"
+        className="relative w-full h-full flex flex-row overflow-hidden bg-[#F4F1EA] p-2 sm:p-2.5 gap-3"
       >
-        {/* Main Digital Chalkboard Canvas (Expands to full width or shares row with docked graph) */}
-        <div className="relative flex-1 h-full min-w-0 overflow-hidden flex flex-col">
+        {/* Main Digital Chalkboard Canvas (Expands to full width or shares row with docked panels) */}
+        <div className="relative flex-1 h-full min-w-0 rounded-2xl overflow-hidden flex flex-col">
           {/* Whiteboard Visual Progress Box */}
           {generatingDiagramTitle && (
             <div className="absolute top-4 sm:top-6 left-1/2 -translate-x-1/2 z-30 pointer-events-none animate-in fade-in slide-in-from-top-4 duration-300">
@@ -349,7 +349,7 @@ export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWork
 
         {/* MODE A: Docked Side-Panel Inside the Chalkboard (Right 45% of workspace) */}
         {hasDockedGraph && activeGraph && isValidGraphPayload(activeGraph) && (
-          <div className="relative w-full sm:w-[460px] md:w-[480px] lg:w-[520px] h-full shrink-0 border-l-2 border-[#E2E8F0] bg-[#FFFFFF] shadow-2xl flex flex-col z-20 animate-in slide-in-from-right duration-300">
+          <div className="relative w-full sm:w-[460px] md:w-[480px] lg:w-[520px] h-full shrink-0 rounded-2xl border border-[#E2E6EA] bg-[#FFFFFF] shadow-sm overflow-hidden flex flex-col z-20 animate-in slide-in-from-right duration-300">
             <MafsGraphCanvas
               {...activeGraph}
               displayMode="docked"
@@ -359,9 +359,9 @@ export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWork
           </div>
         )}
 
-        {/* Docked Side Book Viewer (Right side panel, zero-bloat) */}
+        {/* Docked Side Book Viewer (Right side panel, matching archival light theme & curved corners) */}
         {isBookOpen && bookPdfUrl && (
-          <div className="max-sm:absolute max-sm:inset-0 max-sm:z-40 sm:relative sm:w-[440px] md:w-[480px] lg:w-[520px] xl:w-[560px] h-full shrink-0 border-l border-emerald-950/80 bg-[#0d1612] shadow-2xl flex flex-col z-20 animate-in slide-in-from-right duration-300">
+          <div className="max-sm:absolute max-sm:inset-0 max-sm:z-40 sm:relative sm:w-[440px] md:w-[480px] lg:w-[520px] xl:w-[560px] h-full shrink-0 max-sm:rounded-none sm:rounded-2xl border border-[#E2E6EA] bg-[#FAF8F4] shadow-sm overflow-hidden flex flex-col z-20 animate-in slide-in-from-right duration-300">
             <SideBookViewer
               pdfUrl={bookPdfUrl}
               targetPage={bookCurrentPage}

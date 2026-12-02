@@ -131,14 +131,14 @@ export function SideBookViewer({
 
   return (
     <div
-      className={`flex flex-col w-full h-full bg-[#0d1612] text-stone-200 select-none overflow-hidden ${className}`}
+      className={`flex flex-col w-full h-full bg-[#FAF8F4] text-[#0F172A] select-none rounded-2xl overflow-hidden ${className}`}
       data-testid="side-book-viewer"
     >
       {/* Minimal Header: [ Title ]  [ < ] Page [ N ] / Total [ > ]  [ External ] [ Close ] */}
-      <div className="h-10 px-3 bg-[#0d1612] border-b border-emerald-950/80 flex items-center justify-between gap-2 shrink-0">
+      <div className="h-11 px-3.5 bg-[#FFFFFF] border-b border-[#E2E6EA] flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-1.5 min-w-0 pr-2">
-          <BookOpen className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-          <span className="text-xs font-serif text-emerald-100/90 tracking-wide font-medium truncate max-w-[120px] sm:max-w-[180px]">
+          <BookOpen className="w-3.5 h-3.5 text-[#1F3852] shrink-0" />
+          <span className="text-xs font-serif text-[#0F172A] tracking-wide font-semibold truncate max-w-[120px] sm:max-w-[180px]">
             {chapterTitle || 'Textbook'}
           </span>
         </div>
@@ -148,14 +148,14 @@ export function SideBookViewer({
             type="button"
             onClick={handlePrev}
             disabled={currentPage <= 1}
-            className="w-7 h-7 flex items-center justify-center rounded hover:bg-emerald-900/40 text-stone-300 hover:text-white disabled:opacity-25 disabled:hover:bg-transparent cursor-pointer disabled:cursor-default transition-colors"
+            className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#F4F1EA] text-[#334155] hover:text-[#0F172A] disabled:opacity-25 disabled:hover:bg-transparent cursor-pointer disabled:cursor-default transition-colors"
             title="Previous page"
             aria-label="Previous page"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
 
-          <span className="text-stone-400 text-xs font-mono select-none">Page</span>
+          <span className="text-[#64748B] text-xs font-mono select-none">Page</span>
           <input
             type="text"
             inputMode="numeric"
@@ -168,11 +168,11 @@ export function SideBookViewer({
               }
             }}
             onBlur={handleCommitPage}
-            className="w-10 h-6 px-1 text-center bg-[#16251e] border border-emerald-800/60 rounded text-xs font-mono text-white focus:outline-none focus:border-emerald-500"
+            className="w-10 h-6 px-1 text-center bg-[#FAF8F4] border border-[#CBD5E1] rounded-md text-xs font-mono text-[#0F172A] focus:outline-none focus:border-[#255D88]"
             aria-label="Current page number"
           />
           {typeof totalPages === 'number' && totalPages > 0 && (
-            <span className="text-stone-400 text-xs font-mono select-none">
+            <span className="text-[#64748B] text-xs font-mono select-none">
               / {totalPages}
             </span>
           )}
@@ -181,7 +181,7 @@ export function SideBookViewer({
             type="button"
             onClick={handleNext}
             disabled={Boolean(totalPages && currentPage >= totalPages)}
-            className="w-7 h-7 flex items-center justify-center rounded hover:bg-emerald-900/40 text-stone-300 hover:text-white disabled:opacity-25 disabled:hover:bg-transparent cursor-pointer disabled:cursor-default transition-colors"
+            className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#F4F1EA] text-[#334155] hover:text-[#0F172A] disabled:opacity-25 disabled:hover:bg-transparent cursor-pointer disabled:cursor-default transition-colors"
             title="Next page"
             aria-label="Next page"
           >
@@ -194,7 +194,7 @@ export function SideBookViewer({
             href={directOpenUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-7 h-7 flex items-center justify-center rounded hover:bg-emerald-900/40 text-stone-400 hover:text-emerald-300 transition-colors"
+            className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#F4F1EA] text-[#64748B] hover:text-[#1F3852] transition-colors"
             title="Open PDF in full tab"
             aria-label="Open PDF in full tab"
           >
@@ -203,7 +203,7 @@ export function SideBookViewer({
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded hover:bg-rose-950/40 text-stone-400 hover:text-rose-300 cursor-pointer transition-colors"
+            className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-rose-50 text-[#64748B] hover:text-[#DC2626] cursor-pointer transition-colors"
             title="Close textbook"
             aria-label="Close textbook"
           >
@@ -213,7 +213,7 @@ export function SideBookViewer({
       </div>
 
       {/* Direct Same-Origin Embedded PDF Viewport (keyed by page so Chromium PDFium reliably scrolls on auto-jump) */}
-      <div className="flex-1 w-full h-full relative overflow-hidden bg-[#525659]">
+      <div className="flex-1 w-full h-full relative overflow-hidden bg-[#F1F5F9]">
         <iframe
           key={`${cleanPdfUrl}::p${currentPage}`}
           ref={iframeRef}

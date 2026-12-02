@@ -109,66 +109,28 @@ export function computeImagePlacement(params: {
   } = params
 
   const titleBottomY = getTitleBottomY(existingElements)
-  const hasRightImage = Boolean(getRightDockedBounds(existingElements))
   const minClearY = Math.max(titleBottomY + 22, 102)
 
-  // Wide boards (>= 1120px) dock compactly top-right so notes keep >= 680px width;
-  // narrower boards (< 1120px) place the visual inline below the title so text uses 100% width.
-  const canTryRightDock =
-    canvasWidth >= 1120 &&
-    wrapFactor >= 0.72 &&
-    !hasRightImage &&
-    startY <= Math.max(titleBottomY + 200, 280)
-
-  if (canTryRightDock) {
-    const dockW = Math.min(300, imgWidth)
-    const dockH = Math.min(200, Math.round(imgHeight * (dockW / Math.max(1, imgWidth))))
-    const scaledDockW = Math.max(60, Math.round(imgWidth * (dockH / Math.max(1, imgHeight))))
-    const finalDockW = Math.min(dockW, scaledDockW)
-    const rightX = Math.max(490, Math.min(800, Math.round(canvasWidth - finalDockW - 24)))
-    let dockY = minClearY
-
-    // Advance dockY past any non-title content whose horizontal bounds enter the right zone
-    const collidingEls = (existingElements || []).filter((el) => {
-      if (!el || el.isDeleted) return false
-      if (el.customData?.isRough === true || el.customData?.isTitle === true || el.id?.startsWith('header_')) {
-        return false
-      }
-      if (typeof el.x !== 'number' || typeof el.y !== 'number') return false
-      const elRight = el.x + estimateElementWidth(el)
-      return el.x < rightX + finalDockW + 12 && elRight > rightX - 18
-    })
-
-    let adjusted = true
-    while (adjusted) {
-      adjusted = false
-      for (const el of collidingEls) {
-        const elTop = Number(el.y)
-        const elBottom = elTop + estimateElementHeight(el)
-        if (elTop < dockY + dockH + 12 && elBottom > dockY - 12) {
-          dockY = elBottom + 18
-          adjusted = true
-        }
-      }
+  // Always keep images inline below existing notes/content (never docked to the right side)
+  // and clear the bottom of every non-title element so visuals never overlap prior content.
+  let maxElementClearY = minClearY
+  for (const el of existingElements || []) {
+    if (!el || el.isDeleted) continue
+    if (el.customData?.isRough === true || el.customData?.isTitle === true || el.id?.startsWith('header_')) {
+      continue
     }
-
-    if (dockY <= Math.max(titleBottomY + 220, 300)) {
-      return {
-        x: rightX,
-        y: dockY,
-        width: finalDockW,
-        height: dockH,
-        dockedRight: true,
-        titleBottomY,
-      }
+    if (typeof el.y !== 'number') continue
+    const elBottom = Number(el.y) + estimateElementHeight(el)
+    if (elBottom + 18 > maxElementClearY) {
+      maxElementClearY = elBottom + 18
     }
   }
 
-  const inlineMaxW = Math.min(maxInlineWidth, 340, Math.max(180, canvasWidth - startX - 60))
-  const scale = Math.min(1, inlineMaxW / Math.max(1, imgWidth), 200 / Math.max(1, imgHeight))
+  const inlineMaxW = Math.min(maxInlineWidth, 480, Math.max(200, canvasWidth - startX - 60))
+  const scale = Math.min(1, inlineMaxW / Math.max(1, imgWidth), 260 / Math.max(1, imgHeight))
   const finalW = Math.max(60, Math.round(imgWidth * scale))
   const finalH = Math.max(60, Math.round(imgHeight * scale))
-  const finalY = Math.max(inlineStartY, minClearY)
+  const finalY = Math.max(inlineStartY, maxElementClearY)
   return {
     x: startX,
     y: finalY,
