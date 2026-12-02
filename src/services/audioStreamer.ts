@@ -275,7 +275,7 @@ export class AudioStreamer {
       this.teacherSpeechStartTime = Date.now();
       this.consecutiveBargeInFrames = 0;
     } else {
-      const delayMs = isSimliActive ? 650 : 280;
+      const delayMs = isSimliActive ? 750 : 650;
       this.teacherSpeakingHangoverTimer = setTimeout(() => {
         this.isTeacherSpeaking = false;
         this.consecutiveBargeInFrames = 0;

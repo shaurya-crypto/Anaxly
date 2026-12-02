@@ -2,7 +2,6 @@ import React, { Suspense } from 'react'
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import { SettingsView } from '@/components/settings/SettingsView'
-import { getStudentSubscription } from '@/lib/subscription/subscriptionService'
 import { getCachedUserProfile, getCachedActiveStudyPlan } from '@/lib/cache/dataCache'
 
 export const dynamic = 'force-dynamic'
@@ -23,11 +22,10 @@ export default async function SettingsPage({
     redirect('/login')
   }
 
-  // Fetch cached student profile, study plan, and subscription in parallel
-  const [profile, studyPlan, subscription] = await Promise.all([
+  // Fetch cached student profile and study plan in parallel
+  const [profile, studyPlan] = await Promise.all([
     getCachedUserProfile(supabase, user.id),
     getCachedActiveStudyPlan(supabase, user.id),
-    getStudentSubscription(user.id).catch(() => null),
   ])
 
   return (
@@ -42,7 +40,6 @@ export default async function SettingsPage({
         }}
         profile={profile || {}}
         studyPlan={studyPlan}
-        subscription={subscription}
       />
     </Suspense>
   )

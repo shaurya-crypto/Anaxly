@@ -401,3 +401,37 @@ The digital chalkboard remains the **single source of truth for student notes**:
 3. **Mafs.dev for True Mathematical Curves**: Parabolas, polynomials, and kinematic rates are dynamically plotted using Mafs vector coordinate math—never rendered as static clipart.
 4. **Fast Image Search for Conceptual Intuition**: Real-world hooks, historical context, and physical demonstrations use the verified image search tool (`/api/diagram/search-image`).
 5. **Whiteboard as Single Source of Truth**: All diagrams, steps, rough scratchpad calculations, and boxed answers are rendered directly on the digital chalkboard and preserved as the student's Master Notes.
+
+## 8. Class 11–12 Module JSON Build and Supabase Replacement
+
+`scripts/build_senior_secondary_modules.mjs` is the maintained builder for all extracted CBSE Class 11 and 12 chapters in Mathematics, Physics, Chemistry, and Biology. It reads `public/textbook-pages/<stem>.json` and the chapter locators in `src/lib/textbookPageMap.json`. The extracted page JSONs are source material and must remain unchanged.
+
+The builder generates one `<stem>.json` module set in `scripts/senior_secondary_modules/` per source chapter. Each set has 5–6 modules, marks Part 1 chapters Mid-Term and Part 2 chapters Final-Term, includes detailed original notes and sequential solutions, preserves textbook problem headings/pages, gives every module Socratic checks and practice/quiz questions, and records its source hash. It rejects missing page coverage, invalid page references, thin notes, incomplete solution fields, placeholder answers, and static image URLs. It has no fabricated fallback: a rejected model response stops the run without saving that chapter.
+
+The OCR locator index is only a guide. Verify all displayed questions and examples against the full extracted page text because locator snippets may be truncated or misclassified. The generated output is not a claim of zero omissions until a teacher reviews its `coverage_report` against the source PDF.
+
+Commands from the repository root:
+
+```powershell
+# List all selected source chapters without API or database calls
+node scripts/build_senior_secondary_modules.mjs --list
+
+# Generate all 106 chapter JSONs locally; existing valid files are reused
+node scripts/build_senior_secondary_modules.mjs --generate
+
+# Validate every generated file against the current extracted source
+node scripts/build_senior_secondary_modules.mjs --validate
+
+# Preview the Supabase update plan (no database write)
+node scripts/build_senior_secondary_modules.mjs --push
+
+# Apply replacements; requires SUPABASE_SERVICE_ROLE_KEY
+node scripts/build_senior_secondary_modules.mjs --push --apply
+
+# Also remove old extra module rows only after reviewing the backup and plan
+node scripts/build_senior_secondary_modules.mjs --push --apply --prune
+```
+
+Generation requires `GEMINI_API_KEY`; database writes require `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Never fall back to the anon key for curriculum writes. The uploader validates the whole selected batch and saves a JSON backup before changing rows. Existing module IDs are retained by order index; `--prune` is needed to remove stale rows beyond the new module count, and can affect references to those rows. Regenerate and inspect the JSON before applying changes to a production project.
+
+The live classroom independently loads all extracted chapter pages through `/api/textbook/content?...&all=1` and adds them to the tutor's grounded prompt. Module generation therefore enriches the structured lesson plan without replacing the full page source that the live tutor can consult.

@@ -1,0 +1,1893 @@
+[
+  {
+    "order_index": 1,
+    "title": "Kössel–Lewis Approach, Octet Rule & Ionic Bonding",
+    "description": "[CBSE Mid-Term Examination Syllabus] Master the electronic theory of chemical bonding, Lewis dot structures, formal charge calculations, octet rule limitations, and lattice enthalpy of ionic solids (NCERT Sections 4.1–4.2).",
+    "class_level": "Class 11",
+    "board": "CBSE",
+    "estimated_minutes": 45,
+    "subtopics": [
+      "4.1 Kössel-Lewis Approach to Chemical Bonding",
+      "4.1.1 Octet Rule",
+      "4.1.2 Covalent Bond",
+      "4.1.3 Lewis Representation of Simple Molecules (the Lewis Structures)",
+      "4.1.4 Formal Charge",
+      "4.1.5 Limitations of the Octet Rule",
+      "4.2 Ionic or Electrovalent Bond",
+      "4.2.1 Lattice Enthalpy"
+    ],
+    "key_concepts": [
+      "Kössel–Lewis Electronic Theory & Valence Electrons",
+      "Octet Rule & Electrovalence",
+      "Covalent Bond Formation (Single, Double & Triple Bonds)",
+      "Step-by-Step Lewis Dot Structures (CO & NO₂⁻)",
+      "Formal Charge Calculation & Stability Selection",
+      "Limitations of the Octet Rule (Incomplete, Odd-Electron & Expanded Octet)",
+      "Ionic Bond Energetics & Lattice Enthalpy (NaCl)"
+    ],
+    "success_criteria": "Students can draw accurate Lewis dot structures for neutral molecules and polyatomic ions, compute formal charges on every atom, classify octet exceptions, and explain ionic bond stability via ionization enthalpy, electron gain enthalpy, and lattice enthalpy.",
+    "chapter_notes": "### 1. Real-Life Hook (Johnstone's Triangle)\n- **Macroscopic**: Common table salt ($\text{NaCl}$) is a hard, brittle white crystal that melts at $801\\,^\\circ\text{C}$, whereas chlorine ($\text{Cl}_2$) is a toxic greenish-yellow gas and sodium ($\text{Na}$) is a soft reactive metal.\n- **Sub-microscopic**: $\text{Na}$ transfers its single $3s^1$ valence electron to $\text{Cl}$ ($[Ne]3s^23p^5$), forming oppositely charged $\text{Na}^+$ and $\text{Cl}^-$ ions locked in a 3D crystal lattice.\n- **Symbolic**: $\text{Na(s)} + \frac{1}{2}\text{Cl}_2\text{(g)} \rightarrow \text{Na}^+\text{Cl}^-\text{(s)}$\n\n### 2. Kössel–Lewis Approach & Octet Rule (Sections 4.1 – 4.1.2)\n- **Chemical Bond**: The attractive force which holds various constituents (atoms, ions, etc.) together in different chemical species.\n- **Octet Rule (1916)**: Atoms combine either by **transfer** of valence electrons (gaining/losing) or by **sharing** of valence electrons in order to attain a stable octet ($8$ electrons) in their valence shell.\n- **Covalent Bond (Langmuir, 1919)**: Formed by mutual sharing of electron pairs between atoms:\n  - **Single bond**: 1 shared pair ($\text{Cl}_2$, $\text{H}_2\text{O}$, $\text{CH}_4$)\n  - **Double bond**: 2 shared pairs ($\text{O}_2$, $\text{CO}_2$, $\text{C}_2\text{H}_4$)\n  - **Triple bond**: 3 shared pairs ($\text{N}_2$, $\text{C}_2\text{H}_2$, $\text{CO}$)\n\n### 3. Formal Charge (Section 4.1.4)\n$$\\text{Formal Charge (F.C.)} = V - L - \\frac{1}{2}S$$\nwhere $V$ = total valence electrons in free atom, $L$ = total non-bonding (lone pair) electrons, $S$ = total bonding (shared) electrons.\n- Lowest-energy Lewis structure is the one with the **smallest formal charges** on atoms.\n\n### 4. Limitations of the Octet Rule (Section 4.1.5)\n| Exception Category | Description | NCERT Examples |\n| :--- | :--- | :--- |\n| **Incomplete Octet** | Central atom has $< 8$ valence electrons | $\text{LiCl}$ ($2$), $\text{BeH}_2$ ($4$), $\text{BCl}_3$ ($6$), $\text{AlCl}_3$ ($6$), $\text{BF}_3$ ($6$) |\n| **Odd-Electron Molecules** | Total valence electrons are odd; octet not satisfied for all atoms | $\text{NO}$ ($11\\,e^-$), $\text{NO}_2$ ($17\\,e^-$) |\n| **Expanded Octet** | Elements of 3rd period & beyond use $3d$ orbitals ($> 8\\,e^-$) | $\text{PF}_5$ ($10$), $\text{SF}_6$ ($12$), $\text{H}_2\text{SO}_4$ ($12$) |\n| **Noble Gas Compounds** | Noble gases are not completely inert | $\text{XeF}_2$, $\text{KrF}_2$, $\text{XeOF}_2$ |\n\n### 5. Ionic Bond & Lattice Enthalpy (Section 4.2)\n- **Favourable Factors**: (i) Low **ionization enthalpy** ($\\Delta_i H$, endothermic) of metal, (ii) High negative **electron gain enthalpy** ($\\Delta_{eg} H$) of non-metal, (iii) High **lattice enthalpy** ($\\Delta_{\text{lattice}} H^\\ominus$) of the 3D crystal.\n- **Lattice Enthalpy**: Energy required to completely separate one mole of a solid ionic compound into gaseous constituent ions. For $\text{NaCl(s)}$:\n  $$\\text{NaCl(s)} \\rightarrow \\text{Na}^+\\text{(g)} + \\text{Cl}^-\\text{(g)}, \\quad \\Delta_{\\text{lattice}} H^\\ominus = 788\\text{ kJ mol}^{-1}$$",
+    "common_misconceptions": [
+      "Thinking formal charge represents an actual physical charge separation; it is a bookkeeping device assuming equal sharing in covalent bonds.",
+      "Assuming the octet rule is universal; it fails for H/He (duplet), Be/B (incomplete octet), NO/NO₂ (odd-electron), and Period 3+ hypervalent species (PF₅, SF₆).",
+      "Believing ionic bond formation is driven solely by achieving an octet in the gaseous state; in reality, ionisation is endothermic and stability comes from the large exothermic Lattice Enthalpy in the solid state."
+    ],
+    "worked_examples": [
+      {
+        "problem": "Write the Lewis dot structure of CO molecule.",
+        "given": "Carbon (Z = 6): 2s² 2p² (4 valence e⁻); Oxygen (Z = 8): 2s² 2p⁴ (6 valence e⁻).",
+        "formula": "Total valence electrons = V(C) + V(O); Octet completion via multiple bonding.",
+        "substitution": "Total valence electrons = 4 + 6 = 10 electrons. Skeletal structure: C — O.",
+        "calculation": "1. Place a single bond (2 e⁻) between C and O.\n2. Complete the octet on O using 6 e⁻ (3 lone pairs); remaining 2 e⁻ go as a lone pair on C.\n3. Carbon now has only 4 e⁻ (incomplete octet). Shift two lone pairs from O to form a triple bond between C and O: :C≡O:.",
+        "finalAnswer": ":C≡O: (triple bond with 1 lone pair on C and 1 lone pair on O)",
+        "unit": "10 valence electrons",
+        "source": "textbook",
+        "pdf_page": 5,
+        "exact_heading": "Problem 4.1",
+        "diagram_svg": "<svg viewBox=\"0 0 540 280\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"540\" height=\"280\" fill=\"#FFFFFF\"/><text x=\"270\" y=\"36\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">Lewis Dot Structure of CO (10 Valence Electrons)</text><text x=\"195\" y=\"145\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"32\" font-weight=\"bold\" fill=\"#1e293b\">:C</text><line x1=\"230\" y1=\"126\" x2=\"305\" y2=\"126\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"230\" y1=\"136\" x2=\"305\" y2=\"136\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"230\" y1=\"146\" x2=\"305\" y2=\"146\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"342\" y=\"145\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"32\" font-weight=\"bold\" fill=\"#1e293b\">O:</text><text x=\"180\" y=\"190\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#475569\">FC(C) = 4 - 2 - 3 = -1</text><text x=\"355\" y=\"190\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#475569\">FC(O) = 6 - 2 - 3 = +1</text><text x=\"270\" y=\"235\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#0f766e\">Both C and O attain complete octet (8 e⁻ each)</text></svg>"
+      },
+      {
+        "problem": "Write the Lewis structure of the nitrite ion, NO₂⁻.",
+        "given": "Nitrogen: 2s² 2p³ (5 valence e⁻); Two Oxygen atoms: 2 × (2s² 2p⁴) = 12 valence e⁻; Negative charge = +1 e⁻.",
+        "formula": "Total valence electrons = V(N) + 2×V(O) + |negative charge|.",
+        "substitution": "Total electrons = 5 + (2 × 6) + 1 = 18 electrons. Skeletal structure: O — N — O.",
+        "calculation": "1. Draw single bonds between N and each O atom (4 e⁻ used).\n2. Complete octets on both terminal O atoms (6 e⁻ each = 12 e⁻ used; total 16 e⁻).\n3. Place remaining 2 e⁻ as a lone pair on N (N has 6 e⁻ — incomplete octet).\n4. Shift one lone pair from either O atom to form a N=O double bond, giving two equivalent Lewis structures: [:O=N–O:]⁻ ↔ [:O–N=O:]⁻.",
+        "finalAnswer": "[:O=N–O:]⁻ ↔ [:O–N=O:]⁻",
+        "unit": "18 valence electrons",
+        "source": "textbook",
+        "pdf_page": 5,
+        "exact_heading": "Problem 4.2",
+        "diagram_svg": "<svg viewBox=\"0 0 540 280\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"540\" height=\"280\" fill=\"#FFFFFF\"/><text x=\"270\" y=\"36\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">Resonating Lewis Structures of Nitrite Ion (NO₂⁻)</text><text x=\"70\" y=\"140\" font-family=\"monospace\" font-size=\"24\" fill=\"#1e293b\">[ :O=N–O: ]⁻</text><text x=\"270\" y=\"140\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"26\" fill=\"#2563eb\">⟷</text><text x=\"315\" y=\"140\" font-family=\"monospace\" font-size=\"24\" fill=\"#1e293b\">[ :O–N=O: ]⁻</text><text x=\"270\" y=\"205\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#475569\">Total valence electrons = 5 (N) + 2×6 (O) + 1 (charge) = 18 e⁻</text><text x=\"270\" y=\"232\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#0f766e\">Bent shape (sp² hybridised N, 1 lone pair)</text></svg>"
+      },
+      {
+        "problem": "Calculate the formal charge on each oxygen atom in the ozone molecule (O₃) represented as O(1)=O(2)–O(3), where central O(1) has 1 lone pair, double-bonded O(2) has 2 lone pairs, and single-bonded O(3) has 3 lone pairs.",
+        "given": "Free O atom valence electrons (V) = 6. Central O(1): L=2, S=6; End O(2): L=4, S=4; End O(3): L=6, S=2.",
+        "formula": "F.C. = V - L - (1/2)S",
+        "substitution": "F.C.(1) = 6 - 2 - (1/2)(6); F.C.(2) = 6 - 4 - (1/2)(4); F.C.(3) = 6 - 6 - (1/2)(2)",
+        "calculation": "F.C. on central O(1) = 6 - 2 - 3 = +1\nF.C. on double-bonded O(2) = 6 - 4 - 2 = 0\nF.C. on single-bonded O(3) = 6 - 6 - 1 = -1\nNet charge = (+1) + 0 + (-1) = 0.",
+        "finalAnswer": "O(1) = +1, O(2) = 0, O(3) = -1",
+        "unit": "elementary charge units",
+        "source": "textbook",
+        "pdf_page": 6,
+        "exact_heading": "4.1.4 Formal Charge"
+      }
+    ],
+    "ai_system_prompt_context": "Start with a Johnstone's Triangle hook comparing solid NaCl table salt with reactive Na metal and toxic Cl₂ gas. Use `open_book_page` to page 5 when walking through Problem 4.1 (CO) and Problem 4.2 (NO₂⁻), and page 6 for Formal Charge in O₃. Use `draw_table` to contrast Incomplete Octet, Odd-Electron, and Expanded Octet exceptions. Use `draw_flowchart` to show the Born–Haber / ionic bond formation pathway (M(g) → M⁺(g) + X⁻(g) → MX(s)).",
+    "visual_lesson_plan": {
+      "title": "Electronic Theory, Lewis Structures & Ionic Lattice Stability",
+      "diagram_type": "draw_flowchart",
+      "chapter_flowchart": "Atoms Seek Stability -> Electron Transfer (Ionic Bond) | Electron Sharing (Covalent Bond) -> Check Octet & Formal Charge -> Ionic Solid Stabilised by Lattice Enthalpy",
+      "textbook_definitions": [
+        {
+          "concept": "Chemical Bond",
+          "definition": "The attractive force which holds various constituents (atoms, ions, etc.) together in different chemical species.",
+          "si_units": "Bond energy in kJ mol⁻¹"
+        },
+        {
+          "concept": "Octet Rule",
+          "definition": "Atoms can combine either by transfer of valence electrons from one atom to another or by sharing of valence electrons in order to have an octet in their valence shells.",
+          "si_units": "8 valence electrons"
+        },
+        {
+          "concept": "Formal Charge",
+          "definition": "The difference between the number of valence electrons of an atom in an isolated or free state and the number of electrons assigned to that atom in the Lewis structure.",
+          "si_units": "Dimensionless / elementary charge e"
+        },
+        {
+          "concept": "Lattice Enthalpy",
+          "definition": "The energy required to completely separate one mole of a solid ionic compound into gaseous constituent ions.",
+          "si_units": "kJ mol⁻¹ (788 kJ mol⁻¹ for NaCl)"
+        }
+      ],
+      "textbook_examples": [
+        {
+          "title": "Problem 4.1: Lewis Dot Structure of CO",
+          "scenario": "Stepwise distribution of 10 valence electrons leading to a C≡O triple bond."
+        },
+        {
+          "title": "Problem 4.2: Lewis Structure of NO₂⁻",
+          "scenario": "Counting 18 valence electrons (including the -1 anionic charge) to form two resonating structures."
+        }
+      ],
+      "textbook_exercises": [
+        {
+          "exercise_number": "4.1–4.6",
+          "exercise_title": "Lewis Symbols, Octet Rule & Ionic Bond Factors",
+          "questions": [
+            {
+              "q_num": "4.1",
+              "question_type": "Exercise",
+              "question": "Explain the formation of a chemical bond.",
+              "solution_method": "Lowering of potential energy when attractive forces exceed repulsive forces; atoms attain stable noble gas configuration.",
+              "source": "textbook",
+              "pdf_page": 34
+            }
+          ]
+        }
+      ],
+      "concept_visuals": [
+        {
+          "concept_title": "Kössel–Lewis Electronic Theory & Valence Electrons",
+          "diagram_title": "Lewis Dot Symbols for Period 2 Elements",
+          "what_to_make": "Show valence electron dots around Li, Be, B, C, N, O, F, Ne.",
+          "what_to_explain": "Only outer shell (valence) electrons participate in bonding; inner kernel remains protected.",
+          "image_search_query": "Lewis dot symbols periodic table",
+          "video_search_query": "animated short video showing animation to understand Lewis dot symbols and valence electrons"
+        },
+        {
+          "concept_title": "Octet Rule & Electrovalence",
+          "diagram_title": "Electron Transfer in NaCl Formation",
+          "what_to_make": "Draw Na losing 1 electron to Cl forming Na⁺ and Cl⁻.",
+          "what_to_explain": "Electrovalence equals unit charge on the ion (+1 for Na⁺, -1 for Cl⁻).",
+          "image_search_query": "ionic bond formation NaCl electron transfer",
+          "video_search_query": "animated short video showing animation to understand ionic bond formation NaCl"
+        },
+        {
+          "concept_title": "Covalent Bond Formation (Single, Double & Triple Bonds)",
+          "diagram_title": "Shared Electron Pairs in Cl₂, O₂, N₂",
+          "what_to_make": "Show 1, 2, and 3 shared pairs between atoms.",
+          "what_to_explain": "Langmuir's covalent bond: mutual sharing of 1, 2, or 3 electron pairs.",
+          "image_search_query": "covalent bond single double triple Lewis",
+          "video_search_query": "animated short video showing animation to understand single double triple covalent bonds"
+        },
+        {
+          "concept_title": "Step-by-Step Lewis Dot Structures (CO & NO₂⁻)",
+          "diagram_title": "Lewis Structure Construction Steps",
+          "what_to_make": "Show 3-step flowchart: Count valence e⁻ -> Skeletal bonds -> Complete octets via multiple bonds.",
+          "what_to_explain": "Add 1 e⁻ per negative charge; subtract 1 e⁻ per positive charge.",
+          "image_search_query": "Lewis dot structure CO and NO2-",
+          "video_search_query": "animated short video showing animation to understand drawing Lewis dot structures"
+        },
+        {
+          "concept_title": "Formal Charge Calculation & Stability Selection",
+          "diagram_title": "Formal Charge in Ozone (O₃)",
+          "what_to_make": "Annotate +1, 0, -1 formal charges on the three O atoms of O₃.",
+          "what_to_explain": "F.C. = V - L - ½S; lowest energy structure has minimum formal charges.",
+          "image_search_query": "formal charge ozone molecule O3",
+          "video_search_query": "animated short video showing animation to understand formal charge calculation"
+        },
+        {
+          "concept_title": "Limitations of the Octet Rule (Incomplete, Odd-Electron & Expanded Octet)",
+          "diagram_title": "Three Exceptions to Octet Rule",
+          "what_to_make": "Compare BeCl₂ (4 e⁻), NO₂ (odd e⁻), and SF₆ (12 e⁻).",
+          "what_to_explain": "Period 3+ elements expand octet using vacant d-orbitals.",
+          "image_search_query": "exceptions to octet rule SF6 BeCl2",
+          "video_search_query": "animated short video showing animation to understand limitations of octet rule"
+        },
+        {
+          "concept_title": "Ionic Bond Energetics & Lattice Enthalpy (NaCl)",
+          "diagram_title": "NaCl Crystal Lattice & Lattice Enthalpy",
+          "what_to_make": "Show 3D cubic lattice of Na⁺ and Cl⁻ ions.",
+          "what_to_explain": "788 kJ mol⁻¹ is required to separate 1 mol NaCl(s) into gaseous ions.",
+          "image_search_query": "NaCl crystal lattice structure ionic",
+          "video_search_query": "animated short video showing animation to understand lattice enthalpy of NaCl"
+        }
+      ],
+      "concept_questions": [
+        {
+          "source": "practice",
+          "question": "Why does an ionic solid like NaCl remain stable even though removing an electron from Na(g) is endothermic?",
+          "type": "short_answer",
+          "ideal_answer": "The large exothermic energy released when gaseous Na⁺ and Cl⁻ ions pack into a 3D crystal lattice (Lattice Enthalpy = 788 kJ mol⁻¹) more than compensates for the endothermic ionization enthalpy.",
+          "socratic_hint": "Compare the energy cost of ionization with the energy released during 3D crystal packing."
+        },
+        {
+          "source": "practice",
+          "question": "In the carbonate ion CO₃²⁻, how many total valence electrons are available for drawing its Lewis structure?",
+          "type": "short_answer",
+          "ideal_answer": "4 (from C) + 3×6 (from three O) + 2 (from -2 charge) = 24 valence electrons.",
+          "socratic_hint": "Remember to add one electron for every unit of negative charge."
+        },
+        {
+          "source": "practice",
+          "question": "Why can phosphorus form PCl₅ while nitrogen cannot form NCl₅?",
+          "type": "short_answer",
+          "ideal_answer": "Nitrogen is a Period 2 element and lacks vacant d-orbitals (only 2s and 2p), so it cannot expand its octet beyond 8 electrons. Phosphorus (Period 3) has vacant 3d orbitals.",
+          "socratic_hint": "Check the principal quantum number n=2 vs n=3 and available subshells."
+        },
+        {
+          "source": "practice",
+          "question": "Which Lewis structure of N₂O is most stable: one with formal charges (0, +1, -1) or (-1, +1, 0)?",
+          "type": "short_answer",
+          "ideal_answer": "The structure placing the negative formal charge (-1) on the more electronegative oxygen atom (0 on terminal N, +1 on central N, -1 on O) is more stable.",
+          "socratic_hint": "Negative formal charge prefers the more electronegative atom."
+        }
+      ]
+    },
+    "quiz_questions": [
+      {
+        "question": "Which of the following molecules is an example of an incomplete octet of the central atom?",
+        "type": "mcq",
+        "options": [
+          "SF₆",
+          "BCl₃",
+          "PCl₅",
+          "NH₃"
+        ],
+        "correct_answer": "BCl₃",
+        "explanation": "Boron in BCl₃ has only 6 valence electrons (3 shared pairs) around it.",
+        "hint": "Count the valence electrons around the central atom."
+      },
+      {
+        "question": "What is the formal charge on the central oxygen atom in ozone (O₃)?",
+        "type": "mcq",
+        "options": [
+          "0",
+          "+1",
+          "-1",
+          "+2"
+        ],
+        "correct_answer": "+1",
+        "explanation": "F.C. = 6 - 2 - (1/2)(6) = +1.",
+        "hint": "Use F.C. = V - L - ½S."
+      },
+      {
+        "question": "How many total valence electrons are present in the nitrite ion (NO₂⁻)?",
+        "type": "mcq",
+        "options": [
+          "16",
+          "17",
+          "18",
+          "24"
+        ],
+        "correct_answer": "18",
+        "explanation": "5 (N) + 2×6 (O) + 1 (charge) = 18 electrons.",
+        "hint": "Add 1 electron for the -1 charge."
+      },
+      {
+        "question": "The lattice enthalpy of solid NaCl is:",
+        "type": "mcq",
+        "options": [
+          "435.8 kJ mol⁻¹",
+          "788 kJ mol⁻¹",
+          "946 kJ mol⁻¹",
+          "498 kJ mol⁻¹"
+        ],
+        "correct_answer": "788 kJ mol⁻¹",
+        "explanation": "NCERT states 788 kJ mol⁻¹ is required to separate 1 mol of NaCl(s) into Na⁺(g) and Cl⁻(g).",
+        "hint": "Check Section 4.2.1 Lattice Enthalpy."
+      },
+      {
+        "question": "Which of the following is an odd-electron molecule?",
+        "type": "mcq",
+        "options": [
+          "CO₂",
+          "NO₂",
+          "SO₂",
+          "BeCl₂"
+        ],
+        "correct_answer": "NO₂",
+        "explanation": "NO₂ has 5 + 12 = 17 valence electrons (odd number).",
+        "hint": "Sum the valence electrons of each molecule."
+      },
+      {
+        "question": "Define electrovalence with one example.",
+        "type": "short_answer",
+        "options": [],
+        "correct_answer": "Electrovalence is equal to the number of unit charge(s) on an ion; e.g., calcium has a positive electrovalence of +2 in Ca²⁺ and chlorine has -1 in Cl⁻.",
+        "explanation": "Introduced in Section 4.1 Kössel's postulations.",
+        "hint": "Relate it to the unit charge on the cation or anion."
+      }
+    ]
+  },
+  {
+    "order_index": 2,
+    "title": "Bond Parameters, Resonance & Polarity of Bonds",
+    "description": "[CBSE Mid-Term Examination Syllabus] Explore bond length, bond angle, mean bond enthalpy, bond order, resonance hybrids (CO₃²⁻ and CO₂), dipole moments (NH₃ vs NF₃), and Fajans' rules (NCERT Section 4.3).",
+    "class_level": "Class 11",
+    "board": "CBSE",
+    "estimated_minutes": 45,
+    "subtopics": [
+      "4.3 Bond Parameters",
+      "4.3.1 Bond Length",
+      "4.3.2 Bond Angle",
+      "4.3.3 Bond Enthalpy",
+      "4.3.4 Bond Order",
+      "4.3.5 Resonance Structures",
+      "4.3.6 Polarity of Bonds & Fajans' Rules"
+    ],
+    "key_concepts": [
+      "Bond Length (Covalent Radius vs van der Waals Radius)",
+      "Bond Angle & Bond Enthalpy (Mean Bond Enthalpy in H₂O)",
+      "Bond Order & Its Relation to Bond Enthalpy and Bond Length",
+      "Resonance Hybrid & Canonical Forms (O₃, CO₃²⁻, CO₂)",
+      "Dipole Moment (μ = Q × r) & Molecular Symmetry",
+      "NH₃ vs NF₃ Dipole Moment Vector Analysis",
+      "Fajans' Rules: Covalent Character in Ionic Bonds"
+    ],
+    "success_criteria": "Students can relate bond order to bond strength and length, draw canonical forms for CO₃²⁻, CO₂, and O₃ without falling for resonance misconceptions, explain why μ(NH₃) > μ(NF₃), and apply Fajans' rules to predict covalent character.",
+    "chapter_notes": "### 1. Real-Life Hook\n- Why does a microwave oven heat water ($\text{H}_2\text{O}$) rapidly but barely heats dry cooking oil or $\text{CO}_2$ gas? Because $\text{H}_2\text{O}$ has a large **permanent dipole moment** ($1.85\\text{ D}$), whereas symmetric $\text{CO}_2$ has **zero dipole moment** ($0\\text{ D}$)!\n\n### 2. Core Bond Parameters (Sections 4.3.1 – 4.3.4)\n- **Bond Length**: Equilibrium distance between nuclei of two bonded atoms ($r_{\\text{cov}} < r_{\\text{vdW}}$; e.g., in $\\text{Cl}_2$, $r_{\\text{cov}} = 99\\text{ pm}$, $r_{\\text{vdW}} = 180\\text{ pm}$).\n- **Bond Angle**: Angle between orbitals containing bonding electron pairs around the central atom (e.g., $104.5^\\circ$ in $\\text{H}_2\\text{O}$).\n- **Bond Enthalpy**: Energy required to break $1\\text{ mol}$ of a particular bond in gaseous state ($\\text{kJ mol}^{-1}$). In polyatomic molecules like $\\text{H}_2\\text{O}$, **mean bond enthalpy** is used:\n  - $\\text{H}_2\\text{O(g)} \\rightarrow \\text{H(g)} + \\text{OH(g)};\\; \\Delta_a H_1^\\ominus = 502\\text{ kJ mol}^{-1}$\n  - $\\text{OH(g)} \\rightarrow \\text{H(g)} + \\text{O(g)};\\; \\Delta_a H_2^\\ominus = 427\\text{ kJ mol}^{-1}$\n  - Average $\\text{O–H}$ bond enthalpy $= \\frac{502 + 427}{2} = 464.5\\text{ kJ mol}^{-1}$.\n- **Bond Order**: Number of bonds between two atoms in a molecule ($\text{H}_2$: $1$, $\text{O}_2$: $2$, $\text{N}_2$: $3$). Isoelectronic species have identical bond orders (e.g., $\text{F}_2$ and $\text{O}_2^{2-}$ have B.O. $= 1$; $\text{N}_2$, $\text{CO}$, $\text{NO}^+$ have B.O. $= 3$).\n  - **Trend**: As **Bond Order increases** $\\rightarrow$ **Bond Enthalpy increases**, **Bond Length decreases**.\n\n### 3. Resonance Structures (Section 4.3.5)\n- When a single Lewis structure cannot represent all observed properties (e.g., equal $\\text{O–O}$ bond lengths of $128\\text{ pm}$ in $\\text{O}_3$, intermediate between $148\\text{ pm}$ single and $121\\text{ pm}$ double bond), the actual molecule is a **resonance hybrid** of canonical forms.\n- **Key Rules**: Canonical forms have **no real existence**, are **not in equilibrium** (unlike keto-enol tautomerism), and the resonance hybrid is **lower in energy** (more stable) than any single canonical form.\n\n### 4. Polarity of Bonds & Dipole Moment (Section 4.3.6)\n$$\\mu = Q \\times r \\quad (1\\text{ D} = 3.33564 \\times 10^{-30}\\text{ C m})$$\n| Molecule | Geometry | Net Dipole Moment $\\mu$ (D) | Reason |\n| :--- | :--- | :--- | :--- |\n| $\\text{CO}_2$, $\\text{BeF}_2$, $\\text{BF}_3$, $\\text{CH}_4$, $\\text{CCl}_4$ | Symmetric | $0$ | Individual bond dipoles cancel vectorially |\n| $\\text{H}_2\\text{O}$ | Bent | $1.85$ | Non-zero resultant of two $\\text{O–H}$ dipoles + lone pairs |\n| $\\text{NH}_3$ | Trigonal pyramidal | $1.47$ ($4.90 \\times 10^{-30}\\text{ C m}$) | Lone pair orbital dipole **reinforces** $\\text{N–H}$ bond dipoles |\n| $\\text{NF}_3$ | Trigonal pyramidal | $0.23$ ($0.80 \\times 10^{-30}\\text{ C m}$) | Lone pair orbital dipole **opposes** $\\text{N–F}$ bond dipoles |\n\n### 5. Fajans' Rules (Covalent Character in Ionic Bonds)\n1. **Smaller cation & larger anion** $\\rightarrow$ greater polarising power / polarisability $\\rightarrow$ greater covalent character.\n2. **Greater charge on cation** $\\rightarrow$ greater covalent character.\n3. Cations with $(n-1)d^n ns^0$ (pseudo-noble gas, e.g., $\\text{Cu}^+$) polarise anions more than $ns^2 np^6$ cations (e.g., $\\text{Na}^+$) of similar size and charge.",
+    "common_misconceptions": [
+      "Thinking a molecule flips back and forth between canonical resonance structures; canonical forms are purely hypothetical and the molecule has one fixed hybrid structure.",
+      "Assuming NF₃ has a higher dipole moment than NH₃ because F is more electronegative than H; in NF₃ the N–F bond dipoles oppose the lone-pair orbital dipole.",
+      "Confusing covalent radius with van der Waals radius; van der Waals radius includes non-bonded contact and is always much larger."
+    ],
+    "worked_examples": [
+      {
+        "problem": "Explain the structure of CO₃²⁻ ion in terms of resonance.",
+        "given": "Experimental C–O bond lengths in CO₃²⁻ are all identical (equal bond order = 4/3).",
+        "formula": "Resonance hybrid of three equivalent canonical forms (I, II, III).",
+        "substitution": "Each canonical form has one C=O double bond and two C–O⁻ single bonds.",
+        "calculation": "1. A single Lewis structure predicts one shorter C=O bond and two longer C–O bonds, contradicting experimental evidence.\n2. Shifting the π-bond across all three oxygen atoms yields three equivalent canonical forms I, II, and III.\n3. The actual CO₃²⁻ ion is a resonance hybrid with three equivalent C–O bonds of bond order 1.33.",
+        "finalAnswer": "CO₃²⁻ is a resonance hybrid of 3 equivalent canonical forms with all C–O bonds equal",
+        "unit": "Bond order = 4/3",
+        "source": "textbook",
+        "pdf_page": 11,
+        "exact_heading": "Problem 4.3",
+        "figure_id": "Fig. 4.4"
+      },
+      {
+        "problem": "Explain the structure of CO₂ molecule.",
+        "given": "Experimental C–O bond length in CO₂ = 115 pm. Normal C=O = 121 pm; normal C≡O = 110 pm.",
+        "formula": "Resonance hybrid of canonical forms I (O=C=O), II (⁻O–C≡O⁺), and III (⁺O≡C–O⁻).",
+        "substitution": "Observed bond length (115 pm) lies between C=O (121 pm) and C≡O (110 pm).",
+        "calculation": "1. A single O=C=O Lewis structure predicts a bond length of ~121 pm, which is longer than the observed 115 pm.\n2. Including charge-separated triple-bonded canonical forms II and III accounts for partial triple-bond character.\n3. Hence CO₂ is best described as a resonance hybrid of forms I, II, and III.",
+        "finalAnswer": "Resonance hybrid of I, II, and III explaining the intermediate 115 pm C–O bond length",
+        "unit": "115 pm",
+        "source": "textbook",
+        "pdf_page": 11,
+        "exact_heading": "Problem 4.4",
+        "figure_id": "Fig. 4.5"
+      },
+      {
+        "problem": "Calculate the average O–H bond enthalpy in H₂O(g) given the two successive bond dissociation enthalpies: ΔaH₁° = 502 kJ mol⁻¹ and ΔaH₂° = 427 kJ mol⁻¹.",
+        "given": "H₂O(g) → H(g) + OH(g), ΔaH₁° = 502 kJ mol⁻¹; OH(g) → H(g) + O(g), ΔaH₂° = 427 kJ mol⁻¹.",
+        "formula": "Average Bond Enthalpy = (ΔaH₁° + ΔaH₂°) / 2",
+        "substitution": "Average Bond Enthalpy = (502 + 427) / 2",
+        "calculation": "(502 + 427) / 2 = 929 / 2 = 464.5 kJ mol⁻¹.",
+        "finalAnswer": "464.5",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 10,
+        "exact_heading": "4.3.3 Bond Enthalpy"
+      }
+    ],
+    "ai_system_prompt_context": "Begin with the microwave-heating hook contrasting polar H₂O (1.85 D) and non-polar CO₂ (0 D). Use `open_book_page` to page 11 for Problem 4.3 (CO₃²⁻) and Problem 4.4 (CO₂), and page 13 for NH₃ vs NF₃ dipole moment vectors. Use `draw_table` to compare Bond Order vs Bond Enthalpy vs Bond Length for C–C, C=C, C≡C and N₂, O₂, F₂. Use `plot_mathematical_graph` to illustrate the inverse trend of Bond Length (pm) vs Bond Order (1, 2, 3).",
+    "visual_lesson_plan": {
+      "title": "Bond Parameters, Resonance Hybrids & Dipole Moments",
+      "diagram_type": "graph",
+      "chapter_flowchart": "Bond Parameters -> Length, Angle, Enthalpy, Order | Single Lewis Fails -> Resonance Hybrid (CO₃²⁻, CO₂, O₃) | Unequal EN -> Bond Dipole -> Vector Sum (0 D vs Polar) | Ion Distortion -> Fajans' Rules",
+      "textbook_definitions": [
+        {
+          "concept": "Bond Length",
+          "definition": "The equilibrium distance between the nuclei of two bonded atoms in a molecule.",
+          "si_units": "pm (picometre, 10⁻¹² m) or Å (10⁻¹⁰ m)"
+        },
+        {
+          "concept": "Bond Enthalpy",
+          "definition": "The amount of energy required to break one mole of bonds of a particular type between two atoms in a gaseous state.",
+          "si_units": "kJ mol⁻¹"
+        },
+        {
+          "concept": "Dipole Moment",
+          "definition": "The product of the magnitude of the charge and the distance between the centres of positive and negative charge (μ = Q × r).",
+          "si_units": "C m (or Debye, 1 D = 3.33564 × 10⁻³⁰ C m)"
+        }
+      ],
+      "textbook_examples": [
+        {
+          "title": "Problem 4.3: Resonance in CO₃²⁻",
+          "scenario": "Three equivalent canonical forms explain equal C–O bond lengths."
+        },
+        {
+          "title": "Problem 4.4: Resonance in CO₂",
+          "scenario": "Canonical forms I, II, III explain why C–O length is 115 pm instead of 121 pm."
+        }
+      ],
+      "textbook_exercises": [
+        {
+          "exercise_number": "4.9–4.19",
+          "exercise_title": "Bond Parameters, Resonance & Dipole Moment Exercises",
+          "questions": [
+            {
+              "q_num": "4.15",
+              "question_type": "Exercise",
+              "question": "Although both CO₂ and H₂O are triatomic molecules, the shape of H₂O molecule is bent while that of CO₂ is linear. Explain this on the basis of dipole moment.",
+              "solution_method": "CO₂ has μ = 0 D (linear, bond dipoles cancel); H₂O has μ = 1.85 D (bent, dipoles add vectorially).",
+              "source": "textbook",
+              "pdf_page": 35
+            }
+          ]
+        }
+      ],
+      "concept_visuals": [
+        {
+          "concept_title": "Bond Length (Covalent Radius vs van der Waals Radius)",
+          "diagram_title": "Covalent vs van der Waals Radius in Cl₂",
+          "what_to_make": "Show two touching Cl₂ molecules with r_cov = 99 pm and r_vdW = 180 pm.",
+          "what_to_explain": "Covalent radius is half the internuclear distance of bonded atoms; vdW is half of non-bonded contact.",
+          "image_search_query": "covalent radius vs van der Waals radius",
+          "video_search_query": "animated short video showing animation to understand covalent and van der Waals radius"
+        },
+        {
+          "concept_title": "Bond Angle & Bond Enthalpy (Mean Bond Enthalpy in H₂O)",
+          "diagram_title": "Successive O–H Bond Dissociation in H₂O",
+          "what_to_make": "Show 502 kJ/mol for first O-H and 427 kJ/mol for second O-H.",
+          "what_to_explain": "Mean bond enthalpy = 464.5 kJ/mol because chemical environment changes after first cleavage.",
+          "image_search_query": "water molecule bond angle 104.5 degrees",
+          "video_search_query": "animated short video showing animation to understand bond enthalpy and bond angle"
+        },
+        {
+          "concept_title": "Bond Order & Its Relation to Bond Enthalpy and Bond Length",
+          "diagram_title": "C–C Bond Length vs Bond Order (1, 2, 3)",
+          "what_to_make": "Plot C–C (154 pm), C=C (134 pm), C≡C (120 pm).",
+          "what_to_explain": "Higher bond order pulls nuclei closer, shortening bond length and raising bond enthalpy.",
+          "image_search_query": "bond order vs bond length graph",
+          "video_search_query": "animated short video showing animation to understand bond order bond length relationship",
+          "mafs_graph_config": {
+            "x_range": [
+              0.5,
+              3.5
+            ],
+            "y_range": [
+              100,
+              170
+            ],
+            "grid": true,
+            "curves": [
+              {
+                "fn": "171 - 17*x",
+                "color": "#2563eb"
+              }
+            ],
+            "points": [
+              {
+                "x": 1,
+                "y": 154,
+                "label": "C-C (154 pm)"
+              },
+              {
+                "x": 2,
+                "y": 134,
+                "label": "C=C (134 pm)"
+              },
+              {
+                "x": 3,
+                "y": 120,
+                "label": "C≡C (120 pm)"
+              }
+            ]
+          }
+        },
+        {
+          "concept_title": "Resonance Hybrid & Canonical Forms (O₃, CO₃²⁻, CO₂)",
+          "diagram_title": "Resonance in O₃ and CO₃²⁻",
+          "what_to_make": "Draw canonical forms with double-headed arrows and dashed hybrid bonds.",
+          "what_to_explain": "Resonance averages bond characteristics and lowers hybrid energy.",
+          "image_search_query": "resonance structures carbonate ion ozone",
+          "video_search_query": "animated short video showing animation to understand resonance structures chemistry"
+        },
+        {
+          "concept_title": "Dipole Moment (μ = Q × r) & Molecular Symmetry",
+          "diagram_title": "Dipole Cancellation in BeF₂ and BF₃",
+          "what_to_make": "Show opposing bond dipole arrows summing to zero.",
+          "what_to_explain": "A molecule with polar bonds can still have μ = 0 if geometry is symmetric.",
+          "image_search_query": "dipole moment BF3 BeF2 vector cancellation",
+          "video_search_query": "animated short video showing animation to understand molecular dipole moment"
+        },
+        {
+          "concept_title": "NH₃ vs NF₃ Dipole Moment Vector Analysis",
+          "diagram_title": "Orbital Dipole vs Bond Dipoles in NH₃ and NF₃",
+          "what_to_make": "Show resultant arrows adding in NH₃ (1.47 D) and opposing in NF₃ (0.23 D).",
+          "what_to_explain": "N is more electronegative than H, but less electronegative than F.",
+          "image_search_query": "NH3 vs NF3 dipole moment vectors",
+          "video_search_query": "animated short video showing animation to understand NH3 vs NF3 dipole moment"
+        },
+        {
+          "concept_title": "Fajans' Rules: Covalent Character in Ionic Bonds",
+          "diagram_title": "Anion Polarisation by Small High-Charge Cation",
+          "what_to_make": "Show small cation distorting electron cloud of large anion.",
+          "what_to_explain": "Smaller cation, larger anion, higher charge -> greater covalent character.",
+          "image_search_query": "Fajans rules polarisation of anion",
+          "video_search_query": "animated short video showing animation to understand Fajans rules polarisation"
+        }
+      ],
+      "concept_questions": [
+        {
+          "source": "practice",
+          "question": "Why is the second O–H bond dissociation enthalpy in H₂O (427 kJ mol⁻¹) different from the first (502 kJ mol⁻¹)?",
+          "type": "short_answer",
+          "ideal_answer": "After the first H atom leaves, the remaining OH• radical has a different chemical environment and electron distribution than intact H₂O.",
+          "socratic_hint": "Think about whether the second O–H bond is in the same molecule as the first."
+        },
+        {
+          "source": "practice",
+          "question": "Does the ozone molecule spend 50% of its time in canonical form I and 50% in form II?",
+          "type": "short_answer",
+          "ideal_answer": "No. Canonical forms have no real existence; O₃ exists permanently as a single resonance hybrid.",
+          "socratic_hint": "Is resonance an equilibrium between real isomers?"
+        },
+        {
+          "source": "practice",
+          "question": "Arrange LiCl, NaCl, and KCl in increasing order of covalent character using Fajans' rules.",
+          "type": "short_answer",
+          "ideal_answer": "KCl < NaCl < LiCl, because Li⁺ is the smallest cation and has the highest polarising power.",
+          "socratic_hint": "Compare the ionic radii of Li⁺, Na⁺, and K⁺."
+        },
+        {
+          "source": "practice",
+          "question": "Why is the dipole moment of CCl₄ zero even though each C–Cl bond is polar?",
+          "type": "short_answer",
+          "ideal_answer": "CCl₄ has a symmetrical tetrahedral geometry, so the four equal C–Cl bond dipoles cancel each other out vectorially.",
+          "socratic_hint": "Consider the 3D symmetry of a regular tetrahedron."
+        }
+      ]
+    },
+    "quiz_questions": [
+      {
+        "question": "Which species is isoelectronic with CO and has the same bond order of 3?",
+        "type": "mcq",
+        "options": [
+          "O₂",
+          "N₂",
+          "F₂",
+          "B₂"
+        ],
+        "correct_answer": "N₂",
+        "explanation": "Both CO and N₂ have 14 electrons and a bond order of 3.",
+        "hint": "Count total electrons: C(6)+O(8) = 14."
+      },
+      {
+        "question": "The dipole moment of NH₃ is 1.47 D while that of NF₃ is 0.23 D because:",
+        "type": "mcq",
+        "options": [
+          "NF₃ is planar while NH₃ is pyramidal",
+          "In NF₃, the orbital dipole opposes the resultant N–F bond dipoles",
+          "N–F bond is non-polar",
+          "NH₃ has two lone pairs"
+        ],
+        "correct_answer": "In NF₃, the orbital dipole opposes the resultant N–F bond dipoles",
+        "explanation": "In NH₃, lone pair orbital dipole and N–H bond dipoles point in the same direction; in NF₃ they point in opposite directions.",
+        "hint": "Compare the electronegativity of N vs H and N vs F."
+      },
+      {
+        "question": "According to Fajans' rules, which cation has the highest polarising power?",
+        "type": "mcq",
+        "options": [
+          "Na⁺",
+          "Mg²⁺",
+          "Al³⁺",
+          "K⁺"
+        ],
+        "correct_answer": "Al³⁺",
+        "explanation": "Al³⁺ has the smallest size and highest positive charge (+3), giving maximum polarising power.",
+        "hint": "Small size + high charge = high polarising power."
+      },
+      {
+        "question": "The C–O bond length in CO₂ is 115 pm, which is:",
+        "type": "mcq",
+        "options": [
+          "Equal to a normal C=O bond (121 pm)",
+          "Intermediate between C=O (121 pm) and C≡O (110 pm)",
+          "Longer than a C–O single bond (143 pm)",
+          "Equal to 143 pm"
+        ],
+        "correct_answer": "Intermediate between C=O (121 pm) and C≡O (110 pm)",
+        "explanation": "Resonance with triple-bonded canonical forms shortens the bond from 121 pm to 115 pm.",
+        "hint": "Recall Problem 4.4."
+      },
+      {
+        "question": "1 Debye (D) is equal to:",
+        "type": "mcq",
+        "options": [
+          "3.33564 × 10⁻³⁰ C m",
+          "1.602 × 10⁻¹⁹ C m",
+          "6.022 × 10²³ C m",
+          "10⁻¹⁰ C m"
+        ],
+        "correct_answer": "3.33564 × 10⁻³⁰ C m",
+        "explanation": "Standard conversion factor in NCERT Section 4.3.6.",
+        "hint": "Check the SI unit conversion for Debye."
+      },
+      {
+        "question": "State two key misconceptions about resonance.",
+        "type": "short_answer",
+        "options": [],
+        "correct_answer": "(1) Canonical forms have no real existence; (2) There is no equilibrium between canonical forms (unlike keto-enol tautomerism).",
+        "explanation": "Directly from NCERT Section 4.3.5.",
+        "hint": "Think about whether canonical forms actually exist."
+      }
+    ]
+  },
+  {
+    "order_index": 3,
+    "title": "VSEPR Theory & Valence Bond Theory (VBT)",
+    "description": "[CBSE Mid-Term Examination Syllabus] Predict 3D molecular shapes using VSEPR electron-pair repulsions and understand covalent bond formation via orbital overlap, potential energy curves, and σ vs π bonds (NCERT Sections 4.4–4.5).",
+    "class_level": "Class 11",
+    "board": "CBSE",
+    "estimated_minutes": 45,
+    "subtopics": [
+      "4.4 The Valence Shell Electron Pair Repulsion (VSEPR) Theory",
+      "4.5 Valence Bond Theory",
+      "4.5.1 Orbital Overlap Concept",
+      "4.5.2 Directional Properties of Bonds",
+      "4.5.3 Overlapping of Atomic Orbitals",
+      "4.5.4 Types of Overlapping and Nature of Covalent Bonds",
+      "4.5.5 Strength of Sigma and pi Bonds"
+    ],
+    "key_concepts": [
+      "VSEPR Postulates & Repulsion Order (lp–lp > lp–bp > bp–bp)",
+      "Regular Geometries Without Lone Pairs (AB₂ to AB₆)",
+      "Distorted Geometries With Lone Pairs (NH₃, H₂O, SF₄, ClF₃, XeF₄)",
+      "VBT Potential Energy Curve of H₂ Formation (74 pm, 435.8 kJ mol⁻¹)",
+      "Positive, Negative & Zero Orbital Overlap",
+      "Sigma (σ) vs Pi (π) Bonds & Relative Bond Strength"
+    ],
+    "success_criteria": "Students can predict shapes and bond angle distortions for molecules with 2–6 electron pairs, interpret the H₂ potential energy curve, identify positive vs zero orbital overlap along an internuclear axis, and distinguish σ from π bonds.",
+    "chapter_notes": "### 1. Real-Life Hook\n- Imagine tying 2, 3, or 4 identical balloons together at their knots—they automatically push apart into linear ($180^\\circ$), trigonal planar ($120^\\circ$), and tetrahedral ($109.5^\\circ$) shapes! Electron pairs around a central atom behave the same way.\n\n### 2. VSEPR Theory (Section 4.4)\n- Proposed by **Sidgwick and Powell (1940)** and refined by **Nyholm and Gillespie (1957)**.\n- **Repulsion Hierarchy**: $\\text{lp–lp} > \\text{lp–bp} > \\text{bp–bp}$ because lone pairs are localized on one nucleus and occupy more space.\n\n| Total e⁻ Pairs | Bond Pairs + Lone Pairs | Arrangement | Shape | Examples |\n| :--- | :--- | :--- | :--- | :--- |\n| 2 | 2 + 0 | Linear ($180^\\circ$) | Linear | $\\text{BeCl}_2$, $\\text{HgCl}_2$ |\n| 3 | 3 + 0 | Trigonal planar ($120^\\circ$) | Trigonal planar | $\\text{BF}_3$, $\\text{BCl}_3$ |\n| 3 | 2 + 1 | Trigonal planar | **Bent** ($119.5^\\circ$) | $\\text{SO}_2$, $\\text{O}_3$ |\n| 4 | 4 + 0 | Tetrahedral ($109.5^\\circ$) | Tetrahedral | $\\text{CH}_4$, $\\text{NH}_4^+$ |\n| 4 | 3 + 1 | Tetrahedral | **Trigonal pyramidal** ($107^\\circ$) | $\\text{NH}_3$ |\n| 4 | 2 + 2 | Tetrahedral | **Bent / V-shape** ($104.5^\\circ$) | $\\text{H}_2\\text{O}$ |\n| 5 | 5 + 0 | Trigonal bipyramidal | Trigonal bipyramidal | $\\text{PCl}_5$, $\\text{AsF}_5$ |\n| 5 | 4 + 1 | Trigonal bipyramidal | **See-saw** | $\\text{SF}_4$ |\n| 5 | 3 + 2 | Trigonal bipyramidal | **T-shape** | $\\text{ClF}_3$ |\n| 6 | 6 + 0 | Octahedral ($90^\\circ$) | Octahedral | $\\text{SF}_6$ |\n| 6 | 5 + 1 | Octahedral | **Square pyramidal** | $\\text{BrF}_5$ |\n| 6 | 4 + 2 | Octahedral | **Square planar** | $\\text{XeF}_4$ |\n\n### 3. Valence Bond Theory (Section 4.5)\n- Introduced by **Heitler and London (1927)**, developed by **Pauling**.\n- For $\\text{H}_2$ formation: Attractive forces outweigh repulsive forces until internuclear distance reaches **$74\\text{ pm}$** (minimum potential energy $= -435.8\\text{ kJ mol}^{-1}$). Closer approach causes steep repulsion.\n- **Orbital Overlap**: Greater overlap $\\rightarrow$ stronger covalent bond. Only **positive (in-phase)** overlap forms a bond; **zero overlap** ($s + p_x$ perpendicular or misaligned $p_x + p_y$) gives no bond.\n\n### 4. Sigma (σ) vs Pi (π) Bonds (Sections 4.5.4 – 4.5.5)\n| Feature | Sigma ($\\sigma$) Bond | Pi ($\\pi$) Bond |\n| :--- | :--- | :--- |\n| **Overlap Type** | Head-on / Axial ($s–s$, $s–p$, $p_z–p_z$) | Sidewise / Lateral ($p_x–p_x$ or $p_y–p_y$) |\n| **Extent of Overlap** | Large $\\rightarrow$ **Stronger** bond | Small $\\rightarrow$ **Weaker** bond |\n| **Free Rotation** | Possible around internuclear axis | Restricted |\n| **Existence** | Can exist independently | Formed only in addition to a $\\sigma$ bond |",
+    "common_misconceptions": [
+      "Confusing electron-pair geometry with molecular shape; e.g., H₂O has a tetrahedral electron-pair geometry (4 pairs) but a bent molecular shape (2 bond pairs).",
+      "Placing the lone pair of SF₄ or ClF₃ in an axial position; in trigonal bipyramidal geometry, lone pairs ALWAYS occupy equatorial positions to minimize 90° repulsions.",
+      "Thinking a π bond can exist without a σ bond in stable molecules; a π bond forms only after a σ bond brings nuclei close enough for sidewise overlap."
+    ],
+    "worked_examples": [
+      {
+        "problem": "Explain why the H–O–H bond angle in H₂O (104.5°) is smaller than the H–N–H bond angle in NH₃ (107°), even though both have 4 electron pairs around the central atom.",
+        "given": "NH₃ has 3 bond pairs + 1 lone pair; H₂O has 2 bond pairs + 2 lone pairs. Ideal tetrahedral angle = 109.5°.",
+        "formula": "VSEPR repulsion order: lp–lp > lp–bp > bp–bp",
+        "substitution": "NH₃ has 1 lp (lp–bp repulsion only); H₂O has 2 lp (lp–lp + lp–bp repulsions).",
+        "calculation": "1. In NH₃, one lone pair pushes the three N–H bond pairs slightly closer, reducing angle from 109.5° to 107°.\n2. In H₂O, two lone pairs exert strong lp–lp repulsion, pushing the two O–H bond pairs even closer together, reducing the angle further to 104.5°.",
+        "finalAnswer": "104.5° (H₂O) < 107° (NH₃) due to greater lp–lp repulsion in H₂O",
+        "unit": "degrees (°)",
+        "source": "textbook",
+        "pdf_page": 16,
+        "exact_heading": "Table 4.7",
+        "figure_id": "Table 4.7"
+      },
+      {
+        "problem": "Predict the shape of SF₄ and ClF₃ using VSEPR theory.",
+        "given": "S has 6 valence e⁻ (4 F atoms -> 4 bp + 1 lp = 5 pairs); Cl has 7 valence e⁻ (3 F atoms -> 3 bp + 2 lp = 5 pairs).",
+        "formula": "5 electron pairs -> Trigonal Bipyramidal (TBP) arrangement; lone pairs occupy equatorial positions.",
+        "substitution": "SF₄: 4 bp + 1 equatorial lp; ClF₃: 3 bp + 2 equatorial lp.",
+        "calculation": "1. Placing lone pairs in equatorial positions minimizes 90° lp–bp repulsions (only 2 at 90° vs 3 if axial).\n2. SF₄ with 1 equatorial lone pair adopts a See-saw shape.\n3. ClF₃ with 2 equatorial lone pairs adopts a T-shape.",
+        "finalAnswer": "SF₄: See-saw; ClF₃: T-shape",
+        "unit": "VSEPR shapes",
+        "source": "textbook",
+        "pdf_page": 17,
+        "exact_heading": "Table 4.8",
+        "figure_id": "Table 4.8"
+      },
+      {
+        "problem": "Describe the potential energy changes during the formation of an H₂ molecule from two hydrogen atoms.",
+        "given": "Equilibrium bond length of H₂ = 74 pm; Bond enthalpy = 435.8 kJ mol⁻¹.",
+        "formula": "Net Potential Energy = Attractive interactions (e–nucleus) + Repulsive interactions (e–e, nucleus–nucleus).",
+        "substitution": "At r = ∞, PE = 0; at r = 74 pm, PE reaches minimum = -435.8 kJ mol⁻¹.",
+        "calculation": "1. As two H atoms approach, new attractive forces exceed repulsive forces, lowering potential energy.\n2. At r = 74 pm, attractive and repulsive forces balance, giving maximum stability (-435.8 kJ mol⁻¹).\n3. Decreasing r below 74 pm causes sharp nuclear repulsion and steep rise in energy.",
+        "finalAnswer": "Minimum energy (-435.8 kJ mol⁻¹) at equilibrium bond distance 74 pm",
+        "unit": "pm, kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 19,
+        "exact_heading": "Fig. 4.8",
+        "figure_id": "Fig. 4.8"
+      }
+    ],
+    "ai_system_prompt_context": "Start with the balloon-tying analogy for electron-pair repulsion. Use `open_book_page` to pages 15–17 for Tables 4.6–4.8 (VSEPR shapes) and page 19 for Fig. 4.8 (H₂ potential energy curve). Use `plot_mathematical_graph` to sketch the Morse-like potential energy curve of H₂ showing the minimum at r = 74 pm, E = -435.8 kJ/mol. Use `draw_table` to contrast σ and π bonds.",
+    "visual_lesson_plan": {
+      "title": "VSEPR Molecular Shapes & Valence Bond Orbital Overlap",
+      "diagram_type": "graph",
+      "chapter_flowchart": "Count Valence e⁻ Pairs -> Determine Electron Geometry -> Place Lone Pairs (lp-lp > lp-bp > bp-bp) -> Read Molecular Shape | VBT: Orbital Overlap (Axial = σ | Sidewise = π)",
+      "textbook_definitions": [
+        {
+          "concept": "VSEPR Theory",
+          "definition": "The shape of a molecule depends upon the number of valence shell electron pairs (bonded or non-bonded) around the central atom, which repel each other and stay as far apart as possible.",
+          "si_units": "Bond angles in degrees (°)"
+        },
+        {
+          "concept": "Sigma (σ) Bond",
+          "definition": "A covalent bond formed by the end-to-end (head-on) overlap of bonding orbitals along the internuclear axis.",
+          "si_units": "Bond enthalpy in kJ mol⁻¹"
+        },
+        {
+          "concept": "Pi (π) Bond",
+          "definition": "A covalent bond formed by sidewise overlapping of atomic orbitals whose axes remain parallel to each other and perpendicular to the internuclear axis.",
+          "si_units": "Bond enthalpy in kJ mol⁻¹"
+        }
+      ],
+      "textbook_examples": [
+        {
+          "title": "NH₃ vs H₂O Bond Angle Distortion",
+          "scenario": "Lone-pair repulsion compresses tetrahedral 109.5° to 107° (NH₃) and 104.5° (H₂O)."
+        },
+        {
+          "title": "H₂ Potential Energy Curve (Fig. 4.8)",
+          "scenario": "Equilibrium bond length 74 pm corresponds to energy minimum of -435.8 kJ mol⁻¹."
+        }
+      ],
+      "textbook_exercises": [
+        {
+          "exercise_number": "4.7–4.8",
+          "exercise_title": "VSEPR Shape & Bond Angle Exercises",
+          "questions": [
+            {
+              "q_num": "4.8",
+              "question_type": "Exercise",
+              "question": "Although geometries of NH₃ and H₂O molecules are distorted tetrahedral, bond angle in water is less than that of ammonia. Discuss.",
+              "solution_method": "H₂O has 2 lone pairs (lp–lp repulsion) whereas NH₃ has only 1 lone pair (lp–bp repulsion).",
+              "source": "textbook",
+              "pdf_page": 35
+            }
+          ]
+        }
+      ],
+      "concept_visuals": [
+        {
+          "concept_title": "VSEPR Postulates & Repulsion Order (lp–lp > lp–bp > bp–bp)",
+          "diagram_title": "Electron Pair Repulsion Hierarchy",
+          "what_to_make": "Compare spatial spread of lone pair vs bond pair.",
+          "what_to_explain": "Lone pairs are held by one nucleus only, so they spread wider and repel more strongly.",
+          "image_search_query": "VSEPR lone pair bond pair repulsion",
+          "video_search_query": "animated short video showing animation to understand VSEPR theory repulsions"
+        },
+        {
+          "concept_title": "Regular Geometries Without Lone Pairs (AB₂ to AB₆)",
+          "diagram_title": "Ideal VSEPR Geometries",
+          "what_to_make": "Show linear, trigonal planar, tetrahedral, TBP, and octahedral shapes.",
+          "what_to_explain": "Zero lone pairs yield symmetrical shapes with exact ideal angles.",
+          "image_search_query": "VSEPR molecular geometries table AB2 AB6",
+          "video_search_query": "animated short video showing animation to understand molecular geometries VSEPR"
+        },
+        {
+          "concept_title": "Distorted Geometries With Lone Pairs (NH₃, H₂O, SF₄, ClF₃, XeF₄)",
+          "diagram_title": "Shapes with Lone Pairs (See-saw, T-shape, Square Planar)",
+          "what_to_make": "Show lone pairs occupying equatorial sites in TBP and trans sites in octahedral.",
+          "what_to_explain": "Lone pairs are invisible in final molecular shape but dictate bond angles.",
+          "image_search_query": "VSEPR shapes SF4 ClF3 XeF4",
+          "video_search_query": "animated short video showing animation to understand distorted molecular shapes lone pairs"
+        },
+        {
+          "concept_title": "VBT Potential Energy Curve of H₂ Formation (74 pm, 435.8 kJ mol⁻¹)",
+          "diagram_title": "Potential Energy vs Internuclear Distance for H₂",
+          "what_to_make": "Plot Morse potential curve with minimum at (74, -435.8).",
+          "what_to_explain": "At 74 pm attractive and repulsive forces balance at minimum energy.",
+          "image_search_query": "potential energy curve H2 formation VBT",
+          "video_search_query": "animated short video showing animation to understand H2 potential energy curve VBT",
+          "mafs_graph_config": {
+            "x_range": [
+              30,
+              220
+            ],
+            "y_range": [
+              -500,
+              300
+            ],
+            "grid": true,
+            "curves": [
+              {
+                "fn": "435.8*((1 - Math.exp(-0.03*(x - 74)))**2 - 1)",
+                "color": "#2563eb"
+              }
+            ],
+            "points": [
+              {
+                "x": 74,
+                "y": -435.8,
+                "label": "Equilibrium (74 pm, -435.8 kJ/mol)"
+              }
+            ]
+          }
+        },
+        {
+          "concept_title": "Positive, Negative & Zero Orbital Overlap",
+          "diagram_title": "In-Phase vs Out-of-Phase vs Zero Overlap",
+          "what_to_make": "Show +/+ overlap (bonding), +/- overlap (antibonding), and perpendicular s/p (zero).",
+          "what_to_explain": "Only positive overlap of same-sign lobes produces a covalent bond.",
+          "image_search_query": "positive negative zero orbital overlap VBT",
+          "video_search_query": "animated short video showing animation to understand orbital overlap types"
+        },
+        {
+          "concept_title": "Sigma (σ) vs Pi (π) Bonds & Relative Bond Strength",
+          "diagram_title": "Axial σ Overlap vs Sidewise π Overlap",
+          "what_to_make": "Compare s-s, s-p, p-p axial overlap with p-p lateral overlap.",
+          "what_to_explain": "Greater overlap extent makes σ bond stronger than π bond.",
+          "image_search_query": "sigma and pi bond orbital overlap",
+          "video_search_query": "animated short video showing animation to understand sigma and pi bonds"
+        }
+      ],
+      "concept_questions": [
+        {
+          "source": "practice",
+          "question": "Why does the lone pair in SF₄ occupy an equatorial position rather than an axial position?",
+          "type": "short_answer",
+          "ideal_answer": "An equatorial lone pair experiences only two 90° lp–bp repulsions, whereas an axial lone pair would experience three 90° lp–bp repulsions.",
+          "socratic_hint": "Count the number of 90° neighbours for equatorial vs axial positions in a trigonal bipyramid."
+        },
+        {
+          "source": "practice",
+          "question": "What happens to the potential energy of two H atoms if they are pushed closer than 74 pm?",
+          "type": "short_answer",
+          "ideal_answer": "Nuclear–nuclear and electron–electron repulsions dominate, causing potential energy to rise steeply and destabilizing the molecule.",
+          "socratic_hint": "Look at the left side of the potential energy curve (r < 74 pm)."
+        },
+        {
+          "source": "practice",
+          "question": "If the z-axis is the internuclear axis, what type of bond is formed by 2p_x and 2p_x overlap?",
+          "type": "short_answer",
+          "ideal_answer": "A pi (π) bond, because the p_x orbitals are parallel to each other and perpendicular to the z-axis.",
+          "socratic_hint": "Are the p_x lobes pointing head-on along z or sidewise?"
+        },
+        {
+          "source": "practice",
+          "question": "Why is XeF₄ square planar rather than tetrahedral?",
+          "type": "short_answer",
+          "ideal_answer": "Xe has 4 bond pairs and 2 lone pairs (6 electron pairs total -> octahedral arrangement). The 2 lone pairs occupy opposite (trans) positions to minimize lp–lp repulsion, leaving 4 F atoms in a square plane.",
+          "socratic_hint": "Count total electron pairs around Xe (8 valence e⁻)."
+        }
+      ]
+    },
+    "quiz_questions": [
+      {
+        "question": "According to VSEPR theory, the correct order of electron pair repulsions is:",
+        "type": "mcq",
+        "options": [
+          "bp–bp > lp–bp > lp–lp",
+          "lp–lp > lp–bp > bp–bp",
+          "lp–bp > lp–lp > bp–bp",
+          "lp–lp > bp–bp > lp–bp"
+        ],
+        "correct_answer": "lp–lp > lp–bp > bp–bp",
+        "explanation": "Lone pairs are localized on one nucleus and occupy more space, causing maximum repulsion.",
+        "hint": "Lone pairs repel more strongly than bond pairs."
+      },
+      {
+        "question": "What is the molecular shape of ClF₃?",
+        "type": "mcq",
+        "options": [
+          "Trigonal planar",
+          "Trigonal pyramidal",
+          "T-shape",
+          "See-saw"
+        ],
+        "correct_answer": "T-shape",
+        "explanation": "ClF₃ has 3 bond pairs and 2 equatorial lone pairs in a trigonal bipyramidal arrangement.",
+        "hint": "5 total electron pairs with 2 lone pairs."
+      },
+      {
+        "question": "At the equilibrium bond distance of 74 pm in H₂, the bond enthalpy is:",
+        "type": "mcq",
+        "options": [
+          "788 kJ mol⁻¹",
+          "435.8 kJ mol⁻¹",
+          "498 kJ mol⁻¹",
+          "946 kJ mol⁻¹"
+        ],
+        "correct_answer": "435.8 kJ mol⁻¹",
+        "explanation": "NCERT Section 4.5 / Fig. 4.8 reports 435.8 kJ mol⁻¹ for H₂.",
+        "hint": "Recall the H–H bond dissociation enthalpy."
+      },
+      {
+        "question": "Which orbital overlap results in a sigma (σ) bond when the x-axis is the internuclear axis?",
+        "type": "mcq",
+        "options": [
+          "2p_y + 2p_y",
+          "2p_z + 2p_z",
+          "1s + 2p_x",
+          "2p_x + 2p_y"
+        ],
+        "correct_answer": "1s + 2p_x",
+        "explanation": "1s and 2p_x overlap head-on along the x-axis to form a σ bond.",
+        "hint": "Axial overlap must be along the internuclear x-axis."
+      },
+      {
+        "question": "A pi (π) bond is weaker than a sigma (σ) bond because:",
+        "type": "mcq",
+        "options": [
+          "π bond involves s-orbitals",
+          "Extent of sidewise overlapping is smaller than axial overlapping",
+          "π bond has higher electron density between nuclei",
+          "π bond allows free rotation"
+        ],
+        "correct_answer": "Extent of sidewise overlapping is smaller than axial overlapping",
+        "explanation": "Bond strength is proportional to extent of orbital overlap.",
+        "hint": "Compare head-on vs sidewise overlap."
+      },
+      {
+        "question": "Why is the H–O–H bond angle in water 104.5° instead of 109.5°?",
+        "type": "short_answer",
+        "options": [],
+        "correct_answer": "Because oxygen has two lone pairs, and lp–lp and lp–bp repulsions are stronger than bp–bp repulsion, compressing the H–O–H angle from 109.5° to 104.5°.",
+        "explanation": "Direct application of VSEPR repulsion hierarchy.",
+        "hint": "Count the lone pairs on oxygen in H₂O."
+      }
+    ]
+  },
+  {
+    "order_index": 4,
+    "title": "Hybridisation, Molecular Orbital Theory (MOT) & Hydrogen Bonding",
+    "description": "[CBSE Mid-Term Examination Syllabus] Master Pauling's hybridisation (sp, sp², sp³, sp³d, sp³d²), LCAO Molecular Orbital Theory energy diagrams (B₂, C₂, N₂ vs O₂, F₂), and intermolecular vs intramolecular hydrogen bonding (NCERT Sections 4.6–4.9).",
+    "class_level": "Class 11",
+    "board": "CBSE",
+    "estimated_minutes": 50,
+    "subtopics": [
+      "4.6 Hybridisation & 4.6.1 Types (sp, sp², sp³)",
+      "4.6.2 Other Examples of sp³, sp² and sp Hybridisation (C₂H₆, C₂H₄, C₂H₂)",
+      "4.6.3 Hybridisation of Elements involving d Orbitals (PCl₅, SF₆)",
+      "4.7 Molecular Orbital Theory (LCAO & Energy Diagrams)",
+      "4.8 Bonding in Some Homonuclear Diatomic Molecules",
+      "4.9 Hydrogen Bonding (Intermolecular & Intramolecular)"
+    ],
+    "key_concepts": [
+      "Hybridisation Features & sp, sp², sp³ Geometries (BeCl₂, BCl₃, CH₄)",
+      "Multiple Bonding in Ethene (C₂H₄) & Ethyne (C₂H₂)",
+      "d-Orbital Hybridisation: PCl₅ (sp³d) & SF₆ (sp³d²)",
+      "MOT & LCAO: Bonding (σ, π) vs Antibonding (σ*, π*) Orbitals",
+      "MO Energy Order Switch: ≤14 e⁻ (N₂) vs >14 e⁻ (O₂, F₂)",
+      "Bond Order, Stability & Paramagnetism of O₂",
+      "Hydrogen Bonding: Intermolecular vs Intramolecular"
+    ],
+    "success_criteria": "Students can assign hybridisation and geometry to organic/inorganic molecules (including PCl₅ and SF₆), write MO electronic configurations for diatomic species up to F₂, calculate bond order and magnetic character, and distinguish intermolecular from intramolecular H-bonding.",
+    "chapter_notes": "### 1. Real-Life Hook\n- Liquid oxygen ($\text{O}_2$) is **paramagnetic**—if you pour it between the poles of a strong magnet, it clings in mid-air! Neither Lewis structures nor Valence Bond Theory can explain why $\text{O}_2$ is paramagnetic; only **Molecular Orbital Theory (MOT)** reveals its two unpaired electrons in $\\pi^*2p$ orbitals.\n\n### 2. Hybridisation (Section 4.6)\n- Introduced by **Pauling**: Mixing of atomic orbitals of slightly different energies to form an equal number of equivalent **hybrid orbitals**.\n\n| Hybridisation | Atomic Orbitals | Geometry | Bond Angle | Examples |\n| :--- | :--- | :--- | :--- | :--- |\n| $sp$ | $s + p$ ($50\\% s$) | Linear | $180^\\circ$ | $\\text{BeCl}_2$, $\\text{C}_2\\text{H}_2$ ($3\\sigma, 2\\pi$) |\n| $sp^2$ | $s + 2p$ ($33.3\\% s$) | Trigonal planar | $120^\\circ$ | $\\text{BCl}_3$, $\\text{C}_2\\text{H}_4$ ($5\\sigma, 1\\pi$) |\n| $sp^3$ | $s + 3p$ ($25\\% s$) | Tetrahedral | $109.5^\\circ$ | $\\text{CH}_4$, $\\text{C}_2\\text{H}_6$, $\\text{NH}_3$ ($107^\\circ$), $\\text{H}_2\\text{O}$ ($104.5^\\circ$) |\n| $sp^3d$ | $s + 3p + d$ | Trigonal bipyramidal | $120^\\circ$ (eq), $90^\\circ$ (ax) | $\\text{PCl}_5$ (axial bonds longer than equatorial) |\n| $sp^3d^2$ | $s + 3p + 2d$ | Octahedral | $90^\\circ$ | $\\text{SF}_6$ |\n\n- **Why are axial bonds longer than equatorial bonds in $\\text{PCl}_5$?** Each axial $\\text{P–Cl}$ bond experiences **three $90^\\circ$ repulsions** from equatorial bond pairs, whereas each equatorial bond experiences only **two $90^\\circ$ repulsions**.\n\n### 3. Molecular Orbital Theory (Sections 4.7 – 4.8)\n- **LCAO**: $\\psi_{\\text{MO}} = \\psi_A \\pm \\psi_B$. Constructive interference $\\rightarrow$ **Bonding MO** ($\\sigma, \\pi$, lower energy); Destructive interference $\\rightarrow$ **Antibonding MO** ($\\sigma^*, \\pi^*$, higher energy, nodal plane).\n- **Energy Order**:\n  - **For $\\text{B}_2, \\text{C}_2, \\text{N}_2$ ($\\le 14\\,e^-$)**: $\\sigma 1s < \\sigma^* 1s < \\sigma 2s < \\sigma^* 2s < (\\pi 2p_x = \\pi 2p_y) < \\sigma 2p_z < (\\pi^* 2p_x = \\pi^* 2p_y) < \\sigma^* 2p_z$\n  - **For $\\text{O}_2, \\text{F}_2$ ($> 14\\,e^-$)**: $\\sigma 1s < \\sigma^* 1s < \\sigma 2s < \\sigma^* 2s < \\sigma 2p_z < (\\pi 2p_x = \\pi 2p_y) < (\\pi^* 2p_x = \\pi^* 2p_y) < \\sigma^* 2p_z$\n- **Bond Order**: $\\text{B.O.} = \\frac{1}{2}(N_b - N_a)$. Positive B.O. ($N_b > N_a$) $\\rightarrow$ stable molecule; B.O. $= 0$ ($\\text{He}_2, \\text{Be}_2$) $\\rightarrow$ does not exist.\n- **$\text{O}_2$ ($16\\,e^-$)**: Ends with $(\\pi^* 2p_x)^1 (\\pi^* 2p_y)^1 \\rightarrow$ B.O. $= \\frac{10-6}{2} = 2$, **2 unpaired electrons $\\rightarrow$ paramagnetic**!\n\n### 4. Hydrogen Bonding (Section 4.9)\n- Attractive force binding H atom (covalently bonded to strongly electronegative $\\text{F, O, N}$) to another electronegative atom ($\\text{F, O, N}$).\n- **Intermolecular H-bond**: Between different molecules (e.g., $\\text{HF}$, $\\text{H}_2\\text{O}$, *p*-nitrophenol $\\rightarrow$ high boiling point).\n- **Intramolecular H-bond**: Within the same molecule (e.g., *o*-nitrophenol $\\rightarrow$ steam volatile).",
+    "common_misconceptions": [
+      "Using the O₂ MO energy order (σ2p_z below π2p) for N₂, C₂, or B₂; due to 2s–2p mixing, π2p_x = π2p_y is LOWER in energy than σ2p_z for ≤14 electrons.",
+      "Thinking promotion of an electron is mandatory before hybridisation; NCERT explicitly states promotion is NOT an essential condition (e.g., NH₃ and H₂O).",
+      "Confusing intramolecular H-bonding (lowers boiling point / increases volatility in o-nitrophenol) with intermolecular H-bonding (raises boiling point in p-nitrophenol and H₂O)."
+    ],
+    "worked_examples": [
+      {
+        "problem": "Describe the hybridisation in PCl₅ and explain why axial bonds are longer than equatorial bonds.",
+        "given": "Phosphorus (Z = 15): ground state [Ne] 3s² 3p³; excited state [Ne] 3s¹ 3p³ 3d¹.",
+        "formula": "One 3s + three 3p + one 3d -> five sp³d hybrid orbitals (Trigonal Bipyramidal).",
+        "substitution": "Three equatorial P–Cl bonds at 120° in one plane; two axial P–Cl bonds at 90° to the plane.",
+        "calculation": "1. Five half-filled sp³d orbitals overlap with 3p orbitals of 5 Cl atoms to form 5 σ bonds.\n2. Each axial bond pair suffers three 90° repulsions from equatorial bond pairs, whereas each equatorial bond pair suffers only two 90° repulsions.\n3. Hence axial bonds are pushed slightly farther away and are longer and weaker than equatorial bonds.",
+        "finalAnswer": "sp³d hybridisation (Trigonal Bipyramidal); axial bonds longer due to greater 90° bp–bp repulsions",
+        "unit": "90° / 120°",
+        "source": "textbook",
+        "pdf_page": 26,
+        "exact_heading": "4.6.3 (i) Formation of PCl₅",
+        "figure_id": "Fig. 4.17"
+      },
+      {
+        "problem": "Explain the formation of σ and π bonds in ethene (C₂H₄) and ethyne (C₂H₂).",
+        "given": "Ethene: sp² carbon (120°, C=C 134 pm, C–H 108 pm); Ethyne: sp carbon (180°, C≡C 120 pm).",
+        "formula": "C₂H₄: 1 C–C σ (sp²–sp²) + 4 C–H σ (sp²–s) + 1 C–C π (p–p); C₂H₂: 1 C–C σ (sp–sp) + 2 C–H σ (sp–s) + 2 C–C π (p–p).",
+        "substitution": "Total bonds: C₂H₄ = 5σ + 1π; C₂H₂ = 3σ + 2π.",
+        "calculation": "1. In C₂H₄, each C uses three sp² orbitals for σ bonds and one unhybridised 2p orbital for sidewise π overlap.\n2. In C₂H₂, each C uses two sp orbitals for σ bonds and two unhybridised 2p orbitals (2p_x, 2p_y) for two mutually perpendicular π bonds.",
+        "finalAnswer": "C₂H₄: 5σ, 1π (sp²); C₂H₂: 3σ, 2π (sp)",
+        "unit": "σ and π bonds",
+        "source": "textbook",
+        "pdf_page": 24,
+        "exact_heading": "4.6.2 Other Examples of sp³, sp² and sp Hybridisation",
+        "figure_id": "Fig. 4.15",
+        "diagram_svg": "<svg viewBox=\"0 0 540 280\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"540\" height=\"280\" fill=\"#FFFFFF\"/><text x=\"270\" y=\"32\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">σ and π Bonds in Ethene (C₂H₄) and Ethyne (C₂H₂)</text><text x=\"135\" y=\"75\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">Ethene (C₂H₄): 5σ + 1π</text><line x1=\"95\" y1=\"135\" x2=\"175\" y2=\"135\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><line x1=\"95\" y1=\"145\" x2=\"175\" y2=\"145\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><line x1=\"85\" y1=\"138\" x2=\"55\" y2=\"105\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"85\" y1=\"142\" x2=\"55\" y2=\"175\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"185\" y1=\"138\" x2=\"215\" y2=\"105\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"185\" y1=\"142\" x2=\"215\" y2=\"175\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"88\" y=\"144\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">C</text><text x=\"176\" y=\"144\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">C</text><text x=\"42\" y=\"102\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#475569\">H</text><text x=\"42\" y=\"188\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#475569\">H</text><text x=\"218\" y=\"102\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#475569\">H</text><text x=\"218\" y=\"188\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#475569\">H</text><line x1=\"270\" y1=\"60\" x2=\"270\" y2=\"230\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"405\" y=\"75\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">Ethyne (C₂H₂): 3σ + 2π</text><line x1=\"330\" y1=\"140\" x2=\"365\" y2=\"140\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"382\" y1=\"131\" x2=\"430\" y2=\"131\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><line x1=\"382\" y1=\"140\" x2=\"430\" y2=\"140\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><line x1=\"382\" y1=\"149\" x2=\"430\" y2=\"149\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><line x1=\"446\" y1=\"140\" x2=\"480\" y2=\"140\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"315\" y=\"144\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#475569\">H</text><text x=\"368\" y=\"144\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">C</text><text x=\"433\" y=\"144\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">C</text><text x=\"485\" y=\"144\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#475569\">H</text><text x=\"270\" y=\"255\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f766e\">Solid = σ bond (axial overlap) | Dashed = π bond (sidewise overlap)</text></svg>"
+      },
+      {
+        "problem": "Using Molecular Orbital Theory, write the electronic configuration, bond order, and magnetic nature of O₂ (16 electrons) and N₂ (14 electrons).",
+        "given": "N₂ (14 e⁻) uses ≤14 e⁻ order; O₂ (16 e⁻) uses >14 e⁻ order.",
+        "formula": "Bond Order = ½ (N_b - N_a)",
+        "substitution": "N₂: (σ1s)²(σ*1s)²(σ2s)²(σ*2s)²(π2p_x)²(π2p_y)²(σ2p_z)²; O₂: (σ1s)²(σ*1s)²(σ2s)²(σ*2s)²(σ2p_z)²(π2p_x)²(π2p_y)²(π*2p_x)¹(π*2p_y)¹",
+        "calculation": "N₂: N_b = 10, N_a = 4 -> B.O. = ½(10 - 4) = 3. All e⁻ paired -> Diamagnetic.\nO₂: N_b = 10, N_a = 6 -> B.O. = ½(10 - 6) = 2. Two unpaired e⁻ in π*2p -> Paramagnetic.",
+        "finalAnswer": "N₂: B.O. = 3 (Diamagnetic); O₂: B.O. = 2 (Paramagnetic)",
+        "unit": "Bond order",
+        "source": "textbook",
+        "pdf_page": 31,
+        "exact_heading": "4.8 Bonding in Some Homonuclear Diatomic Molecules"
+      }
+    ],
+    "ai_system_prompt_context": "Start with the liquid O₂ paramagnetism demonstration hook. Use `open_book_page` to page 24–25 for C₂H₄/C₂H₂, page 26 for PCl₅/SF₆, and page 31 for homonuclear diatomic MO configurations. Use `draw_table` to summarize sp, sp², sp³, sp³d, sp³d² hybridisations and MO bond orders of B₂, C₂, N₂, O₂, F₂. Use `draw_flowchart` to show the MOT decision split between ≤14 electrons and >14 electrons.",
+    "visual_lesson_plan": {
+      "title": "Hybridisation, Molecular Orbital Theory & Hydrogen Bonding",
+      "diagram_type": "draw_flowchart",
+      "chapter_flowchart": "Hybridisation (sp, sp², sp³, sp³d, sp³d²) -> Geometry & σ/π Bonds | MOT (LCAO) -> Total e⁻ ≤ 14 (π2p < σ2p_z) | Total e⁻ > 14 (σ2p_z < π2p) -> Bond Order & Magnetism | H-Bonding -> Intermolecular | Intramolecular",
+      "textbook_definitions": [
+        {
+          "concept": "Hybridisation",
+          "definition": "The process of intermixing of the orbitals of slightly different energies so as to redistribute their energies, resulting in the formation of new set of orbitals of equivalent energies and shape.",
+          "si_units": "Bond angles in degrees (°)"
+        },
+        {
+          "concept": "Bond Order (MOT)",
+          "definition": "One half the difference between the number of electrons present in the bonding and the antibonding orbitals: ½(N_b − N_a).",
+          "si_units": "Dimensionless"
+        },
+        {
+          "concept": "Hydrogen Bond",
+          "definition": "The attractive force which binds hydrogen atom of one molecule with the electronegative atom (F, O or N) of another molecule (or within the same molecule).",
+          "si_units": "Bond energy ~10–40 kJ mol⁻¹"
+        }
+      ],
+      "textbook_examples": [
+        {
+          "title": "PCl₅ (sp³d) & SF₆ (sp³d²)",
+          "scenario": "3d orbital participation in Period 3 elements and axial vs equatorial bond lengths in PCl₅."
+        },
+        {
+          "title": "Paramagnetism of O₂ in MOT",
+          "scenario": "Two unpaired electrons in degenerate π*2p_x and π*2p_y orbitals explain O₂ paramagnetism."
+        }
+      ],
+      "textbook_exercises": [
+        {
+          "exercise_number": "4.24–4.40",
+          "exercise_title": "Hybridisation, MOT & Hydrogen Bonding Exercises",
+          "questions": [
+            {
+              "q_num": "4.36",
+              "question_type": "Exercise",
+              "question": "Compare the relative stability of the following species and indicate their magnetic properties: O₂, O₂⁺, O₂⁻ (superoxide), O₂²⁻ (peroxide).",
+              "solution_method": "Bond orders: O₂⁺ (2.5) > O₂ (2.0) > O₂⁻ (1.5) > O₂²⁻ (1.0); all except O₂²⁻ are paramagnetic.",
+              "source": "textbook",
+              "pdf_page": 36
+            }
+          ]
+        }
+      ],
+      "concept_visuals": [
+        {
+          "concept_title": "Hybridisation Features & sp, sp², sp³ Geometries (BeCl₂, BCl₃, CH₄)",
+          "diagram_title": "sp, sp², and sp³ Hybrid Orbitals",
+          "what_to_make": "Show linear (180°), trigonal planar (120°), and tetrahedral (109.5°) hybrid orbitals.",
+          "what_to_explain": "Number of hybrid orbitals formed equals number of atomic orbitals mixed.",
+          "image_search_query": "sp sp2 sp3 hybridisation orbitals geometry",
+          "video_search_query": "animated short video showing animation to understand sp sp2 sp3 hybridisation"
+        },
+        {
+          "concept_title": "Multiple Bonding in Ethene (C₂H₄) & Ethyne (C₂H₂)",
+          "diagram_title": "σ and π Bonds in Ethene and Ethyne",
+          "what_to_make": "Highlight sp² σ framework + 1 π cloud in C₂H₄ and sp σ + 2 π clouds in C₂H₂.",
+          "what_to_explain": "Double bond = 1σ + 1π; Triple bond = 1σ + 2π.",
+          "image_search_query": "ethene and ethyne sigma pi bonds hybridisation",
+          "video_search_query": "animated short video showing animation to understand ethene and ethyne bonding"
+        },
+        {
+          "concept_title": "d-Orbital Hybridisation: PCl₅ (sp³d) & SF₆ (sp³d²)",
+          "diagram_title": "Trigonal Bipyramidal PCl₅ & Octahedral SF₆",
+          "what_to_make": "Show axial vs equatorial bonds in PCl₅ and symmetric 90° bonds in SF₆.",
+          "what_to_explain": "Axial P–Cl bonds are longer due to three 90° repulsions.",
+          "image_search_query": "PCl5 sp3d and SF6 sp3d2 geometry",
+          "video_search_query": "animated short video showing animation to understand PCl5 and SF6 hybridisation"
+        },
+        {
+          "concept_title": "MOT & LCAO: Bonding (σ, π) vs Antibonding (σ*, π*) Orbitals",
+          "diagram_title": "Constructive vs Destructive LCAO Interference",
+          "what_to_make": "Show electron density buildup in σ1s and nodal plane in σ*1s.",
+          "what_to_explain": "Bonding MO stabilizes the molecule; antibonding MO destabilizes it.",
+          "image_search_query": "LCAO bonding and antibonding molecular orbitals",
+          "video_search_query": "animated short video showing animation to understand LCAO molecular orbital theory"
+        },
+        {
+          "concept_title": "MO Energy Order Switch: ≤14 e⁻ (N₂) vs >14 e⁻ (O₂, F₂)",
+          "diagram_title": "MO Energy Level Diagrams for N₂ and O₂",
+          "what_to_make": "Compare π2p below σ2p_z (N₂) vs σ2p_z below π2p (O₂).",
+          "what_to_explain": "2s–2p mixing raises σ2p_z above π2p for Li₂ through N₂.",
+          "image_search_query": "molecular orbital energy diagram N2 vs O2",
+          "video_search_query": "animated short video showing animation to understand MO energy diagram N2 and O2"
+        },
+        {
+          "concept_title": "Bond Order, Stability & Paramagnetism of O₂",
+          "diagram_title": "Bond Order & Magnetic Nature of Homonuclear Diatomics",
+          "what_to_make": "Plot bond order across H₂ to F₂ (0, 1, 2, 3).",
+          "what_to_explain": "O₂ has 2 unpaired e⁻ in π*2p, making it paramagnetic.",
+          "image_search_query": "oxygen paramagnetism molecular orbital diagram",
+          "video_search_query": "animated short video showing animation to understand paramagnetism of O2"
+        },
+        {
+          "concept_title": "Hydrogen Bonding: Intermolecular vs Intramolecular",
+          "diagram_title": "o-Nitrophenol vs p-Nitrophenol H-Bonding",
+          "what_to_make": "Show ring-like intramolecular H-bond in o-nitrophenol and chain intermolecular H-bonds in p-nitrophenol.",
+          "what_to_explain": "Intermolecular H-bonding raises boiling point; intramolecular H-bonding lowers it.",
+          "image_search_query": "intermolecular vs intramolecular hydrogen bonding nitrophenol",
+          "video_search_query": "animated short video showing animation to understand intermolecular and intramolecular hydrogen bonding"
+        }
+      ],
+      "concept_questions": [
+        {
+          "source": "practice",
+          "question": "What happens to the hybridisation of carbon as we go from CH₄ to C₂H₄ to C₂H₂?",
+          "type": "short_answer",
+          "ideal_answer": "It changes from sp³ (25% s-character, 109.5°) to sp² (33.3% s-character, 120°) to sp (50% s-character, 180°).",
+          "socratic_hint": "Count the number of sigma-bonded atoms around each carbon."
+        },
+        {
+          "source": "practice",
+          "question": "Why does C₂ molecule have both bonds as π bonds according to MOT?",
+          "type": "short_answer",
+          "ideal_answer": "C₂ has 12 electrons; its last 4 electrons fill (π2p_x)²(π2p_y)², while σ2p_z remains empty. Thus its bond order of 2 consists of two π bonds.",
+          "socratic_hint": "Remember that C₂ has ≤14 electrons, so π2p is lower than σ2p_z."
+        },
+        {
+          "source": "practice",
+          "question": "Why is o-nitrophenol steam volatile whereas p-nitrophenol has a much higher boiling point?",
+          "type": "short_answer",
+          "ideal_answer": "o-Nitrophenol forms intramolecular H-bonds (discrete molecules), whereas p-nitrophenol forms extensive intermolecular H-bonds causing molecular association.",
+          "socratic_hint": "Compare intra- vs inter-molecular association."
+        },
+        {
+          "source": "practice",
+          "question": "Can 3d orbitals hybridise with 2s and 2p orbitals? Why or why not?",
+          "type": "short_answer",
+          "ideal_answer": "No, because the energy difference between 3d and 2s/2p orbitals is too large; hybridisation requires orbitals of comparable energy (e.g., 3s, 3p, 3d or 3d, 4s, 4p).",
+          "socratic_hint": "Check the energy condition for hybridisation in Section 4.6.3."
+        }
+      ]
+    },
+    "quiz_questions": [
+      {
+        "question": "The number of σ and π bonds in ethyne (C₂H₂) is:",
+        "type": "mcq",
+        "options": [
+          "2σ and 3π",
+          "3σ and 2π",
+          "5σ and 1π",
+          "4σ and 2π"
+        ],
+        "correct_answer": "3σ and 2π",
+        "explanation": "Two C–H σ bonds, one C–C σ bond, and two C–C π bonds.",
+        "hint": "Draw H–C≡C–H."
+      },
+      {
+        "question": "Which of the following species is paramagnetic according to MOT?",
+        "type": "mcq",
+        "options": [
+          "N₂",
+          "C₂",
+          "O₂",
+          "O₂²⁻"
+        ],
+        "correct_answer": "O₂",
+        "explanation": "O₂ has two unpaired electrons in π*2p_x and π*2p_y orbitals.",
+        "hint": "Check for unpaired electrons in degenerate π or π* orbitals."
+      },
+      {
+        "question": "In PCl₅, the axial P–Cl bonds are longer than equatorial P–Cl bonds because:",
+        "type": "mcq",
+        "options": [
+          "Axial bonds use p-orbitals only",
+          "Axial bond pairs suffer greater 90° repulsion from equatorial bond pairs",
+          "Equatorial bonds are π bonds",
+          "PCl₅ is octahedral"
+        ],
+        "correct_answer": "Axial bond pairs suffer greater 90° repulsion from equatorial bond pairs",
+        "explanation": "Each axial bond has three 90° neighbours vs two 90° neighbours for equatorial bonds.",
+        "hint": "Compare 90° repulsions in trigonal bipyramidal geometry."
+      },
+      {
+        "question": "Which molecule does NOT exist according to Molecular Orbital Theory?",
+        "type": "mcq",
+        "options": [
+          "B₂",
+          "Li₂",
+          "Be₂",
+          "C₂"
+        ],
+        "correct_answer": "Be₂",
+        "explanation": "Be₂ has 4 bonding and 4 antibonding electrons, giving Bond Order = 0.",
+        "hint": "Calculate ½(N_b - N_a) for 8 electrons."
+      },
+      {
+        "question": "Intramolecular hydrogen bonding is found in:",
+        "type": "mcq",
+        "options": [
+          "HF",
+          "H₂O",
+          "o-Nitrophenol",
+          "p-Nitrophenol"
+        ],
+        "correct_answer": "o-Nitrophenol",
+        "explanation": "In o-nitrophenol, the –OH and –NO₂ groups are adjacent and form an internal H-bond.",
+        "hint": "Ortho substituents are close enough to H-bond within the same molecule."
+      },
+      {
+        "question": "What is the hybridisation of central atom in SF₆ and its geometry?",
+        "type": "short_answer",
+        "options": [],
+        "correct_answer": "sp³d² hybridisation with octahedral geometry (all F–S–F bond angles 90°).",
+        "explanation": "One 3s, three 3p, and two 3d orbitals mix to form six sp³d² hybrid orbitals.",
+        "hint": "6 bond pairs around S."
+      }
+    ]
+  },
+  {
+    "order_index": 5,
+    "title": "Textbook Exercise Solver — Part I (Exercises 4.1 to 4.20)",
+    "description": "[CBSE Mid-Term Examination Syllabus] Complete, step-by-step board-topper solutions for NCERT Exercises 4.1 to 4.20 covering Lewis structures, octet rule, VSEPR shapes, resonance, dipole moments, and polarity (Pg. 34–35).",
+    "class_level": "Class 11",
+    "board": "CBSE",
+    "estimated_minutes": 50,
+    "subtopics": [
+      "NCERT Exercises 4.1 – 4.6: Chemical Bond, Lewis Symbols & Ionic Factors (Pg. 34–35)",
+      "NCERT Exercises 4.7 – 4.13: VSEPR Shapes, Bond Order & Resonance (Pg. 35)",
+      "NCERT Exercises 4.14 – 4.20: Electron Transfer, Dipole Moment & Polarity (Pg. 35)"
+    ],
+    "key_concepts": [
+      "Exercises 4.1–4.5: Chemical Bond, Lewis Dot Symbols & Octet Rule (Pg. 34)",
+      "Exercises 4.6–4.10: Ionic Factors, VSEPR Shapes & Bond Parameters (Pg. 35)",
+      "Exercises 4.11–4.13: Resonance in CO₃²⁻, H₃PO₃, SO₃, NO₂ & NO₃⁻ (Pg. 35)",
+      "Exercises 4.14–4.17: Electron Transfer, Dipole Moment & Electronegativity (Pg. 35)",
+      "Exercises 4.18–4.20: Polar Covalent Bond, Ionic Character & CH₃COOH Lewis Structure (Pg. 35)"
+    ],
+    "success_criteria": "Students can write full board-ready solutions for NCERT Exercises 4.1–4.20, including Lewis structures of polyatomic ions, VSEPR geometries, resonance hybrids, and dipole moment explanations.",
+    "chapter_notes": "### Dedicated NCERT Exercise Solver (Part I: Q4.1 – Q4.20)\n- **Board Exam Layout**: State *Given*, *Principle/Formula*, *Step-by-Step Reasoning*, and *Final Answer*.\n\n#### Quick Reference Summary (Q4.1 – Q4.20)\n| Exercise | Topic | Key Result |\n| :--- | :--- | :--- |\n| **4.1–4.5** | Lewis symbols & Octet rule | Valence dots; $\\text{H}_2\\text{S}, \\text{SiCl}_4, \\text{BeF}_2, \\text{CO}_3^{2-}, \\text{HCOOH}$ |\n| **4.6–4.8** | Ionic factors & VSEPR | $\\text{NH}_3$ ($107^\\circ$) vs $\\text{H}_2\\text{O}$ ($104.5^\\circ$) due to 1 vs 2 lone pairs |\n| **4.9–4.10** | Bond order & length | Higher bond order $\\Rightarrow$ higher bond strength, shorter length |\n| **4.11–4.13** | Resonance | $\\text{H}_3\\text{PO}_3$ forms 1 & 2 differ in H-atom position (tautomers, not resonance) |\n| **4.14–4.17** | Electron transfer & $\\mu$ | $\\text{CO}_2$ linear ($0\\text{ D}$), $\\text{H}_2\\text{O}$ bent ($1.85\\text{ D}$) |\n| **4.18–4.20** | Polarity & $\\text{CH}_3\\text{COOH}$ | Ionic order: $\\text{N}_2 < \\text{SO}_2 < \\text{ClF}_3 < \\text{K}_2\\text{O} < \\text{LiF}$ |",
+    "common_misconceptions": [
+      "Treating H₃PO₃ tautomeric forms (Ex. 4.12) as resonance structures; resonance can NEVER change the positions of atomic nuclei (H atom).",
+      "Drawing Lewis structure of HCOOH or CH₃COOH with incorrect valencies (carbon must always form 4 bonds, oxygen 2 bonds in neutral molecules).",
+      "Forgetting that N₂ is purely non-polar (0% ionic character) when ranking ionic character in Ex. 4.19."
+    ],
+    "worked_examples": [
+      {
+        "problem": "Write Lewis dot symbols for atoms of the following elements: Mg, Na, B, O, N, Br.",
+        "given": "Group numbers / valence electrons: Mg(2), Na(1), B(3), O(6), N(5), Br(7).",
+        "formula": "Lewis symbol = Element symbol surrounded by dots equal to valence electrons.",
+        "substitution": "Mg: 2 dots; Na: 1 dot; B: 3 dots; O: 6 dots; N: 5 dots; Br: 7 dots.",
+        "calculation": "1. Mg ([Ne]3s²): •Mg• (2 valence e⁻)\n2. Na ([Ne]3s¹): Na• (1 valence e⁻)\n3. B (1s²2s²2p¹): 3 dots around B\n4. O (1s²2s²2p⁴): 6 dots around O\n5. N (1s²2s²2p³): 5 dots around N\n6. Br ([Ar]3d¹⁰4s²4p⁵): 7 dots around Br.",
+        "finalAnswer": "Mg (2 dots), Na (1 dot), B (3 dots), O (6 dots), N (5 dots), Br (7 dots)",
+        "unit": "valence electrons",
+        "source": "textbook",
+        "pdf_page": 34,
+        "exact_heading": "Exercise 4.2"
+      },
+      {
+        "problem": "Draw the Lewis structures for the following molecules and ions: H₂S, SiCl₄, BeF₂, CO₃²⁻, HCOOH.",
+        "given": "Valence e⁻: H₂S(8), SiCl₄(32), BeF₂(16), CO₃²⁻(24), HCOOH(18).",
+        "formula": "Sum valence electrons (add negative charge), place single bonds, complete octets (duplet for H, incomplete octet for Be).",
+        "substitution": "Central atoms: S in H₂S, Si in SiCl₄, Be in BeF₂, C in CO₃²⁻, C in HCOOH.",
+        "calculation": "1. H₂S: H–S–H with 2 lone pairs on S.\n2. SiCl₄: Tetrahedral Si with 4 single Si–Cl bonds (3 lone pairs on each Cl).\n3. BeF₂: F–Be–F (Be has 4 e⁻, 3 lone pairs on each F).\n4. CO₃²⁻: One C=O and two C–O⁻ bonds (3 resonance forms).\n5. HCOOH: H–C(=O)–O–H with 2 lone pairs on each O.",
+        "finalAnswer": "H–S–H (2 lp), SiCl₄ (4 single), F–Be–F, [CO₃]²⁻ (1 C=O, 2 C–O⁻), H–C(=O)–O–H",
+        "unit": "Lewis structures",
+        "source": "textbook",
+        "pdf_page": 34,
+        "exact_heading": "Exercise 4.4"
+      },
+      {
+        "problem": "Discuss the shape of the following molecules using the VSEPR model: BeCl₂, BCl₃, SiCl₄, AsF₅, H₂S, PH₃.",
+        "given": "Central atom electron pairs: BeCl₂(2 bp), BCl₃(3 bp), SiCl₄(4 bp), AsF₅(5 bp), H₂S(2 bp+2 lp), PH₃(3 bp+1 lp).",
+        "formula": "VSEPR electron pair count -> arrangement -> molecular shape.",
+        "substitution": "2->Linear, 3->Trigonal planar, 4->Tetrahedral, 5->TBP, 2+2->Bent, 3+1->Pyramidal.",
+        "calculation": "1. BeCl₂ (2 bp, 0 lp): Linear (180°).\n2. BCl₃ (3 bp, 0 lp): Trigonal planar (120°).\n3. SiCl₄ (4 bp, 0 lp): Tetrahedral (109.5°).\n4. AsF₅ (5 bp, 0 lp): Trigonal bipyramidal (90°, 120°).\n5. H₂S (2 bp, 2 lp): Bent / V-shape (~92°).\n6. PH₃ (3 bp, 1 lp): Trigonal pyramidal (~93.5°).",
+        "finalAnswer": "BeCl₂: Linear; BCl₃: Trigonal planar; SiCl₄: Tetrahedral; AsF₅: TBP; H₂S: Bent; PH₃: Trigonal pyramidal",
+        "unit": "VSEPR shapes",
+        "source": "textbook",
+        "pdf_page": 35,
+        "exact_heading": "Exercise 4.7"
+      },
+      {
+        "problem": "H₃PO₃ can be represented by structures 1 and 2 shown below. Can these two structures be taken as the canonical forms of the resonance hybrid representing H₃PO₃? If not, give reasons for the same.",
+        "given": "Structure 1 has H attached to O (P(OH)₃); Structure 2 has H attached to P (H–P(=O)(OH)₂).",
+        "formula": "Resonance rule: Canonical forms must have identical positions of all atomic nuclei.",
+        "substitution": "Compare position of the H atom in structure 1 vs structure 2.",
+        "calculation": "1. In resonance, only electrons (π or lone pairs) shift while all atomic nuclei remain fixed.\n2. Here, a hydrogen atom shifts from oxygen to phosphorus.\n3. Therefore, structures 1 and 2 are tautomers, NOT canonical forms of a resonance hybrid.",
+        "finalAnswer": "No, because the position of the H atom changes between the two structures",
+        "unit": "Resonance criterion",
+        "source": "textbook",
+        "pdf_page": 35,
+        "exact_heading": "Exercise 4.12"
+      },
+      {
+        "problem": "Although both CO₂ and H₂O are triatomic molecules, the shape of H₂O molecule is bent while that of CO₂ is linear. Explain this on the basis of dipole moment.",
+        "given": "Dipole moment of CO₂ = 0 D; Dipole moment of H₂O = 1.85 D.",
+        "formula": "Resultant dipole moment μ_net = vector sum of individual bond dipoles.",
+        "substitution": "CO₂: μ₁ + μ₂ = 0 (equal and opposite at 180°); H₂O: μ_net = 1.85 D ≠ 0.",
+        "calculation": "1. In CO₂, the two equal C=O bond dipoles point in opposite directions (180°) and cancel completely (μ = 0), proving CO₂ is linear.\n2. In H₂O, the net dipole moment is 1.85 D (non-zero), proving the two O–H bond dipoles do not cancel and the molecule must be bent.",
+        "finalAnswer": "CO₂ is linear (μ = 0 D); H₂O is bent (μ = 1.85 D)",
+        "unit": "Debye (D)",
+        "source": "textbook",
+        "pdf_page": 35,
+        "exact_heading": "Exercise 4.15"
+      },
+      {
+        "problem": "Arrange the bonds in order of increasing ionic character in the molecules: LiF, K₂O, N₂, SO₂ and ClF₃.",
+        "given": "Electronegativity differences ΔEN: N₂ (0), SO₂ (3.5-2.5=1.0), ClF₃ (4.0-3.0=1.0), K₂O (3.5-0.8=2.7), LiF (4.0-1.0=3.0).",
+        "formula": "Ionic character increases with increasing electronegativity difference (ΔEN).",
+        "substitution": "ΔEN order: N₂ (0) < SO₂ < ClF₃ < K₂O < LiF.",
+        "calculation": "1. N₂ is homonuclear (ΔEN = 0) -> 0% ionic.\n2. SO₂ and ClF₃ are polar covalent (Cl–F is more polar than S–O due to F's maximum electronegativity 4.0).\n3. K₂O (ΔEN = 2.7) and LiF (ΔEN = 3.0) are predominantly ionic.",
+        "finalAnswer": "N₂ < SO₂ < ClF₃ < K₂O < LiF",
+        "unit": "Increasing ionic character",
+        "source": "textbook",
+        "pdf_page": 35,
+        "exact_heading": "Exercise 4.19"
+      }
+    ],
+    "ai_system_prompt_context": "Use `open_book_page` to pages 34–35 as you guide the student through Exercises 4.1–4.20. Focus on board-exam presentation: Given -> Rule/Formula -> Step-by-step reasoning -> Boxed Answer. Highlight common exam traps in Ex. 4.12 (tautomers vs resonance) and Ex. 4.15 (dipole moment proof of geometry).",
+    "visual_lesson_plan": {
+      "title": "NCERT Exercise Solver Part I (Exercises 4.1 – 4.20)",
+      "diagram_type": "draw_flowchart",
+      "chapter_flowchart": "Read NCERT Exercise -> Identify Core Concept (Lewis | VSEPR | Resonance | Dipole) -> Apply Formula/Rule -> Verify Octet & Charges -> Write Boxed Board Answer",
+      "textbook_definitions": [
+        {
+          "concept": "Electronegativity",
+          "definition": "A qualitative measure of the ability of an atom in a chemical compound to attract shared electrons to itself (Exercise 4.17).",
+          "si_units": "Dimensionless (Pauling scale)"
+        },
+        {
+          "concept": "Bond Length",
+          "definition": "Equilibrium distance between the nuclei of two bonded atoms in a molecule (Exercise 4.10).",
+          "si_units": "pm or Å"
+        }
+      ],
+      "textbook_examples": [
+        {
+          "title": "Exercise 4.12: H₃PO₃ Tautomerism Trap",
+          "scenario": "Distinguishing nuclear movement (tautomerism) from electron delocalization (resonance)."
+        }
+      ],
+      "textbook_exercises": [
+        {
+          "exercise_number": "4.1–4.20",
+          "exercise_title": "NCERT Chapter 4 Exercises (Part I)",
+          "questions": [
+            {
+              "q_num": "4.2",
+              "question_type": "Exercise",
+              "question": "Write Lewis dot symbols for atoms of the following elements: Mg, Na, B, O, N, Br.",
+              "solution_method": "Place valence electrons as dots around each element symbol.",
+              "source": "textbook",
+              "pdf_page": 34
+            },
+            {
+              "q_num": "4.4",
+              "question_type": "Exercise",
+              "question": "Draw the Lewis structures for the following molecules and ions: H₂S, SiCl₄, BeF₂, CO₃²⁻, HCOOH.",
+              "solution_method": "Count total valence electrons, draw skeletal single bonds, complete octets.",
+              "source": "textbook",
+              "pdf_page": 34
+            },
+            {
+              "q_num": "4.7",
+              "question_type": "Exercise",
+              "question": "Discuss the shape of the following molecules using the VSEPR model: BeCl₂, BCl₃, SiCl₄, AsF₅, H₂S, PH₃.",
+              "solution_method": "Count bond pairs and lone pairs around central atom to assign VSEPR shape.",
+              "source": "textbook",
+              "pdf_page": 35
+            },
+            {
+              "q_num": "4.12",
+              "question_type": "Exercise",
+              "question": "H₃PO₃ can be represented by structures 1 and 2 shown below. Can these two structures be taken as the canonical forms of the resonance hybrid representing H₃PO₃? If not, give reasons for the same.",
+              "solution_method": "No, because the position of the H atom changes.",
+              "source": "textbook",
+              "pdf_page": 35
+            },
+            {
+              "q_num": "4.15",
+              "question_type": "Exercise",
+              "question": "Although both CO₂ and H₂O are triatomic molecules, the shape of H₂O molecule is bent while that of CO₂ is linear. Explain this on the basis of dipole moment.",
+              "solution_method": "CO₂ has μ = 0 D (linear cancellation); H₂O has μ = 1.85 D (bent).",
+              "source": "textbook",
+              "pdf_page": 35
+            },
+            {
+              "q_num": "4.19",
+              "question_type": "Exercise",
+              "question": "Arrange the bonds in order of increasing ionic character in the molecules: LiF, K₂O, N₂, SO₂ and ClF₃.",
+              "solution_method": "Rank by electronegativity difference: N₂ < SO₂ < ClF₃ < K₂O < LiF.",
+              "source": "textbook",
+              "pdf_page": 35
+            }
+          ]
+        }
+      ],
+      "concept_visuals": [
+        {
+          "concept_title": "Exercises 4.1–4.5: Chemical Bond, Lewis Dot Symbols & Octet Rule (Pg. 34)",
+          "diagram_title": "Lewis Symbols & Octet Examples",
+          "what_to_make": "Show Lewis dot structures for H₂S, SiCl₄, BeF₂, CO₃²⁻, HCOOH.",
+          "what_to_explain": "Check valence electron count and formal charges.",
+          "image_search_query": "Lewis structures H2S SiCl4 BeF2 CO3",
+          "video_search_query": "animated short video showing animation to understand Lewis structures H2S SiCl4"
+        },
+        {
+          "concept_title": "Exercises 4.6–4.10: Ionic Factors, VSEPR Shapes & Bond Parameters (Pg. 35)",
+          "diagram_title": "VSEPR Geometries for BeCl₂ to AsF₅",
+          "what_to_make": "Draw linear, trigonal planar, tetrahedral, TBP, bent, and pyramidal shapes.",
+          "what_to_explain": "Lone pairs compress bond angles (NH₃ 107° vs H₂O 104.5°).",
+          "image_search_query": "VSEPR shapes BeCl2 BCl3 SiCl4 AsF5",
+          "video_search_query": "animated short video showing animation to understand VSEPR shapes BeCl2 BCl3 SiCl4"
+        },
+        {
+          "concept_title": "Exercises 4.11–4.13: Resonance in CO₃²⁻, H₃PO₃, SO₃, NO₂ & NO₃⁻ (Pg. 35)",
+          "diagram_title": "Resonance Structures of SO₃ and NO₃⁻",
+          "what_to_make": "Draw canonical forms for SO₃ and NO₃⁻.",
+          "what_to_explain": "Nuclei never move in resonance (unlike H₃PO₃).",
+          "image_search_query": "resonance structures SO3 NO3- NO2",
+          "video_search_query": "animated short video showing animation to understand resonance structures SO3 NO3-"
+        },
+        {
+          "concept_title": "Exercises 4.14–4.17: Electron Transfer, Dipole Moment & Electronegativity (Pg. 35)",
+          "diagram_title": "Dipole Moment Comparison: CO₂ vs H₂O",
+          "what_to_make": "Show opposing dipoles in CO₂ and additive dipoles in H₂O.",
+          "what_to_explain": "Electronegativity is a relative tendency in a bond; Δ_eg H is a measurable energy for an isolated gaseous atom.",
+          "image_search_query": "CO2 linear vs H2O bent dipole moment",
+          "video_search_query": "animated short video showing animation to understand CO2 vs H2O dipole moment"
+        },
+        {
+          "concept_title": "Exercises 4.18–4.20: Polar Covalent Bond, Ionic Character & CH₃COOH Lewis Structure (Pg. 35)",
+          "diagram_title": "Correct Lewis Structure of Acetic Acid (CH₃COOH)",
+          "what_to_make": "Show tetrahedral CH₃ attached to planar –C(=O)–O–H.",
+          "what_to_explain": "Every C has 4 bonds, every O has 2 bonds and 2 lone pairs.",
+          "image_search_query": "Lewis structure acetic acid CH3COOH",
+          "video_search_query": "animated short video showing animation to understand acetic acid Lewis structure"
+        }
+      ],
+      "concept_questions": [
+        {
+          "source": "practice",
+          "question": "How does electronegativity differ from electron gain enthalpy (Exercise 4.17)?",
+          "type": "short_answer",
+          "ideal_answer": "Electronegativity is the relative tendency of a bonded atom to attract shared electrons (no units, varies with bond), whereas electron gain enthalpy is the measurable energy change when an isolated gaseous atom gains an electron (kJ mol⁻¹, constant for an atom).",
+          "socratic_hint": "Compare 'bonded atom, no units' vs 'isolated gaseous atom, kJ/mol'."
+        },
+        {
+          "source": "practice",
+          "question": "Show using Lewis symbols how Al and N combine to form an ionic compound (Exercise 4.14c).",
+          "type": "short_answer",
+          "ideal_answer": "Al (3 valence e⁻) transfers 3 electrons to N (5 valence e⁻) to form Al³⁺ and N³⁻ ions in AlN.",
+          "socratic_hint": "How many electrons does Al need to lose and N need to gain?"
+        },
+        {
+          "source": "practice",
+          "question": "Write two applications of dipole moment (Exercise 4.16).",
+          "type": "short_answer",
+          "ideal_answer": "(1) Predicting molecular geometry (e.g., linear CO₂ vs bent H₂O); (2) Estimating percentage ionic character of a covalent bond.",
+          "socratic_hint": "Think about symmetry and bond polarity."
+        },
+        {
+          "source": "practice",
+          "question": "Why does BeF₂ have an incomplete octet in Exercise 4.4?",
+          "type": "short_answer",
+          "ideal_answer": "Beryllium has only 2 valence electrons, so after forming 2 covalent bonds with F it has 4 valence electrons around it.",
+          "socratic_hint": "Check Be's atomic number (Z = 4)."
+        }
+      ]
+    },
+    "quiz_questions": [
+      {
+        "question": "Which molecule in Exercise 4.19 has the highest ionic character?",
+        "type": "mcq",
+        "options": [
+          "N₂",
+          "SO₂",
+          "K₂O",
+          "LiF"
+        ],
+        "correct_answer": "LiF",
+        "explanation": "LiF has the largest electronegativity difference (4.0 - 1.0 = 3.0).",
+        "hint": "Check ΔEN = EN(F) - EN(Li)."
+      },
+      {
+        "question": "In Exercise 4.7, what is the shape of AsF₅?",
+        "type": "mcq",
+        "options": [
+          "Tetrahedral",
+          "Square pyramidal",
+          "Trigonal bipyramidal",
+          "Octahedral"
+        ],
+        "correct_answer": "Trigonal bipyramidal",
+        "explanation": "AsF₅ has 5 bond pairs and 0 lone pairs.",
+        "hint": "As is in Group 15 (5 valence e⁻)."
+      },
+      {
+        "question": "Structures 1 and 2 of H₃PO₃ in Exercise 4.12 are NOT canonical resonance forms because:",
+        "type": "mcq",
+        "options": [
+          "They have different charges",
+          "The position of a hydrogen atom changes",
+          "Phosphorus cannot expand its octet",
+          "They have different molecular weights"
+        ],
+        "correct_answer": "The position of a hydrogen atom changes",
+        "explanation": "Resonance structures must have identical nuclear positions.",
+        "hint": "Check where the H atom is bonded in each structure."
+      },
+      {
+        "question": "How many lone pairs are present on the central S atom in H₂S?",
+        "type": "mcq",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_answer": "2",
+        "explanation": "Sulfur has 6 valence electrons: 2 used in S–H bonds, 4 remain as 2 lone pairs.",
+        "hint": "H₂S is analogous to H₂O."
+      },
+      {
+        "question": "Which of the following has a non-zero dipole moment?",
+        "type": "mcq",
+        "options": [
+          "CO₂",
+          "BeF₂",
+          "H₂O",
+          "SiCl₄"
+        ],
+        "correct_answer": "H₂O",
+        "explanation": "H₂O is bent with μ = 1.85 D; the others are symmetric with μ = 0 D.",
+        "hint": "Symmetric shapes cancel bond dipoles."
+      },
+      {
+        "question": "State the relation between bond order and bond length (Exercise 4.9–4.10).",
+        "type": "short_answer",
+        "options": [],
+        "correct_answer": "Bond strength (enthalpy) increases and bond length decreases as bond order increases.",
+        "explanation": "More shared pairs pull nuclei closer and require more energy to break.",
+        "hint": "Compare C–C, C=C, and C≡C."
+      }
+    ]
+  },
+  {
+    "order_index": 6,
+    "title": "Textbook Exercise Solver — Part II (Exercises 4.21 to 4.40)",
+    "description": "[CBSE Mid-Term Examination Syllabus] Complete, step-by-step board-topper solutions for NCERT Exercises 4.21 to 4.40 covering CH₄ geometry, NH₃ vs NF₃, hybridisation changes (AlCl₄⁻, BF₃·NH₃), σ/π counts, MOT (Be₂, O₂ series, N₂), PCl₅, and H-bonding (Pg. 35–36).",
+    "class_level": "Class 11",
+    "board": "CBSE",
+    "estimated_minutes": 50,
+    "subtopics": [
+      "NCERT Exercises 4.21 – 4.26: CH₄ Geometry, Dipole Moments & Hybridisation Changes (Pg. 35–36)",
+      "NCERT Exercises 4.27 – 4.32: σ/π Bonds, Orbital Overlap & Carbon Hybridisation (Pg. 36)",
+      "NCERT Exercises 4.33 – 4.40: VBT, LCAO, MOT Species Stability, PCl₅ & H-Bonding (Pg. 36)"
+    ],
+    "key_concepts": [
+      "Exercises 4.21–4.23: CH₄ Tetrahedral vs Square Planar, BeH₂ & NH₃ vs NF₃ (Pg. 35)",
+      "Exercises 4.24–4.26: sp/sp²/sp³ Shapes & Hybridisation in AlCl₄⁻ and BF₃·NH₃ (Pg. 35–36)",
+      "Exercises 4.27–4.30: σ/π Bonds in C₂H₄/C₂H₂, x-Axis Overlap & Carbon Hybridisation (Pg. 36)",
+      "Exercises 4.31–4.35: Bond/Lone Pairs, σ vs π, H₂ VBT, LCAO & Non-existence of Be₂ (Pg. 36)",
+      "Exercises 4.36–4.40: O₂/O₂⁺/O₂⁻/O₂²⁻ Stability, Orbital Signs, PCl₅ & H-Bonding (Pg. 36)"
+    ],
+    "success_criteria": "Students can solve all remaining NCERT Exercises (4.21–4.40), including hybridisation shifts in Lewis acid–base adducts, σ/π bond counting, MOT stability/magnetism ordering, and axial vs equatorial bond analysis in PCl₅.",
+    "chapter_notes": "### Dedicated NCERT Exercise Solver (Part II: Q4.21 – Q4.40)\n#### Quick Reference Summary (Q4.21 – Q4.40)\n| Exercise | Topic | Key Result |\n| :--- | :--- | :--- |\n| **4.21–4.23** | $\\text{CH}_4, \\text{BeH}_2, \\text{NH}_3/\\text{NF}_3$ | $\\text{CH}_4$ tetrahedral ($109.5^\\circ > 90^\\circ$); $\\mu(\\text{BeH}_2)=0$; $\\mu(\\text{NH}_3) > \\mu(\\text{NF}_3)$ |\n| **4.25–4.26** | Hybridisation shift | $\\text{AlCl}_3 (sp^2) \\to \\text{AlCl}_4^- (sp^3)$; $\\text{BF}_3 (sp^2) \\to sp^3$, $\\text{NH}_3$ stays $sp^3$ |\n| **4.28–4.29** | $\\sigma/\\pi$ & x-axis | $\\text{C}_2\\text{H}_2$: $3\\sigma, 2\\pi$; $\\text{C}_2\\text{H}_4$: $5\\sigma, 1\\pi$; $2p_y+2p_y$ gives $\\pi$ (not $\\sigma$) |\n| **4.35–4.36** | MOT | $\\text{Be}_2$ B.O.$=0$; Stability: $\\text{O}_2^+ (2.5) > \\text{O}_2 (2) > \\text{O}_2^- (1.5) > \\text{O}_2^{2-} (1)$ |\n| **4.38–4.40** | $\\text{PCl}_5$, H-bond, B.O. | $\\text{PCl}_5$ ($sp^3d$); H-bond stronger than vdW; $\\text{N}_2$ B.O.$=3$ |",
+    "common_misconceptions": [
+      "Thinking N changes hybridisation in BF₃ + NH₃ → F₃B·NH₃ (Ex. 4.26); N already has 4 electron pairs (3 bp + 1 lp) in NH₃, so it remains sp³, while B changes from sp² to sp³.",
+      "Misidentifying 2p_y + 2p_y along the x-axis as forming a σ bond (Ex. 4.29); since the internuclear axis is x, 2p_y orbitals overlap sidewise to form a π bond.",
+      "Thinking hydrogen bonds are weaker than van der Waals forces (Ex. 4.39); hydrogen bonds (10–40 kJ/mol) are stronger than van der Waals forces, though much weaker than covalent bonds."
+    ],
+    "worked_examples": [
+      {
+        "problem": "Apart from tetrahedral geometry, another possible geometry for CH₄ is square planar with the four H atoms at the corners of the square and the C atom at its centre. Explain why CH₄ is not square planar?",
+        "given": "Carbon in CH₄ is sp³ hybridised with 4 bond pairs.",
+        "formula": "VSEPR minimum repulsion principle.",
+        "substitution": "Square planar bond angle = 90°; Tetrahedral bond angle = 109.5°.",
+        "calculation": "1. In square planar geometry, C–H bond pairs are at 90°, causing much greater bp–bp repulsion.\n2. In tetrahedral geometry, the bond angle is 109.5° (sp³ hybridisation), which minimizes repulsion and gives maximum stability.",
+        "finalAnswer": "Tetrahedral (109.5°) minimizes bp–bp repulsion compared to square planar (90°)",
+        "unit": "109.5° vs 90°",
+        "source": "textbook",
+        "pdf_page": 35,
+        "exact_heading": "Exercise 4.21"
+      },
+      {
+        "problem": "Describe the change in hybridisation (if any) of the Al atom in the following reaction: AlCl₃ + Cl⁻ → AlCl₄⁻.",
+        "given": "Al (Z = 13): ground state 3s² 3p¹; excited state 3s¹ 3p².",
+        "formula": "Count σ-bonded groups + lone pairs around Al.",
+        "substitution": "AlCl₃: 3 bp + 0 lp (sp²); AlCl₄⁻: 4 bp + 0 lp (sp³).",
+        "calculation": "1. In AlCl₃, Al uses one 3s and two 3p orbitals -> sp² hybridisation (trigonal planar).\n2. Cl⁻ donates a lone pair into the vacant 3p_z orbital of Al, forming AlCl₄⁻ with four equivalent sp³ bonds (tetrahedral).",
+        "finalAnswer": "Al changes from sp² (trigonal planar) to sp³ (tetrahedral)",
+        "unit": "Hybridisation",
+        "source": "textbook",
+        "pdf_page": 35,
+        "exact_heading": "Exercise 4.25"
+      },
+      {
+        "problem": "Is there any change in the hybridisation of B and N atoms as a result of the following reaction? BF₃ + NH₃ → F₃B·NH₃",
+        "given": "Reactants: BF₃ (3 bp, 0 lp) and NH₃ (3 bp, 1 lp). Product: F₃B←NH₃ adduct.",
+        "formula": "Steric number = σ bonds + lone pairs.",
+        "substitution": "B: 3 -> 4 (sp² -> sp³); N: 4 -> 4 (sp³ -> sp³).",
+        "calculation": "1. Boron in BF₃ is sp² hybridised (planar); on accepting N's lone pair into its vacant 2p orbital, B becomes sp³ hybridised (tetrahedral).\n2. Nitrogen in NH₃ is already sp³ hybridised (3 bp + 1 lp) and remains sp³ after donating its lone pair (4 bp).",
+        "finalAnswer": "B changes from sp² to sp³; N remains sp³",
+        "unit": "Hybridisation",
+        "source": "textbook",
+        "pdf_page": 36,
+        "exact_heading": "Exercise 4.26"
+      },
+      {
+        "problem": "Considering x-axis as the internuclear axis which out of the following will not form a sigma bond and why? (a) 1s and 1s (b) 1s and 2p_x (c) 2p_y and 2p_y (d) 1s and 2s.",
+        "given": "Internuclear axis = x-axis.",
+        "formula": "σ bond = axial (head-on) overlap along internuclear axis; π bond = lateral (sidewise) overlap perpendicular to internuclear axis.",
+        "substitution": "Check orientation of 1s, 2s, 2p_x, and 2p_y relative to x-axis.",
+        "calculation": "(a) 1s + 1s: spherical -> σ bond.\n(b) 1s + 2p_x: head-on along x-axis -> σ bond.\n(c) 2p_y + 2p_y: axes are perpendicular to x-axis -> sidewise overlap -> π bond (NOT a σ bond).\n(d) 1s + 2s: spherical -> σ bond.",
+        "finalAnswer": "(c) 2p_y and 2p_y will not form a sigma bond (forms a π bond)",
+        "unit": "Orbital symmetry",
+        "source": "textbook",
+        "pdf_page": 36,
+        "exact_heading": "Exercise 4.29"
+      },
+      {
+        "problem": "Use molecular orbital theory to explain why the Be₂ molecule does not exist.",
+        "given": "Be (Z = 4) has 4 electrons -> Be₂ has 8 electrons.",
+        "formula": "MO configuration: (σ1s)²(σ*1s)²(σ2s)²(σ*2s)²; Bond Order = ½(N_b − N_a).",
+        "substitution": "N_b = 4, N_a = 4.",
+        "calculation": "Bond Order = ½(4 − 4) = 0.\nSince bond order is zero, no net bonding interaction exists and Be₂ is unstable / does not exist.",
+        "finalAnswer": "Bond order = 0, hence Be₂ does not exist",
+        "unit": "Bond order = 0",
+        "source": "textbook",
+        "pdf_page": 36,
+        "exact_heading": "Exercise 4.35"
+      },
+      {
+        "problem": "Compare the relative stability of the following species and indicate their magnetic properties: O₂, O₂⁺, O₂⁻ (superoxide), O₂²⁻ (peroxide).",
+        "given": "Total electrons: O₂⁺ (15), O₂ (16), O₂⁻ (17), O₂²⁻ (18).",
+        "formula": "Bond Order = ½(N_b − N_a); stability ∝ Bond Order.",
+        "substitution": "O₂⁺: π*2p¹ (N_a=5); O₂: π*2p² (N_a=6); O₂⁻: π*2p³ (N_a=7); O₂²⁻: π*2p⁴ (N_a=8). N_b = 10 for all.",
+        "calculation": "1. O₂⁺: B.O. = ½(10−5) = 2.5 (1 unpaired e⁻ -> Paramagnetic)\n2. O₂: B.O. = ½(10−6) = 2.0 (2 unpaired e⁻ -> Paramagnetic)\n3. O₂⁻: B.O. = ½(10−7) = 1.5 (1 unpaired e⁻ -> Paramagnetic)\n4. O₂²⁻: B.O. = ½(10−8) = 1.0 (0 unpaired e⁻ -> Diamagnetic)\nStability order: O₂⁺ > O₂ > O₂⁻ > O₂²⁻.",
+        "finalAnswer": "Stability: O₂⁺ > O₂ > O₂⁻ > O₂²⁻; O₂⁺, O₂, O₂⁻ are paramagnetic; O₂²⁻ is diamagnetic",
+        "unit": "Bond order",
+        "source": "textbook",
+        "pdf_page": 36,
+        "exact_heading": "Exercise 4.36"
+      }
+    ],
+    "ai_system_prompt_context": "Use `open_book_page` to pages 35–36 while solving Exercises 4.21–4.40. Use `draw_table` to compare Bond Order, Stability, and Magnetic Properties of O₂⁺, O₂, O₂⁻, and O₂²⁻ (Ex. 4.36). Use `plot_mathematical_graph` to show Bond Order (2.5, 2.0, 1.5, 1.0) across the oxygen species.",
+    "visual_lesson_plan": {
+      "title": "NCERT Exercise Solver Part II (Exercises 4.21 – 4.40)",
+      "diagram_type": "graph",
+      "chapter_flowchart": "Hybridisation Shifts (AlCl₄⁻, BF₃·NH₃) -> σ/π Counting -> MOT Bond Order (Be₂ = 0 | O₂⁺ > O₂ > O₂⁻ > O₂²⁻) -> PCl₅ & H-Bonding",
+      "textbook_definitions": [
+        {
+          "concept": "Significance of + and − Signs on Orbitals (Ex. 4.37)",
+          "definition": "Plus (+) and minus (−) signs represent the sign (phase) of the wave function ψ, NOT electrostatic charge.",
+          "si_units": "Wave function phase"
+        },
+        {
+          "concept": "Hydrogen Bond vs van der Waals Forces (Ex. 4.39)",
+          "definition": "Hydrogen bond is stronger than van der Waals forces (10–40 kJ mol⁻¹ vs <5 kJ mol⁻¹), though much weaker than a covalent bond.",
+          "si_units": "kJ mol⁻¹"
+        }
+      ],
+      "textbook_examples": [
+        {
+          "title": "Exercise 4.36: Oxygen Molecular Ion Series",
+          "scenario": "Comparing bond order and magnetism across O₂⁺, O₂, O₂⁻, and O₂²⁻."
+        }
+      ],
+      "textbook_exercises": [
+        {
+          "exercise_number": "4.21–4.40",
+          "exercise_title": "NCERT Chapter 4 Exercises (Part II)",
+          "questions": [
+            {
+              "q_num": "4.25",
+              "question_type": "Exercise",
+              "question": "Describe the change in hybridisation (if any) of the Al atom in the following reaction: AlCl₃ + Cl⁻ → AlCl₄⁻.",
+              "solution_method": "Al changes from sp² to sp³.",
+              "source": "textbook",
+              "pdf_page": 35
+            },
+            {
+              "q_num": "4.26",
+              "question_type": "Exercise",
+              "question": "Is there any change in the hybridisation of B and N atoms as a result of the following reaction? BF₃ + NH₃ → F₃B·NH₃",
+              "solution_method": "B changes from sp² to sp³; N remains sp³.",
+              "source": "textbook",
+              "pdf_page": 36
+            },
+            {
+              "q_num": "4.28",
+              "question_type": "Exercise",
+              "question": "What is the total number of sigma and pi bonds in the following molecules? (a) C₂H₂ (b) C₂H₄",
+              "solution_method": "C₂H₂: 3σ, 2π; C₂H₄: 5σ, 1π.",
+              "source": "textbook",
+              "pdf_page": 36
+            },
+            {
+              "q_num": "4.35",
+              "question_type": "Exercise",
+              "question": "Use molecular orbital theory to explain why the Be₂ molecule does not exist.",
+              "solution_method": "N_b = 4, N_a = 4 -> B.O. = 0.",
+              "source": "textbook",
+              "pdf_page": 36
+            },
+            {
+              "q_num": "4.36",
+              "question_type": "Exercise",
+              "question": "Compare the relative stability of the following species and indicate their magnetic properties: O₂, O₂⁺, O₂⁻ (superoxide), O₂²⁻ (peroxide).",
+              "solution_method": "B.O.: 2.5, 2.0, 1.5, 1.0 -> Stability O₂⁺ > O₂ > O₂⁻ > O₂²⁻.",
+              "source": "textbook",
+              "pdf_page": 36
+            },
+            {
+              "q_num": "4.40",
+              "question_type": "Exercise",
+              "question": "What is meant by the term bond order? Calculate the bond order of: N₂, O₂, O₂⁺ and O₂⁻.",
+              "solution_method": "B.O. = ½(N_b - N_a): N₂ (3.0), O₂ (2.0), O₂⁺ (2.5), O₂⁻ (1.5).",
+              "source": "textbook",
+              "pdf_page": 36
+            }
+          ]
+        }
+      ],
+      "concept_visuals": [
+        {
+          "concept_title": "Exercises 4.21–4.23: CH₄ Tetrahedral vs Square Planar, BeH₂ & NH₃ vs NF₃ (Pg. 35)",
+          "diagram_title": "Tetrahedral CH₄ (109.5°) vs Square Planar (90°)",
+          "what_to_make": "Compare 109.5° tetrahedral repulsion with 90° square planar repulsion.",
+          "what_to_explain": "Larger angle in tetrahedral geometry minimizes bp–bp repulsion.",
+          "image_search_query": "CH4 tetrahedral vs square planar geometry",
+          "video_search_query": "animated short video showing animation to understand tetrahedral geometry of CH4"
+        },
+        {
+          "concept_title": "Exercises 4.24–4.26: sp/sp²/sp³ Shapes & Hybridisation in AlCl₄⁻ and BF₃·NH₃ (Pg. 35–36)",
+          "diagram_title": "Adduct Formation BF₃ + NH₃ -> F₃B·NH₃",
+          "what_to_make": "Show planar BF₃ converting to tetrahedral around B while N stays tetrahedral.",
+          "what_to_explain": "Coordinate bond formation increases B's steric number from 3 to 4.",
+          "image_search_query": "BF3 NH3 adduct hybridisation change",
+          "video_search_query": "animated short video showing animation to understand BF3 NH3 hybridisation"
+        },
+        {
+          "concept_title": "Exercises 4.27–4.30: σ/π Bonds in C₂H₄/C₂H₂, x-Axis Overlap & Carbon Hybridisation (Pg. 36)",
+          "diagram_title": "Carbon Hybridisation in Organic Molecules (Ex. 4.30)",
+          "what_to_make": "Label sp³, sp², sp carbons in propene, ethanol, ethanal, acetic acid.",
+          "what_to_explain": "4 single bonds = sp³, 1 double bond = sp², 1 triple bond = sp.",
+          "image_search_query": "carbon hybridisation CH3-CH=CH2 CH3COOH",
+          "video_search_query": "animated short video showing animation to understand carbon hybridisation organic molecules"
+        },
+        {
+          "concept_title": "Exercises 4.31–4.35: Bond/Lone Pairs, σ vs π, H₂ VBT, LCAO & Non-existence of Be₂ (Pg. 36)",
+          "diagram_title": "MO Diagram Showing Be₂ Bond Order = 0",
+          "what_to_make": "Fill 8 electrons into σ1s, σ*1s, σ2s, σ*2s.",
+          "what_to_explain": "Equal bonding and antibonding electrons cancel stability.",
+          "image_search_query": "Be2 molecular orbital diagram",
+          "video_search_query": "animated short video showing animation to understand why Be2 does not exist"
+        },
+        {
+          "concept_title": "Exercises 4.36–4.40: O₂/O₂⁺/O₂⁻/O₂²⁻ Stability, Orbital Signs, PCl₅ & H-Bonding (Pg. 36)",
+          "diagram_title": "Bond Order Trend Across Oxygen Species",
+          "what_to_make": "Plot Bond Order from O₂⁺ (2.5) to O₂²⁻ (1.0).",
+          "what_to_explain": "Each added antibonding electron lowers bond order by 0.5.",
+          "image_search_query": "O2 O2+ O2- O22- bond order stability",
+          "video_search_query": "animated short video showing animation to understand O2+ O2- O22- bond order",
+          "mafs_graph_config": {
+            "x_range": [
+              14,
+              19
+            ],
+            "y_range": [
+              0.5,
+              3.0
+            ],
+            "grid": true,
+            "curves": [
+              {
+                "fn": "2.5 - 0.5*(x - 15)",
+                "color": "#2563eb"
+              }
+            ],
+            "points": [
+              {
+                "x": 15,
+                "y": 2.5,
+                "label": "O₂⁺ (2.5)"
+              },
+              {
+                "x": 16,
+                "y": 2.0,
+                "label": "O₂ (2.0)"
+              },
+              {
+                "x": 17,
+                "y": 1.5,
+                "label": "O₂⁻ (1.5)"
+              },
+              {
+                "x": 18,
+                "y": 1.0,
+                "label": "O₂²⁻ (1.0)"
+              }
+            ]
+          }
+        }
+      ],
+      "concept_questions": [
+        {
+          "source": "practice",
+          "question": "In Exercise 4.30(b) CH₃–CH=CH₂ (propene), what is the hybridisation of each of the three carbon atoms?",
+          "type": "short_answer",
+          "ideal_answer": "C1 (CH₃) is sp³, C2 (–CH=) is sp², and C3 (=CH₂) is sp².",
+          "socratic_hint": "Count the double-bonded carbons vs single-bonded carbon."
+        },
+        {
+          "source": "practice",
+          "question": "What do the '+' and '−' signs in atomic orbital sketches signify (Exercise 4.37)?",
+          "type": "short_answer",
+          "ideal_answer": "They indicate the mathematical sign (phase) of the orbital wave function ψ, not positive or negative electric charge.",
+          "socratic_hint": "Think about constructive and destructive wave interference in LCAO."
+        },
+        {
+          "source": "practice",
+          "question": "Why does BeH₂ have zero dipole moment even though Be–H bonds are polar (Exercise 4.22)?",
+          "type": "short_answer",
+          "ideal_answer": "BeH₂ is linear (180°), so the two equal and opposite Be–H bond dipoles cancel each other completely.",
+          "socratic_hint": "Consider the geometry of BeH₂ (sp hybridised)."
+        },
+        {
+          "source": "practice",
+          "question": "Out of O₂⁺ and O₂⁻, which has a shorter bond length and why?",
+          "type": "short_answer",
+          "ideal_answer": "O₂⁺ has a shorter bond length because its bond order (2.5) is higher than that of O₂⁻ (1.5).",
+          "socratic_hint": "Higher bond order means stronger pull between nuclei."
+        }
+      ]
+    },
+    "quiz_questions": [
+      {
+        "question": "In the reaction BF₃ + NH₃ → F₃B·NH₃ (Exercise 4.26), the hybridisation of B and N in the product are:",
+        "type": "mcq",
+        "options": [
+          "B: sp², N: sp³",
+          "B: sp³, N: sp³",
+          "B: sp³, N: sp²",
+          "B: sp², N: sp²"
+        ],
+        "correct_answer": "B: sp³, N: sp³",
+        "explanation": "B gains a 4th bond pair (sp² → sp³); N keeps 4 electron pairs (sp³).",
+        "hint": "Count total σ bonds + lone pairs in the adduct."
+      },
+      {
+        "question": "Which of the following species is diamagnetic (Exercise 4.36)?",
+        "type": "mcq",
+        "options": [
+          "O₂",
+          "O₂⁺",
+          "O₂⁻",
+          "O₂²⁻"
+        ],
+        "correct_answer": "O₂²⁻",
+        "explanation": "O₂²⁻ has 18 electrons with completely filled π*2p_x² π*2p_y² orbitals.",
+        "hint": "All electrons are paired in O₂²⁻."
+      },
+      {
+        "question": "If the x-axis is the internuclear axis, 2p_y and 2p_y overlap forms:",
+        "type": "mcq",
+        "options": [
+          "A sigma bond",
+          "A pi bond",
+          "A delta bond",
+          "No bond"
+        ],
+        "correct_answer": "A pi bond",
+        "explanation": "2p_y orbitals are perpendicular to the x-axis and overlap sidewise.",
+        "hint": "Check Exercise 4.29."
+      },
+      {
+        "question": "What are the hybridisations of the two carbon atoms in acetic acid (CH₃COOH, Exercise 4.30e)?",
+        "type": "mcq",
+        "options": [
+          "sp³, sp³",
+          "sp³, sp²",
+          "sp², sp²",
+          "sp³, sp"
+        ],
+        "correct_answer": "sp³, sp²",
+        "explanation": "Methyl carbon (CH₃–) is sp³; carbonyl carbon (–C(=O)OH) is sp².",
+        "hint": "Look at the C=O double bond on the second carbon."
+      },
+      {
+        "question": "The bond order of N₂, O₂, O₂⁺, and O₂⁻ (Exercise 4.40) respectively are:",
+        "type": "mcq",
+        "options": [
+          "3, 2, 2.5, 1.5",
+          "3, 2, 1.5, 2.5",
+          "2.5, 2, 3, 1.5",
+          "3, 1, 2.5, 1.5"
+        ],
+        "correct_answer": "3, 2, 2.5, 1.5",
+        "explanation": "B.O. = ½(N_b - N_a) gives 3 for N₂, 2 for O₂, 2.5 for O₂⁺, and 1.5 for O₂⁻.",
+        "hint": "Removing an antibonding electron increases bond order by 0.5."
+      },
+      {
+        "question": "Is a hydrogen bond stronger or weaker than van der Waals forces (Exercise 4.39)?",
+        "type": "short_answer",
+        "options": [],
+        "correct_answer": "A hydrogen bond is stronger than van der Waals forces (typically 10–40 kJ mol⁻¹), though weaker than a covalent bond.",
+        "explanation": "Direct answer to NCERT Exercise 4.39.",
+        "hint": "Compare H-bond energy with London dispersion forces."
+      }
+    ]
+  }
+]

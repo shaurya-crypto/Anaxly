@@ -1,5 +1,6 @@
 /**
- * Data Cache Subsystem: Multi-Tier Caching with Global Store & In-Flight Request Coalescing
+ * Data Cache Subsystem: Multi-Tier Caching with Stale-While-Revalidate (SWR),
+ * Global Store & In-Flight Request Coalescing.
  * Eliminates duplicate Supabase PostgreSQL queries across API routes, Server Components,
  * Server Actions, and browser sessions while invalidating immediately on writes.
  */
@@ -9,10 +10,13 @@ import { SupabaseClient } from '@supabase/supabase-js'
 interface CacheEntry<T> {
   data: T
   expiresAt: number
+  staleExpiresAt: number
 }
 
 interface StoreOptions {
   ttlMs?: number
+  /** Stale-while-revalidate window beyond ttlMs (serves cached data in 0ms while refreshing in background). */
+  swrMs?: number
   prefix?: string
   persistToSessionStorage?: boolean
 }
@@ -21,28 +25,33 @@ export class InMemoryTTLStore {
   private store = new Map<string, CacheEntry<any>>()
   private inflight = new Map<string, Promise<any>>()
   private defaultTtlMs: number
+  private defaultSwrMs: number
   private prefix: string
   private persistToSessionStorage: boolean
 
   constructor(defaultTtlMs: number = 10 * 60 * 1000, prefixOrOpts: string | StoreOptions = 'ai_tutor_cache_') {
     if (typeof prefixOrOpts === 'string') {
       this.defaultTtlMs = defaultTtlMs
+      this.defaultSwrMs = defaultTtlMs * 3
       this.prefix = prefixOrOpts
       this.persistToSessionStorage = true
     } else {
       this.defaultTtlMs = prefixOrOpts.ttlMs ?? defaultTtlMs
+      this.defaultSwrMs = prefixOrOpts.swrMs ?? this.defaultTtlMs * 3
       this.prefix = prefixOrOpts.prefix ?? 'ai_tutor_cache_'
       this.persistToSessionStorage = prefixOrOpts.persistToSessionStorage !== false
     }
   }
 
-  public get<T>(key: string): T | null {
+  private readEntry<T>(key: string): CacheEntry<T> | null {
+    const now = Date.now()
     const entry = this.store.get(key)
     if (entry) {
-      if (Date.now() > entry.expiresAt) {
+      const hardExpiry = entry.staleExpiresAt ?? entry.expiresAt
+      if (now > hardExpiry) {
         this.store.delete(key)
       } else {
-        return entry.data as T
+        return entry as CacheEntry<T>
       }
     }
 
@@ -51,11 +60,12 @@ export class InMemoryTTLStore {
         const raw = window.sessionStorage.getItem(this.prefix + key)
         if (raw) {
           const parsed: CacheEntry<T> = JSON.parse(raw)
-          if (Date.now() > parsed.expiresAt) {
+          const hardExpiry = parsed.staleExpiresAt ?? parsed.expiresAt
+          if (now > hardExpiry) {
             window.sessionStorage.removeItem(this.prefix + key)
           } else {
             this.store.set(key, parsed)
-            return parsed.data
+            return parsed
           }
         }
       } catch {
@@ -66,11 +76,33 @@ export class InMemoryTTLStore {
     return null
   }
 
-  public set<T>(key: string, data: T, ttlMs?: number): void {
+  public get<T>(key: string): T | null {
+    const entry = this.readEntry<T>(key)
+    if (!entry) return null
+    if (Date.now() > entry.expiresAt) {
+      return null
+    }
+    return entry.data
+  }
+
+  /** Returns cached value even if inside the stale-while-revalidate window. */
+  public peekStale<T>(key: string): { data: T; isStale: boolean } | null {
+    const entry = this.readEntry<T>(key)
+    if (!entry) return null
+    return {
+      data: entry.data,
+      isStale: Date.now() > entry.expiresAt,
+    }
+  }
+
+  public set<T>(key: string, data: T, ttlMs?: number, swrMs?: number): void {
     const ttl = ttlMs ?? this.defaultTtlMs
+    const swr = swrMs ?? this.defaultSwrMs
+    const now = Date.now()
     const entry: CacheEntry<T> = {
       data,
-      expiresAt: Date.now() + ttl,
+      expiresAt: now + ttl,
+      staleExpiresAt: now + ttl + Math.max(0, swr),
     }
     this.store.set(key, entry)
 
@@ -130,16 +162,7 @@ export class InMemoryTTLStore {
     }
   }
 
-  public async getOrSet<T>(
-    key: string,
-    fetcher: () => Promise<T>,
-    ttlMs?: number
-  ): Promise<T> {
-    const existing = this.get<T>(key)
-    if (existing !== null && existing !== undefined) {
-      return existing
-    }
-
+  private triggerFetch<T>(key: string, fetcher: () => Promise<T>, ttlMs?: number): Promise<T> {
     const pending = this.inflight.get(key)
     if (pending) {
       return pending as Promise<T>
@@ -159,6 +182,23 @@ export class InMemoryTTLStore {
     this.inflight.set(key, promise)
     return promise
   }
+
+  public async getOrSet<T>(
+    key: string,
+    fetcher: () => Promise<T>,
+    ttlMs?: number
+  ): Promise<T> {
+    const peeked = this.peekStale<T>(key)
+    if (peeked && peeked.data !== null && peeked.data !== undefined) {
+      if (peeked.isStale) {
+        // Serve stale value in 0ms while refreshing silently in background
+        void this.triggerFetch(key, fetcher, ttlMs).catch(() => {})
+      }
+      return peeked.data
+    }
+
+    return this.triggerFetch(key, fetcher, ttlMs)
+  }
 }
 
 interface GlobalDataCaches {
@@ -175,30 +215,28 @@ interface GlobalDataCaches {
   enrollments: InMemoryTTLStore
   userMemories: InMemoryTTLStore
   studyPlan: InMemoryTTLStore
-  subscription: InMemoryTTLStore
 }
 
 function getGlobalCaches(): GlobalDataCaches {
   const g = globalThis as any
-  if (!g.__aiTutorDataCaches) {
-    g.__aiTutorDataCaches = {
-      curriculum: new InMemoryTTLStore(15 * 60 * 1000, { prefix: 'ai_tutor_curr_' }),
-      module: new InMemoryTTLStore(15 * 60 * 1000, { prefix: 'ai_tutor_mod_' }),
-      sibling: new InMemoryTTLStore(15 * 60 * 1000, { prefix: 'ai_tutor_sib_' }),
-      counts: new InMemoryTTLStore(30 * 60 * 1000, { prefix: 'ai_tutor_cnt_' }),
-      nextChapter: new InMemoryTTLStore(30 * 60 * 1000, { prefix: 'ai_tutor_next_' }),
-      curriculumModules: new InMemoryTTLStore(15 * 60 * 1000, { prefix: 'ai_tutor_cmods_' }),
-      pyq: new InMemoryTTLStore(10 * 60 * 1000, { prefix: 'ai_tutor_pyq_' }),
+  if (!g.__aiTutorDataCachesV2) {
+    g.__aiTutorDataCachesV2 = {
+      curriculum: new InMemoryTTLStore(15 * 60 * 1000, { swrMs: 45 * 60 * 1000, prefix: 'ai_tutor_curr_' }),
+      module: new InMemoryTTLStore(15 * 60 * 1000, { swrMs: 45 * 60 * 1000, prefix: 'ai_tutor_mod_' }),
+      sibling: new InMemoryTTLStore(15 * 60 * 1000, { swrMs: 45 * 60 * 1000, prefix: 'ai_tutor_sib_' }),
+      counts: new InMemoryTTLStore(30 * 60 * 1000, { swrMs: 60 * 60 * 1000, prefix: 'ai_tutor_cnt_' }),
+      nextChapter: new InMemoryTTLStore(30 * 60 * 1000, { swrMs: 60 * 60 * 1000, prefix: 'ai_tutor_next_' }),
+      curriculumModules: new InMemoryTTLStore(15 * 60 * 1000, { swrMs: 45 * 60 * 1000, prefix: 'ai_tutor_cmods_' }),
+      pyq: new InMemoryTTLStore(10 * 60 * 1000, { swrMs: 30 * 60 * 1000, prefix: 'ai_tutor_pyq_' }),
       adminCurriculums: new InMemoryTTLStore(10 * 60 * 1000, { persistToSessionStorage: false }),
-      profile: new InMemoryTTLStore(2 * 60 * 1000, { persistToSessionStorage: false }),
-      userProgress: new InMemoryTTLStore(2 * 60 * 1000, { persistToSessionStorage: false }),
-      enrollments: new InMemoryTTLStore(3 * 60 * 1000, { persistToSessionStorage: false }),
-      userMemories: new InMemoryTTLStore(5 * 60 * 1000, { persistToSessionStorage: false }),
-      studyPlan: new InMemoryTTLStore(5 * 60 * 1000, { persistToSessionStorage: false }),
-      subscription: new InMemoryTTLStore(3 * 60 * 1000, { persistToSessionStorage: false }),
+      profile: new InMemoryTTLStore(3 * 60 * 1000, { swrMs: 12 * 60 * 1000, prefix: 'ai_tutor_prof_' }),
+      userProgress: new InMemoryTTLStore(2 * 60 * 1000, { swrMs: 10 * 60 * 1000, prefix: 'ai_tutor_uprog_' }),
+      enrollments: new InMemoryTTLStore(5 * 60 * 1000, { swrMs: 15 * 60 * 1000, prefix: 'ai_tutor_enr_' }),
+      userMemories: new InMemoryTTLStore(5 * 60 * 1000, { swrMs: 15 * 60 * 1000, persistToSessionStorage: false }),
+      studyPlan: new InMemoryTTLStore(5 * 60 * 1000, { swrMs: 20 * 60 * 1000, prefix: 'ai_tutor_splan_' }),
     } satisfies GlobalDataCaches
   }
-  return g.__aiTutorDataCaches as GlobalDataCaches
+  return g.__aiTutorDataCachesV2 as GlobalDataCaches
 }
 
 const caches = getGlobalCaches()
@@ -217,7 +255,6 @@ export const userProgressCacheStore = caches.userProgress
 export const enrollmentsCacheStore = caches.enrollments
 export const userMemoriesCacheStore = caches.userMemories
 export const studyPlanCacheStore = caches.studyPlan
-export const subscriptionCacheStore = caches.subscription
 
 // 2. Catalog Cached Fetchers
 
@@ -263,6 +300,10 @@ export async function getCachedSiblingModules(
   })
 }
 
+/**
+ * Slim dashboard/catalog module projection — omits duplicate `curriculums(*)` joins
+ * and heavy classroom-only `visual_lesson_plan` / `worked_examples` JSONB columns.
+ */
 export async function getCachedCurriculumModules(
   supabase: SupabaseClient<any, any, any>,
   curriculumIds: string[]
@@ -274,7 +315,9 @@ export async function getCachedCurriculumModules(
   return curriculumModulesCacheStore.getOrSet(cacheKey, async () => {
     const { data, error } = await supabase
       .from('syllabus_modules')
-      .select('id, curriculum_id, order_index, title, description, estimated_minutes, key_concepts, success_criteria, class_level, board, subtopics, chapter_notes, curriculums(*)')
+      .select(
+        'id, curriculum_id, order_index, title, description, estimated_minutes, key_concepts, success_criteria, class_level, board, subtopics, chapter_notes'
+      )
       .in('curriculum_id', curriculumIds)
       .order('order_index', { ascending: true })
 
@@ -321,7 +364,7 @@ export async function getCachedCurriculumModuleCounts(
 ): Promise<Map<string, number>> {
   const isTargeted = Array.isArray(targetCurriculumIds) && targetCurriculumIds.length > 0
   const cacheKey = isTargeted
-    ? `counts_${targetCurriculumIds!.sort().join('_')}`
+    ? `counts_${[...targetCurriculumIds!].sort().join('_')}`
     : 'counts_all_curriculums'
 
   const countsMapObj = await countsCacheStore.getOrSet(cacheKey, async () => {
@@ -433,7 +476,7 @@ export async function getCachedChapterPyqs(
   })
 }
 
-// 3. Per-User Cached Fetchers (In-memory TTL + strict invalidation on writes)
+// 3. Per-User Cached Fetchers (In-memory SWR + strict invalidation on writes)
 
 export async function getCachedUserProfile(
   supabase: SupabaseClient<any, any, any>,
@@ -457,9 +500,43 @@ export async function getCachedUserProfile(
 
 export async function getCachedUserProgressList(
   supabase: SupabaseClient<any, any, any>,
-  userId: string
+  userId: string,
+  opts?: { excludeVisualProgress?: boolean }
 ): Promise<any[]> {
   if (!userId) return []
+
+  if (opts?.excludeVisualProgress) {
+    // If the full progress list is already warm, strip visual_progress in 0ms without a DB hit
+    const fullWarm = userProgressCacheStore.peekStale<any[]>(`progress_list_${userId}`)
+    if (fullWarm && Array.isArray(fullWarm.data)) {
+      return fullWarm.data.map(({ visual_progress: _vp, ...rest }) => rest)
+    }
+
+    return userProgressCacheStore.getOrSet(`progress_list_slim_${userId}`, async () => {
+      const res = await supabase
+        .from('user_progress')
+        .select(
+          'id, user_id, syllabus_module_id, status, score, current_concept_index, completed_concepts, last_covered_concept, chapter_notes, is_paused, started_at, completed_at'
+        )
+        .eq('user_id', userId)
+
+      if (res.error && res.error.code === '42703') {
+        const fallback = await supabase
+          .from('user_progress')
+          .select(
+            'id, user_id, syllabus_module_id, status, score, current_concept_index, completed_concepts, last_covered_concept, chapter_notes, started_at, completed_at'
+          )
+          .eq('user_id', userId)
+        return fallback.data || []
+      }
+      if (res.error) {
+        console.warn(`[DataCache] Failed fetching slim progress list for ${userId}:`, res.error.message)
+        return []
+      }
+      return res.data || []
+    })
+  }
+
   return userProgressCacheStore.getOrSet(`progress_list_${userId}`, async () => {
     const { data, error } = await supabase
       .from('user_progress')
@@ -612,6 +689,7 @@ export function invalidateUserProfileCache(userId?: string): void {
 export function invalidateUserProgressCache(userId?: string, moduleId?: string): void {
   if (!userId) return
   userProgressCacheStore.delete(`progress_list_${userId}`)
+  userProgressCacheStore.delete(`progress_list_slim_${userId}`)
   if (moduleId) {
     userProgressCacheStore.delete(`progress_${userId}_${moduleId}`)
   } else {
@@ -632,9 +710,4 @@ export function invalidateUserMemoriesCache(userId?: string): void {
 export function invalidateStudyPlanCache(userId?: string): void {
   if (!userId) return
   studyPlanCacheStore.delete(`study_plan_${userId}`)
-}
-
-export function invalidateSubscriptionCache(userId?: string): void {
-  if (!userId) return
-  subscriptionCacheStore.delete(`sub_${userId}`)
 }

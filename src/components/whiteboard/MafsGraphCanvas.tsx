@@ -56,6 +56,8 @@ import {
   type GraphLineSeriesItem,
   type GraphShadedRegionItem,
 } from '@/lib/graphGating'
+import { createGraphLabelPlacer, computeSegmentMidpointOffset } from '@/lib/graphLabelLayout'
+export { createGraphLabelPlacer, computeSegmentMidpointOffset }
 
 export type GraphDisplayMode = 'docked' | 'floating' | 'maximized' | 'minimized'
 
@@ -677,6 +679,161 @@ export function MafsGraphCanvas({
     height || (displayMode === 'maximized' ? 640 : displayMode === 'docked' ? 500 : 400)
   const yLabelOffset = Math.max(0.35, (viewRange[1] - viewRange[0]) * 0.045)
 
+  const placedLabels = useMemo(() => {
+    const spanX = Math.max(1, viewDomain[1] - viewDomain[0])
+    const spanY = Math.max(1, viewRange[1] - viewRange[0])
+    const placer = createGraphLabelPlacer(spanX, spanY)
+
+    // Compute overall segment centroid so triangle/polygon edge labels push outward cleanly
+    let segCentroid: [number, number] | null = null
+    if (parsedSegments.length >= 2) {
+      let sumX = 0
+      let sumY = 0
+      let cnt = 0
+      parsedSegments.forEach((s) => {
+        sumX += s.start[0] + s.end[0]
+        sumY += s.start[1] + s.end[1]
+        cnt += 2
+      })
+      if (cnt > 0) segCentroid = [sumX / cnt, sumY / cnt]
+    }
+
+    // 1. Explicit critical points claim their vertex coordinate first (so segments don't duplicate them)
+    const pointPositions: Array<[number, number]> = parsedPoints.map((pt) => {
+      placer.tryClaimVertex(pt.x, pt.y)
+      const hasCoordsInLabel = pt.label && pt.label.includes('(')
+      const labelText = pt.label && pt.callout
+        ? `${pt.label} [${pt.callout}]`
+        : pt.label || pt.callout || ''
+      const fullText = labelText
+        ? (hasCoordsInLabel ? labelText : `${labelText} (${pt.x}, ${pt.y})`)
+        : `(${pt.x}, ${pt.y})`
+      return placer.place(pt.x, pt.y, fullText, {
+        preferredOffset: [0, pt.y >= 0 ? yLabelOffset : -yLabelOffset],
+        fontSize: 12,
+        avoidAxes: true,
+      })
+    })
+
+    // 2. Segment midpoints & deduplicated endpoint coordinate badges
+    const segmentPositions = parsedSegments.map((seg) => {
+      const mx = (seg.start[0] + seg.end[0]) / 2
+      const my = (seg.start[1] + seg.end[1]) / 2
+      const midPos = seg.label
+        ? placer.place(mx, my, seg.label, {
+            preferredOffset: computeSegmentMidpointOffset(seg.start, seg.end, spanX, spanY, segCentroid),
+            fontSize: 12,
+            avoidAxes: true,
+          })
+        : null
+
+      const startBadge: [number, number] | null = placer.tryClaimVertex(seg.start[0], seg.start[1])
+        ? placer.place(seg.start[0], seg.start[1], `(${seg.start[0]}, ${seg.start[1]})`, {
+            preferredOffset: [
+              segCentroid ? Math.sign(seg.start[0] - segCentroid[0]) * spanX * 0.035 : 0,
+              seg.start[1] >= 0 ? spanY * 0.05 : -spanY * 0.055,
+            ],
+            fontSize: 11,
+            avoidAxes: true,
+          })
+        : null
+
+      const endBadge: [number, number] | null = placer.tryClaimVertex(seg.end[0], seg.end[1])
+        ? placer.place(seg.end[0], seg.end[1], `(${seg.end[0]}, ${seg.end[1]})`, {
+            preferredOffset: [
+              segCentroid ? Math.sign(seg.end[0] - segCentroid[0]) * spanX * 0.035 : 0,
+              seg.end[1] >= 0 ? spanY * 0.05 : -spanY * 0.055,
+            ],
+            fontSize: 11,
+            avoidAxes: true,
+          })
+        : null
+
+      return { midPos, startBadge, endBadge }
+    })
+
+    // 3. Auto-intersections (only when explicit points absent)
+    const intersectionPositions: Array<[number, number] | null> =
+      parsedPoints.length === 0
+        ? autoIntersections.map(([ix, iy]) =>
+            placer.tryClaimVertex(ix, iy)
+              ? placer.place(ix, iy, `(${ix}, ${iy})`, {
+                  preferredOffset: [0, yLabelOffset],
+                  fontSize: 12,
+                  avoidAxes: true,
+                })
+              : null
+          )
+        : []
+
+    // 4. Vectors
+    const vectorPositions: Array<[number, number] | null> = parsedVectors.map((vec) => {
+      if (!vec.label) return null
+      const tail = vec.tail || [0, 0]
+      const tip = vec.tip || [tail[0] + 1, tail[1] + 1]
+      const dx = tip[0] - tail[0]
+      const dy = tip[1] - tail[1]
+      const len = Math.hypot(dx, dy) || 1
+      return placer.place(tip[0], tip[1], vec.label, {
+        preferredOffset: [(dx / len) * spanX * 0.05, (dy / len) * spanY * 0.05],
+        fontSize: 12,
+        avoidAxes: true,
+      })
+    })
+
+    // 5. Polygons
+    const polygonPositions: Array<[number, number] | null> = parsedPolygons.map((poly) => {
+      if (!poly.label || !poly.points.length) return null
+      const cx = poly.points.reduce((acc, p) => acc + p[0], 0) / poly.points.length
+      const cy = poly.points.reduce((acc, p) => acc + p[1], 0) / poly.points.length
+      return placer.place(cx, cy, poly.label, {
+        preferredOffset: [0, 0],
+        fontSize: 12,
+        avoidAxes: false,
+      })
+    })
+
+    // 6. Circles
+    const circlePositions: Array<[number, number] | null> = parsedCircles.map((c) => {
+      if (!c.label) return null
+      return placer.place(c.center[0], c.center[1] + c.radius, c.label, {
+        preferredOffset: [0, yLabelOffset * 0.9],
+        fontSize: 12,
+        avoidAxes: true,
+      })
+    })
+
+    // 7. Freeform texts
+    const textPositions: Array<[number, number]> = parsedTexts.map((txt) =>
+      placer.place(txt.x, txt.y, txt.text, {
+        preferredOffset: [0, 0],
+        fontSize: txt.size || 12,
+        avoidAxes: false,
+      })
+    )
+
+    return {
+      pointPositions,
+      segmentPositions,
+      intersectionPositions,
+      vectorPositions,
+      polygonPositions,
+      circlePositions,
+      textPositions,
+    }
+  }, [
+    viewDomain,
+    viewRange,
+    yLabelOffset,
+    parsedPoints,
+    parsedSegments,
+    autoIntersections,
+    parsedVectors,
+    parsedPolygons,
+    parsedCircles,
+    parsedTexts,
+  ])
+
   const pieTotal = parsedPies.reduce((sum, s) => sum + Math.max(0, s.value), 0)
 
   return (
@@ -1002,6 +1159,10 @@ export function MafsGraphCanvas({
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
             font-weight: 600 !important;
             font-size: 11px !important;
+            paint-order: stroke fill !important;
+            stroke: #FFFFFF !important;
+            stroke-width: 3.5px !important;
+            stroke-linejoin: round !important;
           }
           .mafs-white-viewport .MafsView line {
             stroke-opacity: 0.85 !important;
@@ -1210,31 +1371,32 @@ export function MafsGraphCanvas({
                   />
                 )}
                 {/* Segment Midpoint Label if specified */}
-                {seg.label && animT >= 0.65 && (
+                {seg.label && animT >= 0.65 && (() => {
+                  const midPos = placedLabels.segmentPositions[idx]?.midPos || [
+                    (seg.start[0] + seg.end[0]) / 2,
+                    (seg.start[1] + seg.end[1]) / 2 + 0.35,
+                  ]
+                  return (
+                    <Text x={midPos[0]} y={midPos[1]} color={seg.color} size={12}>
+                      {seg.label}
+                    </Text>
+                  )
+                })()}
+                {/* Deduplicated Start & End Coordinate Badges */}
+                {animT >= 0.3 && placedLabels.segmentPositions[idx]?.startBadge && (
                   <Text
-                    x={(seg.start[0] + seg.end[0]) / 2}
-                    y={(seg.start[1] + seg.end[1]) / 2 + 0.35}
-                    color={seg.color}
-                    size={12}
-                  >
-                    {seg.label}
-                  </Text>
-                )}
-                {/* Start & End Coordinate Badges */}
-                {animT >= 0.3 && (
-                  <Text
-                    x={seg.start[0]}
-                    y={seg.start[1] - 0.4}
+                    x={placedLabels.segmentPositions[idx].startBadge![0]}
+                    y={placedLabels.segmentPositions[idx].startBadge![1]}
                     color="#475569"
                     size={11}
                   >
                     {`(${seg.start[0]}, ${seg.start[1]})`}
                   </Text>
                 )}
-                {animT >= 0.8 && (
+                {animT >= 0.8 && placedLabels.segmentPositions[idx]?.endBadge && (
                   <Text
-                    x={seg.end[0]}
-                    y={seg.end[1] + 0.4}
+                    x={placedLabels.segmentPositions[idx].endBadge![0]}
+                    y={placedLabels.segmentPositions[idx].endBadge![1]}
                     color="#475569"
                     size={11}
                   >
@@ -1352,16 +1514,14 @@ export function MafsGraphCanvas({
                   color="#FFFFFF"
                   svgCircleProps={{ r: 2.5 * pointT, fill: '#FFFFFF' }}
                 />
-                {pointT >= 0.6 && (
-                  <Text
-                    x={pt.x}
-                    y={pt.y + yLabelOffset}
-                    color="#0F172A"
-                    size={12}
-                  >
-                    {fullText}
-                  </Text>
-                )}
+                {pointT >= 0.6 && (() => {
+                  const ptPos = placedLabels.pointPositions[idx] || [pt.x, pt.y + yLabelOffset]
+                  return (
+                    <Text x={ptPos[0]} y={ptPos[1]} color="#0F172A" size={12}>
+                      {fullText}
+                    </Text>
+                  )
+                })()}
               </React.Fragment>
             )
           })}
@@ -1369,24 +1529,24 @@ export function MafsGraphCanvas({
           {/* Auto Intersections if Multiple Curves are Active and Manual Points Absent */}
           {parsedPoints.length === 0 &&
             animT >= 0.75 &&
-            autoIntersections.map(([ix, iy], idx) => (
-              <React.Fragment key={`auto-intersect-${idx}`}>
-                <Point
-                  x={ix}
-                  y={iy}
-                  color="#DC2626"
-                  svgCircleProps={{ r: 5, stroke: '#FFFFFF', strokeWidth: 1.5 }}
-                />
-                <Text
-                  x={ix}
-                  y={iy + 0.38}
-                  color="#0F172A"
-                  size={12}
-                >
-                  {`(${ix}, ${iy})`}
-                </Text>
-              </React.Fragment>
-            ))}
+            autoIntersections.map(([ix, iy], idx) => {
+              const iPos = placedLabels.intersectionPositions[idx]
+              return (
+                <React.Fragment key={`auto-intersect-${idx}`}>
+                  <Point
+                    x={ix}
+                    y={iy}
+                    color="#DC2626"
+                    svgCircleProps={{ r: 5, stroke: '#FFFFFF', strokeWidth: 1.5 }}
+                  />
+                  {iPos && (
+                    <Text x={iPos[0]} y={iPos[1]} color="#0F172A" size={12}>
+                      {`(${ix}, ${iy})`}
+                    </Text>
+                  )}
+                </React.Fragment>
+              )
+            })}
           {/* Statistical Bar Graphs & Histograms (Smooth Height Growth + Custom Fill Color) */}
           {parsedBars.map((bar, idx) => {
             const x1 = bar.x1 ?? (bar.x != null && bar.width != null ? bar.x - bar.width / 2 : idx * 1.5 + 1 - 0.45)
@@ -1458,16 +1618,14 @@ export function MafsGraphCanvas({
                   color={vColor}
                   weight={vec.weight || 3}
                 />
-                {vec.label && animT >= 0.75 && (
-                  <Text
-                    x={tip[0] + 0.35}
-                    y={tip[1] + 0.35}
-                    color={vColor}
-                    size={12}
-                  >
-                    {vec.label}
-                  </Text>
-                )}
+                {vec.label && animT >= 0.75 && (() => {
+                  const vPos = placedLabels.vectorPositions[idx] || [tip[0] + 0.35, tip[1] + 0.35]
+                  return (
+                    <Text x={vPos[0]} y={vPos[1]} color={vColor} size={12}>
+                      {vec.label}
+                    </Text>
+                  )
+                })()}
               </React.Fragment>
             )
           })}
@@ -1494,16 +1652,17 @@ export function MafsGraphCanvas({
                       weight={2}
                     />
                   )}
-                  {poly.label && (
-                    <Text
-                      x={poly.points.reduce((acc, p) => acc + p[0], 0) / poly.points.length}
-                      y={poly.points.reduce((acc, p) => acc + p[1], 0) / poly.points.length}
-                      color="#0F172A"
-                      size={12}
-                    >
-                      {poly.label}
-                    </Text>
-                  )}
+                  {poly.label && (() => {
+                    const polyPos = placedLabels.polygonPositions[idx] || [
+                      poly.points.reduce((acc, p) => acc + p[0], 0) / poly.points.length,
+                      poly.points.reduce((acc, p) => acc + p[1], 0) / poly.points.length,
+                    ]
+                    return (
+                      <Text x={polyPos[0]} y={polyPos[1]} color="#0F172A" size={12}>
+                        {poly.label}
+                      </Text>
+                    )
+                  })()}
                 </React.Fragment>
               )
             }
@@ -1540,16 +1699,17 @@ export function MafsGraphCanvas({
                     weight={2.5}
                   />
                 )}
-                {poly.label && animT >= 0.8 && (
-                  <Text
-                    x={poly.points.reduce((acc, p) => acc + p[0], 0) / poly.points.length}
-                    y={poly.points.reduce((acc, p) => acc + p[1], 0) / poly.points.length}
-                    color="#0F172A"
-                    size={12}
-                  >
-                    {poly.label}
-                  </Text>
-                )}
+                {poly.label && animT >= 0.8 && (() => {
+                  const polyPos = placedLabels.polygonPositions[idx] || [
+                    poly.points.reduce((acc, p) => acc + p[0], 0) / poly.points.length,
+                    poly.points.reduce((acc, p) => acc + p[1], 0) / poly.points.length,
+                  ]
+                  return (
+                    <Text x={polyPos[0]} y={polyPos[1]} color="#0F172A" size={12}>
+                      {poly.label}
+                    </Text>
+                  )
+                })()}
               </React.Fragment>
             )
           })}
@@ -1583,16 +1743,14 @@ export function MafsGraphCanvas({
                     color={cColor}
                     svgCircleProps={{ r: 4, stroke: '#FFFFFF', strokeWidth: 1.5 }}
                   />
-                  {c.label && (
-                    <Text
-                      x={c.center[0]}
-                      y={c.center[1] + c.radius + yLabelOffset * 0.9}
-                      color="#0F172A"
-                      size={12}
-                    >
-                      {c.label}
-                    </Text>
-                  )}
+                  {c.label && (() => {
+                    const cPos = placedLabels.circlePositions[idx] || [c.center[0], c.center[1] + c.radius + yLabelOffset * 0.9]
+                    return (
+                      <Text x={cPos[0]} y={cPos[1]} color="#0F172A" size={12}>
+                        {c.label}
+                      </Text>
+                    )
+                  })()}
                 </React.Fragment>
               )
             }
@@ -1632,33 +1790,34 @@ export function MafsGraphCanvas({
                   color={cColor}
                   svgCircleProps={{ r: 4, stroke: '#FFFFFF', strokeWidth: 1.5 }}
                 />
-                {c.label && animT >= 0.75 && (
-                  <Text
-                    x={c.center[0]}
-                    y={c.center[1] + c.radius + yLabelOffset * 0.9}
-                    color="#0F172A"
-                    size={12}
-                  >
-                    {c.label}
-                  </Text>
-                )}
+                {c.label && animT >= 0.75 && (() => {
+                  const cPos = placedLabels.circlePositions[idx] || [c.center[0], c.center[1] + c.radius + yLabelOffset * 0.9]
+                  return (
+                    <Text x={cPos[0]} y={cPos[1]} color="#0F172A" size={12}>
+                      {c.label}
+                    </Text>
+                  )
+                })()}
               </React.Fragment>
             )
           })}
 
           {/* Custom Multiple Freeform Text Annotations in Cartesian Space */}
-          {animT >= 0.7 && parsedTexts.map((txt, idx) => (
-            <React.Fragment key={`custom-text-${idx}`}>
-              <Text
-                x={txt.x}
-                y={txt.y}
-                color={txt.color || '#0F172A'}
-                size={txt.size || 12}
-              >
-                {txt.text}
-              </Text>
-            </React.Fragment>
-          ))}
+          {animT >= 0.7 && parsedTexts.map((txt, idx) => {
+            const tPos = placedLabels.textPositions[idx] || [txt.x, txt.y]
+            return (
+              <React.Fragment key={`custom-text-${idx}`}>
+                <Text
+                  x={tPos[0]}
+                  y={tPos[1]}
+                  color={txt.color || '#0F172A'}
+                  size={txt.size || 12}
+                >
+                  {txt.text}
+                </Text>
+              </React.Fragment>
+            )
+          })}
         </Mafs>
         </>
         )}

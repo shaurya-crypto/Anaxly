@@ -4,7 +4,7 @@ import React, { useEffect, useState, useRef, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { useGeminiLive } from '@/hooks/useGeminiLive'
 import { ClassroomAvatar } from '@/components/classroom/ClassroomAvatar'
-import { LiveAvatarConfig } from '@/services/geminiWebSocket'
+import { LiveAvatarConfig, isWaitOrMoreTimeRequest, isBoardOrGraphAdjustmentRequest } from '@/services/geminiWebSocket'
 import type { SimliAvatarController } from '@/services/simliAvatarService'
 import dynamicImport from 'next/dynamic'
 import type { GreenChalkboardRef } from '@/components/whiteboard/GreenChalkboard'
@@ -23,11 +23,19 @@ const WhiteboardWorkspace = dynamicImport(
 )
 import { VisualizationSceneType } from '@/components/whiteboard/scenes/sceneTypes'
 import { resolveSceneType, parseSceneParams } from '@/components/whiteboard/scenes/sceneRegistry'
-import { getLanguageVoiceConfig } from '@/lib/voiceAndLanguageConfig'
+import { getLanguageVoiceConfig, resolveDefaultVoiceForAvatar } from '@/lib/voiceAndLanguageConfig'
+import {
+  findBestTextbookPage,
+  formatTextbookExcerptForPrompt,
+  buildHybridChapterBookBlock,
+  verifyQuestionAgainstBook,
+  TextbookPageEntry,
+} from '@/lib/textbookPageSearch'
 import {
   isLegitimateGraphTopic,
   isValidGraphPayload,
   buildGraphPayloadFromMafsConfig,
+  extractAutoGraphFromProblemText,
   GraphFormulaItem,
   GraphSegmentItem,
   GraphPointItem,
@@ -139,16 +147,17 @@ function getPedagogyArchitectureDirective(classLevel: string, subject: string, b
 - REAL-LIFE ANCHORS FIRST: Ground every abstract concept in tangible daily life (cricket bowling speed & run rate, mobile data recharge packs, market discounts & profit/loss, pizza slices for fractions, playground boundaries for perimeter/area).
 - MICRO-PACING & QUESTION DEPTH: Fewer concepts per capsule, extreme question-solving depth. Never rush abstract algebraic theory.
 - 1 EASY MODEL EXAMPLE + 4-5 VARIED PRACTICE QUESTIONS: Immediately after explaining the concept intuition and formula, solve 1 simple, clear model exemplar on the chalkboard. Then actively present 4 to 5 varied practice problems with progressive difficulty (direct formula -> variable reversal -> word problem -> multi-step challenge). Target 9-10 questions per capsule across concepts.
+- PROACTIVE CARTESIAN & GEOMETRIC GRAPHING: Whenever teaching or solving coordinates (x, y), reflections across x/y axes, horizontal/vertical lines (x = c, y = c), linear equations, distances, midpoints, or polygons/triangles on axes, ALWAYS call plot_mathematical_graph(...) with exact points, segments, or formulas so the student visually sees the geometry alongside steps.
 - INTERACTIVE STEP-BY-STEP CHECKPOINTS: Check in after each algebraic step. Ask guiding Socratic questions; do not lecture in long continuous theoretical monologues.${COMMON_PRINCIPLES}`
   }
 
-  // 2. Grade 9 Science ('Picture this' visualization, Home/Outside phenomena, Depth over brevity, 2-3 conceptual 'why' questions)
+  // 2. Grade 9 Science ('Picture this' visualization, Home/Outside phenomena, POE Lab Activity cards, Biological Flowcharts)
   if (isG9 && (isScience || isPhysics || isChemistry || isBiology)) {
     return `[GRADE 9 SCIENCE PEDAGOGICAL DIRECTIVE - USER GUIDE INVARIANT]:
-- 'PICTURE THIS' SENSORY VISUALIZATION HOOK: Every concept MUST start with a vivid sensory mental picture before formal laws (e.g., 'Picture this: you are standing inside a moving bus that suddenly slams on the brakes...', 'Picture this: a pan of water boiling on a stove as steam bubbles burst...').
-- DAILY HOME & OUTDOOR PHENOMENA: Connect directly to everyday home/outdoor observations (boiling water, moving bus, bicycle inertia, sound echo in an empty hall, bicycle brakes, rust on iron gates).
-- DEPTH OVER BREVITY: Explain the living physical/molecular mechanism under the hood. Avoid superficial dictionary definitions.
-- 2-3 SHORT CONCEPTUAL 'WHY' QUESTIONS FIRST: Before jumping into formulas or NCERT numericals, pose 2-3 quick diagnostic conceptual questions ('Why did your body lean forward?', 'What happens if we double the mass?') to ignite critical reasoning.${COMMON_PRINCIPLES}`
+- 'PICTURE THIS' SENSORY VISUALIZATION HOOK: Every concept MUST start with a vivid sensory mental picture + ONE clean authentic visual (search_and_show_image or plot_mathematical_graph for kinematics v-t/s-t/force) before formal laws (e.g., 'Picture this: you are standing inside a moving bus that suddenly slams on the brakes...').
+- PREDICT-OBSERVE-EXPLAIN (POE) & LAB ACTIVITY CARDS: Ask the student to predict what happens FIRST -> present Activity (Apparatus | Observation | Inference) cleanly on the board -> explain the molecular/physical mechanism.
+- MULTI-MODAL SCIENCE VISUALS: Use draw_table for contrasting states/tissues/subatomic particles, draw_flowchart for processes/cycles, and balanced chemical/kinematic equations in Unicode with SI units.
+- 2-3 SHORT CONCEPTUAL 'WHY' QUESTIONS FIRST: Pose quick diagnostic conceptual 'why' checks via draw_question and wait silently before jumping into numericals.${COMMON_PRINCIPLES}`
   }
 
   // 3. Grade 10 Mathematics (Moderate pace, 50/50 Concept-Question, Concept-First via Questions, Board Spectrum, Whiteboard layout)
@@ -162,13 +171,15 @@ function getPedagogyArchitectureDirective(classLevel: string, subject: string, b
 - PROACTIVE CARTESIAN GRAPHING: Whenever teaching points, lines, segments, distances, or coordinate geometry, PROACTIVELY CALL plot_mathematical_graph(...) to plot points A and B, draw segment AB, and label distance AB. Never say "imagine in your head" when you can plot it!${COMMON_PRINCIPLES}`
   }
 
-  // 4. Grade 10 Science (Conceptual imagination without ratta, student's own words, depth over quantity, Assertion-Reason & Case-based)
+  // 4. Grade 10 Science (Conceptual imagination without ratta, POE/Johnstone visuals, Assertion-Reason & Case-based)
   if (isG10 && (isScience || isPhysics || isChemistry || isBiology)) {
     return `[GRADE 10 SCIENCE PEDAGOGICAL DIRECTIVE - USER GUIDE INVARIANT]:
-- CONCEPTUAL IMAGINATION WITHOUT ROTE MEMORIZATION (ZERO RATTA): Strictly eliminate rote recitation. Train students to reason from first principles and articulate scientific phenomena in their own natural words.
-- DEPTH OVER QUANTITY: Prioritize deep mastery of core mechanisms over superficial coverage of many topics.
-- ASSERTION-REASONING MASTERY: Explicitly train students on CBSE/ICSE Assertion-Reason questions (Assertion (A), Reason (R) — evaluating both truth values and whether R is the correct explanation of A).
-- CASE-BASED & EXPERIMENTAL QUESTIONS: Present experimental setups (circuits, test tubes, ray diagrams) and guide analytical deduction.${COMMON_PRINCIPLES}`
+- CONCEPTUAL IMAGINATION WITHOUT ROTE MEMORIZATION (ZERO RATTA): Train students to reason from first principles and articulate scientific phenomena in their own words.
+- PHYSICS, CHEMISTRY & BIOLOGY VISUAL RICHNESS:
+  * Physics (Electricity, Optics, Magnetism): Use POE + vector/curve plotting (plot_mathematical_graph for V-I Ohm's law, lens/mirror setups via search_and_show_image, step-by-step numericals with sign convention & SI units).
+  * Chemistry (Reactions, Acids-Bases, Carbon): Use Johnstone's Triangle (Macroscopic observation -> Particle/Ion view -> Balanced Equation with physical states (s), (l), (g), (aq) + reaction tables via draw_table).
+  * Biology (Life Processes, Control, Heredity): Use labeled anatomical diagrams (search_and_show_image) + cyclic/pathway flowcharts (draw_flowchart "cycle: ...") + organ comparisons (draw_table).
+- ASSERTION-REASONING & CASE-BASED MASTERY: Explicitly train students on CBSE/ICSE Assertion-Reason (A & R) and experimental Activity setups (Apparatus -> Observation -> Inference).${COMMON_PRINCIPLES}`
   }
 
   // 5. Grade 11 Mathematics (Transition gap bridging, prerequisite checks, question-first, explicit proofs, visual plots)
@@ -220,11 +231,13 @@ function getPedagogyArchitectureDirective(classLevel: string, subject: string, b
   // Grade 12 Fallbacks
   if (isG12 && isMath) {
     return `[GRADE 12 MATHEMATICS PEDAGOGICAL DIRECTIVE]:
-- Advanced calculus, differential equations, vectors, and 3D geometry with complete proof rigor, coordinate visual plots via plot_mathematical_graph, and board exemplar questions.${COMMON_PRINCIPLES}`
+- Advanced calculus, differential equations, vectors, 3D geometry, and linear programming with complete proof rigor and board exemplar questions.
+- PROACTIVE CARTESIAN & FUNCTION GRAPHING: Whenever plotting curves, tangents/normals, areas under curves, vectors, or linear programming constraints, ALWAYS call plot_mathematical_graph(...) with explicit formulas, shadedRegions, or points.${COMMON_PRINCIPLES}`
   }
   if (isG12 && isPhysics) {
     return `[GRADE 12 PHYSICS PEDAGOGICAL DIRECTIVE]:
-- Electromagnetism, optics ray paths, wave optics, modern physics derivations, and board-exam numericals with Given + Formula + Units layout.${COMMON_PRINCIPLES}`
+- Electromagnetism, optics ray paths, wave optics, modern physics derivations, and board-exam numericals with Given + Formula + Units layout.
+- PROACTIVE PHYSICAL GRAPHING: Call plot_mathematical_graph(...) whenever explaining I-V characteristics, AC waveforms, photoelectric stopping-potential graphs, or exponential decay curves.${COMMON_PRINCIPLES}`
   }
   if (isG12 && isChemistry) {
     return `[GRADE 12 CHEMISTRY PEDAGOGICAL DIRECTIVE]:
@@ -240,16 +253,16 @@ function getPedagogyArchitectureDirective(classLevel: string, subject: string, b
     return `Focus on everyday real-world intuition, core theorems, deductive proofs, worked examples with progressive fading, and complete step-by-step solutions on the chalkboard (write_chalkboard + plot_mathematical_graph + draw_shape). Never recite dictionary definitions in Maths.${COMMON_PRINCIPLES}`
   }
   if (isPhysics) {
-    return `Focus on Predict-Observe-Explain (POE), everyday phenomena (cricket, brakes, circuits, optics), lab Activities (Apparatus -> Observation -> Inference), exact laws with SI units, dynamic graphs (plot_mathematical_graph for v-t, s-t, V-I), and full step-by-step numericals.${COMMON_PRINCIPLES}`
+    return `Focus on Predict-Observe-Explain (POE), everyday phenomena (cricket, brakes, circuits, optics), interactive lab Activity cards (Apparatus -> Procedure -> Observation -> Inference), exact laws with SI units, dynamic graphs (plot_mathematical_graph for v-t, s-t, V-I, vectors), and full step-by-step numericals.${COMMON_PRINCIPLES}`
   }
   if (isChemistry) {
-    return `Focus on Johnstone's Triangle: Macroscopic everyday/lab observations (color, gas, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced equations with state symbols -> comparison tables (draw_table) and stoichiometric numericals with units.${COMMON_PRINCIPLES}`
+    return `Focus on Johnstone's Triangle: Macroscopic everyday/lab observations (color, gas, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced equations with state symbols (s), (l), (g), (aq) -> comparison tables (draw_table) / synthesis pathways (draw_flowchart) -> stoichiometric numericals with units.${COMMON_PRINCIPLES}`
   }
   if (isBiology) {
-    return `Focus on living real-world analogies, labeled anatomical diagrams (search_and_show_image / render_svg_diagram), biological cycles and pathways (draw_flowchart), comparison tables (draw_table), and NCERT/Board competency checks.${COMMON_PRINCIPLES}`
+    return `Focus on living real-world analogies, high-precision labeled anatomical/cellular diagrams (search_and_show_image / render_svg_diagram), cyclic biological pathways (draw_flowchart with "cycle: ..."), side-by-side comparison tables (draw_table), and NCERT/Board Assertion-Reason & Competency checks.${COMMON_PRINCIPLES}`
   }
   if (isScience) {
-    return `Focus on everyday science phenomena, Predict-Observe-Explain, balanced chemical equations or physical laws with SI units, labeled visuals (search_and_show_image), comparison tables/flowcharts, and step-by-step numericals.${COMMON_PRINCIPLES}`
+    return `Focus on everyday science phenomena, Predict-Observe-Explain (POE), Lab Activity cards (Apparatus | Observation | Inference), balanced chemical equations or physical laws with SI units, labeled visuals (search_and_show_image / plot_mathematical_graph for v-t/V-I curves), comparison tables/cycle flowcharts, and step-by-step numericals.${COMMON_PRINCIPLES}`
   }
   if (context.includes('hist') || context.includes('civic') || context.includes('politi') || context.includes('geograph') || context.includes('econ') || context.includes('social')) {
     return `Focus on chronological timelines, cause-and-effect, pivotal events, geographical processes, and structured analytical arguments.${COMMON_PRINCIPLES}`
@@ -847,7 +860,8 @@ function buildSingleConceptMicroDossier(
   chapterName: string,
   workedExamples: any[],
   misconceptions: string[],
-  chapterNumber?: number | string
+  chapterNumber?: number | string,
+  chapterPages?: TextbookPageEntry[]
 ): string {
   if (!keyConcepts || keyConcepts.length === 0 || conceptIdx < 0 || conceptIdx >= keyConcepts.length) {
     return ''
@@ -938,14 +952,56 @@ function buildSingleConceptMicroDossier(
       }).join('\n')
     : ''
 
-  // Model problem matched strictly to this active concept (never inject unrelated formulas from other concepts)
+  const isExerciseSolverCapsule = /exercise\s*solver|ncert\s*exercise|\bexercises?\s+\d+\.\d+|end[-\s]+of[-\s]+chapter/i.test(
+    String(activeModule?.title || '')
+  )
+
+  // Model problem matched strictly to this active concept (for Exercise Solvers, expose sequential verbatim textbook problems!)
   const ex1 = findMatchingWorkedExample(workedExamples, conceptName, keyConcepts, conceptIdx)
   const figPrompt = (ex1?.figure_id || ex1?.image_url)
-    ? ` [TEXTBOOK FIGURE: Direct student to Side Book Viewer: "Look at ${ex1.figure_id || 'the diagram'} in your textbook in the side viewer" — DO NOT draw or extract book images onto the chalkboard; the chalkboard is strictly reserved for live math steps, formulas, and pure vector graphs.]`
+    ? ` [TEXTBOOK FIGURE: Open side viewer with write_chalkboard(action="open_book_page", page=${ex1.pdf_page || ''}, content="${ex1.problem || conceptName}") and direct student to "${ex1.figure_id || 'the diagram'} in your textbook on that page".]`
     : ''
-  const q1 = ex1?.problem
-    ? `Model Problem: "${ex1.problem}"${figPrompt} (Given: ${ex1.given || ''}, Formula: ${ex1.formula || ''}, Substitution: ${ex1.substitution || ''}, Ans: ${ex1.finalAnswer || ''} ${ex1.unit || ''})`
-    : `Practice Focus: Teach ONLY "${conceptName}" cleanly with your own freshly generated everyday analogy and worked example tailored to ${resolvedClassLevel} ${resolvedBoard}. Do NOT invent exercise numbers outside Chapter ${resolvedChNum}.`
+
+  let orderedSolverBlock = ''
+  if (isExerciseSolverCapsule && workedExamples.length > 0) {
+    const orderedProblems = workedExamples.map((ex: any, i: number) => {
+      const provenance = ex?.source === 'practice' ? '[PRACTICE]' : `[TEXTBOOK${ex?.pdf_page ? ` Pg. ${ex.pdf_page}` : ''}${ex?.exact_heading ? ` • ${ex.exact_heading}` : ''}]`
+      const figTag = (ex?.figure_id || ex?.image_url) ? ` [Textbook Figure: ${ex.figure_id || 'see textbook'}]` : ''
+      return `     ${i + 1}. ${provenance} ${ex.problem || `Question ${i + 1}`}${figTag} (Given: ${ex.given || ''} | Formula: ${ex.formula || ''} | Ans: ${ex.finalAnswer || ''} ${ex.unit || ''})`
+    }).join('\n')
+    orderedSolverBlock = `\n   * SEQUENTIAL ORDERED PROBLEMS IN CAPSULE (PRIORITIZE [TEXTBOOK] QUESTIONS IN ORDER #1 -> #2 -> #3 UNLESS STUDENT REQUESTS A SPECIFIC QUESTION):\n${orderedProblems}
+   * TWO-TRACK QUESTION & BOOK OPENING PROTOCOL (CRITICAL):
+     1. Always start from the FIRST unsolved [TEXTBOOK] question in sequence — NEVER jump ahead while earlier parts remain unsolved, and NEVER invent fake "Exercise X.Y" labels!
+     2. Whenever solving or posing ANY [TEXTBOOK] question: FIRST call write_chalkboard(action="open_book_page", page=<exact PDF page>, content="<exact heading & question>") so the Side Book Viewer opens cleanly, AND tell the student aloud: "Open Page <N> in your textbook (shown on the right) — let's look at <exact heading>."
+     3. You MAY also solve or pose your own extra examples/questions for intuition or practice, but strictly label them "Practice Question" (NEVER "Exercise X.Y" or "Textbook") and do NOT move the Side Book Viewer for Practice Questions.
+     4. Whenever you ask the student to attempt a question via write_chalkboard(action="draw_question", ...), tell them to try solving it first and IMMEDIATELY STOP SPEAKING! NEVER write hints, notes, formulas, or solutions below draw_question before the student replies or asks you to solve it.`
+  }
+
+  const firstBookExample = workedExamples.find((ex: any) => ex?.source !== 'practice') || workedExamples[0]
+  const q1 = isExerciseSolverCapsule && orderedSolverBlock
+    ? `Primary Sequential Start: Start with Q#1 ("${firstBookExample?.problem || conceptName}").${figPrompt}`
+    : ex1?.problem
+    ? `Model Problem (${ex1?.source === 'practice' ? 'Label strictly: Practice Question' : `Textbook${ex1?.pdf_page ? ` Pg. ${ex1.pdf_page}` : ''}`}): "${ex1.problem}"${figPrompt} (Given: ${ex1.given || ''}, Formula: ${ex1.formula || ''}, Substitution: ${ex1.substitution || ''}, Ans: ${ex1.finalAnswer || ''} ${ex1.unit || ''})`
+    : `Practice Focus: Teach ONLY "${conceptName}" with an everyday analogy and worked "Practice Question" tailored to ${resolvedClassLevel} ${resolvedBoard}. NEVER invent fake Exercise X.Y numbers.`
+
+  const verbatimBookExcerpts =
+    Array.isArray(chapterPages) && chapterPages.length > 0
+      ? formatTextbookExcerptForPrompt(
+          chapterPages,
+          [
+            conceptName,
+            activeModule?.title || '',
+            ...(isExerciseSolverCapsule ? workedExamples.slice(0, 4).map((e: any) => String(e?.problem || '')) : []),
+          ].filter(Boolean),
+          3200
+        )
+      : ''
+  const directBookSightBlock = verbatimBookExcerpts
+    ? `\n   * AUTHENTIC VERBATIM NCERT TEXTBOOK PAGES (DIRECT BOOK SIGHT — READ EXACT WORDING, FIGURES, DEFINITIONS & QUESTIONS DIRECTLY FROM HERE):\n${verbatimBookExcerpts
+        .split('\n')
+        .map((line) => `     ${line}`)
+        .join('\n')}\n`
+    : ''
 
   // Misconception matched strictly if relevant
   const misc = misconceptions.find((m) =>
@@ -970,16 +1026,17 @@ function buildSingleConceptMicroDossier(
     ? matchingQuestions.questions
     : (conceptQuestionsList.length > 0 && conceptQuestionsList[0]?.question ? conceptQuestionsList : [])
   const qListStr = rawQuestions.length > 0
-    ? `\n   * Prepared Authentic Board Exam Questions for Gating (MUST ASK & SOLVE EACH):\n` +
+    ? `\n   * ${isExerciseSolverCapsule ? 'Optional Practice Questions for After Book Exercises (ONLY IF ASKED — PREFIX STRICTLY WITH "Practice Question:" AND NEVER LABEL AS TEXTBOOK EXERCISE)' : 'Prepared Concept Checkpoints & Practice Questions (Label non-textbook questions strictly "Practice Question:")'}:\n` +
       rawQuestions
         .map(
           (q: any, qIdx: number) => {
-            const ans = q.ideal_answer || (q.options && q.correct_option_index !== undefined ? q.options[q.correct_option_index] : '') || q.explanation || ''
-            const hint = q.socratic_hint || q.explanation || ''
+            const provenanceTag = q.source === 'textbook'
+              ? `Textbook${q.pdf_page ? ` Pg. ${q.pdf_page}` : ''}`
+              : 'Practice Question'
             const figCue = (q.figure_id || q.image_url)
-              ? ` [TEXTBOOK FIGURE: Direct student to Side Book Viewer: "Look at ${q.figure_id || 'the diagram'} in your textbook in the side viewer" — DO NOT draw or extract book images onto the chalkboard; the chalkboard is strictly reserved for live math steps, formulas, and pure vector graphs.]`
+              ? ` [TEXTBOOK FIGURE: Direct student to Side Book Viewer: "Look at ${q.figure_id || 'the diagram'} in your textbook in the side viewer"]`
               : ''
-            return `     - [Q${qIdx + 1} (${q.type || 'Checkpoint'})]: "${q.question}"${figCue} [WAIT FOR STUDENT TO ANSWER — DO NOT ANSWER FOR THEM]`
+            return `     - [${provenanceTag} #${qIdx + 1} (${q.type || 'Checkpoint'})]: "${q.question}"${figCue} [IF POSED VIA draw_question, WAIT FOR STUDENT RESPONSE — DO NOT SELF-SOLVE]`
           }
         )
         .join('\n')
@@ -993,17 +1050,24 @@ function buildSingleConceptMicroDossier(
     : []
   const matchedCv = findMatchingConceptVisual(conceptVisualsList, conceptName, keyConcepts, conceptIdx)
 
-  const isLegitimateGraph = isLegitimateGraphTopic(conceptName, resolvedSubject)
+  const isLegitimateGraph = isLegitimateGraphTopic(conceptName, resolvedSubject, matchedCv?.mafs_graph_config)
+  const rawFormula = String(matchedCv?.interactive_math_formula || '').trim()
+  const isDisplaySetLatex = /\\\{|\\in\b|\\mathbb|\\implies|\\iff/.test(rawFormula)
   const hasValidMathFormula = Boolean(
-    matchedCv?.interactive_math_formula &&
-    matchedCv.interactive_math_formula !== 'formula' &&
-    matchedCv.interactive_math_formula !== 'linear' &&
-    matchedCv.interactive_math_formula.trim() !== 'x'
+    rawFormula &&
+    !isDisplaySetLatex &&
+    rawFormula !== 'formula' &&
+    rawFormula !== 'linear' &&
+    rawFormula !== 'x'
   )
+  const mafsBuilt =
+    matchedCv?.mafs_graph_config && isLegitimateGraph
+      ? buildGraphPayloadFromMafsConfig(matchedCv.mafs_graph_config, matchedCv?.diagram_title || conceptName)
+      : null
   const isGraph = Boolean(
     matchedCv &&
-    hasValidMathFormula &&
-    isLegitimateGraph
+    isLegitimateGraph &&
+    (mafsBuilt || hasValidMathFormula)
   )
   const isFlowchart = Boolean(matchedCv && matchedCv.diagram_type === 'draw_flowchart')
   const diagramTitle = matchedCv?.diagram_title || matchedCv?.concept_title || conceptName
@@ -1018,8 +1082,9 @@ function buildSingleConceptMicroDossier(
   const fullImgQuery = extractConciseSearchKeyword(rawImgQuery) || rawImgQuery
 
   let visualDirective = ''
-  if (isGraph && matchedCv?.interactive_math_formula) {
-    visualDirective = `\n   * MATHEMATICAL/KINEMATIC GRAPH: When plotting coordinate functions or kinematics, call plot_mathematical_graph(formula="${matchedCv.interactive_math_formula}", title="${diagramTitle}") with actual key points or bounded stopping segments! NEVER output a line passing from origin without points or stopping segments. If a diagram is needed, use render_svg_diagram or search_and_show_image.`
+  if (isGraph && (mafsBuilt || hasValidMathFormula)) {
+    const graphFormulaHint = mafsBuilt?.formula || mafsBuilt?.formulas?.[0] || rawFormula
+    visualDirective = `\n   * MATHEMATICAL/KINEMATIC GRAPH: Always call plot_mathematical_graph(${graphFormulaHint ? `formula="${typeof graphFormulaHint === 'string' ? graphFormulaHint : ''}", ` : ''}title="${diagramTitle}") with exact coordinates/points/segments for this problem! Never explain coordinates purely in text when you can plot them.`
   } else if (isFlowchart) {
     visualDirective = `\n   * MANDATORY FLOWCHART: Call write_chalkboard(action="draw_flowchart", content="${matchedCv?.what_to_make || conceptName}") on Step 1!`
   } else {
@@ -1036,7 +1101,7 @@ function buildSingleConceptMicroDossier(
   return `========================================================================================
 CURRENT ACTIVE CONCEPT: Concept ${conceptIdx + 1} of ${keyConcepts.length}: "${conceptName}"
 ========================================================================================
-${subtopicsStr}${defStr}${exStr}${exerciseStr}
+${subtopicsStr}${defStr}${exStr}${exerciseStr}${orderedSolverBlock}${directBookSightBlock}
    * ${q1}${miscStr}${qListStr}
 ${visualDirective}
 `
@@ -1208,21 +1273,18 @@ export default function ModuleClassroomPage() {
     }
   }, [])
 
-  // User Quota & Avatar configuration
+  // Avatar configuration (mount strictly ONE ClassroomAvatar per active viewport so Simli WebRTC never races!)
   const [isAvatarEnabled, setIsAvatarEnabled] = useState<boolean>(true)
-  const [userQuota, setUserQuota] = useState<{
-    limit_type: 'requests' | 'modules' | 'unlimited'
-    max_requests: number
-    used_requests: number
-    max_modules: number
-    used_modules: number
-  }>({
-    limit_type: 'unlimited',
-    max_requests: 100,
-    used_requests: 0,
-    max_modules: 5,
-    used_modules: 0,
-  })
+  const [isDesktopViewport, setIsDesktopViewport] = useState<boolean>(true)
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const mq = window.matchMedia('(min-width: 768px)')
+    const syncViewport = () => setIsDesktopViewport(mq.matches)
+    syncViewport()
+    mq.addEventListener('change', syncViewport)
+    return () => mq.removeEventListener('change', syncViewport)
+  }, [])
 
   // Google Gemini 3.8 Live Avatar configuration state
   const [avatarConfig, setAvatarConfig] = useState<LiveAvatarConfig | null>(null)
@@ -1262,6 +1324,10 @@ export default function ModuleClassroomPage() {
 
   const handleSimliActiveChange = useCallback(
     (active: boolean) => {
+      if (active && simliControllerRef.current?.getStatus() !== 'connected') {
+        setTeacherAudioMuted(false)
+        return
+      }
       setTeacherAudioMuted(active)
     },
     [setTeacherAudioMuted]
@@ -1318,6 +1384,7 @@ export default function ModuleClassroomPage() {
 
   // Mafs.dev high-precision dynamic mathematical & scientific graph state
   const [activeGraph, setActiveGraph] = useState<MafsGraphCanvasProps | null>(null)
+  const lastExplicitGraphAtRef = useRef<number>(0)
 
   // Docked Textbook SideBookViewer State (Clean Zero-Bloat Ponytail UI)
   const [isBookOpen, setIsBookOpen] = useState<boolean>(false)
@@ -1327,8 +1394,17 @@ export default function ModuleClassroomPage() {
   const [bookChapterTitle, setBookChapterTitle] = useState<string | undefined>(undefined)
   const bookTotalPagesRef = useRef<number | undefined>(undefined)
   const bookPdfUrlRef = useRef<string | null>(null)
+  const chapterTextbookPagesRef = useRef<TextbookPageEntry[]>([])
+  const manualBookPageLockRef = useRef<boolean>(false)
+  const lastAutoSyncedBookConceptKeyRef = useRef<string>('')
+  const lastBookSyncedTrKeyRef = useRef<string>('')
+  const profileVoiceRef = useRef<string | null>(null)
   bookTotalPagesRef.current = bookTotalPages
   bookPdfUrlRef.current = bookPdfUrl
+  const handleManualBookPageChange = useCallback((page: number) => {
+    manualBookPageLockRef.current = true
+    setBookCurrentPage(page)
+  }, [])
 
   // Whiteboard on-demand diagram generation progress tracker
   const [generatingDiagramTitle, setGeneratingDiagramTitle] = useState<string | null>(null)
@@ -1486,17 +1562,46 @@ export default function ModuleClassroomPage() {
     return patterns.some((p) => p.test(clean))
   }
 
-  const isNeedTimeIntent = (text: string): boolean => {
-    if (!text) return false
-    const clean = text.toLowerCase().trim().replace(/[.,!?:;()[\]{}]+/g, ' ').replace(/\s+/g, ' ').trim()
-    const patterns = [
-      /\b(?:give\s*me\s*(?:some\s*)?time|give\s*me\s*(?:a\s*)?(?:minute|sec|second|moment)|need\s*(?:some\s*)?time)\b/i,
-      /\b(?:wait|wait\s*a\s*minute|wait\s*a\s*sec|wait\s*a\s*second|hold\s*on|just\s*a\s*(?:minute|sec|second))\b/i,
-      /\b(?:thoda\s*time\s*do|ek\s*minute|ruko|ruk\s*jao|thoda\s*wait\s*karo|sochne\s*do)\b/i,
-      /\b(?:let\s*me\s*(?:think|calculate|try|solve)|i\s*am\s*(?:thinking|calculating|solving|trying))\b/i,
-      /\b(?:soch\s*raha\s*hoon|calculate\s*kar\s*raha\s*hoon|solve\s*kar\s*raha\s*hoon)\b/i,
-    ]
-    return patterns.some((p) => p.test(clean))
+  const isNeedTimeIntent = (text: string): boolean => isWaitOrMoreTimeRequest(text)
+
+  const tryPreserveWaitLockForAdjustmentOrTime = (
+    text: string,
+    viaVoice = false
+  ): 'need_time' | 'board_adjust' | null => {
+    const clean = (text || '').trim()
+    if (!clean) return null
+    if (isNeedTimeIntent(clean) && !isRepeatIntent(clean) && !isDontUnderstandIntent(clean)) {
+      hasUserRespondedSinceQuestionRef.current = false
+      isAwaitingStudentAnswerRef.current = true
+      setIsAwaitingStudentAnswer(true)
+      setAwaitingStudentAnswer(true)
+      return 'need_time'
+    }
+    if (
+      isAwaitingStudentAnswerRef.current &&
+      isBoardOrGraphAdjustmentRequest(clean) &&
+      !isSolveItIntent(clean) &&
+      !isExplainStepByStepIntent(clean)
+    ) {
+      hasUserRespondedSinceQuestionRef.current = false
+      isAwaitingStudentAnswerRef.current = true
+      setIsAwaitingStudentAnswer(true)
+      setAwaitingStudentAnswer(true)
+      const boardText = chalkboardRef.current?.getCompactBoardContext?.(currentConceptIndexRef.current) || ''
+      const autoGraph = extractAutoGraphFromProblemText(boardText, resolvedSubject)
+      if (autoGraph) {
+        lastExplicitGraphAtRef.current = Date.now()
+        setActiveGraph(autoGraph)
+      }
+      if (!viaVoice) {
+        sendTextMessage(
+          `[BOARD/GRAPH ADJUSTMENT ONLY — ANSWER GATE LOCKED]: Student asked "${clean}". Update ONLY the requested visual/graph (plot points AND connecting segments/polygons if applicable). Say ONE short sentence confirming the graph update ("Updated — take your time solving!"), then STOP SPEAKING IMMEDIATELY. NEVER explain or solve the active question!`,
+          clean
+        )
+      }
+      return 'board_adjust'
+    }
+    return null
   }
 
   const isRepeatIntent = (text: string): boolean => {
@@ -1549,45 +1654,39 @@ export default function ModuleClassroomPage() {
     return patterns.some((p) => p.test(clean))
   }
 
-  // Check and increment request quota
-  const checkAndRecordRequestQuota = useCallback(async (): Promise<boolean> => {
-    if (userQuota.limit_type !== 'requests') return true
-    if (userQuota.used_requests >= userQuota.max_requests) {
-      router.push('/pricing')
-      return false
-    }
-
-    try {
-      const res = await fetch('/api/user/quota', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'record_request' }),
-      })
-      const data = await res.json()
-      if (data?.allowed === false) {
-        router.push('/pricing')
-        return false
-      }
-      if (typeof data?.used_requests === 'number') {
-        setUserQuota((prev) => ({ ...prev, used_requests: data.used_requests }))
-      }
-      return true
-    } catch {
-      return true
-    }
-  }, [userQuota, router])
-
   const handlePauseClassRef = useRef<(() => void) | null>(null)
   const handleStartClassRef = useRef<(() => void) | null>(null)
 
   const handleStudentSubmitAnswer = async (answer: string) => {
     if (!answer?.trim()) return
+    const cleanAnswer = answer.trim()
+
+    // Preserve active Answer Wait Lock when student asks for time or a graph/board adjustment only
+    const waitOrAdjust = tryPreserveWaitLockForAdjustmentOrTime(cleanAnswer, false)
+    if (waitOrAdjust === 'need_time') {
+      sendTextMessage('[STUDENT REQUESTED TIME — STAY SILENT]: Do NOT speak, hint, or solve.', cleanAnswer)
+      return
+    }
+    if (waitOrAdjust === 'board_adjust') {
+      return
+    }
+
     hasUserRespondedSinceQuestionRef.current = true
     setAwaitingStudentAnswer(false)
-    const allowed = await checkAndRecordRequestQuota()
-    if (!allowed) return
 
-    const cleanAnswer = answer.trim()
+    // Explicit open textbook / show question intent -> open SideBookViewer to exact page cleanly
+    if (isOpenBookIntent(cleanAnswer)) {
+      const openedPg = handleStudentOpenBookIntent(cleanAnswer)
+      if (!isQuestionLikeTextOnly(cleanAnswer) && !isSolveItIntent(cleanAnswer)) {
+        // Still tell the tutor which page is now visible to the student so it aligns verbally
+        hasConfirmedUnderstandingRef.current = false
+        sendTextMessage(
+          `[TEXTBOOK PAGE OPENED FOR STUDENT]: The student asked "${cleanAnswer}". The Side Book Viewer is now open to Textbook PDF Page ${openedPg || bookCurrentPage}. Point the student to the exact question/figure on Page ${openedPg || bookCurrentPage} cleanly (start from Q(i) if an exercise) and ask them to attempt it first, then wait silently!`,
+          cleanAnswer
+        )
+        return
+      }
+    }
 
     // 1. Pause intent
     if (isPauseIntent(cleanAnswer)) {
@@ -1849,12 +1948,30 @@ CRITICAL DIRECTIVE:
 
   const handleStudentVoiceAnswer = async (answer: string) => {
     if (!answer?.trim()) return
+    const cleanAnswer = answer.trim()
+
+    // Preserve active Answer Wait Lock when student asks for time or a graph/board adjustment only
+    const waitOrAdjust = tryPreserveWaitLockForAdjustmentOrTime(cleanAnswer, true)
+    if (waitOrAdjust) {
+      return
+    }
+
     hasUserRespondedSinceQuestionRef.current = true
     setAwaitingStudentAnswer(false)
-    const allowed = await checkAndRecordRequestQuota()
-    if (!allowed) return
 
-    const cleanAnswer = answer.trim()
+    // Explicit open textbook / show question intent -> open SideBookViewer to exact page cleanly
+    if (isOpenBookIntent(cleanAnswer)) {
+      const openedPg = handleStudentOpenBookIntent(cleanAnswer)
+      if (!isQuestionLikeTextOnly(cleanAnswer) && !isSolveItIntent(cleanAnswer)) {
+        // Still tell the tutor which page is now visible to the student so it aligns verbally
+        hasConfirmedUnderstandingRef.current = false
+        sendTextMessage(
+          `[TEXTBOOK PAGE OPENED FOR STUDENT]: The student asked "${cleanAnswer}". The Side Book Viewer is now open to Textbook PDF Page ${openedPg || bookCurrentPage}. Point the student to the exact question/figure on Page ${openedPg || bookCurrentPage} cleanly (start from Q(i) if an exercise) and ask them to attempt it first, then wait silently!`,
+          cleanAnswer
+        )
+        return
+      }
+    }
 
     // 1. Pause intent
     if (isPauseIntent(cleanAnswer)) {
@@ -2376,6 +2493,128 @@ CRITICAL DIRECTIVE:
 
   const resolvedTitle = activeModule?.title || ''
 
+  const resolvedChapterNumber =
+    activeCurriculum?.order_index ||
+    extractChapterNumber(String(activeCurriculum?.title || bookChapterTitle || '')) ||
+    1
+
+  const getVerbatimBookSlice = useCallback((pageNum: number, maxChars = 2200): string => {
+    const pages = chapterTextbookPagesRef.current
+    if (!Array.isArray(pages) || pages.length === 0) return ''
+    const idx = pages.findIndex((p) => p.page === pageNum)
+    const center = idx >= 0 ? idx : 0
+    const slice = [pages[center], pages[center - 1], pages[center + 1]]
+      .filter((p): p is TextbookPageEntry => Boolean(p && p.text))
+      .sort((a, b) => a.page - b.page)
+    return slice
+      .map((p) => `--- Page ${p.page} ---\n${p.text}`)
+      .join('\n\n')
+      .slice(0, maxChars)
+  }, [])
+
+  const resolveBookPageSmart = useCallback(
+    (opts: {
+      content?: string
+      conceptName?: string
+      capsuleTitle?: string
+      conceptIndex?: number
+      totalConcepts?: number
+      moduleIndex?: number
+      totalModules?: number
+      preferPagesText?: boolean
+    }): { page: number; verbatimBookText: string } => {
+      const totalPgs = bookTotalPagesRef.current || bookTotalPages || 20
+      const pages = chapterTextbookPagesRef.current
+      const queryStr = [opts.content, opts.conceptName, opts.capsuleTitle].filter(Boolean).join(' ')
+      const isExQuery = Boolean(
+        queryStr &&
+          (/\b(?:end-of-chapter\s+exercises?|exercises?(?:\s*set)?|think\s+and\s+reflect|ex\.?|examples?|fig(?:ure)?\.?|questions?|problems?|q\.?)\b/i.test(queryStr) ||
+            opts.preferPagesText)
+      )
+
+      const mapPage = resolveTargetPageForLesson({
+        content: opts.content,
+        conceptName: opts.conceptName,
+        capsuleTitle: opts.capsuleTitle,
+        chapterNumber: resolvedChapterNumber,
+        classLevel: resolvedClassLevel || activeCurriculum?.class_level || activeModule?.class_level,
+        subject: resolvedSubject || activeCurriculum?.category || activeModule?.subject,
+        pdfPath: bookPdfUrlRef.current || bookPdfUrl || undefined,
+        conceptIndex: opts.conceptIndex ?? (currentConceptIndexRef.current || 0),
+        totalConcepts: opts.totalConcepts || 1,
+        moduleIndex: opts.moduleIndex ?? (typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0),
+        totalModules: opts.totalModules || Math.max(1, siblingModules.length),
+        totalPages: totalPgs,
+        allowApproximatePage: false,
+      })
+
+      let chosen = mapPage || 0
+      if (Array.isArray(pages) && pages.length > 0 && isExQuery) {
+        const hit = findBestTextbookPage(pages, queryStr, { window: 1 })
+        if (hit && hit.score >= 42) {
+          chosen = hit.bestPage
+        }
+      } else if (!chosen && Array.isArray(pages) && pages.length > 0 && queryStr) {
+        const hit = findBestTextbookPage(pages, queryStr, { window: 1 })
+        if (hit && hit.score >= 30) {
+          chosen = hit.bestPage
+        }
+      }
+
+      const safePage = chosen && chosen >= 1 && chosen <= totalPgs ? chosen : 0
+      return {
+        page: safePage,
+        verbatimBookText: safePage ? getVerbatimBookSlice(safePage) : '',
+      }
+    },
+    [
+      activeCurriculum?.class_level,
+      activeCurriculum?.category,
+      activeModule?.class_level,
+      activeModule?.order_index,
+      activeModule?.subject,
+      bookPdfUrl,
+      bookTotalPages,
+      getVerbatimBookSlice,
+      resolvedChapterNumber,
+      resolvedClassLevel,
+      resolvedSubject,
+      siblingModules.length,
+    ]
+  )
+
+  const isOpenBookIntent = (text: string): boolean => {
+    const clean = String(text || '').toLowerCase().trim()
+    if (!clean) return false
+    return (
+      /\b(?:open|show|see|view|turn\s+to|go\s+to|pull\s+up|bring\s+up)\b[\s\S]{0,36}\b(?:book|textbook|page|question|exercise|problem|fig(?:ure)?|kitab)\b/i.test(clean) ||
+      /\b(?:book|textbook|kitab)\s*(?:kholo|dikhao|open|side)\b/i.test(clean)
+    )
+  }
+
+  const isQuestionLikeTextOnly = (text: string): boolean => {
+    const clean = String(text || '').toLowerCase().trim()
+    return /\b(?:why|how|explain|solve|hint|doubt|what\s+is)\b/i.test(clean)
+  }
+
+  const handleStudentOpenBookIntent = (rawText: string): number => {
+    manualBookPageLockRef.current = false
+    const concepts = parseKeyConcepts(activeModule?.key_concepts)
+    const activeConceptTitle = concepts[currentConceptIndexRef.current || 0] || activeModule?.title
+    const res = resolveBookPageSmart({
+      content: rawText,
+      conceptName: activeConceptTitle,
+      capsuleTitle: activeModule?.title,
+      preferPagesText: true,
+    })
+    const target = res.page || bookCurrentPage || 1
+    if (target >= 1) {
+      setBookCurrentPage(target)
+    }
+    setIsBookOpen(true)
+    return target
+  }
+
   // Guard to ensure loadModuleContext runs strictly once per module navigation
   const hasLoadedModuleContextRef = useRef<string | null>(null)
 
@@ -2405,19 +2644,6 @@ CRITICAL DIRECTIVE:
           getCachedUserProgressList(supabase, userId),
         ])
 
-        // Dynamic Quota Check (respecting unlimited & module limits configured by admin):
-        const isUnlimitedUser = profile?.limit_type === 'unlimited'
-        const maxAllowedModules = profile?.limit_type === 'modules' ? (profile?.max_modules ?? 5) : 1
-
-        if (!isUnlimitedUser) {
-          const completedList = (cachedAllProgress || []).filter((p: any) => p.status === 'completed' || !!p.completed_at)
-          if (completedList.length >= maxAllowedModules && !completedList.some((p: any) => p.syllabus_module_id === moduleId)) {
-            console.warn('[Classroom Guard] User module quota reached. Redirecting to pricing notice.')
-            router.replace(`/dashboard/${userId}?pricing_notice=true`)
-            return
-          }
-        }
-
         if (profile?.target_board) setStudentTargetBoard(profile.target_board)
         if (profile?.preferred_language) setStudentPreferredLanguage(profile.preferred_language)
         if (profile?.study_medium) setStudentStudyMedium(profile.study_medium)
@@ -2435,35 +2661,6 @@ CRITICAL DIRECTIVE:
         if (typeof profile?.is_avatar_enabled === 'boolean') {
           setIsAvatarEnabled(profile.is_avatar_enabled)
         }
-        if (profile?.limit_type) {
-          setUserQuota({
-            limit_type: profile.limit_type || 'unlimited',
-            max_requests: profile.max_requests || 100,
-            used_requests: profile.used_requests || 0,
-            max_modules: profile.max_modules || 5,
-            used_modules: profile.used_modules || 0,
-          })
-        }
-
-        // Module Quota Guard: Enforce limit if student is under 'modules' policy
-        if (profile?.limit_type === 'modules') {
-          try {
-            const quotaCheckRes = await fetch('/api/user/quota', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ action: 'record_module', moduleId }),
-            })
-            const quotaData = await quotaCheckRes.json()
-            if (quotaData?.allowed === false) {
-              router.replace('/pricing')
-              return
-            } else if (quotaData?.used_modules) {
-              setUserQuota((prev) => ({ ...prev, used_modules: quotaData.used_modules }))
-            }
-          } catch (e) {
-            console.warn('[Classroom] Failed to check module quota:', e)
-          }
-        }
 
         let foundName = ''
         if (profile?.full_name?.trim()) {
@@ -2479,8 +2676,14 @@ CRITICAL DIRECTIVE:
           setStudentProfileClassLevel(profile.class_level)
         }
         if (profile?.preferred_teacher_voice) {
+          profileVoiceRef.current = profile.preferred_teacher_voice
           setPreferredVoice(profile.preferred_teacher_voice)
           setSelectedVoice(profile.preferred_teacher_voice as any)
+        } else if (typeof window !== 'undefined') {
+          const faceVoice = resolveDefaultVoiceForAvatar(localStorage.getItem('ai_tutor_selected_face_id'))
+          profileVoiceRef.current = faceVoice
+          setPreferredVoice(faceVoice)
+          setSelectedVoice(faceVoice)
         }
 
         // Fetch exact syllabus module from high-speed dataCache or Supabase
@@ -2495,12 +2698,16 @@ CRITICAL DIRECTIVE:
           const curr = Array.isArray(mod.curriculums) ? mod.curriculums[0] : mod.curriculums
           setActiveCurriculum(curr)
 
-          // Resolve authentic textbook PDF for this chapter
+          // Resolve authentic textbook PDF for this chapter (never pass mod.order_index as chapterNumber!)
+          const resolvedModChapterNum =
+            curr?.order_index ||
+            extractChapterNumber(String(curr?.title || '')) ||
+            1
           const resolvedBook = resolveBookForChapter({
             classLevel: resolvedClassLevel || curr?.class_level || mod.class_level,
             category: resolvedSubject || curr?.category,
             chapterTitle: curr?.title || mod.title,
-            chapterOrderIndex: curr?.order_index || mod.order_index,
+            chapterOrderIndex: resolvedModChapterNum,
             notesSourceFilename: curr?.notes_source_filename,
           })
           if (resolvedBook) {
@@ -2514,7 +2721,7 @@ CRITICAL DIRECTIVE:
             const initialPage = resolveTargetPageForLesson({
               conceptName: initialConceptName,
               capsuleTitle: mod.title,
-              chapterNumber: curr?.order_index || mod.order_index,
+              chapterNumber: resolvedModChapterNum,
               classLevel: resolvedClassLevel || curr?.class_level || mod.class_level,
               subject: resolvedSubject || curr?.category || mod.subject,
               pdfPath: resolvedBook.pdfUrl,
@@ -2525,7 +2732,35 @@ CRITICAL DIRECTIVE:
               totalPages: resolvedBook.totalPages,
               allowApproximatePage: false,
             })
-            setBookCurrentPage(initialPage || 1)
+            let resolvedStartPage = initialPage || 1
+
+            // Await verbatim extracted textbook pages on load (with 4s timeout) so book sync & full-chapter grounding are ready before session starts
+            try {
+              const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
+              const timer = controller ? setTimeout(() => controller.abort(), 4000) : null
+              const bookRes = await fetch(
+                `/api/textbook/content?file=${encodeURIComponent(resolvedBook.pdfUrl)}&all=1`,
+                controller ? { signal: controller.signal } : undefined
+              )
+              if (timer) clearTimeout(timer)
+              const bookData = bookRes.ok ? await bookRes.json() : null
+              if (Array.isArray(bookData?.pages) && bookData.pages.length > 0) {
+                chapterTextbookPagesRef.current = bookData.pages
+                const q = [initialConceptName, mod.title].filter(Boolean).join(' ')
+                if (/\b(?:end-of-chapter|exercises?(?:\s*set)?|ex\.?|example|fig(?:ure)?\.?|solver)\b/i.test(q)) {
+                  const hit = findBestTextbookPage(bookData.pages, q, { window: 1 })
+                  if (hit && hit.score >= 42 && hit.bestPage >= 1 && hit.bestPage <= resolvedBook.totalPages) {
+                    resolvedStartPage = hit.bestPage
+                  }
+                }
+              }
+            } catch {}
+
+            setBookCurrentPage(resolvedStartPage)
+            // Open SideBookViewer cleanly upfront for Textbook Exercise Solvers so the board never jumps mid-class
+            if (/\b(?:exercise\s*solver|ncert\s*exercise|end[-\s]+of[-\s]+chapter|\bexercises?\s+\d+\.\d+)\b/i.test(String(mod.title || ''))) {
+              setIsBookOpen(true)
+            }
           }
 
           // Load or generate structured visual lesson plan
@@ -2568,7 +2803,7 @@ CRITICAL DIRECTIVE:
               const pageWithSibs = resolveTargetPageForLesson({
                 conceptName: initialConceptName,
                 capsuleTitle: mod.title,
-                chapterNumber: curr?.order_index || mod.order_index,
+                chapterNumber: resolvedModChapterNum,
                 classLevel: resolvedClassLevel || curr?.class_level || mod.class_level,
                 subject: resolvedSubject || curr?.category || mod.subject,
                 pdfPath: resolvedBook.pdfUrl,
@@ -2594,19 +2829,6 @@ CRITICAL DIRECTIVE:
             if (nextInfo) {
               setNextChapterInfo(nextInfo)
             }
-          }
-        }
-
-        // Check Free Completed Module Quota (only for free tier non-unlimited users, via cached progress)
-        const isFreeTierUser = !isUnlimitedUser && (profile?.subscription_tier === 'free' || !profile?.subscription_tier)
-        if (isFreeTierUser) {
-          const otherCompleted = (cachedAllProgress || []).filter(
-            (c: any) => c.status === 'completed' && c.syllabus_module_id !== moduleId
-          )
-          if (otherCompleted.length >= maxAllowedModules) {
-            console.warn('[Classroom Guard] User module quota reached. Redirecting to /pricing.')
-            router.replace('/pricing')
-            return
           }
         }
 
@@ -2739,12 +2961,20 @@ CRITICAL DIRECTIVE:
 
       loadModuleContext().then(() => {
         setTimeout(() => {
-          autoTriggerVisualForConcept(currentConceptIndexRef.current)
           triggerBackgroundSvgPregeneration(currentConceptIndexRef.current)
-        }, 1000)
+        }, 800)
       })
     }
   }, [userId, moduleId])
+
+  // Trigger initial visual/graph once activeModule & chalkboardRef are both ready (avoids stale-closure premature lock)
+  useEffect(() => {
+    if (!activeModule?.id) return
+    const timer = setTimeout(() => {
+      autoTriggerVisualForConcept(currentConceptIndexRef.current)
+    }, 350)
+    return () => clearTimeout(timer)
+  }, [activeModule?.id])
 
   // 1c. Zero-loss page unload handler: flush any unsaved chalkboard notes on tab close or route transition
   useEffect(() => {
@@ -2930,8 +3160,21 @@ CRITICAL DIRECTIVE:
         }
       }
 
-      // Unified wait/more-time guard: NEVER unlock waiting gate when student asks for time to think/solve
+      // Unified wait/more-time & board/graph adjustment guard: NEVER unlock waiting gate
       if (isNeedTimeIntent(userText) && !isRepeatIntent(userText) && !isDontUnderstandIntent(userText)) {
+        hasUserRespondedSinceQuestionRef.current = false
+        isAwaitingStudentAnswerRef.current = true
+        setIsAwaitingStudentAnswer(true)
+        setAwaitingStudentAnswer(true)
+        return
+      }
+      if (
+        isAwaitingStudentAnswerRef.current &&
+        isBoardOrGraphAdjustmentRequest(userText) &&
+        !isRepeatIntent(userText) &&
+        !isDontUnderstandIntent(userText) &&
+        !isSolveItIntent(userText)
+      ) {
         hasUserRespondedSinceQuestionRef.current = false
         isAwaitingStudentAnswerRef.current = true
         setIsAwaitingStudentAnswer(true)
@@ -3001,60 +3244,60 @@ CRITICAL DIRECTIVE:
   useEffect(() => {
     const totalPgs = bookTotalPagesRef.current || bookTotalPages
     if (!activeModule || !totalPgs) return
+    const syncKey = `${activeModule.id}::${currentConceptIndex}`
+    if (lastAutoSyncedBookConceptKeyRef.current !== syncKey) {
+      lastAutoSyncedBookConceptKeyRef.current = syncKey
+      manualBookPageLockRef.current = false
+    } else if (manualBookPageLockRef.current) {
+      return
+    }
     const keyConceptsList = parseKeyConcepts(activeModule?.key_concepts)
     const currConceptTitle = keyConceptsList[currentConceptIndex] || activeModule?.title
-    const target = resolveTargetPageForLesson({
+    const resolved = resolveBookPageSmart({
       conceptName: currConceptTitle,
       capsuleTitle: activeModule?.title,
-      chapterNumber: activeCurriculum?.order_index || activeModule?.order_index,
-      classLevel: resolvedClassLevel || activeCurriculum?.class_level || activeModule?.class_level,
-      subject: resolvedSubject || activeCurriculum?.category || activeModule?.subject,
-      pdfPath: bookPdfUrlRef.current || bookPdfUrl || undefined,
       conceptIndex: currentConceptIndex,
       totalConcepts: Math.max(1, keyConceptsList.length),
       moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
       totalModules: Math.max(1, siblingModules.length),
-      totalPages: totalPgs,
-      allowApproximatePage: false,
     })
-    if (target && target >= 1 && target <= totalPgs) {
-      setBookCurrentPage(target)
+    if (resolved.page && resolved.page >= 1 && resolved.page <= totalPgs) {
+      setBookCurrentPage((prev) => (prev === resolved.page ? prev : resolved.page))
     }
-  }, [currentConceptIndex, activeModule?.id, bookTotalPages, siblingModules.length])
+  }, [currentConceptIndex, activeModule?.id, bookTotalPages, siblingModules.length, resolveBookPageSmart])
 
-  // Auto-scroll docked textbook when tutor directs student to a page, exercise, or topic in live speech
+  // Auto-scroll docked textbook when tutor directs student to a verified page, exercise, or figure in live speech
   useEffect(() => {
     if (transcripts.length === 0) return
     const lastTr = transcripts[transcripts.length - 1]
     if (lastTr && lastTr.sender === 'teacher' && lastTr.text) {
+      const text = lastTr.text
+      const trKey = `${lastTr.id || transcripts.length}:${text.slice(0, 120)}`
+      if (lastBookSyncedTrKeyRef.current === trKey) return
+      lastBookSyncedTrKeyRef.current = trKey
+      if (/\bpractice\s+(?:question|problem)\b/i.test(text)) return
       const totalPgs = bookTotalPagesRef.current || bookTotalPages
       if (totalPgs) {
-        const text = lastTr.text
-        if (/\b(?:page|pg\.?|exercise|ex\.?|example|fig(?:ure)?\.?)\b/i.test(text)) {
+        if (/\b(?:open\s+page|look\s+at\s+page|page\s+\d+|pg\.?\s*\d+|exercise(?:\s*set)?\s*\d+|end-of-chapter\s+exercises?|example\s+\d+|fig(?:ure)?\.?\s*\d+\.\d+)\b/i.test(text)) {
           const keyConceptsList = parseKeyConcepts(activeModule?.key_concepts)
           const currConceptTitle = keyConceptsList[currentConceptIndexRef.current || 0] || activeModule?.title
-          const target = resolveTargetPageForLesson({
+          const resolved = resolveBookPageSmart({
             content: text,
             conceptName: currConceptTitle,
             capsuleTitle: activeModule?.title,
-            chapterNumber: activeCurriculum?.order_index || activeModule?.order_index,
-            classLevel: resolvedClassLevel || activeCurriculum?.class_level || activeModule?.class_level,
-            subject: resolvedSubject || activeCurriculum?.category || activeModule?.subject,
-            pdfPath: bookPdfUrlRef.current || bookPdfUrl || undefined,
-            totalPages: totalPgs,
-            moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
-            totalModules: Math.max(1, siblingModules.length),
             conceptIndex: currentConceptIndexRef.current || 0,
             totalConcepts: keyConceptsList.length || 1,
-            allowApproximatePage: false,
+            moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
+            totalModules: Math.max(1, siblingModules.length),
           })
-          if (target && target >= 1 && target <= totalPgs && target !== bookCurrentPage) {
-            setBookCurrentPage(target)
+          if (resolved.page && resolved.page >= 1 && resolved.page <= totalPgs) {
+            manualBookPageLockRef.current = false
+            setBookCurrentPage((prev) => (prev === resolved.page ? prev : resolved.page))
           }
         }
       }
     }
-  }, [transcripts])
+  }, [transcripts, activeModule?.id, siblingModules.length, resolveBookPageSmart])
 
   // Helper to auto-save visual timeline progress
   const saveVisualProgressToSupabase = async (stepIndex: number, completedStepIds: string[]) => {
@@ -3228,11 +3471,11 @@ CRITICAL DIRECTIVE:
   // 2b. Automatically trigger and guarantee Image-First visualization for the active concept
   const autoTriggerVisualForConcept = (conceptIdx: number, force: boolean = false) => {
     if (!force && renderedVisualConceptsRef.current.has(conceptIdx)) return
-    renderedVisualConceptsRef.current.add(conceptIdx)
 
     const keyConceptsList: string[] = parseKeyConcepts(activeModule?.key_concepts)
     const targetConcept = keyConceptsList[conceptIdx] || activeModule?.title || ''
-    if (!targetConcept) return
+    if (!targetConcept || !chalkboardRef.current) return
+    renderedVisualConceptsRef.current.add(conceptIdx)
 
     if (chalkboardRef.current) {
 
@@ -3519,9 +3762,6 @@ CRITICAL DIRECTIVE:
     }
   }
   saveNotesToSupabaseRef.current = saveNotesToSupabase
-  useEffect(() => {
-    saveNotesToSupabaseRef.current = saveNotesToSupabase
-  })
 
   // 4. Handle note recorded from chalkboard directives
   const handleNoteRecorded = (note: string) => {
@@ -4009,7 +4249,9 @@ CRITICAL DIRECTIVE:
       resolvedSubject,
       chapterName,
       parsedWorkedExamples,
-      parsedMisconceptions
+      parsedMisconceptions,
+      resolvedChapterNumber,
+      chapterTextbookPagesRef.current
     )
 
     const isNextLegitGraph = isLegitimateGraphTopic(nextConceptTitle, resolvedSubject)
@@ -4087,22 +4329,16 @@ ${nextDossier}`
 
     const totalPgs = bookTotalPagesRef.current || bookTotalPages
     if (totalPgs) {
-      const targetPg = resolveTargetPageForLesson({
+      const resolvedPg = resolveBookPageSmart({
         conceptName: targetConceptName,
         capsuleTitle: activeModule?.title,
-        chapterNumber: activeCurriculum?.order_index || activeModule?.order_index,
-        classLevel: resolvedClassLevel || activeCurriculum?.class_level || activeModule?.class_level,
-        subject: resolvedSubject || activeCurriculum?.category || activeModule?.subject,
-        pdfPath: bookPdfUrlRef.current || bookPdfUrl || undefined,
         conceptIndex: targetIdx,
         totalConcepts: keyConcepts.length,
         moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
         totalModules: Math.max(1, siblingModules.length),
-        totalPages: totalPgs,
-        allowApproximatePage: false,
-      })
-      if (targetPg && targetPg >= 1 && targetPg <= totalPgs) {
-        setBookCurrentPage(targetPg)
+      }).page
+      if (resolvedPg && resolvedPg >= 1 && resolvedPg <= totalPgs) {
+        setBookCurrentPage(resolvedPg)
       }
     }
 
@@ -4528,9 +4764,18 @@ MANDATORY INVARIANT:
     hasSessionStartedRef.current = true
     setIsReconnecting(false)
 
-    // Voice locking: lock chosen voice for this session and persist to profiles in DB
-    const lockedVoice = sessionActiveVoiceRef.current || preferredVoice || 'Charon'
+    // Voice locking: resolve deterministic avatar-matched voice once per session so gender/tone never flips mid-class
+    const avatarDefaultVoice =
+      typeof window !== 'undefined'
+        ? resolveDefaultVoiceForAvatar(localStorage.getItem('ai_tutor_selected_face_id'))
+        : 'Charon'
+    const lockedVoice =
+      sessionActiveVoiceRef.current ||
+      profileVoiceRef.current ||
+      preferredVoice ||
+      avatarDefaultVoice
     sessionActiveVoiceRef.current = lockedVoice
+    if (lockedVoice !== preferredVoice) setPreferredVoice(lockedVoice)
     persistVoicePreferenceToDb(lockedVoice)
 
     lastVerdictStatusRef.current = 'neutral'
@@ -4830,10 +5075,7 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
       ? `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). State that we are resuming Concept ${currentConceptIndex + 1}: "${currentConcept}". Explain the real-world intuition in 2 to 3 crisp, simple everyday sentences as you write ONE short intuitive note via write_chalkboard(action="draw_note", content="Intuition: <everyday hook>", color="botanical") AND ${resumedVisualTool} RIGHT NOW IN THIS TURN! Do NOT wait for the student to ask for a diagram. Then ask: "Did you follow this intuition?" HARD STOP: Wait for my response! (Stop speaking immediately if I speak or ask something).`
       : `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). Introduce Concept 1: "${firstConcept}" with a simple, relatable everyday real-life hook. Speak in 2 to 3 crisp, warm sentences—teach like an approachable mentor (no textbook jargon). YOU MUST CALL write_chalkboard(action="draw_note", content="Intuition: <everyday hook>", color="botanical") AND search_and_show_image(query="<concise 2-5 word academic diagram keywords for ${firstConcept}>", title="${firstConcept}", caption="Visual illustration")${isLegitimateGraphTopic(firstConcept, resolvedSubject) ? ` (or plot_mathematical_graph if quantitative)` : ''} RIGHT NOW IN THIS FIRST TURN! Image-First rule: show ONE clean image/graph first; do NOT call search_and_show_video yet unless the student asks for a video or gets confused later. Complete your explanation, then ask: "${isMath ? 'Did you follow this concept so far?' : 'Did you catch this intuition?'}" HARD STOP: Stop speaking and wait for my answer! (Stop speaking immediately if I speak or ask something).`
 
-    const activeChapterNumber =
-      activeCurriculum?.order_index ||
-      extractChapterNumber(String(chapterName || activeModule?.title || '')) ||
-      1
+    const activeChapterNumber = resolvedChapterNumber
 
     const singleConceptDossier = buildSingleConceptMicroDossier(
       currentConceptIndex,
@@ -4845,7 +5087,8 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
       chapterName,
       parsedWorkedExamples,
       parsedMisconceptions,
-      activeChapterNumber
+      activeChapterNumber,
+      chapterTextbookPagesRef.current
     )
 
     const nextConceptIdx = currentConceptIndex + 1
@@ -4855,20 +5098,22 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
 
     const activeBookPdfUrl = bookPdfUrlRef.current || bookPdfUrl || ''
     const activeBookTotalPages = bookTotalPagesRef.current || bookTotalPages || 30
-    const activeTargetPage = resolveTargetPageForLesson({
+    const activeTargetPage = resolveBookPageSmart({
       conceptName: currentConcept,
       capsuleTitle: activeModule?.title,
-      chapterNumber: activeCurriculum?.order_index || activeModule?.order_index,
-      classLevel: resolvedClassLevel || activeCurriculum?.class_level || activeModule?.class_level,
-      subject: resolvedSubject || activeCurriculum?.category || activeModule?.subject,
-      pdfPath: activeBookPdfUrl,
-      totalPages: activeBookTotalPages,
-      moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
-      totalModules: Math.max(1, siblingModules.length),
       conceptIndex: currentConceptIndex,
       totalConcepts: keyConcepts.length,
-      allowApproximatePage: false,
-    }) || bookCurrentPage || 1
+      moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
+      totalModules: Math.max(1, siblingModules.length),
+    }).page || bookCurrentPage || 1
+
+    const fullChapterBookBlock =
+      chapterTextbookPagesRef.current.length > 0
+        ? buildHybridChapterBookBlock(chapterTextbookPagesRef.current, {
+            activePage: activeTargetPage,
+            queries: [currentConcept, activeModule?.title || '', ...keyConcepts],
+          })
+        : ''
 
     const lessonPrompt = `ROLE: Senior Academic Topper Tutor & Master Faculty Mentor (1-on-1 spoken class with live interactive chalkboard).
 ${pedagogicalDossier}
@@ -4889,44 +5134,53 @@ GRADE & SUBJECT PEDAGOGICAL ARCHITECTURE SPECIFICATION:
 ${subjectDirective}
 
 ========================================================================================
-TEXTBOOK SIDE VIEWER SYNCHRONIZATION:
+TEXTBOOK SIDE VIEWER SYNCHRONIZATION & DIRECT BOOK SIGHT:
 ========================================================================================
 - Active Chapter PDF: "${activeBookPdfUrl}" (Side Book Viewer currently at Page ${activeTargetPage} of ${activeBookTotalPages}).
-- When referencing a textbook figure, example, or exercise, direct the student to that exact page ("Look at Figure X on Page ${activeTargetPage} in your textbook").
+- You have direct access to textbook pages via AUTHENTIC VERBATIM NCERT TEXTBOOK PAGES below and via write_chalkboard(action="open_book_page", content="<Exercise/Topic>", page=<optional_page>).
+- Whenever referencing a textbook figure, example, or exercise question, FIRST open the matching page using write_chalkboard(action="open_book_page", content="..."), THEN write the book page & question number verbatim on the board in draw_question and tell the student which page to look at ("Look at Page ${activeTargetPage} in your textbook").
+- VOCAL IDENTITY LOCK: Maintain one completely consistent voice persona ("${lockedVoice}"), pitch, speaking speed, and natural tone across every turn, formula, and reconnect. Never shift voice character or gender register mid-class.
 
 ========================================================================================
 HOW TO TEACH LIKE A REAL MASTER TEACHER (Classes 9-12, Maths & Science):
 ========================================================================================
-1. Real-Life Hook First & Short Conversational Micro-Turns (2-3 Sentences + Live Board Action):
+1. Real-Life Hook First & Simultaneous Write-While-Explaining (CALL TOOLS FIRST BEFORE SPEAKING):
    - Always begin with an everyday real-world phenomenon students actually feel or see (cricket shots, bike braking, pressure cookers, torch circuits, rusting iron, kitchen vinegar + baking soda, mirror reflections, mobile data packs).
+   - CALL TOOLS FIRST AT TURN START BEFORE SPEAKING so the chalkboard/graph renders simultaneously WHILE you explain aloud (never speak a full explanation first and write only after pausing).
    - Speak warmly and naturally in ${studentPreferredLanguage}, 2 or 3 crisp sentences per micro-turn while writing or plotting on the board. Never give long verbal monologues without board writing.
    - Start every new concept with write_chalkboard(action="draw_title", content="<Topic Title>", color="cream").
 2. Concept-Adaptive Teaching Freedom (Choose the Right Method for the Concept, Never Drift Off-Topic):
    - You have pedagogical freedom to pick the strongest teaching method for each concept within the active Concept Dossier:
      * Mathematics Theorems & Proofs: Everyday intuition or counterexample -> plot/sketch (plot_mathematical_graph or draw_shape) -> state Theorem verbatim -> write deductive Proof step-by-step -> solve Worked Example. NEVER recite dictionary definitions or ask "did you understand the definition?" in Maths; ask "Did you follow this concept / method?".
-     * Mathematics Numericals & Algorithms: Daily life analogy -> complete Worked Example (all steps) -> partial Faded Example -> pose chapter Exercise ${activeChapterNumber}.1 / Practice Problem via draw_question and wait silently.
-     * Science Physics & Physical Chemistry: Use Predict-Observe-Explain (POE). Ask what happens in a daily scenario -> show/explain Activity (Apparatus -> Observation -> Inference) -> state exact Law & SI units -> plot curves (v-t, s-t, V-I, P-V) -> solve numericals step-by-step with SI units.
+     * Mathematics Numericals & Algorithms: Daily life analogy -> complete Worked Example (all steps; call plot_mathematical_graph proactively whenever points, lines, reflections, triangles/polygons, areas, or functions are involved, connecting vertices automatically with segments!) -> pose textbook Exercise / Practice Question via draw_question and wait silently.
+     * Science Physics & Physical Chemistry: Use Predict-Observe-Explain (POE) -> ask student to predict FIRST -> present Lab Activity (draw_note with Apparatus | Observation | Inference) -> state exact Law & SI units -> plot dynamic curves & force/velocity vectors via plot_mathematical_graph (v-t, s-t, a-t, V-I Ohm's law, P-V curves) -> solve numericals step-by-step with SI units.
      * Science Chemistry Reactions & Trends: Use Johnstone's Triangle. Macroscopic observation (color, effervescence, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced equation with states (e.g. 2CO + O₂ → 2CO₂, CaCO₃ -> CaO + CO₂) -> comparison tables (draw_table) and stoichiometric numericals.
-     * Science Biology Systems & Comparisons: Start with a relatable living analogy -> show a clean labeled diagram (search_and_show_image) -> map biological cycles/pathways via draw_flowchart ("cycle: ...") or contrasts via draw_table -> finish with Assertion-Reason / Competency questions.
+     * Science Biology Systems & Comparisons: Relatable living analogy -> clean labeled anatomical/cellular diagram (search_and_show_image) -> cycle/pathway flowchart (draw_flowchart "cycle: Step 1 -> Step 2 -> ...") -> contrasting comparison table (draw_table, e.g. Mitosis vs Meiosis) -> Assertion-Reason & Case-Based checks.
    - ${isMath
-     ? `Mathematics Chapter Rule: ACTIVE CHAPTER IS CHAPTER ${activeChapterNumber} ("${chapterName}"). ONLY reference Exercise ${activeChapterNumber}.1, ${activeChapterNumber}.2, etc. when matching textbook exercises; NEVER invent Exercise numbers from other chapters. Label self-generated problems "Practice Problem • Q.N".`
-     : `Science Chapter Rule: Ground Chapter ${activeChapterNumber} concepts in real phenomena, write balanced equations/laws with SI units verbatim, and solve in-text & back-exercise numericals completely.`}
-3. Mandatory Step-by-Step Board Notes & Worked Solutions (Zero Skipped Steps):
-   - Whenever solving ANY problem (Maths or Science), write complete, topper-ready structured notes onto the chalkboard using write_chalkboard(action="draw_numerical", ...) or sequential write_chalkboard(action="draw_step", ...).
-   - Every problem solution MUST show ALL steps cleanly with 1 or max 2 steps per line:
-     Given (with units) -> To Find / To Prove -> Formula / Law / Balanced Equation -> Substitution -> Intermediate Calculation (including full square-root steps, e.g. d = √[(4 - 1)² + (6 - 2)²] -> √[3² + 4²] -> √[9 + 16] -> √25 = 5 units) -> Boxed Answer (with SI units).
+     ? `Mathematics Chapter Provenance Rule (Two-Track): ACTIVE CHAPTER IS CHAPTER ${activeChapterNumber} ("${chapterName}").
+         * TRACK 1 (TEXTBOOK QUESTIONS — from COMPLETE VERBATIM NCERT CHAPTER TEXT below): Solve/pose verbatim book questions sequentially in order (e.g. Q(i) -> Q(ii) -> ... or Q.1 -> Q.2 -> ...). FIRST call write_chalkboard(action="open_book_page", page=<exact PDF page>, content="<exact book heading>"), THEN tell the student aloud "Open Page <N> in your textbook (shown on the right)" and write the exact heading from the book (e.g. "Textbook Pg. 12 • End-of-Chapter Exercises Q.1" or "Textbook Pg. 5 • Exercise Set 1.1 Q(i)").
+         * TRACK 2 (TUTOR'S OWN PRACTICE QUESTIONS): You MAY freely solve worked examples or pose extra practice questions for deeper understanding, but label them STRICTLY "Practice Question: <Question>" (or plain question text). NEVER invent fake Exercise numbers like "Exercise 1.1" on non-textbook questions!`
+     : `Science Chapter Provenance Rule (Two-Track): Ground Chapter ${activeChapterNumber} concepts in real phenomena, write balanced equations/laws with SI units verbatim, open the exact textbook page via open_book_page and tell the student which page to look at for verbatim NCERT Activities/Exercises, and label any extra tutor-created questions strictly "Practice Question".`}
+3. Mandatory Step-by-Step Board Notes, Proactive Connected Graphs & Worked Solutions (Zero Skipped Steps):
+   - Whenever solving ANY problem (Maths or Science), emit write_chalkboard(action="draw_numerical", ...) (or sequential draw_step) FIRST at turn start as you begin explaining step-by-step.
+   - PROACTIVE GRAPHING IN PROBLEM SOLVING: Whenever teaching or solving points (x, y), reflections across axes, straight lines (x = c, y = c, y = mx + c), distances, midpoints, triangles/quadrilaterals on axes, parabolas/functions, or Physics v-t / s-t / V-I / P-V curves, CALL plot_mathematical_graph(...) IMMEDIATELY without waiting for the student to ask! When a triangle/polygon/shape is involved, ALWAYS pass BOTH named vertices in points AND connecting sides in segments/polygons so the figure is visibly joined on the graph.
+   - Every problem solution MUST show ALL steps cleanly with 1 or max 2 steps per line (wide board spacing, never cramped):
+     Given (with units) -> To Find / To Prove -> Formula / Law / Balanced Equation -> Substitution -> Intermediate Calculation (including full square-root steps, e.g. d = √[(4 - 1)² + (6 - 2)²] = √[3² + 4²] = √25 = 5 units) -> Boxed Answer (with SI units).
    - Format math and chemistry cleanly in Unicode (x², x₁, x₂, y₁, y₂, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) and NEVER output raw *, **, ^, or //.
 4. Diagnostic Co-Pilot & Visual Escalation (Image-First, Animated Multi-Type Graphs, Highlights, Shapes, Video on Confusion):
    - Whenever the student is confused, makes an error, raises a doubt, or studies multi-step Class 10-12 proofs/numericals, call plan_teaching_move(questionOrTopic="...", studentMessage="...").
    - Start each visual concept with 1 clean authentic image via search_and_show_image (concise 2-5 word query) OR plot_mathematical_graph (for equations, coordinate geometry, bar/pie/line graphs, vectors, polygons, circles, shaded areas/fills, slope triangles) or draw_shape (pure geometry solids/angles). Do NOT launch search_and_show_video at startup.
    - Use highlight_text(text="...", target="both", color="amber") when emphasizing a critical law, formula pivot, or SI unit aloud.
    - If the student expresses doubt, confusion, or asks for an animation/video, immediately simplify with an easier daily analogy and unlock search_and_show_video, draw_table, draw_flowchart, draw_shape, or plot_mathematical_graph until it clicks.
-5. Checkpoint Hard Stop & Doubt Lock (Strict Classroom Control):
-   - Write every student problem via write_chalkboard(action="draw_question", content="Practice Problem • Q.1: <Question>" or "Exercise ${activeChapterNumber}.1 • Q.1: <Question>", color="amber"), then STOP speaking immediately and wait silently. NEVER call draw_step, draw_numerical, or draw_answer_verdict before the student replies or says "solve it".
+5. Mandatory Question-Write, Student-First Solving & Graph-Adjustment Lock (Strict Classroom Control):
+   - Always go through textbook exercise parts STRICTLY IN SEQUENCE starting from the first question (#1 / Q(i) -> Q(ii) -> Q(iii)...) — NEVER skip earlier parts unless the student asks for a specific question number.
+   - ALWAYS CALL write_chalkboard(action="draw_question", content="...", color="amber") BEFORE or AS you ask ANY question aloud! Never speak a problem/exercise without writing it on the board.
+   - TELL STUDENT TO TRY FIRST & HARD STOP: After calling draw_question (using "Textbook Pg. <N> • <Exact Book Heading>: <Question>" or "Practice Question: <Question>"), read ONLY the question aloud in 1-2 short sentences, tell the student to try solving it first ("Try solving this first and tell me when you are ready"), and IMMEDIATELY STOP SPEAKING. NEVER write steps/formulas/hints and NEVER solve the question yourself!
+   - GRAPH / TIME REQUESTS KEEP QUESTION LOCKED: If the student asks you to update the graph ("join them on graph", "zoom in") or says they are still working ("wait", "I'm doing it"), execute ONLY that graph/board adjustment, briefly say "Updated — take your time solving!", and STOP immediately without solving or explaining the active question!
    - If the student asks a doubt or asks for more time ("wait", "one minute"), honor it silently and stay on the current page. NEVER call concept_completed while a doubt is active.
    - Advance ONLY after the student confirms understanding after checkpoint mastery or explicitly requests the next concept. Call conclude_and_open_quiz(summary="...") only when all capsule concepts are completed.
 
-${verifiedAssetsDirectives ? `\n========================================================================================\n${verifiedAssetsDirectives}\n` : ''}
+${fullChapterBookBlock ? `\n========================================================================================\n${fullChapterBookBlock}\n========================================================================================\n` : ''}${verifiedAssetsDirectives ? `\n========================================================================================\n${verifiedAssetsDirectives}\n` : ''}
 
 ========================================================================================
 CURRENT ACTIVE CONCEPT DOSSIER (SINGLE-CONCEPT GATED PROGRESSION):
@@ -4941,6 +5195,18 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
 
     // Whiteboard 1-Concept-Per-Page: Ensure active concept page is active with proper title
     chalkboardRef.current?.goToPage?.(currentConceptIndex, currentConcept)
+    if (isResumed && hasPendingQuestion) {
+      isAwaitingStudentAnswerRef.current = true
+      hasUserRespondedSinceQuestionRef.current = false
+      setIsAwaitingStudentAnswer(true)
+      setAwaitingStudentAnswer(true)
+      chalkboardRef.current?.setPendingQuestionLock?.(true)
+    } else {
+      isAwaitingStudentAnswerRef.current = false
+      setIsAwaitingStudentAnswer(false)
+      setAwaitingStudentAnswer(false)
+      chalkboardRef.current?.setPendingQuestionLock?.(false)
+    }
     setTimeout(() => {
       autoTriggerVisualForConcept(currentConceptIndexRef.current)
     }, 500)
@@ -5004,28 +5270,22 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
           const totalPgs = bookTotalPagesRef.current || bookTotalPages
           const hasExplicitTextbookCitation = Boolean(
             stringContent &&
-            /\b(?:page|pg\.?|p\.|exercise|ex\.?|example|eg\.?|theorem|fig(?:ure)?\.?)\s*\d+/i.test(stringContent)
+            /\b(?:page|pg\.?|p\.|exercise|ex\.?|example|eg\.?|theorem|fig(?:ure)?\.?)\s*(?:\d+|\([ivxlcdm]+\))/i.test(stringContent)
           )
           if (totalPgs && hasExplicitTextbookCitation) {
             const activeConcepts = parseKeyConcepts(activeModule?.key_concepts)
             const activeConceptName = activeConcepts[currentConceptIndexRef.current || 0] || activeModule?.title
-            const resolvedTargetPage = resolveTargetPageForLesson({
+            const resolved = resolveBookPageSmart({
               content: stringContent,
               conceptName: activeConceptName,
               capsuleTitle: activeModule?.title,
-              chapterNumber: activeCurriculum?.order_index || activeModule?.order_index,
-              classLevel: resolvedClassLevel || activeCurriculum?.class_level || activeModule?.class_level,
-              subject: resolvedSubject || activeCurriculum?.category || activeModule?.subject,
-              pdfPath: bookPdfUrlRef.current || bookPdfUrl || undefined,
-              totalPages: totalPgs,
-              moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
-              totalModules: Math.max(1, siblingModules.length),
               conceptIndex: currentConceptIndexRef.current || 0,
               totalConcepts: activeConcepts.length || 1,
-              allowApproximatePage: false,
+              moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
+              totalModules: Math.max(1, siblingModules.length),
             })
-            if (resolvedTargetPage && resolvedTargetPage >= 1 && resolvedTargetPage <= totalPgs) {
-              setBookCurrentPage(resolvedTargetPage)
+            if (resolved.page && resolved.page >= 1 && resolved.page <= totalPgs) {
+              setBookCurrentPage(resolved.page)
             }
             if (
               action === 'draw_image' &&
@@ -5132,11 +5392,45 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             chalkboardRef.current.setChalkColor(color || stringContent)
             return { status: 'ok' }
           }
+          else if (action === 'open_book_page') {
+            const totalPgs = bookTotalPagesRef.current || bookTotalPages || 20
+            const requestedPage = typeof content === 'object' && content !== null && typeof content.page === 'number'
+              ? Math.round(content.page)
+              : undefined
+            const queryText = typeof content === 'object' && content !== null
+              ? String(content.query || content.content || '').trim()
+              : stringContent
+            const activeConcepts = parseKeyConcepts(activeModule?.key_concepts)
+            const activeConceptName = activeConcepts[currentConceptIndexRef.current || 0] || activeModule?.title
+            const smart = resolveBookPageSmart({
+              content: queryText || activeConceptName,
+              conceptName: activeConceptName,
+              capsuleTitle: activeModule?.title,
+              preferPagesText: true,
+            })
+            const targetPg = requestedPage && requestedPage >= 1 && requestedPage <= totalPgs
+              ? requestedPage
+              : (smart.page || bookCurrentPage || 1)
+            manualBookPageLockRef.current = false
+            setBookCurrentPage((prev) => (prev === targetPg ? prev : targetPg))
+            setIsBookOpen(true)
+            const verbatimBookText = getVerbatimBookSlice(targetPg) || smart.verbatimBookText
+            return {
+              status: 'ok',
+              result: 'ok',
+              openedPage: targetPg,
+              totalPages: totalPgs,
+              verbatimBookText: verbatimBookText || `Side Book Viewer opened to Page ${targetPg}.`,
+            }
+          }
           else if (action === 'draw_title' || action === 'title' || action === 'board_title') {
             handleNoteRecorded(`### ${stringContent}`)
             return chalkboardRef.current.drawTitle(stringContent, color)
           }
           else if (action === 'draw_note' || action === 'note' || action === 'text' || action === 'draw_text' || action === 'board_note') {
+            if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
+              return { status: 'blocked_waiting_for_student', reason: 'STOP! Wait for the student to reply to the posed question before writing hints or notes.' }
+            }
             handleNoteRecorded(`• ${stringContent}`)
             return chalkboardRef.current.drawNote(stringContent, color)
           }
@@ -5148,6 +5442,9 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             return chalkboardRef.current.drawStep(stringContent, color)
           }
           else if (action === 'draw_highlight_box' || action === 'highlight_box' || action === 'highlight' || action === 'box') {
+            if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
+              return { status: 'blocked_waiting_for_student', reason: 'STOP! Wait for the student to reply before boxing answers or hints.' }
+            }
             handleNoteRecorded(`**Core Formulation:** ${stringContent}`)
             return chalkboardRef.current.drawHighlightBox(stringContent, color)
           }
@@ -5173,8 +5470,48 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               cIdx,
               (askedOrSolvedExercisesPerConceptRef.current.get(cIdx) || 0) + 1
             )
-            handleNoteRecorded(`**Checkpoint Question:** ${stringContent}`)
-            return chalkboardRef.current.drawQuestion(stringContent, color)
+            // Automatically jump SideBookViewer to this question's exact textbook page & open book when textbook/figure/exercise cited
+            const qConcepts = parseKeyConcepts(activeModule?.key_concepts)
+            const qSmart = resolveBookPageSmart({
+              content: stringContent,
+              conceptName: qConcepts[cIdx] || activeModule?.title,
+              capsuleTitle: activeModule?.title,
+              preferPagesText: true,
+            })
+            let questionPayload = stringContent
+            const bookPages = chapterTextbookPagesRef.current
+            const bookVerify = bookPages.length > 0 ? verifyQuestionAgainstBook(bookPages, stringContent) : { isTextbook: false }
+            if (bookPages.length > 0 && !bookVerify.isTextbook) {
+              // Extra/synthetic question must be labeled Practice Question (never fake Exercise X.Y or Textbook)
+              const strippedQ = stringContent
+                .replace(/^(?:textbook(?:\s*pg\.?\s*\d+)?\s*[•:\-\s]*)?(?:exercise(?:\s*set)?\s*\d+(?:\.\d+)?|end-of-chapter\s+exercises?|practice\s+(?:question|problem))(?:\s*[•,:\-\s]*q\.?\s*(?:\d+|\([a-z0-9ivx]+\))(?:\([a-z0-9ivx]+\))?)?\s*[•:\-—]*/i, '')
+                .trim()
+              questionPayload = `Practice Question: ${strippedQ || stringContent}`
+            } else if (bookVerify.isTextbook) {
+              const targetPage = bookVerify.matchedPage || qSmart.page
+              if (targetPage >= 1) {
+                manualBookPageLockRef.current = false
+                setBookCurrentPage((prev) => (prev === targetPage ? prev : targetPage))
+                setIsBookOpen(true)
+              }
+            } else {
+              if (qSmart.page >= 1) {
+                manualBookPageLockRef.current = false
+                setBookCurrentPage((prev) => (prev === qSmart.page ? prev : qSmart.page))
+              }
+              if (/\b(?:fig(?:ure)?\.?|exercise|ex\.?|textbook|pg\.?|page)\b/i.test(stringContent)) {
+                setIsBookOpen(true)
+              }
+            }
+            if (Date.now() - lastExplicitGraphAtRef.current > 4000) {
+              const autoGraph = extractAutoGraphFromProblemText(questionPayload, resolvedSubject)
+              if (autoGraph) {
+                lastExplicitGraphAtRef.current = Date.now()
+                setActiveGraph(autoGraph)
+              }
+            }
+            handleNoteRecorded(`**Checkpoint Question:** ${questionPayload}`)
+            return chalkboardRef.current.drawQuestion(questionPayload, color)
           }
           else if (action === 'draw_student_answer' || action === 'student_answer') {
             return chalkboardRef.current.drawStudentAnswer?.(stringContent, undefined, color) || { status: 'ok' }
@@ -5210,7 +5547,30 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               cIdx,
               (askedOrSolvedExercisesPerConceptRef.current.get(cIdx) || 0) + 1
             )
-            return chalkboardRef.current.drawExamQuestion?.(stringContent, undefined, undefined, color) || { status: 'ok' }
+            const eqConcepts = parseKeyConcepts(activeModule?.key_concepts)
+            const eqSmart = resolveBookPageSmart({
+              content: stringContent,
+              conceptName: eqConcepts[cIdx] || activeModule?.title,
+              capsuleTitle: activeModule?.title,
+              preferPagesText: true,
+            })
+            const eqBookPages = chapterTextbookPagesRef.current
+            const eqVerify = eqBookPages.length > 0 ? verifyQuestionAgainstBook(eqBookPages, stringContent) : { isTextbook: false }
+            let examPayload = stringContent
+            if (eqBookPages.length > 0 && !eqVerify.isTextbook) {
+              const strippedEq = stringContent
+                .replace(/^(?:textbook(?:\s*pg\.?\s*\d+)?\s*[•:\-\s]*)?(?:exercise(?:\s*set)?\s*\d+(?:\.\d+)?|end-of-chapter\s+exercises?|practice\s+(?:question|problem))(?:\s*[•,:\-\s]*q\.?\s*(?:\d+|\([a-z0-9ivx]+\))(?:\([a-z0-9ivx]+\))?)?\s*[•:\-—]*/i, '')
+                .trim()
+              examPayload = `Practice Question: ${strippedEq || stringContent}`
+            } else if (eqVerify.isTextbook) {
+              const targetPage = eqVerify.matchedPage || eqSmart.page
+              if (targetPage >= 1) {
+                manualBookPageLockRef.current = false
+                setBookCurrentPage((prev) => (prev === targetPage ? prev : targetPage))
+                setIsBookOpen(true)
+              }
+            }
+            return chalkboardRef.current.drawExamQuestion?.(examPayload, undefined, undefined, color) || { status: 'ok' }
           }
           else if (
             action === 'draw_shape' || action === 'shape' ||
@@ -5223,9 +5583,15 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             return chalkboardRef.current.drawShape?.(content) || { status: 'ok' }
           }
           else if (action === 'draw_flowchart') {
+            if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
+              return { status: 'blocked_waiting_for_student', reason: 'STOP! Wait for the student to reply before drawing flowchart hints.' }
+            }
             return chalkboardRef.current.drawFlowchart(content, color)
           }
           else if (action === 'draw_table' || action === 'table') {
+            if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
+              return { status: 'blocked_waiting_for_student', reason: 'STOP! Wait for the student to reply before writing table hints.' }
+            }
             return chalkboardRef.current.drawTable?.(content) || { status: 'ok' }
           }
           else if (action === 'draw_geometry' || action === 'geometry') {
@@ -5424,6 +5790,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             }
 
             // Launch interactive MafsGraphCanvas directly (never draw duplicate static Excalidraw axes)
+            lastExplicitGraphAtRef.current = Date.now()
             setActiveGraph(candidatePayload)
             return { status: 'ok' }
           }
@@ -5448,10 +5815,41 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
                 if (parsed && typeof parsed === 'object') numericalData = parsed
               } catch {}
             }
+            const numPages = chapterTextbookPagesRef.current
             if (typeof numericalData === 'object' && numericalData !== null) {
+              const probStr = String(numericalData.problem || numericalData.given || '')
+              if (Date.now() - lastExplicitGraphAtRef.current > 4000 && probStr) {
+                const autoGraph = extractAutoGraphFromProblemText(`${probStr} ${numericalData.given || ''}`, resolvedSubject)
+                if (autoGraph) {
+                  lastExplicitGraphAtRef.current = Date.now()
+                  setActiveGraph(autoGraph)
+                }
+              }
+              const numVerify = numPages.length > 0 && probStr ? verifyQuestionAgainstBook(numPages, probStr) : { isTextbook: false }
+              if (numPages.length > 0 && !numVerify.isTextbook && (numericalData.exerciseNumber || /exercise|textbook/i.test(String(numericalData.problem || '')))) {
+                numericalData = {
+                  ...numericalData,
+                  exerciseNumber: undefined,
+                  problem: numericalData.problem
+                    ? `Practice Question: ${String(numericalData.problem).replace(/^(?:textbook(?:\s*pg\.?\s*\d+)?\s*[•:\-\s]*)?(?:exercise(?:\s*set)?\s*\d+(?:\.\d+)?|end-of-chapter\s+exercises?|practice\s+(?:question|problem))(?:\s*[•,:\-\s]*q\.?\s*(?:\d+|\([a-z0-9ivx]+\))(?:\([a-z0-9ivx]+\))?)?\s*[•:\-—]*/i, '').trim()}`
+                    : undefined,
+                }
+              }
               return chalkboardRef.current.drawNumericalSolution?.(numericalData) || { status: 'ok' }
             } else {
               const parsedNumerical = parseNumericalSolutionPayload(String(numericalData || ''))
+              const probStr = String(parsedNumerical?.problem || parsedNumerical?.given || '')
+              if (Date.now() - lastExplicitGraphAtRef.current > 4000 && probStr) {
+                const autoGraph = extractAutoGraphFromProblemText(`${probStr} ${parsedNumerical?.given || ''}`, resolvedSubject)
+                if (autoGraph) {
+                  lastExplicitGraphAtRef.current = Date.now()
+                  setActiveGraph(autoGraph)
+                }
+              }
+              const numVerify = numPages.length > 0 && probStr ? verifyQuestionAgainstBook(numPages, probStr) : { isTextbook: false }
+              if (numPages.length > 0 && !numVerify.isTextbook && parsedNumerical?.problem && /exercise|textbook/i.test(parsedNumerical.problem)) {
+                parsedNumerical.problem = `Practice Question: ${parsedNumerical.problem.replace(/^(?:textbook(?:\s*pg\.?\s*\d+)?\s*[•:\-\s]*)?(?:exercise(?:\s*set)?\s*\d+(?:\.\d+)?|end-of-chapter\s+exercises?|practice\s+(?:question|problem))(?:\s*[•,:\-\s]*q\.?\s*(?:\d+|\([a-z0-9ivx]+\))(?:\([a-z0-9ivx]+\))?)?\s*[•:\-—]*/i, '').trim()}`
+              }
               return chalkboardRef.current.drawNumericalSolution?.(parsedNumerical) || { status: 'ok' }
             }
           }
@@ -5810,7 +6208,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               classLevel: resolvedClassLevel || activeCurriculum?.class_level || 10,
               subject: resolvedSubject || activeCurriculum?.category || 'Mathematics',
               board: resolvedBoard || 'CBSE',
-              chapterNumber: activeCurriculum?.order_index || activeModule?.order_index || undefined,
+              chapterNumber: resolvedChapterNumber || undefined,
               boardState,
               struggleCount,
             }),
@@ -5835,16 +6233,40 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
         const cleanSpoken = stripSpeechControlArtifacts(spokenText || '').trim()
         if (!cleanSpoken || cleanSpoken.startsWith('[')) return
         if (!/^[A-Da-d]$|[a-zA-Z0-9\u0900-\u097F]{2,}|\d/.test(cleanSpoken)) return
-        if (isNeedTimeIntent(cleanSpoken) && !isRepeatIntent(cleanSpoken) && !isDontUnderstandIntent(cleanSpoken)) {
+        if (isOpenBookIntent(cleanSpoken)) {
+          handleStudentOpenBookIntent(cleanSpoken)
+        }
+        if (
+          (isNeedTimeIntent(cleanSpoken) || (isAwaitingStudentAnswerRef.current && isBoardOrGraphAdjustmentRequest(cleanSpoken))) &&
+          !isRepeatIntent(cleanSpoken) &&
+          !isDontUnderstandIntent(cleanSpoken) &&
+          !isSolveItIntent(cleanSpoken)
+        ) {
           hasUserRespondedSinceQuestionRef.current = false
           isAwaitingStudentAnswerRef.current = true
+          setIsAwaitingStudentAnswer(true)
+          setAwaitingStudentAnswer(true)
+          if (isBoardOrGraphAdjustmentRequest(cleanSpoken)) {
+            const boardText = chalkboardRef.current?.getCompactBoardContext?.(currentConceptIndexRef.current) || ''
+            const autoGraph = extractAutoGraphFromProblemText(boardText, resolvedSubject)
+            if (autoGraph) {
+              lastExplicitGraphAtRef.current = Date.now()
+              setActiveGraph(autoGraph)
+            }
+          }
           return
         }
+        const wasAwaitingAnswer = isAwaitingStudentAnswerRef.current
         hasUserRespondedSinceQuestionRef.current = true
+        if (wasAwaitingAnswer) {
+          chalkboardRef.current?.drawStudentAnswer?.(cleanSpoken)
+          chalkboardRef.current?.setPendingQuestionLock?.(false)
+        }
         if (isSolveItIntent(cleanSpoken) || isExplainStepByStepIntent(cleanSpoken) || isStudentQuestionOrDoubt(cleanSpoken)) {
           isAwaitingStudentAnswerRef.current = false
           setIsAwaitingStudentAnswer(false)
           setAwaitingStudentAnswer(false)
+          chalkboardRef.current?.setPendingQuestionLock?.(false)
         }
       }
     )
@@ -5855,7 +6277,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
     if (
       !isUserTerminatedRef.current &&
       hasSessionStartedRef.current &&
-      (connectionState === 'DISCONNECTED' || connectionState === 'ERROR')
+      connectionState === 'ERROR'
     ) {
       if (reconnectAttemptsRef.current >= 3) {
         console.warn('[Classroom Auto-Reconnect] Maximum reconnect attempts (3) reached. Pausing auto-reconnect.')
@@ -5868,7 +6290,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
         if (
           !isUserTerminatedRef.current &&
           hasSessionStartedRef.current &&
-          (connectionState === 'DISCONNECTED' || connectionState === 'ERROR')
+          connectionState === 'ERROR'
         ) {
           reconnectAttemptsRef.current += 1
           console.log(`[Classroom Auto-Reconnect] Attempting to reconnect session preserving board context and concept index... (Attempt ${reconnectAttemptsRef.current}/3)`)
@@ -6190,19 +6612,13 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               setLastCoveredConcept(targetConceptTitle)
               const totalPgs = bookTotalPagesRef.current || bookTotalPages
               if (totalPgs) {
-                const targetPg = resolveTargetPageForLesson({
+                const { page: targetPg } = resolveBookPageSmart({
                   conceptName: targetConceptTitle,
                   capsuleTitle: activeModule?.title,
-                  chapterNumber: activeCurriculum?.order_index || activeModule?.order_index,
-                  classLevel: resolvedClassLevel || activeCurriculum?.class_level || activeModule?.class_level,
-                  subject: resolvedSubject || activeCurriculum?.category || activeModule?.subject,
-                  pdfPath: bookPdfUrlRef.current || bookPdfUrl || undefined,
                   conceptIndex: pageIdx,
                   totalConcepts: keyConceptsList.length,
                   moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
                   totalModules: Math.max(1, siblingModules.length),
-                  totalPages: totalPgs,
-                  allowApproximatePage: false,
                 })
                 if (targetPg && targetPg >= 1 && targetPg <= totalPgs) {
                   setBookCurrentPage(targetPg)
@@ -6261,11 +6677,11 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             bookTotalPages={bookTotalPages}
             bookChapterTitle={bookChapterTitle}
             onCloseBook={() => setIsBookOpen(false)}
-            onBookPageChange={(page) => setBookCurrentPage(page)}
+            onBookPageChange={handleManualBookPageChange}
           />
 
           {/* Mobile: floating tiles over the board */}
-          {inSession && (
+          {inSession && !isDesktopViewport && (
             <div className="absolute right-2 top-2 z-40 flex flex-col gap-2 md:hidden">
               <div className="flex h-24 w-20 items-center justify-center overflow-hidden rounded-xl bg-[#3C4043] shadow-lg">
                 <ClassroomAvatar
@@ -6292,25 +6708,27 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
 
         {/* Participant tiles (desktop) & completion bottom sheet (mobile) */}
         <aside className="contents md:flex md:w-[220px] md:shrink-0 md:flex-col md:gap-3 md:overflow-y-auto lg:w-[260px]">
-          <div className="relative hidden aspect-[4/3] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#3C4043] md:flex">
-            <ClassroomAvatar
-              state={connectionState}
-              teacherVolumeRef={teacherVolumeRef}
-              userVolumeRef={userVolumeRef}
-              isMuted={isMuted}
-              latestTranscript={latestTranscript}
-              latestVideoFrame={latestVideoFrame}
-              videoMimeType={videoMimeType}
-              onCustomAvatarChange={handleCustomAvatarChange}
-              onSimliControllerReady={handleSimliControllerReady}
-              onSimliActiveChange={handleSimliActiveChange}
-              isAvatarEnabled={isAvatarEnabled}
-              className="h-24 w-24 lg:h-28 lg:w-28"
-            />
-            <div className="absolute bottom-2 left-2 rounded-md bg-black/50 px-2 py-0.5 text-xs text-white">
-              Tutor{connectionState === 'TEACHER_SPEAKING' ? ' · speaking' : ''}
+          {isDesktopViewport && (
+            <div className="relative hidden aspect-[4/3] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#3C4043] md:flex">
+              <ClassroomAvatar
+                state={connectionState}
+                teacherVolumeRef={teacherVolumeRef}
+                userVolumeRef={userVolumeRef}
+                isMuted={isMuted}
+                latestTranscript={latestTranscript}
+                latestVideoFrame={latestVideoFrame}
+                videoMimeType={videoMimeType}
+                onCustomAvatarChange={handleCustomAvatarChange}
+                onSimliControllerReady={handleSimliControllerReady}
+                onSimliActiveChange={handleSimliActiveChange}
+                isAvatarEnabled={isAvatarEnabled}
+                className="h-24 w-24 lg:h-28 lg:w-28"
+              />
+              <div className="absolute bottom-2 left-2 rounded-md bg-black/50 px-2 py-0.5 text-xs text-white">
+                Tutor{connectionState === 'TEACHER_SPEAKING' ? ' · speaking' : ''}
+              </div>
             </div>
-          </div>
+          )}
           <SelfViewTile
             stream={camera.stream}
             isMuted={isMuted}

@@ -447,7 +447,7 @@ def scan_single_pdf(pdf_info: Dict[str, Any]) -> Dict[str, Any]:
         #    (Skip page 1 table-of-contents mentions)
         # -------------------------------------------------------------
         if page_num > 1 or total_pages <= 2:
-            for m in re.finditer(r'(?i)\b(EXERCISE\s+\d+(?:\.\d+)?|EXERCISES|IN-TEXT QUESTIONS|QUESTIONS)\b', text):
+            for m in re.finditer(r'(?i)\b(EXERCISE\s+\d+(?:\.\d+)?|END-OF-CHAPTER\s+EXERCISES|EXERCISES|IN-TEXT\s+QUESTIONS|THINK\s+AND\s+REFLECT|QUESTIONS)\b', text):
                 ex_label = clean_line_text(m.group(1))
                 span_start = m.start()
                 span_len = len(m.group(0))
@@ -459,12 +459,18 @@ def scan_single_pdf(pdf_info: Dict[str, Any]) -> Dict[str, Any]:
                     top_percent = round(max(0.0, min(1.0, top / ph)), 4)
                     
                     num_match = re.search(r'\d+(?:\.\d+)?', ex_label)
-                    ex_num_str = num_match.group(0) if num_match else "End"
+                    upper_label = ex_label.upper()
+                    if num_match:
+                        ex_num_str = num_match.group(0)
+                    elif 'EXERCISE' in upper_label:
+                        ex_num_str = "End"
+                    else:
+                        ex_num_str = f"InText-p{page_num}"
                     
                     ex_obj = {
                         "id": f"exercise-{ex_num_str.lower()}-{page_num}",
                         "number": ex_num_str,
-                        "title": ex_label.upper(),
+                        "title": upper_label,
                         "page": page_num,
                         "bbox": bbox,
                         "topPercent": top_percent,
@@ -483,8 +489,8 @@ def scan_single_pdf(pdf_info: Dict[str, Any]) -> Dict[str, Any]:
                 if not l_str:
                     continue
 
-                # Maths/Science "1. Question..." or Physics/Chem "C.1 Question..."
-                m_q = re.match(r'^(\d+)\.\s+([A-Za-z][^\n\r]*)$', l_str)
+                # Maths/Science "1. Question..." or "*6. Question..." or Physics/Chem "C.1 Question..."
+                m_q = re.match(r'^\*?(\d+)\.\s+([A-Za-z\(\*][^\n\r]*)$', l_str)
                 if not m_q:
                     m_q = re.match(rf'^({ch_num}\.\d+)\.?\s+([A-Za-z][^\n\r]*)$', l_str)
                 if not m_q and ch_in_part != ch_num:

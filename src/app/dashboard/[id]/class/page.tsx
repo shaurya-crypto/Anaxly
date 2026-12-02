@@ -20,28 +20,26 @@ export default function ClassRedirectPage() {
 
   useEffect(() => {
     const supabase = createClient()
+    const querySuffix = typeof window !== 'undefined' ? window.location.search : ''
 
     async function routeToActiveModule() {
       try {
-        // 1-4. Parallel cached reads for profile, progress, and enrollments
+        // Parallel cached reads for profile, slim progress, and enrollments
         const [profile, allProgress, enrollments] = await Promise.all([
           getCachedUserProfile(supabase, userId),
-          getCachedUserProgressList(supabase, userId),
+          getCachedUserProgressList(supabase, userId, { excludeVisualProgress: true }),
           getCachedUserEnrollments(supabase, userId),
         ])
 
-        const isUnlimitedUser = profile?.limit_type === 'unlimited'
-        const maxAllowedModules = profile?.limit_type === 'modules' ? (profile?.max_modules ?? 5) : 1
+        const completedList = (allProgress || []).filter(
+          (p: any) => p.status === 'completed' || Boolean(p.completed_at)
+        )
 
-        const completedList = (allProgress || []).filter((p: any) => p.status === 'completed')
-        if (!isUnlimitedUser && completedList.length >= maxAllowedModules) {
-          router.replace('/pricing')
-          return
-        }
-
-        const inProgRec = (allProgress || []).find((p: any) => p.status === 'in_progress' && p.syllabus_module_id)
+        const inProgRec = (allProgress || []).find(
+          (p: any) => p.status === 'in_progress' && !p.completed_at && p.syllabus_module_id
+        )
         if (inProgRec?.syllabus_module_id) {
-          router.replace(`/dashboard/${userId}/class/${inProgRec.syllabus_module_id}`)
+          router.replace(`/dashboard/${userId}/class/${inProgRec.syllabus_module_id}${querySuffix}`)
           return
         }
 
@@ -65,11 +63,11 @@ export default function ClassRedirectPage() {
         if (candidateMods && candidateMods.length > 0) {
           const nextMod = candidateMods.find((m) => !completedSet.has(m.id))
           const targetModId = nextMod ? nextMod.id : candidateMods[0].id
-          router.replace(`/dashboard/${userId}/class/${targetModId}`)
+          router.replace(`/dashboard/${userId}/class/${targetModId}${querySuffix}`)
           return
         }
 
-        // 5. Absolute fallback: any module in database
+        // Absolute fallback: any module in database
         const { data: anyMod } = await supabase
           .from('syllabus_modules')
           .select('id')
@@ -77,7 +75,7 @@ export default function ClassRedirectPage() {
           .limit(1)
 
         if (anyMod && anyMod.length > 0) {
-          router.replace(`/dashboard/${userId}/class/${anyMod[0].id}`)
+          router.replace(`/dashboard/${userId}/class/${anyMod[0].id}${querySuffix}`)
         } else {
           router.replace(`/dashboard/${userId}`)
         }

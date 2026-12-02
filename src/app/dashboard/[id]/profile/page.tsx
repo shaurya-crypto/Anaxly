@@ -27,18 +27,21 @@ export default async function StudentProfilePage({
     redirect('/login')
   }
 
-  // 1. Fetch cached user profile
-  const profile = await getCachedUserProfile(supabase, user.id)
+  // 1-2. Fetch cached user profile & slim progress list in parallel
+  const [profile, progressRecords] = await Promise.all([
+    getCachedUserProfile(supabase, user.id),
+    getCachedUserProgressList(supabase, user.id, { excludeVisualProgress: true }),
+  ])
 
   if (!profile || !profile.onboarding_completed) {
     redirect('/onboarding')
   }
 
-  // 2. Fetch cached published curriculums & user progress in parallel
-  const [curriculums, progressRecords] = await Promise.all([
-    getCachedCurriculums(supabase, { classLevel: profile?.class_level, isPublished: true }),
-    getCachedUserProgressList(supabase, user.id),
-  ])
+  // 3. Fetch cached published curriculums
+  const curriculums = await getCachedCurriculums(supabase, {
+    classLevel: profile?.class_level,
+    isPublished: true,
+  })
 
   const curriculumIds = curriculums.map((c: any) => c.id).filter(Boolean)
 

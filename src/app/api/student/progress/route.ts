@@ -42,17 +42,18 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized to view progress of other users' }, { status: 403 })
     }
 
-    const profile = await getCachedUserProfile(supabase, targetUserId)
+    const [profile, progressRecords] = await Promise.all([
+      getCachedUserProfile(supabase, targetUserId),
+      getCachedUserProgressList(supabase, targetUserId, { excludeVisualProgress: true }),
+    ])
     const curriculums = await getCachedCurriculums(supabase, {
       classLevel: profile?.class_level,
       isPublished: true,
     })
 
     const curriculumIds = curriculums.map((c: any) => c.id).filter(Boolean)
-    const [modules, progressRecords] = await Promise.all([
-      curriculumIds.length > 0 ? getCachedCurriculumModules(supabase, curriculumIds) : Promise.resolve([]),
-      getCachedUserProgressList(supabase, targetUserId),
-    ])
+    const modules =
+      curriculumIds.length > 0 ? await getCachedCurriculumModules(supabase, curriculumIds) : []
 
     // Compute progress & chapter stats
     const progressSummary = calculateStudentProgress({

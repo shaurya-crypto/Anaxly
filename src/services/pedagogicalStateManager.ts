@@ -77,6 +77,18 @@ export class PedagogicalStateManager {
       return true;
     }
 
+    if (act === 'draw_question' || act === 'draw_exam_question') {
+      this.currentStage = 'CHECK_UNDERSTANDING';
+      console.log(`[PedagogicalStateManager] Tool triggered stage -> CHECK_UNDERSTANDING`);
+      return true;
+    }
+
+    if (act === 'draw_answer_verdict' || /verdict:/i.test(contentStr)) {
+      this.currentStage = 'BOARD_EXAM_NUMERICAL';
+      console.log(`[PedagogicalStateManager] Tool triggered stage -> BOARD_EXAM_NUMERICAL`);
+      return true;
+    }
+
     if (act === 'draw_table' || act === 'draw_flowchart') {
       if (this.getStageIndex() < 2) {
         this.currentStage = 'PRECISE_EXAMPLE';
@@ -106,12 +118,9 @@ export class PedagogicalStateManager {
         this.currentStage = 'BOARD_NUMERICAL';
         console.log(`[PedagogicalStateManager] Tool triggered stage -> BOARD_NUMERICAL`);
       }
-    } else if (act === 'draw_question' || act === 'draw_exam_question' || /checkpoint|question|q:/i.test(contentStr)) {
+    } else if (/checkpoint|question|q:/i.test(contentStr)) {
       this.currentStage = 'CHECK_UNDERSTANDING';
       console.log(`[PedagogicalStateManager] Tool triggered stage -> CHECK_UNDERSTANDING`);
-    } else if (act === 'draw_answer_verdict' || /verdict:/i.test(contentStr)) {
-      this.currentStage = 'BOARD_EXAM_NUMERICAL';
-      console.log(`[PedagogicalStateManager] Tool triggered stage -> BOARD_EXAM_NUMERICAL`);
     }
 
     return true; // Allow non-advancement tools

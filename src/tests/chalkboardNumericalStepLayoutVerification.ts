@@ -15,7 +15,9 @@ import {
   isValidGraphPayload,
 } from '../lib/graphGating'
 import { resolveTargetPageForLesson, resolveTextbookTarget } from '../lib/textbookResolver'
-import { extractEmbeddedFunctionArgs } from '../services/geminiWebSocket'
+import { findBestTextbookPage } from '../lib/textbookPageSearch'
+import { resolveDefaultVoiceForAvatar } from '../lib/voiceAndLanguageConfig'
+import { extractEmbeddedFunctionArgs, GeminiLiveClient } from '../services/geminiWebSocket'
 
 console.log('=== CHALKBOARD NUMERICAL STEP LAYOUT & TYPOGRAPHY VERIFICATION ===\n')
 
@@ -365,6 +367,178 @@ assert(isValidGraphPayload({ formulas: [{ formula: 'y = x', filled: true }] }), 
 assert(classPageFile.includes('if (content.formulas)') && classPageFile.includes('if (content.segments)') && !classPageFile.includes('if (Array.isArray(content.formulas))') && !classPageFile.includes('if (Array.isArray(content.segments))'), 'page.tsx draw_graph must forward both array and string formulas/segments')
 console.log('  [PASS] All regression & live teaching tool wiring checks passed.')
 
-console.log('\n=============================================================')
-console.log('ALL CHALKBOARD NUMERICAL STEP LAYOUT VERIFICATION CHECKS PASSED!')
-console.log('=============================================================')
+// -------------------------------------------------------------
+// SUITE 7: Book Sync, Direct Book Content, Post-Question Wait Lock & Voice Stability
+// -------------------------------------------------------------
+async function runSuite7() {
+  console.log('\n--- SUITE 7: Book Sync, Direct Book Content, Wait Lock & Voice Stability ---')
+
+  // 1. Direct extracted NCERT JSON search (Exercise 1.1 Q(i) Fig. 1.3 -> Page 5)
+  const iemh101Raw = fs.readFileSync(path.resolve('public/textbook-pages/iemh101.json'), 'utf8')
+  const iemh101Doc = JSON.parse(iemh101Raw)
+  const bookSearchHit = findBestTextbookPage(iemh101Doc.pages, 'Exercise 1.1 Q(i) Fig. 1.3')
+  assert(
+    bookSearchHit !== null && bookSearchHit.bestPage === 5,
+    `findBestTextbookPage for Exercise 1.1 Q(i) Fig. 1.3 must resolve to Page 5 (got: ${bookSearchHit?.bestPage})`
+  )
+  const matchedPageText = bookSearchHit!.excerptPages.find((p) => p.page === bookSearchHit!.bestPage)?.text || ''
+  assert(
+    matchedPageText.includes('Fig. 1.3'),
+    'findBestTextbookPage excerpt for Page 5 must include verbatim "Fig. 1.3" textbook content'
+  )
+
+  // 2. resolveTargetPageForLesson split-page exercise solver vs header lookup vs Origin Distance
+  const solverPage = resolveTargetPageForLesson({
+    conceptName: 'Exercise 1.1 Q(i)',
+    capsuleTitle: 'Textbook Exercise Solver 1: Exercise 1.1 & Exercise 1.2 (Room Layout & Grid Math)',
+    classLevel: 9,
+    subject: 'Mathematics',
+    chapterNumber: 1,
+    totalPages: 15,
+    allowApproximatePage: false,
+  })
+  assert.strictEqual(
+    solverPage,
+    5,
+    `resolveTargetPageForLesson for Exercise 1.1 Q(i) in Solver 1 must resolve to Page 5 (got: ${solverPage})`
+  )
+  const headerHit = resolveTextbookTarget({
+    classLevel: 9,
+    subject: 'Mathematics',
+    chapterNumber: 1,
+    conceptName: 'Exercise Set 1.1',
+  })
+  assert.strictEqual(
+    headerHit?.page,
+    4,
+    `resolveTextbookTarget header lookup for Exercise Set 1.1 must remain Page 4 (got: ${headerHit?.page})`
+  )
+  const originDistHit = resolveTextbookTarget({
+    classLevel: 9,
+    subject: 'Mathematics',
+    chapterNumber: 1,
+    conceptName: 'Origin Distance',
+  })
+  assert.strictEqual(
+    originDistHit?.page,
+    11,
+    `resolveTextbookTarget for Origin Distance must resolve to Page 11 (got: ${originDistHit?.page})`
+  )
+
+  // 3. Canonical Gemini Live tool count <= 12 and open_book_page inside write_chalkboard enum
+  const declBlockMatch = wsSource.match(/functionDeclarations:\s*\[([\s\S]*?)\n\s{12}\],/)
+  assert(declBlockMatch, 'geminiWebSocket.ts must declare functionDeclarations block')
+  const toolNames = Array.from(declBlockMatch![1].matchAll(/^ {16}name:\s*"([^"]+)"/gm)).map((m) => m[1])
+  assert.strictEqual(
+    toolNames.length,
+    12,
+    `Gemini Live canonical functionDeclarations must remain 12 (found ${toolNames.length}: ${toolNames.join(', ')})`
+  )
+  assert(
+    wsSource.includes('"open_book_page"'),
+    'write_chalkboard action enum must include "open_book_page"'
+  )
+
+  // 4. Runtime GeminiLiveClient wait lock & same-turn already-solved guard
+  const firedBoardActions: string[] = []
+  const client = new GeminiLiveClient('test-api-key', {
+    onSetupComplete: () => {},
+    onAudioData: () => {},
+    onInterrupted: () => {},
+    onTurnComplete: () => {},
+    onTranscript: () => {},
+    onError: () => {},
+    onClose: () => {},
+    onChalkboardToolCall: (action) => {
+      firedBoardActions.push(action)
+      return { status: 'ok' }
+    },
+  })
+
+  // First solve a problem via draw_numerical, then try posing that exact same problem via draw_question
+  const solveRes = await (client as any).handleSingleToolCall('write_chalkboard', {
+    action: 'draw_numerical',
+    problem: 'Find distance from origin O(0,0) to point P(-5, 12)',
+    given: 'O(0, 0) and P(-5, 12)',
+    formula: 'OP = sqrt(x^2 + y^2)',
+    substitution: 'OP = sqrt((-5)^2 + 12^2)',
+    calculation: 'OP = sqrt(25 + 144) = sqrt(169) = 13',
+    answer: '13 units',
+  })
+  assert.strictEqual(solveRes?.status, 'ok', 'Valid draw_numerical must execute cleanly')
+
+  const duplicateQuestionRes = await (client as any).handleSingleToolCall('write_chalkboard', {
+    action: 'draw_question',
+    content: 'Find distance from origin O(0,0) to point P(-5, 12)',
+  })
+  assert.strictEqual(
+    duplicateQuestionRes?.status,
+    'blocked_already_solved',
+    `Posing the exact already-solved problem in the same turn must be blocked (got: ${duplicateQuestionRes?.status})`
+  )
+
+  // Now set awaitingStudentAnswer = true and ensure draw_note & draw_highlight_box are blocked without calling chalkboard
+  firedBoardActions.length = 0
+  client.setAwaitingStudentAnswer(true)
+  const blockedNoteRes = await (client as any).handleSingleToolCall('write_chalkboard', {
+    action: 'draw_note',
+    content: 'Hint: subtract the x-coordinates',
+  })
+  const blockedBoxRes = await (client as any).handleSingleToolCall('write_chalkboard', {
+    action: 'draw_highlight_box',
+    content: 'Answer is 3 units',
+  })
+  assert.strictEqual(
+    blockedNoteRes?.status,
+    'blocked_waiting_for_student',
+    `draw_note while awaitingStudentAnswer must be blocked (got: ${blockedNoteRes?.status})`
+  )
+  assert.strictEqual(
+    blockedBoxRes?.status,
+    'blocked_waiting_for_student',
+    `draw_highlight_box while awaitingStudentAnswer must be blocked (got: ${blockedBoxRes?.status})`
+  )
+  assert.strictEqual(
+    firedBoardActions.length,
+    0,
+    `Blocked draw_note / draw_highlight_box must NOT invoke onChalkboardToolCall (fired: ${firedBoardActions.join(', ')})`
+  )
+
+  // 5. Voice persona stability helper
+  assert.strictEqual(
+    resolveDefaultVoiceForAvatar('20cfe7d7-cfd7-43ee-9301-72a7c7056eaf'),
+    'Leda',
+    'Female avatar ID must resolve deterministically to Leda'
+  )
+  assert.strictEqual(
+    resolveDefaultVoiceForAvatar('male-or-unknown'),
+    'Charon',
+    'Male or default avatar ID must resolve deterministically to Charon'
+  )
+
+  // 6. page.tsx single-avatar viewport guard, /api/textbook/content loader, open_book_page, and reconnect separation
+  assert(
+    classPageFile.includes('isDesktopViewport') &&
+    classPageFile.includes('/api/textbook/content') &&
+    classPageFile.includes('open_book_page') &&
+    classPageFile.includes('resolveDefaultVoiceForAvatar'),
+    'page.tsx must include isDesktopViewport, /api/textbook/content, open_book_page, and resolveDefaultVoiceForAvatar'
+  )
+  assert(
+    !classPageFile.includes("(connectionState === 'DISCONNECTED' || connectionState === 'ERROR')"),
+    'page.tsx auto-reconnect useEffect must NOT race useGeminiLive on DISCONNECTED state'
+  )
+
+  console.log('  [PASS] Book sync, direct textbook content, wait lock, tool count, and voice stability checks passed.')
+}
+
+runSuite7()
+  .then(() => {
+    console.log('\n=============================================================')
+    console.log('ALL CHALKBOARD NUMERICAL STEP LAYOUT VERIFICATION CHECKS PASSED!')
+    console.log('=============================================================')
+  })
+  .catch((err) => {
+    console.error('\n[FAIL] Verification suite failed:', err)
+    process.exit(1)
+  })

@@ -5,8 +5,8 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import {
   User, Sparkles, Check, RotateCcw, LogOut, ArrowLeft, Shield, Video, VideoOff, CheckCircle2, AlertCircle,
-  Target, CreditCard, Volume2, GraduationCap, Bell, Palette, Keyboard, Search, Mail, Loader2, KeyRound,
-  Eye, EyeOff, NotebookPen, Users, MonitorSmartphone, CalendarClock, ExternalLink, Lock, Download, Trash2, AlertTriangle,
+  Target, Volume2, GraduationCap, Bell, Palette, Keyboard, Search, Mail, Loader2, KeyRound,
+  Eye, EyeOff, NotebookPen, Users, MonitorSmartphone, CalendarClock, ExternalLink, Download, Trash2, AlertTriangle,
 } from 'lucide-react'
 import {
   updateAccountAction,
@@ -21,7 +21,6 @@ import {
   exportMyDataAction,
 } from '@/app/dashboard/actions'
 import { VOICE_OPTIONS } from '@/lib/voiceAndLanguageConfig'
-import { Subscription, SUBSCRIPTION_PLANS } from '@/lib/types/subscription'
 
 
 export interface PrebuiltAvatar {
@@ -109,9 +108,6 @@ export const BOARD_OPTIONS = [
 ]
 
 export const CLASS_LEVEL_OPTIONS = [
-  { id: 'class_6', label: 'Class 6' },
-  { id: 'class_7', label: 'Class 7' },
-  { id: 'class_8', label: 'Class 8' },
   { id: 'class_9', label: 'Class 9' },
   { id: 'class_10', label: 'Class 10' },
   { id: 'class_11', label: 'Class 11' },
@@ -184,7 +180,6 @@ interface SettingsViewProps {
   user: { id: string; email?: string; createdAt?: string; lastSignIn?: string; provider?: string }
   profile: any
   studyPlan?: { target_exam_date?: string | null; daily_study_minutes?: number | null } | null
-  subscription?: Subscription | null
 }
 
 type TabType =
@@ -195,14 +190,12 @@ type TabType =
   | 'goals'
   | 'notifications'
   | 'appearance'
-  | 'billing'
   | 'privacy'
   | 'shortcuts'
 
 const TABS: { id: TabType; label: string; icon: React.ElementType; group: string; desc: string }[] = [
   { id: 'account', label: 'Account', icon: User, group: 'You', desc: 'Name, class, board, password and sessions.' },
   { id: 'goals', label: 'Study goals', icon: Target, group: 'You', desc: 'Exam date and daily study target.' },
-  { id: 'billing', label: 'Billing & plan', icon: CreditCard, group: 'You', desc: 'Your plan, usage and entitlements.' },
   { id: 'avatars', label: 'Tutor avatar', icon: Sparkles, group: 'Classroom', desc: 'Choose who teaches you live.' },
   { id: 'audio', label: 'Voice & audio', icon: Volume2, group: 'Classroom', desc: 'Voice, speed, listening and captions.' },
   { id: 'teaching', label: 'Teaching style', icon: GraduationCap, group: 'Classroom', desc: 'Method, pacing, hints and notes.' },
@@ -328,7 +321,7 @@ function passwordStrength(pw: string) {
 // ---------------------------------------------------------------------------
 // Main view
 // ---------------------------------------------------------------------------
-export function SettingsView({ user, profile, studyPlan = null, subscription = null }: SettingsViewProps) {
+export function SettingsView({ user, profile, studyPlan = null }: SettingsViewProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const paramTab = searchParams.get('tab') as TabType | null
@@ -409,13 +402,6 @@ export function SettingsView({ user, profile, studyPlan = null, subscription = n
       setBusy(null)
     }
   }
-
-  // Plan / usage
-  const tier = subscription?.plan_tier || profile?.subscription_tier || 'free'
-  const plan = SUBSCRIPTION_PLANS[tier as keyof typeof SUBSCRIPTION_PLANS] || SUBSCRIPTION_PLANS.free
-  const classesLimit = subscription?.monthly_classes_limit ?? plan.monthlyClassesLimit
-  const classesUsed = subscription?.monthly_classes_used ?? 0
-  const usagePct = classesLimit > 0 ? Math.min(100, Math.round((classesUsed / classesLimit) * 100)) : 0
 
   const activeAvatar = PREBUILT_AVATARS.find((a) => a.id === selectedAvatarId) || PREBUILT_AVATARS[0]
   const strength = passwordStrength(newPassword)
@@ -758,63 +744,6 @@ export function SettingsView({ user, profile, studyPlan = null, subscription = n
                   </div>
                 </form>
               </Section>
-            )}
-
-            {/* BILLING */}
-            {activeTab === 'billing' && (
-              <>
-                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-accent-primary via-accent-warm to-accent-sage p-6 text-white shadow-md">
-                  <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
-                  <p className="text-xs text-white/70">Current plan</p>
-                  <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
-                    <div>
-                      <h3 className="font-editorial text-4xl">{plan.name}</h3>
-                      <p className="mt-1 text-sm text-white/80">
-                        {subscription?.status ? `${subscription.status} · ` : ''}
-                        {subscription?.current_period_end ? (mounted ? `renews ${new Date(subscription.current_period_end).toLocaleDateString()}` : '') : 'No active billing cycle'}
-                      </p>
-                    </div>
-                    <Link href="/pricing" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-accent-primary transition-transform hover:scale-[1.02]">
-                      {tier === 'free' ? 'Upgrade' : 'Change plan'} <ExternalLink className="h-4 w-4" />
-                    </Link>
-                  </div>
-                  <div className="mt-6">
-                    <div className="flex justify-between text-xs text-white/80">
-                      <span>Live classes this month</span>
-                      <span className="font-mono">
-                        {classesUsed} / {classesLimit}
-                      </span>
-                    </div>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/20">
-                      <div className="h-full rounded-full bg-white transition-all duration-700" style={{ width: `${usagePct}%` }} />
-                    </div>
-                  </div>
-                </div>
-                <Section title="What's included">
-                  <div className="grid gap-px bg-border-subtle sm:grid-cols-2">
-                    {[
-                      ['AI video avatar', subscription?.is_avatar_enabled ?? profile?.is_avatar_enabled !== false],
-                      ['Mock exams', !!subscription?.has_mock_exam_access],
-                      ['Camera scratchpad', !!subscription?.has_camera_scratchpad],
-                      ['Unwatermarked notes', !!subscription?.has_unwatermarked_notes],
-                      ['Parent WhatsApp reports', !!subscription?.has_parent_whatsapp_reports],
-                      ['Morning blitz', !!subscription?.has_morning_blitz],
-                    ].map(([label, on]) => (
-                      <div key={label as string} className="flex items-center justify-between bg-surface px-5 py-3.5 text-sm">
-                        <span className={on ? 'text-ink-primary' : 'text-ink-muted'}>{label as string}</span>
-                        {on ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : <Lock className="h-4 w-4 text-ink-hairline" />}
-                      </div>
-                    ))}
-                  </div>
-                </Section>
-                <p className="text-xs text-ink-muted">
-                  Need a higher limit or an invoice? Email{' '}
-                  <a className="font-medium text-accent-warm hover:underline" href="mailto:shauryaprabhakar097@gmail.com">
-                    shauryaprabhakar097@gmail.com
-                  </a>
-                  .
-                </p>
-              </>
             )}
 
             {/* AVATARS */}

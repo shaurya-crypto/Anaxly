@@ -20,18 +20,12 @@ export function LandingFooter() {
             <Link href="/#what-it-is" className="hover:text-[var(--ink-primary)] transition-colors">
               About Us
             </Link>
-            <Link href="/pricing" className="hover:text-[var(--ink-primary)] transition-colors">
-              Pricing
-            </Link>
             <a
               href="mailto:careers@anaxly.com?subject=Careers%20at%20Anaxly"
               className="hover:text-[var(--ink-primary)] transition-colors"
             >
               Careers
             </a>
-            <Link href="/pricing#faq" className="hover:text-[var(--ink-primary)] transition-colors">
-              FAQ
-            </Link>
             <a
               href="mailto:support@anaxly.com?subject=Contact%20Anaxly"
               className="hover:text-[var(--ink-primary)] transition-colors"

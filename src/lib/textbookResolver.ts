@@ -393,15 +393,20 @@ export function resolveTextbookTarget(query: TextbookResolveQuery): ResolvedText
   if (query.exerciseNumber) {
     const exNumNorm = String(query.exerciseNumber).trim().toLowerCase().replace(/^exercise\s*/i, '')
     const exReg = new RegExp(`\\b(?:exercise|ex\\.?)\\s*${exNumNorm.replace('.', '\\.')}\\b`, 'i')
-    const matchedEx = chapter.exercises.find((ex) => {
-      const eNum = ex.number.toLowerCase()
-      return (
-        eNum === exNumNorm ||
-        eNum.endsWith(`.${exNumNorm}`) ||
-        eNum === `${chapter.chapterNumber}.${exNumNorm}` ||
-        exReg.test(ex.title)
-      )
-    })
+    const matchedEx =
+      (exNumNorm === 'end'
+        ? chapter.exercises.find((ex) => ex.number.toLowerCase() === 'end' && /exercise/i.test(ex.title || '')) ||
+          chapter.exercises.find((ex) => ex.number.toLowerCase() === 'end')
+        : undefined) ||
+      chapter.exercises.find((ex) => {
+        const eNum = ex.number.toLowerCase()
+        return (
+          eNum === exNumNorm ||
+          eNum.endsWith(`.${exNumNorm}`) ||
+          eNum === `${chapter.chapterNumber}.${exNumNorm}` ||
+          exReg.test(ex.title)
+        )
+      })
 
     if (matchedEx) {
       if (query.questionNumber) {
@@ -635,12 +640,37 @@ export function resolveTargetPageForLesson(params: ResolveTargetPageForLessonPar
     }
   }
 
-  // 4. Scan content and conceptName for Exercise, Example, Section, or Theorem patterns
-  const scanText = [content, conceptName].filter(Boolean).join(' ')
+  // 4. Scan content, conceptName, and capsuleTitle for Exercise, Example, Section, or Theorem patterns
+  const scanText = [content, conceptName, capsuleTitle].filter(Boolean).join(' ')
   if (scanText) {
-    // Check Exercise & Question
-    const exMatch = scanText.match(/\b(?:exercise|ex\.?)\s*(\d+(?:\.\d+)?)/i)
-    const qMatch = scanText.match(/\b(?:question|q\.?|problem)\s*(\d+)/i)
+    // Check End-of-Chapter / Back Exercises before numbered Exercise Sets (unless an explicit X.Y exercise is named in content/concept)
+    const numberedExMatch = scanText.match(/\b(?:exercises?(?:\s*set)?|ex\.?)\s*(\d+(?:\.\d+)?)\b/i)
+    const isEndOfChapterMatch = /\b(?:end[-\s]+of[-\s]+chapter\s+exercises?|back\s+exercises?|chapter[-\s]+end\s+exercises?)\b/i.test(scanText)
+    const explicitExMatchInContentOrConcept = [content, conceptName]
+      .filter(Boolean)
+      .join(' ')
+      .match(/\b(?:exercises?(?:\s*set)?|ex\.?)\s*(\d+(?:\.\d+)?)\b/i)
+    const qMatch = scanText.match(/\b(?:questions?|q\.?|problems?)\s*(?:(\d+)|(?:\d*\s*\(([ivxlcdm]+|[a-z]|\d+)\)))/i)
+    const subPartMatch = scanText.match(/\b(?:questions?|q\.?|problems?)\s*\d*\s*\(([ivxlcdm]+|[a-z]|\d+)\)/i)
+    const isExerciseQuestionContext = Boolean(
+      (capsuleTitle && /\b(?:exercise\s*solver|ncert\s*exercise|\bexercises?\s+\d+\.\d+|end[-\s]+of[-\s]+chapter)\b/i.test(capsuleTitle)) ||
+      subPartMatch ||
+      qMatch
+    )
+    if (isEndOfChapterMatch && !explicitExMatchInContentOrConcept) {
+      const endMatched = resolveTextbookTarget({
+        classLevel,
+        subject,
+        chapterNumber,
+        pdfPath,
+        exerciseNumber: 'End',
+        questionNumber: qMatch?.[1] ? qMatch[1] : undefined,
+      })
+      if (endMatched && endMatched.matchType !== 'chapter_first_page' && endMatched.page) {
+        return Math.max(1, Math.min(effectiveTotalPages, endMatched.page))
+      }
+    }
+    const exMatch = explicitExMatchInContentOrConcept || numberedExMatch
     if (exMatch) {
       const matched = resolveTextbookTarget({
         classLevel,
@@ -648,10 +678,21 @@ export function resolveTargetPageForLesson(params: ResolveTargetPageForLessonPar
         chapterNumber,
         pdfPath,
         exerciseNumber: exMatch[1],
-        questionNumber: qMatch ? qMatch[1] : undefined,
+        questionNumber: qMatch?.[1] ? qMatch[1] : undefined,
       })
       if (matched && matched.matchType !== 'chapter_first_page' && matched.page) {
-        return Math.max(1, Math.min(effectiveTotalPages, matched.page))
+        const inlineQuestions = (matched.matchedItem as { questions?: unknown[] } | undefined)?.questions
+        const hasNoInlineQuestions = Array.isArray(inlineQuestions) && inlineQuestions.length === 0
+        // When an Exercise Set heading sits near the bottom of page P and its sub-questions sit on P+1,
+        // open P+1 when solving or asking specific sub-questions while preserving header lookup on P.
+        const resolvedPage =
+          matched.matchType === 'exact_exercise' &&
+          isExerciseQuestionContext &&
+          (hasNoInlineQuestions || (matched.topPercent ?? 0) >= 0.72) &&
+          matched.page < effectiveTotalPages
+            ? matched.page + 1
+            : matched.page
+        return Math.max(1, Math.min(effectiveTotalPages, resolvedPage))
       }
     }
 

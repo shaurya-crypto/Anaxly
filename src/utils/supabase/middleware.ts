@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
-const PUBLIC_PATHS = new Set(['/', '/pricing', '/privacy', '/terms'])
+const PUBLIC_PATHS = new Set(['/', '/privacy', '/terms'])
 // Remembers "this user finished onboarding" so the profile lookup doesn't run on
 // every request. Value is the user id, so it never applies to a different account.
 const ONBOARDED_COOKIE = 'anx_onboarded'

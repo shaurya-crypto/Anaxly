@@ -59,12 +59,26 @@ export function SideBookViewer({
   const cleanPdfUrl = normalizeToSameOriginPdfUrl(pdfUrl)
 
   // Sync internal state ONLY when parent updates targetPage or PDF URL (never re-trigger on local manual page turns!)
+  // Debounce rapid parent targetPage bursts by 120ms (while applying immediately on mount/PDF switch) so Chromium PDFium isn't remounted repeatedly.
+  const hasMountedSyncRef = useRef<boolean>(false)
+  const lastPdfUrlSyncRef = useRef<string | null>(null)
   useEffect(() => {
     if (typeof targetPage === 'number' && targetPage > 0) {
       const intPage = Math.round(targetPage)
       const clamped = Math.max(1, totalPages ? Math.min(intPage, totalPages) : intPage)
-      setCurrentPage(clamped)
-      setInputVal(String(clamped))
+      const isInitialOrPdfSwitch = !hasMountedSyncRef.current || lastPdfUrlSyncRef.current !== cleanPdfUrl
+      hasMountedSyncRef.current = true
+      lastPdfUrlSyncRef.current = cleanPdfUrl
+      const applySync = () => {
+        setCurrentPage((prev) => (prev === clamped ? prev : clamped))
+        setInputVal((prev) => (prev === String(clamped) ? prev : String(clamped)))
+      }
+      if (isInitialOrPdfSwitch) {
+        applySync()
+        return
+      }
+      const t = setTimeout(applySync, 120)
+      return () => clearTimeout(t)
     }
   }, [targetPage, totalPages, cleanPdfUrl])
 

@@ -51,32 +51,25 @@ export async function GET(req: Request) {
     const category = searchParams.get('category')
 
     const supabase = await createClient()
-    let query = supabase.from('chapter_pyqs').select('*')
-
-    if (curriculumId) {
-      query = query.eq('curriculum_id', curriculumId)
-    }
-    if (board) {
-      query = query.eq('board', board)
-    }
-    if (classLevel) {
-      query = query.eq('class_level', classLevel)
-    }
-    if (category) {
-      query = query.eq('category', category)
-    }
-
-    const { data: pyqRecords, error: pyqErr } = await query.order('created_at', { ascending: false })
-
-    if (pyqErr) {
-      console.error('[PYQ API] GET error:', pyqErr)
-      return NextResponse.json({ error: pyqErr.message }, { status: 500 })
-    }
-
-    return NextResponse.json({
-      success: true,
-      pyqs: pyqRecords || [],
+    const pyqRecords = await getCachedChapterPyqs(supabase, {
+      curriculumId,
+      board,
+      classLevel,
+      category,
     })
+
+    return NextResponse.json(
+      {
+        success: true,
+        pyqs: pyqRecords || [],
+      },
+      {
+        status: 200,
+        headers: {
+          'Cache-Control': 'public, max-age=60, stale-while-revalidate=300',
+        },
+      }
+    )
   } catch (err: any) {
     console.error('[PYQ API] GET unhandled error:', err)
     return NextResponse.json(

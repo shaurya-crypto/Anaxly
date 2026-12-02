@@ -25,17 +25,11 @@ export async function GET() {
 
     const profile = await getCachedUserProfile(supabase, user.id)
 
-    const isPaidAvatarTier =
-      profile?.subscription_tier === 'topper' ||
-      profile?.subscription_tier === 'elite' ||
-      profile?.subscription_tier === 'mastery'
-
-    const isExplicitlyAllowed =
-      profile?.is_avatar_enabled === true && (isPaidAvatarTier || profile?.limit_type === 'unlimited')
+    const isExplicitlyAllowed = profile?.is_avatar_enabled !== false
 
     return NextResponse.json({
       available: isExplicitlyAllowed,
-      reason: isExplicitlyAllowed ? 'entitled' : 'upgrade_required',
+      reason: isExplicitlyAllowed ? 'entitled' : 'disabled_for_account',
     })
   } catch {
     return NextResponse.json({ available: false, reason: 'error' })
@@ -72,24 +66,18 @@ export async function POST(req: Request) {
       )
     }
 
-    // 3. Check subscription tier and avatar entitlement (from cache)
+    // 3. Check avatar enablement (from cache)
     const profile = await getCachedUserProfile(supabase, user.id)
 
-    const isPaidAvatarTier =
-      profile?.subscription_tier === 'topper' ||
-      profile?.subscription_tier === 'elite' ||
-      profile?.subscription_tier === 'mastery'
-
-    const isExplicitlyAllowed =
-      profile?.is_avatar_enabled === true && (isPaidAvatarTier || profile?.limit_type === 'unlimited')
+    const isExplicitlyAllowed = profile?.is_avatar_enabled !== false
 
     if (!isExplicitlyAllowed) {
       return NextResponse.json(
         {
           success: false,
           error:
-            'Real-Time AI Video Avatar is exclusively available on Topper Pro and Elite Infinity plans. Please upgrade to unlock face-to-face tutoring.',
-          upgradeRequired: true,
+            'Real-Time AI Video Avatar is disabled for this account.',
+          upgradeRequired: false,
         },
         { status: 403 }
       )

@@ -29,11 +29,6 @@ export async function GET() {
         class_level,
         target_board,
         is_avatar_enabled,
-        limit_type,
-        max_requests,
-        used_requests,
-        max_modules,
-        used_modules,
         total_classes_taken,
         created_at,
         last_active_date
@@ -84,15 +79,7 @@ export async function PATCH(req: Request) {
     }
 
     const body = await req.json()
-    const {
-      userId,
-      is_avatar_enabled,
-      limit_type,
-      max_requests,
-      used_requests,
-      max_modules,
-      used_modules,
-    } = body
+    const { userId, is_avatar_enabled } = body
 
     if (!userId) {
       return NextResponse.json({ error: 'Missing required field: userId' }, { status: 400 })
@@ -102,26 +89,6 @@ export async function PATCH(req: Request) {
 
     if (typeof is_avatar_enabled === 'boolean') {
       updates.is_avatar_enabled = is_avatar_enabled
-    }
-
-    if (limit_type && ['requests', 'modules', 'unlimited'].includes(limit_type)) {
-      updates.limit_type = limit_type
-    }
-
-    if (typeof max_requests === 'number' && !isNaN(max_requests)) {
-      updates.max_requests = Math.max(1, Math.floor(max_requests))
-    }
-
-    if (typeof used_requests === 'number' && !isNaN(used_requests)) {
-      updates.used_requests = Math.max(0, Math.floor(used_requests))
-    }
-
-    if (typeof max_modules === 'number' && !isNaN(max_modules)) {
-      updates.max_modules = Math.max(1, Math.floor(max_modules))
-    }
-
-    if (typeof used_modules === 'number' && !isNaN(used_modules)) {
-      updates.used_modules = Math.max(0, Math.floor(used_modules))
     }
 
     const supabase = createAdminClient()
@@ -153,11 +120,6 @@ export async function PATCH(req: Request) {
           class_level,
           target_board,
           is_avatar_enabled,
-          limit_type,
-          max_requests,
-          used_requests,
-          max_modules,
-          used_modules,
           total_classes_taken,
           created_at,
           last_active_date
@@ -171,14 +133,9 @@ export async function PATCH(req: Request) {
 
     // 2. Fallback to SECURITY DEFINER RPC if direct update didn't run or was blocked by RLS
     if (!updatedProfile) {
-      const { error: rpcErr } = await supabase.rpc('admin_update_student_quota', {
+      const { error: rpcErr } = await supabase.rpc('admin_update_student_avatar', {
         target_user_id: userId,
         new_is_avatar_enabled: typeof updates.is_avatar_enabled === 'boolean' ? updates.is_avatar_enabled : null,
-        new_limit_type: updates.limit_type ?? null,
-        new_max_requests: updates.max_requests ?? null,
-        new_used_requests: updates.used_requests ?? null,
-        new_max_modules: updates.max_modules ?? null,
-        new_used_modules: updates.used_modules ?? null,
         p_secret: adminSecret,
       })
 

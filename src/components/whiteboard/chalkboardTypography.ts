@@ -144,7 +144,7 @@ export function cleanChalkboardTypography(text: string): string {
   out = out.replace(/`([^`]+)`/g, '$1')
   out = out.replace(/\\\\(?=[A-Za-z])/g, '\\')
   out = out.replace(/âˆ›/g, '∛').replace(/âˆš/g, '√')
-  out = out.replace(/\u00C3\s*(?=[\(\[\{\dA-Za-z√])/g, '√')
+  out = out.replace(/\u00C3\s*(?=[\(\[\{\dA-Za-z√+\-])/g, '√')
 
   // 3. Balanced-brace LaTeX nth-root, square-root, and fraction conversions (handles nested ^{2} cleanly)
   out = out.replace(/\\sqrt\s*\[\s*3\s*\]\s*\{/gi, '\\cbrt{')

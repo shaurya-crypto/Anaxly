@@ -170,6 +170,16 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceMapping> = {
   },
 }
 
+export function resolveDefaultVoiceForAvatar(faceId?: string | null): GeminiVoice {
+  const id = (faceId || '').trim().toLowerCase()
+  // Female teacher avatars (Dr. Elena Rostova, Prof. Sarah Jenkins)
+  if (id === '20cfe7d7-cfd7-43ee-9301-72a7c7056eaf' || id === 'd9c96b08-b2ca-48ef-b458-5c4471d9fe09') {
+    return 'Leda'
+  }
+  // Male teacher avatars (Prof. Vikram Raman, Prof. Marcus Chen) or default
+  return 'Charon'
+}
+
 /**
  * Returns the optimal language parameters and matching voice personas
  * for a student's chosen language.

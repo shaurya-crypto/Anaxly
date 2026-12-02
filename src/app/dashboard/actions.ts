@@ -318,21 +318,45 @@ export async function updateStudyPlanAction(payload: {
 
   const { targetExamDate, dailyStudyMinutes, targetCurriculumIds = [] } = payload
 
-  // Check if an active plan exists
+  // Check if an active plan exists (preserve `plan_metadata.schedule` when updating goals)
   const { data: existingPlan } = await supabase
     .from('student_study_plans')
-    .select('id')
+    .select('*')
     .eq('user_id', user.id)
     .eq('is_active', true)
     .maybeSingle()
+
+  const clampedMinutes = Math.min(360, Math.max(15, Math.round(Number(dailyStudyMinutes) || 45)))
+  const existingMeta =
+    existingPlan?.plan_metadata && typeof existingPlan.plan_metadata === 'object'
+      ? { ...existingPlan.plan_metadata }
+      : {}
+  if (existingMeta.schedule && typeof existingMeta.schedule === 'object') {
+    const prevExams = Array.isArray(existingMeta.schedule.exams) ? [...existingMeta.schedule.exams] : []
+    const nextExams =
+      prevExams.length === 0
+        ? [{ id: 'plan-target-exam', name: 'Board exam', date: targetExamDate.slice(0, 10) }]
+        : prevExams.map((ex: any, i: number) =>
+            ex.id === 'plan-target-exam' || (prevExams.length === 1 && i === 0)
+              ? { ...ex, date: targetExamDate.slice(0, 10) }
+              : ex
+          )
+    existingMeta.schedule = {
+      ...existingMeta.schedule,
+      exams: nextExams,
+      dailyMinutes: clampedMinutes,
+      updatedAt: new Date().toISOString(),
+    }
+  }
 
   if (existingPlan) {
     const { error } = await supabase
       .from('student_study_plans')
       .update({
         target_exam_date: targetExamDate,
-        daily_study_minutes: dailyStudyMinutes,
-        target_curriculum_ids: targetCurriculumIds,
+        daily_study_minutes: clampedMinutes,
+        ...(targetCurriculumIds.length > 0 ? { target_curriculum_ids: targetCurriculumIds } : {}),
+        plan_metadata: existingMeta,
         updated_at: new Date().toISOString(),
       })
       .eq('id', existingPlan.id)
@@ -344,8 +368,9 @@ export async function updateStudyPlanAction(payload: {
       .insert({
         user_id: user.id,
         target_exam_date: targetExamDate,
-        daily_study_minutes: dailyStudyMinutes,
+        daily_study_minutes: clampedMinutes,
         target_curriculum_ids: targetCurriculumIds,
+        plan_metadata: existingMeta,
         is_active: true,
       })
 

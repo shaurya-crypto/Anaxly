@@ -231,11 +231,6 @@ export default function AdminPortalPage() {
     class_level: string | null
     target_board: string | null
     is_avatar_enabled: boolean
-    limit_type: 'requests' | 'modules' | 'unlimited'
-    max_requests: number
-    used_requests: number
-    max_modules: number
-    used_modules: number
     total_classes_taken: number
     created_at: string
     last_active_date: string | null
@@ -420,11 +415,6 @@ export default function AdminPortalPage() {
             class_level: u.class_level || 'Class 10',
             target_board: u.target_board || 'CBSE',
             is_avatar_enabled: u.is_avatar_enabled !== false,
-            limit_type: u.limit_type || 'unlimited',
-            max_requests: u.max_requests || 100,
-            used_requests: u.used_requests || 0,
-            max_modules: u.max_modules || 5,
-            used_modules: u.used_modules || 0,
             total_classes_taken: u.total_classes_taken || 0,
             created_at: u.created_at || new Date().toISOString(),
             last_active_date: u.last_active_date || null,
@@ -447,11 +437,6 @@ export default function AdminPortalPage() {
         body: JSON.stringify({
           userId: u.id,
           is_avatar_enabled: u.is_avatar_enabled,
-          limit_type: u.limit_type,
-          max_requests: u.max_requests,
-          used_requests: u.used_requests,
-          max_modules: u.max_modules,
-          used_modules: u.used_modules,
         }),
       })
       const json = await res.json()
@@ -3265,10 +3250,10 @@ export default function AdminPortalPage() {
                 </div>
                 <div>
                   <h2 className="text-lg font-semibold text-white tracking-tight">
-                    User Accounts &amp; Quota Controls
+                    User Accounts &amp; Avatar Controls
                   </h2>
                   <p className="text-xs text-emerald-300/70 font-mono">
-                    Configure individual student usage limits (requests vs modules) and toggle classroom AI Video Avatar permissions
+                    Manage student accounts and toggle classroom AI Video Avatar permissions
                   </p>
                 </div>
               </div>
@@ -3289,7 +3274,7 @@ export default function AdminPortalPage() {
             </div>
 
             {/* Quick Metrics Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 gap-3">
               <div className="p-3.5 rounded-2xl bg-[#0c1610] border border-emerald-900/70 space-y-1">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400/80 block">
                   Total Students
@@ -3307,30 +3292,6 @@ export default function AdminPortalPage() {
                   {adminUsers.filter((u) => u.is_avatar_enabled).length}{' '}
                   <span className="text-xs font-normal text-emerald-400/70 font-sans">
                     / {adminUsers.length} active
-                  </span>
-                </p>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-[#0c1610] border border-emerald-900/70 space-y-1">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400/80 block">
-                  Limited Quotas
-                </span>
-                <p className="text-xl font-bold font-mono text-amber-300">
-                  {adminUsers.filter((u) => u.limit_type !== 'unlimited').length}{' '}
-                  <span className="text-xs font-normal text-emerald-400/70 font-sans">
-                    capped
-                  </span>
-                </p>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-[#0c1610] border border-emerald-900/70 space-y-1">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400/80 block">
-                  Unlimited Access
-                </span>
-                <p className="text-xl font-bold font-mono text-sky-300">
-                  {adminUsers.filter((u) => u.limit_type === 'unlimited').length}{' '}
-                  <span className="text-xs font-normal text-emerald-400/70 font-sans">
-                    students
                   </span>
                 </p>
               </div>
@@ -3495,135 +3456,9 @@ export default function AdminPortalPage() {
                             </p>
                           </div>
 
-                          {/* 2. Limit Type Selector */}
-                          <div className="lg:col-span-4 p-3.5 rounded-xl bg-[#112017] border border-emerald-900/60 space-y-2">
-                            <span className="text-xs font-semibold text-emerald-200 block">
-                              Limit Policy
-                            </span>
-                            <div className="grid grid-cols-3 gap-1">
-                              {(['requests', 'modules', 'unlimited'] as const).map((mode) => {
-                                const isCurrent = u.limit_type === mode
-                                return (
-                                  <button
-                                    key={mode}
-                                    type="button"
-                                    onClick={() => {
-                                      setAdminUsers((prev) =>
-                                        prev.map((item) =>
-                                          item.id === u.id ? { ...item, limit_type: mode } : item
-                                        )
-                                      )
-                                    }}
-                                    className={`py-1.5 px-2 rounded-lg text-[11px] font-mono capitalize transition-all cursor-pointer ${
-                                      isCurrent
-                                        ? 'bg-emerald-600 text-white font-semibold shadow-xs'
-                                        : 'bg-[#08110a] text-emerald-400 hover:bg-emerald-950 border border-emerald-900/50'
-                                    }`}
-                                  >
-                                    {mode}
-                                  </button>
-                                )
-                              })}
-                            </div>
-                            <p className="text-[10px] text-emerald-400/60">
-                              {u.limit_type === 'requests'
-                                ? 'Cap by total questions/prompts sent by student.'
-                                : u.limit_type === 'modules'
-                                ? 'Cap by total curriculum capsules the student can take.'
-                                : 'Full unrestricted access without limits.'}
-                            </p>
-                          </div>
-
-                          {/* 3. Allowance Values & Save */}
-                          <div className="lg:col-span-4 p-3.5 rounded-xl bg-[#112017] border border-emerald-900/60 space-y-2">
-                            {u.limit_type === 'requests' ? (
-                              <div className="space-y-1.5">
-                                <div className="flex items-center justify-between text-xs">
-                                  <span className="text-emerald-200 font-medium">Max Requests:</span>
-                                  <span className="font-mono text-emerald-400">
-                                    Used: {u.used_requests} / {u.max_requests}
-                                  </span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <input
-                                    type="number"
-                                    min="1"
-                                    value={u.max_requests}
-                                    onChange={(e) => {
-                                      const val = parseInt(e.target.value) || 1
-                                      setAdminUsers((prev) =>
-                                        prev.map((item) =>
-                                          item.id === u.id ? { ...item, max_requests: val } : item
-                                        )
-                                      )
-                                    }}
-                                    className="w-24 px-2.5 py-1 rounded-lg bg-[#08110a] border border-emerald-900 text-xs font-mono text-white focus:outline-none focus:border-emerald-500"
-                                  />
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="ghost"
-                                    onClick={() => {
-                                      setAdminUsers((prev) =>
-                                        prev.map((item) =>
-                                          item.id === u.id ? { ...item, used_requests: 0 } : item
-                                        )
-                                      )
-                                    }}
-                                    className="h-7 text-[10px] font-mono text-amber-300 hover:text-amber-100 hover:bg-amber-950/60 px-2"
-                                    title="Reset used requests counter to 0"
-                                  >
-                                    Reset (0)
-                                  </Button>
-                                </div>
-                              </div>
-                            ) : u.limit_type === 'modules' ? (
-                              <div className="space-y-1.5">
-                                <div className="flex items-center justify-between text-xs">
-                                  <span className="text-emerald-200 font-medium">Max Modules:</span>
-                                  <span className="font-mono text-emerald-400">
-                                    Used: {u.used_modules} / {u.max_modules}
-                                  </span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <input
-                                    type="number"
-                                    min="1"
-                                    value={u.max_modules}
-                                    onChange={(e) => {
-                                      const val = parseInt(e.target.value) || 1
-                                      setAdminUsers((prev) =>
-                                        prev.map((item) =>
-                                          item.id === u.id ? { ...item, max_modules: val } : item
-                                        )
-                                      )
-                                    }}
-                                    className="w-24 px-2.5 py-1 rounded-lg bg-[#08110a] border border-emerald-900 text-xs font-mono text-white focus:outline-none focus:border-emerald-500"
-                                  />
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="ghost"
-                                    onClick={() => {
-                                      setAdminUsers((prev) =>
-                                        prev.map((item) =>
-                                          item.id === u.id ? { ...item, used_modules: 0 } : item
-                                        )
-                                      )
-                                    }}
-                                    className="h-7 text-[10px] font-mono text-amber-300 hover:text-amber-100 hover:bg-amber-950/60 px-2"
-                                    title="Reset used modules counter to 0"
-                                  >
-                                    Reset (0)
-                                  </Button>
-                                </div>
-                              </div>
-                            ) : (
-                              <div className="py-2 text-center text-xs text-emerald-300/80 font-mono">
-                                Unlimited Plan Active
-                              </div>
-                            )}
-
+                          {/* 2. Save */}
+                          <div className="lg:col-span-8 flex items-end justify-end p-3.5 rounded-xl bg-[#112017] border border-emerald-900/60">
+                            <div className="w-full max-w-xs space-y-2">
                             {/* Save Button */}
                             <Button
                               type="button"
@@ -3650,6 +3485,7 @@ export default function AdminPortalPage() {
                                 <span>Save Settings</span>
                               )}
                             </Button>
+                            </div>
                           </div>
                         </div>
                       </div>

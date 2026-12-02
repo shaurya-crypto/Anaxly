@@ -15,15 +15,17 @@ import { Label } from '@/components/ui/label'
 import { signOutAction, updatePreferencesAction, enrollCurriculumAction } from '@/app/dashboard/actions'
 import { triggerCompanionGuidance } from '@/components/mascot/companionEvents'
 import { MasteryQuizModal } from '@/components/quiz/MasteryQuizModal'
-import { StudyPlannerCard, StudyPlanData } from './StudyPlannerCard'
+import { StudyPlanData } from './StudyPlannerCard'
+import { ScheduleView } from './schedule/ScheduleView'
+import { HomeExtras } from './HomeExtras'
 import { WeakConceptsReviewCard } from './WeakConceptsReviewCard'
+import { pyqCacheStore } from '@/lib/cache/dataCache'
 import { VOICE_OPTIONS } from '@/lib/voiceAndLanguageConfig'
 import { DashboardNav, NavItem } from './DashboardNav'
 import { UserMenu } from './UserMenu'
 import { HistoryPanel } from './HistoryPanel'
 import { DailyActivityChart } from './DailyActivityChart'
 import { DashCard, StatTile, SectionHeader } from './primitives'
-import { Subscription, SUBSCRIPTION_PLANS, getClassesRemaining } from '@/lib/types/subscription'
 import {
   calculateStudentProgress,
   getCachedStudentProgress,
@@ -97,12 +99,6 @@ interface Profile {
   learning_level?: string | null
   class_level?: string | null
   last_class_date?: string | null
-  limit_type?: 'unlimited' | 'modules' | 'requests' | string | null
-  max_modules?: number | null
-  used_modules?: number | null
-  max_requests?: number | null
-  used_requests?: number | null
-  subscription_tier?: string | null
   completed_chapters_count?: number | null
 }
 
@@ -119,7 +115,6 @@ interface StitchDashboardViewProps {
   progressRecords: ProgressRecord[]
   memories: MemoryItem[]
   studyPlan?: StudyPlanData | null
-  subscription?: Subscription | null
   view?: DashboardViewId
 }
 
@@ -140,7 +135,6 @@ const VIEW_META: Record<DashboardViewId, { title: string; subtitle: string }> = 
 export function StitchDashboardView({
   user,
   profile,
-  subscription = null,
   primaryCurriculum,
   enrolledCurriculums = [],
   allCurriculums = [],
@@ -152,17 +146,32 @@ export function StitchDashboardView({
 }: StitchDashboardViewProps) {
   const router = useRouter()
   const pathname = usePathname()
-  // Views switch on the client (history.pushState) so changing tabs needs no server round-trip.
-  const pathView = pathname?.split('/')[3] as DashboardViewId | undefined
-  const view: DashboardViewId = pathname
-    ? pathView && pathView in VIEW_META
-      ? pathView
-      : pathname.split('/').length <= 3
-      ? 'home'
-      : initialView
-    : initialView
+
+  const resolveViewFromPath = (p: string | null | undefined, fallback: DashboardViewId): DashboardViewId => {
+    if (!p) return fallback
+    const seg = p.split('/')[3] as DashboardViewId | undefined
+    if (seg && seg in VIEW_META) return seg
+    if (p.split('/').length <= 3) return 'home'
+    return fallback
+  }
+
+  // Instant 0ms view state synced with URL history (pushState + popstate) without server round-trips.
+  const [clientView, setClientView] = useState<DashboardViewId>(() => resolveViewFromPath(pathname, initialView))
+  useEffect(() => {
+    setClientView(resolveViewFromPath(pathname, initialView))
+  }, [pathname, initialView])
+  useEffect(() => {
+    const onPopState = () => {
+      setClientView(resolveViewFromPath(window.location.pathname, initialView))
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [initialView])
+
+  const view: DashboardViewId = clientView
   const activeNav = view
   const goToView = (v: DashboardViewId, query = '') => {
+    setClientView(v)
     window.history.pushState(null, '', `/dashboard/${user.id}${v === 'home' ? '' : `/${v}`}${query}`)
     window.scrollTo({ top: 0 })
   }
@@ -217,38 +226,7 @@ export function StitchDashboardView({
   const progressMap = new Map<string, ProgressRecord>()
   progressRecords.forEach((p) => progressMap.set(p.syllabus_module_id, p))
 
-  // Canonical Subscription & Live Class Quota Engine
-  const activePlanTier = subscription?.plan_tier || (profile?.subscription_tier as any) || 'free'
-  const currentPlan = SUBSCRIPTION_PLANS[activePlanTier as keyof typeof SUBSCRIPTION_PLANS] || SUBSCRIPTION_PLANS.free
-  const classesUsed = subscription?.monthly_classes_used ?? 0
-  const classesLimit = subscription?.monthly_classes_limit ?? currentPlan.monthlyClassesLimit
-  const classesRemaining = Math.max(0, classesLimit - classesUsed)
-  const isClassesQuotaExhausted = classesUsed >= classesLimit
-
-  // 1 Free Module Quota Calculation
-  const isUnlimitedUser = profile?.limit_type === 'unlimited' || activePlanTier !== 'free'
-  const maxAllowedModules = profile?.limit_type === 'modules' ? (profile?.max_modules ?? 5) : (activePlanTier === 'free' ? 1 : 999)
-  const completedCapsulesCount = progressRecords.filter((p) => p.status === 'completed' || !!p.completed_at).length
-  const isFreeQuotaExhausted = !isUnlimitedUser && completedCapsulesCount >= maxAllowedModules
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const urlParams = new URLSearchParams(window.location.search)
-      if (urlParams.get('pricing_notice') === 'true' || urlParams.get('limit_reached') === 'true') {
-        router.push('/pricing')
-      }
-    }
-  }, [router])
-
-  const handleModuleClick = (e: React.MouseEvent, targetModId?: string) => {
-    if (isFreeQuotaExhausted) {
-      if (targetModId && isModuleComplete(targetModId)) {
-        return
-      }
-      e.preventDefault()
-      router.push('/pricing')
-    }
-  }
+  const handleModuleClick = (_e: React.MouseEvent, _targetModId?: string) => {}
 
   // Helper to reliably check module completion (respects status === 'completed' or completed_at != null)
   const isModuleComplete = (modId: string) => {
@@ -323,24 +301,34 @@ export function StitchDashboardView({
   const [isLoadingPyqs, setIsLoadingPyqs] = useState(false)
   const [pyqMarkFilter, setPyqMarkFilter] = useState<'all' | '1' | '2' | '3' | '5'>('all')
 
+  // Defer PYQ fetch strictly until `practice` view is active and serve repeat hits from client cache in 0ms
   useEffect(() => {
-    if (!selectedPyqChapterId) return
+    if (view !== 'practice' || !selectedPyqChapterId) return
+    const cacheKey = `client_pyq_${selectedPyqChapterId}`
+    const cached = pyqCacheStore.peekStale<any>(cacheKey)
+    if (cached) {
+      setChapterPyqsData(cached.data)
+      if (!cached.isStale) {
+        setIsLoadingPyqs(false)
+        return
+      }
+    } else {
+      setIsLoadingPyqs(true)
+    }
+
     let isCancelled = false
-    setIsLoadingPyqs(true)
     fetch(`/api/curriculum/pyq?curriculumId=${selectedPyqChapterId}`)
       .then((res) => res.json())
       .then((json) => {
         if (!isCancelled) {
-          if (json.success && Array.isArray(json.pyqs) && json.pyqs.length > 0) {
-            setChapterPyqsData(json.pyqs[0])
-          } else {
-            setChapterPyqsData(null)
-          }
+          const first = json.success && Array.isArray(json.pyqs) && json.pyqs.length > 0 ? json.pyqs[0] : null
+          pyqCacheStore.set(cacheKey, first)
+          setChapterPyqsData(first)
         }
       })
       .catch((err) => {
         console.error('Failed to load dashboard PYQs:', err)
-        if (!isCancelled) setChapterPyqsData(null)
+        if (!isCancelled && !cached) setChapterPyqsData(null)
       })
       .finally(() => {
         if (!isCancelled) setIsLoadingPyqs(false)
@@ -348,7 +336,45 @@ export function StitchDashboardView({
     return () => {
       isCancelled = true
     }
-  }, [selectedPyqChapterId])
+  }, [view, selectedPyqChapterId])
+
+  // Prefetch hot classroom, profile, and settings routes during browser idle time for instant navigation
+  useEffect(() => {
+    const runPrefetch = () => {
+      try {
+        if (activeModule?.id) {
+          router.prefetch(`/dashboard/${user.id}/class/${activeModule.id}`)
+        }
+        router.prefetch(`/dashboard/${user.id}/profile`)
+        router.prefetch(`/dashboard/${user.id}/settings`)
+      } catch {}
+    }
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const id = (window as any).requestIdleCallback(runPrefetch, { timeout: 1500 })
+      return () => (window as any).cancelIdleCallback?.(id)
+    }
+    const timer = setTimeout(runPrefetch, 600)
+    return () => clearTimeout(timer)
+  }, [router, user.id, activeModule?.id])
+
+  // Stable memoized chapter list for ScheduleView (falls back to available class curriculums if none enrolled yet)
+  const scheduleChapters = useMemo(() => {
+    const sourceCurriculums = enrolledCurriculums.length > 0 ? enrolledCurriculums : allAvailableCurriculums
+    const doneSet = new Set(
+      progressRecords.filter((p) => p.status === 'completed' || !!p.completed_at).map((p) => p.syllabus_module_id)
+    )
+    return sourceCurriculums.flatMap((c) =>
+      modules
+        .filter((m) => m.curriculum_id === c.id)
+        .sort((a, b) => a.order_index - b.order_index)
+        .map((m) => ({
+          moduleId: m.id,
+          title: m.title,
+          subject: c.title,
+          completed: doneSet.has(m.id),
+        }))
+    )
+  }, [enrolledCurriculums, allAvailableCurriculums, modules, progressRecords])
 
   // Current active subject in syllabus modal
   const activeSyllabusCategory = selectedSyllabusCategory 
@@ -502,11 +528,6 @@ export function StitchDashboardView({
   }
 
   const handleStartSession = () => {
-    if ((isFreeQuotaExhausted || isClassesQuotaExhausted) && (!activeModule?.id || !isModuleComplete(activeModule.id))) {
-      setLiveModalOpen(false)
-      router.push('/pricing')
-      return
-    }
     setIsStartingSession(true)
     setTimeout(() => {
       setLiveModalOpen(false)
@@ -627,7 +648,11 @@ export function StitchDashboardView({
           <div className="flex shrink-0 items-center gap-2">
 
             <Link
-              href={`/dashboard/${user.id}/class?mode=focus`}
+              href={
+                activeModule?.id
+                  ? `/dashboard/${user.id}/class/${activeModule.id}?mode=focus`
+                  : `/dashboard/${user.id}/class?mode=focus`
+              }
               onClick={(e) => handleModuleClick(e, activeModule?.id)}
               className={`${iconButtonClass} hidden sm:inline-flex`}
               aria-label="Quick focus session"
@@ -667,10 +692,6 @@ export function StitchDashboardView({
               email={user.email}
               avatarUrl={studentAvatar}
               track={studentTrack}
-              planName={currentPlan.name}
-              planTier={activePlanTier}
-              classesRemaining={classesRemaining}
-              classesLimit={classesLimit}
               onOpenQuickPreferences={() => setPreferencesOpen(true)}
             />
           </div>
@@ -915,19 +936,15 @@ export function StitchDashboardView({
           </section>
 
           </>)}
-          {(view === 'schedule') && (<>
-{/* SECTION 2B: DYNAMIC ADAPTIVE EXAM STUDY PLANNER */}
-          <StudyPlannerCard
-            userId={user.id}
-            studyPlan={studyPlan}
-            totalModulesCount={modules.length}
-            completedModulesCount={totalCompletedModules}
-            nextModuleId={activeModule?.id || null}
-            onModuleClick={handleModuleClick}
-          />
-
-          </>)}
-          {(view === 'home' || view === 'schedule') && (<>
+          {(view === 'schedule') && (
+            <ScheduleView
+              userId={user.id}
+              studyPlan={studyPlan}
+              planExamDate={studyPlan?.target_exam_date || null}
+              chapters={scheduleChapters}
+            />
+          )}
+          {(view === 'home') && (<>
           {/* SECTION 3: TODAY'S STRUCTURED LEARNING PLAN */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-12 space-y-4">
@@ -1036,7 +1053,11 @@ export function StitchDashboardView({
                       </div>
                     </div>
                     <Link
-                      href={`/dashboard/${user.id}/class?mode=review`}
+                      href={
+                        activeModule?.id
+                          ? `/dashboard/${user.id}/class/${activeModule.id}?mode=review`
+                          : `/dashboard/${user.id}/class?mode=review`
+                      }
                       onClick={(e) => handleModuleClick(e)}
                       className="sm:self-center flex-shrink-0 px-5 py-2.5 rounded-xl border border-border-subtle bg-surface hover:bg-canvas-soft text-ink-primary text-sm font-medium transition-colors text-center shadow-xs"
                     >
@@ -1061,6 +1082,16 @@ export function StitchDashboardView({
               )}
             </div>
           </section>
+
+          <HomeExtras
+            userId={user.id}
+            studyPlan={studyPlan}
+            activeModuleId={activeModule?.id || null}
+            onOpenQuiz={() => setQuizModalOpen(true)}
+            onOpenSchedule={() => goToView('schedule')}
+            onOpenPractice={() => goToView('practice')}
+            onOpenSyllabus={() => openSyllabus(activeCourse?.id)}
+          />
 
           </>)}
           {(view === 'home' || view === 'practice') && (<>
@@ -1225,14 +1256,26 @@ export function StitchDashboardView({
               </div>
 
               <div className="pt-6 mt-6 border-t border-border-subtle">
-                <Link
-                  href={`/dashboard/${user.id}/class?mode=diagnostic&discipline=${encodeURIComponent(selectedDiscipline)}`}
-                  onClick={(e) => handleModuleClick(e)}
-                  className="w-full flex items-center justify-center gap-2 border border-border-subtle bg-surface hover:bg-canvas-soft text-ink-primary py-2.5 rounded-xl text-sm font-medium transition-colors text-center shadow-xs"
-                >
-                  <span className="material-symbols-outlined text-lg">edit_document</span>
-                  <span>Start 15 questions</span>
-                </Link>
+                {(() => {
+                  const matchedCurr = allAvailableCurriculums.find((c) => c.title === selectedDiscipline)
+                  const matchedModId =
+                    (matchedCurr ? modules.find((m) => m.curriculum_id === matchedCurr.id)?.id : null) ||
+                    activeModule?.id ||
+                    null
+                  const diagHref = matchedModId
+                    ? `/dashboard/${user.id}/class/${matchedModId}?mode=diagnostic&discipline=${encodeURIComponent(selectedDiscipline)}`
+                    : `/dashboard/${user.id}/class?mode=diagnostic&discipline=${encodeURIComponent(selectedDiscipline)}`
+                  return (
+                    <Link
+                      href={diagHref}
+                      onClick={(e) => handleModuleClick(e, matchedModId || undefined)}
+                      className="w-full flex items-center justify-center gap-2 border border-border-subtle bg-surface hover:bg-canvas-soft text-ink-primary py-2.5 rounded-xl text-sm font-medium transition-colors text-center shadow-xs"
+                    >
+                      <span className="material-symbols-outlined text-lg">edit_document</span>
+                      <span>Start 15 questions</span>
+                    </Link>
+                  )
+                })()}
               </div>
             </div>
 
@@ -1882,9 +1925,6 @@ export function StitchDashboardView({
               href={activeModule?.id ? `/dashboard/${user.id}/class/${activeModule.id}` : `/dashboard/${user.id}/class`}
               onClick={(e) => {
                 handleModuleClick(e, activeModule?.id)
-                if (isFreeQuotaExhausted && (!activeModule?.id || !isModuleComplete(activeModule.id))) {
-                  setNotesDialogOpen(false)
-                }
               }}
               className="px-5 py-2 rounded-xl bg-primary text-white font-semibold font-label-md hover:bg-accent-hover text-center"
             >
@@ -1970,9 +2010,6 @@ export function StitchDashboardView({
                 onChange={(e) => setSelectedClass(e.target.value)}
                 className="w-full p-2.5 rounded-xl border border-border-subtle bg-surface text-ink-primary text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/20"
               >
-                <option value="Class 6">Class 6</option>
-                <option value="Class 7">Class 7</option>
-                <option value="Class 8">Class 8</option>
                 <option value="Class 9">Class 9</option>
                 <option value="Class 10">Class 10</option>
                 <option value="Class 11">Class 11</option>

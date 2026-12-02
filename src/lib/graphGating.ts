@@ -1357,3 +1357,94 @@ export function buildGraphPayloadFromMafsConfig(
 
   return isValidGraphPayload(payload) ? payload : null
 }
+
+/**
+ * Automatically extracts Cartesian coordinate points and connecting segments/polygons from a
+ * question or numerical problem text so Maths/Physics coordinate graphs appear without manual prompting.
+ */
+export function extractAutoGraphFromProblemText(
+  rawText: string,
+  subject = 'Mathematics'
+): GraphPayload | null {
+  const text = (rawText || '').trim()
+  if (!text) return null
+
+  const seen = new Set<string>()
+  const pts: GraphPointItem[] = []
+  const pointRx = /(?:([A-Z](?:['₀-₉])?)\s*)?\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/g
+  let m: RegExpExecArray | null
+  while ((m = pointRx.exec(text)) !== null) {
+    const label = m[1] ? m[1].trim() : ''
+    const x = Number(m[2])
+    const y = Number(m[3])
+    if (!Number.isFinite(x) || !Number.isFinite(y)) continue
+    // Ignore obvious year/date/percentage false positives if huge
+    if (Math.abs(x) > 500 || Math.abs(y) > 500) continue
+    const key = `${Math.round(x * 1000)}:${Math.round(y * 1000)}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    pts.push({
+      x,
+      y,
+      label: label || `P${pts.length + 1}`,
+      color: ['#DC2626', '#2563EB', '#059669', '#D97706'][pts.length % 4],
+    })
+  }
+
+  if (/\borigin\b/i.test(text) && !seen.has('0:0')) {
+    seen.add('0:0')
+    pts.push({ x: 0, y: 0, label: 'O', color: '#059669' })
+  }
+
+  if (pts.length < 2) return null
+
+  const lower = text.toLowerCase()
+  const wantsClosedFigure =
+    pts.length >= 3 &&
+    /\b(?:triangle|quadrilateral|rectangle|square|parallelogram|rhombus|trapezium|polygon|vertices|join|connect|sides|right-angled|equilateral|isosceles|perimeter|area)\b/i.test(
+      lower
+    )
+  const wantsSegment =
+    pts.length === 2 &&
+    /\b(?:distance|segment|midpoint|join|connect|line|collinear|slope|length)\b/i.test(lower)
+
+  const segments: GraphSegmentItem[] = []
+  const segColors = ['#0EA5E9', '#E11D48', '#16A34A', '#D97706']
+  if (wantsClosedFigure) {
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i]
+      const b = pts[(i + 1) % pts.length]
+      const segLabel =
+        a.label && b.label && a.label.length <= 2 && b.label.length <= 2
+          ? `${a.label}${b.label}`
+          : undefined
+      segments.push({
+        start: [a.x, a.y],
+        end: [b.x, b.y],
+        label: segLabel,
+        color: segColors[i % segColors.length],
+      })
+    }
+  } else if (wantsSegment) {
+    const a = pts[0]
+    const b = pts[1]
+    segments.push({
+      start: [a.x, a.y],
+      end: [b.x, b.y],
+      label: a.label && b.label && a.label.length <= 2 && b.label.length <= 2 ? `${a.label}${b.label}` : undefined,
+      color: '#2563EB',
+    })
+  }
+
+  const titleMatch = text.replace(/^(?:Practice Question|Textbook[^:]*):\s*/i, '').trim()
+  const shortTitle = titleMatch.length > 52 ? `${titleMatch.slice(0, 49)}...` : titleMatch
+  const payload: GraphPayload = {
+    points: pts,
+    ...(segments.length > 0 ? { segments } : {}),
+    title: shortTitle || 'Coordinate Geometry Plot',
+  }
+
+  if (!isValidGraphPayload(payload)) return null
+  if (!isLegitimateGraphTopic(shortTitle || 'coordinate plot', subject, payload)) return null
+  return payload
+}

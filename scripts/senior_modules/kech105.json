@@ -1,0 +1,1933 @@
+[
+  {
+    "order_index": 1,
+    "title": "Thermodynamic Terms, Internal Energy & First Law of Thermodynamics",
+    "description": "[CBSE Mid-Term Examination Syllabus] Master the foundational language of chemical thermodynamics: system, surroundings, boundary, open/closed/isolated systems, macroscopic state functions (p, V, T, U), adiabatic work, heat, IUPAC sign conventions, and the mathematical & physical statement of the First Law of Thermodynamics (∆U = q + w).",
+    "class_level": "Class 11",
+    "board": "CBSE",
+    "estimated_minutes": 45,
+    "subtopics": [
+      "5.1 Thermodynamic terms",
+      "5.1.1 The System and the Surroundings",
+      "5.1.2 Types of the System",
+      "5.1.3 The State of the System",
+      "5.1.4 The Internal Energy as a State Function — (a) Work, (b) Heat, (c) The general case"
+    ],
+    "key_concepts": [
+      "System, Surroundings & Boundary (Pg. 2)",
+      "Open, Closed & Isolated Systems (Pg. 2-3)",
+      "Macroscopic State & State Functions (p, V, T, n) (Pg. 3)",
+      "Internal Energy (U) as Total System Energy (Pg. 3-4)",
+      "Adiabatic Work & Joule's Equivalence Experiment (Pg. 3-4)",
+      "Heat (q) & IUPAC Sign Conventions for q and w (Pg. 4)",
+      "First Law of Thermodynamics: ∆U = q + w (Pg. 5)"
+    ],
+    "success_criteria": "Student can classify any chemical apparatus as an open, closed, or isolated system; distinguish state functions from path functions; apply IUPAC sign conventions for heat (q) and work (w) without error; and compute ∆U = q + w for adiabatic, constant-volume, and general processes.",
+    "chapter_notes": "### 1. Real-Life Hook (Predict–Observe–Explain & Johnstone's Triangle)\n- **Macroscopic**: Pour hot chai into three containers: an open ceramic cup, a sealed steel flask, and a vacuum thermos flask. After 30 minutes, the open cup loses both steam (matter) and warmth (energy); the steel flask keeps all the tea inside (no matter lost) but cools down (energy lost); the thermos keeps both hot tea and heat trapped!\n- **Sub-microscopic**: Inside the cup, fast-moving H₂O molecules escape into the air and collide with cooler air molecules, transferring kinetic energy across the boundary.\n- **Symbolic**: $\\text{Universe} = \\text{System} + \\text{Surroundings}$.\n\n### 2. System, Surroundings & Types of Systems (NCERT 5.1.1 – 5.1.2)\n- **System**: The specific part of the universe under thermodynamic observation (e.g., reactants A + B in a beaker).\n- **Surroundings**: Everything else in the universe that can interact with the system (e.g., the room around the beaker).\n- **Boundary**: The real or imaginary wall separating the system from the surroundings.\n\n| System Type | Matter Exchange | Energy Exchange | Classic NCERT Example |\n| :--- | :--- | :--- | :--- |\n| **Open System** | Yes (Possible) | Yes (Possible) | Reactants in an open beaker |\n| **Closed System** | No | Yes (Possible) | Reactants in a closed conducting vessel (copper/steel) |\n| **Isolated System** | No | No | Reactants in a thermos flask or closed insulated vessel |\n\n### 3. State of the System & State Functions (NCERT 5.1.3)\n- Unlike mechanics (which tracks position and velocity of every particle), thermodynamics uses **macroscopic (bulk) properties**: pressure ($p$), volume ($V$), temperature ($T$), and amount ($n$).\n- **State Functions (State Variables)**: Properties whose values depend **only on the initial and final states** of the system and **not on the path** taken (e.g., $p, V, T, U, H, S, G$). Analogy: Volume of water in a pond depends only on the level, not whether it came from rain or a tubewell.\n- **Path Functions**: Quantities like heat ($q$) and work ($w$) that depend on *how* the change is carried out.\n\n### 4. Internal Energy ($U$) & Joule's Experiment (NCERT 5.1.4)\n- **Internal Energy ($U$)**: The sum of all chemical, electrical, mechanical, and thermal energies of the particles in a system. Only **changes** in internal energy ($\\Delta U = U_2 - U_1$) can be measured, not absolute $U$.\n- **Adiabatic Process**: A process with **no heat transfer** ($q = 0$) across an **adiabatic wall** (insulated boundary).\n- **Joule's Experiment (1840–50)**: Doing $1\\text{ kJ}$ of mechanical work (paddle wheel) or $1\\text{ kJ}$ of electrical work (immersion rod) on water in an adiabatic vessel produces the **exact same temperature rise** $\\Delta T = T_B - T_A$. Thus, $\\Delta U = U_2 - U_1 = w_{\\text{ad}}$, proving $U$ is a **state function**.\n\n### 5. IUPAC Sign Conventions & First Law of Thermodynamics\n\n| Quantity | Positive ($+$) | Negative ($-$) |\n| :--- | :--- | :--- |\n| **Heat ($q$)** | Heat absorbed **by** the system from surroundings | Heat evolved **by** the system to surroundings |\n| **Work ($w$)** | Work done **on** the system (e.g., compression) | Work done **by** the system (e.g., expansion) |\n| **$\\Delta U$** | Internal energy of system increases | Internal energy of system decreases |\n\n- **Mathematical Statement of First Law**:\n  $$\\Delta U = q + w$$\n- **Physical Statement**: *The energy of an isolated system is constant* (Law of Conservation of Energy: energy can neither be created nor destroyed). For an isolated system, $q = 0$ and $w = 0 \\Rightarrow \\Delta U = 0$.",
+    "common_misconceptions": [
+      "Confusing Physics vs. IUPAC Chemistry sign convention for work: in Chemistry (IUPAC), work done ON the system is +w and work done BY the system is -w (so ∆U = q + w, NOT q - w).",
+      "Thinking heat (q) and work (w) are state functions because ∆U = q + w is a state function. Individually q and w are path functions; only their sum (q + w) is path-independent.",
+      "Assuming absolute internal energy U of a system can be measured. Only ∆U = U₂ - U₁ is measurable.",
+      "Forgetting that an isolated system has BOTH q = 0 and w = 0, whereas an adiabatic system only requires q = 0 (work w can still be non-zero)."
+    ],
+    "worked_examples": [
+      {
+        "problem": "Express the change in internal energy of a system when (i) No heat is absorbed by the system from the surroundings, but work (w) is done on the system. What type of wall does the system have? (ii) No work is done on the system, but q amount of heat is taken out from the system and given to the surroundings. What type of wall does the system have? (iii) w amount of work is done by the system and q amount of heat is supplied to the system. What type of system would it be?",
+        "given": "(i) q = 0, work done on system = +w (adiabatic work w_ad); (ii) w = 0, heat taken out = -q; (iii) work done by system = -w, heat supplied = +q",
+        "formula": "∆U = q + w (First Law of Thermodynamics)",
+        "substitution": "(i) ∆U = 0 + w_ad; (ii) ∆U = -q + 0; (iii) ∆U = (+q) + (-w)",
+        "calculation": "(i) Since no heat crosses the boundary (q = 0), the wall is adiabatic and ∆U = w_ad.\n(ii) Since heat is transferred out of the system with w = 0, the walls are thermally conducting and ∆U = -q.\n(iii) Since both heat and work are exchanged without matter transfer, it is a closed system and ∆U = q - w.",
+        "finalAnswer": "(i) ∆U = w_ad, adiabatic wall; (ii) ∆U = -q, thermally conducting walls; (iii) ∆U = q - w, closed system",
+        "unit": "J or kJ",
+        "source": "textbook",
+        "pdf_page": 5,
+        "exact_heading": "Problem 5.1"
+      },
+      {
+        "problem": "A gas enclosed in a cylinder absorbs 450 J of heat from its surroundings and simultaneously performs 180 J of expansion work against the atmosphere. Calculate the change in internal energy (∆U) of the gas.",
+        "given": "Heat absorbed by system, q = +450 J; Work done BY system, w = -180 J",
+        "formula": "∆U = q + w",
+        "substitution": "∆U = (+450 J) + (-180 J)",
+        "calculation": "∆U = 450 - 180 = +270 J",
+        "finalAnswer": "+270",
+        "unit": "J",
+        "source": "practice",
+        "pdf_page": 5,
+        "exact_heading": "Section 5.1.4 (c) Practice"
+      },
+      {
+        "problem": "In an adiabatic compression, a piston does 2.5 kJ of work on 1 mol of an ideal gas. Find the heat transferred (q) and the change in internal energy (∆U) of the gas.",
+        "given": "Adiabatic process ⇒ q = 0; Work done ON the system, w_ad = +2.5 kJ",
+        "formula": "∆U = q + w",
+        "substitution": "∆U = 0 + (+2.5 kJ)",
+        "calculation": "Since the vessel is adiabatic, no heat enters or leaves (q = 0).\nTherefore, ∆U = w_ad = +2.5 kJ (internal energy increases).",
+        "finalAnswer": "q = 0 kJ, ∆U = +2.5 kJ",
+        "unit": "kJ",
+        "source": "practice",
+        "pdf_page": 4,
+        "exact_heading": "Section 5.1.4 (a) Practice"
+      }
+    ],
+    "ai_system_prompt_context": "Start with `open_book_page` on page 2. Hook the student with the 3-cup chai analogy (open cup, sealed steel bottle, thermos flask) to introduce Open, Closed, and Isolated systems. Use `draw_table` to compare the 3 systems and IUPAC sign conventions (+q, -q, +w, -w). Use `draw_flowchart` for `System + Surroundings = Universe -> Open | Closed | Isolated` and `∆U = q + w`. Walk through `Problem 5.1` (Pg. 5) interactively by asking the student the sign of q and w before writing each part.",
+    "visual_lesson_plan": {
+      "title": "Thermodynamic Systems, State Functions & First Law",
+      "diagram_type": "draw_flowchart",
+      "chapter_flowchart": "Universe = System + Surroundings -> Classify Boundary: Open (Matter + Energy) | Closed (Energy Only) | Isolated (Neither) -> State Change via ∆U = q + w -> Adiabatic (q = 0, ∆U = w_ad) | Constant Volume (w = 0, ∆U = q_V)",
+      "textbook_definitions": [
+        {
+          "concept": "System and Surroundings",
+          "definition": "A system in thermodynamics refers to that part of universe in which observations are made and remaining universe constitutes the surroundings.",
+          "si_units": "Dimensionless classification"
+        },
+        {
+          "concept": "State Function",
+          "definition": "Variables like p, V, T are called state variables or state functions because their values depend only on the state of the system and not on how it is reached.",
+          "si_units": "Depends on property (Pa, m³, K)"
+        },
+        {
+          "concept": "Adiabatic Process",
+          "definition": "Adiabatic process is a process in which there is no transfer of heat between the system and surroundings.",
+          "si_units": "q = 0 J"
+        },
+        {
+          "concept": "First Law of Thermodynamics",
+          "definition": "The energy of an isolated system is constant (∆U = q + w); energy can neither be created nor be destroyed.",
+          "si_units": "Joule (J)"
+        }
+      ],
+      "textbook_examples": [
+        {
+          "title": "Beaker vs. Conducting Vessel vs. Thermos Flask",
+          "scenario": "Reactants in an open beaker (open system), a closed copper/steel vessel (closed system), and a thermos flask (isolated system) illustrating Fig. 5.2 (Pg. 2-3)."
+        },
+        {
+          "title": "Joule's Paddle-Wheel & Immersion Rod Experiment",
+          "scenario": "Doing 1 kJ of mechanical work vs 1 kJ of electrical work on water in an adiabatic container produces the exact same temperature rise ∆T = TB - TA (Pg. 4)."
+        }
+      ],
+      "textbook_exercises": [
+        {
+          "exercise_number": "5.1",
+          "exercise_title": "In-Text Problem 5.1",
+          "questions": [
+            {
+              "q_num": "5.1",
+              "question_type": "In-Text",
+              "question": "Express the change in internal energy of a system when (i) No heat is absorbed by the system from the surroundings, but work (w) is done on the system. What type of wall does the system have? (ii) No work is done on the system, but q amount of heat is taken out from the system and given to the surroundings. What type of wall does the system have? (iii) w amount of work is done by the system and q amount of heat is supplied to the system. What type of system would it be?",
+              "solution_method": "Apply ∆U = q + w with IUPAC sign conventions.",
+              "source": "textbook",
+              "pdf_page": 5
+            }
+          ]
+        }
+      ],
+      "concept_visuals": [
+        {
+          "concept_title": "System, Surroundings & Boundary (Pg. 2)",
+          "diagram_title": "System, Boundary and Surroundings",
+          "what_to_make": "Labeled schematic showing beaker reaction mixture as System, beaker wall as Boundary, and surrounding room as Surroundings.",
+          "what_to_explain": "Universe = System + Surroundings; boundary can be real or imaginary.",
+          "image_search_query": "thermodynamics system surroundings boundary diagram",
+          "video_search_query": "animated short video showing animation to understand thermodynamic system and surroundings"
+        },
+        {
+          "concept_title": "Open, Closed & Isolated Systems (Pg. 2-3)",
+          "diagram_title": "Comparison of Open, Closed and Isolated Systems",
+          "what_to_make": "Three side-by-side vessels showing arrows for matter and energy exchange.",
+          "what_to_explain": "Open exchanges both matter and energy; closed exchanges only energy; isolated exchanges neither.",
+          "image_search_query": "open closed isolated thermodynamic systems diagram",
+          "video_search_query": "animated short video showing animation to understand open closed and isolated systems"
+        },
+        {
+          "concept_title": "Macroscopic State & State Functions (p, V, T, n) (Pg. 3)",
+          "diagram_title": "State Function vs Path Independence",
+          "what_to_make": "Two paths between State A (p₁, V₁, T₁) and State B (p₂, V₂, T₂) showing ∆T is identical.",
+          "what_to_explain": "State functions depend only on initial and final states, not on the path.",
+          "image_search_query": "state function vs path function thermodynamics",
+          "video_search_query": "animated short video showing animation to understand state functions in thermodynamics"
+        },
+        {
+          "concept_title": "Internal Energy (U) as Total System Energy (Pg. 3-4)",
+          "diagram_title": "Components of Internal Energy U",
+          "what_to_make": "Molecular box showing translational, rotational, vibrational, and chemical bond energies summing to U.",
+          "what_to_explain": "U is the sum of all microscopic energies; we only measure ∆U = U₂ - U₁.",
+          "image_search_query": "internal energy molecules thermodynamics diagram",
+          "video_search_query": "animated short video showing animation to understand internal energy thermodynamics"
+        },
+        {
+          "concept_title": "Adiabatic Work & Joule's Equivalence Experiment (Pg. 3-4)",
+          "diagram_title": "Joule's Adiabatic Paddle Wheel Experiment",
+          "what_to_make": "Insulated thermos vessel with paddle wheel vs immersion heater producing same ∆T.",
+          "what_to_explain": "Equal adiabatic work produces the same change of state regardless of mechanical or electrical path.",
+          "image_search_query": "Joule paddle wheel experiment adiabatic work",
+          "video_search_query": "animated short video showing animation to understand Joule adiabatic work experiment"
+        },
+        {
+          "concept_title": "Heat (q) & IUPAC Sign Conventions for q and w (Pg. 4)",
+          "diagram_title": "IUPAC Sign Convention Box",
+          "what_to_make": "System box with inward arrows (+q, +w) and outward arrows (-q, -w).",
+          "what_to_explain": "Anything entering the system (+q, +w) increases ∆U; anything leaving (-q, -w) decreases ∆U.",
+          "image_search_query": "IUPAC sign convention heat work thermodynamics",
+          "video_search_query": "animated short video showing animation to understand IUPAC sign convention heat and work"
+        },
+        {
+          "concept_title": "First Law of Thermodynamics: ∆U = q + w (Pg. 5)",
+          "diagram_title": "First Law Energy Balance",
+          "what_to_make": "Linear conservation plot showing ∆U = q + w across constant-volume and adiabatic limits.",
+          "what_to_explain": "Energy of an isolated system is constant; ∆U = q + w.",
+          "image_search_query": "first law of thermodynamics diagram",
+          "video_search_query": "animated short video showing animation to understand first law of thermodynamics",
+          "mafs_graph_config": {
+            "x_range": [-10, 10],
+            "y_range": [-10, 10],
+            "grid": true,
+            "curves": [
+              { "fn": "x + 3", "color": "#2563eb" }
+            ],
+            "points": [
+              { "x": 0, "y": 3, "label": "w=0, ∆U=q=+3" },
+              { "x": -3, "y": 0, "label": "∆U=0 (q=-w)" }
+            ]
+          }
+        }
+      ],
+      "concept_questions": [
+        {
+          "source": "practice",
+          "question": "A sealed steel pressure cooker with its whistle weight removed is heated on a stove. Is it an open, closed, or isolated system? Why?",
+          "type": "short_answer",
+          "ideal_answer": "It is an open system because both heat energy (from the stove) and matter (steam escaping through the open vent) cross the boundary.",
+          "socratic_hint": "Ask yourself: can steam escape when the whistle weight is removed?"
+        },
+        {
+          "source": "practice",
+          "question": "If you heat 1 L of water from 25 °C to 35 °C directly, vs. cooling it to 10 °C first and then heating it to 35 °C, is ∆T the same? What does this prove about T?",
+          "type": "short_answer",
+          "ideal_answer": "Yes, ∆T = +10 °C in both cases. This proves temperature T is a state function, independent of the path taken.",
+          "socratic_hint": "Compare (final T - initial T) for both routes."
+        },
+        {
+          "source": "practice",
+          "question": "Under IUPAC conventions, if a gas expands and pushes a piston outward, what is the sign of w?",
+          "type": "short_answer",
+          "ideal_answer": "Negative (-w), because the system is doing work on the surroundings, so its internal energy decreases.",
+          "socratic_hint": "Think of the system as a bank account: when the system spends energy doing work, does its balance go up or down?"
+        },
+        {
+          "source": "practice",
+          "question": "Why can we measure ∆U = U₂ - U₁ experimentally, but not the absolute value U₁ of a system?",
+          "type": "short_answer",
+          "ideal_answer": "Because U is the sum of countless microscopic energies (nuclear, electronic, bond, translational, etc.) with no universal zero reference; we can only measure energy transferred as q and w during a change.",
+          "socratic_hint": "Can we easily sum every subatomic and chemical bond energy in a mole of molecules?"
+        }
+      ]
+    },
+    "quiz_questions": [
+      {
+        "question": "Which of the following is NOT a state function?",
+        "type": "mcq",
+        "options": ["Internal energy (U)", "Temperature (T)", "Work (w)", "Volume (V)"],
+        "correct_answer": "Work (w)",
+        "explanation": "Work (w) and heat (q) depend on the path taken between two states, whereas p, V, T, and U are state functions.",
+        "hint": "Recall which two quantities in ∆U = q + w depend on the route."
+      },
+      {
+        "question": "Reactants kept in a closed copper vessel represent which type of system?",
+        "type": "mcq",
+        "options": ["Open system", "Closed system", "Isolated system", "Adiabatic system"],
+        "correct_answer": "Closed system",
+        "explanation": "A closed copper vessel prevents matter exchange, while copper's conducting walls allow heat (energy) exchange.",
+        "hint": "Can matter escape a closed vessel? Can heat pass through copper?"
+      },
+      {
+        "question": "For an adiabatic process, which condition always holds true?",
+        "type": "mcq",
+        "options": ["∆T = 0", "w = 0", "q = 0", "∆U = 0"],
+        "correct_answer": "q = 0",
+        "explanation": "By definition, an adiabatic wall prevents any transfer of heat between system and surroundings, so q = 0.",
+        "hint": "Think of a thermos flask wall."
+      },
+      {
+        "question": "A system absorbs 500 J of heat and has 200 J of work done ON it. What is ∆U?",
+        "type": "mcq",
+        "options": ["+300 J", "-300 J", "+700 J", "-700 J"],
+        "correct_answer": "+700 J",
+        "explanation": "By IUPAC convention, heat absorbed q = +500 J and work done ON the system w = +200 J. Thus ∆U = q + w = +700 J.",
+        "hint": "Both heat absorbed and work done ON the system carry a + sign."
+      },
+      {
+        "question": "What is the value of ∆U for an isolated system?",
+        "type": "short_answer",
+        "options": [],
+        "correct_answer": "0",
+        "explanation": "In an isolated system, neither heat (q = 0) nor work (w = 0) crosses the boundary, so ∆U = q + w = 0.",
+        "hint": "First Law: energy of an isolated system is constant."
+      },
+      {
+        "question": "Who demonstrated between 1840–50 that equal amounts of mechanical and electrical adiabatic work produce the same ∆T?",
+        "type": "mcq",
+        "options": ["Hess", "J. P. Joule", "Gibbs", "Carnot"],
+        "correct_answer": "J. P. Joule",
+        "explanation": "J. P. Joule's experiments proved that adiabatic work w_ad depends only on the initial and final states, establishing U as a state function.",
+        "hint": "The SI unit of energy is named after this scientist."
+      }
+    ]
+  },
+  {
+    "order_index": 2,
+    "title": "Applications: Pressure-Volume Work, Enthalpy, Heat Capacity & Calorimetry",
+    "description": "[CBSE Mid-Term Examination Syllabus] Derive and apply pressure-volume work (w = -p_ex∆V and reversible isothermal w_rev = -2.303 nRT log(Vf/Vi)), free expansion, Enthalpy (H = U + pV) and ∆H = ∆U + ∆n_gRT, extensive vs. intensive properties, heat capacity (Cp - CV = R), and Bomb & Constant-Pressure Calorimetry.",
+    "class_level": "Class 11",
+    "board": "CBSE",
+    "estimated_minutes": 50,
+    "subtopics": [
+      "5.2 Applications",
+      "5.2.1 Work (Irreversible, Reversible, Free Expansion)",
+      "5.2.2 Enthalpy, H — (a) A Useful New State Function",
+      "5.2.2 (b) Extensive and Intensive Properties",
+      "5.2.2 (c) Heat Capacity & (d) Relationship between Cp and CV for an Ideal Gas",
+      "5.3 Measurement of ∆U and ∆H: Calorimetry — (a) ∆U Measurements, (b) ∆H Measurements"
+    ],
+    "key_concepts": [
+      "Pressure-Volume Work: w = -p_ex∆V (Pg. 5-6)",
+      "Reversible vs. Irreversible Process & Isothermal w_rev = -2.303 nRT log(Vf/Vi) (Pg. 6-7)",
+      "Free Expansion into Vacuum (p_ex = 0, w = 0) (Pg. 7)",
+      "Enthalpy (H = U + pV) & Relation ∆H = ∆U + ∆n_gRT (Pg. 8-9)",
+      "Extensive vs. Intensive Properties (Pg. 9)",
+      "Heat Capacity (C, Cm, c) & Derivation Cp - CV = R (Pg. 9-10)",
+      "Bomb Calorimeter (∆U = q_V) vs. Constant-Pressure Calorimeter (∆H = q_p) (Pg. 10-11)"
+    ],
+    "success_criteria": "Student can calculate irreversible and reversible isothermal P-V work with correct signs and units, convert between ∆H and ∆U using ∆n_gRT, classify extensive vs. intensive properties, derive Cp - CV = R, and solve bomb calorimetry problems.",
+    "chapter_notes": "### 1. Real-Life Hook (POE & Chemical Piston)\n- **Predict–Observe–Explain**: When fuel burns inside an automobile cylinder, hot gases expand and push the piston outward. Why does a gas expanding against zero resistance (vacuum) do **zero work**, whereas expanding slowly against a matching piston extracts **maximum work**?\n\n### 2. Pressure–Volume ($pV$) Work (NCERT 5.2.1)\n- Consider a cylinder of cross-sectional area $A$ with a frictionless piston moving by distance $l$ against constant external pressure $p_{\\text{ex}}$:\n  $$w = -p_{\\text{ex}} \\Delta V = -p_{\\text{ex}}(V_f - V_i)$$\n  - **Compression** ($V_f < V_i \\Rightarrow \\Delta V < 0$): $w > 0$ (work done ON system).\n  - **Expansion** ($V_f > V_i \\Rightarrow \\Delta V > 0$): $w < 0$ (work done BY system).\n- **Reversible Process**: Proceeds infinitely slowly through equilibrium states with $p_{\\text{ex}} = p_{\\text{in}} \\pm dp$. For $n$ mol of an ideal gas at constant $T$ (isothermal):\n  $$w_{\\text{rev}} = -\\int_{V_i}^{V_f} p\\,dV = -nRT\\ln\\frac{V_f}{V_i} = -2.303\\,nRT\\log\\frac{V_f}{V_i}$$\n- **Free Expansion** ($p_{\\text{ex}} = 0$, vacuum): $w = 0$. For an ideal gas expanding isothermally into vacuum, $q = 0$, $w = 0$, and $\\Delta U = 0$.\n\n### 3. Enthalpy ($H$) & Relation Between $\\Delta H$ and $\\Delta U$ (NCERT 5.2.2a)\n- Most lab reactions occur in open flasks at **constant atmospheric pressure**, where $q_p = \\Delta U + p\\Delta V$.\n- Define **Enthalpy**: $H = U + pV$ (a state function!). At constant pressure, $\\Delta H = q_p = \\Delta U + p\\Delta V$.\n- For reactions involving ideal gases: $p\\Delta V = \\Delta n_g RT$, where $\\Delta n_g = n_{\\text{gaseous products}} - n_{\\text{gaseous reactants}}$.\n  $$\\Delta H = \\Delta U + \\Delta n_g RT$$\n- **Exothermic**: $\\Delta H < 0$ (heat evolved). **Endothermic**: $\\Delta H > 0$ (heat absorbed).\n\n### 4. Extensive vs. Intensive Properties (NCERT 5.2.2b)\n\n| Property Type | Depends on Quantity/Size? | Examples |\n| :--- | :--- | :--- |\n| **Extensive** | Yes (halves if system is partitioned in half) | Mass ($m$), Volume ($V$), Internal Energy ($U$), Enthalpy ($H$), Entropy ($S$), Gibbs Energy ($G$), Heat Capacity ($C$) |\n| **Intensive** | No (unchanged on partitioning) | Temperature ($T$), Pressure ($p$), Density ($\\rho$), Molar Volume ($V_m$), Molar Heat Capacity ($C_m$), Specific Heat ($c$) |\n\n### 5. Heat Capacity & Derivation of $C_p - C_V = R$ (NCERT 5.2.2c–d)\n- $q = C\\Delta T = n C_m \\Delta T = m c \\Delta T$.\n- For $1\\text{ mol}$ of an ideal gas: $q_V = C_V \\Delta T = \\Delta U$ and $q_p = C_p \\Delta T = \\Delta H$.\n- Since $\\Delta H = \\Delta U + \\Delta(pV) = \\Delta U + R\\Delta T$:\n  $$C_p \\Delta T = C_V \\Delta T + R\\Delta T \\implies C_p - C_V = R$$\n\n### 6. Calorimetry: Measuring $\\Delta U$ and $\\Delta H$ (NCERT 5.3)\n- **Bomb Calorimeter (Constant Volume, $\\Delta V = 0$)**: Steel bomb immersed in water bath. $q_V = \\Delta U = -C_V \\Delta T$ (for the reaction, opposite sign to calorimeter).\n- **Open/Coffee-Cup Calorimeter (Constant Pressure)**: Measures $q_p = \\Delta H$.",
+    "common_misconceptions": [
+      "Including solids and liquids when calculating ∆n_g! Remember ∆n_g = (moles of GASEOUS products) - (moles of GASEOUS reactants) ONLY.",
+      "Using R = 8.314 J K⁻¹ mol⁻¹ when ∆H or ∆U is in kJ mol⁻¹ without converting R to 8.314 × 10⁻³ kJ K⁻¹ mol⁻¹.",
+      "Forgetting the negative sign in calorimetry: heat lost by reaction = -(heat gained by calorimeter) = -C_V ∆T.",
+      "Thinking heat capacity (C) is intensive; C is extensive, whereas specific heat (c) and molar heat capacity (C_m) are intensive."
+    ],
+    "worked_examples": [
+      {
+        "problem": "Two litres of an ideal gas at a pressure of 10 atm expands isothermally at 25 °C into a vacuum until its total volume is 10 litres. How much heat is absorbed and how much work is done in the expansion?",
+        "given": "V_i = 2 L, V_f = 10 L, T = 25 °C = 298 K, p_ex = 0 (vacuum)",
+        "formula": "q = -w = p_ex (V_f - V_i)",
+        "substitution": "q = -w = 0 × (10 - 2)",
+        "calculation": "Since external pressure p_ex = 0 in a vacuum (free expansion):\nw = -0 × (10 - 2) = 0\nFor an isothermal free expansion of an ideal gas, ∆U = 0, so q = -w = 0.",
+        "finalAnswer": "q = 0, w = 0 (No work is done; no heat is absorbed)",
+        "unit": "L atm",
+        "source": "textbook",
+        "pdf_page": 7,
+        "exact_heading": "Problem 5.2"
+      },
+      {
+        "problem": "Consider the same expansion, but this time against a constant external pressure of 1 atm.",
+        "given": "V_i = 2 L, V_f = 10 L, ∆V = 8 L, p_ex = 1 atm",
+        "formula": "q = -w = p_ex (V_f - V_i)",
+        "substitution": "q = -w = 1 atm × (10 - 2) L",
+        "calculation": "q = -w = 1 × 8 = 8 L atm\n(Work done by the system, w = -8 L atm; heat absorbed q = +8 L atm)",
+        "finalAnswer": "q = 8 L atm (w = -8 L atm)",
+        "unit": "L atm",
+        "source": "textbook",
+        "pdf_page": 7,
+        "exact_heading": "Problem 5.3"
+      },
+      {
+        "problem": "Consider the expansion given in problem 5.2, for 1 mol of an ideal gas conducted reversibly.",
+        "given": "n = 1 mol, T = 298 K, V_i = 2 L, V_f = 10 L, R = 0.08206 L atm K⁻¹ mol⁻¹",
+        "formula": "q = -w_rev = 2.303 nRT log(V_f / V_i)",
+        "substitution": "q = -w = 2.303 × 1 × 0.08206 × 298 × log(10 / 2)",
+        "calculation": "q = -w = 2.303 × 0.08206 × 298 × log(5)\n= 2.303 × 0.08206 × 298 × 0.6990\n= 39.366 L atm",
+        "finalAnswer": "q = 39.366 L atm (w_rev = -39.366 L atm)",
+        "unit": "L atm",
+        "source": "textbook",
+        "pdf_page": 7,
+        "exact_heading": "Problem 5.4"
+      },
+      {
+        "problem": "If water vapour is assumed to be a perfect gas, molar enthalpy change for vapourisation of 1 mol of water at 1 bar and 100°C is 41 kJ mol⁻¹. Calculate the internal energy change, when 1 mol of water is vapourised at 1 bar pressure and 100°C.",
+        "given": "H₂O(l) → H₂O(g); ∆H = 41.00 kJ mol⁻¹, T = 100 °C = 373 K, ∆n_g = 1 - 0 = 1 mol, R = 8.3 J mol⁻¹ K⁻¹",
+        "formula": "∆H = ∆U + ∆n_g RT ⇒ ∆U = ∆H - ∆n_g RT",
+        "substitution": "∆U = 41.00 kJ mol⁻¹ - (1 × 8.3 J mol⁻¹ K⁻¹ × 373 K)",
+        "calculation": "∆n_g RT = 1 × 8.3 × 373 J mol⁻¹ = 3095.9 J mol⁻¹ ≈ 3.096 kJ mol⁻¹\n∆U = 41.00 - 3.096 = 37.904 kJ mol⁻¹",
+        "finalAnswer": "37.904",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 8,
+        "exact_heading": "Problem 5.5"
+      },
+      {
+        "problem": "1 g of graphite is burnt in a bomb calorimeter in excess of oxygen at 298 K and 1 atmospheric pressure according to the equation C(graphite) + O₂(g) → CO₂(g). During the reaction, temperature rises from 298 K to 299 K. If the heat capacity of the bomb calorimeter is 20.7 kJ/K, what is the enthalpy change for the above reaction at 298 K and 1 atm?",
+        "given": "Mass of graphite = 1 g (Molar mass = 12.0 g mol⁻¹), ∆T = 299 - 298 = 1 K, C_V = 20.7 kJ K⁻¹, ∆n_g = 1 - 1 = 0",
+        "formula": "q_V = -C_V × ∆T; ∆U = q_V × (M / m); ∆H = ∆U + ∆n_g RT",
+        "substitution": "q = -20.7 kJ/K × (299 - 298) K = -20.7 kJ (for 1 g)",
+        "calculation": "For 1 mol (12.0 g) of graphite:\n∆U = (-20.7 kJ / 1 g) × 12.0 g mol⁻¹ = -248.4 kJ mol⁻¹ ≈ -2.48 × 10² kJ mol⁻¹\nSince ∆n_g = 1 - 1 = 0, ∆H = ∆U = -2.48 × 10² kJ mol⁻¹",
+        "finalAnswer": "-2.48 × 10²",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 11,
+        "exact_heading": "Problem 5.6"
+      }
+    ],
+    "ai_system_prompt_context": "Use `open_book_page` on page 6 (Fig. 5.5 pV-plots) and page 10 (Fig. 5.7 Bomb Calorimeter). Use `plot_mathematical_graph` to show the isothermal pV curve `y = 24.4 / x` comparing rectangular irreversible work vs. smooth area under the curve for reversible work. Use `draw_table` to contrast Extensive vs. Intensive properties. Solve Problems 5.2–5.4 sequentially to show 0 < 8 < 39.366 L atm (reversible work is maximum!). Then solve Problems 5.5 and 5.6.",
+    "visual_lesson_plan": {
+      "title": "P-V Work, Enthalpy, Heat Capacity & Calorimetry",
+      "diagram_type": "graph",
+      "chapter_flowchart": "P-V Work: w = -p_ex∆V -> Reversible Isothermal (w_rev = -2.303nRT log(Vf/Vi)) | Free Expansion (p_ex = 0, w = 0) -> Constant Pressure: H = U + pV -> ∆H = ∆U + ∆n_gRT -> Calorimetry: Bomb (q_V = ∆U) | Open Cup (q_p = ∆H)",
+      "textbook_definitions": [
+        {
+          "concept": "Reversible Process",
+          "definition": "A process or change is said to be reversible, if a change is brought out in such a way that the process could, at any moment, be reversed by an infinitesimal change.",
+          "si_units": "N/A"
+        },
+        {
+          "concept": "Enthalpy (H)",
+          "definition": "Enthalpy H is a state function defined as H = U + pV; at constant pressure, ∆H = q_p.",
+          "si_units": "Joule (J) or kJ mol⁻¹"
+        },
+        {
+          "concept": "Extensive and Intensive Properties",
+          "definition": "An extensive property depends on the quantity or size of matter present (e.g., U, H, V), whereas an intensive property does not (e.g., T, p, density).",
+          "si_units": "Varies"
+        },
+        {
+          "concept": "Molar Heat Capacity (Cm)",
+          "definition": "The quantity of heat needed to raise the temperature of one mole of a substance by one degree Celsius (or one kelvin).",
+          "si_units": "J K⁻¹ mol⁻¹"
+        }
+      ],
+      "textbook_examples": [
+        {
+          "title": "Free vs. Irreversible vs. Reversible Expansion (Problems 5.2–5.4)",
+          "scenario": "2 L ideal gas expanding to 10 L at 298 K yields 0 L atm (vacuum), 8 L atm (constant 1 atm), and 39.366 L atm (reversible)."
+        },
+        {
+          "title": "Bomb Calorimetry of Graphite (Problem 5.6)",
+          "scenario": "1 g graphite burnt in excess O₂ raises calorimeter temp by 1 K, giving ∆U = ∆H = -2.48 × 10² kJ mol⁻¹."
+        }
+      ],
+      "textbook_exercises": [
+        {
+          "exercise_number": "5.2-5.6",
+          "exercise_title": "In-Text Problems 5.2 to 5.6",
+          "questions": [
+            {
+              "q_num": "5.2",
+              "question_type": "In-Text",
+              "question": "Two litres of an ideal gas at a pressure of 10 atm expands isothermally at 25 °C into a vacuum until its total volume is 10 litres. How much heat is absorbed and how much work is done in the expansion?",
+              "solution_method": "p_ex = 0 ⇒ w = 0, q = 0.",
+              "source": "textbook",
+              "pdf_page": 7
+            },
+            {
+              "q_num": "5.5",
+              "question_type": "In-Text",
+              "question": "If water vapour is assumed to be a perfect gas, molar enthalpy change for vapourisation of 1 mol of water at 1 bar and 100°C is 41 kJ mol⁻¹. Calculate the internal energy change, when 1 mol of water is vapourised at 1 bar pressure and 100°C.",
+              "solution_method": "Use ∆U = ∆H - ∆n_g RT with ∆n_g = 1 and T = 373 K.",
+              "source": "textbook",
+              "pdf_page": 8
+            }
+          ]
+        }
+      ],
+      "concept_visuals": [
+        {
+          "concept_title": "Pressure-Volume Work: w = -p_ex∆V (Pg. 5-6)",
+          "diagram_title": "p-V Indicator Diagram for Compression",
+          "what_to_make": "p vs V graph with rectangular shaded area showing w = -p_ex(Vf - Vi).",
+          "what_to_explain": "Work equals the negative area under the p_ex vs V curve.",
+          "image_search_query": "pressure volume work PV diagram piston",
+          "video_search_query": "animated short video showing animation to understand pressure volume work thermodynamics",
+          "mafs_graph_config": {
+            "x_range": [0, 12],
+            "y_range": [0, 12],
+            "grid": true,
+            "curves": [
+              { "fn": "20 / x", "color": "#2563eb" }
+            ],
+            "points": [
+              { "x": 2, "y": 10, "label": "Initial (2L, 10atm)" },
+              { "x": 10, "y": 2, "label": "Final (10L, 2atm)" }
+            ]
+          }
+        },
+        {
+          "concept_title": "Reversible vs. Irreversible Process & Isothermal w_rev = -2.303 nRT log(Vf/Vi) (Pg. 6-7)",
+          "diagram_title": "Reversible Curve vs Irreversible Steps",
+          "what_to_make": "Smooth hyperbola p = nRT/V showing infinitesimal steps vs single-step rectangle.",
+          "what_to_explain": "Reversible expansion extracts maximum work because p_ex matches p_in at every instant.",
+          "image_search_query": "reversible vs irreversible PV work graph",
+          "video_search_query": "animated short video showing animation to understand reversible and irreversible thermodynamic process",
+          "mafs_graph_config": {
+            "x_range": [1, 11],
+            "y_range": [0, 12],
+            "grid": true,
+            "curves": [
+              { "fn": "24.45 / x", "color": "#2563eb" },
+              { "fn": "1", "color": "#dc2626" }
+            ],
+            "points": [
+              { "x": 2, "y": 12.225, "label": "Vi=2 L" },
+              { "x": 10, "y": 2.445, "label": "Vf=10 L" }
+            ]
+          }
+        },
+        {
+          "concept_title": "Free Expansion into Vacuum (p_ex = 0, w = 0) (Pg. 7)",
+          "diagram_title": "Free Expansion of Ideal Gas into Vacuum",
+          "what_to_make": "Two-bulb apparatus separated by stopcock; right bulb evacuated (p_ex = 0).",
+          "what_to_explain": "Zero opposing pressure means zero work done (w = 0) and ∆U = 0 for an ideal gas.",
+          "image_search_query": "free expansion ideal gas vacuum diagram",
+          "video_search_query": "animated short video showing animation to understand free expansion of ideal gas"
+        },
+        {
+          "concept_title": "Enthalpy (H = U + pV) & Relation ∆H = ∆U + ∆n_gRT (Pg. 8-9)",
+          "diagram_title": "Enthalpy Change at Constant Pressure",
+          "what_to_make": "Comparison of constant-volume (∆U = q_V) vs constant-pressure (∆H = q_p) reaction flasks.",
+          "what_to_explain": "∆H accounts for both internal energy change and p∆V expansion work.",
+          "image_search_query": "enthalpy internal energy relation diagram",
+          "video_search_query": "animated short video showing animation to understand enthalpy and internal energy"
+        },
+        {
+          "concept_title": "Extensive vs. Intensive Properties (Pg. 9)",
+          "diagram_title": "Partitioning a Gas Container",
+          "what_to_make": "Gas at (V, T) split by a partition into two halves (V/2, T) as in Fig. 5.6.",
+          "what_to_explain": "Volume halves (extensive), while temperature remains T (intensive).",
+          "image_search_query": "extensive vs intensive properties partition diagram",
+          "video_search_query": "animated short video showing animation to understand extensive and intensive properties"
+        },
+        {
+          "concept_title": "Heat Capacity (C, Cm, c) & Derivation Cp - CV = R (Pg. 9-10)",
+          "diagram_title": "Heating Gas at Constant Volume vs Constant Pressure",
+          "what_to_make": "Two cylinders: locked piston (CV) vs movable piston (Cp).",
+          "what_to_explain": "Cp > CV by R because at constant pressure, extra heat is needed for expansion work.",
+          "image_search_query": "Cp minus CV equals R derivation diagram",
+          "video_search_query": "animated short video showing animation to understand Cp minus CV equals R"
+        },
+        {
+          "concept_title": "Bomb Calorimeter (∆U = q_V) vs. Constant-Pressure Calorimeter (∆H = q_p) (Pg. 10-11)",
+          "diagram_title": "Bomb Calorimeter Cross-Section",
+          "what_to_make": "Labeled schematic of steel bomb, oxygen inlet, ignition wire, stirrer, thermometer, and water bath.",
+          "what_to_explain": "Rigid steel bomb enforces ∆V = 0 so measured heat gives ∆U directly.",
+          "image_search_query": "bomb calorimeter labeled diagram",
+          "video_search_query": "animated short video showing animation to understand bomb calorimeter"
+        }
+      ],
+      "concept_questions": [
+        {
+          "source": "practice",
+          "question": "Why is the work done during reversible isothermal expansion (39.366 L atm in Problem 5.4) much larger than irreversible expansion against 1 atm (8 L atm in Problem 5.3)?",
+          "type": "short_answer",
+          "ideal_answer": "In a reversible expansion, external pressure is always only infinitesimally smaller than internal pressure, so no energy is wasted and the maximum possible area under the p-V curve is converted into work.",
+          "socratic_hint": "Compare the area under the hyperbola p = nRT/V with the flat rectangle of height 1 atm."
+        },
+        {
+          "source": "practice",
+          "question": "For the reaction N₂(g) + 3H₂(g) → 2NH₃(g), is ∆H greater than, equal to, or less than ∆U at 298 K?",
+          "type": "short_answer",
+          "ideal_answer": "∆H < ∆U, because ∆n_g = 2 - (1 + 3) = -2 mol (negative), so ∆H = ∆U - 2RT.",
+          "socratic_hint": "Calculate ∆n_g = n_products(g) - n_reactants(g) first."
+        },
+        {
+          "source": "practice",
+          "question": "If you divide a beaker of water at 50 °C and density 0.988 g/cm³ into two equal halves, which properties stay the same and which halve?",
+          "type": "short_answer",
+          "ideal_answer": "Temperature (50 °C) and density (0.988 g/cm³) stay the same (intensive); mass, volume, and heat capacity halve (extensive).",
+          "socratic_hint": "Does half a cup of hot tea have half the temperature, or the same temperature?"
+        },
+        {
+          "source": "practice",
+          "question": "Why is Cp always greater than CV for an ideal gas?",
+          "type": "short_answer",
+          "ideal_answer": "At constant volume all heat raises internal energy (temperature); at constant pressure, part of the supplied heat is also used to do expansion work (p∆V = R∆T for 1 mol), so Cp = CV + R.",
+          "socratic_hint": "In an unlocked piston, where does the extra heat go besides warming the gas?"
+        }
+      ]
+    },
+    "quiz_questions": [
+      {
+        "question": "During free expansion of an ideal gas into vacuum (p_ex = 0), the work done is:",
+        "type": "mcq",
+        "options": ["Positive", "Negative", "Zero", "Infinite"],
+        "correct_answer": "Zero",
+        "explanation": "Since w = -p_ex ∆V and p_ex = 0 in vacuum, w = 0.",
+        "hint": "What is the opposing external pressure in a vacuum?"
+      },
+      {
+        "question": "For which reaction is ∆H = ∆U?",
+        "type": "mcq",
+        "options": ["N₂(g) + 3H₂(g) → 2NH₃(g)", "2SO₂(g) + O₂(g) → 2SO₃(g)", "H₂(g) + I₂(g) → 2HI(g)", "CaCO₃(s) → CaO(s) + CO₂(g)"],
+        "correct_answer": "H₂(g) + I₂(g) → 2HI(g)",
+        "explanation": "For H₂(g) + I₂(g) → 2HI(g), ∆n_g = 2 - (1 + 1) = 0, so ∆H = ∆U + 0 = ∆U.",
+        "hint": "Find the reaction where ∆n_g = 0."
+      },
+      {
+        "question": "Which of the following is an intensive property?",
+        "type": "mcq",
+        "options": ["Enthalpy (H)", "Heat capacity (C)", "Molar heat capacity (Cm)", "Volume (V)"],
+        "correct_answer": "Molar heat capacity (Cm)",
+        "explanation": "Any extensive property divided by moles (molar property) becomes independent of sample size, hence intensive.",
+        "hint": "Ratio of two extensive properties (C/n) is always intensive."
+      },
+      {
+        "question": "A bomb calorimeter measures:",
+        "type": "mcq",
+        "options": ["q_p (∆H)", "q_V (∆U)", "∆S", "∆G"],
+        "correct_answer": "q_V (∆U)",
+        "explanation": "Because the steel bomb is sealed at constant volume (∆V = 0), no pV work occurs and the heat measured is q_V = ∆U.",
+        "hint": "Does the volume of a rigid steel bomb change?"
+      },
+      {
+        "question": "For 1 mol of an ideal gas, Cp - CV equals:",
+        "type": "mcq",
+        "options": ["2R", "R", "R/2", "0"],
+        "correct_answer": "R",
+        "explanation": "From ∆H = ∆U + R∆T for 1 mol ideal gas, Cp∆T = CV∆T + R∆T ⇒ Cp - CV = R.",
+        "hint": "Recall equation 5.13."
+      },
+      {
+        "question": "If 2 mol of an ideal gas expands reversibly and isothermally from 5 L to 50 L at 300 K, what is the sign of w_rev?",
+        "type": "short_answer",
+        "options": [],
+        "correct_answer": "Negative (work is done by the gas)",
+        "explanation": "Since Vf > Vi, log(Vf/Vi) > 0, so w_rev = -2.303 nRT log(Vf/Vi) < 0.",
+        "hint": "Expansion means the system pushes the surroundings."
+      }
+    ]
+  },
+  {
+    "order_index": 3,
+    "title": "Reaction Enthalpy, Thermochemical Equations, Hess's Law & Types of Enthalpies",
+    "description": "[CBSE Mid-Term Examination Syllabus] Master standard reaction enthalpy (∆rH°), phase transformation enthalpies (fusion, vaporisation, sublimation), standard enthalpy of formation (∆fH°), thermochemical equation rules, Hess's Law of Constant Heat Summation, combustion, atomization, bond enthalpy, Born-Haber cycle for lattice enthalpy, and enthalpy of solution & dilution.",
+    "class_level": "Class 11",
+    "board": "CBSE",
+    "estimated_minutes": 55,
+    "subtopics": [
+      "5.4 Enthalpy change, ∆rH of a reaction — Reaction Enthalpy",
+      "5.4 (a) Standard Enthalpy of Reactions & (b) Phase Transformations",
+      "5.4 (c) Standard Enthalpy of Formation & (d) Thermochemical Equations",
+      "5.4 (e) Hess's Law of Constant Heat Summation",
+      "5.5 Enthalpies for different types of reactions — (a) Combustion, (b) Atomization",
+      "5.5 (c) Bond Enthalpy, (d) Lattice Enthalpy (Born-Haber Cycle), (e) Solution, (f) Dilution"
+    ],
+    "key_concepts": [
+      "Standard Reaction Enthalpy ∆rH° & Reference States (1 bar, 298 K) (Pg. 11-12)",
+      "Phase Transformation Enthalpies: ∆fusH°, ∆vapH°, ∆subH° (Pg. 12-14)",
+      "Standard Molar Enthalpy of Formation (∆fH°) & ∆rH° = Σ∆fH°(products) - Σ∆fH°(reactants) (Pg. 14-15)",
+      "Thermochemical Equations & Hess's Law of Constant Heat Summation (Pg. 15-17)",
+      "Enthalpy of Combustion (∆cH°) & Atomization (∆aH°) (Pg. 17-18)",
+      "Bond Dissociation Enthalpy vs. Mean Bond Enthalpy (Pg. 18-20)",
+      "Lattice Enthalpy, Born-Haber Cycle (NaCl), Enthalpy of Solution & Dilution (Pg. 20-22)"
+    ],
+    "success_criteria": "Student can write balanced thermochemical equations with physical/allotropic states, compute ∆rH° using ∆fH° tables or Hess's Law cycles, estimate gas-phase ∆rH° from bond enthalpies, and construct a Born-Haber cycle for NaCl(s).",
+    "chapter_notes": "### 1. Real-Life Hook (Johnstone's Macroscopic → Sub-microscopic → Symbolic)\n- **Macroscopic**: Burning butane in a kitchen stove releases $2658\\text{ kJ mol}^{-1}$ of heat, while dissolving $\\text{NaCl}$ in water feels nearly neutral ($\\Delta_{\\text{sol}}H^\\circ = +4\\text{ kJ mol}^{-1}$) even though breaking $\\text{Na}^+\\text{Cl}^-$ crystal lattice takes $+788\\text{ kJ mol}^{-1}$!\n- **Sub-microscopic**: Every reaction is a balance between energy absorbed to break reactant bonds/lattices and energy released when new product bonds/hydration shells form.\n- **Symbolic**: $\\text{C}_4\\text{H}_{10}(\\text{g}) + \\frac{13}{2}\\text{O}_2(\\text{g}) \\rightarrow 4\\text{CO}_2(\\text{g}) + 5\\text{H}_2\\text{O}(\\text{l});\\; \\Delta_c H^\\circ = -2658.0\\text{ kJ mol}^{-1}$.\n\n### 2. Standard Reaction & Formation Enthalpies (NCERT 5.4a–c)\n- **Standard State**: Pure form of a substance at **$1\\text{ bar}$** pressure (usually at $298\\text{ K}$).\n- **Reference States of Elements** ($\\Delta_f H^\\circ = 0$ by convention): $\\text{H}_2(\\text{g})$, $\\text{O}_2(\\text{g})$, $\\text{C}(\\text{graphite, s})$, $\\text{S}(\\text{rhombic, s})$.\n- **Standard Molar Enthalpy of Formation ($\\Delta_f H^\\circ$)**: Enthalpy change for forming **1 mole** of a compound from its constituent elements in their most stable reference states.\n  $$\\Delta_r H^\\circ = \\sum a_i \\Delta_f H^\\circ(\\text{products}) - \\sum b_i \\Delta_f H^\\circ(\\text{reactants})$$\n\n### 3. Phase Transformations & Hess's Law (NCERT 5.4b, d, e)\n- **Phase Changes** (all endothermic): $\\Delta_{\\text{fus}}H^\\circ$ (solid $\\rightarrow$ liquid), $\\Delta_{\\text{vap}}H^\\circ$ (liquid $\\rightarrow$ gas), $\\Delta_{\\text{sub}}H^\\circ = \\Delta_{\\text{fus}}H^\\circ + \\Delta_{\\text{vap}}H^\\circ$ (solid $\\rightarrow$ gas).\n- **Thermochemical Equations**: Always specify physical/allotropic states; reversing an equation reverses the sign of $\\Delta_r H^\\circ$; multiplying by $n$ multiplies $\\Delta_r H^\\circ$ by $n$ (extensive!).\n- **Hess's Law**: Total enthalpy change is the same whether a reaction occurs in one step or several intermediate steps:\n  $$\\Delta_r H = \\Delta_r H_1 + \\Delta_r H_2 + \\Delta_r H_3 + \\dots$$\n\n### 4. Types of Reaction Enthalpies (NCERT 5.5)\n\n| Enthalpy Type | Symbol | Definition (for 1 mol) | Typical Sign |\n| :--- | :--- | :--- | :--- |\n| **Combustion** | $\\Delta_c H^\\circ$ | Complete burning of 1 mol substance in $\\text{O}_2$ | Always $-$ (Exothermic) |\n| **Atomization** | $\\Delta_a H^\\circ$ | Breaking 1 mol bonds completely into gaseous atoms | Always $+$ (Endothermic) |\n| **Bond Enthalpy** | $\\Delta_{\\text{bond}} H^\\circ$ | Breaking 1 mol covalent bonds in gas phase | Always $+$ |\n| **Lattice Enthalpy** | $\\Delta_{\\text{lattice}} H^\\circ$ | Dissociating 1 mol ionic crystal into gaseous ions | Always $+$ |\n| **Hydration** | $\\Delta_{\\text{hyd}} H^\\circ$ | Hydrating gaseous ions in water | Always $-$ |\n| **Solution** | $\\Delta_{\\text{sol}} H^\\circ$ | $\\Delta_{\\text{lattice}} H^\\circ + \\Delta_{\\text{hyd}} H^\\circ$ | $+$ or $-$ |\n\n- **Bond Enthalpy Formula (Gas-Phase Only)**:\n  $$\\Delta_r H^\\circ \\approx \\sum \\text{Bond enthalpies of reactants} - \\sum \\text{Bond enthalpies of products}$$\n- **Born–Haber Cycle for $\\text{NaCl(s)}$**: $\\Delta_f H^\\circ = \\Delta_{\\text{sub}}H^\\circ + \\Delta_i H^\\circ + \\frac{1}{2}\\Delta_{\\text{bond}}H^\\circ + \\Delta_{eg}H^\\circ - \\Delta_{\\text{lattice}}H^\\circ \\implies \\Delta_{\\text{lattice}}H^\\circ = 411.2 + 108.4 + 496 + 121 - 348.6 = +788\\text{ kJ mol}^{-1}$.",
+    "common_misconceptions": [
+      "Using (Products - Reactants) with Bond Enthalpies! For ∆fH°, it is (Products - Reactants); for Bond Enthalpies, it is (Reactants broken - Products formed).",
+      "Calling CaO(s) + CO₂(g) → CaCO₃(s) an enthalpy of formation. It is NOT ∆fH° because CaCO₃ is formed from compounds, not constituent elements.",
+      "Forgetting to divide ∆rH° by 2 when two moles of product are formed (e.g., H₂ + Br₂ → 2HBr gives ∆rH°, not ∆fH°).",
+      "Confusing standard state of Carbon (graphite, ∆fH° = 0) with diamond (∆fH° ≠ 0)."
+    ],
+    "worked_examples": [
+      {
+        "problem": "A swimmer coming out from a pool is covered with a film of water weighing about 18 g. How much heat must be supplied to evaporate this water at 298 K? Calculate the internal energy of vaporisation at 298 K. ∆_vap H° for water at 298 K = 44.01 kJ mol⁻¹.",
+        "given": "Mass of H₂O(l) = 18 g, Molar mass = 18 g mol⁻¹, ∆_vap H° = 44.01 kJ mol⁻¹, T = 298 K, R = 8.314 J K⁻¹ mol⁻¹",
+        "formula": "q_p = n × ∆_vap H°; ∆_vap U° = ∆_vap H° - ∆n_g RT",
+        "substitution": "n = 18 g / 18 g mol⁻¹ = 1 mol; ∆n_g = 1 - 0 = 1 mol (for H₂O(l) → H₂O(g))",
+        "calculation": "Heat supplied = 1 mol × 44.01 kJ mol⁻¹ = 44.01 kJ\n∆_vap U° = 44.01 kJ - (1)(8.314 J K⁻¹ mol⁻¹)(298 K)(10⁻³ kJ J⁻¹)\n= 44.01 kJ - 2.48 kJ = 41.53 kJ",
+        "finalAnswer": "Heat = 44.01 kJ, ∆_vap U° = 41.53 kJ",
+        "unit": "kJ",
+        "source": "textbook",
+        "pdf_page": 13,
+        "exact_heading": "Problem 5.7"
+      },
+      {
+        "problem": "Assuming the water vapour to be a perfect gas, calculate the internal energy change when 1 mol of water at 100°C and 1 bar pressure is converted to ice at 0°C. Given the enthalpy of fusion of ice is 6.00 kJ mol⁻¹ heat capacity of water is 4.2 J/g°C.",
+        "given": "n = 1 mol (18 g), T₁ = 100 °C → T₂ = 0 °C (∆T = -100 °C), c = 4.2 J g⁻¹ °C⁻¹, ∆_fus H° = 6.00 kJ mol⁻¹",
+        "formula": "∆H = ∆H₁ (cooling liquid) + ∆H₂ (freezing); ∆U = ∆H - p∆V",
+        "substitution": "∆H₁ = -(18 × 4.2 × 100) J mol⁻¹; ∆H₂ = -6.00 kJ mol⁻¹",
+        "calculation": "Step 1: 1 mol H₂O(l, 100°C) → 1 mol H₂O(l, 0°C): ∆H₁ = -7560 J mol⁻¹ = -7.56 kJ mol⁻¹\nStep 2: 1 mol H₂O(l, 0°C) → 1 mol H₂O(s, 0°C): ∆H₂ = -6.00 kJ mol⁻¹\nTotal ∆H = -7.56 + (-6.00) = -13.56 kJ mol⁻¹\nVolume change from liquid to solid is negligible (p∆V ≈ 0), so ∆U = ∆H = -13.56 kJ mol⁻¹",
+        "finalAnswer": "-13.56",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 13,
+        "exact_heading": "Problem 5.8"
+      },
+      {
+        "problem": "Calculate the enthalpy change for the decomposition of calcium carbonate: CaCO₃(s) → CaO(s) + CO₂(g), given ∆fH°[CaO(s)] = -635.1 kJ mol⁻¹, ∆fH°[CO₂(g)] = -393.5 kJ mol⁻¹, and ∆fH°[CaCO₃(s)] = -1206.9 kJ mol⁻¹.",
+        "given": "∆fH°[CaO(s)] = -635.1, ∆fH°[CO₂(g)] = -393.5, ∆fH°[CaCO₃(s)] = -1206.9 kJ mol⁻¹",
+        "formula": "∆rH° = Σ a_i ∆fH°(products) - Σ b_i ∆fH°(reactants)",
+        "substitution": "∆rH° = [1(-635.1) + 1(-393.5)] - [1(-1206.9)]",
+        "calculation": "∆rH° = -1028.6 + 1206.9 = +178.3 kJ mol⁻¹",
+        "finalAnswer": "+178.3",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 15,
+        "exact_heading": "Section 5.4 (c) Worked Calculation"
+      },
+      {
+        "problem": "The combustion of one mole of benzene takes place at 298 K and 1 atm. After combustion, CO₂(g) and H₂O(l) are produced and 3267.0 kJ of heat is liberated. Calculate the standard enthalpy of formation, ∆fH° of benzene. Standard enthalpies of formation of CO₂(g) and H₂O(l) are -393.5 kJ mol⁻¹ and -285.83 kJ mol⁻¹ respectively.",
+        "given": "∆cH°(C₆H₆) = -3267.0 kJ mol⁻¹, ∆fH°(CO₂, g) = -393.5 kJ mol⁻¹, ∆fH°(H₂O, l) = -285.83 kJ mol⁻¹",
+        "formula": "6C(graphite) + 3H₂(g) → C₆H₆(l); apply Hess's Law",
+        "substitution": "6×(-393.5) + 3×(-285.83) - (-3267.0)",
+        "calculation": "(i) 6C(graphite) + 6O₂(g) → 6CO₂(g); ∆H = 6 × (-393.5) = -2361 kJ mol⁻¹\n(ii) 3H₂(g) + 3/2 O₂(g) → 3H₂O(l); ∆H = 3 × (-285.83) = -857.49 kJ mol⁻¹\nSum of (i) + (ii): ∆H = -3218.49 kJ mol⁻¹\nReverse combustion: 6CO₂(g) + 3H₂O(l) → C₆H₆(l) + 15/2 O₂(g); ∆H = +3267.0 kJ mol⁻¹\nAdding gives 6C(graphite) + 3H₂(g) → C₆H₆(l): ∆fH° = -3218.49 + 3267.0 = +48.51 kJ mol⁻¹",
+        "finalAnswer": "+48.51",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 17,
+        "exact_heading": "Problem 5.9"
+      },
+      {
+        "problem": "Calculate the lattice enthalpy of Na⁺Cl⁻(s) using the Born-Haber cycle steps: ∆_sub H°(Na) = 108.4 kJ mol⁻¹, ∆_i H°(Na) = 496 kJ mol⁻¹, 1/2 ∆_bond H°(Cl₂) = 121 kJ mol⁻¹, ∆_eg H°(Cl) = -348.6 kJ mol⁻¹, and ∆_f H°(NaCl, s) = -411.2 kJ mol⁻¹.",
+        "given": "∆_fH° = -411.2, ∆_subH° = 108.4, ∆_iH° = 496, 1/2∆_bondH° = 121, ∆_egH° = -348.6 kJ mol⁻¹",
+        "formula": "∆_fH° = ∆_subH° + ∆_iH° + 1/2 ∆_bondH° + ∆_egH° - ∆_latticeH°",
+        "substitution": "∆_latticeH° = -∆_fH° + ∆_subH° + ∆_iH° + 1/2 ∆_bondH° + ∆_egH°",
+        "calculation": "∆_latticeH° = 411.2 + 108.4 + 496 + 121 - 348.6 = +788.0 kJ mol⁻¹",
+        "finalAnswer": "+788",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 20,
+        "exact_heading": "Section 5.5 (d) Born-Haber Cycle"
+      }
+    ],
+    "ai_system_prompt_context": "Use `open_book_page` on page 17 (Hess's Law cycle) and page 20 (Fig. 5.9 Born-Haber Cycle for NaCl). Use `draw_flowchart` for `cycle: Na(s) + 1/2 Cl2(g) -> Na(g) + Cl(g) -> Na+(g) + Cl-(g) -> NaCl(s)` and Hess's Law multi-step paths. Use `draw_table` to summarize standard enthalpies (∆cH°, ∆aH°, ∆bondH°, ∆latticeH°, ∆solH°). Walk through Problem 5.7, 5.8, and 5.9 step-by-step.",
+    "visual_lesson_plan": {
+      "title": "Reaction Enthalpies, Hess's Law & Born-Haber Cycle",
+      "diagram_type": "draw_flowchart",
+      "chapter_flowchart": "Reactants -> Products (∆rH°) -> Direct Route vs Indirect Route (Hess's Law: ∆rH = ∆rH1 + ∆rH2) -> Born-Haber Cycle: Na(s)+1/2Cl2(g) -> Na(g)+Cl(g) -> Na+(g)+Cl-(g) -> NaCl(s) -> Solution: ∆solH° = ∆latticeH° + ∆hydH°",
+      "textbook_definitions": [
+        {
+          "concept": "Standard Enthalpy of Formation (∆fH°)",
+          "definition": "The standard enthalpy change for the formation of one mole of a compound from its elements in their most stable states of aggregation (reference states).",
+          "si_units": "kJ mol⁻¹"
+        },
+        {
+          "concept": "Hess's Law of Constant Heat Summation",
+          "definition": "If a reaction takes place in several steps then its standard reaction enthalpy is the sum of the standard enthalpies of the intermediate reactions into which the overall reaction may be divided at the same temperature.",
+          "si_units": "kJ mol⁻¹"
+        },
+        {
+          "concept": "Enthalpy of Atomization (∆aH°)",
+          "definition": "It is the enthalpy change on breaking one mole of bonds completely to obtain atoms in the gas phase.",
+          "si_units": "kJ mol⁻¹"
+        },
+        {
+          "concept": "Lattice Enthalpy (∆latticeH°)",
+          "definition": "The enthalpy change which occurs when one mole of an ionic compound dissociates into its ions in gaseous state.",
+          "si_units": "kJ mol⁻¹"
+        }
+      ],
+      "textbook_examples": [
+        {
+          "title": "Direct vs. Indirect Synthesis of CO(g) (Pg. 16-17)",
+          "scenario": "Combining C + O₂ → CO₂ (-393.5) and reversing CO + 1/2 O₂ → CO₂ (-283.0) yields C + 1/2 O₂ → CO (-110.5 kJ mol⁻¹)."
+        },
+        {
+          "title": "Born-Haber Cycle for NaCl(s) (Pg. 20-21)",
+          "scenario": "Five-step thermochemical cycle yielding ∆latticeH° = +788 kJ mol⁻¹ and ∆solH° = +788 - 784 = +4 kJ mol⁻¹."
+        }
+      ],
+      "textbook_exercises": [
+        {
+          "exercise_number": "5.7-5.9",
+          "exercise_title": "In-Text Problems 5.7 to 5.9",
+          "questions": [
+            {
+              "q_num": "5.7",
+              "question_type": "In-Text",
+              "question": "A swimmer coming out from a pool is covered with a film of water weighing about 18g. How much heat must be supplied to evaporate this water at 298 K? Calculate the internal energy of vaporisation at 298K. ∆vapH° for water at 298K = 44.01 kJ mol⁻¹.",
+              "solution_method": "n = 1 mol; ∆U = ∆H - ∆n_g RT.",
+              "source": "textbook",
+              "pdf_page": 13
+            },
+            {
+              "q_num": "5.9",
+              "question_type": "In-Text",
+              "question": "The combustion of one mole of benzene takes place at 298 K and 1 atm. After combustion, CO2(g) and H2O(l) are produced and 3267.0 kJ of heat is liberated. Calculate the standard enthalpy of formation, ∆fH° of benzene. Standard enthalpies of formation of CO2(g) and H2O(l) are -393.5 kJ mol⁻¹ and -285.83 kJ mol⁻¹ respectively.",
+              "solution_method": "Apply Hess's law combining 6×∆fH°(CO₂) + 3×∆fH°(H₂O) - ∆cH°(C₆H₆).",
+              "source": "textbook",
+              "pdf_page": 17
+            }
+          ]
+        }
+      ],
+      "concept_visuals": [
+        {
+          "concept_title": "Standard Reaction Enthalpy ∆rH° & Reference States (1 bar, 298 K) (Pg. 11-12)",
+          "diagram_title": "Standard State Reference Elements",
+          "what_to_make": "Summary visual of reference states at 1 bar, 298 K (H₂(g), O₂(g), C(graphite), S(rhombic)).",
+          "what_to_explain": "Elements in their most stable reference state have ∆fH° = 0.",
+          "image_search_query": "standard enthalpy of reaction diagram",
+          "video_search_query": "animated short video showing animation to understand standard enthalpy of reaction"
+        },
+        {
+          "concept_title": "Phase Transformation Enthalpies: ∆fusH°, ∆vapH°, ∆subH° (Pg. 12-14)",
+          "diagram_title": "Heating Curve and Phase Change Enthalpies",
+          "what_to_make": "Enthalpy staircase showing Solid → Liquid (∆fusH°) → Gas (∆vapH°) and direct Solid → Gas (∆subH°).",
+          "what_to_explain": "All melting, vaporisation, and sublimation processes are endothermic (∆H > 0).",
+          "image_search_query": "enthalpy of fusion vaporization sublimation diagram",
+          "video_search_query": "animated short video showing animation to understand enthalpy of phase changes",
+          "mafs_graph_config": {
+            "x_range": [0, 10],
+            "y_range": [-20, 120],
+            "grid": true,
+            "curves": [
+              { "fn": "10 * x", "color": "#2563eb" }
+            ],
+            "points": [
+              { "x": 0, "y": 0, "label": "0°C Ice/Water" },
+              { "x": 10, "y": 100, "label": "100°C Water/Steam" }
+            ]
+          }
+        },
+        {
+          "concept_title": "Standard Molar Enthalpy of Formation (∆fH°) & ∆rH° = Σ∆fH°(products) - Σ∆fH°(reactants) (Pg. 14-15)",
+          "diagram_title": "Enthalpy of Formation Formula",
+          "what_to_make": "Reaction coordinate showing elements at zero baseline forming reactants and products.",
+          "what_to_explain": "∆rH° equals sum of product ∆fH° minus sum of reactant ∆fH°.",
+          "image_search_query": "standard enthalpy of formation diagram",
+          "video_search_query": "animated short video showing animation to understand standard enthalpy of formation"
+        },
+        {
+          "concept_title": "Thermochemical Equations & Hess's Law of Constant Heat Summation (Pg. 15-17)",
+          "diagram_title": "Hess's Law Triangular Enthalpy Cycle",
+          "what_to_make": "Cycle A → B direct (∆rH) vs A → C → D → B (∆rH₁ + ∆rH₂ + ∆rH₃).",
+          "what_to_explain": "Because H is a state function, total ∆H is independent of the reaction pathway.",
+          "image_search_query": "Hess law enthalpy cycle diagram",
+          "video_search_query": "animated short video showing animation to understand Hess law of constant heat summation"
+        },
+        {
+          "concept_title": "Enthalpy of Combustion (∆cH°) & Atomization (∆aH°) (Pg. 17-18)",
+          "diagram_title": "Combustion vs Atomization",
+          "what_to_make": "Exothermic combustion of butane vs endothermic atomization of CH₄ into C(g) + 4H(g).",
+          "what_to_explain": "Combustion releases heat (∆cH° < 0); atomization breaks all bonds into gaseous atoms (∆aH° > 0).",
+          "image_search_query": "enthalpy of combustion atomization diagram",
+          "video_search_query": "animated short video showing animation to understand enthalpy of combustion and atomization"
+        },
+        {
+          "concept_title": "Bond Dissociation Enthalpy vs. Mean Bond Enthalpy (Pg. 18-20)",
+          "diagram_title": "Stepwise C-H Bond Breaking in Methane",
+          "what_to_make": "Four stepwise C-H bond dissociation energies (427, 439, 452, 347 kJ/mol) averaging to 416 kJ/mol.",
+          "what_to_explain": "In polyatomic molecules, individual bond energies differ slightly, so we use mean bond enthalpy.",
+          "image_search_query": "mean bond enthalpy methane diagram",
+          "video_search_query": "animated short video showing animation to understand bond dissociation enthalpy"
+        },
+        {
+          "concept_title": "Lattice Enthalpy, Born-Haber Cycle (NaCl), Enthalpy of Solution & Dilution (Pg. 20-22)",
+          "diagram_title": "Born-Haber Cycle for NaCl(s)",
+          "what_to_make": "Stepwise energy ladder for Na(s) + 1/2 Cl₂(g) → NaCl(s) as in Fig. 5.9.",
+          "what_to_explain": "Indirectly determines lattice enthalpy (+788 kJ/mol) via Hess's law.",
+          "image_search_query": "Born Haber cycle NaCl diagram",
+          "video_search_query": "animated short video showing animation to understand Born Haber cycle for NaCl"
+        }
+      ],
+      "concept_questions": [
+        {
+          "source": "practice",
+          "question": "Why is ∆H for CaO(s) + CO₂(g) → CaCO₃(s) (-178.3 kJ mol⁻¹) NOT called the standard enthalpy of formation of CaCO₃?",
+          "type": "short_answer",
+          "ideal_answer": "Because CaCO₃ is formed from two compounds (CaO and CO₂) rather than from its constituent elements in their reference states (Ca, C(graphite), and O₂).",
+          "socratic_hint": "Check the definition of ∆fH°: what must the reactants be?"
+        },
+        {
+          "source": "practice",
+          "question": "In CH₄(g), all four C–H bonds are identical in length, yet breaking them one by one requires 427, 439, 452, and 347 kJ mol⁻¹. Why?",
+          "type": "short_answer",
+          "ideal_answer": "Because each successive bond is broken from a different chemical species (CH₄, CH₃, CH₂, CH) with a different electronic environment.",
+          "socratic_hint": "Is breaking a C-H bond in CH₄ the same as breaking one in a CH radical?"
+        },
+        {
+          "source": "practice",
+          "question": "If ∆latticeH° of NaCl(s) is +788 kJ mol⁻¹ and ∆hydH° is -784 kJ mol⁻¹, is dissolving NaCl in water endothermic or exothermic?",
+          "type": "short_answer",
+          "ideal_answer": "Slightly endothermic, because ∆solH° = +788 + (-784) = +4 kJ mol⁻¹ (> 0).",
+          "socratic_hint": "Add lattice enthalpy and hydration enthalpy."
+        },
+        {
+          "source": "practice",
+          "question": "Why must we specify the allotropic form (e.g., C(graphite) vs C(diamond)) in thermochemical equations?",
+          "type": "short_answer",
+          "ideal_answer": "Different allotropes have different crystal structures and internal energies, so their standard enthalpies differ (only C(graphite) has ∆fH° = 0).",
+          "socratic_hint": "Do graphite and diamond have the same enthalpy?"
+        }
+      ]
+    },
+    "quiz_questions": [
+      {
+        "question": "Which element is NOT in its standard reference state (∆fH° = 0) at 298 K and 1 bar?",
+        "type": "mcq",
+        "options": ["H₂(g)", "O₂(g)", "C(diamond, s)", "S(rhombic, s)"],
+        "correct_answer": "C(diamond, s)",
+        "explanation": "The reference state of carbon is C(graphite, s), not diamond.",
+        "hint": "Which allotrope of carbon is most stable at 298 K, 1 bar?"
+      },
+      {
+        "question": "For a gas-phase reaction, ∆rH° in terms of bond enthalpies is:",
+        "type": "mcq",
+        "options": ["ΣBE(products) - ΣBE(reactants)", "ΣBE(reactants) - ΣBE(products)", "ΣBE(reactants) + ΣBE(products)", "∆fH°(reactants) - ∆fH°(products)"],
+        "correct_answer": "ΣBE(reactants) - ΣBE(products)",
+        "explanation": "Energy is absorbed to break reactant bonds (+) and released when product bonds form (-).",
+        "hint": "Breaking bonds costs energy (+); forming bonds releases energy (-)."
+      },
+      {
+        "question": "If N₂(g) + 3H₂(g) → 2NH₃(g) has ∆rH° = -91.8 kJ mol⁻¹, what is ∆rH° for 2NH₃(g) → N₂(g) + 3H₂(g)?",
+        "type": "mcq",
+        "options": ["-91.8 kJ mol⁻¹", "+91.8 kJ mol⁻¹", "+45.9 kJ mol⁻¹", "-45.9 kJ mol⁻¹"],
+        "correct_answer": "+91.8 kJ mol⁻¹",
+        "explanation": "Reversing a thermochemical equation reverses the sign of ∆rH°.",
+        "hint": "Rule 3 of thermochemical equations."
+      },
+      {
+        "question": "The enthalpy of solution ∆solH° of an ionic solid AB(s) equals:",
+        "type": "mcq",
+        "options": ["∆latticeH° - ∆hydH°", "∆latticeH° + ∆hydH°", "∆hydH° - ∆latticeH°", "∆aH° + ∆iH°"],
+        "correct_answer": "∆latticeH° + ∆hydH°",
+        "explanation": "Dissolution involves breaking the lattice (+∆latticeH°) followed by hydration of gaseous ions (-∆hydH° magnitude).",
+        "hint": "Apply Hess's law to AB(s) → A⁺(g) + B⁻(g) → A⁺(aq) + B⁻(aq)."
+      },
+      {
+        "question": "Which enthalpy change is ALWAYS negative?",
+        "type": "mcq",
+        "options": ["Enthalpy of atomization", "Enthalpy of fusion", "Enthalpy of combustion", "Lattice enthalpy"],
+        "correct_answer": "Enthalpy of combustion",
+        "explanation": "Combustion reactions are always exothermic (∆cH° < 0).",
+        "hint": "Burning fuel always releases heat."
+      },
+      {
+        "question": "State the mean C–H bond enthalpy in CH₄(g) if ∆aH°(CH₄) = 1665 kJ mol⁻¹.",
+        "type": "short_answer",
+        "options": [],
+        "correct_answer": "416.25 kJ mol⁻¹ (or 416 kJ mol⁻¹)",
+        "explanation": "Mean C–H bond enthalpy = (1/4) × 1665 = 416.25 ≈ 416 kJ mol⁻¹.",
+        "hint": "Divide total atomization enthalpy by 4 C–H bonds."
+      }
+    ]
+  },
+  {
+    "order_index": 4,
+    "title": "Spontaneity, Entropy, Second & Third Laws, Gibbs Energy & Equilibrium",
+    "description": "[CBSE Mid-Term Examination Syllabus] Understand what drives chemical reactions: spontaneous vs. non-spontaneous processes, entropy (S) as a measure of disorder (∆S = q_rev/T), Second and Third Laws of Thermodynamics, Gibbs energy (G = H - TS), temperature dependence of spontaneity (Table 5.4), and Gibbs energy relationship with equilibrium constant (∆rG° = -2.303 RT log K).",
+    "class_level": "Class 11",
+    "board": "CBSE",
+    "estimated_minutes": 50,
+    "subtopics": [
+      "5.6 Spontaneity — (a) Is Decrease in Enthalpy a Criterion for Spontaneity?",
+      "5.6 (b) Entropy and Spontaneity",
+      "5.6 (c) Gibbs Energy and Spontaneity",
+      "5.6 (d) Entropy and Second Law of Thermodynamics",
+      "5.6 (e) Absolute Entropy and Third Law of Thermodynamics",
+      "5.7 Gibbs energy change and equilibrium"
+    ],
+    "key_concepts": [
+      "Spontaneous Processes & Limits of Enthalpy Criterion (Pg. 22-23)",
+      "Entropy (S) as Disorder & ∆S = q_rev / T (Pg. 23-24)",
+      "Second Law of Thermodynamics: ∆S_total = ∆S_sys + ∆S_surr > 0 (Pg. 24-26)",
+      "Third Law of Thermodynamics & Absolute Entropy (Pg. 26-27)",
+      "Gibbs Energy (G = H - TS) & Spontaneity Criterion (∆G < 0) (Pg. 25-26)",
+      "Effect of Temperature on Spontaneity (Table 5.4) (Pg. 26-27)",
+      "Gibbs Energy & Equilibrium Constant: ∆rG° = -2.303 RT log K (Pg. 27-28)"
+    ],
+    "success_criteria": "Student can predict the sign of ∆S for physical/chemical changes, evaluate ∆S_total = ∆S_sys + ∆S_surr, apply ∆G = ∆H - T∆S and Table 5.4 to determine temperature regimes of spontaneity, and convert between ∆rG° and equilibrium constant K.",
+    "chapter_notes": "### 1. Real-Life Hook (POE & Johnstone's Triangle)\n- **Predict–Observe–Explain**: Two separated gases (black & white dots in Fig. 5.11) mix spontaneously when the partition is removed even though $\\Delta H = 0$. Meanwhile, ice melts above $0^\\circ\\text{C}$ even though melting is endothermic ($\\Delta H > 0$). Why? Nature maximizes **total disorder (entropy)**!\n\n### 2. Spontaneous Processes & Entropy ($S$) (NCERT 5.6a–b)\n- **Spontaneous Process**: An irreversible process having the potential to proceed on its own without external assistance (spontaneity tells us *direction*, NOT *rate*—e.g. $2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$ is spontaneous even if slow at room temperature).\n- **Entropy ($S$)**: A state function measuring the **degree of randomness or disorder** ($S_{\\text{solid}} < S_{\\text{liquid}} \\ll S_{\\text{gas}}$).\n  $$\\Delta S = \\frac{q_{\\text{rev}}}{T} \\quad (\\text{SI Unit: } \\text{J K}^{-1}\\text{ mol}^{-1})$$\n- **Second Law of Thermodynamics**: For any spontaneous process, total entropy of the universe increases:\n  $$\\Delta S_{\\text{total}} = \\Delta S_{\\text{sys}} + \\Delta S_{\\text{surr}} > 0 \\quad (\\text{At equilibrium: } \\Delta S_{\\text{total}} = 0)$$\n- **Third Law of Thermodynamics**: *The entropy of any pure crystalline substance approaches zero as the temperature approaches absolute zero ($0\\text{ K}$).* This allows calculation of **absolute entropies**.\n\n### 3. Gibbs Energy ($G$) & Spontaneity (NCERT 5.6c)\n- Define **Gibbs Energy**: $G = H - TS$ (extensive state function). At constant $T$ and $p$:\n  $$\\Delta G = \\Delta H - T\\Delta S$$\n- Since $\\Delta S_{\\text{surr}} = -\\Delta H_{\\text{sys}}/T$, we get $T\\Delta S_{\\text{total}} = T\\Delta S_{\\text{sys}} - \\Delta H_{\\text{sys}} = -\\Delta G_{\\text{sys}}$.\n- **Spontaneity Criteria at constant $T, p$**:\n  - $\\Delta G < 0$: **Spontaneous**\n  - $\\Delta G = 0$: **Equilibrium**\n  - $\\Delta G > 0$: **Non-spontaneous**\n\n### 4. Effect of Temperature on Spontaneity (NCERT Table 5.4)\n\n| $\\Delta_r H^\\circ$ | $\\Delta_r S^\\circ$ | $\\Delta_r G^\\circ$ | Spontaneity Description |\n| :---: | :---: | :---: | :--- |\n| $-$ | $+$ | $-$ (all $T$) | Spontaneous at **all temperatures** |\n| $-$ | $-$ | $-$ (low $T$) / $+$ (high $T$) | Spontaneous at **low $T$**, non-spontaneous at high $T$ |\n| $+$ | $+$ | $+$ (low $T$) / $-$ (high $T$) | Non-spontaneous at low $T$, spontaneous at **high $T$** |\n| $+$ | $-$ | $+$ (all $T$) | Non-spontaneous at **all temperatures** |\n\n### 5. Gibbs Energy & Equilibrium Constant (NCERT 5.7)\n- At equilibrium, $\\Delta_r G = 0$, giving:\n  $$\\Delta_r G^\\circ = -RT \\ln K = -2.303\\,RT \\log K$$\n- Also $\\Delta_r G^\\circ = \\Delta_r H^\\circ - T\\Delta_r S^\\circ = -RT \\ln K$. If $\\Delta_r G^\\circ < 0 \\Rightarrow K > 1$ (products favoured); if $\\Delta_r G^\\circ > 0 \\Rightarrow K < 1$ (reactants favoured).",
+    "common_misconceptions": [
+      "Confusing ∆G° (standard Gibbs energy change, which tells K) with ∆G (actual Gibbs energy change, which is 0 at equilibrium).",
+      "Mixing units in ∆G = ∆H - T∆S! ∆H is usually in kJ mol⁻¹ while ∆S is in J K⁻¹ mol⁻¹ — always convert ∆S to kJ K⁻¹ mol⁻¹ (divide by 1000) before subtracting T∆S.",
+      "Thinking a spontaneous reaction must be fast. Spontaneity is thermodynamic (∆G < 0); rate is kinetic.",
+      "Assuming ∆S_sys < 0 means non-spontaneous. Even if ∆S_sys < 0 (like rusting of iron), if ∆S_surr = -∆H/T is large and positive, ∆S_total > 0 and ∆G < 0."
+    ],
+    "worked_examples": [
+      {
+        "problem": "Predict in which of the following, entropy increases/decreases: (i) A liquid crystallizes into a solid. (ii) Temperature of a crystalline solid is raised from 0 K to 115 K. (iii) 2NaHCO₃(s) → Na₂CO₃(s) + CO₂(g) + H₂O(g). (iv) H₂(g) → 2H(g).",
+        "given": "Four physical/chemical processes",
+        "formula": "Qualitative disorder rule: S_solid < S_liquid << S_gas; ∆n_g > 0 ⇒ ∆S > 0",
+        "substitution": "Inspect molecular order and number of gaseous particles before and after each change",
+        "calculation": "(i) Freezing arranges molecules into an ordered crystal lattice ⇒ entropy decreases (∆S < 0).\n(ii) At 0 K particles are static (S ≈ 0); raising T to 115 K increases lattice vibrations ⇒ entropy increases (∆S > 0).\n(iii) Solid reactant yields one solid + two gas molecules ⇒ entropy increases (∆S > 0).\n(iv) 1 mol H₂(g) dissociates into 2 mol H(g) atoms (more particles) ⇒ entropy increases (∆S > 0).",
+        "finalAnswer": "(i) Decreases; (ii) Increases; (iii) Increases; (iv) Increases",
+        "unit": "Qualitative sign of ∆S",
+        "source": "textbook",
+        "pdf_page": 24,
+        "exact_heading": "Problem 5.10"
+      },
+      {
+        "problem": "For oxidation of iron, 4Fe(s) + 3O₂(g) → 2Fe₂O₃(s) entropy change is -549.4 J K⁻¹ mol⁻¹ at 298 K. Inspite of negative entropy change of this reaction, why is the reaction spontaneous? (∆rH° for this reaction is -1648 × 10³ J mol⁻¹)",
+        "given": "∆S_sys = -549.4 J K⁻¹ mol⁻¹, T = 298 K, ∆rH° = -1648 × 10³ J mol⁻¹",
+        "formula": "∆S_surr = -∆rH° / T; ∆S_total = ∆S_sys + ∆S_surr",
+        "substitution": "∆S_surr = -(-1648 × 10³ J mol⁻¹) / 298 K",
+        "calculation": "∆S_surr = +1648000 / 298 = +5530 J K⁻¹ mol⁻¹\n∆S_total = -549.4 + 5530 = +4980.6 J K⁻¹ mol⁻¹\nSince ∆S_total > 0, the reaction is spontaneous.",
+        "finalAnswer": "∆S_total = +4980.6 J K⁻¹ mol⁻¹ (> 0, hence spontaneous)",
+        "unit": "J K⁻¹ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 25,
+        "exact_heading": "Problem 5.11"
+      },
+      {
+        "problem": "Calculate ∆rG° for conversion of oxygen to ozone, 3/2 O₂(g) → O₃(g) at 298 K, if Kp for this conversion is 2.47 × 10⁻²⁹.",
+        "given": "T = 298 K, Kp = 2.47 × 10⁻²⁹, R = 8.314 J K⁻¹ mol⁻¹",
+        "formula": "∆rG° = -2.303 RT log Kp",
+        "substitution": "∆rG° = -2.303 × 8.314 × 298 × log(2.47 × 10⁻²⁹)",
+        "calculation": "log(2.47 × 10⁻²⁹) = 0.3927 - 29 = -28.6073\n∆rG° = -2.303 × 8.314 × 298 × (-28.6073)\n= +163,229 J mol⁻¹ ≈ 163,000 J mol⁻¹ = +163 kJ mol⁻¹",
+        "finalAnswer": "+163",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 28,
+        "exact_heading": "Problem 5.12"
+      },
+      {
+        "problem": "Find out the value of equilibrium constant for the following reaction at 298 K. 2NH₃(g) + CO₂(g) ⇌ NH₂CONH₂(aq) + H₂O(l). Standard Gibbs energy change, ∆rG° at the given temperature is -13.6 kJ mol⁻¹.",
+        "given": "∆rG° = -13.6 kJ mol⁻¹ = -13.6 × 10³ J mol⁻¹, T = 298 K, R = 8.314 J K⁻¹ mol⁻¹",
+        "formula": "log K = -∆rG° / (2.303 RT)",
+        "substitution": "log K = -(-13.6 × 10³) / (2.303 × 8.314 × 298)",
+        "calculation": "log K = 13600 / 5705.8 = 2.3835 ≈ 2.38\nK = antilog(2.38) = 2.4 × 10²",
+        "finalAnswer": "2.4 × 10²",
+        "unit": "Dimensionless",
+        "source": "textbook",
+        "pdf_page": 28,
+        "exact_heading": "Problem 5.13"
+      },
+      {
+        "problem": "At 60°C, dinitrogen tetroxide is 50 per cent dissociated. Calculate the standard free energy change at this temperature and at one atmosphere.",
+        "given": "N₂O₄(g) ⇌ 2NO₂(g); α = 0.50, T = 60 + 273 = 333 K, P_total = 1 atm, R = 8.314 J K⁻¹ mol⁻¹",
+        "formula": "Kp = (p_NO₂)² / p_N₂O₄; ∆rG° = -2.303 RT log Kp",
+        "substitution": "Total moles at equilibrium = 1 - 0.5 + 2(0.5) = 1.5; x_N₂O₄ = 0.5/1.5, x_NO₂ = 1.0/1.5",
+        "calculation": "p_N₂O₄ = (0.5/1.5) × 1 atm; p_NO₂ = (1.0/1.5) × 1 atm\nKp = (1/1.5)² / (0.5/1.5) = 1 / (1.5 × 0.5) = 1.33 atm\n∆rG° = -2.303 × 8.314 × 333 × log(1.33)\n= -6375.9 × 0.1239 = -789.9 J mol⁻¹ ≈ -0.79 kJ mol⁻¹ (Note: NCERT text prints -763.8 J mol⁻¹ due to rounding)",
+        "finalAnswer": "-789.9 J mol⁻¹ (-0.79 kJ mol⁻¹)",
+        "unit": "J mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 28,
+        "exact_heading": "Problem 5.14"
+      }
+    ],
+    "ai_system_prompt_context": "Use `open_book_page` on page 23 (Fig. 5.10 & 5.11) and page 27 (Table 5.4). Start with the two-gas diffusion thought experiment (∆H = 0, yet spontaneous). Use `draw_table` to reproduce Table 5.4 (all 4 combinations of ∆H and ∆S). Use `plot_mathematical_graph` to plot ∆G = ∆H - T∆S vs T (e.g., y = 400 - 0.2x) to visually show the crossover temperature T = ∆H/∆S. Walk through Problems 5.10–5.14.",
+    "visual_lesson_plan": {
+      "title": "Spontaneity, Entropy, Gibbs Energy & Equilibrium",
+      "diagram_type": "graph",
+      "chapter_flowchart": "Spontaneity Criterion -> Second Law: ∆S_total = ∆S_sys + ∆S_surr > 0 -> Constant T,p: ∆G = ∆H - T∆S -> ∆G < 0 (Spontaneous) | ∆G = 0 (Equilibrium: ∆rG° = -RT ln K) | ∆G > 0 (Non-spontaneous)",
+      "textbook_definitions": [
+        {
+          "concept": "Spontaneous Process",
+          "definition": "A spontaneous process is an irreversible process and may only be reversed by some external agency.",
+          "si_units": "N/A"
+        },
+        {
+          "concept": "Entropy (S)",
+          "definition": "A thermodynamic state function that measures the degree of randomness or disorder in a system; ∆S = q_rev / T.",
+          "si_units": "J K⁻¹ mol⁻¹"
+        },
+        {
+          "concept": "Third Law of Thermodynamics",
+          "definition": "The entropy of any pure crystalline substance approaches zero as the temperature approaches absolute zero.",
+          "si_units": "S = 0 J K⁻¹ mol⁻¹ at 0 K"
+        },
+        {
+          "concept": "Gibbs Energy (G)",
+          "definition": "A thermodynamic state function defined as G = H - TS; ∆G = ∆H - T∆S gives the net energy available to do useful work.",
+          "si_units": "Joule (J) or kJ mol⁻¹"
+        }
+      ],
+      "textbook_examples": [
+        {
+          "title": "Diffusion of Two Gases (Pg. 23)",
+          "scenario": "Black and white gas molecules mix spontaneously upon removing the partition even though ∆H = 0, driven by increased entropy."
+        },
+        {
+          "title": "Oxidation of Iron (Problem 5.11)",
+          "scenario": "Even though ∆S_sys = -549.4 J K⁻¹ mol⁻¹, exothermic heat raises ∆S_surr by +5530 J K⁻¹ mol⁻¹, giving ∆S_total = +4980.6 J K⁻¹ mol⁻¹ > 0."
+        }
+      ],
+      "textbook_exercises": [
+        {
+          "exercise_number": "5.10-5.14",
+          "exercise_title": "In-Text Problems 5.10 to 5.14",
+          "questions": [
+            {
+              "q_num": "5.11",
+              "question_type": "In-Text",
+              "question": "For oxidation of iron, 4Fe(s) + 3O2(g) → 2Fe2O3(s) entropy change is -549.4 JK⁻¹ mol⁻¹ at 298 K. Inspite of negative entropy change of this reaction, why is the reaction spontaneous? (∆rH° for this reaction is -1648 × 10³ J mol⁻¹)",
+              "solution_method": "Compute ∆S_surr = -∆rH°/T and show ∆S_total = ∆S_sys + ∆S_surr > 0.",
+              "source": "textbook",
+              "pdf_page": 25
+            },
+            {
+              "q_num": "5.13",
+              "question_type": "In-Text",
+              "question": "Find out the value of equilibrium constant for the following reaction at 298 K. Standard Gibbs energy change, ∆rG° at the given temperature is -13.6 kJ mol⁻¹.",
+              "solution_method": "Use log K = -∆rG° / (2.303 RT).",
+              "source": "textbook",
+              "pdf_page": 28
+            }
+          ]
+        }
+      ],
+      "concept_visuals": [
+        {
+          "concept_title": "Spontaneous Processes & Limits of Enthalpy Criterion (Pg. 22-23)",
+          "diagram_title": "Exothermic vs Endothermic Spontaneous Reactions",
+          "what_to_make": "Side-by-side enthalpy diagrams (Fig. 5.10a and 5.10b).",
+          "what_to_explain": "Some endothermic reactions are also spontaneous, so ∆H < 0 alone is not sufficient.",
+          "image_search_query": "exothermic endothermic enthalpy diagram spontaneity",
+          "video_search_query": "animated short video showing animation to understand spontaneous and non spontaneous processes"
+        },
+        {
+          "concept_title": "Entropy (S) as Disorder & ∆S = q_rev / T (Pg. 23-24)",
+          "diagram_title": "Diffusion of Two Gases Increasing Entropy",
+          "what_to_make": "Two-chamber box with partition removed showing mixed gases (Fig. 5.11).",
+          "what_to_explain": "Entropy measures molecular disorder; S_gas > S_liquid > S_solid.",
+          "image_search_query": "entropy diffusion of gases diagram",
+          "video_search_query": "animated short video showing animation to understand entropy and disorder"
+        },
+        {
+          "concept_title": "Second Law of Thermodynamics: ∆S_total = ∆S_sys + ∆S_surr > 0 (Pg. 24-26)",
+          "diagram_title": "System Plus Surroundings Entropy Balance",
+          "what_to_make": "Heat flow from exothermic system raising ∆S_surr.",
+          "what_to_explain": "Total entropy of universe always increases in a spontaneous process.",
+          "image_search_query": "second law of thermodynamics entropy universe",
+          "video_search_query": "animated short video showing animation to understand second law of thermodynamics entropy"
+        },
+        {
+          "concept_title": "Third Law of Thermodynamics & Absolute Entropy (Pg. 26-27)",
+          "diagram_title": "Perfect Crystal at Absolute Zero (0 K)",
+          "what_to_make": "Ordered crystal lattice at 0 K (S = 0) vs vibrating lattice at T > 0 K.",
+          "what_to_explain": "Pure crystalline solid has zero entropy at 0 K.",
+          "image_search_query": "third law of thermodynamics crystal 0 K",
+          "video_search_query": "animated short video showing animation to understand third law of thermodynamics"
+        },
+        {
+          "concept_title": "Gibbs Energy (G = H - TS) & Spontaneity Criterion (∆G < 0) (Pg. 25-26)",
+          "diagram_title": "Gibbs Free Energy Criterion",
+          "what_to_make": "Energy balance diagram showing ∆G = ∆H - T∆S.",
+          "what_to_explain": "∆G < 0 means spontaneous, ∆G = 0 equilibrium, ∆G > 0 non-spontaneous.",
+          "image_search_query": "Gibbs free energy spontaneity diagram",
+          "video_search_query": "animated short video showing animation to understand Gibbs free energy and spontaneity"
+        },
+        {
+          "concept_title": "Effect of Temperature on Spontaneity (Table 5.4) (Pg. 26-27)",
+          "diagram_title": "∆G vs Temperature Crossover Plot",
+          "what_to_make": "Linear plot of ∆G = ∆H - T∆S vs T showing crossover at T = ∆H/∆S.",
+          "what_to_explain": "For ∆H > 0 and ∆S > 0, reaction becomes spontaneous above T = ∆H/∆S.",
+          "image_search_query": "Gibbs free energy vs temperature graph",
+          "video_search_query": "animated short video showing animation to understand effect of temperature on spontaneity",
+          "mafs_graph_config": {
+            "x_range": [0, 3000],
+            "y_range": [-200, 500],
+            "grid": true,
+            "curves": [
+              { "fn": "400 - 0.2 * x", "color": "#2563eb" }
+            ],
+            "points": [
+              { "x": 2000, "y": 0, "label": "Crossover T = 2000 K" }
+            ]
+          }
+        },
+        {
+          "concept_title": "Gibbs Energy & Equilibrium Constant: ∆rG° = -2.303 RT log K (Pg. 27-28)",
+          "diagram_title": "Free Energy Minimum at Equilibrium",
+          "what_to_make": "U-shaped curve of G vs reaction progress with minimum at equilibrium (∆rG = 0).",
+          "what_to_explain": "At equilibrium G is minimum and ∆rG° = -RT ln K.",
+          "image_search_query": "Gibbs energy minimum equilibrium curve",
+          "video_search_query": "animated short video showing animation to understand Gibbs energy and equilibrium constant",
+          "mafs_graph_config": {
+            "x_range": [-3, 3],
+            "y_range": [-1, 10],
+            "grid": true,
+            "curves": [
+              { "fn": "x * x", "color": "#16a34a" }
+            ],
+            "points": [
+              { "x": 0, "y": 0, "label": "Equilibrium (∆rG = 0)" }
+            ]
+          }
+        }
+      ],
+      "concept_questions": [
+        {
+          "source": "practice",
+          "question": "A reaction has ∆H = +35 kJ mol⁻¹ and ∆S = +100 J K⁻¹ mol⁻¹. Above what temperature does it become spontaneous?",
+          "type": "short_answer",
+          "ideal_answer": "Above T = ∆H / ∆S = 35000 J / 100 J K⁻¹ = 350 K (77 °C).",
+          "socratic_hint": "Set ∆G = ∆H - T∆S = 0 and convert ∆H to Joules."
+        },
+        {
+          "source": "practice",
+          "question": "If K > 1 for a reversible reaction, what is the sign of ∆rG°?",
+          "type": "short_answer",
+          "ideal_answer": "Negative (∆rG° < 0), because ∆rG° = -2.303 RT log K and log K > 0 when K > 1.",
+          "socratic_hint": "Is log(K) positive or negative when K > 1?"
+        },
+        {
+          "source": "practice",
+          "question": "Why does the Third Law of Thermodynamics apply only to pure crystalline solids and not to solutions or supercooled liquids?",
+          "type": "short_answer",
+          "ideal_answer": "Solutions and supercooled liquids retain residual positional disorder even at 0 K, whereas a pure crystal has a single perfectly ordered arrangement.",
+          "socratic_hint": "Think about whether atoms in a glass or mixture are in a single unique arrangement."
+        },
+        {
+          "source": "practice",
+          "question": "For a reaction with ∆H < 0 and ∆S > 0, at what temperatures is it spontaneous?",
+          "type": "short_answer",
+          "ideal_answer": "At ALL temperatures, because ∆H is negative and -T∆S is also negative, making ∆G = ∆H - T∆S always negative.",
+          "socratic_hint": "Check the signs of both terms in ∆H - T∆S."
+        }
+      ]
+    },
+    "quiz_questions": [
+      {
+        "question": "For a spontaneous process at constant temperature and pressure:",
+        "type": "mcq",
+        "options": ["∆G > 0", "∆G < 0", "∆G = 0", "∆S_total < 0"],
+        "correct_answer": "∆G < 0",
+        "explanation": "∆G < 0 corresponds to ∆S_total > 0 at constant T and p.",
+        "hint": "Free energy decreases in a spontaneous process."
+      },
+      {
+        "question": "A reaction has ∆H > 0 and ∆S < 0. It will be spontaneous:",
+        "type": "mcq",
+        "options": ["At all temperatures", "Only at high temperatures", "Only at low temperatures", "At no temperature"],
+        "correct_answer": "At no temperature",
+        "explanation": "When ∆H > 0 and ∆S < 0, both ∆H and -T∆S are positive, so ∆G > 0 at all T.",
+        "hint": "Check Table 5.4."
+      },
+      {
+        "question": "The SI unit of entropy is:",
+        "type": "mcq",
+        "options": ["J mol⁻¹", "J K⁻¹ mol⁻¹", "kJ K", "N m⁻¹"],
+        "correct_answer": "J K⁻¹ mol⁻¹",
+        "explanation": "From ∆S = q_rev / T, molar entropy has units of J K⁻¹ mol⁻¹.",
+        "hint": "Heat (J) divided by temperature (K) per mole."
+      },
+      {
+        "question": "At equilibrium, which relation holds?",
+        "type": "mcq",
+        "options": ["∆rG° = 0", "∆rG = 0", "∆S_total > 0", "K = 0"],
+        "correct_answer": "∆rG = 0",
+        "explanation": "At equilibrium, the actual free energy change ∆rG = 0 (while ∆rG° = -RT ln K is generally non-zero unless K = 1).",
+        "hint": "Distinguish ∆rG from ∆rG°."
+      },
+      {
+        "question": "Which law states that the entropy of a pure crystalline substance approaches zero at 0 K?",
+        "type": "mcq",
+        "options": ["Zeroth Law", "First Law", "Second Law", "Third Law"],
+        "correct_answer": "Third Law",
+        "explanation": "The Third Law of Thermodynamics defines S → 0 as T → 0 K for a pure crystal.",
+        "hint": "It enables calculation of absolute entropies."
+      },
+      {
+        "question": "If ∆rG° = 0 at 298 K, what is the value of the equilibrium constant K?",
+        "type": "short_answer",
+        "options": [],
+        "correct_answer": "1",
+        "explanation": "0 = -2.303 RT log K ⇒ log K = 0 ⇒ K = 1.",
+        "hint": "What number has logarithm equal to 0?"
+      }
+    ]
+  },
+  {
+    "order_index": 5,
+    "title": "Textbook Exercise Solver (Part 1): Exercises 5.1 to 5.11",
+    "description": "[CBSE Mid-Term Examination Syllabus] Complete step-by-step NCERT Exercise Solver covering verbatim Textbook Exercises 5.1 to 5.11 (Pages 30–31): conceptual MCQs on state functions, adiabatic conditions, reference states, ∆H vs ∆U, Hess's law, First Law numericals, bomb calorimetry, heat capacity of Al, multi-step freezing of water, and combustion stoichiometry.",
+    "class_level": "Class 11",
+    "board": "CBSE",
+    "estimated_minutes": 50,
+    "subtopics": [
+      "NCERT Exercises 5.1 – 5.6: Conceptual & Hess's Law MCQs (Pg. 30)",
+      "NCERT Exercises 5.7 – 5.8: First Law & Bomb Calorimetry Numericals (Pg. 30)",
+      "NCERT Exercises 5.9 – 5.11: Heat Capacity, Phase-Change Cooling & Combustion (Pg. 31)"
+    ],
+    "key_concepts": [
+      "Exercise 5.1–5.4: State Functions, Adiabatic Process & ∆H vs ∆U (Pg. 30)",
+      "Exercise 5.5–5.6: Enthalpy of Formation of CH₄ & Spontaneity Sign (Pg. 30)",
+      "Exercise 5.7: First Law ∆U = q + w Numerical (Pg. 30)",
+      "Exercise 5.8: Bomb Calorimeter ∆H from ∆U of Cyanamide (Pg. 30)",
+      "Exercise 5.9: Heat Required to Warm 60.0 g Aluminium (Pg. 31)",
+      "Exercise 5.10: Multi-Step Enthalpy of Freezing Water from 10°C to -10°C (Pg. 31)",
+      "Exercise 5.11: Heat Released on Forming 35.2 g CO₂ (Pg. 31)"
+    ],
+    "success_criteria": "Student can independently solve NCERT Exercises 5.1 to 5.11 in board-topper format (Given → Formula → Substitution → Calculation → Boxed Answer with Units) without sign or unit errors.",
+    "chapter_notes": "### Board-Topper Problem-Solving Strategy (Exercises 5.1 – 5.11)\n\n| Exercise | Core Concept Tested | Key Formula / Rule | Tricky Pitfall to Avoid |\n| :--- | :--- | :--- | :--- |\n| **5.1–5.4** | State functions, $q=0$, $\\Delta_f H^\\circ=0$, $\\Delta H$ vs $\\Delta U$ | $\\Delta H = \\Delta U + \\Delta n_g RT$ | In $\\text{CH}_4(\\text{g}) + 2\\text{O}_2(\\text{g}) \\rightarrow \\text{CO}_2(\\text{g}) + 2\\text{H}_2\\text{O}(\\text{l})$, $\\text{H}_2\\text{O}$ is liquid! So $\\Delta n_g = 1 - 3 = -2 < 0 \\Rightarrow \\Delta H < \\Delta U$. |\n| **5.5–5.6** | Hess's law & spontaneity | $\\Delta_r H = \\Sigma\\Delta_f H(\\text{P}) - \\Sigma\\Delta_f H(\\text{R})$ | In 5.6, $A+B \\rightarrow C+D+q$ means heat $q$ is **evolved** ($\\Delta H < 0$). |\n| **5.7** | First Law | $\\Delta U = q + w$ | Heat absorbed $= +701\\text{ J}$; work done **by** system $= -394\\text{ J}$. |\n| **5.8** | Bomb calorimetry | $\\Delta H = \\Delta U + \\Delta n_g RT$ | $\\text{NH}_2\\text{CN}(\\text{s})$ is solid in the problem text; $\\Delta n_g = (1+1) - 1.5 = +0.5\\text{ mol}$. |\n| **5.9** | Molar heat capacity | $q = n C_m \\Delta T$ | Convert $60.0\\text{ g}$ Al to moles ($60/27$) and J to kJ! |\n| **5.10** | 3-step cooling & freezing | $\\Delta H = \\Delta H_1 + \\Delta H_2 + \\Delta H_3$ | Freezing is **exothermic**, so $\\Delta_{\\text{freeze}}H = -\\Delta_{\\text{fus}}H = -6.03\\text{ kJ mol}^{-1}$. |\n| **5.11** | Combustion stoichiometry | $q = n \\times \\Delta_c H^\\circ$ | $35.2\\text{ g CO}_2 = 35.2/44 = 0.8\\text{ mol}$. |",
+    "common_misconceptions": [
+      "Counting H₂O(l) as a gas in Exercise 5.4: at 298 K water is liquid, so ∆n_g = 1 - 3 = -2, giving ∆H < ∆U.",
+      "Using +6.03 kJ mol⁻¹ instead of -6.03 kJ mol⁻¹ for freezing in Exercise 5.10: fusion is endothermic (+), freezing is exothermic (-).",
+      "Forgetting to convert ∆U in kJ to match R in J K⁻¹ mol⁻¹ in Exercise 5.8 (use R = 8.314 × 10⁻³ kJ K⁻¹ mol⁻¹)."
+    ],
+    "worked_examples": [
+      {
+        "problem": "Choose the correct answer. A thermodynamic state function is a quantity (i) used to determine heat changes (ii) whose value is independent of path (iii) used to determine pressure volume work (iv) whose value depends on temperature only.",
+        "given": "Four multiple-choice options for definition of a state function",
+        "formula": "Definition of state function (Section 5.1.3)",
+        "substitution": "Check each option against path independence",
+        "calculation": "A state function depends solely on the initial and final states of the system and is independent of the path followed.",
+        "finalAnswer": "(ii) whose value is independent of path",
+        "unit": "Conceptual MCQ",
+        "source": "textbook",
+        "pdf_page": 30,
+        "exact_heading": "Exercises 5.1"
+      },
+      {
+        "problem": "For the process to occur under adiabatic conditions, the correct condition is: (i) ∆T = 0 (ii) ∆p = 0 (iii) q = 0 (iv) w = 0",
+        "given": "Adiabatic process condition",
+        "formula": "Definition of adiabatic wall/process (Section 5.1.4a)",
+        "substitution": "No heat transfer between system and surroundings",
+        "calculation": "By definition, an adiabatic process permits zero heat exchange across the boundary, so q = 0.",
+        "finalAnswer": "(iii) q = 0",
+        "unit": "Conceptual MCQ",
+        "source": "textbook",
+        "pdf_page": 30,
+        "exact_heading": "Exercises 5.2"
+      },
+      {
+        "problem": "The enthalpies of all elements in their standard states are: (i) unity (ii) zero (iii) < 0 (iv) different for each element",
+        "given": "Standard enthalpies of elements in reference states",
+        "formula": "IUPAC Convention (Section 5.4c)",
+        "substitution": "Reference state at 298 K and 1 bar",
+        "calculation": "By convention, the standard molar enthalpy of formation of every element in its most stable reference state is taken as zero.",
+        "finalAnswer": "(ii) zero",
+        "unit": "Conceptual MCQ",
+        "source": "textbook",
+        "pdf_page": 30,
+        "exact_heading": "Exercises 5.3"
+      },
+      {
+        "problem": "∆U° of combustion of methane is – X kJ mol⁻¹. The value of ∆H° is (i) = ∆U° (ii) > ∆U° (iii) < ∆U° (iv) = 0",
+        "given": "CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l); ∆U° = -X kJ mol⁻¹",
+        "formula": "∆H° = ∆U° + ∆n_g RT",
+        "substitution": "∆n_g = n_products(g) - n_reactants(g) = 1 - (1 + 2) = -2 mol",
+        "calculation": "Since ∆n_g = -2 < 0, ∆H° = ∆U° - 2RT, which is more negative than ∆U° ⇒ ∆H° < ∆U°.",
+        "finalAnswer": "(iii) < ∆U°",
+        "unit": "Conceptual MCQ",
+        "source": "textbook",
+        "pdf_page": 30,
+        "exact_heading": "Exercises 5.4"
+      },
+      {
+        "problem": "The enthalpy of combustion of methane, graphite and dihydrogen at 298 K are, –890.3 kJ mol⁻¹, –393.5 kJ mol⁻¹, and –285.8 kJ mol⁻¹ respectively. Enthalpy of formation of CH₄(g) will be (i) –74.8 kJ mol⁻¹ (ii) –52.27 kJ mol⁻¹ (iii) +74.8 kJ mol⁻¹ (iv) +52.26 kJ mol⁻¹.",
+        "given": "∆cH°(CH₄) = -890.3, ∆cH°(C) = -393.5, ∆cH°(H₂) = -285.8 kJ mol⁻¹",
+        "formula": "C(s) + 2H₂(g) → CH₄(g); ∆fH° = ∆cH°(C) + 2∆cH°(H₂) - ∆cH°(CH₄)",
+        "substitution": "∆fH° = (-393.5) + 2(-285.8) - (-890.3)",
+        "calculation": "∆fH° = -393.5 - 571.6 + 890.3 = -965.1 + 890.3 = -74.8 kJ mol⁻¹",
+        "finalAnswer": "(i) –74.8 kJ mol⁻¹",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 30,
+        "exact_heading": "Exercises 5.5"
+      },
+      {
+        "problem": "A reaction, A + B → C + D + q is found to have a positive entropy change. The reaction will be (i) possible at high temperature (ii) possible only at low temperature (iii) not possible at any temperature (v) possible at any temperature",
+        "given": "Heat q is on product side ⇒ ∆H < 0 (exothermic); ∆S > 0",
+        "formula": "∆G = ∆H - T∆S",
+        "substitution": "∆H = (-), T∆S = (+)",
+        "calculation": "Since ∆H < 0 and -T∆S < 0 at all temperatures T > 0, ∆G is always negative. Thus the reaction is possible at any temperature.",
+        "finalAnswer": "(iv) possible at any temperature",
+        "unit": "Conceptual MCQ",
+        "source": "textbook",
+        "pdf_page": 30,
+        "exact_heading": "Exercises 5.6"
+      },
+      {
+        "problem": "In a process, 701 J of heat is absorbed by a system and 394 J of work is done by the system. What is the change in internal energy for the process?",
+        "given": "Heat absorbed, q = +701 J; Work done BY system, w = -394 J",
+        "formula": "∆U = q + w",
+        "substitution": "∆U = +701 J + (-394 J)",
+        "calculation": "∆U = 701 - 394 = +307 J",
+        "finalAnswer": "+307",
+        "unit": "J",
+        "source": "textbook",
+        "pdf_page": 30,
+        "exact_heading": "Exercises 5.7"
+      },
+      {
+        "problem": "The reaction of cyanamide, NH₂CN (s), with dioxygen was carried out in a bomb calorimeter, and ∆U was found to be –742.7 kJ mol⁻¹ at 298 K. Calculate enthalpy change for the reaction at 298 K. NH₂CN(s) + 3/2 O₂(g) → N₂(g) + CO₂(g) + H₂O(l)",
+        "given": "∆U = -742.7 kJ mol⁻¹, T = 298 K, R = 8.314 × 10⁻³ kJ K⁻¹ mol⁻¹, ∆n_g = (1 + 1) - 1.5 = +0.5 mol",
+        "formula": "∆H = ∆U + ∆n_g RT",
+        "substitution": "∆H = -742.7 + (0.5)(8.314 × 10⁻³)(298)",
+        "calculation": "∆n_g RT = 0.5 × 2.4776 = +1.239 kJ mol⁻¹ ≈ +1.2 kJ mol⁻¹\n∆H = -742.7 + 1.24 = -741.46 kJ mol⁻¹ ≈ -741.5 kJ mol⁻¹",
+        "finalAnswer": "-741.5",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 30,
+        "exact_heading": "Exercises 5.8"
+      },
+      {
+        "problem": "Calculate the number of kJ of heat necessary to raise the temperature of 60.0 g of aluminium from 35°C to 55°C. Molar heat capacity of Al is 24 J mol⁻¹ K⁻¹.",
+        "given": "m = 60.0 g, Molar mass of Al = 27 g mol⁻¹, ∆T = 55 - 35 = 20 °C = 20 K, Cm = 24 J mol⁻¹ K⁻¹",
+        "formula": "q = n × Cm × ∆T, where n = m / M",
+        "substitution": "n = 60.0 / 27 mol; q = (60.0 / 27) × 24 × 20 J",
+        "calculation": "q = 2.222 × 24 × 20 = 1066.67 J = 1.067 kJ ≈ 1.07 kJ",
+        "finalAnswer": "1.07",
+        "unit": "kJ",
+        "source": "textbook",
+        "pdf_page": 31,
+        "exact_heading": "Exercises 5.9"
+      },
+      {
+        "problem": "Calculate the enthalpy change on freezing of 1.0 mol of water at 10.0°C to ice at –10.0°C. ∆_fus H = 6.03 kJ mol⁻¹ at 0°C. Cp [H₂O(l)] = 75.3 J mol⁻¹ K⁻¹, Cp [H₂O(s)] = 36.8 J mol⁻¹ K⁻¹",
+        "given": "n = 1.0 mol, T_i = 10.0 °C, T_f = -10.0 °C, ∆_fusH = 6.03 kJ mol⁻¹, Cp(l) = 75.3 J mol⁻¹ K⁻¹, Cp(s) = 36.8 J mol⁻¹ K⁻¹",
+        "formula": "∆H_total = ∆H₁ (liquid 10°C→0°C) + ∆H₂ (freezing at 0°C) + ∆H₃ (ice 0°C→-10°C)",
+        "substitution": "∆H₁ = 1 × 75.3 × (-10) J; ∆H₂ = -6.03 kJ; ∆H₃ = 1 × 36.8 × (-10) J",
+        "calculation": "∆H₁ = -753 J mol⁻¹ = -0.753 kJ mol⁻¹\n∆H₂ = -∆_fusH = -6.03 kJ mol⁻¹\n∆H₃ = -368 J mol⁻¹ = -0.368 kJ mol⁻¹\n∆H_total = -0.753 - 6.03 - 0.368 = -7.151 kJ mol⁻¹",
+        "finalAnswer": "-7.151",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 31,
+        "exact_heading": "Exercises 5.10"
+      },
+      {
+        "problem": "Enthalpy of combustion of carbon to CO₂ is –393.5 kJ mol⁻¹. Calculate the heat released upon formation of 35.2 g of CO₂ from carbon and dioxygen gas.",
+        "given": "C(s) + O₂(g) → CO₂(g); ∆cH° = -393.5 kJ mol⁻¹, mass of CO₂ = 35.2 g, Molar mass of CO₂ = 44 g mol⁻¹",
+        "formula": "n = mass / molar mass; Heat released = n × |∆cH°|",
+        "substitution": "n = 35.2 g / 44 g mol⁻¹ = 0.8 mol",
+        "calculation": "Heat released for 0.8 mol CO₂ = 0.8 × 393.5 kJ = 314.8 kJ (∆H = -314.8 kJ)",
+        "finalAnswer": "314.8 kJ (∆H = -314.8 kJ)",
+        "unit": "kJ",
+        "source": "textbook",
+        "pdf_page": 31,
+        "exact_heading": "Exercises 5.11"
+      }
+    ],
+    "ai_system_prompt_context": "Use `open_book_page` on page 30 and page 31. Solve Exercises 5.1–5.11 interactively: for MCQs 5.1–5.6 ask the student to predict the answer first; for numericals 5.7–5.11 write Given -> Formula -> Substitution -> Calculation -> Boxed Answer on the chalkboard. Use `plot_mathematical_graph` for Exercise 5.10's 3-step cooling curve from +10 °C to -10 °C.",
+    "visual_lesson_plan": {
+      "title": "NCERT Exercise Solver (5.1 to 5.11)",
+      "diagram_type": "graph",
+      "chapter_flowchart": "Exercises 5.1-5.6 (Conceptual MCQs) -> Ex 5.7 (First Law ∆U = q + w) -> Ex 5.8 (Bomb Calorimetry ∆H = ∆U + ∆n_gRT) -> Ex 5.9 (q = nCm∆T) -> Ex 5.10 (3-Step Freezing) -> Ex 5.11 (Stoichiometric Heat)",
+      "textbook_definitions": [
+        {
+          "concept": "Enthalpy of Freezing",
+          "definition": "Enthalpy change when 1 mole of liquid freezes to solid at 0 °C and 1 bar; equal in magnitude and opposite in sign to ∆fusH.",
+          "si_units": "kJ mol⁻¹"
+        }
+      ],
+      "textbook_examples": [
+        {
+          "title": "Three-Step Water Freezing (Exercise 5.10)",
+          "scenario": "Cooling liquid water 10°C → 0°C (-0.753 kJ), freezing at 0°C (-6.03 kJ), and cooling ice 0°C → -10°C (-0.368 kJ) sums to -7.151 kJ mol⁻¹."
+        }
+      ],
+      "textbook_exercises": [
+        {
+          "exercise_number": "5.1-5.11",
+          "exercise_title": "NCERT End-of-Chapter Exercises 5.1 to 5.11",
+          "questions": [
+            {
+              "q_num": "5.7",
+              "question_type": "Exercise",
+              "question": "In a process, 701 J of heat is absorbed by a system and 394 J of work is done by the system. What is the change in internal energy for the process?",
+              "solution_method": "∆U = q + w = +701 + (-394) = +307 J.",
+              "source": "textbook",
+              "pdf_page": 30
+            },
+            {
+              "q_num": "5.10",
+              "question_type": "Exercise",
+              "question": "Calculate the enthalpy change on freezing of 1.0 mol of water at 10.0°C to ice at –10.0°C. ∆fusH = 6.03 kJ mol⁻¹ at 0°C. Cp[H2O(l)] = 75.3 J mol⁻¹ K⁻¹, Cp[H2O(s)] = 36.8 J mol⁻¹ K⁻¹.",
+              "solution_method": "Sum ∆H₁ + ∆H₂ + ∆H₃ = -0.753 - 6.03 - 0.368 = -7.151 kJ mol⁻¹.",
+              "source": "textbook",
+              "pdf_page": 31
+            }
+          ]
+        }
+      ],
+      "concept_visuals": [
+        {
+          "concept_title": "Exercise 5.1–5.4: State Functions, Adiabatic Process & ∆H vs ∆U (Pg. 30)",
+          "diagram_title": "Conceptual Matrix for Ex 5.1–5.4",
+          "what_to_make": "Four-quadrant summary of state functions, q=0, ∆fH°=0, and ∆n_g=-2.",
+          "what_to_explain": "Why ∆H < ∆U for methane combustion at 298 K.",
+          "image_search_query": "methane combustion enthalpy internal energy",
+          "video_search_query": "animated short video showing animation to understand relation between delta H and delta U"
+        },
+        {
+          "concept_title": "Exercise 5.5–5.6: Enthalpy of Formation of CH₄ & Spontaneity Sign (Pg. 30)",
+          "diagram_title": "Hess's Law for Methane Formation",
+          "what_to_make": "Cycle combining C(s), 2H₂(g), and CH₄(g) combustion.",
+          "what_to_explain": "∆fH°(CH₄) = -393.5 + 2(-285.8) - (-890.3) = -74.8 kJ mol⁻¹.",
+          "image_search_query": "Hess law enthalpy of formation methane",
+          "video_search_query": "animated short video showing animation to understand Hess law numericals"
+        },
+        {
+          "concept_title": "Exercise 5.7: First Law ∆U = q + w Numerical (Pg. 30)",
+          "diagram_title": "Energy Flow for Ex 5.7",
+          "what_to_make": "System box with +701 J entering and -394 J leaving.",
+          "what_to_explain": "Net ∆U = +307 J.",
+          "image_search_query": "first law of thermodynamics numerical example",
+          "video_search_query": "animated short video showing animation to understand first law numerical problems"
+        },
+        {
+          "concept_title": "Exercise 5.8: Bomb Calorimeter ∆H from ∆U of Cyanamide (Pg. 30)",
+          "diagram_title": "Cyanamide Combustion in Bomb Calorimeter",
+          "what_to_make": "Balanced equation highlighting gaseous moles: 1.5 O₂ → 1 N₂ + 1 CO₂.",
+          "what_to_explain": "∆n_g = +0.5 mol adds +1.24 kJ mol⁻¹ to ∆U.",
+          "image_search_query": "bomb calorimeter enthalpy internal energy calculation",
+          "video_search_query": "animated short video showing animation to understand bomb calorimeter calculations"
+        },
+        {
+          "concept_title": "Exercise 5.9: Heat Required to Warm 60.0 g Aluminium (Pg. 31)",
+          "diagram_title": "Warming Aluminium Block",
+          "what_to_make": "q = nCm∆T calculation from 35°C to 55°C.",
+          "what_to_explain": "60.0 g / 27 g mol⁻¹ = 2.222 mol gives q = 1.07 kJ.",
+          "image_search_query": "molar heat capacity calculation aluminium",
+          "video_search_query": "animated short video showing animation to understand heat capacity calculations"
+        },
+        {
+          "concept_title": "Exercise 5.10: Multi-Step Enthalpy of Freezing Water from 10°C to -10°C (Pg. 31)",
+          "diagram_title": "Cooling & Freezing Curve (10°C to -10°C)",
+          "what_to_make": "Temperature vs enthalpy removed showing plateau at 0°C.",
+          "what_to_explain": "Sum all three steps: -0.753 - 6.03 - 0.368 = -7.151 kJ mol⁻¹.",
+          "image_search_query": "cooling curve water freezing enthalpy",
+          "video_search_query": "animated short video showing animation to understand cooling curve and enthalpy of freezing",
+          "mafs_graph_config": {
+            "x_range": [0, 8],
+            "y_range": [-12, 12],
+            "grid": true,
+            "curves": [
+              { "fn": "10 - 13.28 * x", "color": "#2563eb" }
+            ],
+            "points": [
+              { "x": 0, "y": 10, "label": "Start: Liquid 10°C" },
+              { "x": 0.753, "y": 0, "label": "0°C Liquid" },
+              { "x": 6.783, "y": 0, "label": "0°C Ice" },
+              { "x": 7.151, "y": -10, "label": "End: Ice -10°C" }
+            ]
+          }
+        },
+        {
+          "concept_title": "Exercise 5.11: Heat Released on Forming 35.2 g CO₂ (Pg. 31)",
+          "diagram_title": "Combustion Stoichiometry",
+          "what_to_make": "Mole-to-heat proportion from 1 mol (44 g) to 0.8 mol (35.2 g).",
+          "what_to_explain": "0.8 × 393.5 = 314.8 kJ released.",
+          "image_search_query": "enthalpy of combustion stoichiometry calculation",
+          "video_search_query": "animated short video showing animation to understand thermochemical stoichiometry"
+        }
+      ],
+      "concept_questions": [
+        {
+          "source": "practice",
+          "question": "In Exercise 5.10, why is the temperature constant at 0 °C during Step 2 even though 6.03 kJ mol⁻¹ of heat is removed?",
+          "type": "short_answer",
+          "ideal_answer": "The removed latent heat goes into forming hydrogen bonds in the ice crystal lattice rather than lowering the average kinetic energy (temperature) of the molecules.",
+          "socratic_hint": "Distinguish sensible heat (Cp∆T) from latent heat of phase change."
+        },
+        {
+          "source": "practice",
+          "question": "In Exercise 5.8, why is H₂O(l) excluded when computing ∆n_g?",
+          "type": "short_answer",
+          "ideal_answer": "Because H₂O(l) is a liquid, and ∆n_g counts only gaseous moles.",
+          "socratic_hint": "Check the physical state of H₂O at 298 K."
+        },
+        {
+          "source": "practice",
+          "question": "In Exercise 5.9, why can we use ∆T = 55 - 35 = 20 °C directly with Cm = 24 J mol⁻¹ K⁻¹ without converting 35°C and 55°C to Kelvin?",
+          "type": "short_answer",
+          "ideal_answer": "Because a temperature difference ∆T of 1 °C is identical in size to 1 K (328 K - 308 K = 20 K).",
+          "socratic_hint": "Subtract (55 + 273) - (35 + 273)."
+        },
+        {
+          "source": "practice",
+          "question": "In Exercise 5.5, why do we subtract ∆cH°(CH₄) instead of adding it?",
+          "type": "short_answer",
+          "ideal_answer": "Because CH₄(g) must appear on the product side of the formation equation, so its combustion equation is reversed, flipping the sign of ∆cH°(CH₄).",
+          "socratic_hint": "Write the target equation: C + 2H₂ → CH₄."
+        }
+      ]
+    },
+    "quiz_questions": [
+      {
+        "question": "In Exercise 5.4, for CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l), what is ∆n_g?",
+        "type": "mcq",
+        "options": ["0", "-1", "-2", "+1"],
+        "correct_answer": "-2",
+        "explanation": "Gaseous products = 1 (CO₂); gaseous reactants = 1 + 2 = 3; ∆n_g = 1 - 3 = -2.",
+        "hint": "Ignore H₂O(l)."
+      },
+      {
+        "question": "In Exercise 5.7, if q = +701 J and w = -394 J, what is ∆U?",
+        "type": "mcq",
+        "options": ["+1095 J", "+307 J", "-307 J", "-1095 J"],
+        "correct_answer": "+307 J",
+        "explanation": "∆U = q + w = 701 - 394 = +307 J.",
+        "hint": "Work done BY the system is negative."
+      },
+      {
+        "question": "How many moles of CO₂ are in 35.2 g of CO₂ (molar mass 44 g mol⁻¹)?",
+        "type": "mcq",
+        "options": ["0.4 mol", "0.8 mol", "1.2 mol", "0.5 mol"],
+        "correct_answer": "0.8 mol",
+        "explanation": "35.2 / 44 = 0.8 mol.",
+        "hint": "Divide 35.2 by 44."
+      },
+      {
+        "question": "In Exercise 5.10, what is ∆H₂ for freezing 1 mol of water at 0 °C if ∆fusH = +6.03 kJ mol⁻¹?",
+        "type": "mcq",
+        "options": ["+6.03 kJ mol⁻¹", "-6.03 kJ mol⁻¹", "+12.06 kJ mol⁻¹", "0 kJ mol⁻¹"],
+        "correct_answer": "-6.03 kJ mol⁻¹",
+        "explanation": "Freezing is the reverse of fusion, so ∆H₂ = -∆fusH = -6.03 kJ mol⁻¹.",
+        "hint": "Freezing releases heat."
+      },
+      {
+        "question": "In Exercise 5.9, how many moles of Al are in 60.0 g (atomic mass 27 g mol⁻¹)?",
+        "type": "short_answer",
+        "options": [],
+        "correct_answer": "2.22 mol (or 20/9 mol)",
+        "explanation": "n = 60.0 / 27 = 2.222 mol.",
+        "hint": "n = mass / molar mass."
+      },
+      {
+        "question": "A reaction A + B → C + D + q with ∆S > 0 is spontaneous at:",
+        "type": "mcq",
+        "options": ["High T only", "Low T only", "All temperatures", "No temperature"],
+        "correct_answer": "All temperatures",
+        "explanation": "∆H < 0 and ∆S > 0 ⇒ ∆G < 0 at all T.",
+        "hint": "q on the product side means exothermic."
+      }
+    ]
+  },
+  {
+    "order_index": 6,
+    "title": "Textbook Exercise Solver (Part 2): Exercises 5.12 to 5.22",
+    "description": "[CBSE Mid-Term Examination Syllabus] Complete step-by-step NCERT Exercise Solver covering verbatim Textbook Exercises 5.12 to 5.22 (Pages 31–32): ∆rH° from ∆fH°, Hess's law for CH₃OH(l), C–Cl bond enthalpy in CCl₄(g), entropy of isolated system, crossover spontaneity temperature, 2Cl(g) → Cl₂(g) signs, ∆G° from ∆U and ∆S, equilibrium constant K, thermodynamic stability of NO(g), and ∆S_surr.",
+    "class_level": "Class 11",
+    "board": "CBSE",
+    "estimated_minutes": 50,
+    "subtopics": [
+      "NCERT Exercises 5.12 – 5.15: Reaction Enthalpies, Hess's Law & C–Cl Bond Enthalpy (Pg. 31)",
+      "NCERT Exercises 5.16 – 5.19: Entropy, Spontaneity Temperature & ∆G Calculation (Pg. 31)",
+      "NCERT Exercises 5.20 – 5.22: Equilibrium Constant, NO(g) Stability & ∆S_surr (Pg. 32)"
+    ],
+    "key_concepts": [
+      "Exercise 5.12–5.13: ∆rH° from ∆fH° & ∆fH° of NH₃(g) (Pg. 31)",
+      "Exercise 5.14: Standard Enthalpy of Formation of CH₃OH(l) via Hess's Law (Pg. 31)",
+      "Exercise 5.15: Atomization of CCl₄(g) & Mean C–Cl Bond Enthalpy (Pg. 31)",
+      "Exercise 5.16–5.18: Isolated System ∆S, Crossover Temperature & 2Cl → Cl₂ Signs (Pg. 31)",
+      "Exercise 5.19: Calculating ∆G from ∆U and ∆S for 2A(g) + B(g) → 2D(g) (Pg. 31)",
+      "Exercise 5.20: Calculating ∆G° from Equilibrium Constant K = 10 (Pg. 32)",
+      "Exercise 5.21–5.22: Stability of NO(g) & Entropy Change of Surroundings (Pg. 32)"
+    ],
+    "success_criteria": "Student can independently solve NCERT Exercises 5.12 to 5.22 in board-topper format, accurately handling Hess's law cycles, bond enthalpy of CCl₄, ∆U → ∆H → ∆G conversions, and ∆S_surr = -∆H/T.",
+    "chapter_notes": "### Board-Topper Problem-Solving Strategy (Exercises 5.12 – 5.22)\n\n| Exercise | Core Concept Tested | Key Formula / Insight | Tricky Pitfall to Avoid |\n| :--- | :--- | :--- | :--- |\n| **5.12–5.13** | $\\Delta_f H^\\circ$ stoichiometry | $\\Delta_r H^\\circ = \\Sigma\\Delta_f H^\\circ(\\text{P}) - \\Sigma\\Delta_f H^\\circ(\\text{R})$ | In 5.13, $2\\text{NH}_3$ is formed, so $\\Delta_f H^\\circ(\\text{NH}_3) = \\Delta_r H^\\circ / 2 = -46.2\\text{ kJ mol}^{-1}$. |\n| **5.14** | Hess's Law for $\\text{CH}_3\\text{OH}(\\text{l})$ | $\\text{C} + 2\\text{H}_2 + \\frac{1}{2}\\text{O}_2 \\rightarrow \\text{CH}_3\\text{OH}(\\text{l})$ | Multiply $\\text{H}_2$ equation by **2** and reverse methanol combustion! |\n| **5.15** | Atomization & Bond Enthalpy | $\\text{CCl}_4(\\text{g}) \\rightarrow \\text{C}(\\text{g}) + 4\\text{Cl}(\\text{g})$ | Include $\\Delta_{\\text{vap}}H(\\text{CCl}_4)$ to go from $\\text{CCl}_4(\\text{l})$ to $\\text{CCl}_4(\\text{g})$, and multiply $\\Delta_a H(\\text{Cl}_2)$ by **2**! |\n| **5.16–5.18** | $\\Delta S > 0$, $T = \\Delta H/\\Delta S$, $2\\text{Cl}\\rightarrow\\text{Cl}_2$ | $\\Delta G = \\Delta H - T\\Delta S$ | Bond formation releases heat ($\\Delta H < 0$) and reduces particles ($\\Delta S < 0$). |\n| **5.19** | $\\Delta U \\rightarrow \\Delta H \\rightarrow \\Delta G$ | $\\Delta H = \\Delta U + \\Delta n_g RT$ | Convert $\\Delta S = -44.1\\text{ J K}^{-1}$ to $-0.0441\\text{ kJ K}^{-1}$; $\\Delta n_g = 2 - 3 = -1$. |\n| **5.20–5.22** | $\\Delta G^\\circ$, NO stability, $\\Delta S_{\\text{surr}}$ | $\\Delta G^\\circ = -2.303 RT \\log K$; $\\Delta S_{\\text{surr}} = -\\Delta_r H^\\circ / T$ | NO formation is endothermic ($+90$), oxidation to $\\text{NO}_2$ is exothermic ($-74$) ⇒ NO is thermodynamically unstable. |",
+    "common_misconceptions": [
+      "In Exercise 5.15, forgetting to convert CCl₄(l) to CCl₄(g) using ∆vapH = 30.5 kJ mol⁻¹, or forgetting that 2 mol Cl₂(g) are needed for 4 Cl(g) atoms.",
+      "In Exercise 5.19, forgetting to add ∆n_g RT to ∆U before computing ∆G = ∆H - T∆S, or forgetting to convert J to kJ.",
+      "In Exercise 5.22, forgetting the minus sign in ∆S_surr = -∆fH° / T (exothermic reaction gives heat TO surroundings, so ∆S_surr is POSITIVE)."
+    ],
+    "worked_examples": [
+      {
+        "problem": "Enthalpies of formation of CO(g), CO₂(g), N₂O(g) and N₂O₄(g) are –110, –393, 81 and 9.7 kJ mol⁻¹ respectively. Find the value of ∆rH for the reaction: N₂O₄(g) + 3CO(g) → N₂O(g) + 3CO₂(g)",
+        "given": "∆fH°(CO) = -110, ∆fH°(CO₂) = -393, ∆fH°(N₂O) = +81, ∆fH°(N₂O₄) = +9.7 kJ mol⁻¹",
+        "formula": "∆rH° = Σ a_i ∆fH°(products) - Σ b_i ∆fH°(reactants)",
+        "substitution": "∆rH° = [81 + 3(-393)] - [9.7 + 3(-110)]",
+        "calculation": "Products = 81 - 1179 = -1098 kJ mol⁻¹\nReactants = 9.7 - 330 = -320.3 kJ mol⁻¹\n∆rH° = -1098 - (-320.3) = -777.7 kJ mol⁻¹",
+        "finalAnswer": "-777.7",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 31,
+        "exact_heading": "Exercises 5.12"
+      },
+      {
+        "problem": "Given N₂(g) + 3H₂(g) → 2NH₃(g); ∆rH° = –92.4 kJ mol⁻¹. What is the standard enthalpy of formation of NH₃ gas?",
+        "given": "∆rH° = -92.4 kJ mol⁻¹ for 2 mol of NH₃(g)",
+        "formula": "∆fH°(NH₃) = ∆rH° / 2",
+        "substitution": "∆fH°(NH₃) = -92.4 / 2",
+        "calculation": "For 1/2 N₂(g) + 3/2 H₂(g) → NH₃(g), ∆fH° = -92.4 / 2 = -46.2 kJ mol⁻¹",
+        "finalAnswer": "-46.2",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 31,
+        "exact_heading": "Exercises 5.13"
+      },
+      {
+        "problem": "Calculate the standard enthalpy of formation of CH₃OH(l) from the following data: CH₃OH(l) + 3/2 O₂(g) → CO₂(g) + 2H₂O(l); ∆rH° = –726 kJ mol⁻¹. C(graphite) + O₂(g) → CO₂(g); ∆cH° = –393 kJ mol⁻¹. H₂(g) + 1/2 O₂(g) → H₂O(l); ∆fH° = –286 kJ mol⁻¹.",
+        "given": "(i) ∆rH° = -726, (ii) ∆cH°(C) = -393, (iii) ∆fH°(H₂O) = -286 kJ mol⁻¹",
+        "formula": "C(graphite) + 2H₂(g) + 1/2 O₂(g) → CH₃OH(l); apply Hess's Law",
+        "substitution": "∆fH°(CH₃OH) = ∆H(ii) + 2×∆H(iii) - ∆H(i)",
+        "calculation": "Multiply (iii) by 2: 2H₂(g) + O₂(g) → 2H₂O(l); ∆H = 2(-286) = -572 kJ mol⁻¹\nAdd (ii): C + 2H₂ + 2O₂ → CO₂ + 2H₂O; ∆H = -393 - 572 = -965 kJ mol⁻¹\nReverse (i): CO₂ + 2H₂O → CH₃OH + 3/2 O₂; ∆H = +726 kJ mol⁻¹\nSum: ∆fH°(CH₃OH, l) = -965 + 726 = -239 kJ mol⁻¹",
+        "finalAnswer": "-239",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 31,
+        "exact_heading": "Exercises 5.14"
+      },
+      {
+        "problem": "Calculate the enthalpy change for the process CCl₄(g) → C(g) + 4Cl(g) and calculate bond enthalpy of C – Cl in CCl₄(g). ∆_vap H°(CCl₄) = 30.5 kJ mol⁻¹. ∆fH°(CCl₄) = –135.5 kJ mol⁻¹. ∆aH°(C) = 715.0 kJ mol⁻¹, where ∆aH° is enthalpy of atomisation. ∆aH°(Cl₂) = 242 kJ mol⁻¹",
+        "given": "∆vapH° = 30.5, ∆fH° = -135.5, ∆aH°(C) = 715.0, ∆aH°(Cl₂) = 242 kJ mol⁻¹",
+        "formula": "∆rH° = ∆aH°(C) + 2∆aH°(Cl₂) - ∆fH°(CCl₄, l) - ∆vapH°(CCl₄); BE(C-Cl) = ∆rH° / 4",
+        "substitution": "∆rH° = 715.0 + 2(242) - (-135.5) - 30.5",
+        "calculation": "C(s) + 2Cl₂(g) → CCl₄(l), ∆fH° = -135.5 kJ mol⁻¹\nCCl₄(l) → CCl₄(g), ∆vapH° = +30.5 kJ mol⁻¹\nSo C(s) + 2Cl₂(g) → CCl₄(g) has ∆H = -135.5 + 30.5 = -105.0 kJ mol⁻¹\nFor C(s) + 2Cl₂(g) → C(g) + 4Cl(g): ∆H = 715.0 + 2(242) = 1199.0 kJ mol⁻¹\nSubtracting: CCl₄(g) → C(g) + 4Cl(g) has ∆rH° = 1199.0 - (-105.0) = 1304.0 kJ mol⁻¹\nMean C–Cl bond enthalpy = 1304.0 / 4 = 326 kJ mol⁻¹",
+        "finalAnswer": "∆rH° = 1304 kJ mol⁻¹, C–Cl bond enthalpy = 326 kJ mol⁻¹",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 31,
+        "exact_heading": "Exercises 5.15"
+      },
+      {
+        "problem": "For an isolated system, ∆U = 0, what will be ∆S?",
+        "given": "Isolated system with ∆U = 0",
+        "formula": "Second Law of Thermodynamics for isolated system",
+        "substitution": "Spontaneous process in isolated system",
+        "calculation": "Since energy is constant (∆U = 0), a spontaneous process in an isolated system always proceeds with an increase in entropy, so ∆S > 0.",
+        "finalAnswer": "∆S > 0 (Positive)",
+        "unit": "J K⁻¹",
+        "source": "textbook",
+        "pdf_page": 31,
+        "exact_heading": "Exercises 5.16"
+      },
+      {
+        "problem": "For the reaction at 298 K, 2A + B → C, ∆H = 400 kJ mol⁻¹ and ∆S = 0.2 kJ K⁻¹ mol⁻¹. At what temperature will the reaction become spontaneous considering ∆H and ∆S to be constant over the temperature range.",
+        "given": "∆H = 400 kJ mol⁻¹, ∆S = 0.2 kJ K⁻¹ mol⁻¹",
+        "formula": "∆G = ∆H - T∆S; spontaneous when ∆G < 0 ⇒ T > ∆H / ∆S",
+        "substitution": "T = 400 / 0.2",
+        "calculation": "At equilibrium (∆G = 0): T = 400 / 0.2 = 2000 K\nFor ∆G < 0, T must be greater than 2000 K.",
+        "finalAnswer": "Above 2000 K (T > 2000 K)",
+        "unit": "K",
+        "source": "textbook",
+        "pdf_page": 31,
+        "exact_heading": "Exercises 5.17"
+      },
+      {
+        "problem": "For the reaction, 2 Cl(g) → Cl₂(g), what are the signs of ∆H and ∆S?",
+        "given": "2 Cl(g) → Cl₂(g)",
+        "formula": "Bond formation releases energy; decrease in gas moles decreases disorder",
+        "substitution": "∆n_g = 1 - 2 = -1",
+        "calculation": "Since a Cl–Cl covalent bond is formed, energy is released ⇒ ∆H < 0 (negative).\nSince 2 moles of gaseous atoms combine into 1 mole of gaseous molecules, randomness decreases ⇒ ∆S < 0 (negative).",
+        "finalAnswer": "∆H < 0 (negative) and ∆S < 0 (negative)",
+        "unit": "Qualitative signs",
+        "source": "textbook",
+        "pdf_page": 31,
+        "exact_heading": "Exercises 5.18"
+      },
+      {
+        "problem": "For the reaction 2 A(g) + B(g) → 2D(g), ∆U° = –10.5 kJ and ∆S° = –44.1 J K⁻¹. Calculate ∆G° for the reaction, and predict whether the reaction may occur spontaneously.",
+        "given": "∆U° = -10.5 kJ, ∆S° = -44.1 J K⁻¹ = -0.0441 kJ K⁻¹, T = 298 K (standard), R = 8.314 × 10⁻³ kJ K⁻¹ mol⁻¹, ∆n_g = 2 - (2 + 1) = -1",
+        "formula": "∆H° = ∆U° + ∆n_g RT; ∆G° = ∆H° - T∆S°",
+        "substitution": "∆H° = -10.5 + (-1)(8.314 × 10⁻³)(298); ∆G° = ∆H° - (298)(-0.0441)",
+        "calculation": "∆H° = -10.5 - 2.478 = -12.978 kJ\nT∆S° = 298 × (-0.0441) = -13.142 kJ\n∆G° = -12.978 - (-13.142) = +0.164 kJ\nSince ∆G° > 0 (positive), the reaction is non-spontaneous at 298 K.",
+        "finalAnswer": "∆G° = +0.164 kJ (Non-spontaneous)",
+        "unit": "kJ",
+        "source": "textbook",
+        "pdf_page": 31,
+        "exact_heading": "Exercises 5.19"
+      },
+      {
+        "problem": "The equilibrium constant for a reaction is 10. What will be the value of ∆G°? R = 8.314 J K⁻¹ mol⁻¹, T = 300 K.",
+        "given": "K = 10, R = 8.314 J K⁻¹ mol⁻¹, T = 300 K",
+        "formula": "∆G° = -2.303 RT log K",
+        "substitution": "∆G° = -2.303 × 8.314 × 300 × log(10)",
+        "calculation": "log(10) = 1\n∆G° = -2.303 × 8.314 × 300 × 1 = -5744.14 J mol⁻¹ = -5.744 kJ mol⁻¹",
+        "finalAnswer": "-5.744",
+        "unit": "kJ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 32,
+        "exact_heading": "Exercises 5.20"
+      },
+      {
+        "problem": "Comment on the thermodynamic stability of NO(g), given: 1/2 N₂(g) + 1/2 O₂(g) → NO(g); ∆rH° = 90 kJ mol⁻¹ and NO(g) + 1/2 O₂(g) → NO₂(g); ∆rH° = –74 kJ mol⁻¹",
+        "given": "∆fH°(NO) = +90 kJ mol⁻¹; ∆rH°(NO → NO₂) = -74 kJ mol⁻¹",
+        "formula": "Exothermic products are lower in energy and thermodynamically more stable than endothermic reactants",
+        "substitution": "Formation of NO absorbs heat (+90); oxidation of NO to NO₂ releases heat (-74)",
+        "calculation": "Since ∆fH° of NO(g) is positive (+90 kJ mol⁻¹), NO(g) is unstable and tends to decompose or oxidize exothermically (∆rH° = -74 kJ mol⁻¹) to the more stable NO₂(g).",
+        "finalAnswer": "NO(g) is thermodynamically unstable and tends to form NO₂(g)",
+        "unit": "Qualitative stability",
+        "source": "textbook",
+        "pdf_page": 32,
+        "exact_heading": "Exercises 5.21"
+      },
+      {
+        "problem": "Calculate the entropy change in surroundings when 1.00 mol of H₂O(l) is formed under standard conditions. ∆fH° = –286 kJ mol⁻¹.",
+        "given": "n = 1.00 mol, ∆fH° = -286 kJ mol⁻¹ = -286 × 10³ J mol⁻¹, T = 298 K",
+        "formula": "∆S_surr = q_surr / T = -∆fH° / T",
+        "substitution": "∆S_surr = -(-286 × 10³ J mol⁻¹) / 298 K",
+        "calculation": "∆S_surr = +286000 / 298 = +959.73 J K⁻¹ mol⁻¹",
+        "finalAnswer": "+959.73",
+        "unit": "J K⁻¹ mol⁻¹",
+        "source": "textbook",
+        "pdf_page": 32,
+        "exact_heading": "Exercises 5.22"
+      }
+    ],
+    "ai_system_prompt_context": "Use `open_book_page` on pages 31–32. Walk through Exercises 5.12–5.22 systematically. Highlight Exercise 5.15 (CCl₄ atomization) using `draw_flowchart` to show the Born-Haber-style path from CCl₄(l) → CCl₄(g) → C(g) + 4Cl(g). For Exercise 5.17, use `plot_mathematical_graph` to show ∆G = 400 - 0.2T crossing zero at T = 2000 K. Emphasize unit consistency (J vs kJ) in Exercise 5.19 and 5.22.",
+    "visual_lesson_plan": {
+      "title": "NCERT Exercise Solver (5.12 to 5.22)",
+      "diagram_type": "draw_flowchart",
+      "chapter_flowchart": "Ex 5.12-5.14 (∆fH° & Hess's Law) -> Ex 5.15 (CCl4 Bond Enthalpy) -> Ex 5.16-5.18 (Entropy & Spontaneity) -> Ex 5.19 (∆U → ∆H → ∆G) -> Ex 5.20-5.22 (K, NO Stability & ∆S_surr)",
+      "textbook_definitions": [
+        {
+          "concept": "Thermodynamic Stability",
+          "definition": "A compound with negative ∆fH° is generally thermodynamically stable, whereas a compound with positive ∆fH° (like NO) is thermodynamically unstable with respect to its elements or lower-energy oxides.",
+          "si_units": "kJ mol⁻¹"
+        }
+      ],
+      "textbook_examples": [
+        {
+          "title": "C–Cl Bond Enthalpy in CCl₄(g) (Exercise 5.15)",
+          "scenario": "Combining ∆vapH(CCl₄), ∆fH(CCl₄), ∆aH(C), and 2×∆aH(Cl₂) yields 1304 kJ mol⁻¹ for 4 bonds, or 326 kJ mol⁻¹ per C–Cl bond."
+        }
+      ],
+      "textbook_exercises": [
+        {
+          "exercise_number": "5.12-5.22",
+          "exercise_title": "NCERT End-of-Chapter Exercises 5.12 to 5.22",
+          "questions": [
+            {
+              "q_num": "5.15",
+              "question_type": "Exercise",
+              "question": "Calculate the enthalpy change for the process CCl4(g) → C(g) + 4Cl(g) and calculate bond enthalpy of C – Cl in CCl4(g). ∆vapH°(CCl4) = 30.5 kJ mol⁻¹, ∆fH°(CCl4) = –135.5 kJ mol⁻¹, ∆aH°(C) = 715.0 kJ mol⁻¹, ∆aH°(Cl2) = 242 kJ mol⁻¹.",
+              "solution_method": "∆rH° = 715.0 + 2(242) - (-135.5) - 30.5 = 1304 kJ mol⁻¹; BE(C-Cl) = 1304/4 = 326 kJ mol⁻¹.",
+              "source": "textbook",
+              "pdf_page": 31
+            },
+            {
+              "q_num": "5.19",
+              "question_type": "Exercise",
+              "question": "For the reaction 2A(g) + B(g) → 2D(g), ∆U° = –10.5 kJ and ∆S° = –44.1 JK⁻¹. Calculate ∆G° for the reaction, and predict whether the reaction may occur spontaneously.",
+              "solution_method": "Find ∆H° = ∆U° + ∆n_g RT = -12.978 kJ, then ∆G° = ∆H° - T∆S° = +0.164 kJ (> 0, non-spontaneous).",
+              "source": "textbook",
+              "pdf_page": 31
+            }
+          ]
+        }
+      ],
+      "concept_visuals": [
+        {
+          "concept_title": "Exercise 5.12–5.13: ∆rH° from ∆fH° & ∆fH° of NH₃(g) (Pg. 31)",
+          "diagram_title": "Product Minus Reactant Enthalpies",
+          "what_to_make": "Balanced equation with stoichiometric multipliers for N₂O₄ + 3CO → N₂O + 3CO₂.",
+          "what_to_explain": "Multiply each ∆fH° by its stoichiometric coefficient.",
+          "image_search_query": "reaction enthalpy from enthalpy of formation",
+          "video_search_query": "animated short video showing animation to understand calculating reaction enthalpy from formation"
+        },
+        {
+          "concept_title": "Exercise 5.14: Standard Enthalpy of Formation of CH₃OH(l) via Hess's Law (Pg. 31)",
+          "diagram_title": "Hess's Law Cycle for Methanol",
+          "what_to_make": "Three-equation manipulation to isolate C + 2H₂ + 1/2O₂ → CH₃OH(l).",
+          "what_to_explain": "Multiply H₂ combustion by 2 and reverse CH₃OH combustion.",
+          "image_search_query": "Hess law enthalpy of formation methanol",
+          "video_search_query": "animated short video showing animation to understand Hess law methanol formation"
+        },
+        {
+          "concept_title": "Exercise 5.15: Atomization of CCl₄(g) & Mean C–Cl Bond Enthalpy (Pg. 31)",
+          "diagram_title": "Enthalpy Cycle for CCl₄ Atomization",
+          "what_to_make": "Cycle linking C(s) + 2Cl₂(g) → CCl₄(l) → CCl₄(g) → C(g) + 4Cl(g).",
+          "what_to_explain": "Total atomization 1304 kJ mol⁻¹ divided by 4 gives 326 kJ mol⁻¹.",
+          "image_search_query": "bond enthalpy CCl4 Hess cycle",
+          "video_search_query": "animated short video showing animation to understand bond enthalpy cycle CCl4"
+        },
+        {
+          "concept_title": "Exercise 5.16–5.18: Isolated System ∆S, Crossover Temperature & 2Cl → Cl₂ Signs (Pg. 31)",
+          "diagram_title": "Crossover Temperature for 2A + B → C",
+          "what_to_make": "Linear plot ∆G = 400 - 0.2T crossing zero at 2000 K.",
+          "what_to_explain": "Reaction is spontaneous only above 2000 K.",
+          "image_search_query": "Gibbs energy temperature crossover graph",
+          "video_search_query": "animated short video showing animation to understand crossover temperature spontaneity",
+          "mafs_graph_config": {
+            "x_range": [0, 3000],
+            "y_range": [-200, 450],
+            "grid": true,
+            "curves": [
+              { "fn": "400 - 0.2 * x", "color": "#2563eb" }
+            ],
+            "points": [
+              { "x": 2000, "y": 0, "label": "T = 2000 K (∆G = 0)" }
+            ]
+          }
+        },
+        {
+          "concept_title": "Exercise 5.19: Calculating ∆G from ∆U and ∆S for 2A(g) + B(g) → 2D(g) (Pg. 31)",
+          "diagram_title": "Two-Step ∆U to ∆G Conversion",
+          "what_to_make": "Flow showing ∆U → ∆H (via ∆n_gRT) → ∆G (via -T∆S).",
+          "what_to_explain": "Even though ∆H = -12.978 kJ is exothermic, T∆S = -13.142 kJ makes ∆G = +0.164 kJ > 0.",
+          "image_search_query": "calculate delta G from delta U and delta S",
+          "video_search_query": "animated short video showing animation to understand calculating delta G from delta U"
+        },
+        {
+          "concept_title": "Exercise 5.20: Calculating ∆G° from Equilibrium Constant K = 10 (Pg. 32)",
+          "diagram_title": "Equilibrium Constant vs ∆G°",
+          "what_to_make": "Logarithmic curve ∆G° = -2.303 RT log K.",
+          "what_to_explain": "K = 10 at 300 K gives ∆G° = -5.744 kJ mol⁻¹.",
+          "image_search_query": "delta G equilibrium constant calculation",
+          "video_search_query": "animated short video showing animation to understand delta G and equilibrium constant"
+        },
+        {
+          "concept_title": "Exercise 5.21–5.22: Stability of NO(g) & Entropy Change of Surroundings (Pg. 32)",
+          "diagram_title": "Exothermic Heat Raising Surroundings Entropy",
+          "what_to_make": "Energy diagram showing NO(g) higher than N₂/O₂ and NO₂(g).",
+          "what_to_explain": "Positive ∆fH° makes NO unstable; exothermic H₂O formation raises ∆S_surr by +959.73 J K⁻¹ mol⁻¹.",
+          "image_search_query": "entropy change of surroundings calculation",
+          "video_search_query": "animated short video showing animation to understand entropy change of surroundings"
+        }
+      ],
+      "concept_questions": [
+        {
+          "source": "practice",
+          "question": "In Exercise 5.19, ∆H° is negative (-12.978 kJ), yet the reaction is non-spontaneous (∆G° = +0.164 kJ). Why?",
+          "type": "short_answer",
+          "ideal_answer": "Because ∆S° is negative (-44.1 J K⁻¹), making -T∆S° positive (+13.142 kJ), which slightly outweighs the negative ∆H° at 298 K.",
+          "socratic_hint": "Compare the magnitudes of ∆H° and T∆S°."
+        },
+        {
+          "source": "practice",
+          "question": "In Exercise 5.15, why must we multiply ∆aH°(Cl₂) = 242 kJ mol⁻¹ by 2?",
+          "type": "short_answer",
+          "ideal_answer": "Because 1 mole of CCl₄ contains 4 moles of Cl atoms, which come from 2 moles of Cl₂ molecules.",
+          "socratic_hint": "How many Cl₂ molecules are needed to supply 4 Cl atoms?"
+        },
+        {
+          "source": "practice",
+          "question": "In Exercise 5.18, why are BOTH ∆H and ∆S negative for 2Cl(g) → Cl₂(g)?",
+          "type": "short_answer",
+          "ideal_answer": "Forming a Cl–Cl bond releases energy (∆H < 0), while 2 gas particles combining into 1 gas particle decreases randomness (∆S < 0).",
+          "socratic_hint": "Think about bond formation (energy) and particle count (disorder)."
+        },
+        {
+          "source": "practice",
+          "question": "In Exercise 5.22, why is ∆S_surr positive when ∆fH° of H₂O(l) is negative?",
+          "type": "short_answer",
+          "ideal_answer": "Because the exothermic reaction releases 286 kJ of heat INTO the surroundings, increasing molecular motion and entropy of the surroundings.",
+          "socratic_hint": "∆S_surr = q_surr / T = -∆H_sys / T."
+        }
+      ]
+    },
+    "quiz_questions": [
+      {
+        "question": "In Exercise 5.13, if N₂(g) + 3H₂(g) → 2NH₃(g) has ∆rH° = -92.4 kJ mol⁻¹, then ∆fH° of NH₃(g) is:",
+        "type": "mcq",
+        "options": ["-92.4 kJ mol⁻¹", "-46.2 kJ mol⁻¹", "+46.2 kJ mol⁻¹", "-184.8 kJ mol⁻¹"],
+        "correct_answer": "-46.2 kJ mol⁻¹",
+        "explanation": "∆fH° is defined per 1 mole of product formed, so divide -92.4 by 2.",
+        "hint": "Formation is for 1 mole of NH₃."
+      },
+      {
+        "question": "For an isolated system with ∆U = 0, a spontaneous process has:",
+        "type": "mcq",
+        "options": ["∆S = 0", "∆S < 0", "∆S > 0", "∆G > 0"],
+        "correct_answer": "∆S > 0",
+        "explanation": "By the Second Law of Thermodynamics, entropy of an isolated system increases in a spontaneous change.",
+        "hint": "Exercise 5.16."
+      },
+      {
+        "question": "For 2Cl(g) → Cl₂(g), the signs of ∆H and ∆S are:",
+        "type": "mcq",
+        "options": ["∆H > 0, ∆S > 0", "∆H < 0, ∆S > 0", "∆H < 0, ∆S < 0", "∆H > 0, ∆S < 0"],
+        "correct_answer": "∆H < 0, ∆S < 0",
+        "explanation": "Bond formation is exothermic (∆H < 0) and 2 particles → 1 particle decreases disorder (∆S < 0).",
+        "hint": "Exercise 5.18."
+      },
+      {
+        "question": "If ∆H = 400 kJ mol⁻¹ and ∆S = 0.2 kJ K⁻¹ mol⁻¹, the reaction becomes spontaneous above:",
+        "type": "mcq",
+        "options": ["200 K", "800 K", "2000 K", "4000 K"],
+        "correct_answer": "2000 K",
+        "explanation": "T = ∆H / ∆S = 400 / 0.2 = 2000 K.",
+        "hint": "Exercise 5.17."
+      },
+      {
+        "question": "If K = 10 at 300 K, what is ∆G° (R = 8.314 J K⁻¹ mol⁻¹)?",
+        "type": "mcq",
+        "options": ["-5.744 kJ mol⁻¹", "+5.744 kJ mol⁻¹", "-2.494 kJ mol⁻¹", "-11.488 kJ mol⁻¹"],
+        "correct_answer": "-5.744 kJ mol⁻¹",
+        "explanation": "∆G° = -2.303 × 8.314 × 300 × log(10) = -5744 J mol⁻¹ = -5.744 kJ mol⁻¹.",
+        "hint": "log(10) = 1."
+      },
+      {
+        "question": "What is the mean C–Cl bond enthalpy in CCl₄(g) from Exercise 5.15?",
+        "type": "short_answer",
+        "options": [],
+        "correct_answer": "326 kJ mol⁻¹",
+        "explanation": "Total atomization enthalpy of CCl₄(g) is 1304 kJ mol⁻¹; dividing by 4 C–Cl bonds gives 326 kJ mol⁻¹.",
+        "hint": "1304 / 4."
+      }
+    ]
+  }
+]

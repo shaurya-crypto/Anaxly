@@ -2,8 +2,8 @@ import React from "react";
 import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
 import { StitchDashboardView, DashboardViewId } from "@/components/dashboard/StitchDashboardView";
-import { getStudentSubscription } from "@/lib/subscription/subscriptionService";
 import {
+  curriculumModulesCacheStore,
   getCachedCurriculums,
   getCachedCurriculumModules,
   getCachedUserProfile,
@@ -13,9 +13,10 @@ import {
   getCachedActiveStudyPlan,
   invalidateUserProfileCache,
   invalidateUserEnrollmentsCache,
+  profileCacheStore,
 } from "@/lib/cache/dataCache";
 
-/** Loads everything the dashboard shell needs and renders the requested view. */
+/** Loads everything the dashboard shell needs with zero sequential waterfalls and SWR caching. */
 export async function DashboardRoute({
   params,
   view = "home",
@@ -23,22 +24,42 @@ export async function DashboardRoute({
   params: Promise<{ id: string }>;
   view?: DashboardViewId;
 }) {
-  const supabase = await createClient();
+  const [supabase, resolvedParams] = await Promise.all([createClient(), params]);
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
-  const resolvedParams = await params;
 
   if (!user || user.id !== resolvedParams.id) {
     redirect("/login");
   }
 
-  // Subscription lookup is independent of the profile, so start it in parallel.
-  const subscriptionPromise = getStudentSubscription(user.id).catch(() => null);
+  // Peek warm profile cache so `curriculums` can run in the exact same first parallel batch
+  const warmProfile = profileCacheStore.peekStale<any>(`profile_${user.id}`)?.data || null;
 
-  // 1. Fetch cached user profile
-  let profile = await getCachedUserProfile(supabase, user.id);
+  // 1. Single parallel batch for ALL user-scoped queries (+ curriculums when profile is warm)
+  const [
+    fetchedProfile,
+    enrollmentsData,
+    progressData,
+    memoriesData,
+    studyPlan,
+    prewarmedCurriculums,
+  ] = await Promise.all([
+    getCachedUserProfile(supabase, user.id),
+    getCachedUserEnrollments(supabase, user.id),
+    getCachedUserProgressList(supabase, user.id, { excludeVisualProgress: true }),
+    getCachedUserMemories(supabase, user.id, 10),
+    getCachedActiveStudyPlan(supabase, user.id),
+    warmProfile
+      ? getCachedCurriculums(supabase, {
+          classLevel: warmProfile.class_level,
+          board: warmProfile.board,
+          isPublished: true,
+        })
+      : Promise.resolve(null),
+  ]);
+
+  let profile = fetchedProfile;
 
   if (!profile) {
     // Self-heal: auto-create the missing profile row in public.profiles
@@ -63,10 +84,7 @@ export async function DashboardRoute({
     redirect("/onboarding");
   }
 
-  // 1b. Fetch active subscription & live class entitlements
-  const subscription = await subscriptionPromise;
-
-  // 1c. Daily Active Streak Engine: Automatically increments/maintains active streak on web visit
+  // 2. Daily Active Streak Engine: non-blocking fire-and-forget update
   const todayStr = new Date().toISOString().split("T")[0];
   let currentStreak = profile.current_streak || 0;
   let streakUpdated = false;
@@ -80,11 +98,9 @@ export async function DashboardRoute({
     const diffDays = Math.round((today.getTime() - lastActive.getTime()) / (1000 * 60 * 60 * 24));
 
     if (diffDays === 1) {
-      // Visited on consecutive day: increment streak!
       currentStreak += 1;
       streakUpdated = true;
     } else if (diffDays > 1) {
-      // Streak reset to 1
       currentStreak = 1;
       streakUpdated = true;
     }
@@ -93,12 +109,14 @@ export async function DashboardRoute({
     streakUpdated = true;
   }
 
-  // Streak write runs alongside the reads below instead of blocking them.
   let streakWrite: PromiseLike<unknown> = Promise.resolve();
   if (streakUpdated) {
-    profile.current_streak = currentStreak;
-    profile.last_active_date = todayStr;
-    invalidateUserProfileCache(user.id);
+    profile = {
+      ...profile,
+      current_streak: currentStreak,
+      last_active_date: todayStr,
+    };
+    profileCacheStore.set(`profile_${user.id}`, profile);
     streakWrite = supabase
       .from("profiles")
       .update({
@@ -109,52 +127,51 @@ export async function DashboardRoute({
       .eq("id", user.id);
   }
 
-  // 2-3 + 5. Independent cached reads in parallel
-  const [
-    enrollmentsData,
-    allCurriculums,
-    [progressData, memoriesData, studyPlan],
-  ] = await Promise.all([
-    getCachedUserEnrollments(supabase, user.id),
-    getCachedCurriculums(supabase, {
-      classLevel: profile?.class_level,
-      board: profile?.board,
-      isPublished: true,
-    }),
-    Promise.all([
-      getCachedUserProgressList(supabase, user.id),
-      getCachedUserMemories(supabase, user.id, 10),
-      getCachedActiveStudyPlan(supabase, user.id),
-    ]),
-    streakWrite,
-  ]);
+  // 3. Resolve curriculums (already fetched in Batch 1 if profile was warm)
+  const allCurriculums =
+    prewarmedCurriculums &&
+    warmProfile?.class_level === profile?.class_level &&
+    warmProfile?.board === profile?.board
+      ? prewarmedCurriculums
+      : await getCachedCurriculums(supabase, {
+          classLevel: profile?.class_level,
+          board: profile?.board,
+          isPublished: true,
+        });
 
   const enrollments = enrollmentsData || [];
-
-  // Extract enrolled curriculums
   const enrolledCurriculums = enrollments
     .map((e) => (Array.isArray(e.curriculums) ? e.curriculums[0] : e.curriculums))
     .filter(Boolean);
 
-  // 4. Fetch syllabus modules (using high-speed dataCache)
+  // 4. Fetch slim syllabus modules (cached via SWR) alongside any pending streak write
   const enrolledCurriculumIds = enrolledCurriculums.map((c: any) => c.id).filter(Boolean);
   const allCurriculumIds = allCurriculums.map((c: any) => c.id).filter(Boolean);
   const targetCurriculumIds = Array.from(new Set([...enrolledCurriculumIds, ...allCurriculumIds]));
 
-  let allModules: any[] = [];
-  if (targetCurriculumIds.length > 0) {
-    allModules = await getCachedCurriculumModules(supabase, targetCurriculumIds);
-  } else {
-    let fallbackModulesQuery = supabase
-      .from("syllabus_modules")
-      .select("id, curriculum_id, order_index, title, description, estimated_minutes, key_concepts, success_criteria, class_level, board, subtopics, chapter_notes, curriculums(*)")
-      .order("order_index", { ascending: true });
-    if (profile?.class_level) {
-      fallbackModulesQuery = fallbackModulesQuery.or(`class_level.eq.${profile.class_level},class_level.is.null`);
-    }
-    const { data: modulesData } = await fallbackModulesQuery;
-    allModules = modulesData || [];
-  }
+  const [allModules] = await Promise.all([
+    targetCurriculumIds.length > 0
+      ? getCachedCurriculumModules(supabase, targetCurriculumIds)
+      : curriculumModulesCacheStore.getOrSet(
+          `fallback_mods_${profile?.class_level || "all"}`,
+          async () => {
+            let fallbackModulesQuery = supabase
+              .from("syllabus_modules")
+              .select(
+                "id, curriculum_id, order_index, title, description, estimated_minutes, key_concepts, success_criteria, class_level, board, subtopics, chapter_notes"
+              )
+              .order("order_index", { ascending: true });
+            if (profile?.class_level) {
+              fallbackModulesQuery = fallbackModulesQuery.or(
+                `class_level.eq.${profile.class_level},class_level.is.null`
+              );
+            }
+            const { data: modulesData } = await fallbackModulesQuery;
+            return modulesData || [];
+          }
+        ),
+    streakWrite,
+  ]);
 
   const userProgress = progressData || [];
   const userMemories = (memoriesData || []).map((m: any) => ({
@@ -162,58 +179,55 @@ export async function DashboardRoute({
     memory_text: m.memory_text || m.content || "",
   }));
 
-  // 7. Dynamic Active Curriculum Resolution:
+  // 5. Dynamic Active Curriculum Resolution
   const progressMap = new Map<string, any>();
   userProgress.forEach((p: any) => progressMap.set(p.syllabus_module_id, p));
 
   const isModuleDone = (mId: string) => {
     const p = progressMap.get(mId);
-    return p?.status === 'completed' || !!p?.completed_at;
+    return p?.status === "completed" || !!p?.completed_at;
   };
   const isModuleInProgress = (mId: string) => {
     const p = progressMap.get(mId);
-    return p?.status === 'in_progress' && !p?.completed_at;
+    return p?.status === "in_progress" && !p?.completed_at;
   };
 
   let primaryCurriculum = null;
 
-  // 1. Check for in-progress module across enrolled curriculums
   for (const curr of enrolledCurriculums) {
     const cMods = allModules.filter((m: any) => m.curriculum_id === curr.id);
-    const hasInProgress = cMods.some((m: any) => isModuleInProgress(m.id));
-    if (hasInProgress) {
+    if (cMods.some((m: any) => isModuleInProgress(m.id))) {
       primaryCurriculum = curr;
       break;
     }
   }
 
-  // 2. Check for curriculum with unfinished modules across enrolled curriculums
   if (!primaryCurriculum) {
     for (const curr of enrolledCurriculums) {
       const cMods = allModules.filter((m: any) => m.curriculum_id === curr.id);
-      const isUnfinished = cMods.length > 0 && cMods.some((m: any) => !isModuleDone(m.id));
-      if (isUnfinished) {
+      if (cMods.length > 0 && cMods.some((m: any) => !isModuleDone(m.id))) {
         primaryCurriculum = curr;
         break;
       }
     }
   }
 
-  // 3. If all enrolled curriculums are 100% completed, pick next syllabus chapter in allCurriculums
   if (!primaryCurriculum) {
     for (const curr of allCurriculums) {
       const cMods = allModules.filter((m: any) => m.curriculum_id === curr.id);
-      const isUnfinished = cMods.length > 0 && cMods.some((m: any) => !isModuleDone(m.id));
-      if (isUnfinished) {
+      if (cMods.length > 0 && cMods.some((m: any) => !isModuleDone(m.id))) {
         primaryCurriculum = curr;
         await supabase
-          .from('enrollments')
-          .upsert({
-            user_id: user.id,
-            curriculum_id: curr.id,
-            status: 'active',
-            enrolled_at: new Date().toISOString()
-          }, { onConflict: 'user_id,curriculum_id' });
+          .from("enrollments")
+          .upsert(
+            {
+              user_id: user.id,
+              curriculum_id: curr.id,
+              status: "active",
+              enrolled_at: new Date().toISOString(),
+            },
+            { onConflict: "user_id,curriculum_id" }
+          );
         invalidateUserEnrollmentsCache(user.id);
         if (!enrolledCurriculums.some((c: any) => c.id === curr.id)) {
           enrolledCurriculums.push(curr);
@@ -223,7 +237,6 @@ export async function DashboardRoute({
     }
   }
 
-  // 4. Fallback to first enrolled or first published curriculum
   if (!primaryCurriculum) {
     primaryCurriculum = enrolledCurriculums[0] || allCurriculums[0] || null;
   }
@@ -232,7 +245,6 @@ export async function DashboardRoute({
     <StitchDashboardView
       user={{ id: user.id, email: user.email }}
       profile={profile}
-      subscription={subscription}
       primaryCurriculum={primaryCurriculum}
       enrolledCurriculums={enrolledCurriculums}
       allCurriculums={allCurriculums}

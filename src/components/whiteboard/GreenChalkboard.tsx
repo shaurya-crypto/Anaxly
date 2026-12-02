@@ -158,6 +158,7 @@ export interface GreenChalkboardRef {
   rewriteNotes: (newNotes: string) => Promise<void>
   getBoardSummary: () => { notesText: string; roughText: string; fullSummary: string }
   getCompactBoardContext?: (pageIndex?: number) => string
+  setPendingQuestionLock?: (locked: boolean, questionText?: string) => void
   handleAiDirective: (directive: string, transcriptId?: string) => void
   getActiveQuestion?: () => { text: string; y: number; height: number; pageIndex: number } | null
   getNextY?: () => number
@@ -179,6 +180,7 @@ export interface ActiveTypingItem {
   /** Exact lines that will be committed to the board, so the overlay never re-flows on hand-off */
   lines: string[]
   visibleChars: number
+  charCursor?: number
   totalChars: number
   canvasX: number
   canvasY: number
@@ -431,6 +433,48 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     const nextYRef = useRef(40)
     const roughYRef = useRef(40)
     const activeQuestionRef = useRef<{ text: string; y: number; height: number; pageIndex: number } | null>(null)
+    const pendingQuestionAwaitingStudentRef = useRef<boolean>(false)
+    const reconstructPendingQuestionFromElements = (elements: any[], pageIdx: number) => {
+      const textEls = (elements || [])
+        .filter((el: any) => el?.type === 'text' && typeof el.text === 'string' && el.text.trim())
+        .sort((a: any, b: any) => (Number(a.y) || 0) - (Number(b.y) || 0))
+      let lastQHeaderIdx = -1
+      for (let i = textEls.length - 1; i >= 0; i--) {
+        if (/(?:—\s*QUESTION:|CHECKPOINT QUESTION:|PRACTICE QUESTION:|BOARD EXAM QUESTION)/i.test(textEls[i].text)) {
+          lastQHeaderIdx = i
+          break
+        }
+      }
+      if (lastQHeaderIdx === -1) {
+        activeQuestionRef.current = null
+        pendingQuestionAwaitingStudentRef.current = false
+        return
+      }
+      const qHeaderEl = textEls[lastQHeaderIdx]
+      const qBodyEl = textEls[lastQHeaderIdx + 1]
+      const qText = (qBodyEl?.text || qHeaderEl.text || '').trim()
+      // Check if any element below the question box already resolved or responded to it
+      const afterElements = textEls.slice(lastQHeaderIdx + 2)
+      const hasResolutionBelow = afterElements.some((el: any) => {
+        const t = el.text.trim()
+        return (
+          /^(?:STUDENT'S RESPONSE:|VERDICT:|MODEL CORRECTION|TOPPER MODEL ANSWER:)/i.test(t) ||
+          /(?:\bGiven\b|\bFormula\b|\bSubstitution\b|\bCalculation\b|\bBoxed Answer\b|\bEquation:\b|\bHence Proved\b)/i.test(t)
+        )
+      })
+      if (!hasResolutionBelow && qText) {
+        activeQuestionRef.current = {
+          text: qText,
+          y: Number(qHeaderEl.y) || 100,
+          height: 90,
+          pageIndex: pageIdx,
+        }
+        pendingQuestionAwaitingStudentRef.current = true
+      } else {
+        activeQuestionRef.current = null
+        pendingQuestionAwaitingStudentRef.current = false
+      }
+    }
     const convertElementsRef = useRef<any>(null)
     const executedDirectivesRef = useRef<Set<string>>(new Set())
     const executedTextHistoryRef = useRef<Set<string>>(new Set())
@@ -439,19 +483,19 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     // Narrow screens: smaller board zoom and fewer text columns so lines fit the board width
     const [boardZoom, setBoardZoom] = useState(0.7)
     // Usable text width inside the standard 740px callout boxes (16px padding each side), scaled for narrow screens
-    const boardZoomRef = useRef(0.7)
+    const boardZoomRef = useRef(0.78)
     const wrapFactorRef = useRef(1)
-    const containerCanvasWidthRef = useRef(880)
+    const containerCanvasWidthRef = useRef(960)
     const getAvailableContentWidthPx = (atY?: number, fullWidth = false, leftX = 60): number => {
-      const boardRightEdge = Math.max(760, Math.min(1120, containerCanvasWidthRef.current))
+      const boardRightEdge = Math.max(820, Math.min(1360, containerCanvasWidthRef.current))
       if (!fullWidth) {
         const rightBounds = getRightDockedBounds(boardElementsRef.current || [])
         const targetY = typeof atY === 'number' ? atY : getDynamicNextY(12)
         if (rightBounds && targetY <= rightBounds.bottom + 18 && wrapFactorRef.current >= 0.72) {
-          return Math.max(300, rightBounds.x - leftX - 24)
+          return Math.max(320, rightBounds.x - leftX - 24)
         }
       }
-      return Math.max(360, boardRightEdge - leftX - 24)
+      return Math.max(400, boardRightEdge - leftX - 24)
     }
     const cols = (n: number, atY?: number) => {
       const availW = getAvailableContentWidthPx(atY, false, 60)
@@ -464,7 +508,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       return Math.max(n, Math.floor(availW / 10.5))
     }
     const boxInnerW = (fullWidth = false) => {
-      return Math.max(380, getAvailableContentWidthPx(undefined, fullWidth, 60) - 36)
+      return Math.max(400, getAvailableContentWidthPx(undefined, fullWidth, 60) - 36)
     }
     useEffect(() => {
       const el = containerRef.current
@@ -472,10 +516,10 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       const update = () => {
         const w = el.clientWidth
         if (!w) return
-        const zoom = w < 600 ? 0.55 : 0.7
+        const zoom = w < 480 ? 0.68 : w < 760 ? 0.78 : 0.86
         // Compute actual visible canvas width inside the pane so text uses all open space cleanly
-        const visibleCanvasW = Math.max(520, Math.floor(w / zoom) - 64)
-        const factor = Math.min(1, Math.max(0.3, (visibleCanvasW - 80) / 840))
+        const visibleCanvasW = Math.max(640, Math.floor(w / zoom) - 48)
+        const factor = Math.min(1, Math.max(0.35, (visibleCanvasW - 60) / 860))
         containerCanvasWidthRef.current = visibleCanvasW
         boardZoomRef.current = zoom
         wrapFactorRef.current = factor
@@ -666,18 +710,21 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       ensureBoardYVisible(estimatedBottom)
       const text = lines.join('\n')
       const totalChars = text.length
-      const durationMs = Math.min(1100, Math.max(250, totalChars * 10))
+      const durationMs = Math.min(820, Math.max(220, totalChars * 11))
       const id = `chalk-write-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
-      setActiveTyping({ id, actionLabel, lines, visibleChars: 0, totalChars, canvasX, canvasY, textOffsetX, fontSize, color, bulletType, bulletColor })
+      setActiveTyping({ id, actionLabel, lines, visibleChars: 0, charCursor: 0, totalChars, canvasX, canvasY, textOffsetX, fontSize, color, bulletType, bulletColor })
 
       return new Promise<void>((resolve) => {
         typingAnimationResolveRef.current = resolve
         const startedAt = performance.now()
         const tick = (now: number) => {
-          const progress = Math.min(1, (now - startedAt) / durationMs)
-          const visibleChars = Math.min(totalChars, Math.floor(totalChars * progress))
-          setActiveTyping((current) => current?.id === id ? { ...current, visibleChars } : current)
-          if (progress < 1) {
+          const linear = Math.min(1, (now - startedAt) / durationMs)
+          // Gentle cosine ease so strokes start fluidly, glide across words, and settle softly
+          const eased = linear < 1 ? 0.5 - 0.5 * Math.cos(Math.PI * linear) : 1
+          const charCursor = Math.min(totalChars, totalChars * eased)
+          const visibleChars = Math.min(totalChars, Math.ceil(charCursor))
+          setActiveTyping((current) => current?.id === id ? { ...current, visibleChars, charCursor } : current)
+          if (linear < 1) {
             typingAnimationFrameRef.current = window.requestAnimationFrame(tick)
           } else {
             typingAnimationFrameRef.current = null
@@ -1118,7 +1165,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       if (hasVerdict) {
         stagesCompleted.push('Stage 5 (Checkpoint Question Resolved)')
         stagesCompleted.push('Stage 6 (Board-Exam Numerical / Boxed Answer)')
-      } else if (hasActiveQuestionOnThisPage || extractedNotes.some(n => /checkpoint\s*question|q:/i.test(n))) {
+      } else if (hasActiveQuestionOnThisPage || extractedNotes.some(n => /checkpoint\s*question|practice\s*question|board\s*exam\s*question|—\s*question:|q:/i.test(n))) {
         stagesCompleted.push('Stage 5 (Checkpoint Question Posed - Awaiting Student)')
       } else if (extractedNotes.some(n => /board\s*exam\s*question|pyq\s*solution|board\s*pyq/i.test(n))) {
         stagesCompleted.push('Stage 6 (Board-Exam Numerical / Boxed Answer)')
@@ -1514,6 +1561,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
         if (currentPageIndexRef.current !== targetIdx) {
           activeQuestionRef.current = null
+          pendingQuestionAwaitingStudentRef.current = false
           activeProblemKeyRef.current = `prob_${targetIdx}_0`
         }
         currentPageIndexRef.current = targetIdx
@@ -1524,6 +1572,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const migratedTargetElements = normalizeBoardElementFonts(targetPage.elements || [])
         targetPage.elements = migratedTargetElements
         boardElementsRef.current = migratedTargetElements
+        reconstructPendingQuestionFromElements(migratedTargetElements, targetIdx)
 
         excalidrawAPI.updateScene({
           elements: migratedTargetElements,
@@ -2220,7 +2269,11 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             type: 'text',
             x: startX + 16,
             y: startY + 8,
-            text: exHeader ? `${exHeader} — QUESTION:` : 'CHECKPOINT QUESTION:',
+            text: exHeader
+              ? `${exHeader} — QUESTION:`
+              : (/^\s*practice\s+(?:question|problem)\b/i.test(clean)
+                  ? 'PRACTICE QUESTION:'
+                  : 'CHECKPOINT QUESTION:'),
             fontSize: 15,
             fontFamily: BOARD_FONT_FAMILY,
             strokeColor: qStroke,
@@ -2244,6 +2297,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           height: qHeight,
           pageIndex: currentPageIndexRef.current,
         }
+        pendingQuestionAwaitingStudentRef.current = true
 
         const current = getCurrentElements()
         const merged = [...current, ...elements]
@@ -2328,6 +2382,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           },
         ])
 
+        pendingQuestionAwaitingStudentRef.current = false
         const current = getCurrentElements()
         const merged = [...current, ...elements]
         updateCurrentPageElements(merged, startY + boxHeight + 14)
@@ -2405,6 +2460,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
         // Question resolved
         activeQuestionRef.current = null
+        pendingQuestionAwaitingStudentRef.current = false
 
         const current = getCurrentElements()
         const merged = [...current, ...elements]
@@ -2532,6 +2588,18 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         }
 
         const elements = convertToExcalidrawElements(skeletons)
+        if (!aText) {
+          activeQuestionRef.current = {
+            text: qText,
+            y: startY,
+            height: cardHeight,
+            pageIndex: currentPageIndexRef.current,
+          }
+          pendingQuestionAwaitingStudentRef.current = true
+        } else {
+          activeQuestionRef.current = null
+          pendingQuestionAwaitingStudentRef.current = false
+        }
         const current = getCurrentElements()
         const merged = [...current, ...elements]
         updateCurrentPageElements(merged, startY + cardHeight + 16)
@@ -4613,14 +4681,21 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
         const numStartY = getDynamicNextY(16, true)
         const numAvailW = getAvailableContentWidthPx(numStartY, true, startX + 10)
-        const numCols = Math.max(42, Math.floor(numAvailW / (18 * 0.48)))
+        const numCols = Math.max(54, Math.floor(numAvailW / (20 * 0.46)))
+        const probFontSize = 21
+        const bodyFontSize = 20
+        const formulaFontSize = 21
+        const ansFontSize = 21
+        const bodyLineH = 31
+        const headLineH = 33
+        const sectionGap = 15
 
         // 1. Problem / Numerical Statement
         let probLines: string[] = []
         if (solution.problem) {
           const problemText = cleanChalkboardTypography(solution.problem.trim())
           const cleanProbBody = problemText.replace(/^•?\s*(?:Problem|Question|Q)\s*[:\.\-]\s*/i, '')
-          probLines = wrapTextToWidth(`Problem: ${cleanProbBody}`, 19, numAvailW)
+          probLines = wrapTextToWidth(`Problem: ${cleanProbBody}`, probFontSize, numAvailW)
         }
 
         // 2. Given Parameters (and optional To Find / To Prove)
@@ -4629,11 +4704,11 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           const rawGiven = cleanChalkboardTypography(solution.given.trim())
           const cleanGivenBody = rawGiven.replace(/^•?\s*Given(?:\s+that)?\s*[:\.\-]\s*/i, '')
           const rawSplit = formatChalkboardSteps(cleanGivenBody, numCols)
-          givenLines = rawSplit.flatMap((l, i) => wrapTextToWidth(i === 0 ? `• Given: ${l}` : `        ${l}`, 18, numAvailW))
+          givenLines = rawSplit.flatMap((l, i) => wrapTextToWidth(i === 0 ? `• Given: ${l}` : `        ${l}`, bodyFontSize, numAvailW))
         }
         if (solution.toFind) {
           const cleanToFind = cleanChalkboardTypography(solution.toFind.trim())
-          givenLines.push(...wrapTextToWidth(`• ${cleanToFind.replace(/^•\s*/, '')}`, 18, numAvailW))
+          givenLines.push(...wrapTextToWidth(`• ${cleanToFind.replace(/^•\s*/, '')}`, bodyFontSize, numAvailW))
         }
 
         // 3. Formula / Governing Law
@@ -4642,7 +4717,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           const rawFormula = cleanChalkboardTypography(solution.formula.trim())
           const cleanFormulaBody = rawFormula.replace(/^•?\s*(?:Formula|Theorem|Law)\s*[:\.\-]\s*/i, '')
           const rawSplit = formatChalkboardSteps(cleanFormulaBody, numCols)
-          formulaLines = rawSplit.flatMap((l, i) => wrapTextToWidth(i === 0 ? `Formula: ${l}` : `         ${l}`, 19, numAvailW))
+          formulaLines = rawSplit.flatMap((l, i) => wrapTextToWidth(i === 0 ? `Formula: ${l}` : `         ${l}`, formulaFontSize, numAvailW))
         }
 
         // 4. Substitution Step (clean alignment without ASCII ->)
@@ -4662,11 +4737,11 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 : /^(?:Step\s*\d+|Step\s*[A-Za-z]|Substitution)\s*[:\.\-]/i.test(body)
                   ? `• ${body}`
                   : `   ${body}`
-            return wrapTextToWidth(prefix, 18, numAvailW)
+            return wrapTextToWidth(prefix, bodyFontSize, numAvailW)
           })
         }
 
-        // 5. Calculation Step (clean exam-ready intermediate root/algebraic splits)
+        // 5. Calculation Step (keep chained equalities on wide lines unless they exceed available width)
         let calcLines: string[] = []
         if (solution.calculation) {
           const rawCalc = cleanChalkboardTypography(solution.calculation.trim())
@@ -4675,28 +4750,45 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           rawSplit.forEach((l, i) => {
             const trimmed = l.trim()
             const body = trimmed.replace(/^(?:(?:->|→|•|\*)\s*)+/, '')
+            const hasStepHeader = /^(?:Step\s*\d+|Step\s*[A-Za-z]|Calculation)\s*[:\.\-]/i.test(body)
+            const fullPrefix =
+              i === 0
+                ? hasStepHeader
+                  ? `• ${body}`
+                  : `• Calculation: ${body}`
+                : hasStepHeader
+                  ? `• ${body}`
+                  : `   ${body}`
+
+            if (measureBoardText(fullPrefix, bodyFontSize) <= numAvailW * 0.94) {
+              calcLines.push(fullPrefix)
+              return
+            }
+
             const eqCount = (body.match(/=/g) || []).length
             if (eqCount >= 2) {
               const firstEq = body.indexOf('=')
               const lhs = body.slice(0, firstEq).trim()
               const rhsChain = body.slice(firstEq + 1).split('=').map((p) => p.trim()).filter(Boolean)
               if (rhsChain.length >= 2) {
-                calcLines.push(...wrapTextToWidth(i === 0 && !/^(?:Step\s*\d+|Calculation)\s*[:\.\-]/i.test(body) ? `• Calculation: ${lhs} = ${rhsChain[0]}` : `• ${lhs} = ${rhsChain[0]}`, 18, numAvailW))
+                const head = i === 0 && !hasStepHeader ? `• Calculation: ${lhs}` : `• ${lhs}`
+                let currentLine = `${head} = ${rhsChain[0]}`
                 for (let j = 1; j < rhsChain.length; j++) {
-                  calcLines.push(...wrapTextToWidth(`               = ${rhsChain[j]}`, 18, numAvailW))
+                  const joined = `${currentLine} = ${rhsChain[j]}`
+                  if (measureBoardText(joined, bodyFontSize) <= numAvailW * 0.94) {
+                    currentLine = joined
+                  } else {
+                    calcLines.push(...wrapTextToWidth(currentLine, bodyFontSize, numAvailW))
+                    currentLine = `   = ${rhsChain[j]}`
+                  }
+                }
+                if (currentLine) {
+                  calcLines.push(...wrapTextToWidth(currentLine, bodyFontSize, numAvailW))
                 }
                 return
               }
             }
-            const label =
-              i === 0
-                ? /^(?:Step\s*\d+|Step\s*[A-Za-z]|Calculation)\s*[:\.\-]/i.test(body)
-                  ? `• ${body}`
-                  : `• Calculation: ${body}`
-                : /^(?:Step\s*\d+|Step\s*[A-Za-z]|Calculation)\s*[:\.\-]/i.test(body)
-                  ? `• ${body}`
-                  : `   ${body}`
-            calcLines.push(...wrapTextToWidth(label, 18, numAvailW))
+            calcLines.push(...wrapTextToWidth(fullPrefix, bodyFontSize, numAvailW))
           })
         }
 
@@ -4706,17 +4798,17 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const ansBody = rawAns.replace(/^•?\s*(?:Answer|Final Answer|Ans|Boxed Answer)\s*[:\.\-]\s*/i, '').trim()
         const hasUnit = cleanUnit && (ansBody.endsWith(cleanUnit) || ansBody.includes(cleanUnit))
         const ansText = `Answer: ${ansBody}${cleanUnit && !hasUnit ? ' ' + cleanUnit : ''}`
-        const boxWidth = Math.max(280, Math.min(Math.ceil(measureBoardText(ansText, 19)) + 44, numAvailW))
+        const boxWidth = Math.max(300, Math.min(Math.ceil(measureBoardText(ansText, ansFontSize)) + 48, numAvailW))
 
         // Dynamic height calculation for page overflow check
-        const headerH = exHeader ? 28 : 0
-        const problemH = probLines.length > 0 ? probLines.length * 28 + 10 : 0
-        const givenH = givenLines.length > 0 ? givenLines.length * 27 + 10 : 0
-        const formulaH = formulaLines.length > 0 ? formulaLines.length * 28 + 10 : 0
-        const subH = subLines.length > 0 ? subLines.length * 27 + 10 : 0
-        const calcH = calcLines.length > 0 ? calcLines.length * 27 + 10 : 0
-        const ansH = 60
-        const totalEstimatedH = headerH + problemH + givenH + formulaH + subH + calcH + ansH + 20
+        const headerH = exHeader ? 30 : 0
+        const problemH = probLines.length > 0 ? probLines.length * headLineH + sectionGap : 0
+        const givenH = givenLines.length > 0 ? givenLines.length * bodyLineH + sectionGap : 0
+        const formulaH = formulaLines.length > 0 ? formulaLines.length * headLineH + sectionGap : 0
+        const subH = subLines.length > 0 ? subLines.length * bodyLineH + sectionGap : 0
+        const calcH = calcLines.length > 0 ? calcLines.length * bodyLineH + sectionGap : 0
+        const ansH = 66
+        const totalEstimatedH = headerH + problemH + givenH + formulaH + subH + calcH + ansH + 24
 
         await checkAutoPageOverflow(totalEstimatedH)
         const startPageIdx = currentPageIndexRef.current
@@ -4752,21 +4844,21 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 x: startX,
                 y: curY,
                 text: exHeader,
-                fontSize: 15,
+                fontSize: 16,
                 fontFamily: BOARD_FONT_FAMILY,
                 strokeColor: INK_CORAL,
                 customData: { isRough: false },
               },
             ],
-            curY + 26
+            curY + 28
           )
-          curY += 26
+          curY += 28
         }
 
         // 1. Render Problem
         if (probLines.length > 0) {
-          const nextY = curY + probLines.length * 28 + 10
-          await playTypingEffect('Problem', probLines, INK_PRIMARY, startX, curY, 19, 'none', undefined, 0, flushImmediately)
+          const nextY = curY + probLines.length * headLineH + sectionGap
+          await playTypingEffect('Problem', probLines, INK_PRIMARY, startX, curY, probFontSize, 'none', undefined, 0, flushImmediately)
           commitSection(
             [
               {
@@ -4774,7 +4866,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 x: startX,
                 y: curY,
                 text: probLines.join('\n'),
-                fontSize: 19,
+                fontSize: probFontSize,
                 fontFamily: getBoardFontFamily(probLines.join('\n')),
                 strokeColor: INK_PRIMARY,
                 customData: { isRough: false },
@@ -4787,9 +4879,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
         // 2. Render Given (staggered, flushes immediately if interrupted on active page)
         if (givenLines.length > 0) {
-          if (!(await waitOrFlush(550))) return { status: 'aborted_page_change' }
-          const nextY = curY + givenLines.length * 27 + 10
-          await playTypingEffect('Given', givenLines, INK_SECONDARY, startX + 10, curY, 18, 'none', undefined, 0, flushImmediately)
+          if (!(await waitOrFlush(80))) return { status: 'aborted_page_change' }
+          const nextY = curY + givenLines.length * bodyLineH + sectionGap
+          await playTypingEffect('Given', givenLines, INK_SECONDARY, startX + 10, curY, bodyFontSize, 'none', undefined, 0, flushImmediately)
           commitSection(
             [
               {
@@ -4797,7 +4889,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 x: startX + 10,
                 y: curY,
                 text: givenLines.join('\n'),
-                fontSize: 18,
+                fontSize: bodyFontSize,
                 fontFamily: getBoardFontFamily(givenLines.join('\n')),
                 strokeColor: INK_SECONDARY,
                 customData: { isRough: false },
@@ -4810,9 +4902,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
         // 3. Render Formula (staggered, flushes immediately if interrupted on active page)
         if (formulaLines.length > 0) {
-          if (!(await waitOrFlush(620))) return { status: 'aborted_page_change' }
-          const nextY = curY + formulaLines.length * 28 + 10
-          await playTypingEffect('Formula', formulaLines, INK_BOTANICAL, startX + 10, curY, 19, 'none', undefined, 0, flushImmediately)
+          if (!(await waitOrFlush(90))) return { status: 'aborted_page_change' }
+          const nextY = curY + formulaLines.length * headLineH + sectionGap
+          await playTypingEffect('Formula', formulaLines, INK_BOTANICAL, startX + 10, curY, formulaFontSize, 'none', undefined, 0, flushImmediately)
           commitSection(
             [
               {
@@ -4820,7 +4912,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 x: startX + 10,
                 y: curY,
                 text: formulaLines.join('\n'),
-                fontSize: 19,
+                fontSize: formulaFontSize,
                 fontFamily: getBoardFontFamily(formulaLines.join('\n')),
                 strokeColor: INK_BOTANICAL,
                 customData: { isRough: false },
@@ -4833,9 +4925,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
         // 4. Render Substitution (staggered, flushes immediately if interrupted on active page)
         if (subLines.length > 0) {
-          if (!(await waitOrFlush(720))) return { status: 'aborted_page_change' }
-          const nextY = curY + subLines.length * 27 + 10
-          await playTypingEffect('Substitution', subLines, INK_SECONDARY, startX + 10, curY, 18, 'none', undefined, 0, flushImmediately)
+          if (!(await waitOrFlush(100))) return { status: 'aborted_page_change' }
+          const nextY = curY + subLines.length * bodyLineH + sectionGap
+          await playTypingEffect('Substitution', subLines, INK_SECONDARY, startX + 10, curY, bodyFontSize, 'none', undefined, 0, flushImmediately)
           commitSection(
             [
               {
@@ -4843,7 +4935,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 x: startX + 10,
                 y: curY,
                 text: subLines.join('\n'),
-                fontSize: 18,
+                fontSize: bodyFontSize,
                 fontFamily: getBoardFontFamily(subLines.join('\n')),
                 strokeColor: INK_SECONDARY,
                 customData: { isRough: false },
@@ -4856,9 +4948,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
         // 5. Render Calculation (staggered, flushes immediately if interrupted on active page)
         if (calcLines.length > 0) {
-          if (!(await waitOrFlush(720))) return { status: 'aborted_page_change' }
-          const nextY = curY + calcLines.length * 27 + 10
-          await playTypingEffect('Calculation', calcLines, INK_SECONDARY, startX + 10, curY, 18, 'none', undefined, 0, flushImmediately)
+          if (!(await waitOrFlush(100))) return { status: 'aborted_page_change' }
+          const nextY = curY + calcLines.length * bodyLineH + sectionGap
+          await playTypingEffect('Calculation', calcLines, INK_SECONDARY, startX + 10, curY, bodyFontSize, 'none', undefined, 0, flushImmediately)
           commitSection(
             [
               {
@@ -4866,7 +4958,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 x: startX + 10,
                 y: curY,
                 text: calcLines.join('\n'),
-                fontSize: 18,
+                fontSize: bodyFontSize,
                 fontFamily: getBoardFontFamily(calcLines.join('\n')),
                 strokeColor: INK_SECONDARY,
                 customData: { isRough: false },
@@ -4878,9 +4970,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         }
 
         // 6. Render Boxed Answer (staggered, flushes immediately if interrupted on active page)
-        if (!(await waitOrFlush(550))) return { status: 'aborted_page_change' }
-        const finalNextY = curY + 60 + 16
-        await playTypingEffect('Answer', [ansText], INK_PRIMARY, startX + 22, curY + 11, 19, 'none', undefined, 0, flushImmediately)
+        if (!(await waitOrFlush(80))) return { status: 'aborted_page_change' }
+        const finalNextY = curY + 66 + 18
+        await playTypingEffect('Answer', [ansText], INK_PRIMARY, startX + 22, curY + 13, ansFontSize, 'none', undefined, 0, flushImmediately)
         commitSection(
           [
             {
@@ -4888,7 +4980,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
               x: startX + 10,
               y: curY,
               width: boxWidth,
-              height: 48,
+              height: 54,
               strokeColor: INK_CORAL,
               backgroundColor: INK_CORAL_SOFT,
               fillStyle: 'solid',
@@ -4899,9 +4991,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             {
               type: 'text',
               x: startX + 22,
-              y: curY + 11,
+              y: curY + 13,
               text: ansText,
-              fontSize: 19,
+              fontSize: ansFontSize,
               fontFamily: getBoardFontFamily(ansText),
               strokeColor: INK_PRIMARY,
               customData: { isRough: false },
@@ -5821,6 +5913,21 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         if (executedDirectivesRef.current.has(signature)) continue;
         executedDirectivesRef.current.add(signature);
 
+        const isBlockedDuringWait =
+          pendingQuestionAwaitingStudentRef.current &&
+          [
+            'draw_note', 'note',
+            'draw_step', 'step',
+            'draw_highlight_box', 'highlight_box',
+            'draw_answer_verdict', 'answer_verdict',
+            'draw_table', 'table',
+            'draw_flowchart', 'flowchart',
+          ].includes(action)
+        if (isBlockedDuringWait) {
+          console.log(`[GreenChalkboard] Blocked inline CODE directive "${action}" while awaiting student answer.`)
+          continue
+        }
+
         enqueueOperation(async () => {
           if (action === 'draw_note' || action === 'note') {
             if (content && !checkIsRedundant(content)) await drawNote(content, color);
@@ -6089,6 +6196,21 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         }
         executedDirectivesRef.current.add(signature)
 
+        const isBracketBlockedDuringWait =
+          pendingQuestionAwaitingStudentRef.current &&
+          [
+            'BOARD_NOTE', 'NOTE', 'WRITE_BOARD', 'WRITE_CHALKBOARD', 'DRAW_NOTE', 'TEXT',
+            'BOARD_STEP', 'STEP', 'HIGHLIGHT_BOX', 'FLOWCHART', 'ROUGH_WORK', 'ROUGH',
+            'NUMERICAL', 'WORKED_EXAMPLE', 'SOLVE', 'MATH_SOLVE', 'BOARD_NUMERICAL',
+            'GIVEN', 'BOARD_GIVEN', 'FORMULA', 'BOARD_FORMULA', 'SUBSTITUTION', 'SUBSTITUTE',
+            'CALCULATION', 'FINAL_ANSWER', 'BOXED_ANSWER', 'TABLE', 'COMPARISON_TABLE',
+            'VERDICT', 'ANSWER_VERDICT', 'CORRECTION',
+          ].includes(tagType)
+        if (isBracketBlockedDuringWait) {
+          console.log(`[GreenChalkboard] Blocked inline bracket directive [${tagType}] while awaiting student answer.`)
+          continue
+        }
+
         enqueueOperation(async () => {
           // 1. Board & Page Operations
           if (tagType === 'NEW_PAGE' || tagType === 'PAGE_NEW' || tagType === 'NEXT_PAGE') {
@@ -6354,10 +6476,12 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         }))
         pagesRef.current = migratedPages
         setPages(migratedPages)
-        const targetPage = migratedPages[currentPageIndexRef.current] || migratedPages[0]
+        const targetPageIdx = migratedPages[currentPageIndexRef.current] ? currentPageIndexRef.current : 0
+        const targetPage = migratedPages[targetPageIdx]
         boardElementsRef.current = targetPage.elements || []
         nextYRef.current = targetPage.nextY || 140
         roughYRef.current = targetPage.roughY || 140
+        reconstructPendingQuestionFromElements(targetPage.elements || [], targetPageIdx)
 
         if (excalidrawAPI) {
           excalidrawAPI.updateScene({
@@ -6423,6 +6547,19 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       getCompactBoardContext,
       handleAiDirective,
       getActiveQuestion: () => activeQuestionRef.current,
+      setPendingQuestionLock: (locked: boolean, questionText?: string) => {
+        pendingQuestionAwaitingStudentRef.current = Boolean(locked)
+        if (!locked) {
+          activeQuestionRef.current = null
+        } else if (!activeQuestionRef.current && questionText) {
+          activeQuestionRef.current = {
+            text: questionText,
+            y: nextYRef.current,
+            height: 80,
+            pageIndex: currentPageIndexRef.current,
+          }
+        }
+      },
       getNextY: () => nextYRef.current,
       getCurrentPageIndex: () => currentPageIndexRef.current,
       restoreBoardState,
@@ -6454,7 +6591,8 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             const zoom = appState?.zoom?.value || boardZoom
             const scrollX = appState?.scrollX || 0
             const scrollY = appState?.scrollY || 0
-            let remaining = activeTyping.visibleChars
+            const cursor = activeTyping.charCursor ?? activeTyping.visibleChars
+            let remaining = cursor
             let caretPlaced = false
             return (
               <div
@@ -6492,16 +6630,32 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 )}
                 <div style={{ marginLeft: activeTyping.textOffsetX }}>
                   {activeTyping.lines.map((line, idx) => {
-                    const shown = line.slice(0, Math.max(0, remaining))
+                    const lineCursor = Math.max(0, Math.min(line.length, remaining))
+                    const wholeChars = Math.floor(lineCursor)
+                    const fadeTrail = Math.max(0, wholeChars - 1)
+                    const solidPart = line.slice(0, fadeTrail)
+                    const midChar = wholeChars > fadeTrail ? line.slice(fadeTrail, wholeChars) : ''
+                    const leadingFrac = lineCursor - wholeChars
+                    const tipChar = leadingFrac > 0.08 && wholeChars < line.length ? line.slice(wholeChars, wholeChars + 1) : ''
                     const consumed = idx < activeTyping.lines.length - 1 ? line.length + 1 : line.length
                     remaining -= consumed
                     const showCaret = !caretPlaced && (remaining < 0 || idx === activeTyping.lines.length - 1)
                     if (showCaret) caretPlaced = true
                     return (
                       <div key={idx} style={{ minHeight: '1.25em' }}>
-                        {shown}
+                        <span>{solidPart}</span>
+                        {midChar && (
+                          <span style={{ opacity: 0.72 + Math.min(0.28, leadingFrac * 0.28) }}>{midChar}</span>
+                        )}
+                        {tipChar && (
+                          <span style={{ opacity: Math.max(0.22, Math.min(0.85, leadingFrac)) }}>{tipChar}</span>
+                        )}
                         {showCaret && activeTyping.visibleChars < activeTyping.totalChars && (
-                          <span className="chalk-nib" aria-hidden="true">
+                          <span
+                            className="chalk-nib"
+                            aria-hidden="true"
+                            style={{ display: 'inline-block', transition: 'transform 45ms linear' }}
+                          >
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                               <path
                                 d="M4 20 L8 18 L19 7 L17 5 L6 16 Z"

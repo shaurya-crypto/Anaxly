@@ -12,7 +12,6 @@ import {
   GraduationCap,
   Target,
   Bell,
-  CreditCard,
   LifeBuoy,
   Keyboard,
   Users,
@@ -30,10 +29,6 @@ interface UserMenuProps {
   email?: string
   avatarUrl?: string | null
   track?: string
-  planName: string
-  planTier: string
-  classesRemaining: number
-  classesLimit: number
   onOpenQuickPreferences?: () => void
 }
 
@@ -107,15 +102,10 @@ export function UserMenu({
   email,
   avatarUrl,
   track,
-  planName,
-  planTier,
-  classesRemaining,
-  classesLimit,
   onOpenQuickPreferences,
 }: UserMenuProps) {
   const [pending, startTransition] = useTransition()
   const settings = (tab: string) => `/dashboard/${userId}/settings?tab=${tab}`
-  const usedPct = classesLimit > 0 ? Math.min(100, Math.round(((classesLimit - classesRemaining) / classesLimit) * 100)) : 0
 
   return (
     <Menu.Root modal={false}>
@@ -150,24 +140,6 @@ export function UserMenu({
                 {track && <p className="truncate text-xs text-ink-muted">{track}</p>}
               </div>
             </div>
-            <div className="mt-3 space-y-1.5">
-              <p className="text-xs text-ink-muted">
-                {classesRemaining} of {classesLimit} classes left this month
-              </p>
-              <div className="h-1.5 overflow-hidden rounded-full bg-border-subtle">
-                <div className="h-full rounded-full bg-accent-warm transition-all duration-500" style={{ width: `${usedPct}%` }} />
-              </div>
-            </div>
-            {planTier === 'free' && (
-              <Menu.Item asChild>
-                <Link
-                  href="/pricing"
-                  className="mt-3 flex items-center justify-center gap-1.5 rounded-lg bg-accent-warm px-3 py-1.5 text-xs font-semibold text-white outline-none transition-colors hover:bg-accent-warm-hover data-[highlighted]:bg-accent-warm-hover"
-                >
-                  <Sparkles className="h-3.5 w-3.5" /> Upgrade plan
-                </Link>
-              </Menu.Item>
-            )}
           </div>
 
           <Menu.Group className="mt-1.5">
@@ -202,7 +174,6 @@ export function UserMenu({
               </Menu.SubContent>
             </Menu.Portal>
           </Menu.Sub>
-          <Item href={settings('billing')} icon={CreditCard} label="Billing & plan" />
           <Item href={settings('shortcuts')} icon={Keyboard} label="Keyboard shortcuts" />
           <Item href="mailto:shauryaprabhakar097@gmail.com?subject=Anaxly%20support" icon={LifeBuoy} label="Help & feedback" external />
 
