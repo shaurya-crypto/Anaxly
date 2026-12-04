@@ -26,6 +26,7 @@ import { resolveSceneType, parseSceneParams } from '@/components/whiteboard/scen
 import { getLanguageVoiceConfig, resolveDefaultVoiceForAvatar } from '@/lib/voiceAndLanguageConfig'
 import {
   findBestTextbookPage,
+  extractPrintedBookPageAndHeading,
   formatTextbookExcerptForPrompt,
   buildHybridChapterBookBlock,
   verifyQuestionAgainstBook,
@@ -1000,20 +1001,44 @@ function buildSingleConceptMicroDossier(
     ? `Model Problem (${ex1?.source === 'practice' ? 'Label strictly: Practice Question' : `Textbook${ex1?.pdf_page ? ` Pg. ${ex1.pdf_page}` : ''}`}): "${ex1.problem}"${figPrompt} (Given: ${ex1.given || ''}, Formula: ${ex1.formula || ''}, Substitution: ${ex1.substitution || ''}, Ans: ${ex1.finalAnswer || ''} ${ex1.unit || ''})`
     : `Practice Focus: Teach ONLY "${conceptName}" with an everyday analogy and worked "Practice Question" tailored to ${resolvedClassLevel} ${resolvedBoard}. NEVER invent fake Exercise X.Y numbers.`
 
+  const matchedConceptBookHit =
+    Array.isArray(chapterPages) && chapterPages.length > 0
+      ? findBestTextbookPage(chapterPages, conceptName, {
+          window: 1,
+          conceptIndex: conceptIdx,
+          totalConcepts: keyConcepts.length,
+        }) ||
+        findBestTextbookPage(
+          chapterPages,
+          [conceptName, activeModule?.title || ''].filter(Boolean).join(' '),
+          { window: 1, conceptIndex: conceptIdx, totalConcepts: keyConcepts.length }
+        )
+      : null
+  const matchedConceptBookText = matchedConceptBookHit?.bestPage
+    ? matchedConceptBookHit.excerptPages.find((p) => p.page === matchedConceptBookHit.bestPage)?.text || ''
+    : ''
+  const matchedConceptBookMeta = matchedConceptBookText
+    ? extractPrintedBookPageAndHeading(matchedConceptBookText)
+    : {}
+  const activeBookHeading = matchedConceptBookMeta.heading || conceptName
+  const activeBookTargetLine = matchedConceptBookHit?.bestPage
+    ? `PDF Page ${matchedConceptBookHit.bestPage}${matchedConceptBookMeta.bookPage ? ` (Printed Book Page ${matchedConceptBookMeta.bookPage})` : ''} | Topic: "${activeBookHeading}"`
+    : `Topic: "${conceptName}"`
+
   const verbatimBookExcerpts =
     Array.isArray(chapterPages) && chapterPages.length > 0
       ? formatTextbookExcerptForPrompt(
           chapterPages,
-          [
-            conceptName,
-            activeModule?.title || '',
-            ...(isExerciseSolverCapsule ? workedExamples.slice(0, 4).map((e: any) => String(e?.problem || '')) : []),
-          ].filter(Boolean),
+          isExerciseSolverCapsule
+            ? [conceptName, ...workedExamples.slice(0, 4).map((e: any) => String(e?.problem || ''))].filter(Boolean)
+            : [conceptName, activeModule?.title || ''].filter(Boolean),
           3200
         )
       : ''
   const directBookSightBlock = verbatimBookExcerpts
-    ? `\n   * AUTHENTIC VERBATIM NCERT TEXTBOOK PAGES (DIRECT BOOK SIGHT — READ EXACT WORDING, FIGURES, DEFINITIONS & QUESTIONS DIRECTLY FROM HERE):\n${verbatimBookExcerpts
+    ? `\n   * ACTIVE TEXTBOOK TARGET FOR THIS CONCEPT: ${activeBookTargetLine}
+   * BOOK-FIRST TEACHING RULE: Teach directly from these verbatim ${resolvedClassLevel} textbook pages + this concept's module notes (same grade-level formula, notation, activities, and examples — never jump ahead to higher-class formulas like Class 11 F cos theta on a Class 9 chapter). When opening or referencing this concept, call write_chalkboard(action="open_book_page", page=${matchedConceptBookHit?.bestPage || 1}, content="${activeBookHeading.replace(/"/g, "'")}") and tell the student aloud: "Look at ${activeBookTargetLine} in your book on the right."
+   * AUTHENTIC VERBATIM NCERT TEXTBOOK PAGES (DIRECT BOOK SIGHT — READ EXACT WORDING, FIGURES, DEFINITIONS & QUESTIONS DIRECTLY FROM HERE):\n${verbatimBookExcerpts
         .split('\n')
         .map((line) => `     ${line}`)
         .join('\n')}\n`
@@ -1438,31 +1463,45 @@ export default function ModuleClassroomPage() {
     if (!text) return false
     const clean = text.toLowerCase().trim().replace(/[.,!?;:'"()[\]{}]+/g, ' ').replace(/\s+/g, ' ').trim()
     if (!clean) return false
+    // Guard against negations or actual questions/doubts ("don't move on", "not ready to move")
+    if (/\b(?:don'?t|do\s+not|not\s+ready|wait|hold\s+on|stay\s+here|why|how|what\s+is|doubt|explain\s+again)\b/i.test(clean)) {
+      return false
+    }
 
     // Explicit single-phrase advancement commands
     const explicitCommands = new Set([
       'next', 'next concept', 'next page', 'next topic', 'next question', 'next one',
       'move', 'move on', 'move ahead', 'move forward', 'move to next', 'move to next concept', 'move to the next concept',
+      'yes move', 'ok move', 'yes move on', 'ok move on', 'yeah move on', 'lets move', "let's move", 'lets move on', "let's move on",
       'advance', 'advance to next', 'advance to next concept', 'go to next', 'go to next concept', 'skip to next concept',
-      'continue', 'proceed', 'lets proceed', "let's proceed", 'lets continue', "let's continue",
+      'go ahead', 'go forward', 'continue', 'proceed', 'lets proceed', "let's proceed", 'lets continue', "let's continue",
       'ready for next', 'ready to move', 'ready to move on',
       'understood next', 'understood next concept', 'understood move on', 'understood move ahead',
-      'yes next', 'done next', 'yes understood next', 'all clear next', 'samajh gaya next',
+      'yes next', 'ok next', 'yeah next', 'done next', 'yes understood next', 'all clear next', 'samajh gaya next',
       'aage badho', 'aage chalo', 'chalo aage', 'aage badho agle concept pe',
       'agle concept pe chalo', 'agle concept pe aao', 'agle topic pe chalo', 'agle pe chalo',
       'move to next page', 'turn the page',
     ])
     if (explicitCommands.has(clean)) return true
 
-    // Must explicitly contain "next concept", "next page", "move to next", etc.
     const explicitPatterns = [
-      /\b(?:move|go|advance|proceed|step|skip)\s*(?:on\s*|ahead\s*|forward\s*)?(?:to\s*)?(?:the\s*)?next\s*(?:concept|page|topic|question)?\b/i,
-      /\bnext\s*(?:concept|page|topic|question|one)\b/i,
-      /\b(?:ready|prepared)\s*(?:for|to\s*move\s*to)\s*(?:the\s*)?next\s*(?:concept|page|topic)?\b/i,
-      /\b(?:aage|agle|agle\s*wale)\s*(?:concept|topic|page)?\s*(?:pe|par)?\s*(?:chalo|badho|aao|continue)\b/i,
-      /\b(?:understood|samajh\s*aaya|samajh\s*aa\s*gaya)\b.*\b(?:next|aage|move)\b/i,
+      /\b(?:move|go|step|head)\s+(?:on|ahead|forward)\b/i,
+      /\b(?:move|go|advance|proceed|step|skip|jump)\s*(?:on\s*|ahead\s*|forward\s*)?(?:to\s*)?(?:the\s*)?next(?:\s*(?:concept|page|topic|section|part|question|one))?\b/i,
+      /\bnext\s*(?:concept|page|topic|section|part|question|one)\b/i,
+      /\b(?:ready|prepared)\s*(?:for|to\s*move(?:\s*on)?(?:\s*to)?)\s*(?:the\s*)?next\b/i,
+      /\b(?:aage|agle|agle\s*wale)\s*(?:concept|topic|page)?\s*(?:pe|par)?\s*(?:chalo|badho|aao|continue|le\s*chalo)\b/i,
+      /\b(?:understood|samajh\s*aaya|samajh\s*aa\s*gaya|got\s*it)\b.*\b(?:next|aage|move|proceed|advance)\b/i,
     ]
     return explicitPatterns.some((p) => p.test(clean))
+  }
+
+  // Helper to detect when the tutor's latest turn explicitly offered to move to the next concept
+  const didTutorJustAskToAdvance = (): boolean => {
+    const lastTutorMsg = [...transcriptsRef.current].reverse().find((t) => t.sender !== 'user')?.text || ''
+    if (!lastTutorMsg) return false
+    return /\b(?:would\s+you\s+like\s+to\s+move|shall\s+we\s+move|move\s+(?:on\s+)?to\s+(?:the\s+)?next\s*(?:concept|topic|page)|ready\s+(?:for|to\s+move\s+(?:on\s+)?to)\s+(?:the\s+)?next\s*(?:concept|topic)|go\s+to\s+(?:the\s+)?next\s*(?:concept|topic))\b/i.test(
+      lastTutorMsg
+    )
   }
 
   // Helper to detect if student statement is confirming understanding or requesting next concept
@@ -1749,7 +1788,10 @@ CRITICAL DIRECTIVE:
       isRepeatIntent(cleanAnswer) ||
       isDontUnderstandIntent(cleanAnswer) ||
       /\b(?:doubt|douth|douts|dought|daoubt|confus|unclear|samajh\s*nahi)\b/i.test(cleanAnswer)
-    if (isExplicitNextConceptIntent(cleanAnswer) && !hasExplicitDoubtInSubmit) {
+    const isRequestedAdvanceInSubmit =
+      isExplicitNextConceptIntent(cleanAnswer) ||
+      (didTutorJustAskToAdvance() && isConfirmationOrNextIntent(cleanAnswer))
+    if (isRequestedAdvanceInSubmit && !hasExplicitDoubtInSubmit) {
       hasConfirmedUnderstandingRef.current = true
       studentHasActiveDoubtRef.current = false
       doubtClearedAtMsgCountRef.current = transcriptsRef.current.length
@@ -2033,7 +2075,10 @@ CRITICAL DIRECTIVE:
       isRepeatIntent(cleanAnswer) ||
       isDontUnderstandIntent(cleanAnswer) ||
       /\b(?:doubt|douth|douts|dought|daoubt|confus|unclear|samajh\s*nahi)\b/i.test(cleanAnswer)
-    if (isExplicitNextConceptIntent(cleanAnswer) && !hasExplicitDoubtInVoice) {
+    const isRequestedAdvanceInVoice =
+      isExplicitNextConceptIntent(cleanAnswer) ||
+      (didTutorJustAskToAdvance() && isConfirmationOrNextIntent(cleanAnswer))
+    if (isRequestedAdvanceInVoice && !hasExplicitDoubtInVoice) {
       hasConfirmedUnderstandingRef.current = true
       studentHasActiveDoubtRef.current = false
       doubtClearedAtMsgCountRef.current = transcriptsRef.current.length
@@ -2567,13 +2612,32 @@ CRITICAL DIRECTIVE:
 
       let chosen = mapPage || 0
       if (Array.isArray(pages) && pages.length > 0 && isExQuery) {
-        const hit = findBestTextbookPage(pages, queryStr, { window: 1 })
+        const hit = findBestTextbookPage(pages, queryStr, {
+          window: 1,
+          conceptIndex: opts.conceptIndex,
+          totalConcepts: opts.totalConcepts,
+        })
         if (hit && hit.score >= 42) {
           chosen = hit.bestPage
         }
       } else if (!chosen && Array.isArray(pages) && pages.length > 0 && queryStr) {
-        const hit = findBestTextbookPage(pages, queryStr, { window: 1 })
-        if (hit && hit.score >= 30) {
+        const conceptOnly = (opts.conceptName || '').trim()
+        const primaryQuery = !opts.content && conceptOnly ? conceptOnly : queryStr
+        let hit = findBestTextbookPage(pages, primaryQuery, {
+          window: 1,
+          conceptIndex: opts.conceptIndex,
+          totalConcepts: opts.totalConcepts,
+        })
+        const minThreshold = hit?.matchedReason?.includes('heading_') ? 24 : 30
+        if ((!hit || hit.score < minThreshold) && primaryQuery !== queryStr) {
+          hit = findBestTextbookPage(pages, queryStr, {
+            window: 1,
+            conceptIndex: opts.conceptIndex,
+            totalConcepts: opts.totalConcepts,
+          })
+        }
+        const finalThreshold = hit?.matchedReason?.includes('heading_') ? 24 : 30
+        if (hit && hit.score >= finalThreshold) {
           chosen = hit.bestPage
         }
       }
@@ -4488,13 +4552,22 @@ CRITICAL INSTRUCTIONS:
     const currentIdx = currentConceptIndexRef.current
     let matchedIdx = currentIdx
 
+    const latestStudentMsg = [...transcriptsRef.current].reverse().find((t) => t.sender === 'user')?.text || ''
+    const hasRecentDoubtKeyword =
+      isRepeatIntent(latestStudentMsg) ||
+      isDontUnderstandIntent(latestStudentMsg) ||
+      /\b(?:doubt|douth|douts|dought|daoubt|confus|unclear|samajh\s*nahi)\b/i.test(latestStudentMsg)
     const isExplicitUserCommand =
       conceptName === 'EXPLICIT_USER_ADVANCE' ||
-      isExplicitNextConceptIntent(conceptName || '')
+      isExplicitNextConceptIntent(conceptName || '') ||
+      (!hasRecentDoubtKeyword &&
+        Boolean(latestStudentMsg) &&
+        (isExplicitNextConceptIntent(latestStudentMsg) ||
+          (didTutorJustAskToAdvance() && isConfirmationOrNextIntent(latestStudentMsg))))
 
     if (!isExplicitUserCommand) {
-      // Guard 0: Never self-advance or nudge if student is awaiting answer with no response yet or mic is muted
-      if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
+      // Guard 0: Never self-advance while an academic question is still unanswered (unless student confirmed)
+      if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current && !hasConfirmedUnderstandingRef.current) {
         console.warn(`[Classroom Answer Gate] Blocked concept_completed for Concept ${currentIdx + 1}: waiting for student response to posted question.`)
         return {
           status: 'blocked_waiting_for_student',
@@ -4504,19 +4577,23 @@ CRITICAL INSTRUCTIONS:
 
       // Guard 1: Active student doubt or repeat/re-explain request
       if (studentHasActiveDoubtRef.current) {
-        console.warn(`[Classroom Socratic Guard] Blocked concept_completed for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Student has an active doubt or re-explanation request.`)
-        if (!isMutedRef.current) {
-          sendTextMessage(
-            `[PEDAGOGICAL DOUBT GUARD]: You called concept_completed, but the student has an active doubt or asked to explain the concept again!
+        if (hasConfirmedUnderstandingRef.current || lastVerdictStatusRef.current === 'correct') {
+          studentHasActiveDoubtRef.current = false
+        } else {
+          console.warn(`[Classroom Socratic Guard] Blocked concept_completed for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Student has an active doubt or re-explanation request.`)
+          if (!isMutedRef.current) {
+            sendTextMessage(
+              `[PEDAGOGICAL DOUBT GUARD]: You called concept_completed, but the student has an active doubt or asked to explain the concept again!
 CRITICAL INVARIANT:
 1. You MUST NOT advance to the next concept or teach upcoming concepts on the current page.
 2. Address their doubt thoroughly with clarity and patience on Concept ${currentIdx + 1} first.
 3. Only after the student confirms their doubt is cleared or solves the checkpoint can you call concept_completed.`
-          )
-        }
-        return {
-          status: 'blocked_active_doubt',
-          reason: 'Student has an active doubt on the current concept. Resolve it first and confirm understanding before advancing.',
+            )
+          }
+          return {
+            status: 'blocked_active_doubt',
+            reason: 'Student has an active doubt on the current concept. Resolve it first and confirm understanding before advancing.',
+          }
         }
       }
 
@@ -5084,6 +5161,17 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
       ? `search_and_show_image(query="<concise 2-5 word academic diagram keywords for ${currentConcept}>", title="${currentConcept}", caption="Visual illustration") or plot_mathematical_graph(formula="...", title="${currentConcept}") with worked derivations`
       : `search_and_show_image(query="<concise 2-5 word academic diagram keywords for ${currentConcept}>", title="${currentConcept}", caption="Visual illustration")`
 
+    const activeBookPdfUrl = bookPdfUrlRef.current || bookPdfUrl || ''
+    const activeBookTotalPages = bookTotalPagesRef.current || bookTotalPages || 30
+    const activeTargetPage = resolveBookPageSmart({
+      conceptName: currentConcept,
+      capsuleTitle: activeModule?.title,
+      conceptIndex: currentConceptIndex,
+      totalConcepts: keyConcepts.length,
+      moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
+      totalModules: Math.max(1, siblingModules.length),
+    }).page || bookCurrentPage || 1
+
     const kickoffPrompt = selectedPyqQuestion
       ? `[SESSION START - BOARD EXAM PYQ PRACTICE]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). State that today we are tackling an authentic Board Exam Past Year Question on ${resolvedTitle}: "${selectedPyqQuestion}". Introduce the problem clearly in 2 to 3 crisp conversational sentences. YOU MUST CALL write_chalkboard(action="draw_question", content="Board PYQ: ${selectedPyqQuestion}", color="amber") RIGHT NOW IN THIS TURN! Then ask me what our given values or strategy should be in ${studentPreferredLanguage}. HARD STOP: Wait for my answer! (Stop speaking immediately if I speak or ask something).`
       : isCompletedModule
@@ -5093,8 +5181,8 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
       : isResumed && hasExistingContent
       ? `[SESSION START - RESUMING CONCEPT ${currentConceptIndex + 1}: "${currentConcept}"]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). State that we are resuming Concept ${currentConceptIndex + 1}: "${currentConcept}". Existing chalkboard notes and visuals are ALREADY visible on the board: [see CURRENT DIGITAL CHALKBOARD STATE above]. Acknowledge what is already on the board in 2 to 3 clear conversational sentences. DO NOT re-write or duplicate existing notes or diagrams. Continue directly with the NEXT pedagogical step (${isMath ? 'theorem, worked example, or board numerical' : 'formal law, worked example, or board numerical'}). Write on the board as you speak, then ask a checkpoint question. HARD STOP: Wait for my response! (Stop speaking immediately if I speak or ask something).`
       : isResumed
-      ? `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). State that we are resuming Concept ${currentConceptIndex + 1}: "${currentConcept}". Explain the real-world intuition in 2 to 3 crisp, simple everyday sentences as you write ONE short intuitive note via write_chalkboard(action="draw_note", content="Intuition: <everyday hook>", color="botanical") AND ${resumedVisualTool} RIGHT NOW IN THIS TURN! Do NOT wait for the student to ask for a diagram. Then ask: "Did you follow this intuition?" HARD STOP: Wait for my response! (Stop speaking immediately if I speak or ask something).`
-      : `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). Introduce Concept 1: "${firstConcept}" with a simple, relatable everyday real-life hook. Speak in 2 to 3 crisp, warm sentences—teach like an approachable mentor (no textbook jargon). YOU MUST CALL write_chalkboard(action="draw_note", content="Intuition: <everyday hook>", color="botanical") AND search_and_show_image(query="<concise 2-5 word academic diagram keywords for ${firstConcept}>", title="${firstConcept}", caption="Visual illustration")${isLegitimateGraphTopic(firstConcept, resolvedSubject) ? ` (or plot_mathematical_graph if quantitative)` : ''} RIGHT NOW IN THIS FIRST TURN! Image-First rule: show ONE clean image/graph first; do NOT call search_and_show_video yet unless the student asks for a video or gets confused later. Complete your explanation, then ask: "${isMath ? 'Did you follow this concept so far?' : 'Did you catch this intuition?'}" HARD STOP: Stop speaking and wait for my answer! (Stop speaking immediately if I speak or ask something).`
+      ? `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). Tell me the aligned textbook page (PDF Page ${activeTargetPage}) and topic ("${currentConcept}") so I can look at the open book on the right. Introduce the real-world intuition in 2 to 3 crisp sentences with 1 relatable everyday example as you write ONE short board note via write_chalkboard(action="draw_note", content="Intuition: <everyday hook>", color="botanical"). Note that the initial concept visual is synced on the board automatically (call plot_mathematical_graph only if this topic needs a live graph — do NOT call search_and_show_image right now). Then ask 1 brief conversational check-in aloud (never via draw_question), and stop silently to wait for my reply.`
+      : `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). Tell me the aligned textbook page (PDF Page ${activeTargetPage}) and topic ("${firstConcept}") so I can look at the open book on the right. Introduce Concept 1 with 1 relatable everyday real-world example in 2 to 3 crisp warm sentences as you write ONE short board note via write_chalkboard(action="draw_note", content="Intuition: <everyday hook>", color="botanical"). The initial concept visual is already synced on the board automatically (call plot_mathematical_graph only if quantitative — do NOT call search_and_show_image or search_and_show_video on Turn 1). Then ask 1 brief conversational check-in aloud ("${isMath ? 'Did you follow this concept so far?' : 'Did you catch this intuition?'}" — never via draw_question) and stop silently to wait for my reply.`
 
     const activeChapterNumber = resolvedChapterNumber
 
@@ -5116,17 +5204,6 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
     const nextConceptName = keyConcepts[nextConceptIdx]
     // STRICT SINGLE-CONCEPT ENFORCEMENT: Never inject upcoming concept data into active prompt
     const nextConceptLockedDossier = ''
-
-    const activeBookPdfUrl = bookPdfUrlRef.current || bookPdfUrl || ''
-    const activeBookTotalPages = bookTotalPagesRef.current || bookTotalPages || 30
-    const activeTargetPage = resolveBookPageSmart({
-      conceptName: currentConcept,
-      capsuleTitle: activeModule?.title,
-      conceptIndex: currentConceptIndex,
-      totalConcepts: keyConcepts.length,
-      moduleIndex: typeof activeModule?.order_index === 'number' ? activeModule.order_index - 1 : 0,
-      totalModules: Math.max(1, siblingModules.length),
-    }).page || bookCurrentPage || 1
 
     const fullChapterBookBlock =
       chapterTextbookPagesRef.current.length > 0
@@ -5155,11 +5232,11 @@ GRADE & SUBJECT PEDAGOGICAL ARCHITECTURE SPECIFICATION:
 ${subjectDirective}
 
 ========================================================================================
-TEXTBOOK SIDE VIEWER SYNCHRONIZATION & DIRECT BOOK SIGHT:
+TEXTBOOK SIDE VIEWER SYNCHRONIZATION & DIRECT BOOK-FIRST TEACHING:
 ========================================================================================
-- Active Chapter PDF: "${activeBookPdfUrl}" (Side Book Viewer currently at Page ${activeTargetPage} of ${activeBookTotalPages}).
-- You have direct access to textbook pages via AUTHENTIC VERBATIM NCERT TEXTBOOK PAGES below and via write_chalkboard(action="open_book_page", content="<Exercise/Topic>", page=<optional_page>).
-- Whenever referencing a textbook figure, example, or exercise question, FIRST open the matching page using write_chalkboard(action="open_book_page", content="..."), THEN write the book page & question number verbatim on the board in draw_question and tell the student which page to look at ("Look at Page ${activeTargetPage} in your textbook").
+- Active Chapter PDF: "${activeBookPdfUrl}" (Side Book Viewer currently aligned to PDF Page ${activeTargetPage} of ${activeBookTotalPages}).
+- You have direct sight of the actual textbook pages below (AUTHENTIC VERBATIM NCERT TEXTBOOK PAGES). ALWAYS teach directly from those textbook pages + this concept's module dossier: use the textbook's exact grade-level formulas, units, activities, and examples (never introduce higher-grade trigonometry/calculus formulas like F cos theta if the student's textbook teaches scalar W = F x s).
+- On every concept transition or when introducing a textbook topic/example/exercise, sync the docked textbook viewer with write_chalkboard(action="open_book_page", content="<Section Heading>", page=${activeTargetPage}) and explicitly tell the student the topic and page number ("Look at Book Page <bookPg> / PDF Page ${activeTargetPage}, Topic <Section> on the right") so they can read along with you.
 - VOCAL IDENTITY LOCK: Maintain one completely consistent voice persona ("${lockedVoice}"), pitch, speaking speed, and natural tone across every turn, formula, and reconnect. Never shift voice character or gender register mid-class.
 
 ========================================================================================

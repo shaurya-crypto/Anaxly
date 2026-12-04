@@ -163,35 +163,46 @@ function scoreEducationalImage(url: string, title: string, query: string, source
     }
   }
 
-  // Strong bonus for authentic educational math & science publishers (+45 points)
+  // Bonus ONLY for genuinely clean academic & encyclopedic visual publishers (+45 points)
   if (
-    lowerUrl.includes('cuemath.com') ||
-    lowerUrl.includes('teachoo.com') ||
-    lowerUrl.includes('learncbse.in') ||
-    lowerUrl.includes('livephysics.com') ||
-    lowerUrl.includes('calcworkshop.com') ||
-    lowerUrl.includes('geogebra.org') ||
-    lowerUrl.includes('onlinemathlearning.com') ||
-    lowerUrl.includes('mathmonks.com') ||
-    lowerUrl.includes('mathopenref.com') ||
-    lowerUrl.includes('studymathnow.com') ||
-    lowerUrl.includes('storyofmathematics.com') ||
-    lowerUrl.includes('byjus.com') ||
-    lowerUrl.includes('toppr.com') ||
-    lowerUrl.includes('geeksforgeeks.org') ||
-    lowerUrl.includes('khanacademy.org') ||
     lowerUrl.includes('openstax.org') ||
     lowerUrl.includes('libretexts.org') ||
     lowerUrl.includes('physicsclassroom.com') ||
+    lowerUrl.includes('khanacademy.org') ||
     lowerUrl.includes('britannica.com') ||
     lowerUrl.includes('sciencedirect.com') ||
     lowerUrl.includes('phet.colorado.edu') ||
     lowerUrl.includes('ck12.org') ||
+    lowerUrl.includes('geogebra.org') ||
+    lowerUrl.includes('mathopenref.com') ||
+    lowerUrl.includes('wikimedia.org') ||
+    lowerUrl.includes('wikipedia.org') ||
+    lowerUrl.includes('ncert.nic.in') ||
     lowerUrl.includes('.edu') ||
     lowerUrl.includes('.gov') ||
     lowerUrl.includes('.ac.in')
   ) {
     score += 45
+  }
+
+  // Heavy penalty for Indian coaching blogs / watermarked test-prep sites (-160 points)
+  const isCoachingWatermark =
+    /clearias|drishtiias|insightsonindia|byjus|toppr|vedantu|testbook|embibe|doubtnut|physicswallah|pw\.live|unacademy|geeksforgeeks|learncbse|sarthaks|shaalaa|jagranjosh|adda247/i.test(
+      target
+    )
+  if (isCoachingWatermark) {
+    score -= 160
+  }
+
+  // Penalize overly advanced vector trig/calculus diagrams when searching simple / Class 9-10 topics
+  const lowerQuery = query.toLowerCase()
+  if (/\b(?:simple|class\s*9|class\s*10|school|beginner|basic)\b/.test(lowerQuery)) {
+    if (/\b(?:cos\s*theta|dot\s*product|vector\s*resolution|calculus|integral|differential|tensor)\b/i.test(target)) {
+      score -= 90
+    }
+    if (/\b(?:ncert|class\s*9|class\s*10|simple|basic|kids|school)\b/i.test(target)) {
+      score += 25
+    }
   }
 
   // High authority encyclopedic institutions
@@ -214,7 +225,7 @@ function scoreEducationalImage(url: string, title: string, query: string, source
   }
 
   // Heavy negative penalty for low-quality PPT slide decks, clip art, and ad scrapers (-80 points)
-  if (
+  const isSlideSpam =
     lowerUrl.includes('slideserve.com') ||
     lowerUrl.includes('slidesharecdn.com') ||
     lowerUrl.includes('slideshare.net') ||
@@ -227,13 +238,19 @@ function scoreEducationalImage(url: string, title: string, query: string, source
     lowerTitle.startsWith('ppt -') ||
     lowerTitle.includes('slide presentation') ||
     lowerTitle.includes('worksheet')
-  ) {
+  if (isSlideSpam) {
     score -= 80
   }
 
   // Strict negative penalty for political ballot propositions, election results, party politics
-  if (/\b(?:proposition\s*\d+|ballot|election|referendum|county results|voter|campaign|caucus|primary)\b/i.test(lowerTitle)) {
+  const isPoliticalSpam = /\b(?:proposition\s*\d+|ballot|election|referendum|county results|voter|campaign|caucus|primary)\b/i.test(lowerTitle)
+  if (isPoliticalSpam) {
     score -= 150
+  }
+
+  // Clean real free Search Engine priority boost (+35) when not watermarked/slide/political spam
+  if ((source || '').startsWith('Web Search Engine') && !isCoachingWatermark && !isSlideSpam && !isPoliticalSpam) {
+    score += 35
   }
 
   return score
@@ -422,10 +439,11 @@ async function searchBingImages(query: string, limit: number = 8): Promise<Image
     const timer = setTimeout(() => controller.abort(), 3500)
     const cleanTerm = /diagram|chart|graph|figure|experiment|photo|illustration/i.test(query)
       ? query
-      : `${query} diagram`
+      : `${query} labeled diagram`
+    const bingSafeQuery = `${cleanTerm} -watermark -logo -clearias -byjus -toppr -vedantu -shutterstock`
     const url = `https://www.bing.com/images/async?q=${encodeURIComponent(
-      cleanTerm
-    )}&first=1&count=${Math.max(limit * 3, 24)}&mmasync=1&adlt=strict`
+      bingSafeQuery
+    )}&first=1&count=${Math.max(limit * 3, 28)}&mmasync=1&adlt=strict&qft=+filterui:imagesize-medium`
 
     const res = await fetch(url, {
       signal: controller.signal,
@@ -489,6 +507,93 @@ async function searchBingImages(query: string, limit: number = 8): Promise<Image
   } catch (err: any) {
     if (err?.name !== 'AbortError') {
       console.warn('[searchBingImages notice]:', err?.message || err)
+    }
+    return []
+  }
+}
+
+/**
+ * TIER 1A-2: Broad Web Image Search Engine (DuckDuckGo Images JSON).
+ * Free real search engine JSON endpoint (with Strict SafeSearch p=1), no API keys required.
+ */
+async function searchDuckDuckGoImages(query: string, limit: number = 8): Promise<ImageResult[]> {
+  try {
+    const cleanTerm = /diagram|chart|graph|figure|experiment|photo|illustration/i.test(query)
+      ? query
+      : `${query} labeled diagram`
+
+    const vqdController = new AbortController()
+    const vqdTimer = setTimeout(() => vqdController.abort(), 3000)
+    const bootstrapRes = await fetch(
+      `https://duckduckgo.com/?q=${encodeURIComponent(cleanTerm)}&iax=images&ia=images`,
+      {
+        signal: vqdController.signal,
+        headers: {
+          'User-Agent': BROWSER_USER_AGENT,
+          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        },
+      }
+    )
+    clearTimeout(vqdTimer)
+    if (!bootstrapRes.ok) return []
+
+    const html = await bootstrapRes.text()
+    const vqd =
+      (html.match(/vqd=([0-9a-zA-Z_-]+)/) ||
+        html.match(/vqd["']?\s*[:=]\s*["']([^"']+)["']/))?.[1]
+    if (!vqd) return []
+
+    const imgController = new AbortController()
+    const imgTimer = setTimeout(() => imgController.abort(), 3500)
+    const imgUrl = `https://duckduckgo.com/i.js?l=us-en&o=json&q=${encodeURIComponent(
+      cleanTerm
+    )}&vqd=${encodeURIComponent(vqd)}&f=,,,,,&p=1`
+
+    const imgRes = await fetch(imgUrl, {
+      signal: imgController.signal,
+      headers: {
+        'User-Agent': BROWSER_USER_AGENT,
+        Accept: 'application/json',
+        Referer: 'https://duckduckgo.com/',
+      },
+    })
+    clearTimeout(imgTimer)
+    if (!imgRes.ok) return []
+
+    const data = await imgRes.json().catch(() => ({}))
+    const rawResults = Array.isArray(data?.results) ? data.results : []
+    const results: ImageResult[] = []
+    const seenUrls = new Set<string>()
+
+    for (const item of rawResults) {
+      const candidateUrl = item?.image
+      if (!candidateUrl || seenUrls.has(candidateUrl) || isDisallowedExtension(candidateUrl)) continue
+
+      const w = Number(item?.width) || 0
+      const h = Number(item?.height) || 0
+      if ((w > 0 && w < 250) || (h > 0 && h < 200)) continue
+
+      const title = sanitizeTitle(String(item?.title || query))
+      if (!isSafeEducationalImage(title, candidateUrl)) continue
+      if (!isImageRelevantToQuery(query, title, candidateUrl)) continue
+
+      seenUrls.add(candidateUrl)
+      results.push({
+        url: candidateUrl,
+        title,
+        description: title || `Web visual for ${query}`,
+        width: w || 800,
+        height: h || 600,
+        source: 'Web Search Engine (DuckDuckGo Images)',
+      })
+
+      if (results.length >= limit) break
+    }
+
+    return results
+  } catch (err: any) {
+    if (err?.name !== 'AbortError') {
+      console.warn('[searchDuckDuckGoImages notice]:', err?.message || err)
     }
     return []
   }
@@ -740,7 +845,7 @@ async function inspectImageQualityWithFlashLite(
                 },
               },
               {
-                text: `Inspect this educational diagram candidate for the topic "${query}". Return JSON {"clean": boolean, "reason": string}. Set clean=false ONLY if the image has visible website watermarks or copyright URLs (like "©", ".com" logos), dense multi-sentence paragraph text walls, promotional/blog banners, or is completely unrelated to "${query}". Clean diagrams with short neat mathematical or scientific labels (letters, numbers, units, part names) must be clean=true.`,
+                text: `Inspect this educational diagram candidate for the topic "${query}". Return JSON {"clean": boolean, "reason": string}. Set clean=false if: (1) there is ANY visible website/coaching logo, badge, URL, or copyright watermark anywhere (such as ClearIAS, BYJU'S, Toppr, Vedantu, Testbook, GeeksforGeeks, PhysicsWallah, "©", ".com", ".in"), (2) it has dense multi-sentence paragraph text walls or promotional banners, (3) it is unrelated to "${query}", or (4) "${query}" asks for simple/Class 9/Class 10 and the image shows advanced college trig like "F cos θ" or vector calculus. Clean uncluttered diagrams with short neat labels must be clean=true.`,
               },
             ],
           },
@@ -751,7 +856,7 @@ async function inspectImageQualityWithFlashLite(
           maxOutputTokens: 128,
         },
       }),
-      new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 3200)),
     ])
 
     if (!response || !response.text) return true
@@ -781,17 +886,19 @@ async function getVerifiedImages(cleanQuery: string, limit: number): Promise<Ima
   const candidateQueries = extractSmartImageSearchQueries(cleanQuery)
   const primaryQuery = candidateQueries[0] || cleanQuery
 
-  // Query top sources in parallel for fast low-latency response
-  const [bingRes, wikiPageRes, wikimediaRes] = await Promise.allSettled([
+  // Query real free Search Engines (Bing + DuckDuckGo) FIRST, then Wikipedia, Wikimedia Commons & Openverse CC in parallel
+  const [bingRes, ddgRes, wikiPageRes, wikimediaRes, openverseRes] = await Promise.allSettled([
     searchBingImages(primaryQuery, limit),
+    searchDuckDuckGoImages(primaryQuery, limit),
     searchWikipediaPageImages(primaryQuery, limit),
     searchWikimediaCommons(primaryQuery, limit),
+    searchOpenverse(primaryQuery, limit),
   ])
 
   const candidates: ImageResult[] = []
   const seenUrls = new Set<string>()
 
-  // 1. Search Engine (Bing Images / Web Search) FIRST
+  // 1. Search Engine (Bing Images) FIRST
   if (bingRes.status === 'fulfilled') {
     for (const img of bingRes.value) {
       if (!seenUrls.has(img.url)) {
@@ -801,7 +908,17 @@ async function getVerifiedImages(cleanQuery: string, limit: number): Promise<Ima
     }
   }
 
-  // 2. Authoritative Wikipedia encyclopedic illustrations SECOND
+  // 2. Search Engine (DuckDuckGo Images) SECOND
+  if (ddgRes.status === 'fulfilled') {
+    for (const img of ddgRes.value) {
+      if (!seenUrls.has(img.url)) {
+        seenUrls.add(img.url)
+        candidates.push(img)
+      }
+    }
+  }
+
+  // 3. Authoritative Wikipedia encyclopedic illustrations THIRD
   if (wikiPageRes.status === 'fulfilled') {
     for (const img of wikiPageRes.value) {
       if (!seenUrls.has(img.url)) {
@@ -811,7 +928,7 @@ async function getVerifiedImages(cleanQuery: string, limit: number): Promise<Ima
     }
   }
 
-  // 3. Curated Wikimedia Commons scientific diagrams THIRD
+  // 4. Curated Wikimedia Commons scientific diagrams FOURTH
   if (wikimediaRes.status === 'fulfilled') {
     for (const img of wikimediaRes.value) {
       if (!seenUrls.has(img.url)) {
@@ -821,16 +938,35 @@ async function getVerifiedImages(cleanQuery: string, limit: number): Promise<Ima
     }
   }
 
+  // 5. Clean Openverse Creative Commons science/education diagrams FIFTH
+  if (openverseRes.status === 'fulfilled') {
+    for (const img of openverseRes.value) {
+      if (!seenUrls.has(img.url) && isSafeEducationalImage(img.title, img.url)) {
+        seenUrls.add(img.url)
+        candidates.push(img)
+      }
+    }
+  }
+
   // If primary query yielded zero candidates and a secondary refined query exists, try secondary
   if (candidates.length === 0 && candidateQueries.length > 1) {
     const secondaryQuery = candidateQueries[1]
-    const [secBing, secWiki, secCommons] = await Promise.allSettled([
+    const [secBing, secDdg, secWiki, secCommons] = await Promise.allSettled([
       searchBingImages(secondaryQuery, limit),
+      searchDuckDuckGoImages(secondaryQuery, limit),
       searchWikipediaPageImages(secondaryQuery, limit),
       searchWikimediaCommons(secondaryQuery, limit),
     ])
     if (secBing.status === 'fulfilled') {
       for (const img of secBing.value) {
+        if (!seenUrls.has(img.url)) {
+          seenUrls.add(img.url)
+          candidates.push(img)
+        }
+      }
+    }
+    if (secDdg.status === 'fulfilled') {
+      for (const img of secDdg.value) {
         if (!seenUrls.has(img.url)) {
           seenUrls.add(img.url)
           candidates.push(img)
@@ -920,7 +1056,7 @@ export async function GET(req: NextRequest) {
     }
 
     const cleanQuery = query.trim().replace(/^["']|["']$/g, '')
-    const cacheKey = `${cleanQuery.toLowerCase()}_${limit}`
+    const cacheKey = `v5_ddg_bing:${cleanQuery.toLowerCase()}_${limit}`
 
     const cached = imageSearchCache.get(cacheKey)
     if (cached) {
@@ -963,7 +1099,7 @@ export async function POST(req: Request) {
     }
 
     const cleanQuery = query.trim().replace(/^["']|["']$/g, '')
-    const cacheKey = `${cleanQuery.toLowerCase()}_${limit}`
+    const cacheKey = `v5_ddg_bing:${cleanQuery.toLowerCase()}_${limit}`
 
     const cached = imageSearchCache.get(cacheKey)
     if (cached) {

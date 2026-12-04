@@ -14,7 +14,7 @@ export const HARMFUL_IMAGE_PATTERNS = [
   /\b(?:casino|gambling|betting|poker|slots|crypto|bitcoin|forex)\b/i,
   /\b(?:shutterstock|gettyimages|alamy|dreamstime|123rf|istockphoto|stock-photo|depositphotos|freepik|vectorstock|canva|cleanpng|vecteezy|pngtree)\b/i,
   /\b(?:pinterest\.com|pinimg\.com)\b/i,
-  /(?:math-only-math\.com|onlinemath4all\.com|aplustopper\.com|tiwariacademy\.com|slideserve\.com|slideshare|slideplayer|slidetodoc|brainly|chegg|coursehero|studocu)/i,
+  /(?:clearias\.com|drishtiias\.com|insightsonindia\.com|byjus\.com|toppr\.com|vedantu\.com|testbook\.com|embibe\.com|doubtnut\.com|pw\.live|physicswallah|allen\.ac\.in|aakash\.ac\.in|unacademy\.com|brainkart\.com|selfstudys\.com|learncbse\.in|studiestoday\.com|ncerthelp\.com|meritnation\.com|examrace\.com|sarthaks\.com|shaalaa\.com|philoid\.com|geeksforgeeks\.org|jagranjosh\.com|adda247\.com|bankersadda\.com|successcds\.net|kopykitab\.com|math-only-math\.com|onlinemath4all\.com|aplustopper\.com|tiwariacademy\.com|slideserve\.com|slideshare|slideplayer|slidetodoc|brainly|chegg|coursehero|studocu|watermark)/i,
 ]
 
 export function isSafeEducationalImage(title: string, url: string): boolean {

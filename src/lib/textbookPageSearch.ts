@@ -47,10 +47,35 @@ function looksLikeQuestionBodyTop(text: string): boolean {
  * inside extracted textbook pages. Handles split-page NCERT Exercise layouts (where "Exercise Set 1.1"
  * appears near the bottom of page P and questions (i)-(iv) + Fig. appear at the top of page P+1).
  */
+/**
+ * Extract the printed textbook page number (e.g. "117" from "Work, Energy... 117" or ".indd 117")
+ * and primary numbered section heading (e.g. "7.1 Work Done by a Constant Force") from page text.
+ */
+export function extractPrintedBookPageAndHeading(text: string): { bookPage?: number; heading?: string } {
+  if (!text) return {}
+  let bookPage: number | undefined
+  const inddMatch = text.match(/Chapter-\d+\.indd\s+(\d{1,3})\b/i)
+  if (inddMatch && inddMatch[1]) {
+    bookPage = parseInt(inddMatch[1], 10)
+  } else {
+    const firstLine = (text.split(/\r?\n/)[0] || '').trim()
+    const leadMatch = firstLine.match(/^(\d{1,3})\b/)
+    const trailMatch = firstLine.match(/\b(\d{1,3})$/)
+    const candidate = leadMatch?.[1] || (!/grade\s*\d+|class\s*\d+|chapter\s*\d+/i.test(firstLine) ? trailMatch?.[1] : undefined)
+    if (candidate) {
+      const n = parseInt(candidate, 10)
+      if (n >= 1 && n <= 450) bookPage = n
+    }
+  }
+  const headingMatch = text.match(/(?:^|\n)\s*(\d+\.\d+(?:\.\d+)?\s+[A-Z][^\n]{2,80})/)
+  const heading = headingMatch?.[1]?.replace(/\s+/g, ' ').trim()
+  return { bookPage, heading }
+}
+
 export function findBestTextbookPage(
   pages: TextbookPageEntry[],
   query: string,
-  options?: { window?: number }
+  options?: { window?: number; conceptIndex?: number; totalConcepts?: number }
 ): FindBestTextbookPageResult | null {
   if (!Array.isArray(pages) || pages.length === 0) return null
   const rawQuery = (query || '').trim()
@@ -183,6 +208,40 @@ export function findBestTextbookPage(
       }
       score += (tokenHits / tokens.length) * 45
       if (tokenHits > 0) reasons.push(`tokens_${tokenHits}/${tokens.length}`)
+
+      // Section-heading boost: matching numbered chapter headings (e.g. "7.1 Work Done by a Constant Force")
+      const headingMatches = Array.from(text.matchAll(/(?:^|\n)\s*\d+\.\d+(?:\.\d+)?\s+([^\n]{3,90})/g))
+      const headingNorm = normalizeText(headingMatches.map((m) => m[1] || '').join(' '))
+      if (headingNorm) {
+        let headingHits = 0
+        for (const tok of tokens) {
+          if (headingNorm.includes(tok)) headingHits += 1
+        }
+        if (headingHits > 0) {
+          score += (headingHits / tokens.length) * 34
+          reasons.push(`heading_${headingHits}/${tokens.length}`)
+        }
+      }
+
+      // Formula/unit cue boost when looking up mathematical formulation, SI units, or laws
+      if (/\b(?:formulation|formula|unit|si|equation|law|definition|theorem)\b/i.test(query)) {
+        if (/\b(?:SI\s+unit|joule|newton|1\s*J\s*=|W\s*=\s*F|defined\s+as|Eq\.\s*\(\d+\.\d+\))/i.test(text)) {
+          score += 14
+          reasons.push('formula_cue')
+        }
+      }
+
+      // Concept-lookup filter: avoid jumping into end-of-chapter Exercises / Pause and Ponder / Summary
+      // unless the query explicitly asks for exercises, examples, pause/ponder, or questions.
+      const isAskingForPracticeOrEnd = /\b(?:exercise|question|ex\.?|example|pause|ponder|summary|learnt|q\.?\d)\b/i.test(query)
+      if (!isAskingForPracticeOrEnd) {
+        const hasEndOrPonder = /\b(?:Pause\s+and\s+Ponder|EXERCISES|What\s+you\s+have\s+learnt|In\s+a\s+nutshell)\b/i.test(text)
+        const hasMatchingSectionHeading = Boolean(headingNorm && tokens.some((tok) => headingNorm.includes(tok)))
+        if (hasEndOrPonder && !hasMatchingSectionHeading) {
+          score -= 28
+          reasons.push('end_section_penalty')
+        }
+      }
     }
 
     if (score > bestScore) {

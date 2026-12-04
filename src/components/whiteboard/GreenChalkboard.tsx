@@ -2231,6 +2231,13 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       const raw = typeof questionText === 'string' ? questionText : (questionText?.content || questionText?.text || questionText?.question || (questionText ? JSON.stringify(questionText) : ''))
       if (!raw?.trim()) return { status: 'ignored_empty' }
       const clean = cleanChalkboardTypography(raw.trim())
+      if (
+        /\b(?:would\s+you\s+like\s+to\s+(?:move|go|continue|try|do)|shall\s+we\s+(?:move|do|try|continue)|did\s+you\s+(?:follow|understand|get|catch)|does\s+that\s+make\s+sense|move\s+(?:on\s+)?to\s+(?:the\s+)?next\s*(?:concept|topic|page)?|another\s+example|any\s+(?:doubts?|questions?))\b/i.test(
+          clean
+        )
+      ) {
+        return { status: 'skipped_meta_question' }
+      }
       if (shouldSkipDuplicate('draw_question', clean, 15000, '__any_scope__')) return { status: 'skipped_duplicate' }
       advanceProblemScope()
       const qFontSize = 21

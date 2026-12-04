@@ -126,10 +126,17 @@ export function computeImagePlacement(params: {
     }
   }
 
-  const inlineMaxW = Math.min(maxInlineWidth, 480, Math.max(200, canvasWidth - startX - 60))
-  const scale = Math.min(1, inlineMaxW / Math.max(1, imgWidth), 260 / Math.max(1, imgHeight))
-  const finalW = Math.max(60, Math.round(imgWidth * scale))
-  const finalH = Math.max(60, Math.round(imgHeight * scale))
+  // Keep images inline below existing notes, sized generously so diagrams are crisp and readable
+  // even when fetched from medium-resolution web sources (scale up small images gently, cap at 620x360).
+  const inlineMaxW = Math.min(maxInlineWidth, 620, Math.max(360, canvasWidth - startX - 60))
+  const inlineMaxH = 360
+  const maxScale = Math.min(inlineMaxW / Math.max(1, imgWidth), inlineMaxH / Math.max(1, imgHeight))
+  const targetMinScale = imgWidth < 460 && imgHeight < 280
+    ? Math.min(2.2, maxScale)
+    : Math.min(1.35, maxScale)
+  const scale = Math.min(targetMinScale, maxScale)
+  const finalW = Math.max(240, Math.round(imgWidth * scale))
+  const finalH = Math.max(140, Math.round(imgHeight * scale))
   const finalY = Math.max(inlineStartY, maxElementClearY)
   return {
     x: startX,
