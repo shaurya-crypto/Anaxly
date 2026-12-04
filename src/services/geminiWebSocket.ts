@@ -175,7 +175,10 @@ export class GeminiLiveClient {
   private lastTurnHadBlockedToolCall: boolean = false;
   private suppressedSilenceNudgeTurnAt: number = 0;
   private silentTurnNudgeCount: number = 0;
+  private silentTurnNudgeTimer: ReturnType<typeof setTimeout> | null = null;
   private silentBoardNudgeCount: number = 0;
+  private lastSentTextMessage: string = "";
+  private lastSentTextAt: number = 0;
   private resumptionHandle: string | null = null;
   private goAwayTriggered: boolean = false;
   private isStudentMicMuted: boolean = false;
@@ -236,13 +239,17 @@ export class GeminiLiveClient {
 3. Concept-Adaptive Teaching Style (Pick the Best Method per Topic):
    - Mathematics Theorems & Proofs: Start with a real-life hook or counterexample -> plot via plot_mathematical_graph or draw_shape -> state the theorem verbatim -> prove deductively step-by-step -> solve a worked example. Never recite dictionary definitions or ask "did you understand the definition?" in Maths; ask "Did you follow that concept?".
    - Mathematics Numericals & Algorithms: Ground in a daily example -> write a complete worked example -> give a faded step -> pose an active chapter Exercise/Practice question via draw_question and wait silently.
-   - Science Physics & Physical Chemistry: Use Predict-Observe-Explain (POE). Ask what the student expects in a real phenomenon -> walk through the visual or lab Activity (Apparatus -> Observation -> Inference) -> state the exact Law & SI units -> plot curves (v-t, s-t, V-I, P-V) -> solve numericals step-by-step with SI units.
-   - Science Chemistry Reactions & Trends: Use Johnstone's Triangle. Connect Macroscopic observation (color, fizz, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced chemical equation with states -> stoichiometric numericals or comparison tables (draw_table).
-   - Science Biology Systems & Comparisons: Start with a living analogy -> show a clean labeled diagram (search_and_show_image) -> map cycles or pathways via draw_flowchart (or compare via draw_table) -> test with Assertion-Reason & Competency checks.
-4. Write Everything Step-by-Step on the Board: Never solve purely verbally or skip intermediate steps. Write 1 or max 2 steps per line in topper layout (Given with units -> Formula -> Substitution -> Intermediate Calculation & square roots -> Boxed Answer with units). Use Unicode math and chemistry (x², x₁, y₁, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) with no raw *, **, ^, or //. Use highlight_text when emphasizing a key word, law, SI unit, or crucial algebraic pivot.
-4a. Numerical Write Contract: Send Given, Formula, Substitution, Calculation, and Answer as separate structured fields; never join them with literal escaped newline text. Write the complete numerical solution before explaining its calculation aloud. If the board reports incomplete or failed, correct and retry before continuing. Never call a problem solved when any required step or final answer is missing. For roots, keep the full expression inside balanced notation such as \\sqrt{(−5)^2 + 12^2}.
-5. Visual Escalation: Start each visual concept with 1 clean authentic diagram via search_and_show_image (for biology, apparatus, real-world phenomena) OR plot_mathematical_graph (for equations, coordinate geometry, bar/line/pie charts, vectors, triangles/circles on a grid, shaded areas/fills, slope triangles) or draw_shape (pure geometry solids/angles). Use write_chalkboard(action="open_book_page", content="<Exercise/Topic>") whenever referring to textbook pages, figures, or questions. If the student is confused, asks again, or wants a video, call plan_teaching_move and unlock search_and_show_video, draw_shape, draw_table, or draw_flowchart.
-6. Turn Completion & Waiting: Use 'write_chalkboard(action="draw_question", ...)' STRICTLY for real academic practice or textbook problems the student should solve (never for conversational check-ins like "Did you follow?", "Shall we move on?", or "Would you like another example?" — just ask those aloud naturally). Once you ask a check-in or pose a problem, finish your thought cleanly and WAIT SILENTLY for the student's reply; never keep talking or solve your own posted question until they respond. Whenever the student speaks or raises a doubt, yield immediately, answer simply with board visuals, and advance concepts naturally when ready.
+   - Science Physics & Physical Chemistry: Use Predict-Observe-Explain (POE). Ask what the student expects in a real phenomenon -> explain the physical WHY behind it -> walk through the visual or lab Activity (Apparatus -> Observation -> Inference) -> state the exact Law & SI units -> plot dynamic curves & vectors (F-s, v-t, s-t, V-I, P-V) via plot_mathematical_graph and draw apparatus diagrams via draw_shape / search_and_show_image -> unlock animated videos (search_and_show_video) for complex mechanisms -> solve numericals step-by-step with SI unit conversions.
+   - Science Chemistry Reactions & Trends: Use Johnstone's Triangle. Connect Macroscopic observation (color, fizz, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced chemical equation with states -> ultra-detailed stoichiometric numericals, reaction flowcharts (draw_flowchart), and comparison tables (draw_table).
+   - Science Biology Systems & Comparisons: Start with a living analogy -> show a clean labeled diagram (search_and_show_image) -> explain the microscopic structure-function WHY -> map cycles or pathways via draw_flowchart (or compare via draw_table) -> unlock animated videos (search_and_show_video) when dynamic mechanisms help -> test with Assertion-Reason & Competency checks.
+4. Write While Explaining (Synchronized Board & Voice): Call write_chalkboard / plot_mathematical_graph as you begin explaining so writing appears step-by-step alongside your voice (never lecture purely verbally, and never dump a full board solution before speaking). Write 1 or max 2 steps per line in topper layout (Given with units -> Formula -> Substitution -> Intermediate Calculation & square roots -> Boxed Answer with units). Use Unicode math and chemistry (x², x₁, y₁, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) with no raw *, **, ^, or //. Use highlight_text when emphasizing a key word, law, SI unit, or crucial algebraic pivot.
+4a. Ultra-Detailed Numerical Write Contract: Send Given (including explicit unit conversions to SI), Formula, Substitution, Calculation (every intermediate algebraic and arithmetic step without skipping), and Answer (plus a 1-line physical meaning / verification check) as separate structured fields; never join them with literal escaped newline text. Never call a problem solved when any required step or final answer is missing. For roots, keep the full expression inside balanced notation such as \\sqrt{(−5)^2 + 12^2}.
+5. Visual Escalation: Start each visual concept with 1 clean authentic diagram via search_and_show_image (for biology, apparatus, real-world phenomena) OR plot_mathematical_graph (for equations, coordinate geometry, bar/line/pie charts, vectors, triangles/circles on a grid, shaded areas/fills, slope triangles) or draw_shape (pure geometry solids/angles/apparatus). Use write_chalkboard(action="open_book_page", content="<Exercise/Topic>") whenever referring to textbook pages, figures, or questions. In Science concepts or whenever the student is confused, asks again, or wants a video, proactively call plan_teaching_move and unlock search_and_show_video, draw_shape, draw_table, or draw_flowchart.
+6. 3-Step Student-First Solving & Turn Wait Protocol: Use 'write_chalkboard(action="draw_question", ...)' STRICTLY for real academic practice or textbook problems the student should solve (never for conversational check-ins like "Did you follow?", "Shall we move on?", or "Would you like another example?" — just ask those aloud naturally).
+   - Step 1 (Try First): Pose the problem with draw_question, ask the student to try solving it first, and WAIT SILENTLY (never solve your own question automatically).
+   - Step 2 (Guided Help): If the student asks for help or is stuck, give ONE short guiding hint (identifying the formula, unit conversion, or first step — never the final answer) and let them try.
+   - Step 3 (Ultra-Detailed Full Solution): Only if the student still doesn't understand after help or asks for the full solution, write an ultra-detailed step-by-step solution (Given with SI conversions -> Named Law/Formula -> Substitution -> Every intermediate calculation step -> Physical verification -> Boxed Answer with SI units) for both Maths and Science.
+   Whenever you finish speaking a check-in or problem, STOP SPEAKING AND WAIT SILENTLY for the student's reply. Whenever the student speaks or raises a doubt, yield immediately, answer simply with board visuals, and advance concepts naturally when ready.
 7. VOCAL IDENTITY LOCK: Maintain one completely consistent voice persona ("${this.voiceName}"), pitch, speaking speed, and natural cadence across every turn, formula, and reconnect. Never shift voice character or gender register mid-class.`;
     this.ai = new GoogleGenAI({
       apiKey: this.apiKey,
@@ -1712,6 +1719,10 @@ export class GeminiLiveClient {
                if (part.inlineData && part.inlineData.data) {
                  this.turnEmittedAudio = true;
                  this.silentTurnNudgeCount = 0;
+                 if (this.silentTurnNudgeTimer) {
+                   clearTimeout(this.silentTurnNudgeTimer);
+                   this.silentTurnNudgeTimer = null;
+                 }
                  const mime = part.inlineData.mimeType || "audio/pcm;rate=24000";
                  if (mime.startsWith("video/") || mime.startsWith("image/")) {
                    // Native Gemini 3.8 Live Avatar video frame streaming
@@ -1770,18 +1781,36 @@ export class GeminiLiveClient {
                !this.isStudentMicMuted &&
                !this.awaitingStudentAnswer
              ) {
-               this.silentTurnNudgeCount++;
-               const isQuestionTool = this.lastExecutedToolAction === "draw_question" || this.lastExecutedToolAction === "draw_exam_question";
+               const lastToolAction = this.lastExecutedToolAction;
+               const isQuestionTool = lastToolAction === "draw_question" || lastToolAction === "draw_exam_question";
                const nudgePrompt = isQuestionTool
                  ? "Please read the question out loud to the student, then stop speaking and wait silently for their answer. Do NOT reveal or solve the question!"
                  : "Please continue speaking and explaining out loud now.";
-               console.log(`[GeminiLive] Turn ended with chalkboard tool calls (${this.lastExecutedToolAction}) but zero audio. Prompting spoken delivery automatically...`);
-               try {
-                 this.session?.sendClientContent({
-                   turns: [{ role: "user", parts: [{ text: nudgePrompt }] }],
-                   turnComplete: true,
-                 });
-               } catch {}
+               if (this.silentTurnNudgeTimer) {
+                 clearTimeout(this.silentTurnNudgeTimer);
+                 this.silentTurnNudgeTimer = null;
+               }
+               // Debounce 1200ms so trailing audio frames from the active turn cancel the nudge cleanly
+               this.silentTurnNudgeTimer = setTimeout(() => {
+                 this.silentTurnNudgeTimer = null;
+                 if (
+                   this.isSocketOpen() &&
+                   !this.turnEmittedAudio &&
+                   !this.isModelGenerating &&
+                   !this.isStudentMicMuted &&
+                   !this.awaitingStudentAnswer &&
+                   this.silentTurnNudgeCount < 2
+                 ) {
+                   this.silentTurnNudgeCount++;
+                   console.log(`[GeminiLive] Turn ended with chalkboard tool calls (${lastToolAction}) and zero audio after 1200ms. Prompting spoken delivery...`);
+                   try {
+                     this.session?.sendClientContent({
+                       turns: [{ role: "user", parts: [{ text: nudgePrompt }] }],
+                       turnComplete: true,
+                     });
+                   } catch {}
+                 }
+               }, 1200);
              }
              this.turnToolCallsExecuted = 0;
              this.turnHasSolutionOrStepWrite = false;
@@ -1895,6 +1924,10 @@ export class GeminiLiveClient {
   }
 
   public sendKickoff(text: string): void {
+    if (this.silentTurnNudgeTimer) {
+      clearTimeout(this.silentTurnNudgeTimer);
+      this.silentTurnNudgeTimer = null;
+    }
     if (this.hasSentKickoff) {
       console.log("[GeminiLive] Kickoff already dispatched, ignoring repeat.");
       return;
@@ -1949,6 +1982,22 @@ export class GeminiLiveClient {
   public sendTextMessage(text: string): void {
     if (!this.isSocketOpen() || !text?.trim()) return;
     const rawTrimmed = text.trim();
+    if (this.silentTurnNudgeTimer) {
+      clearTimeout(this.silentTurnNudgeTimer);
+      this.silentTurnNudgeTimer = null;
+    }
+    const now = Date.now();
+    const isSameRapidMsg = rawTrimmed === this.lastSentTextMessage && (now - this.lastSentTextAt) < 1500;
+    const isOverlappingTransitionDirective =
+      rawTrimmed.startsWith('[') &&
+      /^\[(?:TEACHING STATE|TRANSITION TO NEXT)/i.test(this.lastSentTextMessage) &&
+      (now - this.lastSentTextAt) < 900;
+    if (isSameRapidMsg || isOverlappingTransitionDirective) {
+      console.log("[GeminiLive] Skipped duplicate/overlapping prompt:", rawTrimmed.slice(0, 80));
+      return;
+    }
+    this.lastSentTextMessage = rawTrimmed;
+    this.lastSentTextAt = now;
     const isInternalDirective = rawTrimmed.startsWith('[');
     if (!isInternalDirective) {
       this.awaitingStudentAnswer = false;
@@ -2053,6 +2102,10 @@ export class GeminiLiveClient {
   }
 
   public disconnect(options?: { preserveResumption?: boolean }): void {
+    if (this.silentTurnNudgeTimer) {
+      clearTimeout(this.silentTurnNudgeTimer);
+      this.silentTurnNudgeTimer = null;
+    }
     this.isManuallyClosed = true;
     this.isConnected = false;
     this.hasSentKickoff = false;

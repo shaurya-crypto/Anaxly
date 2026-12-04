@@ -4885,9 +4885,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           curY = nextY
         }
 
-        // 2. Render Given (staggered, flushes immediately if interrupted on active page)
+        // 2. Render Given (staggered to pace with speech, flushes immediately if interrupted on active page)
         if (givenLines.length > 0) {
-          if (!(await waitOrFlush(80))) return { status: 'aborted_page_change' }
+          if (!(await waitOrFlush(650))) return { status: 'aborted_page_change' }
           const nextY = curY + givenLines.length * bodyLineH + sectionGap
           await playTypingEffect('Given', givenLines, INK_SECONDARY, startX + 10, curY, bodyFontSize, 'none', undefined, 0, flushImmediately)
           commitSection(
@@ -4908,9 +4908,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           curY = nextY
         }
 
-        // 3. Render Formula (staggered, flushes immediately if interrupted on active page)
+        // 3. Render Formula (staggered to pace with speech, flushes immediately if interrupted on active page)
         if (formulaLines.length > 0) {
-          if (!(await waitOrFlush(90))) return { status: 'aborted_page_change' }
+          if (!(await waitOrFlush(750))) return { status: 'aborted_page_change' }
           const nextY = curY + formulaLines.length * headLineH + sectionGap
           await playTypingEffect('Formula', formulaLines, INK_BOTANICAL, startX + 10, curY, formulaFontSize, 'none', undefined, 0, flushImmediately)
           commitSection(
@@ -4931,9 +4931,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           curY = nextY
         }
 
-        // 4. Render Substitution (staggered, flushes immediately if interrupted on active page)
+        // 4. Render Substitution (staggered to pace with speech, flushes immediately if interrupted on active page)
         if (subLines.length > 0) {
-          if (!(await waitOrFlush(100))) return { status: 'aborted_page_change' }
+          if (!(await waitOrFlush(850))) return { status: 'aborted_page_change' }
           const nextY = curY + subLines.length * bodyLineH + sectionGap
           await playTypingEffect('Substitution', subLines, INK_SECONDARY, startX + 10, curY, bodyFontSize, 'none', undefined, 0, flushImmediately)
           commitSection(
@@ -4954,9 +4954,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           curY = nextY
         }
 
-        // 5. Render Calculation (staggered, flushes immediately if interrupted on active page)
+        // 5. Render Calculation (staggered to pace with speech, flushes immediately if interrupted on active page)
         if (calcLines.length > 0) {
-          if (!(await waitOrFlush(100))) return { status: 'aborted_page_change' }
+          if (!(await waitOrFlush(900))) return { status: 'aborted_page_change' }
           const nextY = curY + calcLines.length * bodyLineH + sectionGap
           await playTypingEffect('Calculation', calcLines, INK_SECONDARY, startX + 10, curY, bodyFontSize, 'none', undefined, 0, flushImmediately)
           commitSection(
@@ -4977,8 +4977,8 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           curY = nextY
         }
 
-        // 6. Render Boxed Answer (staggered, flushes immediately if interrupted on active page)
-        if (!(await waitOrFlush(80))) return { status: 'aborted_page_change' }
+        // 6. Render Boxed Answer (staggered to pace with speech, flushes immediately if interrupted on active page)
+        if (!(await waitOrFlush(800))) return { status: 'aborted_page_change' }
         const finalNextY = curY + 66 + 18
         await playTypingEffect('Answer', [ansText], INK_PRIMARY, startX + 22, curY + 13, ansFontSize, 'none', undefined, 0, flushImmediately)
         commitSection(

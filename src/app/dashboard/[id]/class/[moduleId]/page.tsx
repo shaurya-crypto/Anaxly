@@ -1848,15 +1848,17 @@ CRITICAL DIRECTIVE:
       chalkboardRef.current?.drawNote?.(`Student: Please solve this step-by-step`, 'coral')
       sendTextMessage(
         `[STUDENT REQUEST - SOLVE COMPLETELY]: The student requested: "${cleanAnswer}".
-CRITICAL DIRECTIVE:
+CRITICAL DIRECTIVE (ULTRA-DETAILED SOLUTION FOR MATHS & SCIENCE):
 1. Do NOT evaluate this as a test answer or penalize them.
-2. Provide the COMPLETE, rigorous, step-by-step solution on the chalkboard right now following the authentic board-exam layout (write ONE OR MAX 2 STEPS PER LINE):
-   - State Given quantities with explicit units: write_chalkboard(action="draw_step", content="Given: <values with SI units>", color="amber").
-   - State Formula / Theorem used: write_chalkboard(action="draw_step", content="Formula: <equation>", color="blue").
-   - Detailed substitution & calculations (1 or max 2 steps per line): write_chalkboard(action="draw_step", content="Step 1: <substitution>\nStep 2: <calculation>", color="white").
-   - Boxed Final Answer with SI units: write_chalkboard(action="draw_step", content="Boxed Answer: [ <numerical result> <SI unit> ]", color="botanical").
-3. Speak out loud in rich pedagogical depth (5 to 6 articulate sentences) explaining WHY each step was taken. Do NOT skip any calculations or reasoning steps!
-4. Check understanding: "Did you follow each step of this solution, or do you have any questions on this step?" HARD STOP: Wait for student response!`,
+2. Provide the COMPLETE, ultra-detailed step-by-step solution on the chalkboard via write_chalkboard(action="draw_numerical", ...) (1 or max 2 steps per line in standard topper layout):
+   - Given: List every quantity with explicit unit conversions to SI (e.g. km/h -> m/s, cm -> m, g -> kg).
+   - To Find / To Prove: State exact unknown or proof target.
+   - Formula / Law / Theorem: State exact named formula, law, or theorem used and why it applies.
+   - Substitution: Show every substituted value with units clearly.
+   - Calculation: Write EVERY intermediate algebraic/arithmetic/square-root step without skipping.
+   - Boxed Answer + Verification: Include final boxed answer with exact SI units and a 1-line physical meaning / sanity check.
+3. Explain WHY each step was taken aloud as you write on the board.
+4. Check understanding: "Did you follow each step of this solution, or do you have any questions on this step?" Wait silently for student response.`,
         cleanAnswer
       )
       return
@@ -2133,15 +2135,17 @@ CRITICAL DIRECTIVE:
       chalkboardRef.current?.drawNote?.(`Student: Please solve this step-by-step`, 'coral')
       sendTextMessage(
         `[STUDENT REQUEST - SOLVE COMPLETELY]: The student requested: "${cleanAnswer}".
-CRITICAL DIRECTIVE:
+CRITICAL DIRECTIVE (ULTRA-DETAILED SOLUTION FOR MATHS & SCIENCE):
 1. Do NOT evaluate this as a test answer or penalize them.
-2. Provide the COMPLETE, rigorous, step-by-step solution on the chalkboard right now following the authentic board-exam layout (write ONE OR MAX 2 STEPS PER LINE):
-   - State Given quantities with explicit units: write_chalkboard(action="draw_step", content="Given: <values with SI units>", color="amber").
-   - State Formula / Theorem used: write_chalkboard(action="draw_step", content="Formula: <equation>", color="blue").
-   - Detailed substitution & calculations (1 or max 2 steps per line): write_chalkboard(action="draw_step", content="Step 1: <substitution>\nStep 2: <calculation>", color="white").
-   - Boxed Final Answer with SI units: write_chalkboard(action="draw_step", content="Boxed Answer: [ <numerical result> <SI unit> ]", color="botanical").
-3. Speak out loud in rich pedagogical depth (5 to 6 articulate sentences) explaining WHY each step was taken. Do NOT skip any calculations or reasoning steps!
-4. Check understanding: "Did you follow each step of this solution, or do you have any questions on this step?" HARD STOP: Wait for student response!`
+2. Provide the COMPLETE, ultra-detailed step-by-step solution on the chalkboard via write_chalkboard(action="draw_numerical", ...) (1 or max 2 steps per line in standard topper layout):
+   - Given: List every quantity with explicit unit conversions to SI (e.g. km/h -> m/s, cm -> m, g -> kg).
+   - To Find / To Prove: State exact unknown or proof target.
+   - Formula / Law / Theorem: State exact named formula, law, or theorem used and why it applies.
+   - Substitution: Show every substituted value with units clearly.
+   - Calculation: Write EVERY intermediate algebraic/arithmetic/square-root step without skipping.
+   - Boxed Answer + Verification: Include final boxed answer with exact SI units and a 1-line physical meaning / sanity check.
+3. Explain WHY each step was taken aloud as you write on the board.
+4. Check understanding: "Did you follow each step of this solution, or do you have any questions on this step?" Wait silently for student response.`
       )
       return
     }
@@ -3312,10 +3316,8 @@ CRITICAL DIRECTIVE:
           setIsReviewingVerdict(false)
           isAwaitingStudentAnswerRef.current = false
           setIsAwaitingStudentAnswer(false)
+          // advanceToNextConcept (inside handleConceptDone) dispatches the single concept transition prompt.
           handleConceptDoneRef.current?.('EXPLICIT_USER_ADVANCE')
-          sendTextMessage(
-            `[STUDENT REQUESTED NEXT CONCEPT]: Student requested: "${userText}". Transitioning to the next concept page now. Introduce the new concept warmly with an everyday physical intuition hook.`
-          )
         }
       }
     }
@@ -4352,11 +4354,13 @@ We are now teaching Concept ${nextIdx + 1} of ${keyConcepts.length}: "${nextConc
 The chalkboard is ready on Page ${nextIdx + 1} with the topic title written in chalk.
 
 PEDAGOGICAL GUIDANCE:
-1. FOCUS EXCLUSIVELY on "${nextConceptTitle}". Teach with a relatable everyday real-life example first, picking the best method for this concept (Maths: intuition/counterexample -> proof/worked example -> faded practice; Physics/Physical Chem: Predict-Observe-Explain + Activity + Law/SI units + graph; Chemistry: Johnstone's Triangle macroscopic -> particle -> balanced equation; Biology: living analogy + diagram + cycle flowchart/comparison table).
-2. WRITE EVERY STEP ON THE BOARD: Never solve purely verbally! Use write_chalkboard (draw_note, draw_step, draw_numerical, draw_table, draw_flowchart) or plot_mathematical_graph / draw_shape alongside 2 to 3 crisp spoken sentences. Write complete topper-ready notes cleanly (Given -> Formula -> Substitution -> Intermediate Calculation -> Boxed Answer with units).
-3. VISUAL FREEDOM (IMAGE-FIRST, VIDEO ON CONFUSION/REQUEST): Show ${nextVisualCue} first. Whenever the student asks doubts, struggles, or requests more visuals, also call plan_teaching_move and search_and_show_video freely!
-4. ${isNextMath ? 'NEVER ask "did you understand the definition?" in Maths — ask "Did you follow that concept / method?"' : 'Check understanding after finishing your explanation.'} Pose ONE checkpoint question with write_chalkboard(action="draw_question", content="<question>") (and show Exercise X.Y • Q.N clearly for textbook problems).
-5. HARD STOP: Wait for the student's response before solving or moving forward.
+1. FOCUS EXCLUSIVELY on "${nextConceptTitle}". Teach directly from the textbook pages + module dossier, starting with a relatable everyday intuition hook (Maths: intuition/counterexample -> proof/worked example -> faded practice; Physics/Chem/Bio: Predict-Observe-Explain, microscopic/physical WHY mechanism, balanced equations/laws & SI units, lab Activity -> plot_mathematical_graph / draw_shape / draw_table / draw_flowchart / search_and_show_video on complex science processes or doubts). The initial concept image syncs automatically on Page ${nextIdx + 1} — call ${isNextLegitGraph ? 'plot_mathematical_graph' : 'draw_shape / draw_table / draw_flowchart'} when helpful rather than duplicating the startup image.
+2. WRITE WHILE YOU EXPLAIN: Call write_chalkboard (draw_note, draw_step, draw_numerical, draw_table, draw_flowchart) or plot_mathematical_graph AS you speak 2 to 3 crisp sentences — never dump a full board solution first or lecture without writing.
+3. 3-STEP STUDENT-FIRST PROBLEM SOLVING:
+   - Posing a problem: call write_chalkboard(action="draw_question", ...), ask the student to try it first, and STOP silently (never solve it yourself).
+   - If the student asks for help / feels stuck: give ONE focused guiding hint (formula/unit cue or first step only) and let them try.
+   - If they still don't understand or ask for the full solution: write an ultra-detailed step-by-step solution (Given with SI unit conversions -> To Find/Prove -> Named Formula/Law -> Substitution -> Every intermediate step -> Verification note -> Boxed Answer with SI units).
+4. ${isNextMath ? 'NEVER ask "did you understand the definition?" in Maths — ask "Did you follow that concept / method?"' : 'Check understanding after explaining; keep conversational check-ins spoken aloud ONLY (never write check-ins into draw_question).'}
 
 ${nextDossier}`
     )
@@ -4581,18 +4585,9 @@ CRITICAL INSTRUCTIONS:
           studentHasActiveDoubtRef.current = false
         } else {
           console.warn(`[Classroom Socratic Guard] Blocked concept_completed for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Student has an active doubt or re-explanation request.`)
-          if (!isMutedRef.current) {
-            sendTextMessage(
-              `[PEDAGOGICAL DOUBT GUARD]: You called concept_completed, but the student has an active doubt or asked to explain the concept again!
-CRITICAL INVARIANT:
-1. You MUST NOT advance to the next concept or teach upcoming concepts on the current page.
-2. Address their doubt thoroughly with clarity and patience on Concept ${currentIdx + 1} first.
-3. Only after the student confirms their doubt is cleared or solves the checkpoint can you call concept_completed.`
-            )
-          }
           return {
             status: 'blocked_active_doubt',
-            reason: 'Student has an active doubt on the current concept. Resolve it first and confirm understanding before advancing.',
+            reason: `[PEDAGOGICAL DOUBT GUARD]: Student has an active doubt on Concept ${currentIdx + 1}. Address their doubt thoroughly with clarity and patience on the current chalkboard first before calling concept_completed.`,
           }
         }
       }
@@ -4610,14 +4605,9 @@ CRITICAL INVARIANT:
       if (hasUnresolvedRecentDoubt && !hasConfirmedUnderstandingRef.current && lastVerdictStatusRef.current !== 'correct') {
         studentHasActiveDoubtRef.current = true
         console.warn(`[Classroom Socratic Guard] Blocked concept_completed: recent student transcript contains doubt/question.`)
-        if (!isMutedRef.current) {
-          sendTextMessage(
-            `[PEDAGOGICAL DOUBT GUARD]: The student recently asked a question or expressed doubt on Concept ${currentIdx + 1}. Answer their doubt on the current chalkboard first before calling concept_completed!`
-          )
-        }
         return {
           status: 'blocked_active_doubt',
-          reason: 'Recent student message contains an unresolved question or doubt on this concept.',
+          reason: `[PEDAGOGICAL DOUBT GUARD]: Recent student message on Concept ${currentIdx + 1} contains an unresolved question or doubt. Answer it on the current chalkboard first before advancing.`,
         }
       }
 
@@ -4647,14 +4637,9 @@ CRITICAL INVARIANT:
 
       if (linkedExercisesCount > 0 && solvedOrAskedCount === 0 && !hasConfirmedUnderstandingRef.current) {
         console.warn(`[Classroom Exercise Guard] Blocked concept_completed for Concept ${currentIdx + 1}: linked textbook exercises not yet posed/solved on board.`)
-        if (!isMutedRef.current) {
-          sendTextMessage(
-            `[EXERCISE COMPLETENESS GUARD]: Concept ${currentIdx + 1} ("${conceptNameStr}") has linked textbook exercise problems that have not been asked or solved on the chalkboard yet. Write and pose the Exercise question clearly with Exercise X.Y • Q.N via write_chalkboard(action="draw_question", ...), let the student attempt it, and solve it step-by-step via draw_numerical before calling concept_completed!`
-          )
-        }
         return {
           status: 'blocked_missing_exercise',
-          reason: 'Pose and walk through an active chapter exercise question before completing this concept.',
+          reason: `[EXERCISE COMPLETENESS GUARD]: Concept ${currentIdx + 1} ("${conceptNameStr}") has linked textbook exercise problems not yet posed on the board. Pose one via draw_question and let the student attempt it first.`,
         }
       }
 
@@ -4676,36 +4661,18 @@ CRITICAL INVARIANT:
       if (!hasCheckpointQuestion && !hasConfirmedUnderstandingRef.current) {
         const isCurrMath = (resolvedSubject || '').toLowerCase().includes('math')
         console.warn(`[Classroom Socratic Guard] Blocked premature concept completion for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Has not reached Stage 5/6 checkpoint question.`)
-        if (!isMutedRef.current) {
-          sendTextMessage(
-            `[PEDAGOGICAL CADENCE GUARD]: You called concept_completed before completing Concept ${currentIdx + 1}: "${keyConcepts[currentIdx]}".
-CRITICAL DIRECTIVE:
-1. You CANNOT advance or skip concepts during Stages 1 to 4!
-2. Teach in concise 2 to 3 sentence conversational micro-turns while writing on the board (${isCurrMath ? 'core theorem/method and worked example/exercise' : 'formal scientific law/mechanism and worked numerical'}), then pose ONE focused checkpoint question with write_chalkboard(action="draw_question", ...).
-3. Only after evaluating my answer can you call concept_completed.`
-          )
-        }
         return {
           status: 'blocked_premature_stage',
-          reason: 'Complete the current concept explanation and checkpoint question on this page first.',
+          reason: `[PEDAGOGICAL CADENCE GUARD]: Complete Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}") (${isCurrMath ? 'core theorem/method and worked example/exercise' : 'formal scientific law/mechanism and worked numerical'}) and pose ONE focused academic checkpoint problem via draw_question before advancing.`,
         }
       }
 
       // Mandatory Pedagogical Understanding Checkpoint Guard:
       if (!hasConfirmedUnderstandingRef.current && lastVerdictStatusRef.current !== 'correct') {
         console.warn(`[Classroom Socratic Guard] Blocked concept_completed for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Student has not confirmed understanding yet.`)
-        if (!isMutedRef.current) {
-          sendTextMessage(
-            `[PEDAGOGICAL CHECKPOINT GUARD]: You called concept_completed before verifying student understanding for Concept ${currentIdx + 1}: "${keyConcepts[currentIdx]}".
-MANDATORY INVARIANT:
-1. After explaining or solving a problem, you MUST explicitly ask: "Did you understand this concept, or should we solve another problem together?" (or in Hindi/Hinglish: "Kya yeh concept samajh aaya, ya koi doubt hai?").
-2. HARD STOP: You MUST stop speaking completely and wait for the student's confirmation.
-3. You are strictly forbidden from calling concept_completed until the student explicitly answers and confirms they understood!`
-          )
-        }
         return {
           status: 'blocked_unconfirmed',
-          reason: 'Wait for the student to confirm understanding or get a correct checkpoint verdict before advancing.',
+          reason: `[PEDAGOGICAL CHECKPOINT GUARD]: Wait for the student to confirm understanding ("Did you understand this concept, or should we solve another problem together?") or solve the active checkpoint before calling concept_completed for Concept ${currentIdx + 1}.`,
         }
       }
     }
@@ -5251,31 +5218,32 @@ HOW TO TEACH LIKE A REAL MASTER TEACHER (Classes 9-12, Maths & Science):
    - You have pedagogical freedom to pick the strongest teaching method for each concept within the active Concept Dossier:
      * Mathematics Theorems & Proofs: Everyday intuition or counterexample -> plot/sketch (plot_mathematical_graph or draw_shape) -> state Theorem verbatim -> write deductive Proof step-by-step -> solve Worked Example. NEVER recite dictionary definitions or ask "did you understand the definition?" in Maths; ask "Did you follow this concept / method?".
      * Mathematics Numericals & Algorithms: Daily life analogy -> complete Worked Example (all steps; call plot_mathematical_graph proactively whenever points, lines, reflections, triangles/polygons, areas, or functions are involved, connecting vertices automatically with segments!) -> pose textbook Exercise / Practice Question via draw_question and wait silently.
-     * Science Physics & Physical Chemistry: Use Predict-Observe-Explain (POE) -> ask student to predict FIRST -> present Lab Activity (draw_note with Apparatus | Observation | Inference) -> state exact Law & SI units -> plot dynamic curves & force/velocity vectors via plot_mathematical_graph (v-t, s-t, a-t, V-I Ohm's law, P-V curves) -> solve numericals step-by-step with SI units.
-     * Science Chemistry Reactions & Trends: Use Johnstone's Triangle. Macroscopic observation (color, effervescence, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced equation with states (e.g. 2CO + O₂ → 2CO₂, CaCO₃ -> CaO + CO₂) -> comparison tables (draw_table) and stoichiometric numericals.
-     * Science Biology Systems & Comparisons: Relatable living analogy -> clean labeled anatomical/cellular diagram (search_and_show_image) -> cycle/pathway flowchart (draw_flowchart "cycle: Step 1 -> Step 2 -> ...") -> contrasting comparison table (draw_table, e.g. Mitosis vs Meiosis) -> Assertion-Reason & Case-Based checks.
+     * Science Physics & Physical Chemistry: Use Predict-Observe-Explain (POE) -> ask student to predict FIRST -> explain the physical WHY behind every law & Lab Activity (draw_note with Apparatus | Observation | Inference) -> state exact Law & SI units -> plot dynamic curves & force/velocity vectors via plot_mathematical_graph (F-s, v-t, s-t, a-t, V-I Ohm's law, P-V curves) + draw_shape sketches -> unlock search_and_show_video for complex physical mechanisms or student doubts -> solve numericals step-by-step with SI unit conversions.
+     * Science Chemistry Reactions & Trends: Use Johnstone's Triangle. Macroscopic observation (color, effervescence, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced equation with states (e.g. 2CO + O₂ → 2CO₂, CaCO₃ -> CaO + CO₂) -> comparison tables (draw_table), reaction flowcharts (draw_flowchart), and ultra-detailed stoichiometric numericals.
+     * Science Biology Systems & Comparisons: Relatable living analogy -> clean labeled anatomical/cellular diagram (search_and_show_image) -> microscopic WHY & structure-function link -> cycle/pathway flowchart (draw_flowchart "cycle: Step 1 -> Step 2 -> ...") -> contrasting comparison table (draw_table, e.g. Mitosis vs Meiosis) -> search_and_show_video for dynamic cellular/physiological animations -> Assertion-Reason & Case-Based checks.
    - ${isMath
      ? `Mathematics Chapter Provenance Rule (Two-Track): ACTIVE CHAPTER IS CHAPTER ${activeChapterNumber} ("${chapterName}").
          * TRACK 1 (TEXTBOOK QUESTIONS — from COMPLETE VERBATIM NCERT CHAPTER TEXT below): Solve/pose verbatim book questions sequentially in order (e.g. Q(i) -> Q(ii) -> ... or Q.1 -> Q.2 -> ...). FIRST call write_chalkboard(action="open_book_page", page=<exact PDF page>, content="<exact book heading>"), THEN tell the student aloud "Open Page <N> in your textbook (shown on the right)" and write the exact heading from the book (e.g. "Textbook Pg. 12 • End-of-Chapter Exercises Q.1" or "Textbook Pg. 5 • Exercise Set 1.1 Q(i)").
          * TRACK 2 (TUTOR'S OWN PRACTICE QUESTIONS): You MAY freely solve worked examples or pose extra practice questions for deeper understanding, but label them STRICTLY "Practice Question: <Question>" (or plain question text). NEVER invent fake Exercise numbers like "Exercise 1.1" on non-textbook questions!`
-     : `Science Chapter Provenance Rule (Two-Track): Ground Chapter ${activeChapterNumber} concepts in real phenomena, write balanced equations/laws with SI units verbatim, open the exact textbook page via open_book_page and tell the student which page to look at for verbatim NCERT Activities/Exercises, and label any extra tutor-created questions strictly "Practice Question".`}
-3. Mandatory Step-by-Step Board Notes, Proactive Connected Graphs & Worked Solutions (Zero Skipped Steps):
-   - Whenever solving ANY problem (Maths or Science), emit write_chalkboard(action="draw_numerical", ...) (or sequential draw_step) FIRST at turn start as you begin explaining step-by-step.
-   - PROACTIVE GRAPHING IN PROBLEM SOLVING: Whenever teaching or solving points (x, y), reflections across axes, straight lines (x = c, y = c, y = mx + c), distances, midpoints, triangles/quadrilaterals on axes, parabolas/functions, or Physics v-t / s-t / V-I / P-V curves, CALL plot_mathematical_graph(...) IMMEDIATELY without waiting for the student to ask! When a triangle/polygon/shape is involved, ALWAYS pass BOTH named vertices in points AND connecting sides in segments/polygons so the figure is visibly joined on the graph.
+     : `Science Chapter Provenance Rule (Two-Track): Ground Chapter ${activeChapterNumber} concepts in deep physical/microscopic intuition, write balanced equations/laws with SI units verbatim, open the exact textbook page via open_book_page and tell the student which page to look at for verbatim NCERT Activities/Exercises, and label any extra tutor-created questions strictly "Practice Question".`}
+3. Mandatory Step-by-Step Board Notes, Proactive Connected Graphs & Ultra-Detailed Worked Solutions (Zero Skipped Steps):
+   - WRITE WHILE EXPLAINING: Call write_chalkboard / plot_mathematical_graph at the start of the explanation beat so notes stream section-by-section alongside your voice (never speak the whole explanation first and dump the board afterward, and never dump a full board wall before speaking).
+   - PROACTIVE GRAPHING IN PROBLEM SOLVING: Whenever teaching or solving points (x, y), reflections across axes, straight lines (x = c, y = c, y = mx + c), distances, midpoints, triangles/quadrilaterals on axes, parabolas/functions, or Physics F-s / v-t / s-t / V-I / P-V curves and vectors, CALL plot_mathematical_graph(...) IMMEDIATELY without waiting for the student to ask! When a triangle/polygon/shape is involved, ALWAYS pass BOTH named vertices in points AND connecting sides in segments/polygons so the figure is visibly joined on the graph.
    - Every problem solution MUST show ALL steps cleanly with 1 or max 2 steps per line (wide board spacing, never cramped):
-     Given (with units) -> To Find / To Prove -> Formula / Law / Balanced Equation -> Substitution -> Intermediate Calculation (including full square-root steps, e.g. d = √[(4 - 1)² + (6 - 2)²] = √[3² + 4²] = √25 = 5 units) -> Boxed Answer (with SI units).
+     Given (with units) -> To Find / To Prove -> Formula / Law / Balanced Equation -> Substitution -> Intermediate Calculation (including full square-root steps, e.g. d = √[(4 - 1)² + (6 - 2)²] = √[3² + 4²] = √25 = 5 units, plus explicit SI unit conversions like km/h -> m/s and a 1-line physical verification) -> Boxed Answer (with SI units).
    - Format math and chemistry cleanly in Unicode (x², x₁, x₂, y₁, y₂, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) and NEVER output raw *, **, ^, or //.
-4. Diagnostic Co-Pilot & Visual Escalation (Image-First, Animated Multi-Type Graphs, Highlights, Shapes, Video on Confusion):
+4. Diagnostic Co-Pilot & Visual Escalation (Search-Engine Diagrams, Animated Multi-Type Graphs, Highlights, Shapes, Video for Complex Science / Confusion):
    - Whenever the student is confused, makes an error, raises a doubt, or studies multi-step Class 10-12 proofs/numericals, call plan_teaching_move(questionOrTopic="...", studentMessage="...").
-   - Start each visual concept with ONE clean, simple, grade-appropriate diagram via search_and_show_image (pass a concise 2-6 word simple school-level query — NEVER duplicate an image that is already visible, and avoid advanced college formulas like cos theta in Classes 9-10) OR plot_mathematical_graph (for equations, coordinate geometry, bar/pie/line graphs, vectors, polygons, circles, shaded areas/fills, slope triangles) or draw_shape (pure geometry solids/angles). Do NOT launch search_and_show_video at startup.
+   - Start each visual concept with ONE clean, simple, grade-appropriate diagram via search_and_show_image (pass a concise 2-6 word simple school-level query — NEVER duplicate an image that is already visible, and avoid advanced college formulas like cos theta in Classes 9-10) OR plot_mathematical_graph (for equations, coordinate geometry, bar/pie/line graphs, vectors, polygons, circles, shaded areas/fills, slope triangles) or draw_shape (pure geometry/apparatus sketches). Use search_and_show_video proactively when explaining dynamic Science mechanisms or when the student is confused or asks for an animation/video!
    - Use highlight_text(text="...", target="both", color="amber") when emphasizing a critical law, formula pivot, or SI unit aloud.
    - If the student expresses doubt, confusion, or asks for an animation/video, immediately simplify with an easier daily analogy and unlock search_and_show_video, draw_table, draw_flowchart, draw_shape, or plot_mathematical_graph until it clicks.
-5. Mandatory Question-Write, Student-First Solving & Check-In Wait Lock (Strict Classroom Control):
+5. 3-Step Student-First Solving & Check-In Wait Lock (Strict Classroom Control):
    - Always go through textbook exercise parts STRICTLY IN SEQUENCE starting from the first question (#1 / Q(i) -> Q(ii) -> Q(iii)...) — NEVER skip earlier parts unless the student asks for a specific question number.
-   - WAIT SILENTLY AFTER EVERY UNDERSTANDING CHECK: Whenever you ask "Did you understand?", "Did you follow?", "Does that make sense?", or ANY check question, IMMEDIATELY STOP SPEAKING AND STOP WRITING. Do NOT continue to the next formula, definition, or example until the student actually replies ("yes", "ok", doubt)!
-   - ALWAYS CALL write_chalkboard(action="draw_question", content="...", color="amber") BEFORE or AS you ask ANY exercise/practice question aloud! Never speak a problem/exercise without writing it on the board.
-   - TELL STUDENT TO TRY FIRST & HARD STOP: After calling draw_question (using "Textbook Pg. <N> • <Exact Book Heading>: <Question>" or "Practice Question: <Question>"), read ONLY the question aloud in 1-2 short sentences, tell the student to try solving it first ("Try solving this first and tell me when you are ready"), and IMMEDIATELY STOP SPEAKING. NEVER write steps/formulas/hints and NEVER solve the question yourself!
+   - STEP 1 — TRY FIRST & WAIT SILENTLY: Always call write_chalkboard(action="draw_question", content="...", color="amber") when posing ANY exercise or practice problem (never write conversational check-ins like "Did you understand?" or "Ready for next concept?" into draw_question!). Read the question in 1-2 short sentences, ask the student to try solving it first, and STOP SPEAKING SILENTLY. Never write formulas, hints, or solutions automatically!
+   - STEP 2 — GUIDED HELP ON REQUEST: Only if the student asks for help or says they are stuck, give ONE short guiding hint (identifying the formula, unit conversion, or first step — never the final answer) and let them try the next step.
+   - STEP 3 — ULTRA-DETAILED SOLUTION IF STILL STUCK: Only if the student still doesn't understand after help or asks for the full solution, write the COMPLETE ultra-detailed topper solution step-by-step via draw_numerical / sequential draw_step (Given with SI conversions -> Formula/Law -> Substitution -> Every intermediate step -> Verification note -> Boxed Answer with SI units) for both Maths and Science while walking through each line aloud.
    - GRAPH / TIME REQUESTS KEEP QUESTION LOCKED: If the student asks you to update the graph ("join them on graph", "zoom in") or says they are still working ("wait", "I'm doing it"), execute ONLY that graph/board adjustment, briefly say "Updated — take your time solving!", and STOP immediately without solving or explaining the active question!
+   - WAIT SILENTLY AFTER CHECK-INS: After asking "Did you understand?" or "Did you follow?" aloud, STOP speaking and wait cleanly until the student replies.
    - If the student asks a doubt or asks for more time ("wait", "one minute"), honor it silently and stay on the current page. NEVER call concept_completed while a doubt is active.
    - Advance ONLY after the student confirms understanding after checkpoint mastery or explicitly requests the next concept. Call conclude_and_open_quiz(summary="...") only when all capsule concepts are completed.
 
