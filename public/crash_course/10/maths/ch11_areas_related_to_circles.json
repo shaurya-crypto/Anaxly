@@ -1,0 +1,305 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 11,
+      "chapter_title": "Areas Related to Circles",
+      "session_count": 2,
+      "ncert_pdf_filename": "jemh111.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-09",
+          "2027-01-10"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Arc Length & Area of Sector",
+          "Major Sector & Major Segment",
+          "Clock Minute-Hand Swept Area",
+          "Segment Area for 60°, 90°, and 120°",
+          "Grazing Horse, Brooch Wire, Wipers & Table Cover Designs"
+        ],
+        "summary_60s": [
+          "Length of arc of central angle θ: l = (θ ÷ 360) × 2πr. Perimeter of a sector = l + 2r (don't forget the two bounding radii!).",
+          "Area of minor sector of angle θ: A = (θ ÷ 360) × πr² = (1/2) × l × r. Area of quadrant (θ = 90°) = (1/4)πr².",
+          "Area of major sector = πr² − Area(minor sector) = [(360 − θ) ÷ 360] × πr².",
+          "Area of minor segment = Area(minor sector) − Area(△OAB). Area of major segment = πr² − Area(minor segment).",
+          "CBSE triangle area shortcuts for △OAB (OA = OB = r): θ = 90° → (1/2)r²; θ = 60° (equilateral) → (√3/4)r²; θ = 120° → (√3/4)r² (identical area to 60° via OM = r/2, AB = r√3!).",
+          "Clock minute-hand speed: 360° in 60 min → 6° per minute (so 5 minutes = 30°). Always check whether π = 22/7 or 3.14 is specified."
+        ],
+        "flashcards": [
+          {
+            "front": "Why is the area of △OAB for θ = 120° equal to (√3/4)r², the SAME as for θ = 60°?",
+            "back": "Drop OM ⊥ AB so ∠AOM = 60°. Then OM = r cos 60° = r/2 and AM = r sin 60° = (√3/2)r → AB = r√3. Thus Area(△OAB) = (1/2) × (r√3) × (r/2) = (√3/4)r²!",
+            "tag": "120° Triangle Proof"
+          },
+          {
+            "front": "How many degrees does a clock's minute hand sweep in 1 minute and in 5 minutes?",
+            "back": "360° ÷ 60 = 6° per minute; in 5 minutes it sweeps 5 × 6° = 30°.",
+            "tag": "Clock Formula"
+          },
+          {
+            "front": "In Ex 11.1 Q14 MCQ, why is (p/720) × 2πR² correct for sector area of angle p and radius R?",
+            "back": "Cancelling 2 with 720 gives (p/360) × πR², the exact sector area formula! Beware the decoy (p/360) × 2πR which is ARC LENGTH, not area.",
+            "tag": "MCQ Trap"
+          },
+          {
+            "front": "In the grazing horse problem (square field of side 15 m, rope increases from 5 m to 10 m), what is the increase in grazing area?",
+            "back": "Corner of a square is 90° (quadrant). Factor π/4 first: (π/4)(10² − 5²) = (3.14 ÷ 4)(100 − 25) = 0.785 × 75 = 58.875 m²!",
+            "tag": "Factoring Shortcut"
+          },
+          {
+            "front": "In the brooch problem (diameter 35 mm + 5 diameters), how do you find total silver wire length?",
+            "back": "Wire = Circumference (πd) + 5 diameters (5d) = (22/7 × 35) + (5 × 35) = 110 + 175 = 285 mm. And 5 diameters split the circle into 10 equal sectors (θ = 36° each).",
+            "tag": "Perimeter Trap"
+          },
+          {
+            "front": "In the round table cover with 6 equal designs (Ex 11.1 Q13), what shape is each design?",
+            "back": "A minor SEGMENT with central angle 360° ÷ 6 = 60°! Total design area = 6 × [Area(60° sector) − Area(equilateral △)] = πr² − 6 × (√3/4)r².",
+            "tag": "6-Segment Shortcut"
+          },
+          {
+            "front": "What is the perimeter of a sector of radius r and angle θ?",
+            "back": "Arc length + TWO radii = (θ/360) × 2πr + 2r (students often forget + 2r!).",
+            "tag": "Perimeter Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the area of a sector of radius 6 cm with central angle 60° (π = 22/7).",
+            "answer": "(60/360) × (22/7) × 6 × 6 = (1/6) × (22/7) × 36 = 132/7 cm² (≈ 18.86 cm²).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Apply (θ/360) × πr²",
+              "Simplify to 132/7 cm²"
+            ]
+          },
+          {
+            "question": "Find the area of a quadrant of a circle whose circumference is 22 cm.",
+            "answer": "2 × (22/7) × r = 22 → r = 7/2 cm; Area = (1/4) × (22/7) × (7/2)² = 77/8 = 9.625 cm².",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Find r = 7/2 cm from 2πr = 22",
+              "Compute (1/4)πr² = 77/8 cm²"
+            ]
+          },
+          {
+            "question": "Length of a clock's minute hand is 14 cm. Find the area swept in 5 minutes.",
+            "answer": "θ = 30°; Area = (30/360) × (22/7) × 14 × 14 = (1/12) × 616 = 154/3 cm² (≈ 51.33 cm²).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Determine θ = 30°",
+              "Compute (1/12) × (22/7) × 196 = 154/3 cm²"
+            ]
+          },
+          {
+            "question": "A chord of a circle of radius 10 cm subtends 90° at the centre. Find the minor segment area (π = 3.14).",
+            "answer": "Sector = (1/4) × 3.14 × 100 = 78.5 cm²; Triangle = (1/2) × 10 × 10 = 50 cm²; Segment = 78.5 − 50 = 28.5 cm².",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sector = 78.5 cm²",
+              "Triangle = 50 cm² → Segment = 28.5 cm²"
+            ]
+          },
+          {
+            "question": "An umbrella has 8 equally spaced ribs of radius 45 cm. Find the area between two consecutive ribs.",
+            "answer": "θ = 360°/8 = 45° (1/8 of circle) → Area = (1/8) × (22/7) × 45 × 45 = 22275/28 cm² (≈ 795.54 cm²).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identify sector fraction 1/8",
+              "Compute 22275/28 cm²"
+            ]
+          },
+          {
+            "question": "In a circle of radius 21 cm, an arc subtends 60° at the centre. Find the arc length.",
+            "answer": "l = (60/360) × 2 × (22/7) × 21 = (1/6) × 132 = 22 cm.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Use (θ/360) × 2πr",
+              "Cancel 7 with 21 and 6 with 6 → 22 cm"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-09",
+          "title": "Session 1: Arc Length, Minor/Major Sectors & Real-Life Sweep Problems",
+          "description": "Derive arc length and sector area by the unitary method, compute minor and major sectors accurately, and solve contextual applications involving clocks, grazing horses, brooches, umbrella ribs, car wipers, and lighthouses.",
+          "subtopics": [
+            "Minor vs major sector and arc terminology",
+            "Unitary-method derivation of l = (θ/360) × 2πr and A = (θ/360) × πr²",
+            "Major sector via πr² − A_minor or [(360 − θ)/360] × πr²",
+            "Contextual applications: clock hand, grazing horse, brooch wire, umbrella, two wipers, lighthouse beam"
+          ],
+          "key_concepts": [
+            "Arc Length vs Sector Area Formulae",
+            "Major Sector & Quadrant Area Shortcuts",
+            "Contextual Sector Modelling (Clocks, Wipers, Brooches & Grazing)"
+          ],
+          "success_criteria": "Can compute arc length, sector perimeter, minor/major sector areas, and solve all sector-based word problems in Exercise 11.1 without π-value or radius/diameter slips.",
+          "common_misconceptions": [
+            "Using diameter instead of radius in πr² (e.g., brooch diameter 35 mm → r = 35/2 mm).",
+            "Forgetting to multiply by 2 in the two non-overlapping car wipers problem (Ex 11.1 Q11).",
+            "Using π = 22/7 when the question explicitly specifies π = 3.14."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Sector of a Circle",
+              "definition": "The portion of a circular region enclosed by two radii and the corresponding arc; its area is (θ ÷ 360) × πr² and arc length is (θ ÷ 360) × 2πr.",
+              "si_units": "cm² or m²"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Example 1 (Fig. 11.5)",
+              "problem": "Find the area of the sector of a circle with radius 4 cm and angle 30°. Also find the area of the corresponding major sector (π = 3.14).",
+              "given": "r = 4 cm, θ = 30°, π = 3.14.",
+              "formula": "Area(minor sector) = (θ/360) × πr²; Area(major sector) = [(360 − θ)/360] × πr².",
+              "substitution": "Minor = (30/360) × 3.14 × 4²; Major = (330/360) × 3.14 × 4².",
+              "calculation": "Step 1: Minor sector = (1/12) × 3.14 × 16 = (4/3) × 3.14 = 12.56 ÷ 3 ≈ 4.19 cm².\nStep 2: Major sector = (330/360) × 3.14 × 16 = (11/12) × 50.24 = 552.64 ÷ 12 ≈ 46.05 cm² ≈ 46.1 cm².\nStep 3: Check sum: 4.19 + 46.05 = 50.24 = 3.14 × 16.",
+              "finalAnswer": "Minor sector ≈ 4.19 cm²; Major sector ≈ 46.1 cm².",
+              "unit": "cm²"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Exercise 11.1 Q11 (Car Wipers)",
+              "problem": "A car has two non-overlapping wipers, each of blade length 25 cm sweeping through an angle of 115°. Find the total area cleaned at each sweep (π = 22/7).",
+              "given": "Number of wipers = 2, r = 25 cm, θ = 115°, π = 22/7.",
+              "formula": "Total Area = 2 × (θ/360) × πr².",
+              "substitution": "2 × (115/360) × (22/7) × 25 × 25.",
+              "calculation": "Step 1: Simplify 115/360 by dividing by 5 → 23/72.\nStep 2: Multiply by 2: 2 × (23/72) = 23/36.\nStep 3: Multiply by (22/7) × 625: (23 × 22 × 625) ÷ (36 × 7) = (23 × 11 × 625) ÷ (18 × 7) = 158125 ÷ 126 cm² ≈ 1254.96 cm².",
+              "finalAnswer": "158125/126 cm² (≈ 1254.96 cm²)",
+              "unit": "cm²"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Contextual Sector Modelling (Clocks, Wipers, Brooches & Grazing)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "competency",
+                  "question": "A horse is tied at one corner of a 15 m square grass field with a 5 m rope. Find (i) grazing area and (ii) increase in grazing area if the rope were 10 m long (π = 3.14)."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "numerical",
+                  "question": "A brooch of diameter 35 mm uses silver wire for the circle and 5 diameters dividing it into 10 equal sectors. Find total wire length and area of each sector."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Arc Length vs Sector Area Formulae",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "minor major sector arc length circle diagram",
+              "search_video_query": "area of sector and arc length class 10",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 11.3: circle of radius r with minor sector OAPB shaded for angle θ, major sector OAQB labeled (360° − θ), arc APB highlighted along rim, with side callouts for Arc Length = (θ/360) × 2πr and Sector Area = (θ/360) × πr²."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-10",
+          "title": "Session 2: Areas of Minor & Major Segments (60°, 90°, 120°)",
+          "description": "Master computing areas of minor and major segments by subtracting △OAB from sector OAPB for all three syllabus-prescribed central angles (60°, 90°, 120°), including full trigonometric derivation for 120° and multi-segment design costs.",
+          "subtopics": [
+            "Minor segment = Sector − △OAB; Major segment = πr² − Minor segment",
+            "Area of △OAB for θ = 90° (right isosceles), θ = 60° (equilateral), and θ = 120° (altitude OM + trig)",
+            "NCERT Example 2 (120°, r = 21 cm)",
+            "Round table cover with 6 equal segments (Ex 11.1 Q13)"
+          ],
+          "key_concepts": [
+            "Segment Subtraction Formula (Sector − △OAB)",
+            "Exact Triangle Area Derivations for 60°, 90°, and 120°",
+            "Major Segment & Multi-Segment Costing Problems"
+          ],
+          "success_criteria": "Can prove and evaluate △OAB area for 60°, 90°, and 120° using Class 10 trigonometry (no higher-class sin 120° shortcuts), and compute minor/major segment areas and costing cleanly.",
+          "common_misconceptions": [
+            "Using sin 120° without proving it in Class 10 (always drop perpendicular OM ⊥ AB to bisect 120° into two 60° right triangles as shown in NCERT Example 2!).",
+            "Confusing major segment with major sector (major segment = full circle − minor segment, NOT major sector alone; major segment = major sector + △OAB!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Segment of a Circle",
+              "definition": "The portion of a circular region enclosed between a chord and its corresponding arc; Area(minor segment) = (θ ÷ 360) × πr² − Area(△OAB).",
+              "si_units": "cm² or m²"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Example 2 (Figs. 11.6–11.7)",
+              "problem": "Find the area of the segment AYB if the radius of the circle is 21 cm and ∠AOB = 120° (π = 22/7).",
+              "given": "r = OA = OB = 21 cm, θ = 120°, π = 22/7.",
+              "formula": "Area(segment AYB) = Area(sector OAYB) − Area(△OAB); drop OM ⊥ AB so △AMO ≅ △BMO (RHS) with ∠AOM = 60°.",
+              "substitution": "OM = 21 cos 60°, AM = 21 sin 60°, AB = 2AM.",
+              "calculation": "Step 1: Area(sector OAYB) = (120/360) × (22/7) × 21 × 21 = (1/3) × 22 × 3 × 21 = 22 × 21 = 462 cm².\nStep 2: In right △OMA (∠AOM = 60°): OM/21 = cos 60° = 1/2 → OM = 21/2 cm.\nStep 3: AM/21 = sin 60° = √3/2 → AM = (21√3)/2 cm → chord AB = 2AM = 21√3 cm.\nStep 4: Area(△OAB) = (1/2) × AB × OM = (1/2) × 21√3 × (21/2) = (441√3)/4 cm².\nStep 5: Area(segment AYB) = 462 − (441√3)/4 = (21/4)(88 − 21√3) cm².",
+              "finalAnswer": "(21/4)(88 − 21√3) cm²",
+              "unit": "cm²"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Exercise 11.1 Q13 (Fig. 11.11)",
+              "problem": "A round table cover of radius 28 cm has 6 equal shaded designs along its edge. Find the cost of making the designs at ₹0.35 per cm² (π = 22/7, √3 = 1.7).",
+              "given": "r = 28 cm, 6 equal chords → central angle per design θ = 360°/6 = 60°, rate = ₹0.35/cm².",
+              "formula": "Total design area = Area of circle − 6 × Area(equilateral △ of side r) = πr² − 6 × (√3/4)r².",
+              "substitution": "πr² = (22/7) × 28 × 28; 6 triangles = 6 × (1.7/4) × 28 × 28.",
+              "calculation": "Step 1: Area of circle = (22/7) × 28 × 28 = 22 × 4 × 28 = 2464 cm².\nStep 2: Area of 6 equilateral triangles = 6 × (1.7 ÷ 4) × 784 = 6 × 1.7 × 196 = 10.2 × 196 = 1999.2 cm².\nStep 3: Area of 6 designs = 2464 − 1999.2 = 464.8 cm².\nStep 4: Total cost = 464.8 × 0.35 = ₹162.68.",
+              "finalAnswer": "₹162.68",
+              "unit": "₹"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Exact Triangle Area Derivations for 60°, 90°, and 120°",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "numerical",
+                  "question": "A chord of a circle of radius 15 cm subtends 60° at the centre. Find the areas of the corresponding minor and major segments (π = 3.14, √3 = 1.73)."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "numerical",
+                  "question": "A chord of a circle of radius 12 cm subtends 120° at the centre. Find the area of the corresponding segment (π = 3.14, √3 = 1.73)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Exact Triangle Area Derivations for 60°, 90°, and 120°",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "circle segment 120 degree triangle OM perpendicular diagram",
+              "search_video_query": "area of segment 120 degrees class 10",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Figs. 11.6–11.7 side-by-side: circle with r = 21 cm, shaded minor segment AYB, triangle △OAB split by perpendicular OM ⊥ AB into two 30°-60°-90° right triangles with OM = 21/2 cm and AM = (21√3)/2 cm."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

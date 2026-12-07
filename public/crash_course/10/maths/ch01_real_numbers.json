@@ -1,0 +1,458 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Real Numbers",
+      "session_count": 2,
+      "ncert_pdf_filename": "jemh101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Fundamental Theorem of Arithmetic",
+          "HCF and LCM via Prime Factorisation",
+          "Ending with Digit Zero",
+          "Proof by Contradiction for Irrationality",
+          "Composite Number Justification"
+        ],
+        "summary_60s": [
+          "Fundamental Theorem of Arithmetic: Every composite number has a unique prime factorisation apart from the order of its prime factors.",
+          "HCF = product of the smallest power of each common prime factor; LCM = product of the greatest power of every prime factor involved.",
+          "Two-number identity: HCF(a, b) × LCM(a, b) = a × b (does NOT extend directly to three numbers: HCF(p, q, r) × LCM(p, q, r) ≠ p × q × r).",
+          "Trailing-zero test: A number aⁿ ends with digit 0 only if its prime factorisation contains both 2 and 5 (since 10 = 2 × 5).",
+          "Prime divisibility lemma (Theorem 1.2): If a prime p divides a², then p must also divide a (for positive integer a).",
+          "Irrationality proofs use contradiction: assume rational a/b (coprime) for √p to reach a common-factor clash, or isolate √p on one side for expressions like a ± b√p."
+        ],
+        "flashcards": [
+          {
+            "front": "How do you pick exponents for HCF vs LCM from prime factorisations?",
+            "back": "HCF uses the SMALLEST power of ONLY COMMON primes. LCM uses the GREATEST power of ALL primes appearing in any of the numbers.",
+            "tag": "HCF-LCM Trap"
+          },
+          {
+            "front": "Does HCF(a, b, c) × LCM(a, b, c) = a × b × c?",
+            "back": "No! That product rule holds ONLY for two positive integers. For 6, 72, and 120: HCF = 6, LCM = 360, so 6 × 360 = 2160 ≠ 6 × 72 × 120 = 51840.",
+            "tag": "Formula Trap"
+          },
+          {
+            "front": "Why can 4ⁿ or 6ⁿ never end with the digit 0 for any natural number n?",
+            "back": "Ending in 0 requires divisibility by 10 = 2 × 5. Since 4ⁿ = 2²ⁿ and 6ⁿ = 2ⁿ × 3ⁿ lack the prime factor 5, uniqueness of prime factorisation guarantees they never end in 0.",
+            "tag": "Exam Staple"
+          },
+          {
+            "front": "How do you prove 7 × 11 × 13 + 13 is composite without multiplying everything out?",
+            "back": "Factor out the common term: 13 × (7 × 11 + 1) = 13 × 78 = 13 × 2 × 3 × 13. Since it has prime factors other than 1 and itself (more than two factors), it is composite.",
+            "tag": "Shortcut Method"
+          },
+          {
+            "front": "State Theorem 1.2 and where it is used.",
+            "back": "If a prime p divides a² (where a is a positive integer), then p divides a. It is the core step in proving √2, √3, and √5 are irrational.",
+            "tag": "Core Theorem"
+          },
+          {
+            "front": "What is the key difference between proving √5 is irrational vs proving 3 + 2√5 is irrational?",
+            "back": "For √5, assume √5 = a/b (coprime), square both sides, and show 5 divides both a and b. For 3 + 2√5, simply isolate √5 = (a − 3b) ÷ (2b) to get rational = irrational (given √5 is irrational).",
+            "tag": "Proof Strategy"
+          },
+          {
+            "front": "In circular-track meeting word problems (Sonia 18 min, Ravi 12 min), do you compute HCF or LCM?",
+            "back": "LCM, because the meeting time must be a common multiple greater than or equal to both lap times. LCM(18, 12) = 36 minutes.",
+            "tag": "Word Problem Cue"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Given HCF(306, 657) = 9, find LCM(306, 657).",
+            "answer": "LCM = (306 × 657) ÷ 9 = 34 × 657 = 22338.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "State HCF(a, b) × LCM(a, b) = a × b",
+              "Substitute 9 × LCM = 306 × 657",
+              "Divide 306 ÷ 9 = 34 and compute 34 × 657 = 22338"
+            ]
+          },
+          {
+            "question": "If a = 2³ × 3² × 5 and b = 2² × 3³ × 7, find HCF(a, b) and LCM(a, b) in exponent form.",
+            "answer": "HCF(a, b) = 2² × 3² = 36; LCM(a, b) = 2³ × 3³ × 5 × 7 = 7560.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Smallest powers of common primes 2 and 3 → 2² × 3²",
+              "Greatest powers of all primes 2, 3, 5, 7 → 2³ × 3³ × 5 × 7"
+            ]
+          },
+          {
+            "question": "Explain why 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 is a composite number.",
+            "answer": "5 × (7 × 6 × 4 × 3 × 2 × 1 + 1) = 5 × (1008 + 1) = 5 × 1009, which has more than two factors, hence composite.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Factor out 5 to get 5 × 1009",
+              "Conclude composite since it is a product of factors greater than 1"
+            ]
+          },
+          {
+            "question": "Can 12ⁿ end with the digit 0 for any natural number n? Justify.",
+            "answer": "No. 12ⁿ = 2²ⁿ × 3ⁿ contains only primes 2 and 3, not 5. By uniqueness of the Fundamental Theorem of Arithmetic, 12ⁿ cannot end with 0.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Prime factorise 12ⁿ = 2²ⁿ × 3ⁿ",
+              "State missing prime factor 5 and cite uniqueness of FTA"
+            ]
+          },
+          {
+            "question": "Sonia takes 18 minutes and Ravi takes 12 minutes to drive one round of a circular field. Starting together in the same direction, after how many minutes will they meet again at the starting point?",
+            "answer": "18 = 2 × 3², 12 = 2² × 3 → LCM(18, 12) = 2² × 3² = 36 minutes.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identify requirement as LCM(18, 12)",
+              "Compute 2² × 3² = 36 minutes"
+            ]
+          },
+          {
+            "question": "Given √2 is irrational, prove in 3 lines that 6 + √2 is irrational.",
+            "answer": "Assume 6 + √2 = a/b (a, b integers, b ≠ 0). Then √2 = (a − 6b)/b, which is rational. This contradicts that √2 is irrational; hence 6 + √2 is irrational.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Assume 6 + √2 = a/b with integers a, b (b ≠ 0)",
+              "Rearrange to √2 = (a − 6b)/b",
+              "State contradiction with irrationality of √2"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-15",
+          "title": "Session 1: Fundamental Theorem of Arithmetic, HCF, LCM & Digit-Ending Tests",
+          "description": "Master unique prime factorisation via factor trees, compute HCF and LCM for two and three numbers using prime exponents, apply HCF × LCM = a × b, and justify trailing-zero and composite-number problems.",
+          "subtopics": [
+            "Factor tree decomposition of large composite integers",
+            "Theorem 1.1: Fundamental Theorem of Arithmetic and uniqueness",
+            "Prime factorisation method for HCF and LCM (two and three integers)",
+            "Two-number product identity HCF(a, b) × LCM(a, b) = a × b",
+            "Checking whether aⁿ ends with digit 0 and identifying composite expressions"
+          ],
+          "key_concepts": [
+            "Unique Prime Factorisation (Fundamental Theorem of Arithmetic)",
+            "Exponent Rules for HCF and LCM",
+            "Two-Number Product Relation & Its Three-Number Limitation",
+            "Prime Factor Test for Numbers Ending in Zero (aⁿ)"
+          ],
+          "success_criteria": "Can factorise any composite integer into prime powers, compute HCF and LCM accurately for 2 or 3 numbers, solve LCM/HCF word problems, and prove rigorously why 4ⁿ or 6ⁿ cannot end with 0.",
+          "common_misconceptions": [
+            "Assuming HCF(a, b, c) × LCM(a, b, c) = a × b × c for three numbers.",
+            "Treating 1 as a prime number when writing prime factorisations.",
+            "Swapping smallest and greatest powers when computing HCF and LCM.",
+            "Concluding 6ⁿ cannot end in 0 just by testing n = 1, 2, 3 instead of invoking uniqueness of prime factorisation."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Fundamental Theorem of Arithmetic (Theorem 1.1)",
+              "definition": "Every composite number can be expressed (factorised) as a product of primes, and this factorisation is unique, apart from the order in which the prime factors occur.",
+              "si_units": ""
+            },
+            {
+              "concept": "HCF via Prime Factorisation",
+              "definition": "Product of the smallest power of each common prime factor in the given numbers.",
+              "si_units": ""
+            },
+            {
+              "concept": "LCM via Prime Factorisation",
+              "definition": "Product of the greatest power of each prime factor involved in the given numbers.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Example 1",
+              "problem": "Consider the numbers 4ⁿ, where n is a natural number. Check whether there is any value of n for which 4ⁿ ends with the digit zero.",
+              "given": "Expression 4ⁿ where n ∈ ℕ (natural numbers).",
+              "formula": "A number ends with digit 0 iff it is divisible by 10 = 2 × 5; Fundamental Theorem of Arithmetic guarantees unique prime factorisation.",
+              "substitution": "4ⁿ = (2²)ⁿ = 2²ⁿ",
+              "calculation": "Step 1: If 4ⁿ ended with digit 0 for some natural number n, it would be divisible by 5.\nStep 2: That means 5 must appear in the prime factorisation of 4ⁿ.\nStep 3: Express 4ⁿ in prime form: 4ⁿ = (2 × 2)ⁿ = 2²ⁿ.\nStep 4: The only prime factor present in 4ⁿ is 2.\nStep 5: By the uniqueness part of the Fundamental Theorem of Arithmetic, no other prime (in particular 5) can occur in the prime factorisation of 4ⁿ.",
+              "finalAnswer": "There is no natural number n for which 4ⁿ ends with the digit 0.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Example 3",
+              "problem": "Find the HCF of 96 and 404 by the prime factorisation method. Hence, find their LCM.",
+              "given": "Two positive integers a = 96 and b = 404.",
+              "formula": "HCF = product of smallest powers of common primes; LCM(a, b) = (a × b) ÷ HCF(a, b)",
+              "substitution": "96 = 2⁵ × 3¹, 404 = 2² × 101¹",
+              "calculation": "Step 1: Prime factorise 96: 96 = 2 × 48 = 2⁵ × 3.\nStep 2: Prime factorise 404: 404 = 2 × 202 = 2² × 101 (101 is prime).\nStep 3: Common prime factor is 2 with smallest power 2 → HCF(96, 404) = 2² = 4.\nStep 4: Compute LCM: LCM(96, 404) = (96 × 404) ÷ 4.\nStep 5: 404 ÷ 4 = 101; 96 × 101 = 9600 + 96 = 9696.",
+              "finalAnswer": "HCF(96, 404) = 4, LCM(96, 404) = 9696",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "Example 4",
+              "problem": "Find the HCF and LCM of 6, 72 and 120, using the prime factorisation method.",
+              "given": "Three positive integers: 6, 72, and 120.",
+              "formula": "HCF = smallest powers of common primes; LCM = greatest powers of all primes involved.",
+              "substitution": "6 = 2¹ × 3¹, 72 = 2³ × 3², 120 = 2³ × 3¹ × 5¹",
+              "calculation": "Step 1: Factorise each: 6 = 2¹ × 3¹; 72 = 2³ × 3²; 120 = 2³ × 3¹ × 5¹.\nStep 2: Common primes are 2 and 3; smallest powers are 2¹ and 3¹ → HCF = 2 × 3 = 6.\nStep 3: All primes involved are 2, 3, 5; greatest powers are 2³, 3², 5¹ → LCM = 8 × 9 × 5 = 360.\nStep 4: Note: 6 × 72 × 120 = 51840 ≠ 6 × 360 = 2160.",
+              "finalAnswer": "HCF = 6, LCM = 360",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Unique Prime Factorisation (Fundamental Theorem of Arithmetic)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "numerical",
+                  "question": "Express 3825 and 7429 as a product of their prime factors."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "conceptual",
+                  "question": "Explain why 7 × 11 × 13 + 13 and 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 are composite numbers."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Exponent Rules for HCF and LCM",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "numerical",
+                  "question": "Find the LCM and HCF of 12, 15 and 21, and of 17, 23 and 29 by applying the prime factorisation method."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "competency",
+                  "question": "Sonia takes 18 minutes and Ravi takes 12 minutes to drive one round of a circular sports field. If they start together in the same direction, after how many minutes will they meet again at the starting point?"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Two-Number Product Relation & Its Three-Number Limitation",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "numerical",
+                  "question": "Find the LCM and HCF of 510 and 92, and verify that LCM × HCF = product of the two numbers."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "numerical",
+                  "question": "Given that HCF(306, 657) = 9, find LCM(306, 657)."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Prime Factor Test for Numbers Ending in Zero (aⁿ)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "proof",
+                  "question": "Check whether 6ⁿ can end with the digit 0 for any natural number n."
+                },
+                {
+                  "source": "practice",
+                  "pdf_page": 4,
+                  "type": "conceptual",
+                  "question": "Find the smallest positive integer k such that (6k)ⁿ ends with the digit 0 for every natural number n."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Unique Prime Factorisation (Fundamental Theorem of Arithmetic)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "prime factor tree 32760 diagram",
+              "search_video_query": "fundamental theorem of arithmetic class 10",
+              "diagram_type": "flowchart",
+              "what_to_make": "Draw the binary factor tree of 32760 branching top-down: 32760 → (2, 16380) → (2, 8190) → (2, 4095) → (3, 1365) → (3, 455) → (5, 91) → (7, 13), highlighting all leaf nodes as prime factors giving 2³ × 3² × 5 × 7 × 13."
+            },
+            {
+              "concept_title": "Exponent Rules for HCF and LCM",
+              "preferred_tool": "draw_table",
+              "search_image_query": "HCF LCM prime factorisation table",
+              "search_video_query": "HCF LCM prime factorisation class 10",
+              "diagram_type": "table",
+              "what_to_make": "Create a side-by-side comparison table for 6 = 2¹ × 3¹, 72 = 2³ × 3², and 120 = 2³ × 3¹ × 5¹ showing Prime Factor, Powers, Common?, Min Exponent (HCF = 6), Max Exponent (LCM = 360)."
+            },
+            {
+              "concept_title": "Prime Factor Test for Numbers Ending in Zero (aⁿ)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "number ending with digit zero flowchart",
+              "search_video_query": "check whether 6ⁿ ends with 0",
+              "diagram_type": "flowchart",
+              "what_to_make": "Decision tree: Prime factorise base a of aⁿ → Contains both 2 and 5? YES → Divisible by 10 → Ends with 0; NO → By FTA uniqueness, never ends with 0 (e.g., 4ⁿ = 2²ⁿ, 6ⁿ = 2ⁿ × 3ⁿ)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2026-12-16",
+          "title": "Session 2: Proving Irrationality by Contradiction",
+          "description": "Use Theorem 1.2 (p divides a² → p divides a) to write airtight CBSE board proofs for the irrationality of √2, √3, √5, and composite radical expressions like 5 − √3, 3√2, and 3 + 2√5.",
+          "subtopics": [
+            "Theorem 1.2: If prime p divides a², then p divides a",
+            "Structure of Proof by Contradiction (coprime assumption)",
+            "Full proofs of irrationality of √2, √3, and √5",
+            "Proving irrationality of algebraic combinations: a ± b√p, b√p, and 1 ÷ √p"
+          ],
+          "key_concepts": [
+            "Prime Divisibility Property (Theorem 1.2)",
+            "Direct Contradiction Proof for √p (p prime)",
+            "Isolation Method for Composite Irrationals (a ± b√p, b√p)"
+          ],
+          "success_criteria": "Can reproduce the complete coprime-contradiction proof for √p without omitting any logical link, and cleanly isolate the radical to prove expressions like 3 + 2√5 and 1 ÷ √2 are irrational.",
+          "common_misconceptions": [
+            "Forgetting to state that a and b are coprime integers (with b ≠ 0) at the start of the proof for √p.",
+            "Applying Theorem 1.2 when the divisor is composite (e.g., 4 divides 6² = 36 does NOT mean 4 divides 6; p MUST be prime).",
+            "Skipping the √5 proof when a 3-mark question asks to prove 3 + 2√5 is irrational without explicitly stating 'given √5 is irrational'."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Theorem 1.2 (Prime Divisibility Lemma)",
+              "definition": "Let p be a prime number. If p divides a², then p divides a, where a is a positive integer.",
+              "si_units": ""
+            },
+            {
+              "concept": "Irrational Number",
+              "definition": "A real number s that cannot be expressed in the form p/q, where p and q are integers and q ≠ 0.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Theorem 1.3 & Example 5",
+              "problem": "Prove that √3 is irrational.",
+              "given": "The real number √3, where 3 is a prime number.",
+              "formula": "Proof by contradiction using coprime form a/b (b ≠ 0) and Theorem 1.2 (if prime 3 divides k², then 3 divides k).",
+              "substitution": "Assume √3 = a/b where a, b are coprime integers and b ≠ 0.",
+              "calculation": "Step 1: Assume to the contrary that √3 is rational: √3 = a/b where a, b are coprime integers (HCF(a, b) = 1) and b ≠ 0.\nStep 2: Rearrange to b√3 = a and square both sides: 3b² = a².\nStep 3: Thus 3 divides a². By Theorem 1.2, 3 divides a.\nStep 4: Write a = 3c for some integer c and substitute: 3b² = (3c)² = 9c² → b² = 3c².\nStep 5: Thus 3 divides b², and by Theorem 1.2, 3 divides b.\nStep 6: Therefore a and b have at least 3 as a common factor, contradicting that a and b are coprime.",
+              "finalAnswer": "Hence, √3 is irrational.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Example 6",
+              "problem": "Show that 5 − √3 is irrational.",
+              "given": "The expression 5 − √3, knowing √3 is irrational.",
+              "formula": "Closure of rational numbers under addition, subtraction, multiplication, and non-zero division.",
+              "substitution": "Assume 5 − √3 = a/b where a, b are coprime integers and b ≠ 0.",
+              "calculation": "Step 1: Assume 5 − √3 is rational, so 5 − √3 = a/b (a, b integers, b ≠ 0).\nStep 2: Isolate √3: √3 = 5 − a/b = (5b − a) ÷ b.\nStep 3: Since 5, a, b are integers and b ≠ 0, (5b − a) ÷ b is rational.\nStep 4: This implies √3 is rational, contradicting the fact that √3 is irrational.",
+              "finalAnswer": "Therefore, 5 − √3 is irrational.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Example 7",
+              "problem": "Show that 3√2 is irrational.",
+              "given": "The expression 3√2, knowing √2 is irrational.",
+              "formula": "Quotient of integers with non-zero denominator is rational.",
+              "substitution": "Assume 3√2 = a/b where a, b are coprime integers and b ≠ 0.",
+              "calculation": "Step 1: Assume 3√2 = a/b with integers a, b (b ≠ 0).\nStep 2: Divide both sides by 3: √2 = a ÷ (3b).\nStep 3: Since 3, a, b are integers and 3b ≠ 0, a ÷ (3b) is rational, forcing √2 to be rational.\nStep 4: This contradicts the fact that √2 is irrational.",
+              "finalAnswer": "Hence, 3√2 is irrational.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Prime Divisibility Property (Theorem 1.2)",
+              "questions": [
+                {
+                  "source": "practice",
+                  "pdf_page": 6,
+                  "type": "conceptual",
+                  "question": "Give a counterexample to show that Theorem 1.2 fails if p is not a prime number (e.g., test p = 4 or p = 9)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Direct Contradiction Proof for √p (p prime)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "proof",
+                  "question": "Prove that √5 is irrational."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "proof",
+                  "question": "Prove Theorem 1.3: √2 is irrational."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Isolation Method for Composite Irrationals (a ± b√p, b√p)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "proof",
+                  "question": "Prove that 3 + 2√5 is irrational."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "proof",
+                  "question": "Prove that the following are irrationals: (i) 1 ÷ √2, (ii) 7√5, (iii) 6 + √2."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Direct Contradiction Proof for √p (p prime)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "proof by contradiction root 2 flowchart",
+              "search_video_query": "prove root 2 is irrational class 10",
+              "diagram_type": "flowchart",
+              "what_to_make": "Linear proof flowchart for √p: [Assume √p = a/b, HCF(a, b) = 1] → [Square: pb² = a²] → [p divides a² → Theorem 1.2 → p divides a] → [Let a = pc → b² = pc²] → [p divides b] → [CONTRADICTION: common factor p] → [√p is irrational]."
+            },
+            {
+              "concept_title": "Isolation Method for Composite Irrationals (a ± b√p, b√p)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "irrationality proof rearrangement template table",
+              "search_video_query": "prove 3 plus 2 root 5 irrational",
+              "diagram_type": "table",
+              "what_to_make": "3-row template table with columns: Expression, Assume Rational (= a/b), Isolated Radical Equation, Contradiction Statement for 5 − √3, 3 + 2√5, and 1/√2."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

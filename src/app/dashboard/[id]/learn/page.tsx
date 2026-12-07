@@ -1,7 +1,12 @@
-import { DashboardRoute } from "@/components/dashboard/DashboardRoute";
+import { redirect } from 'next/navigation'
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic'
 
-export default function LearnPage({ params }: { params: Promise<{ id: string }> }) {
-  return <DashboardRoute params={params} view="learn" />;
+export default async function LearnCrashCourseRedirect({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
+  const { id } = await params
+  redirect(`/dashboard/${id}/syllabus`)
 }

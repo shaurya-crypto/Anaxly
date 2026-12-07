@@ -1,0 +1,2528 @@
+'use client'
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { motion, useReducedMotion } from 'motion/react'
+import { DashCard, SectionHeader } from '../primitives'
+import { VisualizationViewport } from '@/components/whiteboard/VisualizationViewport'
+import type { VisualizationSceneType } from '@/components/whiteboard/scenes/sceneTypes'
+import {
+  CanonicalToolSlug,
+  PersistedToolArtifact,
+  STUDY_TOOLS_CATALOG,
+  createToolArtifactId,
+  getPersistedToolArtifact,
+  getToolDefinition,
+  getToolHref,
+  listPersistedToolArtifacts,
+  savePersistedToolArtifact,
+} from '@/lib/tools/toolsCatalog'
+import { getCrashCourseDays } from '@/lib/schedule/crashCourseSchedule'
+import {
+  dispatchTokenBalanceSync,
+  getToolTokenPricing,
+} from '@/lib/tokens/tokenPricing'
+import { TokenBalancePill } from '../tokens/TokenBalancePill'
+import {
+  drawSketchStrokesOnCanvas,
+  PaperTheme,
+  renderSketchToDataUrl,
+  SketchPadAnalysis,
+  SketchPadArtifactPayload,
+  SketchTool,
+  StrokeItem,
+} from '@/lib/tools/sketchPadRenderer'
+import { isMermaidSyntax, nodesEdgesToMermaid, renderMermaidToSvg } from '@/lib/mermaidRenderer'
+
+export interface ToolChapterOption {
+  id: string
+  subject: string
+  title: string
+  moduleId?: string | null
+  studentNotes?: string
+  modules?: Array<{ title: string; summary?: string }>
+}
+
+interface ToolWorkspaceClientProps {
+  userId: string
+  toolSlug: CanonicalToolSlug
+  generatedId?: string | null
+  classLevel?: string | null
+  initialTokenBalance?: number | null
+  chapterOptions: ToolChapterOption[]
+  initialQuery?: Record<string, string | undefined>
+}
+
+const btnPrimary =
+  'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2 disabled:opacity-50'
+const btnGhost =
+  'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-ink-primary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2'
+
+function subjectsCompatible(dbSubject: string, schedSubject: string): boolean {
+  const a = dbSubject.toLowerCase()
+  const b = schedSubject.toLowerCase()
+  if (b.includes('math')) return a.includes('math') || a.includes('ganit')
+  if (b === 'science') return a.includes('sci') || a.includes('phys') || a.includes('chem') || a.includes('bio')
+  if (b.includes('phys')) return a.includes('phys') || a.includes('sci')
+  if (b.includes('chem')) return a.includes('chem') || a.includes('sci')
+  if (b.includes('bio')) return a.includes('bio') || a.includes('sci')
+  return a.includes(b.slice(0, 4)) || b.includes(a.slice(0, 4))
+}
+
+function buildCrashCourseChapterCatalog(
+  classLevel: string,
+  dbOptions: ToolChapterOption[]
+): ToolChapterOption[] {
+  const days = getCrashCourseDays(classLevel)
+  const seen = new Set<string>()
+  const list: ToolChapterOption[] = []
+
+  for (const day of days) {
+    for (const s of day.sessions) {
+      const key = `${s.subject}::${s.chapterLabel}`
+      if (seen.has(key)) continue
+      seen.add(key)
+
+      const schedChNum = s.chapterLabel.match(/ch(?:apter)?\s*0?(\d+)/i)?.[1] || null
+      const schedTokens = s.chapterLabel
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length > 2 && !['the', 'and', 'for', 'part', 'session'].includes(w))
+
+      let matchedDb: ToolChapterOption | undefined
+      let bestMatchScore = 0
+      for (const opt of dbOptions) {
+        if (!subjectsCompatible(opt.subject || '', s.subject)) continue
+        const optTitle = opt.title.toLowerCase()
+        const optChNum = optTitle.match(/ch(?:apter)?\s*0?(\d+)/i)?.[1] || null
+        let score = 0
+        if (schedChNum && optChNum && schedChNum === optChNum) score += 8
+        for (const tok of schedTokens) {
+          if (optTitle.includes(tok)) score += 3
+        }
+        if (score > bestMatchScore) {
+          bestMatchScore = score
+          matchedDb = opt
+        }
+      }
+
+      const sameSubjectFallback = dbOptions.find((opt) => subjectsCompatible(opt.subject || '', s.subject))
+      list.push({
+        id: matchedDb?.id || `cc-${list.length + 1}`,
+        subject: s.subject,
+        title: s.chapterLabel,
+        moduleId: matchedDb?.moduleId || sameSubjectFallback?.moduleId || null,
+        studentNotes: matchedDb?.studentNotes || '',
+        modules: matchedDb?.modules || [],
+      })
+    }
+  }
+
+  for (const opt of dbOptions) {
+    const key = `${opt.subject}::${opt.title}`
+    if (!seen.has(key)) {
+      seen.add(key)
+      list.push(opt)
+    }
+  }
+  return list
+}
+
+export function ToolWorkspaceClient({
+  userId,
+  toolSlug,
+  generatedId = null,
+  classLevel = 'Class 9',
+  initialTokenBalance = null,
+  chapterOptions: rawChapterOptions,
+  initialQuery = {},
+}: ToolWorkspaceClientProps) {
+  const router = useRouter()
+  const prefersReducedMotion = useReducedMotion()
+  const tool = getToolDefinition(toolSlug)!
+  const toolPricing = getToolTokenPricing(toolSlug)
+
+  const chapters = useMemo(
+    () => buildCrashCourseChapterCatalog(classLevel || 'Class 9', rawChapterOptions),
+    [classLevel, rawChapterOptions]
+  )
+  const subjects = useMemo(
+    () => Array.from(new Set(chapters.map((c) => c.subject))),
+    [chapters]
+  )
+
+  const initialSubject =
+    (initialQuery.subject && subjects.find((s) => s.toLowerCase() === initialQuery.subject?.toLowerCase())) ||
+    subjects[0] ||
+    'Maths'
+
+  const [selectedSubject, setSelectedSubject] = useState(initialSubject)
+  const subjectChapters = useMemo(
+    () => chapters.filter((c) => c.subject === selectedSubject),
+    [chapters, selectedSubject]
+  )
+  const [selectedChapterId, setSelectedChapterId] = useState<string>(() => {
+    const initialPool = chapters.filter((c) => c.subject === initialSubject)
+    const pool = initialPool.length > 0 ? initialPool : chapters
+    if (initialQuery.topic) {
+      const q = initialQuery.topic.toLowerCase()
+      const hit = pool.find((c) => q.includes(c.title.toLowerCase().slice(0, 16)) || c.title.toLowerCase().includes(q.slice(0, 16)))
+      if (hit) return hit.id
+    }
+    return pool[0]?.id || chapters[0]?.id || 'cc-1'
+  })
+
+  useEffect(() => {
+    if (!subjectChapters.some((c) => c.id === selectedChapterId) && subjectChapters[0]) {
+      setSelectedChapterId(subjectChapters[0].id)
+    }
+  }, [subjectChapters, selectedChapterId])
+
+  const activeChapter =
+    chapters.find((c) => c.id === selectedChapterId) || subjectChapters[0] || chapters[0]
+
+  const [savedList, setSavedList] = useState<PersistedToolArtifact[]>([])
+  const [activeArtifactId, setActiveArtifactId] = useState<string | null>(generatedId)
+  const [data, setData] = useState<any | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [insufficientTokensInfo, setInsufficientTokensInfo] = useState<{
+    requiredTokens: number
+    tokenBalance: number
+    message: string
+  } | null>(null)
+  const sketchLaunchHandlerRef = useRef<(() => Promise<void>) | null>(null)
+
+  // Tool-specific options
+  const [questionType, setQuestionType] = useState('Mixed Board Pattern')
+  const [questionCount, setQuestionCount] = useState(6)
+  const [flashcardFocus, setFlashcardFocus] = useState('')
+  const [flashcardCount, setFlashcardCount] = useState(10)
+  const [pipelineStage, setPipelineStage] = useState(0)
+  const [active3DPresetLabel, setActive3DPresetLabel] = useState<string | null>(
+    initialQuery.preset || null
+  )
+  const [activeSketchPaper, setActiveSketchPaper] = useState<string>('grid')
+
+  const refreshSavedList = useCallback(() => {
+    setSavedList(listPersistedToolArtifacts(userId, toolSlug))
+  }, [userId, toolSlug])
+
+  const generateContent = useCallback(
+    async (opts?: { forceNew?: boolean; customScope?: string }) => {
+      if (toolSlug === '3d-models' || toolSlug === 'sketch-pad') return
+      setLoading(true)
+      setError(null)
+      setInsufficientTokensInfo(null)
+      if (toolSlug === 'practice-paper') {
+        setPipelineStage(1)
+      }
+      const stageTimer =
+        toolSlug === 'practice-paper'
+          ? setInterval(() => {
+              setPipelineStage((s) => (s < 4 ? s + 1 : s))
+            }, 450)
+          : null
+
+      try {
+        const res = await fetch('/api/tools/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            tool: toolSlug,
+            subject: selectedSubject,
+            chapterTitle: opts?.customScope || activeChapter?.title || 'Core Chapter',
+            classLevel: classLevel || 'Class 9',
+            studentNotes: activeChapter?.studentNotes || '',
+            modules: activeChapter?.modules || [],
+            focusTopic: toolSlug === 'flashcards' ? flashcardFocus.trim() : undefined,
+            cardCount: toolSlug === 'flashcards' ? flashcardCount : undefined,
+            variationSeed: toolSlug === 'flashcards' && opts?.forceNew ? String(Date.now()) : undefined,
+            questionCount,
+            questionType,
+          }),
+        })
+        const json = await res.json()
+        if (typeof json?.tokenBalance === 'number') {
+          dispatchTokenBalanceSync(json.tokenBalance)
+        }
+        if (res.status === 402 || json?.code === 'INSUFFICIENT_TOKENS') {
+          setInsufficientTokensInfo({
+            requiredTokens: Number(json.requiredTokens || toolPricing.generateTokens),
+            tokenBalance: Number(json.tokenBalance ?? 0),
+            message: json.error || 'Not enough study tokens to generate this artifact.',
+          })
+          return
+        }
+        if (!res.ok || !json.success) {
+          throw new Error(json.error || 'Could not generate study content.')
+        }
+        if (toolSlug === 'practice-paper') setPipelineStage(5)
+
+        const newId = createToolArtifactId(toolSlug.slice(0, 4))
+        const artifact: PersistedToolArtifact = {
+          id: newId,
+          toolSlug,
+          title: `${selectedSubject}: ${(opts?.customScope || activeChapter?.title || tool.shortLabel).slice(0, 48)}`,
+          chapterTitle: activeChapter?.title,
+          subject: selectedSubject,
+          createdAt: new Date().toISOString(),
+          payload: json.data,
+        }
+        savePersistedToolArtifact(userId, artifact)
+        setData(json.data)
+        setActiveArtifactId(newId)
+        refreshSavedList()
+        if (typeof window !== 'undefined' && window.location.pathname.includes('/dashboard/')) {
+          window.history.replaceState(
+            null,
+            '',
+            `/dashboard/${userId}/tool/${toolSlug}/${encodeURIComponent(newId)}`
+          )
+        }
+      } catch (err: any) {
+        setError(err?.message || 'Unable to generate right now. Try again.')
+      } finally {
+        if (stageTimer) clearInterval(stageTimer)
+        setLoading(false)
+      }
+    },
+    [
+      toolSlug,
+      selectedSubject,
+      activeChapter,
+      classLevel,
+      flashcardFocus,
+      flashcardCount,
+      questionCount,
+      questionType,
+      userId,
+      tool.shortLabel,
+      refreshSavedList,
+    ]
+  )
+
+  // Hydrate persisted artifact if `generatedId` is in URL or latest saved run exists — never auto-spend tokens on mount
+  const didInitRef = useRef(false)
+  useEffect(() => {
+    refreshSavedList()
+    if (didInitRef.current) return
+    didInitRef.current = true
+    if (generatedId) {
+      const existing = getPersistedToolArtifact(userId, toolSlug, generatedId)
+      if (existing) {
+        setData(existing.payload)
+        setActiveArtifactId(existing.id)
+        if (toolSlug === 'practice-paper') setPipelineStage(5)
+        return
+      }
+    }
+    if (toolSlug !== '3d-models' && toolSlug !== 'sketch-pad') {
+      const existingList = listPersistedToolArtifacts(userId, toolSlug)
+      if (existingList.length > 0 && existingList[0]) {
+        setData(existingList[0].payload)
+        setActiveArtifactId(existingList[0].id)
+        if (toolSlug === 'practice-paper') setPipelineStage(5)
+      }
+    }
+  }, [generatedId, userId, toolSlug, refreshSavedList])
+
+  const buildLiveTutorHref = useCallback(
+    (extra?: {
+      moduleId?: string | null
+      topic?: string | null
+      artifactId?: string | null
+      preset?: string | null
+      pyqQuestion?: string | null
+    }) => {
+      const targetModId = extra?.moduleId !== undefined ? extra.moduleId : activeChapter?.moduleId
+      const base = targetModId
+        ? `/dashboard/${userId}/class/${targetModId}`
+        : `/dashboard/${userId}/class`
+      const sp = new URLSearchParams()
+      sp.set('tool', toolSlug)
+      const resolvedArtId = extra?.artifactId !== undefined ? extra.artifactId : activeArtifactId
+      if (resolvedArtId) sp.set('artifactId', resolvedArtId)
+
+      const resolvedTopic =
+        extra?.topic ||
+        (toolSlug === '3d-models'
+          ? active3DPresetLabel || data?.label || '3D Solid Geometry'
+          : toolSlug === 'sketch-pad'
+          ? data?.title || 'Visual Sketch & Geometry Canvas'
+          : !tool.requiresChapter
+          ? data?.scope || data?.examTitle || data?.chapterTitle || tool.title
+          : activeChapter?.title || data?.chapterTitle)
+
+      if (resolvedTopic) sp.set('topic', resolvedTopic)
+      const resolvedSubject =
+        toolSlug === '3d-models'
+          ? 'Mathematics'
+          : tool.requiresChapter
+          ? selectedSubject
+          : data?.subject || selectedSubject
+      if (resolvedSubject) sp.set('subject', resolvedSubject)
+
+      const resolvedPreset =
+        extra?.preset ||
+        (toolSlug === '3d-models'
+          ? active3DPresetLabel || data?.label || null
+          : toolSlug === 'sketch-pad'
+          ? activeSketchPaper
+          : null)
+      if (resolvedPreset) sp.set('preset', resolvedPreset)
+      if (extra?.pyqQuestion) sp.set('pyqQuestion', extra.pyqQuestion)
+      return `${base}?${sp.toString()}`
+    },
+    [
+      userId,
+      toolSlug,
+      tool.requiresChapter,
+      tool.title,
+      activeChapter?.moduleId,
+      activeChapter?.title,
+      activeArtifactId,
+      active3DPresetLabel,
+      activeSketchPaper,
+      data?.chapterTitle,
+      data?.scope,
+      data?.examTitle,
+      data?.label,
+      data?.title,
+      data?.subject,
+      selectedSubject,
+    ]
+  )
+
+  return (
+    <div className="min-h-screen bg-canvas botanical-pattern text-ink-primary">
+      {/* Top Tool Bar */}
+      <header className="sticky top-0 z-30 border-b border-border-subtle bg-canvas/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <Link
+              href={`/dashboard/${userId}/tools`}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface text-ink-secondary transition-[background-color,color,border-color,transform] hover:border-border-strong hover:bg-canvas-soft hover:text-ink-primary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+              aria-label="Back to tools"
+            >
+              <span aria-hidden="true" className="material-symbols-outlined text-xl">arrow_back</span>
+            </Link>
+            <div className="min-w-0">
+              <p className="truncate text-xs tabular-nums text-ink-muted">
+                {tool.metaLabel}
+              </p>
+              <h1 className="truncate font-editorial text-xl leading-tight text-ink-primary sm:text-2xl">
+                {tool.title}
+              </h1>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <TokenBalancePill userId={userId} initialBalance={initialTokenBalance} />
+            {toolSlug === 'sketch-pad' ? (
+              <button
+                type="button"
+                onClick={() => void sketchLaunchHandlerRef.current?.()}
+                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3.5 text-sm font-medium text-ink-primary transition-[background-color,border-color,transform] hover:border-border-strong hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-lg text-primary">record_voice_over</span>
+                <span className="hidden sm:inline">Teach sketch live</span>
+                <span className="text-xs text-ink-muted tabular-nums">1 tok/min</span>
+              </button>
+            ) : (
+              <Link
+                href={buildLiveTutorHref()}
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3.5 text-sm font-medium text-ink-primary transition-[background-color,border-color,transform] hover:border-border-strong hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-lg text-primary">record_voice_over</span>
+                <span className="hidden sm:inline">Explain live</span>
+                <span className="text-xs text-ink-muted tabular-nums">{toolPricing.liveTokensPerMin} tok/min</span>
+              </Link>
+            )}
+            <label htmlFor="tool-quick-switcher" className="sr-only">
+              Switch study tool
+            </label>
+            <select
+              id="tool-quick-switcher"
+              value={toolSlug}
+              onChange={(e) => {
+                const nextSlug = e.target.value as CanonicalToolSlug
+                router.push(getToolHref(userId, nextSlug))
+              }}
+              className="h-10 cursor-pointer rounded-lg border border-border-subtle bg-surface px-3 text-sm font-medium text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+            >
+              {STUDY_TOOLS_CATALOG.map((t) => (
+                <option key={t.slug} value={t.slug}>
+                  {t.title}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-[1440px] space-y-6 px-4 py-7 sm:px-8">
+        {/* Chapter & Subject Controls Bar (for chapter-driven tools) */}
+        {tool.requiresChapter && (
+          <DashCard size="sm" className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex flex-1 flex-wrap items-end gap-4">
+              <div className="space-y-1">
+                <label htmlFor="tool-subject-select" className="block text-xs font-medium text-ink-secondary">
+                  Subject
+                </label>
+                <select
+                  id="tool-subject-select"
+                  value={selectedSubject}
+                  onChange={(e) => setSelectedSubject(e.target.value)}
+                  className="h-10 min-w-[140px] cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                >
+                  {subjects.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="min-w-[260px] flex-1 space-y-1">
+                <label htmlFor="tool-chapter-select" className="block text-xs font-medium text-ink-secondary">
+                  Selected chapter
+                </label>
+                <select
+                  id="tool-chapter-select"
+                  value={selectedChapterId}
+                  onChange={(e) => setSelectedChapterId(e.target.value)}
+                  className="h-10 w-full cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                >
+                  {subjectChapters.map((ch) => (
+                    <option key={ch.id} value={ch.id}>
+                      {ch.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {toolSlug === 'flashcards' && (
+                <>
+                  <div className="min-w-[200px] flex-1 space-y-1">
+                    <label htmlFor="fc-focus-input" className="block text-xs font-medium text-ink-secondary">
+                      Custom deck focus (optional)
+                    </label>
+                    <input
+                      id="fc-focus-input"
+                      type="text"
+                      value={flashcardFocus}
+                      onChange={(e) => setFlashcardFocus(e.target.value)}
+                      placeholder="All modules · or e.g. formulas, theorems, graph traps"
+                      className="h-10 w-full rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label htmlFor="fc-count-select" className="block text-xs font-medium text-ink-secondary">
+                      Deck size
+                    </label>
+                    <select
+                      id="fc-count-select"
+                      value={flashcardCount}
+                      onChange={(e) => setFlashcardCount(Number(e.target.value))}
+                      className="h-10 cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm tabular-nums text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                    >
+                      {[8, 10, 12, 15].map((n) => (
+                        <option key={n} value={n}>
+                          {n} cards
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </>
+              )}
+
+              {toolSlug === 'question-generator' && (
+                <>
+                  <div className="space-y-1">
+                    <label htmlFor="qg-type-select" className="block text-xs font-medium text-ink-secondary">
+                      Question pattern
+                    </label>
+                    <select
+                      id="qg-type-select"
+                      value={questionType}
+                      onChange={(e) => setQuestionType(e.target.value)}
+                      className="h-10 cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary"
+                    >
+                      <option value="Mixed Board Pattern">Mixed board pattern</option>
+                      <option value="Competency-Based NEP 2020">Competency-based (NEP 2020)</option>
+                      <option value="2-Mark Short Problems">2-mark short problems</option>
+                      <option value="3-Mark Numericals & Proofs">3-mark numericals &amp; proofs</option>
+                      <option value="5-Mark Long Derivations">5-mark long derivations</option>
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label htmlFor="qg-count-select" className="block text-xs font-medium text-ink-secondary">
+                      Count
+                    </label>
+                    <select
+                      id="qg-count-select"
+                      value={questionCount}
+                      onChange={(e) => setQuestionCount(Number(e.target.value))}
+                      className="h-10 cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm tabular-nums text-ink-primary"
+                    >
+                      {[4, 6, 8, 10].map((n) => (
+                        <option key={n} value={n}>
+                          {n} questions
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </>
+              )}
+            </div>
+
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() => void generateContent({ forceNew: true })}
+              className={btnPrimary}
+            >
+              <span aria-hidden="true" className="material-symbols-outlined text-lg">
+                {loading ? 'progress_activity' : 'refresh'}
+              </span>
+              <span>
+                {loading
+                  ? 'Generating…'
+                  : toolPricing.generateTokens > 0
+                  ? `Generate · ${toolPricing.generateTokens} ${toolPricing.generateTokens === 1 ? 'token' : 'tokens'}`
+                  : 'Generate for chapter'}
+              </span>
+            </button>
+          </DashCard>
+        )}
+
+        {toolSlug === 'mock-test' && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-2.5 text-xs text-ink-secondary">
+            <span>
+              <strong className="text-ink-primary">{toolPricing.tierLabel}:</strong> {toolPricing.costReason}
+            </span>
+            <Link href={`/dashboard/${userId}/tokens`} className="font-semibold text-primary hover:underline">
+              Token pricing &amp; packs
+            </Link>
+          </div>
+        )}
+
+        {/* Saved Artifacts Strip */}
+        {savedList.length > 1 && (
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+            <span className="shrink-0 font-medium text-ink-muted">Saved runs:</span>
+            {savedList.slice(0, 6).map((item) => {
+              const active = item.id === activeArtifactId
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setData(item.payload)
+                    setActiveArtifactId(item.id)
+                    if (typeof window !== 'undefined' && window.location.pathname.includes('/dashboard/')) {
+                      window.history.replaceState(
+                        null,
+                        '',
+                        `/dashboard/${userId}/tool/${toolSlug}/${encodeURIComponent(item.id)}`
+                      )
+                    }
+                  }}
+                  className={`shrink-0 cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors ${
+                    active
+                      ? 'border-primary bg-primary text-white'
+                      : 'border-border-subtle bg-surface text-ink-secondary hover:bg-canvas-soft'
+                  }`}
+                >
+                  {item.title}
+                </button>
+              )
+            })}
+          </div>
+        )}
+
+        {insufficientTokensInfo && (
+          <DashCard tone="soft" size="sm" className="flex flex-wrap items-center justify-between gap-3 border-accent-warm-border bg-accent-warm-soft" role="alert">
+            <div className="space-y-0.5 text-sm">
+              <p className="font-semibold text-ink-primary">{insufficientTokensInfo.message}</p>
+              <p className="text-xs text-ink-secondary tabular-nums">
+                Required: {insufficientTokensInfo.requiredTokens} tokens · Current balance: {insufficientTokensInfo.tokenBalance} tokens
+              </p>
+            </div>
+            <Link
+              href={`/dashboard/${userId}/tokens`}
+              className={btnPrimary}
+            >
+              <span aria-hidden="true" className="material-symbols-outlined text-lg">toll</span>
+              <span>Buy tokens</span>
+            </Link>
+          </DashCard>
+        )}
+
+        {error && (
+          <DashCard tone="soft" size="sm" className="border-destructive/40 text-sm text-destructive" role="alert">
+            {error}
+          </DashCard>
+        )}
+
+        {/* Ready-to-Generate State (prevents silent token spend before student clicks Generate) */}
+        {!loading && !data && toolSlug !== '3d-models' && toolSlug !== 'sketch-pad' && (
+          <DashCard size="lg" className="flex flex-wrap items-center justify-between gap-6">
+            <div className="max-w-xl space-y-2">
+              <div className="inline-flex items-center gap-2 rounded-md border border-border-subtle bg-canvas px-2.5 py-1 text-xs font-medium text-ink-secondary">
+                <span>{toolPricing.tierLabel}</span>
+                <span>·</span>
+                <span className="tabular-nums">
+                  {toolPricing.generateTokens} {toolPricing.generateTokens === 1 ? 'token' : 'tokens'} per run
+                </span>
+              </div>
+              <h2 className="font-editorial text-2xl text-ink-primary">
+                Ready to build your {tool.shortLabel.toLowerCase()}
+              </h2>
+              <p className="text-sm leading-relaxed text-ink-secondary">
+                {tool.description}{' '}
+                {tool.requiresChapter && activeChapter
+                  ? `Selected: ${selectedSubject} — ${activeChapter.title}.`
+                  : ''}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  const mockDay = initialQuery.day
+                    ? getCrashCourseDays(classLevel).find((d) => String(d.dayNumber) === initialQuery.day)
+                    : null
+                  void generateContent({
+                    forceNew: true,
+                    customScope: mockDay?.mockScope ? `Weekly Mock (${mockDay.mockScope})` : undefined,
+                  })
+                }}
+                className={btnPrimary}
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">auto_awesome</span>
+                <span>
+                  Generate now · {toolPricing.generateTokens}{' '}
+                  {toolPricing.generateTokens === 1 ? 'token' : 'tokens'}
+                </span>
+              </button>
+            </div>
+          </DashCard>
+        )}
+
+        {/* Render Active Tool Body */}
+        {toolSlug === 'mock-test' && (data || loading) && (
+          <MockTestArena
+            userId={userId}
+            classLevel={classLevel || 'Class 9'}
+            data={data}
+            loading={loading}
+            onSelectScope={(scope) => void generateContent({ forceNew: true, customScope: scope })}
+          />
+        )}
+
+        {toolSlug === 'chapter-flowcharts' && (
+          <ChapterFlowchartStudio
+            userId={userId}
+            moduleId={activeChapter?.moduleId || null}
+            artifactId={activeArtifactId}
+            subject={selectedSubject}
+            data={data}
+            loading={loading}
+          />
+        )}
+
+        {toolSlug === 'question-generator' && (
+          <QuestionGeneratorStudio
+            userId={userId}
+            moduleId={activeChapter?.moduleId || null}
+            artifactId={activeArtifactId}
+            subject={selectedSubject}
+            data={data}
+            loading={loading}
+          />
+        )}
+
+        {toolSlug === 'practice-paper' && (
+          <PracticePaperPipelineStudio
+            data={data}
+            loading={loading}
+            pipelineStage={pipelineStage}
+          />
+        )}
+
+        {toolSlug === '3d-models' && (
+          <Interactive3DModelsStudio
+            userId={userId}
+            generatedId={generatedId}
+            initialPresetLabel={data?.label || active3DPresetLabel}
+            onSelectPreset={(preset) => {
+              setActive3DPresetLabel(preset.label)
+              const id = activeArtifactId || createToolArtifactId('3dmo')
+              savePersistedToolArtifact(userId, {
+                id,
+                toolSlug: '3d-models',
+                title: preset.label,
+                chapterTitle: preset.label,
+                subject: 'Mathematics',
+                createdAt: new Date().toISOString(),
+                payload: preset,
+              })
+              setActiveArtifactId(id)
+            }}
+          />
+        )}
+
+        {toolSlug === 'flashcards' && (
+          <FlashcardsDeckStudio
+            data={data}
+            loading={loading}
+            prefersReducedMotion={Boolean(prefersReducedMotion)}
+          />
+        )}
+
+        {toolSlug === 'quick-practice-cards' && (
+          <QuickPracticeSprintStudio data={data} loading={loading} />
+        )}
+
+        {toolSlug === 'sketch-pad' && (
+          <SketchPadStudio
+            userId={userId}
+            generatedId={generatedId}
+            initialSubject={selectedSubject}
+            onSubjectChange={(subj) => setSelectedSubject(subj)}
+            onPaperChange={(p) => setActiveSketchPaper(p)}
+            onSavedArtifact={(id) => setActiveArtifactId(id)}
+            onRegisterLaunch={(fn) => {
+              sketchLaunchHandlerRef.current = fn
+            }}
+            onBuildLiveHref={(extra) => buildLiveTutorHref(extra)}
+            onInsufficientTokens={(info) => setInsufficientTokensInfo(info)}
+          />
+        )}
+
+        {toolSlug === 'last-minute-revision' && (
+          <LastMinuteRevisionStudio
+            userId={userId}
+            classLevel={classLevel || 'Class 9'}
+            moduleId={activeChapter?.moduleId || null}
+            artifactId={activeArtifactId}
+            subject={selectedSubject}
+            data={data}
+            loading={loading}
+          />
+        )}
+      </main>
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 1. 3-HOUR MOCK TEST ARENA
+ * ============================================================================ */
+function MockTestArena({
+  classLevel,
+  data,
+  loading,
+  onSelectScope,
+}: {
+  userId: string
+  classLevel: string
+  data: any
+  loading: boolean
+  onSelectScope: (scope: string) => void
+}) {
+  const [secondsLeft, setSecondsLeft] = useState(180 * 60)
+  const [timerRunning, setTimerRunning] = useState(false)
+  const [mcqAnswers, setMcqAnswers] = useState<Record<string, number>>({})
+  const [selfScores, setSelfScores] = useState<Record<string, number>>({})
+  const [submitted, setSubmitted] = useState(false)
+
+  const sundayMocks = useMemo(
+    () => getCrashCourseDays(classLevel).filter((d) => d.type === 'mock'),
+    [classLevel]
+  )
+
+  useEffect(() => {
+    if (!timerRunning || submitted) return
+    const id = setInterval(() => {
+      setSecondsLeft((s) => {
+        if (s <= 1) {
+          setTimerRunning(false)
+          setSubmitted(true)
+          return 0
+        }
+        return s - 1
+      })
+    }, 1000)
+    return () => clearInterval(id)
+  }, [timerRunning, submitted])
+
+  const hrs = String(Math.floor(secondsLeft / 3600)).padStart(2, '0')
+  const mins = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, '0')
+  const secs = String(secondsLeft % 60).padStart(2, '0')
+
+  const sections: any[] = data?.sections || []
+  const totalSampledMarks = sections.reduce(
+    (sum, sec) => sum + (sec.questions || []).reduce((a: number, q: any) => a + (q.marks || 1), 0),
+    0
+  )
+  const earnedMarks = sections.reduce(
+    (sum, sec) =>
+      sum +
+      (sec.questions || []).reduce((a: number, q: any) => {
+        if (q.kind === 'mcq') {
+          return a + (mcqAnswers[q.id] === q.correctIndex ? q.marks || 1 : 0)
+        }
+        return a + (selfScores[q.id] || 0)
+      }, 0),
+    0
+  )
+
+  return (
+    <div className="space-y-6">
+      {/* Exam Control Header */}
+      <DashCard tone="primary" size="md" className="flex flex-wrap items-center justify-between gap-5">
+        <div className="space-y-1">
+          <h2 className="font-editorial text-2xl text-white">
+            {data?.examTitle || `CBSE ${classLevel} 3-Hour Mock Test`}
+          </h2>
+          <p className="text-sm text-white/80">
+            Scope: {data?.scope || 'Full Crash Course Syllabus'} · Standard 180-minute board clock
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="rounded-xl border border-white/25 bg-white/10 px-4 py-2 font-mono text-2xl font-semibold tabular-nums text-white">
+            {hrs}:{mins}:{secs}
+          </div>
+          <button
+            type="button"
+            onClick={() => setTimerRunning((r) => !r)}
+            disabled={submitted}
+            className="cursor-pointer rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-accent-primary hover:bg-accent-primary-soft disabled:opacity-60"
+          >
+            {timerRunning ? 'Pause clock' : 'Start 3-hr timer'}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setTimerRunning(false)
+              setSubmitted((v) => !v)
+            }}
+            className="cursor-pointer rounded-lg border border-white/35 px-4 py-2.5 text-sm font-medium text-white hover:bg-white/10"
+          >
+            {submitted ? 'Continue editing' : 'Submit & evaluate'}
+          </button>
+        </div>
+      </DashCard>
+
+      {/* Weekly Sunday Mock Selector */}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-medium text-ink-secondary">Select mock paper:</span>
+        <button
+          type="button"
+          onClick={() => onSelectScope('Full 45-Day Crash Course Syllabus')}
+          className="cursor-pointer rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-ink-primary hover:bg-canvas-soft"
+        >
+          Full syllabus (80m)
+        </button>
+        {sundayMocks.map((m, idx) => (
+          <button
+            key={m.dayNumber}
+            type="button"
+            onClick={() => onSelectScope(`Sunday Mock ${idx + 1}: ${m.mockScope}`)}
+            className="cursor-pointer rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-ink-secondary hover:bg-canvas-soft hover:text-ink-primary"
+          >
+            Week {idx + 1} ({m.date.slice(5)})
+          </button>
+        ))}
+      </div>
+
+      {submitted && (
+        <DashCard tone="soft" size="md" className="flex flex-wrap items-center justify-between gap-4 border-accent-sage/50">
+          <div>
+            <h3 className="font-editorial text-xl text-ink-primary">
+              Score: {earnedMarks} / {totalSampledMarks} marks on sampled sections
+            </h3>
+            <p className="text-sm text-ink-secondary">
+              Review the official CBSE step-marking breakdown below each question to award subjective step credits.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setSubmitted(false)
+              setMcqAnswers({})
+              setSelfScores({})
+              setSecondsLeft(180 * 60)
+            }}
+            className={btnGhost}
+          >
+            Reset exam
+          </button>
+        </DashCard>
+      )}
+
+      {loading ? (
+        <DashCard size="md" className="py-12 text-center text-sm text-ink-muted">
+          Preparing 3-hour board examination paper…
+        </DashCard>
+      ) : (
+        <div className="space-y-6">
+          {sections.map((sec) => (
+            <DashCard key={sec.sectionId} size="md" className="space-y-5">
+              <h3 className="border-b border-border-subtle pb-3 font-editorial text-xl text-ink-primary">
+                {sec.title}
+              </h3>
+              <div className="space-y-5">
+                {(sec.questions || []).map((q: any, qIdx: number) => (
+                  <div key={q.id} className="space-y-3 rounded-xl border border-border-subtle bg-canvas p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="text-sm font-semibold leading-relaxed text-ink-primary">
+                        Q{qIdx + 1}. {q.question}
+                      </p>
+                      <span className="shrink-0 rounded bg-surface px-2 py-0.5 text-xs font-medium tabular-nums text-ink-secondary border border-border-subtle">
+                        {q.marks} {q.marks === 1 ? 'mark' : 'marks'}
+                      </span>
+                    </div>
+
+                    {q.kind === 'mcq' && Array.isArray(q.options) ? (
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {q.options.map((opt: string, oIdx: number) => {
+                          const picked = mcqAnswers[q.id] === oIdx
+                          const isRight = q.correctIndex === oIdx
+                          let tone = 'border-border-subtle bg-surface text-ink-primary hover:bg-canvas-soft'
+                          if (submitted) {
+                            if (isRight) tone = 'border-accent-sage bg-accent-sage-soft text-ink-primary font-medium'
+                            else if (picked) tone = 'border-destructive/50 bg-destructive/5 text-ink-primary'
+                          } else if (picked) {
+                            tone = 'border-primary bg-primary text-white'
+                          }
+                          return (
+                            <button
+                              key={oIdx}
+                              type="button"
+                              disabled={submitted}
+                              onClick={() => setMcqAnswers((prev) => ({ ...prev, [q.id]: oIdx }))}
+                              className={`cursor-pointer rounded-lg border px-3.5 py-2.5 text-left text-sm transition-colors ${tone}`}
+                            >
+                              {String.fromCharCode(65 + oIdx)}. {opt}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
+                        <label htmlFor={`ans-${q.id}`} className="sr-only">
+                          Write your steps for Q{qIdx + 1}
+                        </label>
+                        <textarea
+                          id={`ans-${q.id}`}
+                          rows={3}
+                          placeholder="Write Given, Formula, Substitution, and Boxed Final Answer…"
+                          className="w-full rounded-lg border border-border-subtle bg-surface p-3 text-sm text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                        />
+                        {submitted && (
+                          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                            <span className="font-medium text-ink-secondary">Self-grade step marks:</span>
+                            {Array.from({ length: (q.marks || 2) + 1 }, (_, m) => (
+                              <button
+                                key={m}
+                                type="button"
+                                onClick={() => setSelfScores((prev) => ({ ...prev, [q.id]: m }))}
+                                className={`cursor-pointer rounded px-2.5 py-1 font-mono tabular-nums ${
+                                  (selfScores[q.id] ?? 0) === m
+                                    ? 'bg-accent-sage text-white'
+                                    : 'border border-border-subtle bg-surface text-ink-secondary'
+                                }`}
+                              >
+                                {m}/{q.marks}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {submitted && q.markingScheme && (
+                      <div className="rounded-lg border border-accent-sage/30 bg-accent-sage-soft/50 p-3 text-xs leading-relaxed text-ink-primary">
+                        <span className="font-semibold text-accent-sage">Marking scheme: </span>
+                        {q.markingScheme}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </DashCard>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 2. FULL CHAPTER FLOW CHARTS STUDIO (with Animated Playback + Teach Action)
+ * ============================================================================ */
+function ChapterFlowchartStudio({
+  userId,
+  moduleId,
+  artifactId,
+  subject,
+  data,
+  loading,
+}: {
+  userId: string
+  moduleId: string | null
+  artifactId?: string | null
+  subject?: string
+  data: any
+  loading: boolean
+}) {
+  const nodes: Array<{ id: string; label: string; detail?: string; role?: string; row?: number; col?: number }> =
+    data?.nodes || []
+  const edges: Array<{ from: string; to: string; label?: string }> = data?.edges || []
+  const [visibleCount, setVisibleCount] = useState(99)
+  const [playing, setPlaying] = useState(false)
+  const [mermaidSvg, setMermaidSvg] = useState<string>('')
+  const [mermaidError, setMermaidError] = useState<string | null>(null)
+
+  useEffect(() => {
+    setVisibleCount(nodes.length || 99)
+    setPlaying(false)
+  }, [nodes.length, data?.chapterTitle])
+
+  useEffect(() => {
+    if (!playing) return
+    const timer = setInterval(() => {
+      setVisibleCount((c) => {
+        if (c >= nodes.length) {
+          setPlaying(false)
+          return nodes.length
+        }
+        return c + 1
+      })
+    }, 800)
+    return () => clearInterval(timer)
+  }, [playing, nodes.length])
+
+  const mermaidSource = useMemo(() => {
+    const rawSyntax = String(data?.chalkboardSyntax || '').trim()
+    if (nodes.length > 0 && (playing || visibleCount < nodes.length || !isMermaidSyntax(rawSyntax))) {
+      return nodesEdgesToMermaid(nodes, edges, visibleCount)
+    }
+    if (rawSyntax) return rawSyntax
+    if (nodes.length > 0) return nodesEdgesToMermaid(nodes, edges)
+    return ''
+  }, [data?.chalkboardSyntax, nodes, edges, playing, visibleCount])
+
+  useEffect(() => {
+    let active = true
+    if (!mermaidSource) {
+      setMermaidSvg('')
+      return
+    }
+    setMermaidError(null)
+    renderMermaidToSvg(mermaidSource)
+      .then((res) => {
+        if (active) setMermaidSvg(res.svg)
+      })
+      .catch((err) => {
+        if (active) setMermaidError(err?.message || 'Unable to render Mermaid flowchart')
+      })
+    return () => {
+      active = false
+    }
+  }, [mermaidSource])
+
+  const fcQuery = new URLSearchParams({ tool: 'chapter-flowcharts' })
+  if (artifactId) fcQuery.set('artifactId', artifactId)
+  if (data?.chapterTitle) fcQuery.set('topic', data.chapterTitle)
+  if (subject) fcQuery.set('subject', subject)
+  const teachHref = moduleId
+    ? `/dashboard/${userId}/class/${moduleId}?${fcQuery.toString()}`
+    : `/dashboard/${userId}/class?${fcQuery.toString()}`
+
+  if (loading) {
+    return (
+      <DashCard size="md" className="py-16 text-center text-sm text-ink-muted">
+        Mapping whole-chapter concept architecture…
+      </DashCard>
+    )
+  }
+
+  return (
+    <div className="space-y-5">
+      <DashCard size="md" className="flex flex-wrap items-center justify-between gap-4">
+        <div className="max-w-2xl space-y-1">
+          <h2 className="font-editorial text-2xl text-ink-primary">
+            {data?.chapterTitle || 'Chapter Concept Map'}
+          </h2>
+          {data?.summary && <p className="text-sm text-ink-secondary">{data.summary}</p>}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          {nodes.length > 1 && (
+            <button
+              type="button"
+              onClick={() => {
+                setVisibleCount(1)
+                setPlaying(true)
+              }}
+              className={btnGhost}
+            >
+              <span aria-hidden="true" className="material-symbols-outlined text-lg">play_circle</span>
+              <span>Animate flow</span>
+            </button>
+          )}
+
+          <Link href={teachHref} className={btnPrimary}>
+            <span aria-hidden="true" className="material-symbols-outlined text-lg">co_present</span>
+            <span>Explain / Teach this Flowchart</span>
+          </Link>
+        </div>
+      </DashCard>
+
+      {/* Pure-SVG Mermaid.js Flowchart Canvas */}
+      <DashCard size="md" className="overflow-x-auto bg-white p-4 sm:p-6">
+        {mermaidSvg ? (
+          <div
+            role="img"
+            aria-label={`Mermaid concept flowchart for ${data?.chapterTitle || 'selected chapter'}`}
+            className="mx-auto flex min-w-fit justify-center [&>svg]:h-auto [&>svg]:max-w-full"
+            dangerouslySetInnerHTML={{ __html: mermaidSvg }}
+          />
+        ) : mermaidError ? (
+          <p className="py-8 text-center text-sm text-ink-secondary">{mermaidError}</p>
+        ) : (
+          <p className="py-12 text-center text-sm text-ink-muted">Rendering Mermaid diagram…</p>
+        )}
+      </DashCard>
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 3. QUESTION GENERATOR STUDIO
+ * ============================================================================ */
+function QuestionGeneratorStudio({
+  userId,
+  moduleId,
+  artifactId,
+  subject,
+  data,
+  loading,
+}: {
+  userId: string
+  moduleId: string | null
+  artifactId?: string | null
+  subject?: string
+  data: any
+  loading: boolean
+}) {
+  const [openIds, setOpenIds] = useState<Record<string, boolean>>({})
+  const questions: any[] = data?.questions || []
+
+  if (loading) {
+    return (
+      <DashCard size="md" className="py-14 text-center text-sm text-ink-muted">
+        Generating chapter questions &amp; step-by-step solutions…
+      </DashCard>
+    )
+  }
+
+  return (
+    <div className="space-y-4">
+      {questions.map((q, idx) => {
+        const isOpen = Boolean(openIds[q.id || idx])
+        return (
+          <DashCard key={q.id || idx} size="md" className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="rounded bg-primary/10 px-2.5 py-1 font-medium text-primary">
+                {q.type || 'Board Pattern'}
+              </span>
+              <span className="rounded border border-border-subtle bg-canvas px-2.5 py-1 font-mono font-medium tabular-nums text-ink-primary">
+                {q.marks || 3} marks
+              </span>
+            </div>
+
+            <p className="text-base font-semibold leading-relaxed text-ink-primary">
+              Q{idx + 1}. {q.question}
+            </p>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-3">
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => setOpenIds((prev) => ({ ...prev, [q.id || idx]: !isOpen }))}
+                className={btnGhost}
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">
+                  {isOpen ? 'visibility_off' : 'visibility'}
+                </span>
+                <span>{isOpen ? 'Hide topper solution' : 'Show step-by-step solution'}</span>
+              </button>
+
+              <Link
+                href={(() => {
+                  const qParams = new URLSearchParams({ tool: 'question-generator' })
+                  if (artifactId) qParams.set('artifactId', artifactId)
+                  if (data?.chapterTitle) qParams.set('topic', data.chapterTitle)
+                  if (subject) qParams.set('subject', subject)
+                  if (q.question) qParams.set('pyqQuestion', q.question)
+                  return moduleId
+                    ? `/dashboard/${userId}/class/${moduleId}?${qParams.toString()}`
+                    : `/dashboard/${userId}/class?${qParams.toString()}`
+                })()}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:underline"
+              >
+                <span>Solve on chalkboard</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_forward</span>
+              </Link>
+            </div>
+
+            {isOpen && (
+              <div className="space-y-2.5 rounded-xl border border-border-subtle bg-canvas p-4 text-sm">
+                {q.given && (
+                  <p>
+                    <span className="font-semibold text-ink-primary">Given: </span>
+                    <span className="text-ink-secondary">{q.given}</span>
+                  </p>
+                )}
+                {q.formula && (
+                  <p>
+                    <span className="font-semibold text-ink-primary">Formula / Theorem: </span>
+                    <span className="font-medium text-primary">{q.formula}</span>
+                  </p>
+                )}
+                {Array.isArray(q.steps) && q.steps.length > 0 && (
+                  <ol className="list-decimal space-y-1 pl-5 text-ink-secondary">
+                    {q.steps.map((st: string, sIdx: number) => (
+                      <li key={sIdx}>{st}</li>
+                    ))}
+                  </ol>
+                )}
+                {q.finalAnswer && (
+                  <div className="mt-2 inline-block rounded-lg border-2 border-accent-sage bg-accent-sage-soft px-3.5 py-2 font-semibold text-ink-primary">
+                    Final Answer: {q.finalAnswer}
+                  </div>
+                )}
+              </div>
+            )}
+          </DashCard>
+        )
+      })}
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 4. 5-STAGE PRACTICE PAPER GENERATOR STUDIO
+ * ============================================================================ */
+const PAPER_STAGES = [
+  '1. Give chapter',
+  '2. Categorize topics',
+  '3. Analyze sample papers',
+  '4. Find pattern',
+  '5. Design full paper',
+]
+
+function PracticePaperPipelineStudio({
+  data,
+  loading,
+  pipelineStage,
+}: {
+  data: any
+  loading: boolean
+  pipelineStage: number
+}) {
+  const [showKey, setShowKey] = useState(false)
+
+  return (
+    <div className="space-y-6">
+      {/* 5-Stage Pipeline Progress Bar */}
+      <DashCard size="sm" className="space-y-3">
+        <div className="flex items-center justify-between text-xs text-ink-secondary">
+          <span className="font-medium text-ink-primary">5-stage paper synthesis pipeline</span>
+          <span className="tabular-nums">{loading ? `Running stage ${pipelineStage} of 5…` : 'All 5 stages complete'}</span>
+        </div>
+        <ol className="grid grid-cols-1 gap-2 sm:grid-cols-5">
+          {PAPER_STAGES.map((label, idx) => {
+            const stepNum = idx + 1
+            const done = !loading || pipelineStage > stepNum
+            const active = loading && pipelineStage === stepNum
+            return (
+              <li
+                key={label}
+                className={`rounded-lg border px-3 py-2 text-xs font-medium ${
+                  done
+                    ? 'border-accent-sage/50 bg-accent-sage-soft text-ink-primary'
+                    : active
+                    ? 'border-primary bg-primary text-white'
+                    : 'border-border-subtle bg-canvas text-ink-muted'
+                }`}
+              >
+                {label}
+              </li>
+            )
+          })}
+        </ol>
+      </DashCard>
+
+      {loading ? (
+        <DashCard size="md" className="py-14 text-center text-sm text-ink-muted">
+          Analyzing sample papers, building blueprint, and typesetting full chapter paper…
+        </DashCard>
+      ) : (
+        data && (
+          <>
+            {/* Stages 2–4 Diagnostic Cards + Blueprint Table */}
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+              <DashCard size="md" className="space-y-3 lg:col-span-5">
+                <h3 className="font-editorial text-lg text-ink-primary">
+                  Categorized topics &amp; sample analysis
+                </h3>
+                <div className="space-y-2 text-xs text-ink-secondary">
+                  <p>
+                    <strong className="text-ink-primary">Core concepts: </strong>
+                    {(data.stages?.categorizedTopics?.coreConcepts || []).join(', ')}
+                  </p>
+                  <p>
+                    <strong className="text-ink-primary">Theorems &amp; laws: </strong>
+                    {(data.stages?.categorizedTopics?.theoremsAndLaws || []).join(', ')}
+                  </p>
+                  <p>
+                    <strong className="text-ink-primary">Competency weightage: </strong>
+                    {data.stages?.samplePaperAnalysis?.competencySharePercent || 50}% NEP 2020 competency items
+                  </p>
+                </div>
+              </DashCard>
+
+              <DashCard size="md" className="overflow-x-auto lg:col-span-7">
+                <table className="w-full text-left text-xs">
+                  <caption className="mb-2 text-left font-editorial text-lg text-ink-primary">
+                    Paper pattern blueprint ({data.totalMarks || 40} marks · {data.durationMinutes || 90} min)
+                  </caption>
+                  <thead>
+                    <tr className="border-b border-border-subtle text-ink-muted">
+                      <th scope="col" className="py-2 pr-3 font-medium">Section</th>
+                      <th scope="col" className="py-2 pr-3 font-medium">Question format</th>
+                      <th scope="col" className="py-2 pr-3 font-medium tabular-nums">Questions</th>
+                      <th scope="col" className="py-2 font-medium tabular-nums">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border-subtle/60">
+                    {(data.stages?.patternBlueprint || []).map((row: any, i: number) => (
+                      <tr key={i}>
+                        <td className="py-2 pr-3 font-medium text-ink-primary">{row.section}</td>
+                        <td className="py-2 pr-3 text-ink-secondary">{row.itemType}</td>
+                        <td className="py-2 pr-3 tabular-nums text-ink-secondary">
+                          {row.count} × {row.marksEach}m
+                        </td>
+                        <td className="py-2 font-semibold tabular-nums text-ink-primary">{row.totalMarks}m</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </DashCard>
+            </div>
+
+            {/* Stage 5: Full Printable Question Paper */}
+            <DashCard size="lg" className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-4">
+                <div>
+                  <h2 className="font-editorial text-2xl text-ink-primary">
+                    {data.subject}: {data.chapterTitle} — Practice Paper
+                  </h2>
+                  <p className="text-sm text-ink-secondary tabular-nums">
+                    Maximum Marks: {data.totalMarks || 40} · Time Allowed: {data.durationMinutes || 90} Minutes
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button type="button" onClick={() => setShowKey((v) => !v)} className={btnGhost}>
+                    <span>{showKey ? 'Hide marking key' : 'Show marking key'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => typeof window !== 'undefined' && window.print()}
+                    className={btnPrimary}
+                  >
+                    <span aria-hidden="true" className="material-symbols-outlined text-lg">print</span>
+                    <span>Print / Save PDF</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-6">
+                {(data.sections || []).map((sec: any, sIdx: number) => (
+                  <div key={sIdx} className="space-y-3">
+                    <h3 className="text-base font-semibold text-primary">{sec.name}</h3>
+                    <ol className="space-y-3">
+                      {(sec.questions || []).map((q: any, qIdx: number) => (
+                        <li
+                          key={qIdx}
+                          className="space-y-2 rounded-xl border border-border-subtle bg-canvas p-4 text-sm"
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <p className="font-medium leading-relaxed text-ink-primary">
+                              Q{q.qNo || qIdx + 1}. {q.prompt}
+                            </p>
+                            <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-ink-secondary">
+                              [{q.marks}m]
+                            </span>
+                          </div>
+                          {showKey && q.markingScheme && (
+                            <p className="rounded-lg bg-accent-sage-soft p-2.5 text-xs text-ink-primary">
+                              <strong className="text-accent-sage">Marking scheme: </strong>
+                              {q.markingScheme}
+                            </p>
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+              </div>
+            </DashCard>
+          </>
+        )
+      )}
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 5. 3D INTERACTIVE MODELS STUDIO
+ * ============================================================================ */
+const SOLID_PRESETS: Array<{
+  label: string
+  sceneType: VisualizationSceneType
+  params: Record<string, any>
+  formulaSummary: string
+}> = [
+  {
+    label: 'Cylinder (Mensuration)',
+    sceneType: 'geometry_3d',
+    params: { shape: 'cylinder', dimension1: 3, dimension2: 4, wireframe: false },
+    formulaSummary: 'CSA = 2πrh · TSA = 2πr(r + h) · Volume = πr²h',
+  },
+  {
+    label: 'Right Circular Cone',
+    sceneType: 'geometry_3d',
+    params: { shape: 'cone', dimension1: 3, dimension2: 4, wireframe: false },
+    formulaSummary: 'Slant height l = √(r² + h²) · CSA = πrl · Volume = ⅓πr²h',
+  },
+  {
+    label: 'Sphere',
+    sceneType: 'geometry_3d',
+    params: { shape: 'sphere', dimension1: 3.5, dimension2: 3.5, wireframe: false },
+    formulaSummary: 'Surface Area = 4πr² · Volume = (4/3)πr³',
+  },
+  {
+    label: 'Cube & Cuboid',
+    sceneType: 'geometry_3d',
+    params: { shape: 'cuboid', dimension1: 4, dimension2: 3, wireframe: false },
+    formulaSummary: 'TSA = 2(lb + bh + hl) · Volume = l × b × h',
+  },
+  {
+    label: 'Conic Cross-Section Slice',
+    sceneType: 'geometry_cross_section',
+    params: { shape: 'cone', slicePosition: 0.2, sliceAngle: 25 },
+    formulaSummary: 'Horizontal plane → Circle · Tilted plane → Ellipse / Parabola',
+  },
+  {
+    label: 'Cylinder Cutting Plane',
+    sceneType: 'geometry_cross_section',
+    params: { shape: 'cylinder', slicePosition: 0, sliceAngle: 35 },
+    formulaSummary: 'Parallel to base → Circle · Angled slice → Ellipse',
+  },
+]
+
+function Interactive3DModelsStudio({
+  userId: _userId,
+  generatedId,
+  initialPresetLabel,
+  onSelectPreset,
+}: {
+  userId: string
+  generatedId?: string | null
+  initialPresetLabel?: string | null
+  onSelectPreset?: (preset: (typeof SOLID_PRESETS)[number]) => void
+}) {
+  const [presetIdx, setPresetIdx] = useState(() => {
+    if (!initialPresetLabel) return 0
+    const idx = SOLID_PRESETS.findIndex(
+      (p) => p.label.toLowerCase() === initialPresetLabel.toLowerCase()
+    )
+    return idx >= 0 ? idx : 0
+  })
+  const active = SOLID_PRESETS[presetIdx]
+
+  useEffect(() => {
+    if (!initialPresetLabel) return
+    const idx = SOLID_PRESETS.findIndex(
+      (p) => p.label.toLowerCase() === initialPresetLabel.toLowerCase()
+    )
+    if (idx >= 0) setPresetIdx(idx)
+  }, [initialPresetLabel])
+
+  useEffect(() => {
+    if (!generatedId) {
+      onSelectPreset?.(SOLID_PRESETS[0])
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [generatedId])
+
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="space-y-3 lg:col-span-4">
+        <h2 className="font-editorial text-xl text-ink-primary">Select 3D geometric model</h2>
+        <div className="space-y-2">
+          {SOLID_PRESETS.map((preset, idx) => {
+            const selected = idx === presetIdx
+            return (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => {
+                  setPresetIdx(idx)
+                  onSelectPreset?.(preset)
+                }}
+                className={`w-full cursor-pointer rounded-xl border p-3.5 text-left transition-colors ${
+                  selected
+                    ? 'border-primary bg-primary text-white'
+                    : 'border-border-subtle bg-surface text-ink-primary hover:bg-canvas-soft'
+                }`}
+              >
+                <p className="text-sm font-semibold">{preset.label}</p>
+                <p className={`mt-1 text-xs ${selected ? 'text-white/80' : 'text-ink-secondary'}`}>
+                  {preset.formulaSummary}
+                </p>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      <div className="h-[560px] lg:col-span-8">
+        <VisualizationViewport
+          sceneType={active.sceneType}
+          initialParams={active.params}
+          title={active.label}
+        />
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 6. FLASH CARDS STUDIO (Spring 3D Flip + Active Recall Confidence)
+ * ============================================================================ */
+function FlashcardsDeckStudio({
+  data,
+  loading,
+  prefersReducedMotion,
+}: {
+  data: any
+  loading: boolean
+  prefersReducedMotion: boolean
+}) {
+  const cards: Array<{ front: string; back: string; tag?: string }> = data?.cards || []
+  const [index, setIndex] = useState(0)
+  const [flipped, setFlipped] = useState(false)
+  const [ratings, setRatings] = useState<Record<number, 'again' | 'good' | 'easy'>>({})
+
+  useEffect(() => {
+    setIndex(0)
+    setFlipped(false)
+    setRatings({})
+  }, [data?.chapterTitle, cards.length])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) {
+        return
+      }
+      if (e.key === ' ') {
+        e.preventDefault()
+        setFlipped((f) => !f)
+      } else if (e.key === 'ArrowRight' && cards.length > 0) {
+        setFlipped(false)
+        setIndex((i) => (i + 1) % cards.length)
+      } else if (e.key === 'ArrowLeft' && cards.length > 0) {
+        setFlipped(false)
+        setIndex((i) => (i - 1 + cards.length) % cards.length)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [cards.length])
+
+  if (loading) {
+    return (
+      <DashCard size="md" className="py-16 text-center text-sm text-ink-muted">
+        Building active-recall flashcard deck from chapter concepts &amp; notes…
+      </DashCard>
+    )
+  }
+
+  const current = cards[index]
+  if (!current) return null
+
+  const masteredCount = Object.values(ratings).filter((r) => r === 'good' || r === 'easy').length
+
+  const rateAndAdvance = (rating: 'again' | 'good' | 'easy') => {
+    setRatings((prev) => ({ ...prev, [index]: rating }))
+    setFlipped(false)
+    setIndex((i) => (i + 1) % cards.length)
+  }
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-6">
+      <div className="flex items-center justify-between text-xs text-ink-secondary">
+        <span className="font-medium tabular-nums">
+          Card {index + 1} of {cards.length}
+        </span>
+        <span className="tabular-nums text-accent-sage font-medium">
+          Mastered: {masteredCount} / {cards.length}
+        </span>
+      </div>
+
+      {/* Interactive 3D Flip Card */}
+      <div style={{ perspective: 1200 }}>
+        <motion.button
+          type="button"
+          onClick={() => setFlipped((f) => !f)}
+          animate={{ rotateY: prefersReducedMotion ? 0 : flipped ? 180 : 0 }}
+          transition={{ type: 'spring', bounce: 0, duration: 0.38 }}
+          style={{ transformStyle: 'preserve-3d' }}
+          className="relative min-h-[290px] w-full cursor-pointer rounded-2xl border border-border-subtle bg-surface p-8 text-left shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+          aria-label={flipped ? 'Answer side. Click or press Space to flip to question.' : 'Question side. Click or press Space to reveal answer.'}
+        >
+          {/* Front */}
+          <div
+            style={{ backfaceVisibility: prefersReducedMotion ? 'visible' : 'hidden' }}
+            className={`${prefersReducedMotion && flipped ? 'hidden' : 'flex'} h-full min-h-[220px] flex-col justify-between`}
+          >
+            <div className="flex items-center justify-between text-xs text-ink-muted">
+              <span className="rounded bg-primary/10 px-2.5 py-0.5 font-medium text-primary">
+                {current.tag || 'Prompt'}
+              </span>
+              <span>Click or press Space to flip</span>
+            </div>
+            <p className="my-6 font-editorial text-2xl leading-snug text-ink-primary">
+              {current.front}
+            </p>
+            <span className="text-xs font-medium text-secondary">Reveal answer</span>
+          </div>
+
+          {/* Back */}
+          <div
+            style={{
+              backfaceVisibility: prefersReducedMotion ? 'visible' : 'hidden',
+              transform: prefersReducedMotion ? 'none' : 'rotateY(180deg)',
+            }}
+            className={`${
+              prefersReducedMotion ? (flipped ? 'flex' : 'hidden') : 'absolute inset-0 flex p-8'
+            } flex-col justify-between rounded-2xl bg-accent-sage-soft/60`}
+          >
+            <div className="flex items-center justify-between text-xs text-accent-sage">
+              <span className="font-semibold">Answer &amp; explanation</span>
+              <span>Click to flip back</span>
+            </div>
+            <p className="my-6 text-lg font-medium leading-relaxed text-ink-primary">
+              {current.back}
+            </p>
+            <span className="text-xs text-ink-secondary">Rate your recall below</span>
+          </div>
+        </motion.button>
+      </div>
+
+      {/* Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setFlipped(false)
+              setIndex((i) => (i - 1 + cards.length) % cards.length)
+            }}
+            className={btnGhost}
+          >
+            Previous
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setFlipped(false)
+              setIndex((i) => (i + 1) % cards.length)
+            }}
+            className={btnGhost}
+          >
+            Next
+          </button>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => rateAndAdvance('again')}
+            className="cursor-pointer rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-xs font-medium text-ink-secondary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+          >
+            Needs review
+          </button>
+          <button
+            type="button"
+            onClick={() => rateAndAdvance('good')}
+            className="cursor-pointer rounded-lg bg-secondary px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+          >
+            Got it
+          </button>
+          <button
+            type="button"
+            onClick={() => rateAndAdvance('easy')}
+            className="cursor-pointer rounded-lg bg-accent-sage px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+          >
+            Mastered
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 7. QUICK LAST MINUTE QUESTION PRACTICE CARDS
+ * ============================================================================ */
+function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: boolean }) {
+  const cards: Array<{
+    id: string
+    question: string
+    answer: string
+    timeLimitSec: number
+    markingKey: string[]
+  }> = data?.cards || []
+  const [idx, setIdx] = useState(0)
+  const [revealed, setRevealed] = useState(false)
+  const [timeLeft, setTimeLeft] = useState(45)
+  const [streak, setStreak] = useState(0)
+
+  const current = cards[idx]
+
+  useEffect(() => {
+    setIdx(0)
+    setRevealed(false)
+    setTimeLeft(cards[0]?.timeLimitSec || 45)
+  }, [data?.chapterTitle, cards])
+
+  useEffect(() => {
+    if (!current || revealed) return
+    const id = setInterval(() => {
+      setTimeLeft((t) => {
+        if (t <= 1) {
+          setRevealed(true)
+          return 0
+        }
+        return t - 1
+      })
+    }, 1000)
+    return () => clearInterval(id)
+  }, [current, revealed])
+
+  if (loading) {
+    return (
+      <DashCard size="md" className="py-16 text-center text-sm text-ink-muted">
+        Loading 45-second exam-eve sprint cards…
+      </DashCard>
+    )
+  }
+
+  if (!current) return null
+
+  const goNext = (gotIt: boolean) => {
+    setStreak((s) => (gotIt ? s + 1 : 0))
+    const next = (idx + 1) % cards.length
+    setIdx(next)
+    setRevealed(false)
+    setTimeLeft(cards[next]?.timeLimitSec || 45)
+  }
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-5">
+      <DashCard size="lg" className="space-y-6">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-xs font-medium tabular-nums text-ink-secondary">
+            Sprint card {idx + 1} of {cards.length} · Streak: {streak}
+          </span>
+          <span
+            className={`rounded-lg px-3 py-1 font-mono text-sm font-semibold tabular-nums ${
+              timeLeft <= 10 ? 'bg-destructive/10 text-destructive' : 'bg-primary/10 text-primary'
+            }`}
+          >
+            00:{String(timeLeft).padStart(2, '0')}
+          </span>
+        </div>
+
+        <p className="font-editorial text-2xl leading-snug text-ink-primary">{current.question}</p>
+
+        {!revealed ? (
+          <button type="button" onClick={() => setRevealed(true)} className={btnPrimary}>
+            <span>Check answer &amp; marking key</span>
+          </button>
+        ) : (
+          <div className="space-y-4 rounded-xl border border-accent-sage/40 bg-accent-sage-soft/50 p-5">
+            <div>
+              <span className="text-xs font-semibold text-accent-sage">Answer</span>
+              <p className="mt-0.5 text-lg font-semibold text-ink-primary">{current.answer}</p>
+            </div>
+            {Array.isArray(current.markingKey) && current.markingKey.length > 0 && (
+              <ul className="list-disc space-y-1 pl-5 text-xs text-ink-secondary">
+                {current.markingKey.map((step, i) => (
+                  <li key={i}>{step}</li>
+                ))}
+              </ul>
+            )}
+            <div className="flex flex-wrap gap-2 pt-2">
+              <button type="button" onClick={() => goNext(true)} className={btnPrimary}>
+                Solved in time — Next card
+              </button>
+              <button type="button" onClick={() => goNext(false)} className={btnGhost}>
+                Missed — Next card
+              </button>
+            </div>
+          </div>
+        )}
+      </DashCard>
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 8. SKETCH PAD STUDIO (1:1 Pointer Capture Rough-Work & Geometry Canvas)
+ * ============================================================================ */
+function SketchPadStudio({
+  userId,
+  generatedId,
+  initialSubject = 'Maths',
+  onSubjectChange,
+  onPaperChange,
+  onSavedArtifact,
+  onRegisterLaunch,
+  onBuildLiveHref,
+  onInsufficientTokens,
+}: {
+  userId: string
+  generatedId?: string | null
+  initialSubject?: string
+  onSubjectChange?: (subject: string) => void
+  onPaperChange?: (paper: PaperTheme) => void
+  onSavedArtifact?: (id: string) => void
+  onRegisterLaunch?: (fn: () => Promise<void>) => void
+  onBuildLiveHref?: (extra: { artifactId: string; topic?: string | null; preset?: string | null }) => string
+  onInsufficientTokens?: (info: { requiredTokens: number; tokenBalance: number; message: string }) => void
+}) {
+  const router = useRouter()
+  const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const [tool, setTool] = useState<SketchTool>('pen')
+  const [paper, setPaper] = useState<PaperTheme>('grid')
+  const [color, setColor] = useState('#1F3852')
+  const [strokeWidth, setStrokeWidth] = useState(3)
+  const [strokes, setStrokes] = useState<StrokeItem[]>([])
+  const [redoStack, setRedoStack] = useState<StrokeItem[]>([])
+  const [problemText, setProblemText] = useState('')
+  const [sketchSubject, setSketchSubject] = useState(initialSubject || 'Maths')
+  const [analysis, setAnalysis] = useState<SketchPadAnalysis | null>(null)
+  const [analyzedStrokeCount, setAnalyzedStrokeCount] = useState<number>(0)
+  const [launchingLive, setLaunchingLive] = useState(false)
+  const [launchError, setLaunchError] = useState<string | null>(null)
+  const activeStrokeRef = useRef<StrokeItem | null>(null)
+  const draftIdRef = useRef<string>(generatedId || createToolArtifactId('sket'))
+  const [savedNotice, setSavedNotice] = useState<string | null>(null)
+
+  useEffect(() => {
+    const targetId = generatedId || draftIdRef.current
+    if (!targetId) return
+    const existing = getPersistedToolArtifact<SketchPadArtifactPayload>(
+      userId,
+      'sketch-pad',
+      targetId
+    )
+    if (existing?.payload) {
+      setStrokes(existing.payload.strokes || [])
+      if (existing.payload.paper) setPaper(existing.payload.paper)
+      if (typeof existing.payload.problemText === 'string') setProblemText(existing.payload.problemText)
+      if (existing.payload.analysis) setAnalysis(existing.payload.analysis)
+      if (typeof existing.payload.analyzedStrokeCount === 'number') {
+        setAnalyzedStrokeCount(existing.payload.analyzedStrokeCount)
+      }
+      if (existing.subject) setSketchSubject(existing.subject)
+    }
+  }, [userId, generatedId])
+
+  const redraw = useCallback(
+    (items: StrokeItem[], inFlight?: StrokeItem | null) => {
+      const canvas = canvasRef.current
+      if (!canvas) return
+      const ctx = canvas.getContext('2d')
+      if (!ctx) return
+      drawSketchStrokesOnCanvas(ctx, canvas.width, canvas.height, items, paper, inFlight)
+    },
+    [paper]
+  )
+
+  useEffect(() => {
+    redraw(strokes, null)
+  }, [strokes, redraw])
+
+  const persistSnapshot = useCallback(
+    (
+      nextStrokes: StrokeItem[],
+      nextPaper: PaperTheme = paper,
+      nextProblemText: string = problemText,
+      nextAnalysis: SketchPadAnalysis | null = analysis,
+      nextAnalyzedCount: number = analyzedStrokeCount,
+      explicitTitle?: string
+    ) => {
+      const id = generatedId || draftIdRef.current
+      const imageDataUrl =
+        nextStrokes.length > 0
+          ? renderSketchToDataUrl(nextStrokes, nextPaper, canvasRef.current)
+          : null
+
+      const titleText =
+        explicitTitle ||
+        nextAnalysis?.detectedTopic ||
+        (nextProblemText.trim() ? nextProblemText.trim().slice(0, 46) : `Sketch board (${nextPaper})`)
+
+      savePersistedToolArtifact<SketchPadArtifactPayload>(userId, {
+        id,
+        toolSlug: 'sketch-pad',
+        title: titleText,
+        chapterTitle: nextAnalysis?.detectedTopic || nextProblemText.trim() || 'Visual Sketch & Geometry Canvas',
+        subject: sketchSubject,
+        createdAt: new Date().toISOString(),
+        payload: {
+          strokes: nextStrokes,
+          paper: nextPaper,
+          problemText: nextProblemText,
+          imageDataUrl,
+          analysis: nextAnalysis,
+          analyzedStrokeCount: nextAnalyzedCount,
+        },
+      })
+      onSavedArtifact?.(id)
+      return { id, imageDataUrl }
+    },
+    [
+      paper,
+      problemText,
+      analysis,
+      analyzedStrokeCount,
+      generatedId,
+      userId,
+      sketchSubject,
+      onSavedArtifact,
+    ]
+  )
+
+  const getCoords = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current!
+    const rect = canvas.getBoundingClientRect()
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+      y: ((e.clientY - rect.top) / rect.height) * canvas.height,
+    }
+  }
+
+  const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId)
+    const pt = getCoords(e)
+    const effectiveColor = paper === 'chalkboard' && color === '#1F3852' ? '#FFFFFF' : color
+    activeStrokeRef.current = {
+      tool,
+      color: effectiveColor,
+      width: strokeWidth,
+      points: [pt],
+    }
+    redraw(strokes, activeStrokeRef.current)
+  }
+
+  const onPointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!activeStrokeRef.current) return
+    const pt = getCoords(e)
+    activeStrokeRef.current.points.push(pt)
+    redraw(strokes, activeStrokeRef.current)
+  }
+
+  const onPointerUp = () => {
+    if (!activeStrokeRef.current) return
+    const finished = activeStrokeRef.current
+    activeStrokeRef.current = null
+    const nextStrokes = [...strokes, finished]
+    setStrokes(nextStrokes)
+    setRedoStack([])
+    persistSnapshot(nextStrokes)
+  }
+
+  const handleSaveBoard = () => {
+    persistSnapshot(
+      strokes,
+      paper,
+      problemText,
+      analysis,
+      analyzedStrokeCount,
+      `Sketch board (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`
+    )
+    setSavedNotice('Saved to your sketch boards')
+    setTimeout(() => setSavedNotice(null), 2500)
+  }
+
+  const handleTeachInLiveClass = useCallback(async () => {
+    setLaunchError(null)
+    if (strokes.length === 0 && !problemText.trim()) {
+      setLaunchError('Draw a diagram or write/type a question on the Sketch Pad first.')
+      return
+    }
+    setLaunchingLive(true)
+    try {
+      const { id, imageDataUrl } = persistSnapshot(strokes, paper, problemText)
+      let resolvedAnalysis = analysis
+      let resolvedAnalyzedCount = analyzedStrokeCount
+
+      if (
+        imageDataUrl &&
+        strokes.length > 0 &&
+        (!resolvedAnalysis || resolvedAnalyzedCount !== strokes.length)
+      ) {
+        const res = await fetch('/api/tools/sketch-analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            imageDataUrl,
+            problemText,
+            subject: sketchSubject,
+            paper,
+            artifactId: id,
+            strokeCount: strokes.length,
+          }),
+        })
+        const json = await res.json().catch(() => ({}))
+        if (typeof json?.tokenBalance === 'number') {
+          dispatchTokenBalanceSync(json.tokenBalance)
+        }
+        if (res.status === 402 || json?.code === 'INSUFFICIENT_TOKENS') {
+          onInsufficientTokens?.({
+            requiredTokens: Number(json.requiredTokens || 1),
+            tokenBalance: Number(json.tokenBalance ?? 0),
+            message: json.error || 'Need at least 1 token to analyze and teach your sketch live.',
+          })
+          setLaunchError(json.error || 'Need at least 1 token to analyze your sketch.')
+          setLaunchingLive(false)
+          return
+        }
+        if (res.ok && json?.ok && json?.analysis) {
+          resolvedAnalysis = json.analysis
+          resolvedAnalyzedCount = strokes.length
+          setAnalysis(resolvedAnalysis)
+          setAnalyzedStrokeCount(resolvedAnalyzedCount)
+          persistSnapshot(strokes, paper, problemText, resolvedAnalysis, resolvedAnalyzedCount)
+        }
+      }
+
+      const topicLabel =
+        resolvedAnalysis?.detectedTopic ||
+        (problemText.trim() ? problemText.trim().slice(0, 64) : 'Visual Sketch & Geometry Canvas')
+
+      const href = onBuildLiveHref
+        ? onBuildLiveHref({ artifactId: id, topic: topicLabel, preset: paper })
+        : `/dashboard/${userId}/class?tool=sketch-pad&artifactId=${encodeURIComponent(id)}&topic=${encodeURIComponent(topicLabel)}&subject=${encodeURIComponent(sketchSubject)}&preset=${encodeURIComponent(paper)}`
+      router.push(href)
+    } catch (err: any) {
+      setLaunchError(err?.message || 'Unable to launch live explanation right now.')
+      setLaunchingLive(false)
+    }
+  }, [
+    strokes,
+    problemText,
+    paper,
+    analysis,
+    analyzedStrokeCount,
+    userId,
+    sketchSubject,
+    persistSnapshot,
+    onInsufficientTokens,
+    onBuildLiveHref,
+    router,
+  ])
+
+  useEffect(() => {
+    onRegisterLaunch?.(handleTeachInLiveClass)
+  }, [onRegisterLaunch, handleTeachInLiveClass])
+
+  const handleExportPng = () => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const a = document.createElement('a')
+    a.href = canvas.toDataURL('image/png')
+    a.download = 'anaxly-sketch-pad.png'
+    a.click()
+  }
+
+  const swatches = [
+    { hex: '#1F3852', name: 'Prussian indigo' },
+    { hex: '#255D88', name: 'Academic cobalt' },
+    { hex: '#2E6347', name: 'Botanical sage' },
+    { hex: '#B91C1C', name: 'Crimson ink' },
+    { hex: '#FFFFFF', name: 'Chalk white' },
+  ]
+
+  return (
+    <div className="space-y-4">
+      <DashCard size="sm" className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Drawing tools">
+            {(
+              [
+                { id: 'pen', label: 'Pen', icon: 'edit' },
+                { id: 'highlighter', label: 'Highlight', icon: 'ink_highlighter' },
+                { id: 'line', label: 'Line', icon: 'horizontal_rule' },
+                { id: 'rect', label: 'Rectangle', icon: 'crop_square' },
+                { id: 'circle', label: 'Circle', icon: 'radio_button_unchecked' },
+                { id: 'eraser', label: 'Eraser', icon: 'ink_eraser' },
+              ] as const
+            ).map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                aria-pressed={tool === t.id}
+                onClick={() => setTool(t.id)}
+                className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+                  tool === t.id
+                    ? 'border-primary bg-primary text-white'
+                    : 'border-border-subtle bg-canvas text-ink-secondary hover:text-ink-primary'
+                }`}
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-base">{t.icon}</span>
+                <span>{t.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {swatches.map((sw) => (
+              <button
+                key={sw.hex}
+                type="button"
+                aria-label={sw.name}
+                onClick={() => setColor(sw.hex)}
+                className={`h-7 w-7 cursor-pointer rounded-full border-2 ${
+                  color === sw.hex ? 'border-primary ring-2 ring-accent-warm' : 'border-border-strong'
+                }`}
+                style={{ backgroundColor: sw.hex }}
+              />
+            ))}
+
+            <label htmlFor="sketch-subject-select" className="sr-only">
+              Subject
+            </label>
+            <select
+              id="sketch-subject-select"
+              value={sketchSubject}
+              onChange={(e) => {
+                setSketchSubject(e.target.value)
+                onSubjectChange?.(e.target.value)
+              }}
+              className="h-9 cursor-pointer rounded-lg border border-border-subtle bg-canvas px-2.5 text-xs text-ink-primary"
+            >
+              <option value="Maths">Mathematics</option>
+              <option value="Science">Science</option>
+            </select>
+
+            <label htmlFor="sketch-paper-select" className="sr-only">
+              Canvas background
+            </label>
+            <select
+              id="sketch-paper-select"
+              value={paper}
+              onChange={(e) => {
+                const nextPaper = e.target.value as PaperTheme
+                setPaper(nextPaper)
+                onPaperChange?.(nextPaper)
+              }}
+              className="h-9 cursor-pointer rounded-lg border border-border-subtle bg-canvas px-2.5 text-xs text-ink-primary"
+            >
+              <option value="grid">Dot grid</option>
+              <option value="axes">Cartesian axes</option>
+              <option value="chalkboard">Chalkboard felt</option>
+              <option value="plain">Plain vellum</option>
+            </select>
+
+            <label htmlFor="sketch-width-range" className="sr-only">
+              Stroke thickness
+            </label>
+            <input
+              id="sketch-width-range"
+              type="range"
+              min={1}
+              max={8}
+              value={strokeWidth}
+              onChange={(e) => setStrokeWidth(Number(e.target.value))}
+              className="w-20 accent-primary cursor-pointer"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              disabled={strokes.length === 0}
+              onClick={() => {
+                const last = strokes[strokes.length - 1]
+                if (!last) return
+                setStrokes((s) => s.slice(0, -1))
+                setRedoStack((r) => [...r, last])
+              }}
+              className={btnGhost}
+            >
+              Undo
+            </button>
+            <button
+              type="button"
+              disabled={redoStack.length === 0}
+              onClick={() => {
+                const next = redoStack[redoStack.length - 1]
+                if (!next) return
+                setRedoStack((r) => r.slice(0, -1))
+                setStrokes((s) => [...s, next])
+              }}
+              className={btnGhost}
+            >
+              Redo
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setStrokes([])
+                setAnalysis(null)
+                setAnalyzedStrokeCount(0)
+              }}
+              className={btnGhost}
+            >
+              Clear
+            </button>
+            <button type="button" onClick={handleExportPng} className={btnGhost}>
+              Export PNG
+            </button>
+            <button type="button" onClick={handleSaveBoard} className={btnGhost}>
+              Save board
+            </button>
+            <button
+              type="button"
+              disabled={launchingLive}
+              onClick={() => void handleTeachInLiveClass()}
+              className={btnPrimary}
+            >
+              <span aria-hidden="true" className="material-symbols-outlined text-lg">
+                {launchingLive ? 'progress_activity' : 'record_voice_over'}
+              </span>
+              <span>
+                {launchingLive
+                  ? 'Reading sketch…'
+                  : 'Teach this sketch live · 1 token/min'}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2 border-t border-border-subtle pt-3 sm:grid-cols-12 sm:items-center">
+          <div className="sm:col-span-9">
+            <label htmlFor="sketch-problem-input" className="sr-only">
+              Optional question or context for your sketch
+            </label>
+            <input
+              id="sketch-problem-input"
+              type="text"
+              value={problemText}
+              onChange={(e) => setProblemText(e.target.value)}
+              onBlur={() => persistSnapshot(strokes)}
+              placeholder="Optional: Type your question or note here — anything handwritten/drawn on the canvas is also read by AI Vision automatically."
+              className="h-10 w-full rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+            />
+          </div>
+          <p className="text-xs text-ink-muted sm:col-span-3 sm:text-right">
+            1 token AI sketch scan + 1 token/min live tutor
+          </p>
+        </div>
+      </DashCard>
+
+      {launchError && (
+        <p className="text-xs font-medium text-destructive" role="alert">
+          {launchError}
+        </p>
+      )}
+      {savedNotice && <p className="text-xs font-medium text-accent-sage">{savedNotice}</p>}
+      {analysis?.problemStatement && (
+        <div className="rounded-xl border border-accent-sage/30 bg-accent-sage-soft/40 px-4 py-2.5 text-xs text-ink-primary">
+          <span className="font-semibold text-accent-sage">Detected from sketch: </span>
+          <span>{analysis.problemStatement}</span>
+        </div>
+      )}
+
+      <div className="overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-soft">
+        <canvas
+          ref={canvasRef}
+          width={1400}
+          height={720}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          className="h-[540px] w-full cursor-crosshair touch-none block"
+          aria-label="Interactive rough-work and geometry sketch canvas"
+        />
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+ * 9. LAST MINUTE REVISION STUDIO (Option 3 — Notes + Book + RAG, Decoupled)
+ * ============================================================================ */
+function LastMinuteRevisionStudio({
+  userId,
+  moduleId,
+  artifactId,
+  subject,
+  data,
+  loading,
+}: {
+  userId: string
+  classLevel: string
+  moduleId: string | null
+  artifactId?: string | null
+  subject?: string
+  data: any
+  loading: boolean
+}) {
+  if (loading) {
+    return (
+      <DashCard size="md" className="py-16 text-center text-sm text-ink-muted">
+        Synthesizing rapid chapter sheet from your saved notes &amp; NCERT textbook excerpts…
+      </DashCard>
+    )
+  }
+
+  if (!data) return null
+
+  const revParams = new URLSearchParams({ tool: 'last-minute-revision' })
+  if (artifactId) revParams.set('artifactId', artifactId)
+  if (data.chapterTitle) revParams.set('topic', data.chapterTitle)
+  if (subject) revParams.set('subject', subject)
+  const voiceRevisionHref = moduleId
+    ? `/dashboard/${userId}/class/${moduleId}?${revParams.toString()}`
+    : `/dashboard/${userId}/class?${revParams.toString()}`
+
+  return (
+    <div className="space-y-6">
+      <DashCard tone="primary" size="md" className="flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <h2 className="font-editorial text-2xl text-white">
+            Rapid revision: {data.chapterTitle}
+          </h2>
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {(data.highYieldTags || []).map((t: string) => (
+              <span
+                key={t}
+                className="rounded-md bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <Link
+          href={voiceRevisionHref}
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-accent-primary transition-colors hover:bg-accent-primary-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-accent-primary"
+        >
+          <span aria-hidden="true" className="material-symbols-outlined text-lg">record_voice_over</span>
+          <span>5-min voice revision with tutor</span>
+        </Link>
+      </DashCard>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* Left: 60-Second Core Summary */}
+        <DashCard size="md" className="space-y-4 lg:col-span-7">
+          <SectionHeader
+            as="h3"
+            title="60-second chapter core"
+            description="High-yield points distilled from NCERT textbook pages and board exam keys."
+          />
+          <ul className="space-y-3 text-sm leading-relaxed text-ink-primary">
+            {(data.summary60s || []).map((bullet: string, i: number) => (
+              <li key={i} className="flex items-start gap-3 rounded-xl border border-border-subtle bg-canvas p-3.5">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold tabular-nums text-white">
+                  {i + 1}
+                </span>
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        </DashCard>
+
+        {/* Right: Must-Know Formulas & Board Traps */}
+        <div className="space-y-6 lg:col-span-5">
+          <DashCard size="md" className="space-y-3">
+            <h3 className="font-editorial text-xl text-ink-primary">Formulas &amp; theorems</h3>
+            <div className="space-y-2.5">
+              {(data.formulasAndRules || []).map((f: any, i: number) => (
+                <div key={i} className="rounded-xl border border-accent-sage/35 bg-accent-sage-soft/50 p-3 text-xs">
+                  <p className="font-semibold text-accent-sage">{f.title}</p>
+                  <p className="mt-1 font-medium leading-relaxed text-ink-primary">{f.expression}</p>
+                </div>
+              ))}
+            </div>
+          </DashCard>
+
+          <DashCard size="md" className="space-y-3">
+            <h3 className="font-editorial text-xl text-ink-primary">Board exam pitfalls to avoid</h3>
+            <ul className="list-disc space-y-2 pl-5 text-xs leading-relaxed text-ink-secondary">
+              {(data.commonTraps || []).map((trap: string, i: number) => (
+                <li key={i}>{trap}</li>
+              ))}
+            </ul>
+          </DashCard>
+        </div>
+      </div>
+
+      {/* Student Saved Notes + Textbook RAG References */}
+      {(data.fromYourNotes || (data.textbookReferences && data.textbookReferences.length > 0)) && (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {data.fromYourNotes && (
+            <DashCard size="md" className="space-y-2">
+              <h3 className="font-editorial text-lg text-ink-primary">From your chalkboard notes</h3>
+              <pre className="max-h-56 overflow-y-auto whitespace-pre-wrap rounded-xl bg-[#0E2016] p-4 font-mono text-xs leading-relaxed text-[#D8EADB]">
+                {data.fromYourNotes}
+              </pre>
+            </DashCard>
+          )}
+          {Array.isArray(data.textbookReferences) && data.textbookReferences.length > 0 && (
+            <DashCard size="md" className="space-y-2">
+              <h3 className="font-editorial text-lg text-ink-primary">Matched NCERT book sections</h3>
+              <ul className="space-y-2 text-xs text-ink-secondary">
+                {data.textbookReferences.map((ref: string, idx: number) => (
+                  <li key={idx} className="rounded-lg border border-border-subtle bg-canvas p-2.5">
+                    {ref}
+                  </li>
+                ))}
+              </ul>
+            </DashCard>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}

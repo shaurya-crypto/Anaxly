@@ -1,0 +1,611 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 5,
+      "chapter_title": "Continuity and Differentiability",
+      "session_count": 4,
+      "ncert_pdf_filename": "lemh105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "board_weightage_marks": 9,
+        "high_yield_tags": [
+          "Continuity (LHL = RHL = f(c)) & Finding Constants k, a, b",
+          "Differentiability (LHD = RHD), Theorem 3 & Sharp Corners",
+          "Chain Rule, Implicit & Inverse Trig Derivatives",
+          "Exponential (eˣ, aˣ) & Logarithmic (log x) Differentiation",
+          "Logarithmic Differentiation for [u(x)]ᵛ⁽ˣ⁾ & Sums u + v",
+          "Parametric Differentiation & Second-Order Differential Identities"
+        ],
+        "summary_60s": [
+          "Continuity at x = c: LHL = RHL = f(c) (finite!). Polynomials, sin x, cos x, |x|, eˣ, and log x (x > 0) are continuous everywhere on their domains; [x] jumps at every integer; rational functions are continuous wherever denominator ≠ 0.",
+          "Differentiability at x = c: LHD = lim(h→0⁻) [f(c+h)−f(c)]÷h equals RHD = lim(h→0⁺) [f(c+h)−f(c)]÷h. Every differentiable function is CONTINUOUS (Theorem 3), but the converse is FALSE (e.g., |x| at x = 0 is continuous yet LHD = −1 ≠ RHD = +1!).",
+          "Core Derivatives: d/dx(sin⁻¹x) = 1 ÷ √(1 − x²), d/dx(cos⁻¹x) = −1 ÷ √(1 − x²), d/dx(tan⁻¹x) = 1 ÷ (1 + x²), d/dx(eˣ) = eˣ, d/dx(aˣ) = aˣ log a, d/dx(log x) = 1 ÷ x.",
+          "Implicit & Inverse-Trig Strategy: Differentiate term-by-term remembering d/dx(f(y)) = f′(y)·(dy/dx); simplify inverse trig expressions FIRST via substitution (e.g., x = tan θ in sin⁻¹(2x ÷ (1 + x²)) = 2 tan⁻¹x) before differentiating!",
+          "Logarithmic Differentiation: For y = [u(x)]ᵛ⁽ˣ⁾ or bulky products/quotients, take log both sides. CRITICAL TRAP: For a SUM y = u + v (like xˢⁱⁿ ˣ + (sin x)ᶜᵒˢ ˣ), NEVER write log y = log u + log v — differentiate du/dx and dv/dx SEPARATELY!",
+          "Parametric & Second-Order Derivatives: dy/dx = (dy/dt) ÷ (dx/dt), and d²y/dx² = [d/dt(dy/dx)] ÷ (dx/dt) (NEVER forget dividing by dx/dt the second time!). For y₂ identities, clear square roots/denominators after finding y₁ before differentiating again."
+        ],
+        "flashcards": [
+          {
+            "front": "Is every continuous function differentiable? Give the standard counterexample and proof.",
+            "back": "NO! f(x) = |x| is continuous at x = 0 (LHL = RHL = f(0) = 0), yet LHD = −1 and RHD = +1 (sharp corner) ⇒ NOT differentiable at x = 0. (Converse: Differentiable ⇒ Continuous is ALWAYS true!)",
+            "tag": "Theorem 3 Classic"
+          },
+          {
+            "front": "Find k so that f(x) = (k cos x) ÷ (π − 2x) for x ≠ π ÷ 2, and 3 at x = π ÷ 2, is continuous (Ex 5.1 Q26).",
+            "back": "Put x = π ÷ 2 + h (h → 0): cos(π ÷ 2 + h) = −sin h, π − 2x = −2h ⇒ lim (k(−sin h)) ÷ (−2h) = k ÷ 2 = 3 ⇒ k = 6.",
+            "tag": "5-Star Board Favorite"
+          },
+          {
+            "front": "Why is taking log directly on y = xˣ + (sin x)ᶜᵒˢ ˣ a FATAL error?",
+            "back": "Because log(u + v) ≠ log u + log v! Always set y = u + v, compute du/dx and dv/dx separately by logarithmic differentiation, then add dy/dx = du/dx + dv/dx.",
+            "tag": "Mega Exam Trap"
+          },
+          {
+            "front": "What is the #1 mistake when finding d²y/dx² for parametric curves x = f(t), y = g(t)?",
+            "back": "Stopping at d/dt(dy/dx) and forgetting to divide by dx/dt! True formula: d²y/dx² = [d/dt(dy/dx)] ÷ (dx/dt).",
+            "tag": "Parametric Trap"
+          },
+          {
+            "front": "List the derivatives of all 3 syllabus inverse trig functions plus eˣ, aˣ, and log_b(x).",
+            "back": "(sin⁻¹x)′ = 1÷√(1−x²); (cos⁻¹x)′ = −1÷√(1−x²); (tan⁻¹x)′ = 1÷(1+x²); (eˣ)′ = eˣ; (aˣ)′ = aˣ log a; (log_b x)′ = 1 ÷ (x log b).",
+            "tag": "Formula Drill"
+          },
+          {
+            "front": "Find d/dx(xˣ) and remember the trick for xˣ + xᵃ + aˣ + aᵃ (Misc Ex Q10).",
+            "back": "d/dx(xˣ) = xˣ(1 + log x); d/dx(xᵃ) = a xᵃ⁻¹; d/dx(aˣ) = aˣ log a; d/dx(aᵃ) = 0 (constant!). All 4 terms use 4 DIFFERENT rules!",
+            "tag": "4-Rule Classic"
+          },
+          {
+            "front": "If x√(1 + y) + y√(1 + x) = 0 (−1 < x < 1, x ≠ y), how do you prove dy/dx = −1 ÷ (1 + x)² cleanly (Misc Ex Q14)?",
+            "back": "Square x√(1 + y) = −y√(1 + x) ⇒ x²(1 + y) = y²(1 + x) ⇒ (x − y)(x + y + xy) = 0; since x ≠ y, y = −x ÷ (1 + x), whose derivative is immediately −1 ÷ (1 + x)²!",
+            "tag": "Board 5-Marker"
+          },
+          {
+            "front": "If y = (tan⁻¹x)², show (x² + 1)²y₂ + 2x(x² + 1)y₁ = 2 (Ex 5.7 Q17).",
+            "back": "y₁ = 2 tan⁻¹x ÷ (1 + x²) ⇒ clear denominator: (1 + x²)y₁ = 2 tan⁻¹x ⇒ differentiate again: (1 + x²)y₂ + 2xy₁ = 2 ÷ (1 + x²) ⇒ multiply by (1 + x²)!",
+            "tag": "Clear-Denominator Trick"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find a and b so f(x) = 5 (x ≤ 2), ax + b (2 < x < 10), 21 (x ≥ 10) is continuous everywhere (Ex 5.1 Q30).",
+            "answer": "At x = 2: 2a + b = 5; At x = 10: 10a + b = 21 ⇒ 8a = 16 ⇒ a = 2, b = 1.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets up 2a + b = 5 and 10a + b = 21 (0.5m)",
+              "a = 2, b = 1 (0.5m)"
+            ]
+          },
+          {
+            "question": "Differentiate y = cos(log x + eˣ) for x > 0 (Ex 5.4 Q10).",
+            "answer": "dy/dx = −sin(log x + eˣ) · (1 ÷ x + eˣ).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Outer derivative −sin(log x + eˣ) (0.5m)",
+              "Inner chain factor (1 ÷ x + eˣ) (0.5m)"
+            ]
+          },
+          {
+            "question": "Find dy/dx for x = a(θ + sin θ), y = a(1 − cos θ) (Example 33).",
+            "answer": "dy/dθ = a sin θ, dx/dθ = a(1 + cos θ) ⇒ dy/dx = [2 sin(θ÷2) cos(θ÷2)] ÷ [2 cos²(θ÷2)] = tan(θ ÷ 2).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "dy/dx = sin θ ÷ (1 + cos θ) (0.5m)",
+              "Simplifies to tan(θ ÷ 2) (0.5m)"
+            ]
+          },
+          {
+            "question": "Differentiate sin²x with respect to eᶜᵒˢ ˣ (Misc Example 43).",
+            "answer": "du/dx = 2 sin x cos x; dv/dx = −sin x · eᶜᵒˢ ˣ ⇒ du/dv = −2 cos x ÷ eᶜᵒˢ ˣ.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Computes du/dx and dv/dx (0.5m)",
+              "Divides → −2 cos x ÷ eᶜᵒˢ ˣ (0.5m)"
+            ]
+          },
+          {
+            "question": "If eʸ(x + 1) = 1, show d²y/dx² = (dy/dx)² (Ex 5.7 Q16).",
+            "answer": "eʸ = (x + 1)⁻¹ ⇒ y = −log(x + 1) ⇒ dy/dx = −1 ÷ (x + 1) ⇒ d²y/dx² = +1 ÷ (x + 1)² = (dy/dx)².",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "dy/dx = −1 ÷ (x + 1) (0.5m)",
+              "d²y/dx² = 1 ÷ (x + 1)² = (dy/dx)² (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "scheduled_date": "2026-12-28",
+          "title": "Session 1: Continuity at a Point & on Domains, Algebra/Composition & Discontinuity Analysis",
+          "description": "Evaluating left- and right-hand limits for piecewise, modulus, greatest-integer, and trigonometric functions, solving unknown-parameter continuity problems (k, a, b, λ), and proving continuity via Algebra & Composition Theorems.",
+          "subtopics": [
+            "5.2 Definition of Continuity at c (LHL = RHL = f(c)) & Endpoint Continuity on [a, b] (Examples 1–13)",
+            "Greatest Integer [x], Fractional Part x − [x] & Infinite Discontinuity of 1 ÷ x (Examples 9, 14–15)",
+            "5.2.1 Algebra & Composition of Continuous Functions (Theorems 1–2, Examples 16–20)",
+            "Finding Unknown Constants k, a, b for Continuity (Ex 5.1 Q17–Q18, Q23–Q34)"
+          ],
+          "key_concepts": [
+            "Three-Part Continuity Test (LHL = RHL = f(c)) on Piecewise Functions",
+            "Solving Unknown-Parameter Continuity Problems (Ex 5.1 Q26–Q30)",
+            "Continuity of Composite & Modulus Functions (Theorems 1–2, sin(x²), |cos x|)"
+          ],
+          "success_criteria": "Student checks all boundary points of piecewise functions cleanly, evaluates trigonometric limits via h-substitution (x = c ± h), and proves continuity of composite functions concisely using Theorems 1 & 2.",
+          "common_misconceptions": [
+            "Checking continuity ONLY at the split point x = c and forgetting to state continuity on the open sub-intervals x < c and x > c.",
+            "Claiming f(x) = 1 ÷ x is 'discontinuous at x = 0' without noting 0 is NOT in its domain (it IS a continuous function on its domain ℝ − {0} — Example 9!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Continuity at x = c",
+              "definition": "A real function f is continuous at c in its domain if lim(x→c⁻) f(x) = lim(x→c⁺) f(x) = f(c) (all finite and equal).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 118,
+              "exact_heading": "Exercise 5.1 Q26 (Trigonometric Continuity Parameter k at x = π ÷ 2)",
+              "problem": "Find k so that f(x) = (k cos x) ÷ (π − 2x) for x ≠ π ÷ 2, and f(π ÷ 2) = 3, is continuous at x = π ÷ 2.",
+              "given": "f(π ÷ 2) = 3; lim(x→π÷2) f(x) must equal 3.",
+              "formula": "Substitute x = π ÷ 2 + h (h → 0) and apply lim(h→0) (sin h ÷ h) = 1.",
+              "substitution": "cos(π ÷ 2 + h) = −sin h; π − 2(π ÷ 2 + h) = −2h.",
+              "calculation": "lim(h→0) [k(−sin h) ÷ (−2h)] = (k ÷ 2) · lim(h→0)(sin h ÷ h) = (k ÷ 2) · 1 = k ÷ 2. Equate to f(π ÷ 2) = 3 ⇒ k ÷ 2 = 3 ⇒ k = 6.",
+              "finalAnswer": "k = 6",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 117,
+              "exact_heading": "Exercise 5.1 Q24 (Squeeze-Limit Continuity of x² sin(1 ÷ x))",
+              "problem": "Determine whether f(x) = x² sin(1 ÷ x) (x ≠ 0) and f(0) = 0 is continuous at x = 0.",
+              "given": "f(0) = 0; −1 ≤ sin(1 ÷ x) ≤ 1 for all x ≠ 0.",
+              "formula": "Multiply boundedness inequality by x² ≥ 0 and apply limit as x → 0.",
+              "substitution": "−x² ≤ x² sin(1 ÷ x) ≤ x² for all x ≠ 0.",
+              "calculation": "As x → 0, both −x² → 0 and x² → 0, so lim(x→0) x² sin(1 ÷ x) = 0 = f(0). Hence f is continuous at x = 0 (and everywhere on ℝ − {0} as a product/composition of continuous functions).",
+              "finalAnswer": "f is continuous everywhere on ℝ.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Three-Part Continuity Test (LHL = RHL = f(c)) on Piecewise Functions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 116,
+                  "type": "numerical",
+                  "question": "Find all points of discontinuity of f(x) = |x| + 3 (x ≤ −3), −2x (−3 < x < 3), 6x + 2 (x ≥ 3) (Ex 5.1 Q7: continuous at −3, discontinuous at x = 3) and Q19 (g(x) = x − [x] discontinuous at all integers)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Solving Unknown-Parameter Continuity Problems (Ex 5.1 Q26–Q30)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 117,
+                  "type": "numerical",
+                  "question": "Find λ for continuity of Ex 5.1 Q18 at x = 0 (NO such λ exists since LHL = 0 ≠ RHL = 1!) and check x = 1 (continuous for ALL λ!). Also solve Q28 (k = −2 ÷ π)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Continuity of Composite & Modulus Functions (Theorems 1–2, sin(x²), |cos x|)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 118,
+                  "type": "proof",
+                  "question": "Using Theorem 2, prove f(x) = |cos x| and g(x) = sin|x| are continuous everywhere, and prove h(x) = |x| − |x + 1| has NO points of discontinuity (Ex 5.1 Q32–Q34)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Three-Part Continuity Test (LHL = RHL = f(c)) on Piecewise Functions",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "jump discontinuity removable hole greatest integer",
+              "search_video_query": "animated short video continuity discontinuity types graphs",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "3-panel visual (Figs. 5.1, 5.2, 5.8): Jump discontinuity (LHL = 1 ≠ RHL = 2), Removable hole (LHL = RHL = 1 ≠ f(0) = 2), and Greatest Integer staircase [x] jumping at every integer."
+            },
+            {
+              "concept_title": "Solving Unknown-Parameter Continuity Problems (Ex 5.1 Q26–Q30)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "piecewise linear function matching endpoints continuity",
+              "search_video_query": "finding k a b for continuity class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Ex 5.1 Q30: flat y = 5 for x ≤ 2, connecting ramp y = 2x + 1 on (2, 10) hitting (2, 5) and (10, 21), and flat y = 21 for x ≥ 10 — zero gaps!"
+            },
+            {
+              "concept_title": "Continuity of Composite & Modulus Functions (Theorems 1–2, sin(x²), |cos x|)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "algebra composition continuous functions building blocks",
+              "search_video_query": "composition of continuous functions theorem class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Building-block flow: Continuous primitives (polynomials, sin/cos, |x|, eˣ, log x) → Combine via +, −, ×, ÷ (denom ≠ 0) & Composition f(g(x)) → Guaranteed Continuous!"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "scheduled_date": "2026-12-29",
+          "title": "Session 2: Differentiability, Chain Rule, Implicit & Inverse Trigonometric Derivatives",
+          "description": "Testing differentiability via LHD and RHD (Theorem 3, sharp corners), chaining multi-layer composite derivatives, differentiating implicit relations, and simplifying inverse trig functions prior to differentiation.",
+          "subtopics": [
+            "5.3 Differentiability (LHD = RHD), Theorem 3 (Differentiable ⇒ Continuous) & Non-Differentiability of |x − 1|, [x] (Ex 5.2 Q9–Q10)",
+            "5.3.1 Chain Rule for Multi-Layer Composite Functions (Example 21, Ex 5.2 Q1–Q8)",
+            "5.3.2 Implicit Differentiation (Examples 22–23, Ex 5.3 Q1–Q8)",
+            "5.3.3 Derivatives of sin⁻¹x, cos⁻¹x, tan⁻¹x & Substitution Simplification Before Differentiating (Example 24, Ex 5.3 Q9–Q15)"
+          ],
+          "key_concepts": [
+            "LHD/RHD Differentiability Test & Theorem 3 (Differentiable ⇒ Continuous)",
+            "Chain Rule & Implicit Differentiation (Ex 5.2 & Ex 5.3 Q1–Q8)",
+            "Inverse Trigonometric Derivatives via Smart Substitution (Ex 5.3 Q9–Q15)"
+          ],
+          "success_criteria": "Student proves non-differentiability of |x − 1| and [x] cleanly, differentiates multi-layer composites and implicit xy equations accurately, and reduces Ex 5.3 Q9–Q15 via trig substitutions before differentiating.",
+          "common_misconceptions": [
+            "Forgetting the dy/dx chain factor when differentiating y-terms implicitly (e.g., writing d/dx(y³) = 3y² instead of 3y² · dy/dx!).",
+            "Differentiating sin⁻¹(2x ÷ (1 + x²)) directly with ugly quotient/square-root chains instead of substituting x = tan θ to get 2 tan⁻¹x ⇒ 2 ÷ (1 + x²) in 2 lines!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Differentiability at x = c",
+              "definition": "A function f is differentiable at c if both LHD = lim(h→0⁻) [f(c + h) − f(c)] ÷ h and RHD = lim(h→0⁺) [f(c + h) − f(c)] ÷ h exist, are finite, and are equal.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 125,
+              "exact_heading": "Exercise 5.3 Q6 (Implicit Differentiation of Cubic Polynomial in x, y)",
+              "problem": "Find dy/dx if x³ + x²y + xy² + y³ = 81.",
+              "given": "x³ + x²y + xy² + y³ = 81.",
+              "formula": "Differentiate w.r.t. x using Product Rule on x²y and xy², and Chain Rule on y², y³.",
+              "substitution": "3x² + (2xy + x² dy/dx) + (y² + 2xy dy/dx) + 3y² dy/dx = 0.",
+              "calculation": "Group dy/dx terms: (x² + 2xy + 3y²) dy/dx = −(3x² + 2xy + y²) ⇒ dy/dx = −(3x² + 2xy + y²) ÷ (x² + 2xy + 3y²).",
+              "finalAnswer": "−(3x² + 2xy + y²) ÷ (x² + 2xy + 3y²)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 125,
+              "exact_heading": "Exercise 5.3 Q12 & Q15 (Inverse Trig Derivative via Substitution)",
+              "problem": "Find dy/dx for (a) y = sin⁻¹((1 − x²) ÷ (1 + x²)) (0 < x < 1) and (b) y = sec⁻¹(1 ÷ (2x² − 1)) (0 < x < 1 ÷ √2).",
+              "given": "(a) Put x = tan θ, θ ∈ (0, π ÷ 4); (b) Put x = cos θ, θ ∈ (π ÷ 4, π ÷ 2).",
+              "formula": "(a) (1 − tan²θ) ÷ (1 + tan²θ) = cos 2θ = sin(π ÷ 2 − 2θ); (b) 2 cos²θ − 1 = cos 2θ ⇒ sec⁻¹(sec 2θ) = 2θ.",
+              "substitution": "(a) y = sin⁻¹(sin(π ÷ 2 − 2θ)) = π ÷ 2 − 2θ = π ÷ 2 − 2 tan⁻¹x (valid since π ÷ 2 − 2θ ∈ (0, π ÷ 2)). (b) y = sec⁻¹(sec 2θ) = 2θ = 2 cos⁻¹x (valid since 2θ ∈ (π ÷ 2, π)).",
+              "calculation": "(a) dy/dx = 0 − 2 ÷ (1 + x²) = −2 ÷ (1 + x²). (b) dy/dx = 2 · (−1 ÷ √(1 − x²)) = −2 ÷ √(1 − x²).",
+              "finalAnswer": "(a) −2 ÷ (1 + x²); (b) −2 ÷ √(1 − x²)",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "LHD/RHD Differentiability Test & Theorem 3 (Differentiable ⇒ Continuous)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 122,
+                  "type": "proof",
+                  "question": "Prove f(x) = |x − 1| is not differentiable at x = 1 (Ex 5.2 Q9) and give a function continuous everywhere yet non-differentiable at EXACTLY two points (Misc Ex Q20: e.g., |x − 1| + |x − 2|)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Chain Rule & Implicit Differentiation (Ex 5.2 & Ex 5.3 Q1–Q8)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 122,
+                  "type": "numerical",
+                  "question": "Differentiate sec(tan √x) (Ex 5.2 Q4), cos(x³) · sin²(x⁵) (Q6), and find dy/dx for sin²y + cos(xy) = κ (Ex 5.3 Q7)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Inverse Trigonometric Derivatives via Smart Substitution (Ex 5.3 Q9–Q15)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 141,
+                  "type": "numerical",
+                  "question": "Differentiate sin⁻¹(2ˣ⁺¹ ÷ (1 + 4ˣ)) using 2ˣ = tan θ (Misc Example 40 iii) and y = sin⁻¹x + sin⁻¹√(1 − x²) (Misc Ex Q13: constant π ÷ 2 ⇒ dy/dx = 0!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "LHD/RHD Differentiability Test & Theorem 3 (Differentiable ⇒ Continuous)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "modulus function sharp corner left right",
+              "search_video_query": "animated short video differentiability vs continuity corner",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = |x − 1| showing left tangent slope −1 (x < 1) colliding with right tangent slope +1 (x > 1) at the sharp corner (1, 0), alongside smooth y = x² (unique tangent)."
+            },
+            {
+              "concept_title": "Chain Rule & Implicit Differentiation (Ex 5.2 & Ex 5.3 Q1–Q8)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "chain rule onion layers outer inner",
+              "search_video_query": "animated short video chain rule implicit differentiation",
+              "diagram_type": "flowchart",
+              "what_to_make": "Peeling-layers chain diagram for sec(tan √x): Outer sec(·) → sec(·)tan(·) × Middle tan(·) → sec²(·) × Inner √x → 1 ÷ (2√x)."
+            },
+            {
+              "concept_title": "Inverse Trigonometric Derivatives via Smart Substitution (Ex 5.3 Q9–Q15)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "inverse trig derivatives substitution shortcut table",
+              "search_video_query": "differentiation of inverse trigonometric functions class 12",
+              "diagram_type": "table",
+              "what_to_make": "Table mapping Ex 5.3 Q9–Q15 forms (2x÷(1+x²), (1−x²)÷(1+x²), (3x−x³)÷(1−3x²), 2x√(1−x²), 1÷(2x²−1)) → Substitution → Simplified Function → 1-Line Derivative."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "scheduled_date": "2026-12-30",
+          "title": "Session 3: Exponential & Logarithmic Functions and Logarithmic Differentiation",
+          "description": "Analysing growth and mirror graphs of eˣ and log x, mastering chain-rule derivatives of exponential/log composites (Ex 5.4), and executing logarithmic differentiation for [u(x)]ᵛ⁽ˣ⁾, multi-factor products/quotients, and u + v sums (Ex 5.5).",
+          "subtopics": [
+            "5.4 Exponential (bˣ, eˣ) & Logarithmic (log_e x) Functions, Mirror Graphs (Fig. 5.11) & Log Laws",
+            "Theorem 5: d/dx(eˣ) = eˣ, d/dx(log x) = 1 ÷ x, d/dx(aˣ) = aˣ log a & Change of Base (Examples 25–26, 28, Ex 5.4)",
+            "5.5 Logarithmic Differentiation of Products/Quotients & Variable-Exponent [u(x)]ᵛ⁽ˣ⁾ (Examples 27 & 29)",
+            "Handling Sums u + v = y & Implicit Variable-Power Equations yˣ + xʸ + xˣ = aᵇ (Example 30, Ex 5.5 Q4–Q18)"
+          ],
+          "key_concepts": [
+            "Graphs, Properties & Derivatives of eˣ, aˣ and log x (Ex 5.4)",
+            "Logarithmic Differentiation of [u(x)]ᵛ⁽ˣ⁾ & Complex Products/Radicals",
+            "Separate u + v Logarithmic Differentiation for Sums & Implicit Power Equations"
+          ],
+          "success_criteria": "Student applies change-of-base for non-natural logs (log₇(log x)), differentiates [u(x)]ᵛ⁽ˣ⁾ cleanly, and ALWAYS splits y = u + v before taking logarithms.",
+          "common_misconceptions": [
+            "Applying the power rule to aˣ (writing x · aˣ⁻¹ instead of aˣ log a) or to xˣ (writing x · xˣ⁻¹ instead of xˣ(1 + log x)!).",
+            "Taking log across an addition sign: log(u + v) is NEVER log u + log v!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Logarithmic Differentiation",
+              "definition": "Taking natural logarithms on both sides of y = [u(x)]ᵛ⁽ˣ⁾ (for u(x) > 0, y > 0) to convert exponents/products into products/sums before implicit differentiation.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 132,
+              "exact_heading": "Example 30 (Implicit Sum of Three Variable-Exponent Terms: yˣ + xʸ + xˣ = aᵇ)",
+              "problem": "Find dy/dx if yˣ + xʸ + xˣ = aᵇ (where a, b are constants).",
+              "given": "u = yˣ, v = xʸ, w = xˣ; u + v + w = aᵇ (constant ⇒ derivative = 0).",
+              "formula": "du/dx + dv/dx + dw/dx = 0; differentiate log u, log v, log w separately.",
+              "substitution": "log u = x log y ⇒ du/dx = yˣ[(x ÷ y)(dy/dx) + log y]; log v = y log x ⇒ dv/dx = xʸ[(y ÷ x) + (log x)(dy/dx)]; log w = x log x ⇒ dw/dx = xˣ(1 + log x).",
+              "calculation": "Add all three = 0: (x yˣ⁻¹ + xʸ log x)(dy/dx) = −[yˣ log y + y xʸ⁻¹ + xˣ(1 + log x)] ⇒ dy/dx = −[yˣ log y + y xʸ⁻¹ + xˣ(1 + log x)] ÷ [x yˣ⁻¹ + xʸ log x].",
+              "finalAnswer": "−[yˣ log y + y xʸ⁻¹ + xˣ(1 + log x)] ÷ [x yˣ⁻¹ + xʸ log x]",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 134,
+              "exact_heading": "Exercise 5.5 Q14 & Q16 ((cos x)ʸ = (cos y)ˣ & Product Log-Derivative)",
+              "problem": "(a) Find dy/dx if (cos x)ʸ = (cos y)ˣ. (b) Find f′(1) for f(x) = (1 + x)(1 + x²)(1 + x⁴)(1 + x⁸).",
+              "given": "(a) Single term on each side (log allowed directly!). (b) Product of 4 factors; f(1) = 2 × 2 × 2 × 2 = 16.",
+              "formula": "(a) y log(cos x) = x log(cos y); (b) log f(x) = ∑ log(1 + x to power 2ᵏ).",
+              "substitution": "(a) (dy/dx) log(cos x) − y tan x = log(cos y) − x tan y (dy/dx). (b) f′(x) ÷ f(x) = 1÷(1+x) + 2x÷(1+x²) + 4x³÷(1+x⁴) + 8x⁷÷(1+x⁸).",
+              "calculation": "(a) dy/dx = [log(cos y) + y tan x] ÷ [log(cos x) + x tan y]. (b) At x = 1: f′(1) = 16 × [1÷2 + 2÷2 + 4÷2 + 8÷2] = 16 × (15 ÷ 2) = 120.",
+              "finalAnswer": "(a) [log(cos y) + y tan x] ÷ [log(cos x) + x tan y]; (b) f′(1) = 120",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Graphs, Properties & Derivatives of eˣ, aˣ and log x (Ex 5.4)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 130,
+                  "type": "numerical",
+                  "question": "Differentiate √(exp(√x)) (Ex 5.4 Q7), log(log x) (Q8), and log₇(log x) using change of base (Misc Example 39 ii: 1 ÷ (x log 7 · log x))."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Logarithmic Differentiation of [u(x)]ᵛ⁽ˣ⁾ & Complex Products/Radicals",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 134,
+                  "type": "numerical",
+                  "question": "Differentiate √[(x − 1)(x − 2) ÷ ((x − 3)(x − 4)(x − 5))] (Ex 5.5 Q2) and (log x)ᶜᵒˢ ˣ (Ex 5.5 Q3)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Separate u + v Logarithmic Differentiation for Sums & Implicit Power Equations",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 134,
+                  "type": "numerical",
+                  "question": "Differentiate y = xˢⁱⁿ ˣ + (sin x)ᶜᵒˢ ˣ (Ex 5.5 Q9) and find dy/dx for xʸ + yˣ = 1 (Ex 5.5 Q12) and xy = eˣ⁻ʸ (Q15)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Graphs, Properties & Derivatives of eˣ, aˣ and log x (Ex 5.4)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "exponential e to x and logarithm",
+              "search_video_query": "animated short video graphs of e to x log x",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 5.11: Plot y = eˣ through (0, 1) (asymptotic to negative x-axis), dashed mirror y = x, and y = log_e x through (1, 0) (asymptotic to negative y-axis)."
+            },
+            {
+              "concept_title": "Logarithmic Differentiation of [u(x)]ᵛ⁽ˣ⁾ & Complex Products/Radicals",
+              "preferred_tool": "draw_table",
+              "search_image_query": "four exponent types derivative comparison table",
+              "search_video_query": "logarithmic differentiation u to power v class 12",
+              "diagram_type": "table",
+              "what_to_make": "4-Case Exponent Survival Table (Misc Ex Q10): Constant raised to Constant (aᵃ → 0), Variable raised to Constant (xᵃ → a xᵃ⁻¹), Constant raised to Variable (aˣ → aˣ log a), Variable raised to Variable (xˣ → xˣ(1 + log x))."
+            },
+            {
+              "concept_title": "Separate u + v Logarithmic Differentiation for Sums & Implicit Power Equations",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "logarithmic differentiation sum u plus v",
+              "search_video_query": "how to differentiate sum of variable power functions",
+              "diagram_type": "flowchart",
+              "what_to_make": "Decision split: Is y a SINGLE product/power? (YES → take log y directly) | Is y a SUM u + v? (YES → STOP! Do NOT take log y! Differentiate log u & log v separately, then dy/dx = du/dx + dv/dx)."
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "scheduled_date": "2026-12-31",
+          "title": "Session 4: Parametric Differentiation, Second-Order Derivatives & Miscellaneous Proofs",
+          "description": "Differentiating parametric curves x = f(t), y = g(t) including cycloids and inverse-trig exponents (Ex 5.6), computing second-order derivatives d²y/dx² (including parametric d²y/dx²!), and proving classic board second-order differential identities (Ex 5.7 & Misc Ex).",
+          "subtopics": [
+            "5.6 Parametric Differentiation dy/dx = (dy/dt) ÷ (dx/dt) & Differentiating u w.r.t. v (Examples 31–34, 42–43, Ex 5.6)",
+            "5.7 Second-Order Derivatives d²y/dx² (y₂) & Parametric Second Derivative [d/dt(dy/dx)] ÷ (dx/dt) (Misc Ex Q17)",
+            "Board-Favorite Second-Order Differential Proofs (Examples 36–38, Ex 5.7 Q11–Q17)",
+            "Miscellaneous High-Yield Proofs: cos y = x cos(a + y), Circle Curvature & y = eᵃ ᶜᵒˢ⁻¹ˣ (Misc Ex Q14–Q22)"
+          ],
+          "key_concepts": [
+            "Parametric First & Second-Order Derivatives (Ex 5.6 & Misc Q17)",
+            "Second-Order Differential Identities via Clearing Denominators (Ex 5.7 Q11–Q17)",
+            "High-Yield Board Proofs: cos y = x cos(a + y) & y = eᵃ ᶜᵒˢ⁻¹ˣ (Misc Q16, Q22)"
+          ],
+          "success_criteria": "Student computes parametric dy/dx and d²y/dx² (never omitting ÷ (dx/dt)), proves all second-order identities in Ex 5.7 cleanly by cross-multiplying before differentiating twice, and solves Misc Ex Q14–Q22.",
+          "common_misconceptions": [
+            "Computing parametric d²y/dx² as (d²y/dt²) ÷ (d²x/dt²) — COMPLETELY WRONG! Always compute [d/dt(dy/dx)] ÷ (dx/dt)!",
+            "Differentiating cos y = x cos(a + y) implicitly as-is instead of isolating x = cos y ÷ cos(a + y) and finding dx/dy first (turns a messy proof into 3 effortless lines!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Parametric First & Second Derivatives",
+              "definition": "For x = f(t), y = g(t) with f′(t) ≠ 0: dy/dx = g′(t) ÷ f′(t), and d²y/dx² = [d/dt(dy/dx)] ÷ f′(t).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 145,
+              "exact_heading": "Miscellaneous Exercise Q17 (Parametric Second-Order Derivative)",
+              "problem": "If x = a(cos t + t sin t) and y = a(sin t − t cos t), find d²y/dx².",
+              "given": "x = a(cos t + t sin t), y = a(sin t − t cos t).",
+              "formula": "dy/dx = (dy/dt) ÷ (dx/dt); d²y/dx² = [d/dt(dy/dx)] ÷ (dx/dt).",
+              "substitution": "dx/dt = a(−sin t + sin t + t cos t) = a t cos t; dy/dt = a(cos t − cos t + t sin t) = a t sin t.",
+              "calculation": "dy/dx = (a t sin t) ÷ (a t cos t) = tan t. Now differentiate w.r.t. x: d²y/dx² = [d/dt(tan t)] ÷ (dx/dt) = sec²t ÷ (a t cos t) = sec³t ÷ (a t).",
+              "finalAnswer": "sec³t ÷ (a t)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 145,
+              "exact_heading": "Miscellaneous Exercise Q16 & Q22 (Top 5-Mark Board Proofs)",
+              "problem": "(a) If cos y = x cos(a + y) (cos a ≠ ±1), prove dy/dx = cos²(a + y) ÷ sin a. (b) If y = eᵃ ᶜᵒˢ⁻¹ˣ, prove (1 − x²)y₂ − xy₁ − a²y = 0.",
+              "given": "(a) Isolate x = cos y ÷ cos(a + y); (b) y = eᵃ ᶜᵒˢ⁻¹ˣ.",
+              "formula": "(a) Quotient rule for dx/dy, then invert; (b) Find y₁, square & clear √(1 − x²), differentiate again.",
+              "substitution": "(a) dx/dy = [−sin y cos(a + y) + cos y sin(a + y)] ÷ cos²(a + y) = sin((a + y) − y) ÷ cos²(a + y). (b) y₁ = y · (−a ÷ √(1 − x²)) ⇒ (1 − x²)y₁² = a²y².",
+              "calculation": "(a) dx/dy = sin a ÷ cos²(a + y) ⇒ dy/dx = cos²(a + y) ÷ sin a. (b) Differentiate (1 − x²)y₁² = a²y² w.r.t. x: (1 − x²)(2y₁y₂) − 2x y₁² = 2a²yy₁. Divide by 2y₁ ⇒ (1 − x²)y₂ − xy₁ − a²y = 0!",
+              "finalAnswer": "(a) Proved; (b) (1 − x²)y₂ − xy₁ − a²y = 0 proved.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Parametric First & Second-Order Derivatives (Ex 5.6 & Misc Q17)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 137,
+                  "type": "proof",
+                  "question": "Prove dy/dx = −y ÷ x for x = √(aˢⁱⁿ⁻¹ᵗ), y = √(aᶜᵒˢ⁻¹ᵗ) (Ex 5.6 Q11 — multiply xy = √(a to power (π ÷ 2)) = constant!) and compute dy/dx for Ex 5.6 Q7 (−cot 3t) and Q8 (tan t)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Second-Order Differential Identities via Clearing Denominators (Ex 5.7 Q11–Q17)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 140,
+                  "type": "proof",
+                  "question": "Show x²y₂ + xy₁ + y = 0 for y = 3 cos(log x) + 4 sin(log x) (Ex 5.7 Q13), find d²y/dx² of y = cos⁻¹x purely in terms of y (Q12: −cot y cosec²y), and prove Q17."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "High-Yield Board Proofs: cos y = x cos(a + y) & y = eᵃ ᶜᵒˢ⁻¹ˣ (Misc Q16, Q22)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 145,
+                  "type": "proof",
+                  "question": "For (x − a)² + (y − b)² = c², prove [1 + (dy/dx)²]³⁄² ÷ (d²y/dx²) is independent of a and b (Misc Ex Q15: equals −c) and prove f″(x) exists for f(x) = |x|³ (Q18: 6|x|)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Parametric First & Second-Order Derivatives (Ex 5.6 & Misc Q17)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "astroid cycloid parametric curve tangent slope",
+              "search_video_query": "animated short video parametric differentiation second derivative",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot parametric astroid x = cos³θ, y = sin³θ (Example 34) with tangent slope −tan θ = −(y ÷ x)¹⁄³ and warning box highlighting d²y/dx² = [d/dt(dy/dx)] ÷ (dx/dt)."
+            },
+            {
+              "concept_title": "Second-Order Differential Identities via Clearing Denominators (Ex 5.7 Q11–Q17)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "second order derivative differential identity proof",
+              "search_video_query": "second order derivatives prove that class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Golden 4-step board strategy: Compute y₁ → Clear denominator/radical by cross-multiplying (and square if needed) → Differentiate once more using Product Rule → Divide common 2y₁ factor to match target identity."
+            },
+            {
+              "concept_title": "High-Yield Board Proofs: cos y = x cos(a + y) & y = eᵃ ᶜᵒˢ⁻¹ˣ (Misc Q16, Q22)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "top board exam differentiation tricks summary",
+              "search_video_query": "miscellaneous exercise chapter 5 class 12 maths",
+              "diagram_type": "table",
+              "what_to_make": "Board-exam cheat table matching 4 iconic Misc questions to their winning first move: Q11 (Ex 5.6) multiply xy = const; Misc Q14 square & factor (x − y); Misc Q16 isolate x = cos y ÷ cos(a + y); Misc Q22 square (1 − x²)y₁² = a²y²."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

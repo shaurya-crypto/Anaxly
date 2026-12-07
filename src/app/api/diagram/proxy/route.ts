@@ -56,6 +56,20 @@ const PROXY_TIMEOUT_MS = 3500 // Fast timeout for images
 const PROXY_MEDIA_TIMEOUT_MS = 10000 // Relaxed timeout for audio/video media
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
+const WIKIMEDIA_USER_AGENT =
+  'SobiAITutor/2.0 (https://sobi-ai-tutor.edu; mailto:support@sobi-ai-tutor.edu)'
+
+function getUpstreamUserAgent(targetUrl: string): string {
+  try {
+    const host = new URL(targetUrl).hostname.toLowerCase()
+    if (host.endsWith('wikimedia.org') || host.endsWith('wikipedia.org') || host.endsWith('wikidata.org')) {
+      return WIKIMEDIA_USER_AGENT
+    }
+  } catch {
+    // Fallback
+  }
+  return USER_AGENT
+}
 
 export async function GET(req: NextRequest) {
   try {
@@ -98,7 +112,7 @@ export async function GET(req: NextRequest) {
     const response = await fetch(targetUrl, {
       signal: controller.signal,
       headers: {
-        'User-Agent': USER_AGENT,
+        'User-Agent': getUpstreamUserAgent(targetUrl),
         Accept: 'image/avif,image/webp,image/apng,image/svg+xml,image/*,video/*,audio/*,*/*;q=0.8',
       },
     })
@@ -222,7 +236,7 @@ export async function POST(req: NextRequest) {
     const response = await fetch(targetUrl, {
       signal: controller.signal,
       headers: {
-        'User-Agent': USER_AGENT,
+        'User-Agent': getUpstreamUserAgent(targetUrl),
         Accept: 'image/avif,image/webp,image/apng,image/svg+xml,image/*,video/*,audio/*,*/*;q=0.8',
       },
     })

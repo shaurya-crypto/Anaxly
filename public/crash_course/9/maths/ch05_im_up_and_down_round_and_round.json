@@ -1,0 +1,631 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 5,
+      "chapter_title": "I’m Up and Down, and Round and Round",
+      "session_count": 3,
+      "ncert_pdf_filename": "iemh105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Circle Symmetries & Circumcircle",
+          "Equal Chords & Central Angles",
+          "Perpendicular Bisector of Chord",
+          "Chord Distance Formula 2√(r² − d²)",
+          "Central Angle = 2 × Inscribed Angle",
+          "Cyclic Quadrilaterals (Sum = 180°)",
+          "CG-4 / C-7.3 / CG-9"
+        ],
+        "summary_60s": [
+          "A circle is the locus of all points equidistant from a centre; it has complete rotational symmetry and reflection symmetry across every diameter.",
+          "Infinitely many circles pass through 2 points (centres on their perpendicular bisector); a UNIQUE circle (circumcircle) passes through 3 non-collinear points (Theorem 1).",
+          "Equal chords subtend equal angles at the centre and are equidistant from the centre (and conversely: Theorems 2, 3, 6, 7).",
+          "Line from centre to chord midpoint is ⊥ to chord, and perpendicular from centre bisects the chord (Theorems 4, 5); chord length = 2√(r² − d²), so longer chords lie closer to centre and diameter is longest (Theorem 8).",
+          "Angle subtended by an arc at the centre is DOUBLE the angle subtended at any point on the remaining circle (Theorem 9); angles in the same segment are equal, and angle in a semicircle is 90°.",
+          "Four points are concyclic if a segment subtends equal angles on the same side (Theorem 10); opposite angles of a cyclic quadrilateral sum to 180° and conversely (Theorems 11, 12)."
+        ],
+        "flashcards": [
+          {
+            "front": "Where does the circumcentre lie for acute, obtuse, and right-angled triangles?",
+            "back": "Acute: inside the triangle; Obtuse: outside the triangle; Right-angled: exact midpoint of the hypotenuse.",
+            "tag": "Circumcentre"
+          },
+          {
+            "front": "Why can no circle pass through three collinear points A, B, C?",
+            "back": "The perpendicular bisectors of AB and BC are parallel, so they never intersect to give a unique centre equidistant from A, B, and C.",
+            "tag": "Theorem 1"
+          },
+          {
+            "front": "Write the formula linking circle radius r, chord length L, and perpendicular distance d from centre.",
+            "back": "L = 2√(r² − d²), or r² = d² + (L ÷ 2)² via Baudhāyana-Pythagoras Theorem.",
+            "tag": "Chord Formula"
+          },
+          {
+            "front": "Among two unequal chords AB > DE in the same circle, which is closer to the centre?",
+            "back": "The longer chord AB is closer to the centre (CF < CG); the diameter has distance 0 and is the longest chord.",
+            "tag": "Theorem 8"
+          },
+          {
+            "front": "If chord distance d is doubled, is the chord length halved?",
+            "back": "No! Chord length is 2√(r² − d²), which is non-linear in d, so doubling d does not halve chord length.",
+            "tag": "Common Trap"
+          },
+          {
+            "front": "What is the angle subtended by a diameter at any point on the circle, and why?",
+            "back": "90°, because a diameter subtends a straight angle of 180° at the centre and the inscribed angle is half of 180°.",
+            "tag": "Semicircle Corollary"
+          },
+          {
+            "front": "What is the exterior angle property of a cyclic quadrilateral ABCD?",
+            "back": "An exterior angle at any vertex equals the interior opposite angle (since both are supplementary to the same interior angle).",
+            "tag": "Cyclic 4-gon"
+          },
+          {
+            "front": "Which is the only parallelogram that can be inscribed in a circle?",
+            "back": "A rectangle, because opposite angles of a parallelogram are equal AND must sum to 180° to be cyclic → each angle = 90°.",
+            "tag": "Exam Favorite"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A chord of length 24 cm is drawn in a circle of diameter 26 cm. Find its distance from the centre.",
+            "answer": "5 cm",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "r = 26 ÷ 2 = 13 cm, half-chord = 24 ÷ 2 = 12 cm (0.5m)",
+              "d = √(13² − 12²) = √(169 − 144) = √25 = 5 cm (0.5m)"
+            ]
+          },
+          {
+            "question": "An arc subtends 70° at the centre. Find the angle subtended by it at a point on the remaining part of the circle.",
+            "answer": "35°",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Central angle = 2 × inscribed angle (Theorem 9) (0.5m)",
+              "Inscribed angle = 70° ÷ 2 = 35° (0.5m)"
+            ]
+          },
+          {
+            "question": "In a circle with centre O and radius 12 cm, central angle ∠AOB = 60°. Find chord length AB.",
+            "answer": "12 cm",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "OA = OB = 12 cm with ∠AOB = 60° → base angles equal 60° (0.5m)",
+              "△OAB is equilateral → AB = 12 cm (0.5m)"
+            ]
+          },
+          {
+            "question": "Cyclic quadrilateral PQRS has opposite angles ∠P = (2x + 10)° and ∠R = (3x − 20)°. Find x and ∠P.",
+            "answer": "x = 38; ∠P = 86°",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "(2x + 10) + (3x − 20) = 180 → 5x = 190 → x = 38 (0.5m)",
+              "∠P = 2(38) + 10 = 86° (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the length of a chord at perpendicular distance 6 cm from the centre of a circle of radius 7 cm.",
+            "answer": "2√13 cm",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Chord length = 2√(r² − d²) = 2√(7² − 6²) (0.5m)",
+              "= 2√(49 − 36) = 2√13 cm (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-28",
+          "title": "Session 1: Circle Geometry, Symmetries, Unique Circumcircle & Circumcentre",
+          "description": "Circle as a locus, core terms (chord, diameter, arc, segment, sector), rotational and reflection symmetries, circles through 2 vs 3 points (Theorem 1), and circumcentre position in triangles.",
+          "subtopics": [
+            "5.1 Definitions: Locus, Centre, Radius, Chord & Diameter",
+            "5.2 Rotational & Reflection Symmetries of a Circle",
+            "5.3 Circles Through Two Points vs Unique Circle Through Three Non-Collinear Points (Theorem 1)"
+          ],
+          "key_concepts": [
+            "Circle as a Locus & Fundamental Circle Terms",
+            "Complete Rotational & Reflection Symmetries of a Circle",
+            "Unique Circumcircle Through Three Non-Collinear Points (Theorem 1) & Circumcentre Location"
+          ],
+          "success_criteria": "Student identifies all parts of a circle, explains why perpendicular bisectors locate circle centres, proves Theorem 1, and constructs the circumcircle for acute, obtuse, and right triangles (CG-4, C-7.3).",
+          "common_misconceptions": [
+            "Assuming the circumcentre always lies inside the triangle (it lies outside obtuse triangles and on the hypotenuse midpoint of right triangles).",
+            "Thinking only one circle passes through two given points A and B (infinitely many do, with centres along the perpendicular bisector of AB).",
+            "Confusing a diameter with a radius when finding the smallest circle through two points A and B (smallest radius is AB ÷ 2, not AB)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Circle as a Locus",
+              "definition": "The set (locus) of all points in a 2-D plane equidistant from a fixed point (centre); the constant distance is the radius.",
+              "si_units": "units"
+            },
+            {
+              "concept": "Theorem 1 (Unique Circumcircle)",
+              "definition": "There is one and only one circle passing through three non-collinear points; its centre (circumcentre) is the intersection of the perpendicular bisectors of the sides.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 96,
+              "exact_heading": "Theorem 1 Proof (Fig. 5.5)",
+              "problem": "Prove that there exists a unique circle passing through three non-collinear points A, B, and C, and describe how to construct its centre.",
+              "given": "Three non-collinear points A, B, and C forming △ABC.",
+              "formula": "Locus of points equidistant from two endpoints is the perpendicular bisector of the segment.",
+              "substitution": "Any circle centre O passing through A, B, C must satisfy OA = OB and OA = OC.",
+              "calculation": "OA = OB implies O lies on the perpendicular bisector of AB. OA = OC implies O lies on the perpendicular bisector of AC. Since A, B, C are non-collinear, AB and AC are not parallel, so their perpendicular bisectors are not parallel and intersect at a unique point O. With centre O and radius OA = OB = OC, a unique circle passes through A, B, and C.",
+              "finalAnswer": "Unique circle exists with centre O at intersection of perpendicular bisectors of AB and AC",
+              "unit": "",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Unique Circumcircle Through A, B, C via Perpendicular Bisectors",
+                "what": "Draw non-collinear △ABC, perpendicular bisectors of AB and AC intersecting at unique centre O, with equal dashed radii OA = OB = OC to circle."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 98,
+              "exact_heading": "Exercise Set 5.1 (Q1, Q2 & Q4)",
+              "problem": "(a) Determine whether the circumcentre lies inside or outside △ABC for (i) ∠A = 70°, ∠B = 60° and (ii) ∠A = 100°. (b) What is the least possible radius of a circle passing through two points A and B?",
+              "given": "(a)(i) ∠A = 70°, ∠B = 60°; (a)(ii) ∠A = 100°; (b) Two points A and B at distance AB.",
+              "formula": "Angle sum of triangle = 180°; smallest circle through A and B has AB as diameter.",
+              "substitution": "(a)(i) ∠C = 180° − (70° + 60°); (a)(ii) ∠A = 100° > 90°; (b) Minimum radius r_min = AB ÷ 2.",
+              "calculation": "(a)(i) ∠C = 50° → all three angles < 90° (acute triangle), so circumcentre lies INSIDE △ABC. (a)(ii) ∠A = 100° > 90° (obtuse triangle), so circumcentre lies OUTSIDE △ABC. (b) Moving centre O to midpoint of AB minimises OA to AB ÷ 2.",
+              "finalAnswer": "(a)(i) Inside, (a)(ii) Outside; (b) Half the length of AB (AB ÷ 2)",
+              "unit": "units",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Acute vs Obtuse Circumcentre & Minimum Circle Radius AB ÷ 2",
+                "what": "Three panels: (1) 70°-60°-50° acute triangle with O inside; (2) 100° obtuse triangle with O outside; (3) diameter AB showing r_min = AB÷2."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Circle as a Locus & Fundamental Circle Terms",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 94,
+                  "type": "conceptual",
+                  "question": "In a circle of radius 5 units, what is the length of the longest chord? Is there a smallest non-zero chord?"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Complete Rotational & Reflection Symmetries of a Circle",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 93,
+                  "type": "application",
+                  "question": "Jamuna has a circular piece of paper and wants to find its centre by folding. Explain how reflection symmetry along diameters solves her problem."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Unique Circumcircle Through Three Non-Collinear Points (Theorem 1) & Circumcentre Location",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 98,
+                  "type": "reasoning",
+                  "question": "For three collinear points A, B, C, prove why the perpendicular bisectors of AB and BC are parallel, and conclude how many points a straight line can share with a circle at most."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Circle as a Locus & Fundamental Circle Terms",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "circle parts chord diameter radius arc labeled",
+              "search_video_query": "circle definitions chord diameter radius arc class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw circle with centre A (Fig. 5.3), radii AB and AC, chord BC, diameter EAD through A, and highlight central angle ∠BAC subtended by chord BC."
+            },
+            {
+              "concept_title": "Complete Rotational & Reflection Symmetries of a Circle",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "circle reflection symmetry diameters rotational symmetry",
+              "search_video_query": "rotational and reflection symmetry of circle class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw circle with 4 dashed diameter crease lines intersecting at centre O and a curved rotation arrow showing invariance under any rotation angle θ."
+            },
+            {
+              "concept_title": "Unique Circumcircle Through Three Non-Collinear Points (Theorem 1) & Circumcentre Location",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "circumcentre acute obtuse right triangle positions",
+              "search_video_query": "circumcircle and circumcentre of triangle class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw 3 side-by-side circumcircles matching Figs. 5.5, 5.6, 5.7: (1) Acute △ABC with O inside, (2) Obtuse △ABC with O outside, (3) Right △ABC with O at exact midpoint of hypotenuse AB."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-29",
+          "title": "Session 2: Chords, Subtended Angles, Perpendicular Bisectors & Distance Properties",
+          "description": "Proving Theorems 2–8 on equal chords, central angles, perpendicular bisectors of chords, equidistant chords, longer chords lying closer to centre, and numericals on parallel chords.",
+          "subtopics": [
+            "5.4 Equal Chords & Equal Central Angles (Theorems 2 & 3)",
+            "5.5 Midpoints & Perpendiculars from Centre to Chords (Theorems 4 & 5)",
+            "5.6 Distance of Equal & Unequal Chords from Centre (Theorems 6, 7 & 8)"
+          ],
+          "key_concepts": [
+            "Equal Chords Subtend Equal Central Angles & Converse (Theorems 2 & 3)",
+            "Perpendicular from Centre Bisects Chord & Converse (Theorems 4 & 5)",
+            "Equidistant Equal Chords & Longer Chord Closer to Centre (Theorems 6, 7, 8)",
+            "Parallel Chords & Chord-Distance Numericals via 2√(r² − d²)"
+          ],
+          "success_criteria": "Student proves Theorems 2–8 using SSS, SAS, RHS congruence and Baudhāyana-Pythagoras Theorem, and solves single-chord and parallel-chord distance numericals (C-7.3, CG-9).",
+          "common_misconceptions": [
+            "Using the full chord length L instead of the half-chord L ÷ 2 in Baudhāyana-Pythagoras r² = d² + (L ÷ 2)².",
+            "Adding distances of two parallel chords on the SAME side of the centre instead of subtracting them (opposite sides → add; same side → subtract).",
+            "Assuming Theorem 8 means chord length is inversely proportional to distance (doubling d does NOT halve L)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Chord-Centre Perpendicularity (Theorems 4 & 5)",
+              "definition": "The segment from centre to chord midpoint is ⊥ to the chord; conversely, the perpendicular from centre to chord bisects it.",
+              "si_units": ""
+            },
+            {
+              "concept": "Chord Distance Relation (Theorems 6, 7 & 8)",
+              "definition": "Equal chords are equidistant from centre (and conversely); among unequal chords, the longer chord is closer to centre, with chord length L = 2√(r² − d²).",
+              "si_units": "cm / units"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 101,
+              "exact_heading": "Exercise Set 5.3 (Q3)",
+              "problem": "Two parallel chords of lengths 6 cm and 8 cm lie on opposite sides of the centre of a circle of radius 5 cm. Find the distance between their midpoints.",
+              "given": "Radius r = 5 cm; chord AB = 6 cm, chord CD = 8 cm on opposite sides of centre O; midpoints M, N.",
+              "formula": "Perpendicular from centre bisects chord (Theorem 5); d = √[r² − (L ÷ 2)²].",
+              "substitution": "AM = 6 ÷ 2 = 3 cm, CN = 8 ÷ 2 = 4 cm. OM = √(5² − 3²); ON = √(5² − 4²).",
+              "calculation": "OM = √(25 − 9) = √16 = 4 cm; ON = √(25 − 16) = √9 = 3 cm. Since chords are parallel and on opposite sides of O, M–O–N is collinear, so distance MN = OM + ON = 4 + 3 = 7 cm.",
+              "finalAnswer": "7 cm",
+              "unit": "cm",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Opposite-Side Parallel Chords (AB = 6 cm, CD = 8 cm, r = 5 cm)",
+                "circles": [
+                  "{\"center\":[0,0],\"radius\":5,\"label\":\"r = 5 cm\",\"fillColor\":\"#3B82F6\",\"fillOpacity\":0.1}"
+                ],
+                "segments": [
+                  "{\"start\":[-3,4],\"end\":[3,4],\"label\":\"AB = 6 cm (OM = 4)\"}",
+                  "{\"start\":[-4,-3],\"end\":[4,-3],\"label\":\"CD = 8 cm (ON = 3)\"}",
+                  "{\"start\":[0,4],\"end\":[0,-3],\"label\":\"MN = 7 cm\"}"
+                ],
+                "points": "O(0, 0), M(0, 4), N(0, -3)",
+                "what": "Plot circle of radius 5 cm at O(0,0), top chord AB = 6 at y = 4, bottom chord CD = 8 at y = −3, and perpendicular MN = 7 cm."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 105,
+              "exact_heading": "Theorem 8 Proof (Fig. 5.16)",
+              "problem": "Prove that if AB and DE are two chords of a circle with centre C such that AB > DE, then the perpendicular distance CF from C to AB is less than CG from C to DE.",
+              "given": "Circle with centre C and radius r = AC = CD; chords AB > DE; CF ⊥ AB and CG ⊥ DE.",
+              "formula": "By Theorem 5, AF = AB ÷ 2 and GD = DE ÷ 2; by Baudhāyana-Pythagoras, r² = CF² + AF² = CG² + GD².",
+              "substitution": "Since AB > DE, we have AF > GD, so AF² > GD².",
+              "calculation": "CF² + AF² = CG² + GD² → CG² − CF² = AF² − GD² > 0 → CG² > CF². Since lengths are positive, CF < CG.",
+              "finalAnswer": "CF < CG (longer chord is closer to the centre)",
+              "unit": "",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Theorem 8: Longer Chord AB Lies Closer to Centre (CF < CG)",
+                "what": "Draw circle with centre C, longer chord AB (shorter distance CF) and shorter chord DE (longer distance CG), marking right angles at F and G and radii CA = CD = r."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 115,
+              "exact_heading": "End-of-Chapter Exercises (Q18)",
+              "problem": "Two parallel chords of lengths 10 cm and 24 cm lie on the same side of the centre of a circle, and the distance between them is 7 cm. Find the radius of the circle.",
+              "given": "Chords AB = 10 cm (half = 5 cm) and CD = 24 cm (half = 12 cm) on the same side of O; distance MN = 7 cm.",
+              "formula": "Longer chord CD is closer to O: let ON = d cm, then OM = (d + 7) cm; r² = ON² + 12² = OM² + 5².",
+              "substitution": "d² + 12² = (d + 7)² + 5²",
+              "calculation": "d² + 144 = d² + 14d + 49 + 25 → 144 = 14d + 74 → 14d = 70 → d = 5 cm. Now r² = 5² + 12² = 25 + 144 = 169 → r = √169 = 13 cm.",
+              "finalAnswer": "13 cm",
+              "unit": "cm",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Same-Side Parallel Chords (10 cm & 24 cm, r = 13 cm)",
+                "circles": [
+                  "{\"center\":[0,0],\"radius\":13,\"label\":\"r = 13 cm\",\"fillColor\":\"#10B981\",\"fillOpacity\":0.1}"
+                ],
+                "segments": [
+                  "{\"start\":[-5,12],\"end\":[5,12],\"label\":\"AB = 10 cm\"}",
+                  "{\"start\":[-12,5],\"end\":[12,5],\"label\":\"CD = 24 cm\"}",
+                  "{\"start\":[0,5],\"end\":[0,12],\"label\":\"MN = 7 cm\"}"
+                ],
+                "points": "O(0, 0), N(0, 5), M(0, 12)",
+                "what": "Plot circle r = 13 cm with horizontal chords CD = 24 at y = 5 and AB = 10 at y = 12 (same side of O, MN = 7 cm)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Equal Chords Subtend Equal Central Angles & Converse (Theorems 2 & 3)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 100,
+                  "type": "proof",
+                  "question": "Prove Theorem 2 using SSS congruence and Theorem 3 using SAS congruence."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Perpendicular from Centre Bisects Chord & Converse (Theorems 4 & 5)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 101,
+                  "type": "proof",
+                  "question": "An isosceles △ABC with AB = AC is inscribed in a circle. Prove that the altitude from A to BC passes through the centre of the circle."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Equidistant Equal Chords & Longer Chord Closer to Centre (Theorems 6, 7, 8)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 115,
+                  "type": "proof",
+                  "question": "Let A be any interior point of a circle with centre O. Prove that the shortest chord passing through A is perpendicular to OA."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Parallel Chords & Chord-Distance Numericals via 2√(r² − d²)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 114,
+                  "type": "numerical",
+                  "question": "A circle has radius 15 cm and a chord is 9 cm from the centre. Find the chord length."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Equal Chords Subtend Equal Central Angles & Converse (Theorems 2 & 3)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "equal chords subtend equal angles at centre",
+              "search_video_query": "equal chords subtend equal angles at centre class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw circle with centre C and two congruent triangles △CAB ≅ △CDE (Fig. 5.9–5.10) with tick marks on radii r and chords AB = DE, marking ∠ACB = ∠DCE = 54°."
+            },
+            {
+              "concept_title": "Perpendicular from Centre Bisects Chord & Converse (Theorems 4 & 5)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "perpendicular from centre bisects chord right triangle",
+              "search_video_query": "perpendicular from centre to chord bisects it class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw circle with centre C, chord AB, midpoint M, segment CM ⊥ AB with 90° box at M, equal ticks on AM = BM, and radii CA = CB = r (Fig. 5.12)."
+            },
+            {
+              "concept_title": "Equidistant Equal Chords & Longer Chord Closer to Centre (Theorems 6, 7, 8)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "unequal chords distance from centre circle theorem",
+              "search_video_query": "longer chord is closer to centre proof class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw circle with centre C (Fig. 5.16) showing longer chord AB closer to C (perpendicular CF) and shorter chord DE farther from C (perpendicular CG), with right triangles △CFA and △CGD."
+            },
+            {
+              "concept_title": "Parallel Chords & Chord-Distance Numericals via 2√(r² − d²)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "two parallel chords same side of centre radius",
+              "search_video_query": "parallel chords distance numericals circles class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw circle of radius 13 cm with centre O and two horizontal parallel chords AB = 10 cm (at y = 12) and CD = 24 cm (at y = 5) on the same side of O, labeling MN = 7 cm and right triangles 5-12-13."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-30",
+          "title": "Session 3: Arcs, Central vs Inscribed Angles, Semicircle Corollary & Cyclic 4-gons",
+          "description": "Minor and major arcs, central-angle-is-double theorem (Theorem 9) across cases, angles in the same segment, angle in a semicircle = 90°, concyclicity test (Theorem 10), and cyclic quadrilaterals (Theorems 11 & 12).",
+          "subtopics": [
+            "5.7 Minor/Major Arcs & Central Angle = 2 × Inscribed Angle (Theorem 9)",
+            "Angles in the Same Segment & Angle in a Semicircle Corollary (90°)",
+            "5.8 Concyclicity of Four Points & Cyclic Quadrilaterals (Theorems 10, 11 & 12)"
+          ],
+          "key_concepts": [
+            "Central Angle vs Inscribed Angle Theorem (Theorem 9 — Both Cases)",
+            "Angles in the Same Segment & Angle in a Semicircle (90°)",
+            "Concyclicity Test & Cyclic Quadrilaterals (Theorems 10, 11 & 12)",
+            "Cyclic Quadrilateral Proofs & Angle-Chasing Numericals"
+          ],
+          "success_criteria": "Student proves Theorem 9 (both interior and exterior ray cases) and Theorems 10–12, verifies whether four points are concyclic, and solves cyclic quadrilateral angle problems (CG-4, C-7.3, CG-9).",
+          "common_misconceptions": [
+            "Applying ∠centre = 2 × ∠inscribed to the minor central angle when the inscribed vertex lies ON the minor arc (it must use the reflex central angle of the major arc!).",
+            "Thinking opposite angles of ANY quadrilateral sum to 180° instead of only CYCLIC quadrilaterals.",
+            "Confusing adjacent supplementary angles (in a parallelogram) with opposite supplementary angles (in a cyclic quadrilateral)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Theorem 9 (Central vs Inscribed Angle)",
+              "definition": "The angle subtended by an arc at the centre of a circle is double the angle subtended by it at any point on the circle outside the arc.",
+              "si_units": "degrees (°)"
+            },
+            {
+              "concept": "Cyclic Quadrilateral Theorems (11 & 12)",
+              "definition": "The sum of either pair of opposite angles of a cyclic 4-gon is 180°; conversely, if two opposite angles of a quadrilateral sum to 180°, its vertices are concyclic.",
+              "si_units": "degrees (°)"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 108,
+              "exact_heading": "Theorem 9 Proof (Fig. 5.21)",
+              "problem": "Prove that the angle subtended by arc AFB at centre C is double the angle subtended at point D outside arc AFB (case where DC extended cuts arc AFB at E).",
+              "given": "Circle with centre C, arc AFB, point D on remaining circle; ray DC meets arc AFB at E.",
+              "formula": "Isosceles triangle base angles are equal; Exterior Angle Theorem = sum of two interior opposite angles.",
+              "substitution": "In △DCB, CB = CD = r → ∠CBD = ∠CDB. In △DCA, CA = CD = r → ∠CAD = ∠CDA.",
+              "calculation": "Exterior ∠BCE = ∠CBD + ∠CDB = 2∠BDC. Exterior ∠ACE = ∠CAD + ∠CDA = 2∠CDA. Add both: ∠BCA = ∠BCE + ∠ACE = 2(∠BDC + ∠CDA) = 2∠BDA.",
+              "finalAnswer": "∠BCA = 2∠BDA",
+              "unit": "°",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Theorem 9 Proof Geometry: Central ∠BCA = 2 × Inscribed ∠BDA",
+                "what": "Circle with centre C, arc AFB, inscribed vertex D, ray D–C–E, radii CA = CB = CD with equal-angle ticks showing exterior angles ∠BCE = 2∠BDC and ∠ACE = 2∠CDA."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 112,
+              "exact_heading": "Theorem 11 Proof (Fig. 5.28)",
+              "problem": "Prove that the sum of opposite angles of a cyclic quadrilateral ABCD inscribed in a circle with centre O is 180°.",
+              "given": "Cyclic quadrilateral ABCD with vertices on a circle of centre O.",
+              "formula": "Theorem 9: Inscribed angle = (1 ÷ 2) × central angle subtended by the opposite arc.",
+              "substitution": "∠BAD = (1 ÷ 2) × (reflex ∠BOD) [for arc BCD]; ∠BCD = (1 ÷ 2) × (∠BOD) [for arc BAD].",
+              "calculation": "Add the two equations: ∠BAD + ∠BCD = (1 ÷ 2) × (reflex ∠BOD + ∠BOD) = (1 ÷ 2) × (complete angle at O) = (1 ÷ 2) × 360° = 180°.",
+              "finalAnswer": "∠BAD + ∠BCD = 180°",
+              "unit": "°",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Theorem 11 Proof: Cyclic Quad ABCD & Reflex ∠BOD",
+                "what": "Draw circle centred at O with inscribed quadrilateral ABCD and radii OB, OD highlighting central ∠BOD (= 2∠C) and reflex ∠BOD (= 2∠A) summing to 360°."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 114,
+              "exact_heading": "End-of-Chapter Exercises (Q8 & Q14)",
+              "problem": "(a) Cyclic quadrilateral PQRS has ∠P = (2x + 10)° and ∠R = (3x − 20)°. Find x, ∠P, and ∠R. (b) Prove that a rectangle is the only parallelogram that can be inscribed in a circle.",
+              "given": "(a) Opposite angles ∠P and ∠R of cyclic PQRS; (b) Cyclic parallelogram ABCD.",
+              "formula": "Theorem 11: opposite angles of a cyclic quadrilateral sum to 180°; opposite angles of a parallelogram are equal.",
+              "substitution": "(a) (2x + 10) + (3x − 20) = 180. (b) In parallelogram ABCD, ∠A = ∠C and ∠A + ∠C = 180°.",
+              "calculation": "(a) 5x − 10 = 180 → 5x = 190 → x = 38. Hence ∠P = 2(38) + 10 = 86° and ∠R = 3(38) − 20 = 94° (check: 86° + 94° = 180°). (b) 2∠A = 180° → ∠A = ∠C = 90°; similarly ∠B = ∠D = 90°, so ABCD must be a rectangle.",
+              "finalAnswer": "(a) x = 38, ∠P = 86°, ∠R = 94°; (b) Every cyclic parallelogram has all 90° angles (rectangle)",
+              "unit": "°",
+              "visual_cue": {
+                "tool": "draw_shape",
+                "shape": "rectangle",
+                "label": "Cyclic Parallelogram → Rectangle (90° each)",
+                "what": "Draw cyclic quad PQRS labeled ∠P = 86°, ∠R = 94° (sum 180°) alongside inscribed rectangle ABCD showing all angles 90°."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Central Angle vs Inscribed Angle Theorem (Theorem 9 — Both Cases)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 109,
+                  "type": "proof",
+                  "question": "Prove Theorem 9 for the second case (Fig. 5.22) where ray DC extended meets the circle at E outside arc AFB."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Angles in the Same Segment & Angle in a Semicircle (90°)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 116,
+                  "type": "proof",
+                  "question": "Using Fig. 5.30 (joining radius OA to point A on the semicircle above diameter BC), prove ∠BAC = 90° using isosceles triangles without directly invoking Theorem 9."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Concyclicity Test & Cyclic Quadrilaterals (Theorems 10, 11 & 12)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 113,
+                  "type": "conceptual",
+                  "question": "Can a cyclic quadrilateral have angles ∠A = 80°, ∠B = 110°, ∠C = 100°, and ∠D = 70° in order? Justify using Theorem 12."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Cyclic Quadrilateral Proofs & Angle-Chasing Numericals",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 115,
+                  "type": "proof",
+                  "question": "For cyclic quadrilateral ABCD, prove that the exterior angle ∠CDE (where CD is extended to E) equals the interior opposite angle ∠ABC."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Central Angle vs Inscribed Angle Theorem (Theorem 9 — Both Cases)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "central angle double inscribed angle circle proof",
+              "search_video_query": "angle subtended by arc at centre theorem class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw circle with centre C, arc AFB, inscribed point D, dashed diameter ray D–C–E (Fig. 5.21), showing ∠BCA = 2∠BDA with exterior angles ∠BCE = 2∠BDC and ∠ACE = 2∠CDA."
+            },
+            {
+              "concept_title": "Angles in the Same Segment & Angle in a Semicircle (90°)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "angles in same segment and semicircle right angle",
+              "search_video_query": "angle in a semicircle is 90 degrees proof class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw two circles side by side: (1) Fig. 5.23 showing arc AXB subtending equal angles ∠AEB = ∠ADB = ∠AFB; (2) Fig. 5.24 showing diameter AB with ∠ADB = 90° right-angle symbol."
+            },
+            {
+              "concept_title": "Concyclicity Test & Cyclic Quadrilaterals (Theorems 10, 11 & 12)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "cyclic quadrilateral opposite angles 180 degrees proof",
+              "search_video_query": "cyclic quadrilateral theorem proof class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw circle with centre O and inscribed quadrilateral ABCD (Fig. 5.28), radii OB and OD, highlighting interior ∠BOD and dashed reflex ∠BOD summing to 360° → ∠A + ∠C = 180°."
+            },
+            {
+              "concept_title": "Cyclic Quadrilateral Proofs & Angle-Chasing Numericals",
+              "preferred_tool": "draw_table",
+              "search_image_query": "circle theorems summary chart class 9",
+              "search_video_query": "all circle theorems revision class 9",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Create 3-column Master Theorem Reference Table [Theorem #, Statement, Proof Tool Used] summarising Theorems 1 to 12 across Ch 5."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

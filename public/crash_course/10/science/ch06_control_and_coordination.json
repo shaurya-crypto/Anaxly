@@ -1,0 +1,328 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Science",
+      "term": "Mid-Term",
+      "chapter_number": 6,
+      "chapter_title": "Control and Coordination",
+      "session_count": 2,
+      "ncert_pdf_filename": "jesc106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-29",
+          "2026-12-30"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Neuron Structure, Impulse Conduction & Synapse",
+          "Reflex Action vs Voluntary & Involuntary Actions (Reflex Arc)",
+          "Human Brain Regions (Fore-brain, Mid-brain, Cerebellum, Medulla)",
+          "Plant Movements (Turgor Nastic vs Tropic Growth & Phototropism Auxin)",
+          "Plant Hormones (Auxin, Gibberellin, Cytokinin, Abscisic Acid)",
+          "Human Endocrine Glands, Adrenaline Fight-or-Flight & Feedback Mechanism"
+        ],
+        "summary_60s": [
+          "Neuron impulse path: Receptors (gustatory taste, olfactory smell) → Dendrite tip (chemical reaction creates electrical impulse) → Cell body → Axon → Nerve ending (releases neurotransmitter chemicals across SYNAPSE) → next neuron dendrite / neuromuscular junction.",
+          "Reflex arc (formed in spinal cord for emergency speed): Stimulus → Receptor → Sensory neuron → Relay neuron (Spinal cord) → Motor neuron → Effector (muscle) → Response (signal also sent up to brain for awareness).",
+          "Human Brain (protected by bony cranium + fluid shock-absorber; spinal cord by vertebral column): Fore-brain/Cerebrum (main thinking, memory, senses, voluntary motor, hunger centre); Hind-brain Medulla (involuntary BP, salivation, vomiting); Hind-brain Cerebellum (posture, balance, precision of voluntary actions).",
+          "Plant movements: (1) Growth-independent immediate touch response in Mimosa (chhui-mui) via electrical-chemical cell-to-cell signal & water-content turgor change (no nerves/muscles); (2) Directional growth tropisms: Phototropism (light), Geotropism (gravity), Hydrotropism (water), Chemotropism (pollen tube to ovule).",
+          "Four Plant Hormones: Auxin (shoot tip cell elongation → diffuses to SHADY side causing bending toward light; coils pea tendrils), Gibberellins (stem growth), Cytokinins (cell division in fruits/seeds), Abscisic acid (inhibits growth, leaf wilting).",
+          "Animal Endocrine Glands (Table 6.1): Pituitary (Growth hormone — deficiency = dwarfism), Thyroid (Thyroxin needs iodine — deficiency = goitre, regulates carb/protein/fat metabolism), Pancreas (Insulin — regulates blood sugar, deficiency = diabetes), Adrenal (Adrenaline — fight/flight), Testes (Testosterone), Ovaries (Oestrogen), Hypothalamus (releasing hormones). Regulated by feedback mechanism."
+        ],
+        "flashcards": [
+          {
+            "front": "What happens at the synapse between two neurons (Intext Q2)?",
+            "back": "At the axon's nerve ending, the electrical impulse triggers release of chemicals (neurotransmitters) that cross the microscopic gap (synapse) and initiate a fresh electrical impulse in the dendrite of the next neuron (ensuring one-way travel).",
+            "tag": "Synapse Core"
+          },
+          {
+            "front": "Why are reflex arcs formed in the spinal cord instead of waiting for the brain to think?",
+            "back": "Thinking involves complex networks of many neurons in the fore-brain and takes too long in urgent dangers (like touching a flame). Connecting sensory and motor nerves directly via a relay neuron in the spinal cord gives an instant protective response.",
+            "tag": "Reflex Arc Reason"
+          },
+          {
+            "front": "Distinguish Cerebrum, Cerebellum, and Medulla in one line each.",
+            "back": "Cerebrum (Fore-brain): thinking, reasoning, memory, voluntary control, senses. Cerebellum (Hind-brain): posture, balance, precision (riding a bicycle, picking a pencil). Medulla (Hind-brain): involuntary actions (BP, salivation, vomiting).",
+            "tag": "Brain MCQ Staple"
+          },
+          {
+            "front": "How do animal muscle cells move vs how do Mimosa (chhui-mui) plant cells move?",
+            "back": "Animal muscle cells shorten by rearranging special contractile PROTEINS in response to nerve electrical impulses. Mimosa leaf cells change shape by changing their WATER content (swelling/shrinking via turgor pressure) without specialised nerves or muscles.",
+            "tag": "Exercise Q12 Classic"
+          },
+          {
+            "front": "Explain step-by-step how Auxin causes a shoot to bend towards light (Phototropism).",
+            "back": "Auxin is synthesised at the shoot tip. When unilateral light falls on the plant, auxin diffuses toward the SHADY side of the shoot, stimulating cells on the shady side to grow longer than the lit side → shoot curves toward light!",
+            "tag": "High-Yield Mechanism"
+          },
+          {
+            "front": "List FOUR physiological changes triggered when Adrenaline is secreted into blood during fear/emergency.",
+            "back": "(1) Heart beats faster → more O₂ to muscles; (2) Small arteries to digestive system & skin constrict → blood diverted to skeletal muscles; (3) Diaphragm & rib muscles contract faster → breathing rate rises; (4) Ready for fight or flight.",
+            "tag": "3-Mark Board Staple"
+          },
+          {
+            "front": "Why is iodised salt recommended in our diet, and what happens if iodine is deficient?",
+            "back": "Iodine is essential for the thyroid gland to synthesise thyroxin (which regulates carbohydrate, protein, and fat metabolism). Iodine deficiency causes goitre (swollen neck).",
+            "tag": "Endocrine Staple"
+          },
+          {
+            "front": "Give an example of how the Feedback Mechanism regulates hormone secretion.",
+            "back": "When blood sugar rises, pancreatic cells detect it and secrete MORE insulin to lower sugar; as blood sugar falls back to normal, insulin secretion is automatically reduced.",
+            "tag": "Feedback Concept"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Name the part of a neuron where (i) information is acquired, (ii) it travels as an electrical impulse, and (iii) it converts into a chemical signal.",
+            "answer": "(i) Dendritic tip; (ii) Axon (from dendrite → cell body → axon); (iii) Nerve ending (axon terminal at synapse).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "(i) Dendrite",
+              "(ii) Axon",
+              "(iii) Nerve ending / synapse"
+            ]
+          },
+          {
+            "question": "Which signals get disrupted in case of a spinal cord injury?",
+            "answer": "Both reflex actions (coordinated in the spinal cord) AND sensory/motor nerve impulses travelling between the brain and body parts below the injury get disrupted.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Reflex actions disrupted",
+              "Brain–body sensory/motor relay disrupted"
+            ]
+          },
+          {
+            "question": "Name one plant hormone that promotes cell division, one that promotes stem elongation, and one that inhibits growth.",
+            "answer": "Cell division: Cytokinin; Stem elongation: Auxin / Gibberellin; Growth inhibitor: Abscisic acid (ABA).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Cytokinin",
+              "Auxin or Gibberellin",
+              "Abscisic acid"
+            ]
+          },
+          {
+            "question": "Give one example each of phototropism, positive geotropism, negative geotropism, and chemotropism.",
+            "answer": "Phototropism: shoot bending toward light; Positive geotropism: root growing downward; Negative geotropism: shoot growing upward; Chemotropism: pollen tube growing toward ovule.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "All 4 correct examples matching positive/negative directions"
+            ]
+          },
+          {
+            "question": "Why are diabetic patients advised less sugar and given insulin injections?",
+            "answer": "Their pancreas fails to secrete adequate insulin to regulate blood sugar, causing harmful blood glucose spikes; insulin injections restore normal blood sugar levels.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Pancreas insufficient insulin → high blood sugar",
+              "Insulin injections regulate glucose level"
+            ]
+          },
+          {
+            "question": "Which part of the brain controls (a) walking in a straight line, (b) vomiting & blood pressure, and (c) sensation of feeling full after eating?",
+            "answer": "(a) Cerebellum (hind-brain), (b) Medulla (hind-brain), (c) Hunger centre in Fore-brain.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "(a) Cerebellum",
+              "(b) Medulla",
+              "(c) Fore-brain"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-29",
+          "title": "Session 1: Animal Nervous System, Neuron, Reflex Arc & Human Brain",
+          "description": "Trace electrical-to-chemical signal transmission across neurons and neuromuscular junctions (Fig. 6.1), map the spinal reflex arc (Fig. 6.2), and assign exact functional roles and protection mechanisms to the human brain and spinal cord (Fig. 6.3).",
+          "subtopics": [
+            "Receptors (gustatory, olfactory — Activity 6.1), neuron anatomy & synaptic transmission (Fig. 6.1)",
+            "Reflex action, reflex arc pathway (Fig. 6.2) & role of spinal cord vs brain",
+            "CNS (brain + spinal cord) vs PNS (cranial & spinal nerves)",
+            "Human brain structure & functions: Fore-brain (cerebrum, hunger centre), Mid-brain, Hind-brain (pons, medulla, cerebellum) (Fig. 6.3)",
+            "Bony cranium + cerebrospinal fluid protection & muscle-protein contraction mechanism"
+          ],
+          "key_concepts": [
+            "Neuron Conduction & Chemical Synapse Transmission",
+            "Reflex Arc Pathway vs Voluntary & Involuntary Actions",
+            "Human Brain Functional Map & Protection"
+          ],
+          "success_criteria": "Can draw and label a neuron and reflex arc cleanly, distinguish reflex vs involuntary vs voluntary actions with examples, and identify the exact brain region responsible for any described action.",
+          "common_misconceptions": [
+            "Saying the brain plays ZERO role in reflex action (reflex arcs execute fast in the spinal cord, but sensory info IS forwarded to the brain so we feel pain and remember it!).",
+            "Confusing Cerebrum (thinking/memory) with Cerebellum (balance/posture) or Medulla (involuntary heart/BP/vomiting)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Synapse",
+              "definition": "The microscopic functional gap between the axon terminal (nerve ending) of one neuron and the dendrite of the next neuron where electrical impulses are converted into chemical signals for onward transmission.",
+              "si_units": ""
+            },
+            {
+              "concept": "Reflex Arc",
+              "definition": "The direct neural pathway connecting sensory receptors through sensory neurons, spinal relay neurons, and motor neurons to effector muscles for rapid automatic responses.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Figure 6.2 & Exercise Q10 (Reflex Arc vs Involuntary Action)",
+              "problem": "Trace the complete reflex arc when your hand accidentally touches a hot pan, and explain how reflex actions differ from involuntary actions like heartbeat.",
+              "given": "Stimulus = heat from hot pan; effector = arm muscles.",
+              "formula": "Stimulus → Receptor → Sensory neuron → Relay neuron (Spinal cord) → Motor neuron → Effector → Response.",
+              "substitution": "Heat/pain receptors in skin → arm bicep muscle withdrawal.",
+              "calculation": "Step 1 (Detection): Heat/pain receptors in skin detect hot pan and trigger an electrical impulse.\nStep 2 (Afferent path): Sensory neuron carries impulse to the spinal cord (CNS).\nStep 3 (Integration): Relay neuron in spinal cord routes signal immediately to a motor neuron (while sending a secondary message up to the brain).\nStep 4 (Response): Motor neuron triggers arm muscle (effector) proteins to shorten → hand jerks back before burn worsens.\nStep 5 (Reflex vs Involuntary): Reflex actions (hand withdrawal, pupil constriction) are sudden emergency responses to external stimuli mainly via spinal cord; involuntary actions (heartbeat, digestion, BP) are continuous internal automatic functions controlled by mid-brain/medulla.",
+              "finalAnswer": "Spinal reflex arc completes withdrawal instantly; involuntary actions are continuous brain-stem functions.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Neuron Conduction & Chemical Synapse Transmission",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "diagram",
+                  "question": "Draw a neat labelled diagram of a neuron and explain how nerve impulses travel across a synapse."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Human Brain Functional Map & Protection",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "conceptual",
+                  "question": "Which part of the brain maintains posture and equilibrium? How are the brain and spinal cord protected from mechanical shock?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Neuron Conduction & Chemical Synapse Transmission",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "structure of neuron and neuromuscular junction NCERT figure 6.1",
+              "search_video_query": "neuron structure and synapse transmission animation class 10",
+              "diagram_type": "image",
+              "what_to_make": "Clean labeled diagram of Fig. 6.1(a) showing Dendrite, Cell body, Nucleus, Axon, and Nerve ending with directional arrow of impulse flow."
+            },
+            {
+              "concept_title": "Reflex Arc Pathway vs Voluntary & Involuntary Actions",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "reflex arc spinal cord diagram NCERT figure 6.2",
+              "search_video_query": "reflex action and reflex arc animation class 10",
+              "diagram_type": "flowchart",
+              "what_to_make": "Linear reflex arc flowchart: [Hot Pan (Stimulus)] → [Skin Heat Receptors] → [Sensory Neuron] → [Spinal Cord Relay Neuron (+ side branch: Message to Brain)] → [Motor Neuron] → [Arm Muscle (Effector)] → [Hand Withdrawn]."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2026-12-30",
+          "title": "Session 2: Coordination in Plants (Tropisms & Phytohormones) & Animal Endocrine System",
+          "description": "Compare immediate turgor movement in Mimosa with directional growth tropisms (Activity 6.2, Figs. 6.4–6.6), master all four plant hormones, and learn every human endocrine gland, hormone, deficiency disorder, and feedback loop (Fig. 6.7, Table 6.1).",
+          "subtopics": [
+            "Immediate growth-independent movement in Mimosa (turgor water change, Fig. 6.4)",
+            "Growth-dependent tropisms: phototropism (Activity 6.2, Fig. 6.5), geotropism (Fig. 6.6), hydrotropism, chemotropism, tendril thigmotropism",
+            "Limitations of electrical impulses & why chemical (hormonal) signalling is needed",
+            "Plant hormones: Auxin, Gibberellins, Cytokinins, Abscisic acid",
+            "Human endocrine glands (Fig. 6.7 & Table 6.1): Hypothalamus, Pituitary, Thyroid, Pancreas, Adrenal, Testes, Ovaries & Feedback mechanism"
+          ],
+          "key_concepts": [
+            "Growth-Independent (Turgor) vs Growth-Dependent (Tropic) Plant Movements",
+            "Plant Hormones (Auxin Phototropism & Growth Regulators)",
+            "Human Endocrine Glands, Adrenaline Response & Feedback Regulation"
+          ],
+          "success_criteria": "Can compare nervous vs hormonal control, explain auxin-mediated phototropism and tendril coiling, complete Table 6.1 accurately, and explain adrenaline emergency action and insulin feedback.",
+          "common_misconceptions": [
+            "Saying auxin moves to the SUNNY side of the stem during phototropism (auxin diffuses to the SHADY side so shady cells elongate faster, bending the shoot TOWARD light!).",
+            "Thinking tendrils grow faster on the side TOUCHING the support (the side AWAY from the support grows faster due to auxin, wrapping the tendril around the support!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Tropism",
+              "definition": "Directional growth movement of a plant part either toward (positive) or away from (negative) an environmental stimulus such as light, gravity, water, or chemicals.",
+              "si_units": ""
+            },
+            {
+              "concept": "Endocrine System & Feedback Mechanism",
+              "definition": "Ductless glands that secrete chemical messengers (hormones) directly into blood to act on distant target organs, with timing and quantity precisely regulated by feedback mechanisms.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Activity 6.2 (Phototropism) & Section 6.2.2 (Auxin Action)",
+              "problem": "Describe Apparatus → Observation → Inference for Activity 6.2 and explain the hormonal mechanism behind bending of the shoot towards window light.",
+              "given": "Conical flask with water, wire mesh, germinated bean seeds, cardboard box open on one side facing a sunlit window (Fig. 6.5).",
+              "formula": "Positive phototropism in shoots + negative phototropism in roots via unequal auxin distribution.",
+              "substitution": "Unilateral sunlight → auxin diffuses to shady side of shoot tip.",
+              "calculation": "Step 1 (Observation after 2–3 days): Shoots bend TOWARDS the window light (positively phototropic) while roots bend AWAY from light (negatively phototropic).\nStep 2 (Turning flask 180°): Old parts retain their curve, while NEW growing tips bend again toward light (shoots) and away from light (roots).\nStep 3 (Auxin Mechanism): Auxin synthesised at the shoot tip diffuses toward the shady side away from light. Higher auxin on the shady side stimulates cells there to elongate faster than cells on the illuminated side, curving the shoot towards light.",
+              "finalAnswer": "Unequal auxin-driven cell elongation on the shady side causes positive phototropism.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Growth-Independent (Turgor) vs Growth-Dependent (Tropic) Plant Movements",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "conceptual",
+                  "question": "How is the movement of leaves of the sensitive plant different from the movement of a shoot towards light? Design an experiment to demonstrate hydrotropism."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Human Endocrine Glands, Adrenaline Response & Feedback Regulation",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "conceptual",
+                  "question": "Compare and contrast nervous and hormonal mechanisms for control and coordination in animals."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Human Endocrine Glands, Adrenaline Response & Feedback Regulation",
+              "preferred_tool": "draw_table",
+              "search_image_query": "human endocrine glands hormones functions table 6.1 NCERT",
+              "search_video_query": "human endocrine system hormones and feedback class 10",
+              "diagram_type": "table",
+              "what_to_make": "Completed 7-row NCERT Table 6.1 (Pituitary/GH, Thyroid/Thyroxin, Pancreas/Insulin, Testes/Testosterone, Ovaries/Oestrogen, Adrenal/Adrenaline, Hypothalamus/Releasing hormones) plus Deficiency/Disorder column (dwarfism, goitre, diabetes)."
+            },
+            {
+              "concept_title": "Plant Hormones (Auxin Phototropism & Growth Regulators)",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "phototropism and geotropism plant NCERT figure 6.5 6.6",
+              "search_video_query": "plant hormones auxin phototropism animation class 10",
+              "diagram_type": "image",
+              "what_to_make": "Side-by-side diagrams of Fig. 6.5 (bean seedling in open box bending toward window light with auxin dots concentrated on shady side) and Fig. 6.6 (tilted pot showing negatively geotropic shoot and positively geotropic root)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

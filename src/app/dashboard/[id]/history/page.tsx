@@ -1,7 +1,8 @@
-import { DashboardRoute } from "@/components/dashboard/DashboardRoute";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
-export default function HistoryPage({ params }: { params: Promise<{ id: string }> }) {
-  return <DashboardRoute params={params} view="history" />;
+export default async function HistoryRedirectPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  redirect(`/dashboard/${id}/progress`);
 }

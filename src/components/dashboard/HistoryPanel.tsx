@@ -88,15 +88,15 @@ export function HistoryPanel({ userId, modules, progressRecords, curriculums, me
 
   return (
     <div className="space-y-8">
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[
           ['Lessons started', entries.length],
           ['Completed', completed.length],
           ['Average score', avgScore !== null ? `${avgScore}%` : '—'],
         ].map(([label, value]) => (
-          <div key={label as string} className="rounded-2xl border border-border-subtle bg-surface p-4 shadow-xs">
-            <p className="font-editorial text-3xl text-ink-primary">{value}</p>
-            <p className="mt-1 text-xs text-ink-muted">{label}</p>
+          <div key={label as string} className="rounded-xl border border-border-subtle bg-surface p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_1px_2px_rgba(31,56,82,0.04)]">
+            <p className="font-editorial text-3xl tracking-tight tabular-nums text-ink-primary">{value}</p>
+            <p className="mt-1 text-xs font-medium text-ink-muted">{label}</p>
           </div>
         ))}
       </div>
@@ -114,7 +114,7 @@ export function HistoryPanel({ userId, modules, progressRecords, curriculums, me
               key={id}
               type="button"
               onClick={() => setFilter(id)}
-              className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+              className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-[background-color,color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
                 filter === id ? 'bg-surface text-ink-primary shadow-xs' : 'text-ink-muted hover:text-ink-primary'
               }`}
             >
@@ -122,19 +122,26 @@ export function HistoryPanel({ userId, modules, progressRecords, curriculums, me
             </button>
           ))}
         </div>
-        <Link href={`/dashboard/${userId}/profile`} className="text-sm font-medium text-accent-warm hover:underline">
-          All saved notes →
+        <Link
+          href={`/dashboard/${userId}/tool/last-minute-revision`}
+          className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-accent-warm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+        >
+          <span>Revision &amp; notes</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_forward</span>
         </Link>
       </div>
 
       {!mounted ? (
-        <div className="h-64 animate-pulse rounded-2xl bg-canvas-soft" aria-hidden="true" />
+        <div className="h-64 rounded-2xl border border-border-subtle bg-canvas-soft/60" aria-hidden="true" />
       ) : shown.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border-subtle bg-surface py-16 text-center">
           <span className="material-symbols-outlined text-4xl text-ink-hairline">history</span>
           <p className="mt-2 text-sm text-ink-secondary">No lessons here yet.</p>
-          <Link href={`/dashboard/${userId}/learn`} className="mt-3 inline-block text-sm font-medium text-accent-warm hover:underline">
-            Start a lesson
+          <Link
+            href={`/dashboard/${userId}/schedule`}
+            className="mt-3 inline-block rounded-md text-sm font-medium text-accent-warm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+          >
+            Open schedule
           </Link>
         </div>
       ) : (
@@ -150,7 +157,7 @@ export function HistoryPanel({ userId, modules, progressRecords, curriculums, me
                         e.status === 'completed' ? 'bg-accent-sage' : 'bg-accent-warm'
                       }`}
                     />
-                    <div className="group flex flex-col gap-3 rounded-2xl border border-border-subtle bg-surface p-4 shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md sm:flex-row sm:items-center">
+                    <div className="group flex flex-col gap-3 rounded-2xl border border-border-subtle bg-surface p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_1px_2px_rgba(31,56,82,0.04)] transition-[transform,border-color,box-shadow] duration-150 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:border-border-strong hover:shadow-soft sm:flex-row sm:items-center">
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold text-ink-primary">{e.title}</p>
                         <p className="mt-0.5 text-xs text-ink-muted">
@@ -168,7 +175,7 @@ export function HistoryPanel({ userId, modules, progressRecords, curriculums, me
                         </span>
                         <Link
                           href={`/dashboard/${userId}/class/${e.id}`}
-                          className="rounded-lg border border-border-subtle px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:bg-canvas-soft"
+                          className="rounded-lg border border-border-subtle px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
                         >
                           {e.status === 'completed' ? 'Review' : 'Resume'}
                         </Link>

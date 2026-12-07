@@ -23,6 +23,7 @@ import {
 import { evaluateMathExpression } from '@/lib/mathEvaluator'
 import { isLegitimateGraphTopic, isValidGraphPayload } from '@/lib/graphGating'
 import { BOARD_FONT_FAMILY, getTitleBottomY, getRightDockedBounds, computeImagePlacement } from './boardLayout'
+import { renderMermaidToSvg } from '@/lib/mermaidRenderer'
 
 // Configure Excalidraw to serve local font subsets from public/excalidraw-assets/
 // so full Unicode math/handwriting subsets load deterministically without CDN latency or missing glyphs.
@@ -128,7 +129,7 @@ export interface GreenChalkboardRef {
   setChalkColor: (colorNameOrHex: string) => void
   setBoardColor: (theme: 'green' | 'blackboard' | 'slate' | 'white') => void
   drawSvgDiagram: (title: string, svgMarkup: string, caption?: string, forceUpdate?: boolean) => void
-  drawImage?: (urlOrDataUrl: string, title?: string, caption?: string) => void
+  drawImage?: (urlOrDataUrl: string, title?: string, caption?: string, allowAdditional?: boolean) => void
   drawDiagramSkeleton?: (title: string) => void
   clearDiagramSkeleton?: (title?: string) => void
   drawGraph: (type?: string) => void
@@ -163,7 +164,7 @@ export interface GreenChalkboardRef {
   getActiveQuestion?: () => { text: string; y: number; height: number; pageIndex: number } | null
   getNextY?: () => number
   getCurrentPageIndex?: () => number
-  restoreBoardState?: (pages: WhiteboardPage[], files?: Record<string, any>) => void
+  restoreBoardState?: (pages: WhiteboardPage[], files?: Record<string, any>, targetPageIndex?: number) => void
 }
 
 interface WhiteboardPage {
@@ -533,6 +534,42 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     const operationQueueRef = useRef<Promise<any>>(Promise.resolve())
     const [activeChalkColor, setActiveChalkColor] = useState<string>(INK_PRIMARY)
     const activeChalkColorRef = useRef<string>(INK_PRIMARY)
+    const noteColorIndexRef = useRef<number>(0)
+    const NOTE_CHALK_PALETTE = [
+      INK_PRIMARY,
+      INK_BLUE,
+      INK_BOTANICAL,
+      INK_PURPLE,
+      INK_CYAN,
+      INK_AMBER,
+      INK_CORAL,
+    ]
+    const pickVariedChalkColor = (explicitColor?: string, text?: string): string => {
+      if (explicitColor && explicitColor.trim()) {
+        return resolveChalkColor(explicitColor, activeChalkColorRef.current)
+      }
+      const lower = (text || '').trim().toLowerCase()
+      if (/^(?:definition|law|theorem|principle|axiom|statement)\b/.test(lower)) {
+        return INK_BLUE
+      }
+      if (/^(?:formula|equation|identity|si\s*unit|unit)\b/.test(lower)) {
+        return INK_PURPLE
+      }
+      if (/^(?:intuition|analogy|example|real[\s\-]*life|observation)\b/.test(lower)) {
+        return INK_BOTANICAL
+      }
+      if (/^(?:note|tip|caution|pitfall|key|remember|important)\b/.test(lower)) {
+        return INK_AMBER
+      }
+      const chosen = NOTE_CHALK_PALETTE[noteColorIndexRef.current % NOTE_CHALK_PALETTE.length]
+      noteColorIndexRef.current += 1
+      return chosen
+    }
+    const isDegeneratePlaceholderText = (text: string): boolean => {
+      const t = (text || '').trim()
+      if (!t || /^[\s.…\-_*•●◦]+$/.test(t)) return true
+      return !/[a-zA-Z0-9\u0900-\u097F]/.test(t)
+    }
     const lastDrawnStudentAnswerRef = useRef<{ text: string; time: number } | null>(null)
     const lastExecutedActionTimeRef = useRef<Map<string, number>>(new Map())
     const inFlightImageKeysRef = useRef<Set<string>>(new Set())
@@ -786,9 +823,10 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     // Normalize text for duplicate detection while preserving math operators (+, -, =, √, scripts)
     const normalizeDedupeText = (text: string): string =>
       cleanChalkboardTypography(text)
+        .replace(/^(?:[•●◦▪▫*\-]\s*)+/gm, '')
         .toLowerCase()
         .replace(/^(note|step|breakdown|intuition|definition|q\d?|verdict|ans)[:\s\-]*/i, '')
-        .replace(/[\s,.:;!?'"`]+/g, '')
+        .replace(/[\s,.:;!?'"`•●◦▪▫]+/g, '')
         .trim()
 
     // Inspect board elements in the same problem scope to prevent duplicate writes without dropping shared formulas/answers across Q.1 and Q.2
@@ -805,6 +843,15 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           const elClean = normalizeDedupeText(el.text)
           if (elClean === clean) {
             return true
+          }
+          if (clean.length >= 28 && elClean.length >= 28) {
+            if (elClean.includes(clean) || clean.includes(elClean)) {
+              return true
+            }
+            const prefixLen = Math.min(36, clean.length, elClean.length)
+            if (prefixLen >= 28 && clean.slice(0, prefixLen) === elClean.slice(0, prefixLen)) {
+              return true
+            }
           }
         }
       }
@@ -1038,17 +1085,28 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         : currentPageIndexRef.current
 
       if (excalidrawAPI && pagesRef.current[currentPageIndexRef.current]) {
-        pagesRef.current[currentPageIndexRef.current].elements = getCurrentElements()
+        const liveEls = getCurrentElements()
+        if (liveEls.length > 0) {
+          pagesRef.current[currentPageIndexRef.current].elements = liveEls
+        }
       }
 
       const totalPages = pagesRef.current.length
       const curPage = pagesRef.current[curIdx]
-      if (!curPage) return 'CURRENT BOARD: Empty / Initialized'
+      if (!curPage) {
+        const fallbackNotes = getCurrentElements()
+          .filter((el: any) => el.type === 'text' && el.text)
+          .map((el: any) => el.text.trim())
+          .filter(Boolean)
+        return fallbackNotes.length > 0
+          ? `CHALKBOARD SNAPSHOT:\n  - Notes Already on Board:\n${fallbackNotes.map((n: string) => `    • ${n}`).join('\n')}`
+          : 'CURRENT BOARD: Active and clean — ready for new notes.'
+      }
 
       const lines: string[] = []
       lines.push(`CHALKBOARD SNAPSHOT (Page ${curIdx + 1} of ${totalPages}):`)
 
-      const curElements = curPage.elements || []
+      const curElements = (curPage.elements && curPage.elements.length > 0) ? curPage.elements : getCurrentElements()
       const pHeaderEl = curElements.find((el: any) => el.type === 'text' && (el.id?.startsWith('header_') || el.customData?.isTitle))
       const currentConceptName = pHeaderEl?.text?.replace(/\n/g, ' ') || (keyConcepts && keyConcepts[curIdx]) || `Concept ${curIdx + 1}`
       lines.push(`  - Active Concept: "${currentConceptName}"`)
@@ -1068,11 +1126,11 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
       lines.push(`ACTIVE PAGE ${curIdx + 1} ON BOARD RIGHT NOW:`)
 
-      // 1. Visual Diagrams
-      const diagrams = curElements.filter((el: any) => el.customData?.isSvgCard && el.customData?.diagramTitle)
+      // 1. Visual Diagrams & Images
+      const diagrams = curElements.filter((el: any) => (el.customData?.isSvgCard && el.customData?.diagramTitle) || (el.type === 'image' && el.customData?.diagramTitle))
       if (diagrams.length > 0) {
         const uniqueDiags = Array.from(new Set(diagrams.map((d: any) => d.customData.diagramTitle)))
-        lines.push(`  - Drawn Diagram(s): ${uniqueDiags.map(d => `"${d}"`).join(', ')} (Already drawn - do not redraw!)`)
+        lines.push(`  - Drawn Visual(s): ${uniqueDiags.map(d => `"${d}"`).join(', ')} (Already displayed on board)`)
       }
 
       // 2. Demonstration Videos
@@ -1101,14 +1159,15 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         lines.push(`  - Geometric Figure(s): ${uniqueShapes.join('; ')} (Already on board)`)
       }
 
-      // 5. Notes / Formulas
+      // 5. Notes / Formulas / Tables
       const textEls = curElements.filter(
         (el: any) =>
           el.type === 'text' &&
           !el.id?.startsWith('header_') &&
+          !el.customData?.isTitle &&
           el.customData?.isRough !== true &&
           el.text &&
-          !el.text.startsWith('0') && !el.text.match(/^[-+]?\d+$/)
+          !/^[-+]?\d+(?:\.\d+)?$/.test(el.text.trim())
       )
 
       const extractedNotes: string[] = []
@@ -1188,47 +1247,52 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       return lines.join('\n')
     }
 
-    // Sanitize raw SVG markup: parse via DOMParser, fix common Gemini output issues, return clean SVG or null
+    // Sanitize raw SVG markup: parse valid XML FIRST so closing tags (</rect>, </path>, </polygon>) are never corrupted
     const sanitizeSvg = (rawSvg: string): string | null => {
       if (typeof window === 'undefined' || typeof DOMParser === 'undefined') return rawSvg
       try {
-        // Fix common malformed XML issues from Gemini Live output before parsing
-        let fixed = rawSvg
-        // Escape unescaped ampersands (not already part of &amp; &lt; &gt; &apos; &quot; &#...)
-        fixed = fixed.replace(/&(?!amp;|lt;|gt;|apos;|quot;|#\d+;|#x[\da-fA-F]+;)/g, '&amp;')
-        // Self-close unclosed void elements common in SVG (e.g. <path d="..." > -> <path d="..." />)
-        fixed = fixed.replace(/<(path|circle|ellipse|rect|line|polygon|polyline|use|image|stop)\b([^>]*?)(?<!\/)>/gi,
+        const parser = new DOMParser()
+        const applyNormalizedAttrs = (svgEl: Element): string => {
+          if (!svgEl.hasAttribute('xmlns')) svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+          const vb = svgEl.getAttribute('viewBox')
+          const curW = svgEl.getAttribute('width')
+          const curH = svgEl.getAttribute('height')
+          if (vb && (!curW || !curH || curW.includes('%') || curH.includes('%'))) {
+            const parts = vb.trim().split(/[\s,]+/).map(Number)
+            if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+              if (!curW || curW.includes('%')) svgEl.setAttribute('width', String(parts[2]))
+              if (!curH || curH.includes('%')) svgEl.setAttribute('height', String(parts[3]))
+            }
+          }
+          return svgEl.outerHTML
+        }
+
+        // 1. Try direct strict XML parse (preserves valid Mermaid SVGs untouched)
+        const directDoc = parser.parseFromString(rawSvg, 'image/svg+xml')
+        if (!directDoc.querySelector('parsererror')) {
+          const directSvg = directDoc.querySelector('svg')
+          if (directSvg) return applyNormalizedAttrs(directSvg)
+        }
+
+        // 2. Recovery pass for malformed Gemini-generated SVGs: escape bare '&' and self-close unclosed tags ONLY without matching closing tags
+        let fixed = rawSvg.replace(/&(?!amp;|lt;|gt;|apos;|quot;|#\d+;|#x[\da-fA-F]+;)/g, '&amp;')
+        fixed = fixed.replace(/<(path|circle|ellipse|rect|line|polygon|polyline|use|image|stop)\b([^>]*?)(?<!\/)>(?!\s*<\/\1>)/gi,
           (match, tag, attrs) => {
             if (attrs.trim().endsWith('/')) return match
             return `<${tag}${attrs}/>`
           }
         )
-        const parser = new DOMParser()
         const doc = parser.parseFromString(fixed, 'image/svg+xml')
-        const parseError = doc.querySelector('parsererror')
-        if (parseError) {
-          // Last resort: try with text/html parser which is more forgiving
-          const htmlDoc = parser.parseFromString(`<body>${fixed}</body>`, 'text/html')
-          const svgEl = htmlDoc.querySelector('svg')
-          if (svgEl) {
-            if (!svgEl.hasAttribute('xmlns')) svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
-            return svgEl.outerHTML
-          }
-          return null
+        if (!doc.querySelector('parsererror')) {
+          const svgEl = doc.querySelector('svg')
+          if (svgEl) return applyNormalizedAttrs(svgEl)
         }
-        const svgEl = doc.querySelector('svg')
-        if (!svgEl) return null
-        if (!svgEl.hasAttribute('xmlns')) svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
-        // Ensure width/height are set (Excalidraw requires them)
-        const vb = svgEl.getAttribute('viewBox')
-        if (vb && (!svgEl.getAttribute('width') || !svgEl.getAttribute('height'))) {
-          const parts = vb.trim().split(/[\s,]+/).map(Number)
-          if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
-            if (!svgEl.getAttribute('width')) svgEl.setAttribute('width', String(parts[2]))
-            if (!svgEl.getAttribute('height')) svgEl.setAttribute('height', String(parts[3]))
-          }
-        }
-        return svgEl.outerHTML
+
+        // 3. Last resort: HTML parser fallback
+        const htmlDoc = parser.parseFromString(`<body>${fixed}</body>`, 'text/html')
+        const svgEl = htmlDoc.querySelector('svg')
+        if (svgEl) return applyNormalizedAttrs(svgEl)
+        return null
       } catch {
         return null
       }
@@ -1604,11 +1668,10 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       })
     }
 
-    // Switch between pages and notify parent to update concept tracking
+    // Switch between pages without auto-triggering AI teaching
     const switchPage = (targetIdx: number) => {
       goToPage(targetIdx)
       onPageChange?.(targetIdx)
-      onConceptGoto?.(targetIdx + 1)
     }
 
     // 1-Concept-Per-Page invariant: The chalkboard canvas scrolls smoothly vertically.
@@ -1999,15 +2062,32 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       }
     }
 
+    const ensureConceptTitleOnCurrentPage = async () => {
+      const currentEls = getCurrentElements()
+      if (currentEls.some((el: any) => el.customData?.isTitle === true)) return
+      const activeConcept = keyConcepts?.[currentPageIndexRef.current]
+      if (activeConcept && activeConcept.trim()) {
+        await drawTitle(activeConcept.trim(), INK_PRIMARY)
+      }
+    }
+
     // Draw Note with botanical indicator
     const drawNote = async (noteText: any, color?: string): Promise<{ status: string }> => {
       if (!excalidrawAPI) return { status: 'ignored_empty' }
       const raw = typeof noteText === 'string' ? noteText : (noteText?.content || noteText?.text || noteText?.note || (noteText ? JSON.stringify(noteText) : ''))
-      if (!raw?.trim()) return { status: 'ignored_empty' }
-      const clean = cleanChalkboardTypography(raw.trim())
+      const strippedRaw = (raw || '')
+        .trim()
+        .replace(/^(?:[•●◦▪▫*\-]\s+)+/, '')
+        .replace(/\n\s*[•●◦▪▫*\-]\s+/g, '\n')
+        .trim()
+      if (!strippedRaw || isDegeneratePlaceholderText(strippedRaw)) return { status: 'ignored_empty' }
+      const clean = cleanChalkboardTypography(strippedRaw)
+      if (isDegeneratePlaceholderText(clean)) return { status: 'ignored_empty' }
       if (checkIsRedundant(clean)) return { status: 'skipped_redundant' }
       if (isProblemStartText(clean)) advanceProblemScope()
       if (shouldSkipDuplicate('draw_note', clean)) return { status: 'skipped_duplicate' }
+
+      await ensureConceptTitleOnCurrentPage()
 
       const startX = 60
       const startY = getDynamicNextY(12)
@@ -2021,8 +2101,8 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       await checkAutoPageOverflow(totalH + 16)
       try {
         const { convertToExcalidrawElements } = await getExcalidrawModule()
-        const noteColor = resolveChalkColor(color, activeChalkColorRef.current)
-        const bulletColor = color ? noteColor : INK_BOTANICAL
+        const noteColor = pickVariedChalkColor(color, clean)
+        const bulletColor = noteColor === INK_PRIMARY ? INK_BOTANICAL : noteColor
         const writeToken = writeQueueTokenRef.current
         const problemScope = activeProblemKeyRef.current
 
@@ -2069,11 +2149,15 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     const drawStep = async (stepText: any, color?: string): Promise<{ status: string }> => {
       if (!excalidrawAPI) return { status: 'ignored_empty' }
       const raw = typeof stepText === 'string' ? stepText : (stepText?.content || stepText?.text || stepText?.step || (stepText ? JSON.stringify(stepText) : ''))
-      if (!raw?.trim()) return { status: 'ignored_empty' }
-      const clean = cleanChalkboardTypography(raw.trim())
+      const strippedRaw = (raw || '').trim().replace(/^(?:[•●◦▪▫*\-]\s+)+/, '').trim()
+      if (!strippedRaw || isDegeneratePlaceholderText(strippedRaw)) return { status: 'ignored_empty' }
+      const clean = cleanChalkboardTypography(strippedRaw)
+      if (isDegeneratePlaceholderText(clean)) return { status: 'ignored_empty' }
       if (checkIsRedundant(clean)) return { status: 'skipped_redundant' }
       if (isProblemStartText(clean)) advanceProblemScope()
       if (shouldSkipDuplicate('draw_step', clean)) return { status: 'skipped_duplicate' }
+
+      await ensureConceptTitleOnCurrentPage()
 
       // If step explicitly represents a final Boxed Answer, render inside a clean topper box
       if (/^(?:boxed\s*answer|final\s*answer)\s*[:\-]/i.test(clean)) {
@@ -2115,7 +2199,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       await checkAutoPageOverflow(totalH + 20)
       try {
         const { convertToExcalidrawElements } = await getExcalidrawModule()
-        const stepColor = resolveChalkColor(color, INK_SECONDARY)
+        const stepColor = pickVariedChalkColor(color, clean)
         const writeToken = writeQueueTokenRef.current
         const stepFont = getBoardFontFamily(lines.join('\n'))
         const problemScope = activeProblemKeyRef.current
@@ -2165,10 +2249,14 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     const drawHighlightBox = async (text: any, color?: string): Promise<{ status: string }> => {
       if (!excalidrawAPI) return { status: 'ignored_empty' }
       const raw = typeof text === 'string' ? text : (text?.content || text?.text || text?.box || (text ? JSON.stringify(text) : ''))
-      if (!raw?.trim()) return { status: 'ignored_empty' }
+      if (!raw?.trim() || isDegeneratePlaceholderText(raw)) return { status: 'ignored_empty' }
       const clean = cleanChalkboardTypography(raw.trim())
+      if (isDegeneratePlaceholderText(clean)) return { status: 'ignored_empty' }
       if (checkIsRedundant(clean)) return { status: 'skipped_redundant' }
       if (shouldSkipDuplicate('draw_highlight_box', clean)) return { status: 'skipped_duplicate' }
+
+      await ensureConceptTitleOnCurrentPage()
+
       const boxFontSize = 21
       const boxWidth = Math.min(960, Math.max(460, getAvailableContentWidthPx(undefined, true, 60)))
       const lines = wrapTextToWidth(clean, boxFontSize, boxWidth - 36)
@@ -3569,36 +3657,98 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       }
     }
 
-    // Universal Topic-Adaptive Flowchart on Board (Multi-Level Trees, Branching Decisions, Multi-Row Wrapping & Cycles)
+    const wrapFlowLabel = (label: string, maxChars = 30): string[] => {
+      const words = String(label || '').trim().split(/\s+/).filter(Boolean)
+      if (words.length === 0) return ['']
+      const lines: string[] = []
+      let current = ''
+      for (const word of words) {
+        if (!current) {
+          current = word
+        } else if (current.length + 1 + word.length <= maxChars) {
+          current = `${current} ${word}`
+        } else {
+          lines.push(current)
+          current = word
+        }
+      }
+      if (current) lines.push(current)
+      return lines
+    }
+
+    // Universal Topic-Adaptive Flowchart & Structural Diagram Engine (Mermaid.js primary, Excalidraw fallback)
     const drawFlowchart = async (flowText: string, color?: string) => {
       if (!excalidrawAPI || !flowText?.trim()) return
       if (shouldSkipDuplicate('draw_flowchart', flowText)) return
       const rawText = flowText.trim()
+
+      try {
+        const { svg, diagramKind } = await renderMermaidToSvg(rawText)
+        const kindTitle =
+          diagramKind === 'mindmap'
+            ? 'Concept Mindmap'
+            : diagramKind === 'erDiagram'
+              ? 'Entity-Relationship Diagram'
+              : diagramKind === 'timeline'
+                ? 'Timeline'
+                : diagramKind === 'sequenceDiagram'
+                  ? 'Sequence & Interaction Flow'
+                  : diagramKind.startsWith('stateDiagram')
+                    ? 'State Transition Diagram'
+                    : diagramKind === 'quadrantChart'
+                      ? 'Quadrant Analysis'
+                      : diagramKind === 'sankey-beta'
+                        ? 'Flow & Energy Balance'
+                        : rawText.toLowerCase().startsWith('cycle:')
+                          ? 'Process Cycle'
+                          : 'Flowchart'
+        await drawSvgDiagram(kindTitle, svg, `mermaid:${diagramKind}`, false)
+        onNoteRecorded?.(`[Mermaid ${diagramKind}]: ${rawText.slice(0, 180)}`)
+        return
+      } catch (mermaidErr) {
+        console.warn('[drawFlowchart] Mermaid render failed, falling back to Excalidraw layout:', mermaidErr)
+      }
+
       const isCycle = rawText.toLowerCase().startsWith('cycle:') || rawText.toLowerCase().includes('[cycle]')
-      const cleanText = rawText.replace(/^cycle:\s*/i, '').replace(/\[cycle\]/gi, '').trim()
+      const cleanText = rawText
+        .replace(/^(?:flowchart|graph)\s+(?:TD|TB|BT|RL|LR)\s*/i, '')
+        .replace(/^cycle:\s*/i, '')
+        .replace(/\[cycle\]/gi, '')
+        .trim()
       if (!cleanText) return
 
       const hasMultiStatements = cleanText.includes(';') || cleanText.includes('\n')
-      const hasBranches = cleanText.includes('|') && (cleanText.includes('->') || cleanText.includes('=>'))
+      const hasArrow = /(?:-->|-.->|==>|->|=>|→|⇒|-→)/.test(cleanText)
+      const hasBranches = cleanText.includes('|') && hasArrow
 
       try {
         const { convertToExcalidrawElements } = await getExcalidrawModule()
         const flowColor = resolveChalkColor(color, INK_BOTANICAL)
         const skeletons: any[] = []
+        const stripMermaidNodeWrapper = (s: string) =>
+          s
+            .replace(/^\|[^|]+\|\s*/, '')
+            .replace(/^[a-zA-Z0-9_]+\s*[\[\{\(]+\s*["']?/, '')
+            .replace(/["']?\s*[\]\}\)]+$/, '')
+            .trim()
 
         if (hasMultiStatements || hasBranches) {
           // --- HIERARCHICAL BRANCHING TREE FLOWCHART ---
-          // Format e.g. "Root -> Branch A | Branch B; Branch A -> Sub 1 | Sub 2"
           const statements = cleanText.split(/;|\n/).map((s) => s.trim()).filter(Boolean)
           const parentChildMap: Map<string, string[]> = new Map()
           const allNodes = new Set<string>()
           const nonRootNodes = new Set<string>()
 
           statements.forEach((stmt) => {
-            const parts = stmt.split(/->|=>/).map((s) => s.trim())
-            if (parts.length >= 2) {
-              const parent = parts[0]
-              const children = parts[1].split('|').map((c) => c.trim()).filter(Boolean)
+            const parts = stmt.split(/\s*(?:-->|-.->|==>|->|=>|-→|→|⇒)\s*/).map((s) => s.trim()).filter(Boolean)
+            for (let pIdx = 0; pIdx < parts.length - 1; pIdx++) {
+              const parent = stripMermaidNodeWrapper(parts[pIdx])
+              const children = parts[pIdx + 1]
+                .replace(/^\|([^|]+)\|\s*/, '')
+                .split('|')
+                .map((c) => stripMermaidNodeWrapper(c))
+                .filter(Boolean)
+              if (!parent || children.length === 0) continue
               allNodes.add(parent)
               if (!parentChildMap.has(parent)) {
                 parentChildMap.set(parent, [])
@@ -3606,7 +3756,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
               children.forEach((c) => {
                 allNodes.add(c)
                 nonRootNodes.add(c)
-                parentChildMap.get(parent)!.push(c)
+                if (!parentChildMap.get(parent)!.includes(c)) {
+                  parentChildMap.get(parent)!.push(c)
+                }
               })
             }
           })
@@ -3622,7 +3774,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           const visited = new Set<string>()
           let currentLevel = [...roots]
 
-          while (currentLevel.length > 0 && levels.length < 5) {
+          while (currentLevel.length > 0 && levels.length < 7) {
             levels.push(currentLevel)
             currentLevel.forEach((n) => visited.add(n))
             const nextLevel: string[] = []
@@ -3645,32 +3797,45 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             }
           })
 
-          const boxH = 38
-          const levelGap = 42
-          const estimatedHeight = Math.max(90, levels.length * (boxH + levelGap) + 20)
+          const levelGap = 44
+          const canvasWidth = 720
+          const startX = 50
+          const levelMetrics = levels.map((lvlNodes) => {
+            const count = lvlNodes.length
+            const slotWidth = (canvasWidth - startX) / Math.max(1, count)
+            const maxChars = Math.max(16, Math.floor((slotWidth - 28) / 7.5))
+            let maxLines = 1
+            const wrapped = lvlNodes.map((lbl) => {
+              const lines = wrapFlowLabel(lbl, maxChars)
+              if (lines.length > maxLines) maxLines = lines.length
+              return lines
+            })
+            const boxH = Math.max(40, maxLines * 17 + 16)
+            return { slotWidth, wrapped, boxH }
+          })
+
+          const estimatedHeight =
+            levelMetrics.reduce((acc, m) => acc + m.boxH + levelGap, 0) + 24
           await checkAutoPageOverflow(estimatedHeight)
 
           const startY = getDynamicNextY(16, true)
           const nodePositions: Map<string, { x: number; y: number; w: number; h: number }> = new Map()
-          const canvasWidth = 720
-          const startX = 60
+          let cursorY = startY
 
           levels.forEach((lvlNodes, lvlIdx) => {
-            const rowY = startY + lvlIdx * (boxH + levelGap)
-            const count = lvlNodes.length
-            const slotWidth = (canvasWidth - startX) / Math.max(1, count)
-
+            const { slotWidth, wrapped, boxH } = levelMetrics[lvlIdx]
             lvlNodes.forEach((nodeLabel, nodeIdx) => {
-              const w = Math.min(Math.max(110, nodeLabel.length * 8 + 20), slotWidth - 16)
+              const lines = wrapped[nodeIdx]
+              const maxLineLen = Math.max(...lines.map((l) => l.length), 8)
+              const w = Math.min(Math.max(120, maxLineLen * 7.8 + 24), slotWidth - 14)
               const boxX = startX + nodeIdx * slotWidth + (slotWidth - w) / 2
-              nodePositions.set(nodeLabel, { x: boxX, y: rowY, w, h: boxH })
+              nodePositions.set(nodeLabel, { x: boxX, y: cursorY, w, h: boxH })
 
-              // Node box
               skeletons.push(
                 {
                   type: 'rectangle',
                   x: boxX,
-                  y: rowY,
+                  y: cursorY,
                   width: w,
                   height: boxH,
                   strokeColor: flowColor,
@@ -3682,9 +3847,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 },
                 {
                   type: 'text',
-                  x: boxX + 8,
-                  y: rowY + 10,
-                  text: nodeLabel,
+                  x: boxX + 10,
+                  y: cursorY + 9,
+                  text: lines.join('\n'),
                   fontSize: lvlIdx === 0 ? 13 : 12,
                   fontFamily: getBoardFontFamily(nodeLabel),
                   strokeColor: INK_PRIMARY,
@@ -3692,9 +3857,10 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 }
               )
             })
+            cursorY += boxH + levelGap
           })
 
-          // Draw connecting arrows from parents to children
+          // Draw orthogonal downward connecting arrows from parents to children
           parentChildMap.forEach((children, parent) => {
             const pPos = nodePositions.get(parent)
             if (!pPos) return
@@ -3705,17 +3871,24 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
               const pBottomY = pPos.y + pPos.h
               const cCenterX = cPos.x + cPos.w / 2
               const cTopY = cPos.y
+              const midGap = Math.max(14, Math.floor((cTopY - pBottomY) / 2))
 
               skeletons.push({
                 type: 'arrow',
                 x: pCenterX,
                 y: pBottomY,
-                points: [
-                  [0, 0],
-                  [0, 16],
-                  [cCenterX - pCenterX, 16],
-                  [cCenterX - pCenterX, cTopY - pBottomY],
-                ],
+                points:
+                  Math.abs(cCenterX - pCenterX) < 4
+                    ? [
+                        [0, 0],
+                        [0, cTopY - pBottomY],
+                      ]
+                    : [
+                        [0, 0],
+                        [0, midGap],
+                        [cCenterX - pCenterX, midGap],
+                        [cCenterX - pCenterX, cTopY - pBottomY],
+                      ],
                 strokeColor: flowColor,
                 strokeWidth: 1.8,
                 customData: { isRough: false },
@@ -3723,22 +3896,27 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             })
           })
 
-          // If cycle, draw loopback arrow from last level back to root
+          // If cycle, draw dashed loopback arrow from last level back to root
           if (isCycle && levels.length > 1) {
             const lastLvl = levels[levels.length - 1]
             const firstRoot = roots[0]
             const lastPos = nodePositions.get(lastLvl[lastLvl.length - 1])
             const rootPos = nodePositions.get(firstRoot)
             if (lastPos && rootPos) {
+              const exitX = lastPos.x
+              const exitY = lastPos.y + lastPos.h / 2
+              const entryX = rootPos.x
+              const entryY = rootPos.y + rootPos.h / 2
+              const laneX = Math.min(exitX, entryX) - 24
               skeletons.push({
                 type: 'arrow',
-                x: lastPos.x + lastPos.w / 2,
-                y: lastPos.y + lastPos.h,
+                x: exitX,
+                y: exitY,
                 points: [
                   [0, 0],
-                  [0, 18],
-                  [rootPos.x - lastPos.x, 18],
-                  [rootPos.x - lastPos.x, -(lastPos.y - rootPos.y)],
+                  [laneX - exitX, 0],
+                  [laneX - exitX, entryY - exitY],
+                  [entryX - exitX, entryY - exitY],
                 ],
                 strokeColor: flowColor,
                 strokeWidth: 1.5,
@@ -3751,105 +3929,114 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           const elements = convertToExcalidrawElements(skeletons)
           const current = getCurrentElements()
           const merged = [...current, ...elements]
-          updateCurrentPageElements(merged, startY + estimatedHeight)
+          updateCurrentPageElements(merged, cursorY + 12)
           onNoteRecorded?.(`[Hierarchy Flowchart]: ${statements.join(' | ')}`)
         } else {
-          // --- LINEAR PIPELINE FLOWCHART WITH MULTI-ROW WRAPPING ---
-          const steps = cleanText.split(/->|=>/).map((s) => s.trim()).filter(Boolean)
+          // --- DOWNWARD STEPPED PIPELINE FLOWCHART WITH ORTHOGONAL ARROWS ---
+          const steps = cleanText
+            .split(/\s*(?:->|=>|→|⇒)\s*/)
+            .map((s) => s.trim())
+            .filter(Boolean)
           if (steps.length === 0) return
 
-          const maxBoxesPerRow = 3
-          const numRows = Math.ceil(steps.length / maxBoxesPerRow)
-          const estimatedHeight = Math.max(70, numRows * 76 + 20)
+          const stepGapY = 44
+          const stepSpecs = steps.map((st) => {
+            const lines = wrapFlowLabel(st, 32)
+            const maxLineLen = Math.max(...lines.map((l) => l.length), 8)
+            const w = Math.min(290, Math.max(150, maxLineLen * 8.4 + 26))
+            const h = Math.max(42, lines.length * 19 + 16)
+            return { text: lines.join('\n'), raw: st, w, h }
+          })
+
+          const estimatedHeight =
+            stepSpecs.reduce((acc, s) => acc + s.h + stepGapY, 0) + 24
           await checkAutoPageOverflow(estimatedHeight)
 
           const startY = getDynamicNextY(16, true)
-          nextYRef.current = Math.max(nextYRef.current, startY + 180)
+          let cursorY = startY
           const rowPositions: { x: number; y: number; w: number; h: number }[] = []
 
-          steps.forEach((st, i) => {
-            const rowIdx = Math.floor(i / maxBoxesPerRow)
-            const colIdx = i % maxBoxesPerRow
-            const w = Math.min(210, Math.max(120, st.length * 8.5 + 24))
-            const h = 36
-            const boxX = 60 + colIdx * (210 + 28)
-            const boxY = startY + rowIdx * (h + 38)
+          stepSpecs.forEach((spec, i) => {
+            // Alternate gently left/right in a stepped downward cascade (single step stays centered)
+            const colOffset = steps.length === 1 ? 160 : i % 2 === 0 ? 70 : 340
+            const boxX = colOffset
+            const boxY = cursorY
 
-            rowPositions.push({ x: boxX, y: boxY, w, h })
+            rowPositions.push({ x: boxX, y: boxY, w: spec.w, h: spec.h })
 
             skeletons.push(
               {
                 type: 'rectangle',
                 x: boxX,
                 y: boxY,
-                width: w,
-                height: h,
+                width: spec.w,
+                height: spec.h,
                 strokeColor: flowColor,
-                backgroundColor: '#F0F6F2',
+                backgroundColor: i === 0 ? '#E8F3EC' : '#F0F6F2',
                 fillStyle: 'solid',
-                strokeWidth: 1.5,
+                strokeWidth: i === 0 ? 2 : 1.5,
                 roundness: { type: 3 },
                 customData: { isRough: false },
               },
               {
                 type: 'text',
-                x: boxX + 10,
-                y: boxY + 10,
-                text: st,
-                fontSize: 15,
-                fontFamily: getBoardFontFamily(st),
+                x: boxX + 12,
+                y: boxY + 9,
+                text: spec.text,
+                fontSize: 14,
+                fontFamily: getBoardFontFamily(spec.raw),
                 strokeColor: INK_PRIMARY,
                 customData: { isRough: false },
               }
             )
 
-            // Connecting arrow to next step
-            if (i < steps.length - 1) {
-              const nextRowIdx = Math.floor((i + 1) / maxBoxesPerRow)
-              if (nextRowIdx === rowIdx) {
-                // Horizontal arrow to next box in same row
-                skeletons.push({
-                  type: 'arrow',
-                  x: boxX + w,
-                  y: boxY + Math.floor(h / 2),
-                  points: [[0, 0], [22, 0]],
-                  strokeColor: flowColor,
-                  strokeWidth: 2,
-                  customData: { isRough: false },
-                })
-              } else {
-                // Row wrap: downward connector arrow to next row
-                skeletons.push({
-                  type: 'arrow',
-                  x: boxX + Math.floor(w / 2),
-                  y: boxY + h,
-                  points: [
-                    [0, 0],
-                    [0, 20],
-                    [-colIdx * (210 + 28), 20],
-                    [-colIdx * (210 + 28), 38],
-                  ],
-                  strokeColor: flowColor,
-                  strokeWidth: 2,
-                  customData: { isRough: false },
-                })
-              }
-            }
+            cursorY += spec.h + stepGapY
           })
 
-          // If cycle, draw curved return arrow from last step back to first step
+          // Orthogonal downward connector arrows: | -> ------| -> |
+          for (let i = 0; i < rowPositions.length - 1; i++) {
+            const pPos = rowPositions[i]
+            const nPos = rowPositions[i + 1]
+            const pCenterX = pPos.x + Math.floor(pPos.w / 2)
+            const pBottomY = pPos.y + pPos.h
+            const nCenterX = nPos.x + Math.floor(nPos.w / 2)
+            const nTopY = nPos.y
+            const midGap = Math.max(14, Math.floor((nTopY - pBottomY) / 2))
+
+            skeletons.push({
+              type: 'arrow',
+              x: pCenterX,
+              y: pBottomY,
+              points: [
+                [0, 0],
+                [0, midGap],
+                [nCenterX - pCenterX, midGap],
+                [nCenterX - pCenterX, nTopY - pBottomY],
+              ],
+              strokeColor: flowColor,
+              strokeWidth: 2,
+              customData: { isRough: false },
+            })
+          }
+
+          // If cycle, draw dashed return arrow along left margin from last box back to first box
           if (isCycle && rowPositions.length > 1) {
             const lastPos = rowPositions[rowPositions.length - 1]
             const firstPos = rowPositions[0]
+            const exitX = lastPos.x
+            const exitY = lastPos.y + Math.floor(lastPos.h / 2)
+            const entryX = firstPos.x
+            const entryY = firstPos.y + Math.floor(firstPos.h / 2)
+            const laneX = Math.min(exitX, entryX) - 26
             skeletons.push({
               type: 'arrow',
-              x: lastPos.x + Math.floor(lastPos.w / 2),
-              y: lastPos.y + lastPos.h,
+              x: exitX,
+              y: exitY,
               points: [
                 [0, 0],
-                [0, 18],
-                [firstPos.x - lastPos.x, 18],
-                [firstPos.x - lastPos.x, -(lastPos.y - firstPos.y)],
+                [laneX - exitX, 0],
+                [laneX - exitX, entryY - exitY],
+                [entryX - exitX, entryY - exitY],
               ],
               strokeColor: flowColor,
               strokeWidth: 1.5,
@@ -3861,7 +4048,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           const elements = convertToExcalidrawElements(skeletons)
           const current = getCurrentElements()
           const merged = [...current, ...elements]
-          updateCurrentPageElements(merged, startY + estimatedHeight)
+          updateCurrentPageElements(merged, cursorY + 12)
           onNoteRecorded?.(`[Flow${isCycle ? ' Cycle' : ''}]: ${steps.join(' -> ')}`)
         }
       } catch (err) {
@@ -5183,7 +5370,10 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           return
         }
 
-        // Determine dimensions from viewBox or width/height
+        // Determine dimensions from viewBox or width/height (keep exact aspect ratio; allow tall ultra-long Mermaid diagrams)
+        const isMermaidDiagram = /^mermaid:/i.test(caption) || cleanSvg.includes('id="mmd_')
+        const maxSvgW = isMermaidDiagram ? 760 : 520
+        const maxSvgH = isMermaidDiagram ? 880 : 340
         let svgWidth = 500
         let svgHeight = 260
         const viewBoxMatch = cleanSvg.match(/viewBox\s*=\s*["']([^"']+)["']/i)
@@ -5193,7 +5383,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             const vbW = parts[2]
             const vbH = parts[3]
             const aspect = vbH / vbW
-            svgWidth = Math.min(520, Math.max(300, vbW))
+            svgWidth = isMermaidDiagram ? Math.min(maxSvgW, Math.round(vbW * 1.15)) : Math.min(maxSvgW, Math.max(300, vbW))
             svgHeight = Math.round(svgWidth * aspect)
           }
         } else {
@@ -5204,17 +5394,17 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             const parsedH = parseInt(hMatch[1], 10)
             if (parsedW > 0 && parsedH > 0) {
               const aspect = parsedH / parsedW
-              svgWidth = Math.min(520, Math.max(300, parsedW))
+              svgWidth = isMermaidDiagram ? Math.min(maxSvgW, Math.round(parsedW * 1.15)) : Math.min(maxSvgW, Math.max(300, parsedW))
               svgHeight = Math.round(svgWidth * aspect)
             }
           }
         }
 
-        // Clamp height for whiteboard balance
-        if (svgHeight > 340) {
-          const ratio = 340 / svgHeight
-          svgHeight = 340
-          svgWidth = Math.round(svgWidth * ratio)
+        // Scale proportionally without stretching width/height aspect ratio
+        if (svgHeight > maxSvgH) {
+          const ratio = maxSvgH / svgHeight
+          svgHeight = maxSvgH
+          svgWidth = Math.max(120, Math.round(svgWidth * ratio))
         }
         if (svgHeight < 140) svgHeight = 160
 
@@ -5272,6 +5462,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const rawCandidateCaption = (caption?.trim() || resolvedCaption?.trim() || '').replace(/\s+/g, ' ').trim()
         const isBoilerplateCaption =
           !rawCandidateCaption ||
+          /^mermaid:/i.test(rawCandidateCaption) ||
           /publication-grade vector|refined by tier 2|with textbook precision/i.test(rawCandidateCaption) ||
           rawCandidateCaption.toLowerCase() === resolvedTitle.toLowerCase()
         const cleanCaptionText = isBoilerplateCaption
@@ -5353,7 +5544,16 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             fillStyle: 'solid',
             strokeWidth: 1.5,
             roundness: { type: 3 },
-            customData: { isRough: false, isSvgCard: true, normTitle, diagramTitle: resolvedTitle },
+            customData: {
+              isRough: false,
+              isSvgCard: true,
+              isExpandableImage: true,
+              fullUrl: dataURL,
+              title: resolvedTitle,
+              caption: (!isBoilerplateCaption && rawCandidateCaption) ? rawCandidateCaption : undefined,
+              normTitle,
+              diagramTitle: resolvedTitle,
+            },
           },
           // Clean Header / Title (without noisy [DIAGRAM]: prefix)
           {
@@ -5364,7 +5564,36 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             fontSize: 14,
             fontFamily: BOARD_FONT_FAMILY,
             strokeColor: '#0F172A',
-            customData: { isRough: false, isSvgCard: true, normTitle, diagramTitle: resolvedTitle },
+            customData: {
+              isRough: false,
+              isSvgCard: true,
+              isExpandableImage: true,
+              fullUrl: dataURL,
+              title: resolvedTitle,
+              caption: (!isBoilerplateCaption && rawCandidateCaption) ? rawCandidateCaption : undefined,
+              normTitle,
+              diagramTitle: resolvedTitle,
+            },
+          },
+          // Subtle click-to-zoom affordance on top right
+          {
+            type: 'text',
+            x: targetStartX + cardWidth - 102,
+            y: targetStartY + 13,
+            text: 'Click to zoom',
+            fontSize: 11,
+            fontFamily: BOARD_FONT_FAMILY,
+            strokeColor: '#64748B',
+            customData: {
+              isRough: false,
+              isSvgCard: true,
+              isExpandableImage: true,
+              fullUrl: dataURL,
+              title: resolvedTitle,
+              caption: (!isBoilerplateCaption && rawCandidateCaption) ? rawCandidateCaption : undefined,
+              normTitle,
+              diagramTitle: resolvedTitle,
+            },
           },
           // SVG Image Element
           {
@@ -5375,7 +5604,16 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             height: svgHeight,
             fileId,
             status: 'saved',
-            customData: { isRough: false, isSvgCard: true, normTitle, diagramTitle: resolvedTitle },
+            customData: {
+              isRough: false,
+              isSvgCard: true,
+              isExpandableImage: true,
+              fullUrl: dataURL,
+              title: resolvedTitle,
+              caption: (!isBoilerplateCaption && rawCandidateCaption) ? rawCandidateCaption : undefined,
+              normTitle,
+              diagramTitle: resolvedTitle,
+            },
           },
         ]
 
@@ -5388,7 +5626,16 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             fontSize: 12,
             fontFamily: BOARD_FONT_FAMILY,
             strokeColor: INK_SECONDARY,
-            customData: { isRough: false, isSvgCard: true, normTitle, diagramTitle: resolvedTitle },
+            customData: {
+              isRough: false,
+              isSvgCard: true,
+              isExpandableImage: true,
+              fullUrl: dataURL,
+              title: resolvedTitle,
+              caption: (!isBoilerplateCaption && rawCandidateCaption) ? rawCandidateCaption : undefined,
+              normTitle,
+              diagramTitle: resolvedTitle,
+            },
           })
         }
 
@@ -5403,7 +5650,12 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     }
 
     // Draw Educational Image Card directly on Whiteboard
-    const drawImage = async (urlOrDataUrl: string, title = 'Educational Image', caption = '') => {
+    const drawImage = async (
+      urlOrDataUrl: string,
+      title = 'Educational Image',
+      caption = '',
+      allowAdditional = false
+    ) => {
       if (!excalidrawAPI || !urlOrDataUrl?.trim()) return
       const cleanUrl = urlOrDataUrl.trim()
       const resolvedTitle = (title || '').trim() || 'Educational Image'
@@ -5414,6 +5666,12 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       if (shouldSkipDuplicate('draw_image', `${normTitle}:${urlSig}`)) return
 
       const currentElsBefore = getCurrentElements()
+      const alreadyHasPageImage = currentElsBefore.some(
+        (el: any) => Boolean(el && !el.isDeleted && el.type === 'image' && el.customData?.isImageCard)
+      )
+      if (alreadyHasPageImage && !allowAdditional) {
+        return
+      }
       const alreadyHasSameImageOnPage = currentElsBefore.some((el: any) => {
         if (!el || el.isDeleted || el.type !== 'image') return false
         const existingTitle = String(el.customData?.title || '').toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -5425,7 +5683,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       })
       if (alreadyHasSameImageOnPage) return
 
-      const inflightKey = `${currentPageIndexRef.current}:${normTitle || urlSig}`
+      const inflightKey = allowAdditional
+        ? `${currentPageIndexRef.current}:${normTitle || urlSig}`
+        : `single_img_page:${currentPageIndexRef.current}`
       if (inFlightImageKeysRef.current.has(inflightKey)) return
       inFlightImageKeysRef.current.add(inflightKey)
 
@@ -6284,9 +6544,11 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
               const [boxText, color] = payload.includes('|') ? payload.split('|').map((s) => s.trim()) : [payload, undefined]
               await drawHighlightBox(boxText, color)
             }
-          } else if (tagType === 'FLOWCHART') {
+          } else if (tagType === 'FLOWCHART' || tagType === 'DRAW_FLOWCHART') {
             if (payload) {
-              const [flowText, color] = payload.includes('|') && !payload.includes('->') ? payload.split('|').map((s) => s.trim()) : [payload, undefined]
+              const [flowText, color] = payload.includes('|') && !payload.includes('->') && !/^\s*(?:flowchart|graph)\b/i.test(payload)
+                ? payload.split('|').map((s) => s.trim())
+                : [payload, undefined]
               await drawFlowchart(flowText, color)
             }
           } else if (tagType === 'HIGHLIGHT' || tagType === 'HIGHLIGHT_WORD' || tagType === 'HIGHLIGHT_SENTENCE' || tagType === 'FOCUS_WORD') {
@@ -6471,7 +6733,11 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       }
     }
 
-    const restoreBoardState = (savedPages: WhiteboardPage[], files?: Record<string, any>) => {
+    const restoreBoardState = (
+      savedPages: WhiteboardPage[],
+      files?: Record<string, any>,
+      targetPageIndex?: number
+    ) => {
       if (!savedPages || !Array.isArray(savedPages) || savedPages.length === 0) return
       try {
         if (files && excalidrawAPI?.addFiles) {
@@ -6504,12 +6770,19 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         }))
         pagesRef.current = migratedPages
         setPages(migratedPages)
-        const targetPageIdx = migratedPages[currentPageIndexRef.current] ? currentPageIndexRef.current : 0
-        const targetPage = migratedPages[targetPageIdx]
+        const requestedIdx =
+          typeof targetPageIndex === 'number' && migratedPages[targetPageIndex]
+            ? targetPageIndex
+            : migratedPages[currentPageIndexRef.current]
+            ? currentPageIndexRef.current
+            : 0
+        currentPageIndexRef.current = requestedIdx
+        setCurrentPageIndex(requestedIdx)
+        const targetPage = migratedPages[requestedIdx]
         boardElementsRef.current = targetPage.elements || []
         nextYRef.current = targetPage.nextY || 140
         roughYRef.current = targetPage.roughY || 140
-        reconstructPendingQuestionFromElements(targetPage.elements || [], targetPageIdx)
+        reconstructPendingQuestionFromElements(targetPage.elements || [], requestedIdx)
 
         if (excalidrawAPI) {
           excalidrawAPI.updateScene({
@@ -6557,7 +6830,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       setChalkColor: (colorNameOrHex: string) => setChalkColor(colorNameOrHex),
       setBoardColor: () => { },
       drawSvgDiagram: (title: string, svgMarkup: string, caption?: string, forceUpdate?: boolean) => enqueueOperation(async () => drawSvgDiagram(title, svgMarkup, caption, forceUpdate)),
-      drawImage: (urlOrDataUrl: string, title?: string, caption?: string) => enqueueOperation(async () => drawImage(urlOrDataUrl, title, caption)),
+      drawImage: (urlOrDataUrl: string, title?: string, caption?: string, allowAdditional?: boolean) => enqueueOperation(async () => drawImage(urlOrDataUrl, title, caption, allowAdditional)),
       drawDiagramSkeleton,
       clearDiagramSkeleton,
       drawGraph: (type?: string) => enqueueOperation(async () => drawGraph(type)),

@@ -3451,7 +3451,7 @@ export default function AdminPortalPage() {
                             </div>
                             <p className="text-[10px] text-emerald-400/60">
                               {u.is_avatar_enabled
-                                ? 'Shows live animated Simli WebRTC avatar video in class.'
+                                ? 'Shows live animated 3D TalkingHead avatar in class.'
                                 : 'Shows nothing in avatar; class operates in pure audio mode.'}
                             </p>
                           </div>

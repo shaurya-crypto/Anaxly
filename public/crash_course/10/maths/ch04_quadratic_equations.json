@@ -1,0 +1,434 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 4,
+      "chapter_title": "Quadratic Equations",
+      "session_count": 3,
+      "ncert_pdf_filename": "jemh104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Standard Form Verification",
+          "Factorisation with Radicals & Fractions",
+          "Quadratic Formula (Sridharacharya)",
+          "Discriminant & Nature of Roots",
+          "Finding k for Equal Roots",
+          "Speed-Time-Distance & Area Word Problems"
+        ],
+        "summary_60s": [
+          "Standard form: ax² + bx + c = 0 where a, b, c ∈ ℝ and a ≠ 0. Always expand and simplify BOTH sides before judging whether an equation is quadratic.",
+          "Roots of ax² + bx + c = 0 match the zeroes of polynomial ax² + bx + c (at most two real roots).",
+          "Factorisation: split bx = px + qx with p + q = b and pq = ac, then equate each linear factor to 0.",
+          "Quadratic formula: x = [−b ± √(b² − 4ac)] ÷ (2a), provided discriminant D = b² − 4ac ≥ 0.",
+          "Nature of roots: D > 0 → two distinct real roots; D = 0 → two equal real roots (−b ÷ 2a); D < 0 → no real roots.",
+          "In geometric, age, and speed word problems, reject negative roots (and k = 0 when k is the x² coefficient)."
+        ],
+        "flashcards": [
+          {
+            "front": "Is (x + 2)³ = x³ − 4 cubic or quadratic?",
+            "back": "QUADRATIC! Expanding gives x³ + 6x² + 12x + 8 = x³ − 4 → x³ cancels → 6x² + 12x + 12 = 0 (degree 2).",
+            "tag": "Simplification Trap"
+          },
+          {
+            "front": "How do you factorise 2x² − x + 1/8 = 0 quickly?",
+            "back": "Multiply the whole equation by 8 first: 16x² − 8x + 1 = 0 → (4x − 1)² = 0 → x = 1/4, 1/4.",
+            "tag": "Fraction Shortcut"
+          },
+          {
+            "front": "State the Quadratic Formula and real-root condition.",
+            "back": "x = [−b ± √(b² − 4ac)] ÷ (2a), valid for real roots when D = b² − 4ac ≥ 0.",
+            "tag": "Core Formula"
+          },
+          {
+            "front": "What are the three Discriminant regimes?",
+            "back": "D > 0: two distinct real roots; D = 0: two equal real roots (−b/2a); D < 0: no real roots.",
+            "tag": "High-Yield Rule"
+          },
+          {
+            "front": "For kx(x − 2) + 6 = 0 with equal roots, why is k = 0 rejected?",
+            "back": "kx² − 2kx + 6 = 0 has a = k. For a quadratic equation a ≠ 0, so k = 0 is invalid → k = 6 only!",
+            "tag": "Classic CBSE Trap"
+          },
+          {
+            "front": "Train travels 480 km at speed x km/h; at (x − 8) km/h it takes 3 h more. Which fraction comes first?",
+            "back": "480/(x − 8) − 480/x = 3 (slower speed takes MORE time!).",
+            "tag": "Speed-Time Trap"
+          },
+          {
+            "front": "Pole P on circular boundary of diameter AB = 13 m forms what angle ∠APB?",
+            "back": "∠APB = 90° (angle in a semicircle), giving AP² + BP² = 13².",
+            "tag": "Geometry Link"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find k so that kx(x − 2) + 6 = 0 has two equal real roots.",
+            "answer": "kx² − 2kx + 6 = 0 → D = 4k² − 24k = 4k(k − 6) = 0 → k = 6 (reject k = 0 since a ≠ 0).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Expand to kx² − 2kx + 6 = 0",
+              "Set D = 4k(k − 6) = 0",
+              "Reject k = 0 and conclude k = 6"
+            ]
+          },
+          {
+            "question": "Check whether x² + 3x + 1 = (x − 2)² is a quadratic equation.",
+            "answer": "x² + 3x + 1 = x² − 4x + 4 → 7x − 3 = 0 (not quadratic, degree 1).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Expand RHS",
+              "Simplify to 7x − 3 = 0 and conclude NOT quadratic"
+            ]
+          },
+          {
+            "question": "Find roots of √2x² + 7x + 5√2 = 0 by factorisation.",
+            "answer": "ac = 10; split 7x = 2x + 5x → (√2x + 5)(x + √2) = 0 → x = −√2, −5/√2.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Split 7x = 2x + 5x",
+              "Factor (√2x + 5)(x + √2) = 0",
+              "State roots −√2, −5/√2"
+            ]
+          },
+          {
+            "question": "Find discriminant and roots of 3x² − 4√3x + 4 = 0.",
+            "answer": "D = (−4√3)² − 4(3)(4) = 48 − 48 = 0 → two equal real roots 2/√3, 2/√3.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Compute D = 48 − 48 = 0",
+              "Roots = 4√3 ÷ 6 = 2/√3, 2/√3"
+            ]
+          },
+          {
+            "question": "Is a rectangular mango grove of length 2x, breadth x, and area 800 m² possible?",
+            "answer": "2x² = 800 → x² = 400 → x = 20 m. Yes: breadth = 20 m, length = 40 m.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Form 2x² = 800",
+              "Positive root x = 20 m, length 40 m"
+            ]
+          },
+          {
+            "question": "Find discriminant of 2x² − 3x + 5 = 0 and nature of roots.",
+            "answer": "D = (−3)² − 4(2)(5) = 9 − 40 = −31 < 0 → no real roots.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Compute D = −31",
+              "State no real roots"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-22",
+          "title": "Session 1: Standard Form Identification & Word-Problem Formulation",
+          "description": "Recognise true quadratic equations after algebraic expansion and convert real-world area, consecutive-integer, age, and uniform-speed scenarios into standard form ax² + bx + c = 0.",
+          "subtopics": [
+            "Standard form ax² + bx + c = 0 (a ≠ 0)",
+            "Expanding squares and cubes to check degree",
+            "Formulating quadratic models for area, production cost, ages, and train speed"
+          ],
+          "key_concepts": [
+            "Standard Form & Non-Zero Leading Coefficient (a ≠ 0)",
+            "Full Simplification Before Classifying Degree",
+            "Translating Real-Life Constraints into Quadratic Equations"
+          ],
+          "success_criteria": "Can verify whether any equation reduces to degree 2 and translate every Exercise 4.1 scenario into clean standard form with a > 0.",
+          "common_misconceptions": [
+            "Judging degree before cancelling terms on both sides.",
+            "Expanding (x + 2)³ as x³ + 8.",
+            "Confusing consecutive integers (x, x + 1) with consecutive even/odd integers (x, x + 2)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Standard Form of a Quadratic Equation",
+              "definition": "ax² + bx + c = 0 where a, b, c are real numbers and a ≠ 0.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 2,
+              "exact_heading": "Example 1 (i) & (ii)",
+              "problem": "Represent mathematically: (i) John and Jivanti have 45 marbles; after losing 5 each, product is 124. (ii) Cottage industry makes x toys at cost ₹(55 − x) each; total cost ₹750.",
+              "given": "(i) Sum = 45, lost 5 each, product = 124; (ii) Count = x, unit cost = 55 − x, total = 750.",
+              "formula": "Form product equation and convert to ax² + bx + c = 0.",
+              "substitution": "(i) (x − 5)(40 − x) = 124; (ii) x(55 − x) = 750.",
+              "calculation": "Step 1 (i): 40x − x² − 200 + 5x = 124 → −x² + 45x − 324 = 0 → x² − 45x + 324 = 0.\nStep 2 (ii): 55x − x² = 750 → −x² + 55x − 750 = 0 → x² − 55x + 750 = 0.",
+              "finalAnswer": "(i) x² − 45x + 324 = 0; (ii) x² − 55x + 750 = 0",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Example 2 (ii) & (iv)",
+              "problem": "Check whether (ii) x(x + 1) + 8 = (x + 2)(x − 2) and (iv) (x + 2)³ = x³ − 4 are quadratic.",
+              "given": "Two algebraic equations.",
+              "formula": "(a + b)(a − b) = a² − b²; (a + b)³ = a³ + 3a²b + 3ab² + b³.",
+              "substitution": "Expand both sides.",
+              "calculation": "Step 1 (ii): x² + x + 8 = x² − 4 → x + 12 = 0 (not quadratic).\nStep 2 (iv): x³ + 6x² + 12x + 8 = x³ − 4 → 6x² + 12x + 12 = 0 → x² + 2x + 2 = 0 (quadratic).",
+              "finalAnswer": "(ii) Not quadratic; (iv) Quadratic.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Full Simplification Before Classifying Degree",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 4,
+                  "type": "numerical",
+                  "question": "Check whether quadratic: (i) (x + 2)³ = 2x(x² − 1); (ii) x³ − 4x² − x + 1 = (x − 2)³."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Translating Real-Life Constraints into Quadratic Equations",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "competency",
+                  "question": "A train travels 480 km at uniform speed. If speed were 8 km/h less, it would take 3 hours more. Form the quadratic equation."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Translating Real-Life Constraints into Quadratic Equations",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "rectangular prayer hall quadratic equation diagram",
+              "search_video_query": "quadratic equations introduction class 10",
+              "diagram_type": "shape",
+              "what_to_make": "Draw rectangle Fig. 4.1 with breadth x m, length (2x + 1) m, area 300 m², showing x(2x + 1) = 300 → 2x² + x − 300 = 0."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-23",
+          "title": "Session 2: Solving Quadratic Equations by Factorisation",
+          "description": "Solve integer, fractional, and radical-coefficient quadratic equations by splitting the middle term into linear factors, and apply factorisation to geometry and cost word problems.",
+          "subtopics": [
+            "Concept of a root α",
+            "Middle-term splitting for a > 1",
+            "Factorising surd quadratics (3x² − 2√6x + 2 = 0)",
+            "Clearing fractions before factorising",
+            "Word problems & rejecting invalid roots"
+          ],
+          "key_concepts": [
+            "Zero-Product Property",
+            "Middle-Term Splitting for Integer, Fraction & Radical Quadratics",
+            "Repeated Roots & Physical Rejection in Word Problems"
+          ],
+          "success_criteria": "Can factorise any factorable quadratic—including surd coefficients—and solve all Exercise 4.2 word problems cleanly.",
+          "common_misconceptions": [
+            "Listing only one root for repeated factors like (√3x − √2)² = 0.",
+            "Forgetting to multiply a and c before finding factor pairs.",
+            "Not rejecting negative dimensions."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Root of a Quadratic Equation",
+              "definition": "A real number α is a root of ax² + bx + c = 0 (a ≠ 0) if aα² + bα + c = 0.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 5",
+              "problem": "Find the roots of 3x² − 2√6x + 2 = 0 by factorisation.",
+              "given": "a = 3, b = −2√6, c = 2.",
+              "formula": "Split −2√6 into two terms with product ac = 6.",
+              "substitution": "−2√6x = −√6x − √6x.",
+              "calculation": "Step 1: 3x² − √6x − √6x + 2 = 0.\nStep 2: √3x(√3x − √2) − √2(√3x − √2) = 0 → (√3x − √2)² = 0.\nStep 3: x = √2 ÷ √3 = √(2/3), repeated twice.",
+              "finalAnswer": "√(2/3), √(2/3)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Example 6",
+              "problem": "Find dimensions of the prayer hall (area 300 m², length = 2x + 1, breadth = x).",
+              "given": "2x² + x − 300 = 0.",
+              "formula": "Middle-term split with ac = −600.",
+              "substitution": "+x = +25x − 24x (since 25 × (−24) = −600).",
+              "calculation": "Step 1: 2x² − 24x + 25x − 300 = 0 → 2x(x − 12) + 25(x − 12) = 0.\nStep 2: (x − 12)(2x + 25) = 0 → x = 12 or x = −12.5.\nStep 3: Reject x = −12.5 (breadth > 0) → Breadth = 12 m, Length = 2(12) + 1 = 25 m.",
+              "finalAnswer": "Breadth = 12 m, Length = 25 m",
+              "unit": "m"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Middle-Term Splitting for Integer, Fraction & Radical Quadratics",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 7,
+                  "type": "numerical",
+                  "question": "Find roots by factorisation: (i) √2x² + 7x + 5√2 = 0; (ii) 2x² − x + 1/8 = 0; (iii) 100x² − 20x + 1 = 0."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Repeated Roots & Physical Rejection in Word Problems",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 7,
+                  "type": "numerical",
+                  "question": "The altitude of a right triangle is 7 cm less than its base and hypotenuse is 13 cm. Find the other two sides."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Middle-Term Splitting for Integer, Fraction & Radical Quadratics",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "splitting middle term quadratic factorisation steps",
+              "search_video_query": "factorisation method quadratic equations class 10",
+              "diagram_type": "flowchart",
+              "what_to_make": "5-step flowchart: Clear fractions → Compute ac → Prime-factorise |ac| to find p + q = b → Group 2+2 → Equate each factor to 0."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-24",
+          "title": "Session 3: Quadratic Formula, Discriminant & Nature of Roots",
+          "description": "Apply the quadratic formula to solve equations with irrational roots, classify nature of roots using D = b² − 4ac, determine unknown parameters k for equal roots, and test physical feasibility of real-world designs.",
+          "subtopics": [
+            "Quadratic formula",
+            "Discriminant D = b² − 4ac and 3 regimes",
+            "Parameter-k equal-root questions",
+            "Feasibility word problems using D ≥ 0"
+          ],
+          "key_concepts": [
+            "Quadratic Formula Execution & Radical Simplification",
+            "Discriminant Regimes (D > 0, D = 0, D < 0)",
+            "Parameter-k Equal-Root Problems & Feasibility Checks"
+          ],
+          "success_criteria": "Can compute D accurately with negative coefficients, simplify surds in the quadratic formula, solve parameter-k equal-root questions checking a ≠ 0, and prove impossibility when D < 0.",
+          "common_misconceptions": [
+            "Writing −4² = −16 instead of (−4)² = +16.",
+            "Sign error in −4ac when c < 0.",
+            "Dividing only part of (−b ± √D) by 2a."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Discriminant (D)",
+              "definition": "D = b² − 4ac determines the nature of roots of ax² + bx + c = 0: D > 0 (two distinct real), D = 0 (two equal real), D < 0 (no real roots).",
+              "si_units": ""
+            },
+            {
+              "concept": "Quadratic Formula",
+              "definition": "x = [−b ± √(b² − 4ac)] ÷ (2a), provided b² − 4ac ≥ 0.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Example 8 (Fig. 4.2)",
+              "problem": "A pole is erected on the boundary of a circular park of diameter 13 m so difference of distances from diametrically opposite gates A and B is 7 m. Is it possible? Find distances.",
+              "given": "AB = 13 m, BP = x m, AP = (x + 7) m.",
+              "formula": "∠APB = 90° (angle in semicircle) → AP² + BP² = AB²; D = b² − 4ac; x = (−b ± √D) ÷ (2a).",
+              "substitution": "(x + 7)² + x² = 13².",
+              "calculation": "Step 1: x² + 14x + 49 + x² = 169 → 2x² + 14x − 120 = 0 → x² + 7x − 60 = 0.\nStep 2: D = 7² − 4(1)(−60) = 49 + 240 = 289 > 0 (real roots exist → possible).\nStep 3: x = (−7 ± √289) ÷ 2 = (−7 ± 17) ÷ 2 → x = 5 or x = −12.\nStep 4: Reject x = −12 → BP = 5 m, AP = 12 m.",
+              "finalAnswer": "Yes; 5 m from B and 12 m from A.",
+              "unit": "m"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 9",
+              "problem": "Find discriminant and nature of roots of 3x² − 2x + 1/3 = 0; find roots if real.",
+              "given": "a = 3, b = −2, c = 1/3.",
+              "formula": "D = b² − 4ac; equal roots = −b/(2a).",
+              "substitution": "D = (−2)² − 4 × 3 × (1/3).",
+              "calculation": "Step 1: D = 4 − 4 = 0 → two equal real roots.\nStep 2: Roots = −(−2) ÷ (2 × 3) = 2/6 = 1/3, 1/3.",
+              "finalAnswer": "D = 0; two equal real roots: 1/3, 1/3.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Discriminant Regimes (D > 0, D = 0, D < 0)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "numerical",
+                  "question": "Find nature of roots and solve if real: (i) 2x² − 3x + 5 = 0; (ii) 3x² − 4√3x + 4 = 0; (iii) 2x² − 6x + 3 = 0."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Parameter-k Equal-Root Problems & Feasibility Checks",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "numerical",
+                  "question": "Find k for two equal roots: (i) 2x² + kx + 3 = 0; (ii) kx(x − 2) + 6 = 0."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "competency",
+                  "question": "Check feasibility: Sum of ages of two friends is 20 years; 4 years ago product of ages was 48."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Discriminant Regimes (D > 0, D = 0, D < 0)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "discriminant nature of roots parabola graph",
+              "search_video_query": "nature of roots discriminant class 10",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = 2x² − 6x + 3 (D > 0, 2 roots), y = 3x² − 2x + 1/3 (D = 0, tangent at 1/3), and y = 2x² − 4x + 3 (D < 0, above x-axis)."
+            },
+            {
+              "concept_title": "Parameter-k Equal-Root Problems & Feasibility Checks",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "semicircle right triangle diameter 13 pole",
+              "search_video_query": "quadratic equations example 8 circular park",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 4.2 circle with diameter AB = 13 m, boundary point P, ∠APB = 90°, sides x and x + 7."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 13,
+      "chapter_title": "Statistics",
+      "session_count": 3,
+      "ncert_pdf_filename": "kemh113.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-18",
+          "2027-01-19",
+          "2027-01-20"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Why Dispersion Matters (Same Mean/Median, Different Scatter) & Range",
+          "Mean Deviation about Mean M.D.(x̄) & Median M.D.(M) — Ungrouped, Discrete & Continuous",
+          "Continuous-Class Conversion Rule (±0.5 for Inclusive Intervals like 16–20, 21–25)",
+          "Variance σ² & Standard Deviation σ (Definition Form vs Computational Form)",
+          "Step-Deviation Shortcut for Grouped Variance & SD: σ² = (h²/N²)[N∑fᵢyᵢ² − (∑fᵢyᵢ)²]",
+          "Origin-Shift Invariance (xᵢ + a), Scale-Change Law (kxᵢ → k²σ²), Missing Observations & Error Correction"
+        ],
+        "summary_60s": [
+          "Central tendency alone cannot measure spread (Batsman A & B both have Mean = Median = 53, yet Range A = 117 vs Range B = 14, Figs. 13.1–13.2). Range = Max − Min.",
+          "Mean Deviation uses absolute deviations |xᵢ − a| because ∑(xᵢ − x̄) is always 0: Ungrouped M.D.(a) = (1/n)∑|xᵢ − a|; Grouped M.D.(a) = (1/N)∑fᵢ|xᵢ − a| where a is Mean x̄ or Median M (for inclusive classes like 16–20, 21–25, convert to continuous 15.5–20.5 before computing Median!).",
+          "Variance σ² = (1/N)∑fᵢ(xᵢ − x̄)² = (1/N)∑fᵢxᵢ² − x̄²; Standard Deviation σ = √(σ²) restores original data units! Computational form: σ = (1/N)√[N∑fᵢxᵢ² − (∑fᵢxᵢ)²].",
+          "Step-Deviation Shortcut (best for large continuous grouped data!): set yᵢ = (xᵢ − A)/h, then x̄ = A + h(∑fᵢyᵢ / N), Variance σ² = (h²/N²)[N∑fᵢyᵢ² − (∑fᵢyᵢ)²], and SD σ = (h/N)√[N∑fᵢyᵢ² − (∑fᵢyᵢ)²]!",
+          "Linear Transformation Laws (Examples 13, 15, Misc. Ex. Q3–Q4): Adding/subtracting constant 'a' shifts Mean to x̄ + a but leaves Variance σ² & SD σ UNCHANGED! Multiplying every observation by k scales Mean to k x̄, SD to |k|σ, and Variance to k²σ²!",
+          "Missing-Observation & Error-Correction Playbook (Examples 14, 16, Misc. Ex. Q1–Q2, Q5–Q6): Always extract ∑xᵢ = n·x̄ and ∑xᵢ² = n(σ² + x̄²) FIRST, then adjust (subtract wrong, add right; or solve x + y and x² + y² for missing pair x, y)!"
+        ],
+        "flashcards": [
+          {
+            "front": "Why do we take |xᵢ − x̄| (Mean Deviation) or (xᵢ − x̄)² (Variance) instead of simply averaging (xᵢ − x̄)?",
+            "back": "Because the sum of signed deviations from the mean ∑(xᵢ − x̄) is ALWAYS ZERO! Positive and negative deviations cancel out completely.",
+            "tag": "Conceptual Why"
+          },
+          {
+            "front": "When computing M.D. about MEDIAN for inclusive classes (16–20, 21–25, 26–30, ... — Ex. 13.1 Q12), what MUST you do first?",
+            "back": "Convert to continuous boundaries (15.5–20.5, 20.5–25.5, ...) by subtracting 0.5 from lower limits and adding 0.5 to upper limits so that l and h (= 5, NOT 4!) in the Median formula are exact! Note midpoints xᵢ remain unchanged!",
+            "tag": "#1 Continuous-Class Trap"
+          },
+          {
+            "front": "State the Mean and Variance of the first n natural numbers 1, 2, ..., n (Ex. 13.2 Q2).",
+            "back": "Mean x̄ = (n + 1)/2; Variance σ² = (1/n)·[n(n+1)(2n+1)/6] − [(n+1)/2]² = (n² − 1)/12!",
+            "tag": "Must-Memorise Formula"
+          },
+          {
+            "front": "If each observation xᵢ is transformed to yᵢ = kxᵢ + a, what happens to Mean, Variance, and Standard Deviation?",
+            "back": "New Mean = k x̄ + a; New Variance = k² σ² (unaffected by +a!); New SD = |k| σ (unaffected by +a!).",
+            "tag": "Scaling & Shifting Law"
+          },
+          {
+            "front": "In Example 16 (n = 100, wrong x̄ = 40, wrong σ = 5.1; 50 was read instead of 40), write the 2-step formula to get the CORRECT ∑xᵢ².",
+            "back": "Step 1: Incorrect ∑xᵢ² = n(σ² + x̄²) = 100(26.01 + 1600) = 162,601. Step 2: Correct ∑xᵢ² = 162,601 − 50² + 40² = 161,701 → Correct σ = √[161701/100 − 39.9²] = √25 = 5!",
+            "tag": "Guaranteed 5-Marker"
+          },
+          {
+            "front": "In Misc. Ex. Q5(i) (n = 20, wrong item 8 is OMITTED), what is the #1 mistake students make?",
+            "back": "Forgetting to change n from 20 to 19! When omitting k items, ALWAYS divide both the corrected ∑xᵢ and corrected ∑xᵢ² by (n − k) = 19!",
+            "tag": "Omission n-Change Trap"
+          },
+          {
+            "front": "In the Step-Deviation Variance formula σ² = (h²/N²)[N∑fᵢyᵢ² − (∑fᵢyᵢ)²], why is there h² in front?",
+            "back": "Because scaling xᵢ − A down by h divided σ by h, so to restore σ² we MUST multiply back by h² (and by h for σ)!",
+            "tag": "Step-Deviation Check"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find M.D. about the mean for 6, 7, 10, 12, 13, 4, 8, 12 (Example 1).",
+            "answer": "x̄ = 72/8 = 9; |xᵢ − 9| = 3, 2, 1, 3, 4, 5, 1, 3 (sum = 22) ⇒ M.D.(x̄) = 22/8 = 2.75.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Mean = 9",
+              "∑|xᵢ − 9| = 22 ⇒ M.D. = 2.75"
+            ]
+          },
+          {
+            "question": "Find the mean and variance of the first 10 multiples of 3 (Ex. 13.2 Q3).",
+            "answer": "Multiples of 3 are 3 × (1, 2, ..., 10). For 1..10: x̄ = 5.5, σ² = (10² − 1)/12 = 99/12 = 8.25. Multiply by 3: Mean = 3(5.5) = 16.5; Variance = 3²(8.25) = 74.25!",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Scale property: Mean = 16.5",
+              "Variance = 9 × 8.25 = 74.25"
+            ]
+          },
+          {
+            "question": "The mean and SD of 6 observations are 8 and 4. If each observation is multiplied by 3, find the new mean, new SD, and new variance (Misc. Ex. Q3).",
+            "answer": "New Mean = 3 × 8 = 24; New SD = 3 × 4 = 12; New Variance = 12² = 144 (or 3² × 16 = 144).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "New Mean = 24",
+              "New SD = 12, New Variance = 144"
+            ]
+          },
+          {
+            "question": "Find M.D. about the median for 3, 9, 5, 3, 12, 10, 18, 4, 7, 19, 21 (Example 3).",
+            "answer": "Sorted (n = 11): 3, 3, 4, 5, 7, 9, 10, 12, 18, 19, 21 ⇒ M = 6th = 9. ∑|xᵢ − 9| = 58 ⇒ M.D.(M) = 58/11 ≈ 5.27.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sort & find Median = 9",
+              "58/11 ≈ 5.27"
+            ]
+          },
+          {
+            "question": "If the variance of 20 observations is 5 and each observation is increased by 7, what is the new variance? What if each is doubled instead?",
+            "answer": "Increased by 7 → variance stays UNCHANGED at 5. Doubled → variance becomes 2² × 5 = 20.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Shift: unchanged = 5",
+              "Double: 2² × 5 = 20"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-18",
+          "title": "Session 1: Dispersion, Range & Mean Deviation (About Mean & Median)",
+          "description": "Understand why dispersion complements central tendency (Figs. 13.1–13.2), compute Range, and master Mean Deviation about Mean M.D.(x̄) and Median M.D.(M) for ungrouped, discrete grouped, and continuous grouped distributions (Examples 1–7, Ex. 13.1).",
+          "subtopics": [
+            "Need for dispersion, Range = Max − Min, and why ∑(xᵢ − x̄) = 0",
+            "M.D.(x̄) and M.D.(M) for ungrouped data (Examples 1–3, Ex. 13.1 Q1–Q4)",
+            "M.D.(x̄) and M.D.(M) for discrete frequency distributions via c.f. (Examples 4–5, Ex. 13.1 Q5–Q8)",
+            "M.D.(x̄) via step-deviation & M.D.(M) via continuous median formula + inclusive-to-continuous conversion (Examples 6–7, Ex. 13.1 Q9–Q12)"
+          ],
+          "key_concepts": [
+            "Mean Deviation About Mean vs Median (Ungrouped & Discrete)",
+            "Continuous Grouped M.D.(M) with Median Formula & c.f.",
+            "Inclusive-to-Continuous Class Boundary Adjustment (±0.5)"
+          ],
+          "success_criteria": "Can construct clean 5-column M.D. tables for both discrete and continuous distributions, locate the exact median class (even for inclusive intervals like Ex. 13.1 Q12), and avoid dropping frequencies fᵢ.",
+          "common_misconceptions": [
+            "Dividing ∑fᵢ|xᵢ − x̄| by the number of classes (e.g., 6) instead of total frequency N = ∑fᵢ!",
+            "Forgetting to sort ungrouped data in ascending order before finding the Median!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Mean Deviation (M.D.)",
+              "definition": "Mean of absolute deviations from a central value a (Mean x̄ or Median M): M.D.(a) = (1/N)∑fᵢ|xᵢ − a|, where N = ∑fᵢ.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Example 7 (M.D. About Median for Continuous Grouped Data)",
+              "problem": "Calculate the mean deviation about the median for classes 0–10, 10–20, 20–30, 30–40, 40–50, 50–60 with frequencies 6, 7, 15, 16, 4, 2.",
+              "given": "6 continuous classes (h = 10), frequencies fᵢ = [6, 7, 15, 16, 4, 2], N = 50.",
+              "formula": "Median M = l + [(N/2 − C)/f] × h; M.D.(M) = (1/N)∑fᵢ|xᵢ − M|.",
+              "substitution": "N/2 = 25; c.f. = [6, 13, 28, 44, 48, 50] ⇒ median class 20–30 (l = 20, C = 13, f = 15, h = 10).",
+              "calculation": "Step 1 (Median): M = 20 + [(25 − 13)/15] × 10 = 20 + (12/15) × 10 = 20 + 8 = 28.\nStep 2 (Class midpoints xᵢ): 5, 15, 25, 35, 45, 55.\nStep 3 (|xᵢ − 28|): 23, 13, 3, 7, 17, 27.\nStep 4 (fᵢ|xᵢ − 28|): 6(23)=138, 7(13)=91, 15(3)=45, 16(7)=112, 4(17)=68, 2(27)=54.\nStep 5 (Sum): ∑fᵢ|xᵢ − M| = 138 + 91 + 45 + 112 + 68 + 54 = 508.\nStep 6 (M.D.): M.D.(M) = 508 ÷ 50 = 10.16.",
+              "finalAnswer": "Median = 28; M.D.(M) = 10.16",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Inclusive-to-Continuous Class Boundary Adjustment (±0.5)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 15,
+                  "type": "numerical",
+                  "question": "Calculate the mean deviation about median age for classes 16–20, 21–25, 26–30, 31–35, 36–40, 41–45, 46–50, 51–55 with frequencies 5, 6, 12, 14, 26, 12, 16, 9."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Mean Deviation About Mean vs Median (Ungrouped & Discrete)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "dot plot dispersion batsman A vs batsman B NCERT fig 13.1 13.2",
+              "search_video_query": "mean deviation about mean and median class 11 statistics",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Two aligned dot-plots (Figs. 13.1–13.2) on axis 0–120 showing Batsman A (widely scattered 0 to 117) vs Batsman B (tightly bunched 46 to 60), both marked at Mean = Median = 53."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-19",
+          "title": "Session 2: Variance & Standard Deviation (Direct, Computational & Step-Deviation Methods)",
+          "description": "Overcome the algebraic limitations of M.D. by deriving Variance σ² and Standard Deviation σ for ungrouped, discrete, and continuous grouped data (Examples 8–11), and master the ultra-fast Step-Deviation Shortcut formula (Example 12, Ex. 13.2).",
+          "subtopics": [
+            "Limitations of M.D. & derivation of Variance σ² = (1/N)∑fᵢ(xᵢ − x̄)² and SD σ = √(σ²)",
+            "Computational identity σ² = (1/N)∑fᵢxᵢ² − x̄² = (1/N²)[N∑fᵢxᵢ² − (∑fᵢxᵢ)²] (Examples 8–11)",
+            "Step-deviation shortcut yᵢ = (xᵢ − A)/h ⇒ σ² = (h²/N²)[N∑fᵢyᵢ² − (∑fᵢyᵢ)²] (Example 12, Ex. 13.2 Q6–Q10)",
+            "Variance of first n natural numbers (n² − 1)/12 & multiples (Ex. 13.2 Q1–Q5)"
+          ],
+          "key_concepts": [
+            "Definition Form vs Computational Form of Variance & SD",
+            "Step-Deviation Shortcut for Large Continuous Data (yᵢ = (xᵢ − A)/h)",
+            "Closed-Form Variance of First n Natural Numbers (n² − 1)/12"
+          ],
+          "success_criteria": "Can pick the fastest variance formula (direct when x̄ is a small integer, step-deviation when xᵢ are large/grouped), never forget the h² factor in step-deviation variance, and solve every Ex. 13.2 question accurately.",
+          "common_misconceptions": [
+            "Forgetting to square h in σ² = (h²/N²)[N∑fᵢyᵢ² − (∑fᵢyᵢ)²] (or multiplying SD by h² instead of h!).",
+            "Confusing ∑fᵢyᵢ² (multiply fᵢ by yᵢ²) with (∑fᵢyᵢ)² (square the total sum of the fᵢyᵢ column!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Variance (σ²) & Standard Deviation (σ)",
+              "definition": "Variance σ² = (1/N)∑fᵢ(xᵢ − x̄)² = (h²/N²)[N∑fᵢyᵢ² − (∑fᵢyᵢ)²] where yᵢ = (xᵢ − A)/h; Standard Deviation σ = √(σ²) ≥ 0.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 24,
+              "exact_heading": "Example 12 (Step-Deviation Method for Grouped Mean, Variance & SD)",
+              "problem": "Calculate the mean, variance, and standard deviation using the shortcut method for classes 30–40, 40–50, 50–60, 60–70, 70–80, 80–90, 90–100 with frequencies 3, 7, 12, 15, 8, 3, 2.",
+              "given": "7 classes (h = 10), fᵢ = [3, 7, 12, 15, 8, 3, 2], N = 50; choose A = 65.",
+              "formula": "yᵢ = (xᵢ − 65)/10; x̄ = A + h(∑fᵢyᵢ/N); σ² = (h²/N²)[N∑fᵢyᵢ² − (∑fᵢyᵢ)²]; σ = √(σ²).",
+              "substitution": "xᵢ = [35, 45, 55, 65, 75, 85, 95] ⇒ yᵢ = [−3, −2, −1, 0, 1, 2, 3].",
+              "calculation": "Step 1 (fᵢyᵢ): 3(−3)=−9, 7(−2)=−14, 12(−1)=−12, 15(0)=0, 8(1)=8, 3(2)=6, 2(3)=6 ⇒ ∑fᵢyᵢ = −15.\nStep 2 (fᵢyᵢ²): 3(9)=27, 7(4)=28, 12(1)=12, 15(0)=0, 8(1)=8, 3(4)=12, 2(9)=18 ⇒ ∑fᵢyᵢ² = 105.\nStep 3 (Mean): x̄ = 65 + 10(−15/50) = 65 − 3 = 62.\nStep 4 (Variance): σ² = (10²/50²)[50(105) − (−15)²] = (1/25)[5250 − 225] = 5025/25 = 201.\nStep 5 (SD): σ = √201 ≈ 14.18.",
+              "finalAnswer": "Mean = 62; Variance = 201; SD ≈ 14.18",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Step-Deviation Shortcut for Large Continuous Data (yᵢ = (xᵢ − A)/h)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 26,
+                  "type": "numerical",
+                  "question": "Calculate the mean and standard deviation of circle diameters 33–36, 37–40, 41–44, 45–48, 49–52 (mm) with frequencies 15, 17, 21, 22, 25 using the shortcut method."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Step-Deviation Shortcut for Large Continuous Data (yᵢ = (xᵢ − A)/h)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "step deviation table mean variance standard deviation NCERT table 13.11",
+              "search_video_query": "shortcut method variance and standard deviation class 11",
+              "diagram_type": "table",
+              "what_to_make": "7-column Step-Deviation Blueprint (Class | fᵢ | xᵢ | yᵢ = (xᵢ − A)/h | yᵢ² | fᵢyᵢ | fᵢyᵢ²) showing Example 12 totals N = 50, ∑fᵢyᵢ = −15, ∑fᵢyᵢ² = 105 feeding directly into x̄, σ², and σ."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-20",
+          "title": "Session 3: Scaling/Shifting Properties, Missing Observations & Error Correction",
+          "description": "Master the highest-weightage CBSE Class 11 Statistics exam problems: proving shift invariance and k²-variance scaling (Examples 13, 15, Misc. Ex. Q3–Q4), solving for two missing observations from mean & variance (Example 14, Misc. Ex. Q1–Q2), and correcting/omitting wrong data items (Example 16, Misc. Ex. Q5–Q6).",
+          "subtopics": [
+            "Origin shift xᵢ + a (variance unchanged) & scale change kxᵢ (variance = k²σ²) proofs (Examples 13, 15, Misc. Ex. Q3–Q4)",
+            "Finding two missing observations (x, y) using x + y and x² + y² ⇒ (x − y)² (Example 14, Misc. Ex. Q1–Q2)",
+            "Correcting misread observations (replace wrong with right) & omitting wrong items (n → n − k!) (Example 16, Misc. Ex. Q5–Q6)"
+          ],
+          "key_concepts": [
+            "Proof of Shift-Invariance & Scale-Change Laws for Variance",
+            "Missing-Pair Reconstruction via (x + y)² and (x − y)²",
+            "Error Replacement vs Omission Protocol (Update ∑xᵢ, ∑xᵢ², and n!)"
+          ],
+          "success_criteria": "Can execute all 6 Miscellaneous Exercise 13 problems cleanly without arithmetic slips, always updating n when items are omitted and using ∑xᵢ² = n(σ² + x̄²) for instant sum-of-squares extraction.",
+          "common_misconceptions": [
+            "Trying to adjust σ² directly by subtracting (50 − 40)² from σ² (WRONG! Always go back to raw ∑xᵢ and ∑xᵢ², adjust them, and recompute σ² from scratch!).",
+            "Forgetting to divide by (n − 1) or (n − 3) when erroneous items are OMITTED rather than replaced!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Linear Transformation of Variance",
+              "definition": "If yᵢ = axᵢ + b (a ≠ 0), then ȳ = a x̄ + b, σ_y² = a² σ_x², and σ_y = |a| σ_x.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 27,
+              "exact_heading": "Example 14 (Two Missing Observations) & Misc. Ex. Q5 (Omit vs Replace Error)",
+              "problem": "(a) The mean and variance of 5 observations are 4.4 and 8.24; three observations are 1, 2, 6. Find the other two. (b) Mean and SD of 20 observations are 10 and 2; item 8 was incorrect. Find correct mean & SD if 8 is (i) omitted, (ii) replaced by 12.",
+              "given": "(a) n = 5, x̄ = 4.4, σ² = 8.24, known = {1, 2, 6}; (b) n = 20, x̄ = 10, σ = 2, wrong item = 8.",
+              "formula": "∑xᵢ = n·x̄; ∑xᵢ² = n(σ² + x̄²); (x − y)² = 2(x² + y²) − (x + y)².",
+              "substitution": "(a) ∑xᵢ = 22, ∑xᵢ² = 5(8.24 + 19.36) = 138; (b) wrong ∑xᵢ = 200, wrong ∑xᵢ² = 20(4 + 100) = 2080.",
+              "calculation": "Part (a):\nStep 1: 1 + 2 + 6 + x + y = 22 ⇒ x + y = 13.\nStep 2: 1² + 2² + 6² + x² + y² = 5(8.24 + 4.4²) = 5(27.6) = 138 ⇒ 41 + x² + y² = 138 ⇒ x² + y² = 97.\nStep 3: 2xy = (x + y)² − (x² + y²) = 169 − 97 = 72 ⇒ (x − y)² = 97 − 72 = 25 ⇒ x − y = ±5.\nStep 4: Solving x + y = 13 and x − y = ±5 gives {4, 9}.\nPart (b):\nStep 1 (Wrong totals): ∑x = 200, ∑x² = 20(2² + 10²) = 2080.\nStep 2 ((i) Omit 8 → n′ = 19): ∑x′ = 200 − 8 = 192 ⇒ x̄′ = 192/19 ≈ 10.11; ∑x′² = 2080 − 64 = 2016 ⇒ σ′ = √[2016/19 − (192/19)²] = √[(38304 − 36864)/361] = √(1440/361) = 12√10 / 19 ≈ 2.00.\nStep 3 ((ii) Replace 8 by 12 → n = 20): ∑x″ = 200 − 8 + 12 = 204 ⇒ x̄″ = 204/20 = 10.2; ∑x″² = 2080 − 64 + 144 = 2160 ⇒ σ″ = √[2160/20 − 10.2²] = √[108 − 104.04] = √3.96 ≈ 1.99.",
+              "finalAnswer": "(a) 4 and 9; (b) (i) Mean = 10.11, SD ≈ 2.00; (ii) Mean = 10.2, SD ≈ 1.99.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Error Replacement vs Omission Protocol (Update ∑xᵢ, ∑xᵢ², and n!)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 30,
+                  "type": "numerical",
+                  "question": "The mean and SD of 100 observations were 20 and 3. Three incorrect observations 21, 21, and 18 are omitted. Find the new mean and standard deviation."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Error Replacement vs Omission Protocol (Update ∑xᵢ, ∑xᵢ², and n!)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "correcting wrong observations mean standard deviation flowchart",
+              "search_video_query": "miscellaneous exercise statistics class 11 wrong observation",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-step Recovery Pipeline: [Extract Wrong ∑x = n·x̄ & Wrong ∑x² = n(σ² + x̄²)] → [Branch: Omit (n′ = n − k, subtract wrong & wrong²) OR Replace (n′ = n, −wrong + right & −wrong² + right²)] → [New x̄′ = ∑x′/n′] → [New σ′ = √(∑x′²/n′ − x̄′²)]."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

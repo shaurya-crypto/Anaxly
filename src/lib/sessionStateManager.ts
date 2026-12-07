@@ -16,12 +16,15 @@ export interface ClassroomSessionState {
   lastCoveredConcept?: string;
   chalkboardPageIndex: number;
   chapterNotes?: string;
+  hasPendingQuestion?: boolean;
+  isPaused?: boolean;
+  recentTranscripts?: Array<{ sender: string; text: string }>;
   updatedAt: number;
 }
 
 const STORAGE_PREFIX = 'anaxly_classroom_session_';
-const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours for instant resume validity
-const PRUNE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours for total eviction
+const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days for seamless resume
+const PRUNE_TTL_MS = 14 * 24 * 60 * 60 * 1000; // 14 days for total eviction
 
 export function saveSessionState(
   moduleId: string,
@@ -38,6 +41,9 @@ export function saveSessionState(
       lastCoveredConcept: state.lastCoveredConcept ?? existing?.lastCoveredConcept,
       chalkboardPageIndex: state.chalkboardPageIndex ?? existing?.chalkboardPageIndex ?? 0,
       chapterNotes: state.chapterNotes ?? existing?.chapterNotes,
+      hasPendingQuestion: state.hasPendingQuestion ?? existing?.hasPendingQuestion ?? false,
+      isPaused: state.isPaused ?? existing?.isPaused,
+      recentTranscripts: state.recentTranscripts ?? existing?.recentTranscripts,
       updatedAt: Date.now(),
     };
     localStorage.setItem(`${STORAGE_PREFIX}${moduleId}`, JSON.stringify(merged));

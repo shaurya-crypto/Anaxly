@@ -90,7 +90,7 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceMapping> = {
   English: {
     language: 'English',
     primaryLanguageCode: 'en-IN',
-    supportedLanguageCodes: ['en-IN', 'hi-IN', 'en-GB', 'en-US'],
+    supportedLanguageCodes: ['en-IN', 'hi-IN'],
     recommendedVoices: ['Charon', 'Puck', 'Leda'],
     defaultVoice: 'Charon',
     accentPromptInstruction:
@@ -125,21 +125,21 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceMapping> = {
   },
   Hinglish: {
     language: 'Hinglish',
-    primaryLanguageCode: 'en-IN',
-    supportedLanguageCodes: ['en-IN', 'hi-IN'],
-    recommendedVoices: ['Charon', 'Puck', 'Leda'],
-    defaultVoice: 'Charon',
+    primaryLanguageCode: 'hi-IN',
+    supportedLanguageCodes: ['hi-IN', 'en-IN'],
+    recommendedVoices: ['Puck', 'Leda', 'Charon'],
+    defaultVoice: 'Puck',
     accentPromptInstruction:
-      'Speak in natural, conversational Hinglish (hi-IN) with a truly authentic Indian accent. Use standard English for scientific laws, formulas, and units while connecting ideas smoothly with warm conversational Hindi (samjhe, dekho, bilkul, chalo) and absolutely no complex vocabulary.',
+      'Speak in natural, authentic Indian Hinglish with a 100% native North/Urban-Indian accent (hi-IN + en-IN). Pronounce Hindi words with genuine native Hindi phonology (soft dental त/द/थ/ध and retroflex ट/ड, natural rhythm — internally vocalize Hindi words as Devanagari, NEVER in an American/British/foreign accent reading Romanized text). Use crisp Indian English for technical terms (Force, Velocity, Equation).',
   },
   Hindi: {
     language: 'Hindi',
     primaryLanguageCode: 'hi-IN',
     supportedLanguageCodes: ['hi-IN', 'en-IN'],
-    recommendedVoices: ['Charon', 'Puck', 'Leda'],
-    defaultVoice: 'Charon',
+    recommendedVoices: ['Puck', 'Leda', 'Charon'],
+    defaultVoice: 'Puck',
     accentPromptInstruction:
-      'Speak in clear, fluent Hindi (hi-IN) with natural conversational warmth. Enunciate technical terms clearly in Hindi alongside standard English terms where commonly used in school boards.',
+      'Speak in 100% pure, fluent native Indian Hindi (hi-IN) with a warm, natural North-Indian mother-tongue accent — authentic dental (त/द/थ/ध) and retroflex (ट/ड/ठ/ढ) consonants, natural अनुस्वार, and effortless Indian intonation. NEVER speak Hindi with an American, British, or foreigner accent; vocalize every Hindi sentence naturally in Devanagari phonology.',
   },
   Spanish: {
     language: 'Spanish',
@@ -170,11 +170,61 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceMapping> = {
   },
 }
 
-export function resolveDefaultVoiceForAvatar(faceId?: string | null): GeminiVoice {
+export const MALE_AVATAR_DEFAULT_ID = '80459b57-2d66-4ca7-8682-59e1c649bc53'
+export const FEMALE_AVATAR_DEFAULT_ID = '20cfe7d7-cfd7-43ee-9301-72a7c7056eaf'
+
+const KNOWN_MALE_AVATAR_IDS = new Set([
+  '80459b57-2d66-4ca7-8682-59e1c649bc53',
+  'a6d08e06-038a-4b32-84ae-b02e0f0f1140',
+])
+
+const KNOWN_FEMALE_AVATAR_IDS = new Set([
+  '20cfe7d7-cfd7-43ee-9301-72a7c7056eaf',
+  'd9c96b08-b2ca-48ef-b458-5c4471d9fe09',
+])
+
+export function getVoiceGender(voiceName?: string | null): 'male' | 'female' {
+  const v = (voiceName || '').trim().toLowerCase()
+  if (v === 'leda' || v === 'aoede' || v === 'kore') {
+    return 'female'
+  }
+  return 'male'
+}
+
+export function isFemaleAvatarId(avatarId?: string | null): boolean {
+  const id = (avatarId || '').trim().toLowerCase()
+  return KNOWN_FEMALE_AVATAR_IDS.has(id)
+}
+
+export function resolveAvatarIdForVoice(
+  voiceName?: string | null,
+  currentAvatarId?: string | null
+): string {
+  const gender = getVoiceGender(voiceName)
+  const current = (currentAvatarId || '').trim()
+  if (gender === 'female') {
+    return isFemaleAvatarId(current) ? current : FEMALE_AVATAR_DEFAULT_ID
+  }
+  if (current && !isFemaleAvatarId(current) && KNOWN_MALE_AVATAR_IDS.has(current)) {
+    return current
+  }
+  return MALE_AVATAR_DEFAULT_ID
+}
+
+export function resolveDefaultVoiceForAvatar(
+  faceId?: string | null,
+  preferredLanguage?: string | null
+): GeminiVoice {
   const id = (faceId || '').trim().toLowerCase()
+  const langLow = (preferredLanguage || '').trim().toLowerCase()
+  const isIndianTone = !langLow || langLow.includes('hindi') || langLow.includes('hinglish') || langLow.includes('indian')
   // Female teacher avatars (Dr. Elena Rostova, Prof. Sarah Jenkins)
-  if (id === '20cfe7d7-cfd7-43ee-9301-72a7c7056eaf' || id === 'd9c96b08-b2ca-48ef-b458-5c4471d9fe09') {
+  if (isFemaleAvatarId(id)) {
     return 'Leda'
+  }
+  // Indian Hindi/Hinglish male mentors sound far more authentic with Puck than US-leaning Charon
+  if (isIndianTone && (langLow.includes('hindi') || langLow.includes('hinglish'))) {
+    return 'Puck'
   }
   // Male teacher avatars (Prof. Vikram Raman, Prof. Marcus Chen) or default
   return 'Charon'

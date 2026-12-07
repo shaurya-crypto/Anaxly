@@ -1,0 +1,395 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Science",
+      "term": "Final-Term",
+      "chapter_number": 8,
+      "chapter_title": "Journey Inside the Atom",
+      "session_count": 2,
+      "ncert_pdf_filename": "iesc108.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-08",
+          "2027-01-09"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Subatomic Particles (e⁻, p⁺, n⁰)",
+          "Thomson, Rutherford (Gold Foil) & Bohr Atomic Models",
+          "IUPAC Symbols, Atomic Number (Z) & Mass Number (A)",
+          "Bohr-Bury 2n² Electronic Configuration (Elements 1–18)",
+          "Valence Electrons, Octet Rule & Valency",
+          "Isotopes, Weighted Average Atomic Mass & Isobars"
+        ],
+        "summary_60s": [
+          "Historical progression: Acharya Kanada's Parmanu & Democritus's atomos → Dalton's indivisible atom (1808) → J.J. Thomson's electron (1897, cathode ray tube) & Plum Pudding/Watermelon model → Rutherford's Gold Foil α-scattering (1911: dense positive nucleus ~10⁻¹⁵ m inside ~10⁻¹⁰ m empty atom, protons) → Bohr's fixed energy shells K, L, M, N (1913, explains stability) → Chadwick's neutral neutron (1932, absent in ¹H).",
+          "Subatomic particles: Electron (e⁻, charge −1, negligible mass), Proton (p⁺, charge +1, in nucleus), Neutron (n⁰, charge 0, in nucleus). Neutral atom: protons = electrons = Z; Mass number A = p⁺ + n⁰ (nucleons) → neutrons = A − Z.",
+          "Standard notation ᴬ_Z X (e.g., ¹²₆C); IUPAC rules: first letter CAPITAL, second letter lowercase (Co = cobalt, NOT CO; Al, NOT AL; Latin/Greek/German roots: Fe, Cu, Au, Ag, Na, K, Pb, Hg, W).",
+          "Bohr-Bury Rules: Max electrons in shell n = 2n² (K = 2, L = 8, M = 18), outermost shell holds at most 8 electrons (2 for K-shell), filled stepwise K → L → M → N.",
+          "Valency = combining capacity = electrons lost (valence < 4), gained (valence > 4 → 8 − valence), or shared (carbon = 4) to reach stable octet (or helium duplet = 2; noble gases He, Ne, Ar have valency 0).",
+          "Isotopes = SAME Z, DIFFERENT A (same chemical properties, different physical properties: ¹H/²H/³H; ¹²C/¹³C/¹⁴C; ³⁵Cl [75%] & ³⁷Cl [25%] → weighted avg mass 35.5 u; uses: ²³⁵U fuel, ⁶⁰Co cancer, ¹³¹I thyroid, ¹⁴C dating). Isobars = DIFFERENT Z, SAME A (e.g., ⁴⁰₁₈Ar, ⁴⁰₁₉K, ⁴⁰₂₀Ca)."
+        ],
+        "flashcards": [
+          {
+            "front": "List the 3 key observations of Rutherford's Gold Foil Experiment and the exact conclusion from each.",
+            "back": "1) Most α-particles passed straight through → most of the atom is EMPTY SPACE. 2) Some deflected at small/large angles → positive charge is concentrated in a tiny dense NUCLEUS. 3) Very few bounced back → nucleus holds nearly all the mass and positive charge (~10⁵ times smaller than the atom).",
+            "tag": "Board Favorite"
+          },
+          {
+            "front": "Why did Rutherford's planetary model fail, and how did Bohr fix it?",
+            "back": "An accelerating electron in circular orbit should radiate energy and spiral into the nucleus (atom collapses!). Bohr postulated fixed stationary energy shells (K, L, M, N) where electrons do NOT lose energy while revolving.",
+            "tag": "Model Evolution"
+          },
+          {
+            "front": "Which atom has ZERO neutrons in its nucleus?",
+            "back": "Ordinary Hydrogen (Protium, ¹₁H): 1 proton, 1 electron, 0 neutrons.",
+            "tag": "Exam Trap"
+          },
+          {
+            "front": "Why do isotopes like ³⁵₁₇Cl and ³⁷₁₇Cl have IDENTICAL chemical properties but DIFFERENT physical properties?",
+            "back": "Same atomic number Z = 17 → same electronic configuration (2, 8, 7) and same 7 valence electrons (governs chemistry), but different neutron counts (18 vs 20) alter mass-dependent physical properties like boiling point.",
+            "tag": "Isotope Logic"
+          },
+          {
+            "front": "Differentiate Isotopes vs Isobars with one crisp example of each.",
+            "back": "Isotopes: same Z, different A (same element, e.g., ¹²₆C, ¹³₆C, ¹⁴₆C). Isobars: different Z, same A (different elements, e.g., ⁴⁰₁₈Ar, ⁴⁰₁₉K, ⁴⁰₂₀Ca).",
+            "tag": "Core Contrast"
+          },
+          {
+            "front": "Match the 4 medical/industrial isotopes in Ch 8 to their exact uses.",
+            "back": "²³⁵U → nuclear reactor fuel; ⁶⁰Co → cancer radiation therapy; ¹³¹I → goitre & thyroid cancer treatment; ¹⁴C → radiocarbon dating of fossils/artefacts.",
+            "tag": "Society Application"
+          },
+          {
+            "front": "Why do heavy nuclei (like Uranium: 92 p⁺, 146 n⁰) need far more neutrons than protons?",
+            "back": "Protons repel each other electrostatically; extra neutral neutrons separate protons and strengthen the attractive nuclear force holding the nucleus stable.",
+            "tag": "Deep Concept"
+          },
+          {
+            "front": "If electrons in an atom (12 p⁺, 12 n⁰) were replaced by hypothetical particles with the same −1 charge but 500× heavier, what changes? (Exercise Q15)",
+            "back": "Atomic number (12), Mass number (24), and Overall charge (0) stay UNCHANGED; only the actual Atomic Mass increases significantly!",
+            "tag": "Competency Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "An atom has atomic number Z = 26 and 56 nucleons. Find its protons, electrons, and neutrons.",
+            "answer": "Protons = 26, Electrons = 26, Neutrons = 56 − 26 = 30.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "p⁺ = e⁻ = 26 (0.5m)",
+              "n⁰ = 56 − 26 = 30 (0.5m)"
+            ]
+          },
+          {
+            "question": "Element X has mass number 35 and 18 neutrons. Find Z, identity, electronic configuration, and valency.",
+            "answer": "Z = 35 − 18 = 17 (Chlorine, Cl); config = 2, 8, 7; valence electrons = 7 → valency = 8 − 7 = 1.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Z = 17, Cl, config 2, 8, 7 (0.5m)",
+              "Valency = 1 (0.5m)"
+            ]
+          },
+          {
+            "question": "Species X (18 p⁺, 19 n⁰), Y (17 p⁺, 18 n⁰), Z (17 p⁺, 20 n⁰). State the relationship between (i) Y & Z and (ii) Z & X.",
+            "answer": "(i) Y & Z have same Z = 17, different A (35 vs 37) → Isotopes. (ii) Z & X have same A = 37, different Z (17 vs 18) → Isobars.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Y & Z = Isotopes (0.5m)",
+              "Z & X = Isobars (0.5m)"
+            ]
+          },
+          {
+            "question": "Calculate the average atomic mass of chlorine given 75% ³⁵Cl and 25% ³⁷Cl.",
+            "answer": "(35 × 75 ÷ 100) + (37 × 25 ÷ 100) = 26.25 + 9.25 = 35.5 u.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets up weighted abundance sum (0.5m)",
+              "35.5 u (0.5m)"
+            ]
+          },
+          {
+            "question": "Write the electronic configurations and valencies of Magnesium (Z = 12) and Argon (Z = 18).",
+            "answer": "Mg (12): 2, 8, 2 → valency = 2. Ar (18): 2, 8, 8 → valency = 0 (complete octet).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Mg: 2, 8, 2 (valency 2) (0.5m)",
+              "Ar: 2, 8, 8 (valency 0) (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-08",
+          "title": "Session 1: Evolution of Atomic Models & Discovery of Subatomic Particles",
+          "description": "Tracing atomic understanding from Acharya Kanada and Dalton through Thomson's cathode rays, Rutherford's gold foil α-scattering, Bohr's energy shells, and Chadwick's discovery of the neutron, plus IUPAC element symbols.",
+          "subtopics": [
+            "8.1 Roots of Atomic Theory: Acharya Kanada (Parmanu), Democritus (atomos) & Dalton (1808)",
+            "8.2.1–8.2.2 J.J. Thomson (Cathode Rays, Electrons, Watermelon Model) & Rutherford's Gold Foil Experiment (Nucleus, Protons, Stability Flaw)",
+            "8.2.3–8.3 Bohr's Stationary Energy Shells (K, L, M, N) & Chadwick's Neutron (1932, BARC Dhruva)",
+            "8.4 Evolution of Chemical Symbols (Dalton → Berzelius → IUPAC Rules, Table 8.2)"
+          ],
+          "key_concepts": [
+            "Cathode Rays, Thomson's Model & Rutherford's Gold Foil Disproof",
+            "Bohr's Fixed Energy Levels (K, L, M, N) & Atomic Stability",
+            "Subatomic Particles (e⁻, p⁺, n⁰) & IUPAC Element Symbols"
+          ],
+          "success_criteria": "Student explains why gold-foil backscattering disproved Thomson, how Bohr resolved Rutherford's spiral collapse, and writes accurate IUPAC symbols including Latin/Greek/German exceptions.",
+          "common_misconceptions": [
+            "Writing both letters of a two-letter symbol in capitals (e.g., CO means carbon monoxide compound, whereas Co means cobalt element!).",
+            "Assuming Thomson's experiment proved protons exist (Thomson discovered electrons; Rutherford discovered nucleus/protons; Chadwick discovered neutrons)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Stationary States (Bohr Shells)",
+              "definition": "Fixed circular energy levels (K, L, M, N or n = 1, 2, 3, 4) around the nucleus in which electrons revolve without losing energy.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 144,
+              "exact_heading": "Ready to Go Beyond (Scale of Atoms in a 0.1 mm Paper Sheet)",
+              "problem": "Estimate how many atoms (diameter ≈ 10⁻¹⁰ m) must be stacked to equal the thickness of a 0.1 mm textbook page, and compare the atom's diameter to the nucleus diameter (≈ 10⁻¹⁵ m).",
+              "given": "Paper thickness = 0.1 mm = 10⁻⁴ m; d_atom ≈ 10⁻¹⁰ m; d_nucleus ≈ 10⁻¹⁵ m.",
+              "formula": "Number of stacked atoms = thickness ÷ d_atom; Scale ratio = d_atom ÷ d_nucleus.",
+              "substitution": "Count = 10⁻⁴ m ÷ 10⁻¹⁰ m; Ratio = 10⁻¹⁰ m ÷ 10⁻¹⁵ m.",
+              "calculation": "Count = 10⁶ = 10,00,000 (one million) atoms thick! Scale ratio = 10⁵ (one lakh times — like a tiny peppercorn in the middle of a 100 m cricket ground).",
+              "finalAnswer": "≈ 10⁶ atoms across a page; atom is 10⁵× wider than its nucleus",
+              "unit": "atoms",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Show side-by-side logarithmic scale comparison: 0.1 mm page (10⁻⁴ m = 10⁶ atoms), 1 atom (10⁻¹⁰ m), and dense central nucleus (10⁻¹⁵ m, peppercorn in 100 m stadium).",
+                "diagram_prompt": "Scale comparison schematic: 0.1 mm textbook page = 1,000,000 stacked atoms (10⁻¹⁰ m each), zoomed into one atom vs central nucleus (10⁻¹⁵ m, 100,000× smaller)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Cathode Rays, Thomson's Model & Rutherford's Gold Foil Disproof",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 144,
+                  "type": "competency",
+                  "question": "Predict how observations in Rutherford's gold foil experiment would change if (a) a thicker gold foil were used, or (b) negatively charged particles replaced α-particles. (Think as a Scientist & Pause and Ponder Q4)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Bohr's Fixed Energy Levels (K, L, M, N) & Atomic Stability",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 160,
+                  "type": "conceptual",
+                  "question": "Both Rutherford's and Bohr's models have electrons orbiting the nucleus. Explain why Rutherford's model failed to explain atomic stability while Bohr's succeeded. (Exercise Q10)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Subatomic Particles (e⁻, p⁺, n⁰) & IUPAC Element Symbols",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 149,
+                  "type": "conceptual",
+                  "question": "List the IUPAC symbols and non-English roots of Sodium (Natrium), Potassium (Kalium), Iron (Ferrum), Copper (Cuprum), Silver (Argentum), Gold (Aurum), Lead (Plumbum), Mercury, and Tungsten."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Cathode Rays, Thomson's Model & Rutherford's Gold Foil Disproof",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "rutherford gold foil alpha scattering diagram",
+              "search_video_query": "animated short video rutherford gold foil experiment",
+              "diagram_type": "image",
+              "what_to_make": "Draw Fig. 8.4: Parallel α-particle rays hitting thin gold atom array — majority pass straight through empty space, small fraction deflects near positive nucleus, 1-in-thousands bounces back."
+            },
+            {
+              "concept_title": "Bohr's Fixed Energy Levels (K, L, M, N) & Atomic Stability",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "bohr atomic model k l m",
+              "search_video_query": "animated short video bohr model energy shells",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 8.7 & 8.16: Concentric K (n=1), L (n=2), M (n=3), N (n=4) shells around central nucleus showing energy increasing outward, contrasted with Rutherford's inward spiral (Fig. 8.6)."
+            },
+            {
+              "concept_title": "Subatomic Particles (e⁻, p⁺, n⁰) & IUPAC Element Symbols",
+              "preferred_tool": "draw_table",
+              "search_image_query": "electron proton neutron charge mass discoverer",
+              "search_video_query": "animated short video discovery electron proton neutron",
+              "diagram_type": "table",
+              "what_to_make": "Master table of e⁻ (−1, Thomson 1897, shells), p⁺ (+1, Rutherford, nucleus), n⁰ (0, Chadwick 1932, nucleus) plus chronological evolution timeline Dalton → Thomson → Rutherford → Bohr → Quantum."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-09",
+          "title": "Session 2: Z, A, Bohr-Bury Configuration (1–18), Valency, Isotopes & Isobars",
+          "description": "Calculating p⁺, e⁻, n⁰ from ᴬ_Z X notation, writing Bohr-Bury 2n² electronic configurations and valencies for the first 18 elements, computing weighted average atomic masses of isotopes, and distinguishing isobars.",
+          "subtopics": [
+            "8.5–8.6 Atomic Number (Z), Mass Number (A = p⁺ + n⁰) & Standard Notation ᴬ_Z X",
+            "8.7 Bohr-Bury Rules (2n², Max 8 in Outermost Shell) & First 18 Elements (Table 8.4)",
+            "8.8 Valence Electrons, Octet/Duplet Stability & Valency (Losing, Gaining, Sharing)",
+            "8.9 Isotopes (H, C, Cl), Isotope Applications, Weighted Average Atomic Mass & Isobars"
+          ],
+          "key_concepts": [
+            "Atomic Number (Z), Mass Number (A) & Subatomic Counting",
+            "Bohr-Bury Electronic Configuration (Elements 1–18) & Valency",
+            "Isotopes, Weighted Average Atomic Mass & Isobars"
+          ],
+          "success_criteria": "Student completes subatomic particle tables (Table 8.5), draws shell diagrams for Z = 1 to 18, determines valency cleanly from valence electrons, and computes isotopic weighted average atomic masses.",
+          "common_misconceptions": [
+            "Confusing valence electrons with valency (e.g., Chlorine has 7 valence electrons, NOT valency 7 — its valency is 8 − 7 = 1!).",
+            "Taking the simple unweighted mean of isotope masses (35 + 37) ÷ 2 = 36 u instead of weighting by natural percentage abundance (35.5 u).",
+            "Thinking 35.5 u means a single chlorine atom contains half a neutron (it is the average across millions of ³⁵Cl and ³⁷Cl atoms!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Valency",
+              "definition": "The combining capacity of an atom, equal to the number of electrons lost, gained, or shared to attain a stable outermost octet (or duplet for helium).",
+              "si_units": ""
+            },
+            {
+              "concept": "Isotopes vs Isobars",
+              "definition": "Isotopes are atoms of the same element having the same atomic number (Z) but different mass numbers (A); isobars are atoms of different elements having the same mass number (A) but different atomic numbers (Z).",
+              "si_units": "u"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 156,
+              "exact_heading": "Pause and Ponder Q18 (Weighted Average Atomic Mass of Bromine)",
+              "problem": "Bromine occurs as two isotopes: ⁷⁹₃₅Br (49.7%) and ⁸¹₃₅Br (50.3%). Calculate the weighted average atomic mass of bromine.",
+              "given": "m₁ = 79 u (abundance 49.7%); m₂ = 81 u (abundance 50.3%).",
+              "formula": "Average atomic mass = (m₁ × %₁ + m₂ × %₂) ÷ 100.",
+              "substitution": "Avg mass = (79 × 49.7 + 81 × 50.3) ÷ 100.",
+              "calculation": "79 × 49.7 = 3926.3; 81 × 50.3 = 4074.3. Sum = 8000.6. Divide by 100 → 80.006 u ≈ 80.0 u.",
+              "finalAnswer": "80.006 (≈ 80.0)",
+              "unit": "u",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot natural isotopic abundance weights of ⁷⁹Br (49.7%) and ⁸¹Br (50.3%) yielding average atomic mass 80.006 u.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "⁷⁹Br (49.7%)", "value": 49.7, "color": "#38bdf8" },
+                    { "label": "⁸¹Br (50.3%)", "value": 50.3, "color": "#f59e0b" }
+                  ],
+                  "texts": [
+                    { "x": 1.5, "y": 56, "text": "Weighted Mass = 80.006 u (≈ 80.0 u)" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 160,
+              "exact_heading": "Exercise Q14 (Complete Analysis of Unknown Element X: A = 35, n⁰ = 18)",
+              "problem": "Element X has mass number 35 and 18 neutrons. Find (i) p⁺ and e⁻, (ii) Z, (iii) identity, (iv) electronic configuration, (v) valence electrons, (vi) new A if 2 neutrons are added, and (vii) relation to new atom.",
+              "given": "A = 35, n⁰ = 18.",
+              "formula": "Z = A − n⁰; neutral atom has e⁻ = p⁺ = Z; Bohr-Bury filling K(2), L(8), M(7).",
+              "substitution": "Z = 35 − 18 = 17; adding 2 neutrons gives n' = 20 → A' = 17 + 20 = 37.",
+              "calculation": "(i) p⁺ = 17, e⁻ = 17; (ii) Z = 17; (iii) Chlorine (Cl); (iv) 2, 8, 7; (v) 7 valence electrons (valency = 1); (vi) A' = 37; (vii) Same Z = 17, different A (35 vs 37) → Isotopes (³⁵Cl and ³⁷Cl).",
+              "finalAnswer": "Z = 17 (Cl), 2, 8, 7, 7 valence e⁻; A' = 37 (Isotope of X)",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot Bohr shell rings of Chlorine-35 (Z = 17, shells K=2, L=8, M=7) using concentric circles centered at the nucleus.",
+                "mafs_graph_config": {
+                  "circles": [
+                    { "center": [0, 0], "radius": 1, "color": "#ef4444", "label": "K = 2 e⁻" },
+                    { "center": [0, 0], "radius": 2.2, "color": "#38bdf8", "label": "L = 8 e⁻" },
+                    { "center": [0, 0], "radius": 3.4, "color": "#22c55e", "label": "M = 7 valence e⁻" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "17p⁺, 18n⁰ (³⁵Cl)" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Atomic Number (Z), Mass Number (A) & Subatomic Counting",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 160,
+                  "type": "numerical",
+                  "question": "Complete Table 8.5 for Boron (Z=5, n=6), Nitrogen (A=14, e=7), Magnesium (A=24, p=12), Phosphorus (Z=15, n=16), and Hydrogen (A=1, n=0). (Exercise Q13)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Bohr-Bury Electronic Configuration (Elements 1–18) & Valency",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 159,
+                  "type": "diagram",
+                  "question": "Identify the element, symbol, total electrons, valence electrons, valency, protons, and Z for the 4 Bohr shell diagrams in Fig. 8.17. (Exercise Q9)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Isotopes, Weighted Average Atomic Mass & Isobars",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 155,
+                  "type": "conceptual",
+                  "question": "Compare the three isotopes of hydrogen (Protium, Deuterium, Tritium) and three isotopes of carbon (¹²C, ¹³C, ¹⁴C), and explain why chlorine's atomic mass is 35.5 u."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Atomic Number (Z), Mass Number (A) & Subatomic Counting",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "atomic number mass number notation diagram",
+              "search_video_query": "animated short video atomic number mass number protons",
+              "diagram_type": "shape",
+              "what_to_make": "Large annotated ¹²₆C symbol card pointing top-left 12 → Mass Number A (p⁺ + n⁰), bottom-left 6 → Atomic Number Z (p⁺ = e⁻), and subtraction callout 12 − 6 = 6 neutrons."
+            },
+            {
+              "concept_title": "Bohr-Bury Electronic Configuration (Elements 1–18) & Valency",
+              "preferred_tool": "draw_table",
+              "search_image_query": "first 18 elements electronic configuration valency",
+              "search_video_query": "animated short video electronic configuration valency class 9",
+              "diagram_type": "table",
+              "what_to_make": "Compact Table 8.4 for Z = 1 to 18 (H to Ar) with columns: Element, Z, K-L-M distribution, Valence e⁻, and Valency (highlighting noble gases He 2, Ne 2,8, Ar 2,8,8 with valency 0)."
+            },
+            {
+              "concept_title": "Isotopes, Weighted Average Atomic Mass & Isobars",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "isotopes of hydrogen protium deuterium tritium",
+              "search_video_query": "animated short video isotopes isobars average atomic mass",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 8.12: Protium (1 p⁺, 0 n⁰, 1 e⁻), Deuterium (1 p⁺, 1 n⁰, 1 e⁻), Tritium (1 p⁺, 2 n⁰, 1 e⁻) beside Chlorine 3:1 abundance bar (75% ³⁵Cl + 25% ³⁷Cl → 35.5 u) and Isobars ⁴⁰Ar, ⁴⁰K, ⁴⁰Ca."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

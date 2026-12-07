@@ -1,0 +1,505 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 11,
+      "chapter_title": "The World of Algorithms",
+      "session_count": 2,
+      "ncert_pdf_filename": "iemh203.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-16",
+          "2027-01-18"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Digit-by-Digit Addition Algorithm",
+          "Execution Traces & Variables",
+          "Lists as Data Structures",
+          "Algorithm Refinement & Efficiency",
+          "Euclid's Subtraction GCD Algorithm",
+          "Āryabhaṭa's Division GCD Algorithm (mod)"
+        ],
+        "summary_60s": [
+          "An algorithm is a precise, step-by-step systematic procedure built from basic steps, loops (repetition), and conditional actions, requiring both proof of correctness and efficiency analysis.",
+          "Indian base-ten right-to-left addition scales with the number of digits (+1 column per extra digit), whereas dot-counting scales with the value itself (10× work per extra digit).",
+          "Iterative GCD refinements eliminate unnecessary work: scan 1 to m and 1 to n (m + n checks) → single scan to max(m, n) → scan to min(m, n) → drop lists using one variable 'most-recent-common-divisor'.",
+          "Euclid's Subtraction Algorithm uses gcd(m, n) = gcd(n, m − n) until n = 0, but still fails efficiency on worst cases like gcd(2k + 1, 2) which takes k steps.",
+          "Āryabhaṭa's Division Algorithm (499 CE) replaces subtraction with remainder: gcd(m, n) = gcd(n, m mod n), reducing steps to be proportional to the number of digits.",
+          "Etymology: 'Algorithm' comes from Algoritmi, the Latinised name of Al-Khwārizmī (c. 820 CE), who wrote on the Indian place-value system and arithmetic procedures."
+        ],
+        "flashcards": [
+          {
+            "front": "Why can the 'carry' in two-number base-ten addition never exceed 1?",
+            "back": "The largest possible single-digit sum with a previous carry is 9 + 9 + 1 = 19, whose tens digit (carry) is at most 1.",
+            "tag": "Core Logic"
+          },
+          {
+            "front": "What happens if Step 5 ('If carry = 1, write 1 to the left') is omitted from the addition algorithm?",
+            "back": "It works whenever the leftmost column sum is < 10 (e.g., 23 + 45 = 68), but fails when a carry spills out (e.g., 57 + 68 gives 25 instead of 125).",
+            "tag": "Edge Case"
+          },
+          {
+            "front": "Why is the rightmost element of common-divisors guaranteed to be gcd(m, n)?",
+            "back": "Because we scan j in ascending order 1, 2, ..., n, both divisor lists and common-divisors stay sorted in strictly increasing order, making the last element the largest.",
+            "tag": "Data Structures"
+          },
+          {
+            "front": "Why can we stop scanning for common divisors of m and n at min(m, n)?",
+            "back": "No positive divisor of a number can exceed the number itself, so a common divisor of both m and n cannot exceed min(m, n).",
+            "tag": "Optimization"
+          },
+          {
+            "front": "What is the key improvement if we scan backwards from min(m, n) down to 1?",
+            "back": "The very FIRST number k that divides both m and n is immediately gcd(m, n), so we can stop early without checking smaller numbers.",
+            "tag": "Algorithm Trick"
+          },
+          {
+            "front": "Why is Euclid's subtraction algorithm slow for gcd(99, 2)?",
+            "back": "It subtracts 2 repeatedly (99 → 97 → 95 → ... → 1), taking about 49 steps — proportional to the value of 99 rather than its 2 digits.",
+            "tag": "Efficiency Trap"
+          },
+          {
+            "front": "How many reduction steps does Āryabhaṭa's division algorithm take for gcd(2k + 1, 2)?",
+            "back": "Always just 2 reductions: gcd(2k + 1, 2) → gcd(2, 1) → gcd(1, 0) → answer 1, regardless of how huge k is!",
+            "tag": "Āryabhaṭa Speed"
+          },
+          {
+            "front": "What is the stopping condition for both Euclid's and Āryabhaṭa's GCD algorithms?",
+            "back": "When the second argument becomes 0, i.e., gcd(m, 0) = m.",
+            "tag": "Base Case"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Compute gcd(60, 16) using Āryabhaṭa's division algorithm (show every mod reduction).",
+            "answer": "gcd(60, 16) = gcd(16, 12) = gcd(12, 4) = gcd(4, 0) = 4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "60 mod 16 = 12; 16 mod 12 = 4 (0.5m)",
+              "12 mod 4 = 0 → gcd = 4 (0.5m)"
+            ]
+          },
+          {
+            "question": "Compute 33 mod 7 and 17 mod 5.",
+            "answer": "33 mod 7 = 5 (since 33 = 7 × 4 + 5); 17 mod 5 = 2 (since 17 = 5 × 3 + 2).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "33 mod 7 = 5 (0.5m)",
+              "17 mod 5 = 2 (0.5m)"
+            ]
+          },
+          {
+            "question": "If a number increases from 3 digits to 5 digits, by what factor does scanning from 1 to min(m, n) increase?",
+            "answer": "By a factor of 100 (10²), because effort is proportional to the number's value, not its digit count.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "States factor of 100 (0.5m)",
+              "Explains proportionality to value rather than digits (0.5m)"
+            ]
+          },
+          {
+            "question": "How can you use divisors(n) to write an algorithm prime(n) that checks if n is prime?",
+            "answer": "Compute L = divisors(n). If L has exactly 2 elements (namely [1, n]), report Prime; otherwise report Not Prime.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Calls divisors(n) (0.5m)",
+              "Checks length of list equals 2 (0.5m)"
+            ]
+          },
+          {
+            "question": "Using divisor pairs, up to what maximum integer do we need to test to find all divisors of n = 100?",
+            "answer": "Up to √100 = 10, because every divisor pair (a, b) with a × b = 100 has min(a, b) ≤ √100.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identifies √n = 10 (0.5m)",
+              "Explains smaller factor in every pair ≤ √n (0.5m)"
+            ]
+          },
+          {
+            "question": "Why does d divide both m and n imply d divides m − n?",
+            "answer": "If m = ad and n = bd, then m − n = ad − bd = (a − b)d, which is a multiple of d.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Writes m = ad, n = bd (0.5m)",
+              "Factors m − n = (a − b)d (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-16",
+          "title": "Session 1: Algorithms, Execution Traces, Data Structures & Refining GCD",
+          "description": "Understanding algorithmic precision and efficiency from place-value addition, decomposing GCD into list-based sub-problems, and iteratively refining scans and memory.",
+          "subtopics": [
+            "11.1 Adding Numbers Digit by Digit (Carry, Correctness & Scaling)",
+            "11.2 Greatest Common Divisor: Computing divisors(n) & common-divisors",
+            "11.3 Data Structures (Ordered Lists & Named Intermediate Variables)",
+            "11.3.1–11.3.2 Improving GCD (max → min → no lists) & Efficiency Analysis"
+          ],
+          "key_concepts": [
+            "Digit-by-Digit Addition Algorithm & Scaling Efficiency",
+            "Problem Decomposition & List-Based GCD Algorithm",
+            "Data Structures & Step-by-Step Execution Tracing",
+            "Iterative Refinements to Eliminate Lists (most-recent-common-divisor)"
+          ],
+          "success_criteria": "Student traces algorithms step-by-step on inputs, identifies hidden edge cases (like unequal digit lengths or final carry), and progressively optimizes the scan-based GCD algorithm.",
+          "common_misconceptions": [
+            "Forgetting to pad shorter numbers with leading zeros when aligning a 5-digit and 3-digit number right-to-left.",
+            "Believing that removing lists (using most-recent-common-divisor) changes the time scaling — it saves memory, but still scans up to min(m, n) values.",
+            "Assuming that if we collect divisors in pairs (j, n ÷ j), the list remains automatically sorted in increasing order (it does not without sorting or tracking two ends)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Algorithm",
+              "definition": "A well-defined, step-by-step systematic procedure built from basic operations, loops, and conditional checks to solve a class of problems.",
+              "si_units": ""
+            },
+            {
+              "concept": "Data Structure",
+              "definition": "An organised way of storing and managing intermediate information (such as an ordered list of numbers) to make an algorithm concise and efficient.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 39,
+              "exact_heading": "Section 11.1.1 (Dot Counting vs Digit-by-Digit Time Scaling)",
+              "problem": "Compare the time to compute 3347 + 2729 by counting 1 dot per second versus adding single-digit columns at 15 seconds per column.",
+              "given": "Numbers: 3347 and 2729 (4 digits each). Dot speed = 1 dot/sec; Column speed = 15 sec/column.",
+              "formula": "Dot time = (3347 + 2729) × 1 sec; Digit-algorithm time = (number of columns) × 15 sec.",
+              "substitution": "Total dots = 3347 + 2729 = 6076 dots. Columns = 4.",
+              "calculation": "Dot counting: 6076 seconds = 101 min 16 sec = 1 hour 41 min 16 sec (over 1 hr 40 min). Digit algorithm: 4 × 15 sec = 60 sec = 1 minute. Adding 1 more digit multiplies dot work by 10 but adds only 15 seconds to the algorithm!",
+              "finalAnswer": "Dot counting ≈ 1 hr 41 min vs Digit algorithm = 1 min",
+              "unit": "minutes",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Compare time required by naive dot-counting (~101 min) versus place-value digit algorithm (1 min) as bar heights.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Dot Counting (min)", "value": 101, "color": "#ef4444" },
+                    { "label": "Digit Algorithm (min)", "value": 1, "color": "#22c55e" }
+                  ],
+                  "texts": [
+                    { "x": 1.5, "y": 110, "text": "101× speedup using place-value algorithm" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 43,
+              "exact_heading": "Section 11.2.3 (First Algorithm Trace for gcd(375, 825))",
+              "problem": "Execute the list-based GCD algorithm to find gcd(375, 825).",
+              "given": "m = 375, n = 825.",
+              "formula": "Compute divisors(m) and divisors(n); build common-divisors; report rightmost element.",
+              "substitution": "divisors(375) = [1, 3, 5, 15, 25, 75, 125, 375]; divisors(825) = [1, 3, 5, 11, 15, 25, 33, 55, 75, 165, 275, 825].",
+              "calculation": "Check each element of divisors(375) in divisors(825): 1, 3, 5, 15, 25, 75 appear in both; 125 and 375 do not. Thus common-divisors = [1, 3, 5, 15, 25, 75]. Rightmost element = 75.",
+              "finalAnswer": "75",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Trace the step-by-step arithmetic algorithm states converging cleanly to 75.",
+                "diagram_prompt": "Clean step-by-step algorithm execution flowchart box diagram showing initial inputs, loop condition check, state update table, and final output = 75."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 45,
+              "exact_heading": "Section 11.3.1 (No-List Algorithm Trace for gcd(6, 12))",
+              "problem": "Trace the no-list algorithm using most-recent-common-divisor for m = 6, n = 12.",
+              "given": "m = 6, n = 12; min(6, 12) = 6.",
+              "formula": "Initialise most-recent-common-divisor = 1. For k = 2 to min(m, n), if k divides both m and n, update variable to k.",
+              "substitution": "Scan k = 2, 3, 4, 5, 6.",
+              "calculation": "Start: 1. k = 2 divides 6 & 12 → update to 2. k = 3 divides 6 & 12 → update to 3. k = 4 fails 6 → stays 3. k = 5 fails 6 → stays 3. k = 6 divides 6 & 12 → update to 6. Scan ends.",
+              "finalAnswer": "6",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Show algorithm step-by-step state trace table terminating at output 6.",
+                "diagram_prompt": "Structured algorithm trace diagram showing step counter, variable transitions, termination condition, and final highlighted result = 6."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Digit-by-Digit Addition Algorithm & Scaling Efficiency",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 38,
+                  "type": "conceptual",
+                  "question": "In the addition algorithm, (a) why must columns be aligned right-to-left? (b) Why can carry never be more than 1? (c) What fails if Step 5 is removed? (Exercise Set 11.1, Q3–Q5)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Problem Decomposition & List-Based GCD Algorithm",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 43,
+                  "type": "algorithm_design",
+                  "question": "Given two ascending lists List 1 and List 2, write algorithms to find (i) elements in List 1 not in List 2, and (ii) describe an algorithm for lcm(m, n). (Exercise Set 11.2, Q1–Q2)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Data Structures & Step-by-Step Execution Tracing",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 44,
+                  "type": "reasoning",
+                  "question": "Divisors occur in pairs (e.g., (1, 18), (2, 9), (3, 6)). How many numbers between 1 and n must be checked, and will our original gcd algorithm still work directly? (Exercise Set 11.2, Q3 Challenge)"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Iterative Refinements to Eliminate Lists (most-recent-common-divisor)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 45,
+                  "type": "algorithm_design",
+                  "question": "What happens in the no-list GCD algorithm if we scan backwards from min(m, n) down to 1 instead of 2 up to min(m, n)? (Exercise Set 11.3, Q2)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Digit-by-Digit Addition Algorithm & Scaling Efficiency",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "digit by digit addition carry flowchart",
+              "search_video_query": "place value addition algorithm explained class 9",
+              "diagram_type": "algorithm_flowchart",
+              "what_to_make": "Flowchart of 5-step addition algorithm: Align Right → Add rightmost digits → Decision (Sum < 10? Yes: write sum, carry = 0; No: write units digit, carry = 1) → Loop left columns → Final decision (carry = 1? Write 1 on left) → End."
+            },
+            {
+              "concept_title": "Problem Decomposition & List-Based GCD Algorithm",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "gcd algorithm divisor list decomposition flowchart",
+              "search_video_query": "finding gcd using divisor lists algorithm",
+              "diagram_type": "algorithm_flowchart",
+              "what_to_make": "Top-down decomposition diagram: Box 1 'Compute divisors(m)' + Box 2 'Compute divisors(n)' → Box 3 'Filter x in divisors(m) present in divisors(n)' → Box 4 'Output rightmost element of common-divisors'."
+            },
+            {
+              "concept_title": "Data Structures & Step-by-Step Execution Tracing",
+              "preferred_tool": "draw_table",
+              "search_image_query": "algorithm execution trace table divisors 18",
+              "search_video_query": "tracing loop variables algorithm table class 9",
+              "diagram_type": "trace_table",
+              "what_to_make": "Execution trace table for divisors(18) showing columns: j (1, 2, 3, 4, 5, 6, 7..8, 9, 10..17, 18), Divides 18? (Yes/No), Updated list-of-divisors ([1] → [1, 2] → ... → [1, 2, 3, 6, 9, 18])."
+            },
+            {
+              "concept_title": "Iterative Refinements to Eliminate Lists (most-recent-common-divisor)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "gcd algorithm optimization steps comparison diagram",
+              "search_video_query": "optimizing gcd algorithm scan min class 9",
+              "diagram_type": "progression_flowchart",
+              "what_to_make": "4-stage optimization pipeline: Stage 1 (Scan m + n, 3 lists) → Stage 2 (Scan max(m, n), 2 lists) → Stage 3 (Scan min(m, n), 1 list) → Stage 4 (Scan min(m, n), 0 lists using 1 variable most-recent-common-divisor)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-18",
+          "title": "Session 2: Euclid's Subtraction vs Āryabhaṭa's Division Algorithm & Proofs",
+          "description": "Proving Euclid's subtraction reduction via algebraic and tiling arguments, exposing its worst-case bottleneck, upgrading to Āryabhaṭa's remainder division algorithm, and solving End-of-Chapter exercises.",
+          "subtopics": [
+            "11.3.3 Euclid's Subtraction Algorithm & Tiling Proof (Fig. 11.1)",
+            "Worst-Case Bottleneck of Repeated Subtraction: gcd(2k + 1, 2)",
+            "11.3.4 Āryabhaṭa's Division Algorithm (m mod n) & Long Division",
+            "History of Al-Khwārizmī & End-of-Chapter Algorithm Design (prime, primedivisors)"
+          ],
+          "key_concepts": [
+            "Euclid's Subtraction Algorithm & Tiling Justification",
+            "Āryabhaṭa's Division Algorithm (m mod n) & Long-Division Execution",
+            "Proof of Remainder Invariance (d | m, n ↔ d | n, m mod n)",
+            "Designing Algorithms: prime(n), primedivisors(n) & Large GCDs"
+          ],
+          "success_criteria": "Student proves why gcd(m, n) = gcd(n, m − n) and gcd(n, m mod n), executes Āryabhaṭa's long-division GCD rapidly on 6- and 7-digit integers, and writes clean pseudocode for prime(n) and primedivisors(n).",
+          "common_misconceptions": [
+            "Forgetting to swap arguments when m < n in Euclid's subtraction algorithm (which would produce negative numbers).",
+            "Confusing quotient with remainder in m mod n (e.g., writing 60 mod 16 = 3 instead of 12).",
+            "Returning 0 instead of m when reaching the base case gcd(m, 0)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Modulo Operation (m mod n)",
+              "definition": "The remainder obtained when integer m is divided by positive integer n (so 0 ≤ m mod n < n).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 47,
+              "exact_heading": "Section 11.3.3 (Euclid's Subtraction Trace for gcd(375, 825))",
+              "problem": "Compute gcd(375, 825) using Euclid's subtraction algorithm and count the number of reductions.",
+              "given": "m = 375, n = 825.",
+              "formula": "If m < n swap; if n = 0 return m; else replace gcd(m, n) with gcd(n, m − n).",
+              "substitution": "Start with gcd(375, 825) → swap to gcd(825, 375).",
+              "calculation": "1) gcd(825, 375) → gcd(375, 450) → swap gcd(450, 375); 2) → gcd(375, 75); 3) → gcd(75, 300) → swap gcd(300, 75); 4) → gcd(75, 225) → swap gcd(225, 75); 5) → gcd(75, 150) → swap gcd(150, 75); 6) → gcd(75, 75); 7) → gcd(75, 0). Since n = 0, return 75 (took 7 reductions).",
+              "finalAnswer": "75 (in 7 reductions)",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot the 7 iterative subtraction reductions decreasing to GCD = 75.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Subtraction Method (steps)", "value": 7, "color": "#f59e0b" },
+                    { "label": "GCD Output", "value": 75, "color": "#38bdf8" }
+                  ],
+                  "texts": [
+                    { "x": 1.5, "y": 82, "text": "Repeated subtraction terminates in 7 steps → GCD = 75" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 49,
+              "exact_heading": "Section 11.3.4 (Āryabhaṭa's Division Algorithm for gcd(825, 375))",
+              "problem": "Compute gcd(825, 375) using Āryabhaṭa's division (remainder) algorithm.",
+              "given": "m = 825, n = 375.",
+              "formula": "gcd(m, n) = gcd(n, m mod n); stop when n = 0 and output m.",
+              "substitution": "Step 1: 825 = 375 × 2 + 75 → 825 mod 375 = 75. Step 2: 375 = 75 × 5 + 0 → 375 mod 75 = 0.",
+              "calculation": "gcd(825, 375) = gcd(375, 75) = gcd(75, 0) = 75. Completed in only 2 division reductions instead of 7 subtractions!",
+              "finalAnswer": "75 (in 2 reductions)",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Contrast Euclidean remainder algorithm (2 steps) against repeated subtraction (7 steps) reaching GCD = 75.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Subtraction (7 steps)", "value": 7, "color": "#ef4444" },
+                    { "label": "Euclid Mod (2 steps)", "value": 2, "color": "#22c55e" }
+                  ],
+                  "texts": [
+                    { "x": 1.5, "y": 8, "text": "Division remainder reaches GCD = 75 in just 2 steps" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 50,
+              "exact_heading": "End-of-Chapter Exercise — Q1(iii) (Large GCD via Āryabhaṭa)",
+              "problem": "Compute gcd(1789287, 237656) using Āryabhaṭa's improved division algorithm.",
+              "given": "m = 1789287, n = 237656.",
+              "formula": "Repeatedly replace (m, n) with (n, m mod n) until remainder is 0.",
+              "substitution": "Divide 1789287 by 237656 and continue dividing previous divisor by current remainder.",
+              "calculation": "1789287 = 237656 × 7 + 125695; 237656 = 125695 × 1 + 111961; 125695 = 111961 × 1 + 13734; 111961 = 13734 × 8 + 2089; 13734 = 2089 × 6 + 1200; 2089 = 1200 × 1 + 889; 1200 = 889 × 1 + 311; 889 = 311 × 2 + 267; 311 = 267 × 1 + 44; 267 = 44 × 6 + 3; 44 = 3 × 14 + 2; 3 = 2 × 1 + 1; 2 = 1 × 2 + 0. Last non-zero remainder is 1.",
+              "finalAnswer": "1",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Trace Euclidean algorithm remainder chain terminating at gcd = 1 (coprime integers).",
+                "diagram_prompt": "Euclidean algorithm division chain diagram reducing remainders down to 1, highlighting gcd(a, b) = 1 (coprime numbers)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Euclid's Subtraction Algorithm & Tiling Justification",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 48,
+                  "type": "reasoning",
+                  "question": "Trace Euclid's subtraction algorithm on gcd(99, 2) and explain why gcd(2k + 1, 2) requires roughly k reductions."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Āryabhaṭa's Division Algorithm (m mod n) & Long-Division Execution",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 50,
+                  "type": "numerical",
+                  "question": "Compute using the improved division algorithm: (i) gcd(51000, 81000) and (ii) gcd(2587392, 157656). (End-of-Chapter Q1(ii), Q1(iv))"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Proof of Remainder Invariance (d | m, n ↔ d | n, m mod n)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 50,
+                  "type": "proof",
+                  "question": "Assume m ≥ n. Verify that d divides m and n if and only if d divides both n and m mod n. (End-of-Chapter Q2)"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Designing Algorithms: prime(n), primedivisors(n) & Large GCDs",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 50,
+                  "type": "algorithm_design",
+                  "question": "Write algorithms prime(n) to check primality using divisors(n), and primedivisors(n) to filter prime divisors of n. (End-of-Chapter Q3 & Q4 Challenge)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Euclid's Subtraction Algorithm & Tiling Justification",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "euclid gcd tiling blocks bar diagram",
+              "search_video_query": "visual proof euclid subtraction gcd algorithm",
+              "diagram_type": "tiling_bar_diagram",
+              "what_to_make": "Draw Fig. 11.1: Top bar of total length m tiled neatly by equal blocks of width d; bottom bar split by dashed vertical line into n (tiled by blocks d) and remaining segment m − n (necessarily tiled by exact same blocks d)."
+            },
+            {
+              "concept_title": "Āryabhaṭa's Division Algorithm (m mod n) & Long-Division Execution",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "euclidean division algorithm gcd mod flowchart",
+              "search_video_query": "aryabhata long division gcd algorithm class 9",
+              "diagram_type": "algorithm_flowchart",
+              "what_to_make": "Looping flowchart: Start(m, n) → If m < n swap(m, n) → Decision (n = 0? Yes → Output m & Stop; No → Set (m, n) = (n, m mod n) and loop back), annotated with side trace gcd(60, 16) → (16, 12) → (12, 4) → (4, 0) → 4."
+            },
+            {
+              "concept_title": "Proof of Remainder Invariance (d | m, n ↔ d | n, m mod n)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "division algorithm remainder block tiling diagram",
+              "search_video_query": "why gcd m n equals gcd n remainder",
+              "diagram_type": "bar_decomposition_diagram",
+              "what_to_make": "Bar diagram showing m = q × n + r with q copies of block n laid end-to-end plus remainder r, illustrating that any tile d dividing m and n tiles q × n and therefore must tile r = m − qn (and conversely)."
+            },
+            {
+              "concept_title": "Designing Algorithms: prime(n), primedivisors(n) & Large GCDs",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "prime check algorithm flowchart divisors list",
+              "search_video_query": "algorithm to check prime number flowchart",
+              "diagram_type": "algorithm_flowchart",
+              "what_to_make": "Two connected subroutine flowcharts: prime(n) calls divisors(n) and checks length == 2; primedivisors(n) loops over each x in divisors(n), calls prime(x), and appends x to result list if True."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

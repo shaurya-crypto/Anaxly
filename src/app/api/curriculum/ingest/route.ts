@@ -73,6 +73,7 @@ interface GeneratedCurriculum {
   board?: string
   description: string
   difficulty_level: 'beginner' | 'intermediate' | 'advanced'
+  course_mode?: 'full_syllabus' | 'crash_course'
   order_index?: number
   modules: GeneratedModule[]
 }
@@ -732,7 +733,10 @@ export async function POST(req: Request) {
       capsulesToCommit = null,
       notesSummary = '',
       rawSyllabusText = '',
+      courseMode: requestedCourseMode = 'full_syllabus',
     } = bodyData
+    const courseMode: 'full_syllabus' | 'crash_course' =
+      requestedCourseMode === 'crash_course' ? 'crash_course' : 'full_syllabus'
 
     // Invariant 1: School students Class 9 to 12 only
     const validClasses = [
@@ -1244,6 +1248,7 @@ Respond with ONLY a valid JSON object matching this schema (do NOT include conve
         classLevel,
         category,
         replaceExisting,
+        courseMode,
       })
       invalidateCurriculumCache()
       return NextResponse.json(commitResult)
@@ -1385,6 +1390,7 @@ Respond with ONLY a valid JSON object matching this schema (do NOT include conve
       classLevel,
       category,
       replaceExisting,
+      courseMode,
     })
 
     return NextResponse.json(commitResult)
@@ -1407,6 +1413,7 @@ async function commitCurriculumsToDatabase({
   classLevel,
   category,
   replaceExisting,
+  courseMode = 'full_syllabus',
 }: {
   adminSupabase: any
   curriculumsList: GeneratedCurriculum[]
@@ -1414,14 +1421,27 @@ async function commitCurriculumsToDatabase({
   classLevel: string
   category: string
   replaceExisting: boolean
+  courseMode?: 'full_syllabus' | 'crash_course'
 }) {
   if (replaceExisting) {
-    const { data: existing } = await adminSupabase
+    let deleteQuery = adminSupabase
       .from('curriculums')
       .select('id')
       .eq('board', board)
       .eq('class_level', classLevel)
       .eq('category', category)
+      .eq('course_mode', courseMode)
+
+    let { data: existing, error: delLookupErr } = await deleteQuery
+    if (delLookupErr && delLookupErr.message?.includes('course_mode')) {
+      const fallbackDel = await adminSupabase
+        .from('curriculums')
+        .select('id')
+        .eq('board', board)
+        .eq('class_level', classLevel)
+        .eq('category', category)
+      existing = fallbackDel.data
+    }
 
     if (existing && existing.length > 0) {
       const existingIds = existing.map((e: any) => e.id)
@@ -1453,7 +1473,8 @@ async function commitCurriculumsToDatabase({
     const curr = curriculumsList[i]
     const chapterOrder = curr.order_index || startOrderIndex + i
 
-    const { data: insertedCurr, error: currErr } = await adminSupabase
+    const effectiveMode = curr.course_mode || courseMode
+    let { data: insertedCurr, error: currErr } = await adminSupabase
       .from('curriculums')
       .insert({
         title: curr.title,
@@ -1462,12 +1483,33 @@ async function commitCurriculumsToDatabase({
         description: curr.description || '',
         class_level: classLevel,
         difficulty_level: curr.difficulty_level || 'intermediate',
+        course_mode: effectiveMode,
         estimated_duration_minutes: (curr.modules?.length || 1) * 15,
         is_published: true,
         order_index: chapterOrder,
       })
       .select()
       .single()
+
+    if (currErr && currErr.message?.includes('course_mode')) {
+      const retryCurr = await adminSupabase
+        .from('curriculums')
+        .insert({
+          title: curr.title,
+          board: curr.board || board,
+          category: curr.category || category,
+          description: curr.description || '',
+          class_level: classLevel,
+          difficulty_level: curr.difficulty_level || 'intermediate',
+          estimated_duration_minutes: (curr.modules?.length || 1) * 15,
+          is_published: true,
+          order_index: chapterOrder,
+        })
+        .select()
+        .single()
+      insertedCurr = retryCurr.data
+      currErr = retryCurr.error
+    }
 
     if (currErr || !insertedCurr) {
       console.error('[Ingest API] Error inserting curriculum:', currErr)

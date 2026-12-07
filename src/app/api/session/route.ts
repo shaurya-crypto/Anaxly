@@ -4,6 +4,7 @@ import { createClient } from '@/utils/supabase/server'
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
 import { getLanguageVoiceConfig } from '@/lib/voiceAndLanguageConfig'
 import { getCachedUserProfile } from '@/lib/cache/dataCache'
+import { checkServerModuleAccess } from '@/lib/serverClassAccess'
 
 export async function GET(req: Request) {
   try {
@@ -46,6 +47,24 @@ export async function GET(req: Request) {
         { error: 'Session request limit exceeded. Please wait a minute.' },
         { status: 429 }
       )
+    }
+
+    // 3b. Enforce Main Course lock & Crash Course day-by-day drip lock server-side before minting a token
+    const url = new URL(req.url)
+    const moduleId = url.searchParams.get('moduleId')?.trim()
+    if (moduleId) {
+      const access = await checkServerModuleAccess(supabase, user, moduleId)
+      if (!access.allowed) {
+        return NextResponse.json(
+          {
+            error: access.message,
+            reason: access.reason,
+            scheduledDate: access.scheduledDate,
+            courseMode: access.courseMode,
+          },
+          { status: 403 }
+        )
+      }
     }
 
     const apiKey = process.env.GEMINI_API_KEY

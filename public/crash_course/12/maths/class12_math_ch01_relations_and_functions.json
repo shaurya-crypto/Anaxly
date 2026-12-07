@@ -1,0 +1,492 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Relations and Functions",
+      "session_count": 3,
+      "ncert_pdf_filename": "lemh101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Reflexive, Symmetric & Transitive Relations",
+          "Equivalence Relations & Equivalence Classes",
+          "Injective (One-One) vs Many-One Functions",
+          "Surjective (Onto) & Bijective Functions",
+          "Finite Set Bijection Property (n! One-One/Onto Maps)",
+          "Domain-Codomain Sensitivity of Injectivity & Surjectivity"
+        ],
+        "summary_60s": [
+          "On a set A, a relation R ⊂ A × A is Reflexive if (a, a) ∈ R ∀a ∈ A; Symmetric if (a, b) ∈ R ⇒ (b, a) ∈ R; Transitive if (a, b) ∈ R and (b, c) ∈ R ⇒ (a, c) ∈ R. All three together make R an Equivalence Relation.",
+          "Every equivalence relation partitions A into mutually disjoint Equivalence Classes [a] = {x ∈ A : (x, a) ∈ R}; e.g., R = {(a, b) : 2 divides a − b} splits ℤ into Even [0] and Odd [1].",
+          "A function f : X → Y is One-One (Injective) iff f(x₁) = f(x₂) ⇒ x₁ = x₂ (or geometrically passes the Horizontal Line Test); otherwise it is Many-One.",
+          "A function f : X → Y is Onto (Surjective) iff Range(f) = Codomain Y (every y ∈ Y has at least one pre-image x ∈ X with f(x) = y). Both One-One and Onto = Bijective.",
+          "Finite-Set Golden Rule: For a finite set X with |X| = n, a map f : X → X is one-one iff it is onto, and the total number of one-one (or onto) functions from X to X is n! (fails for infinite sets like f : ℕ → ℕ, f(x) = 2x!).",
+          "Intersection of two equivalence relations R₁ ∩ R₂ on A is ALWAYS an equivalence relation; counting equivalence relations containing (1, 2) on {1, 2, 3} gives exactly 2."
+        ],
+        "flashcards": [
+          {
+            "front": "Why is R = {(a, b) : a ≤ b²} on ℝ NOT reflexive, NOT symmetric, and NOT transitive (Ex 1.1 Q2)?",
+            "back": "Counterexamples: Reflexive fails at a = 1 ÷ 2 since 1 ÷ 2 > (1 ÷ 2)² = 1 ÷ 4; Symmetric fails at (1, 2) since 1 ≤ 4 but 2 > 1²; Transitive fails at (3, 2) and (2, 1.5) since 3 ≤ 4 and 2 ≤ 2.25, yet 3 > (1.5)² = 2.25!",
+            "tag": "Classic Counterexample"
+          },
+          {
+            "front": "Is R = {(1, 2), (2, 1)} on {1, 2, 3} transitive? Watch the trap!",
+            "back": "NO! (1, 2) ∈ R and (2, 1) ∈ R require (1, 1) ∈ R for transitivity, which is missing! (Ex 1.1 Q6)",
+            "tag": "Exam Trap"
+          },
+          {
+            "front": "Find the equivalence class of 1 under R = {(a, b) : |a − b| is a multiple of 4} on A = {0, 1, 2, ..., 12} (Ex 1.1 Q9).",
+            "back": "[1] = {x ∈ A : |x − 1| = 0, 4, 8, 12} = {1, 5, 9}.",
+            "tag": "Equivalence Class"
+          },
+          {
+            "front": "How does changing the domain/codomain of f(x) = x² affect injectivity and surjectivity (Ex 1.2 Q2)?",
+            "back": "ℕ → ℕ: One-one, NOT onto (2 has no pre-image). ℤ → ℤ: Neither (f(−1) = f(1) = 1; −1 has no pre-image). ℝ → ℝ: Neither.",
+            "tag": "Domain-Codomain Trap"
+          },
+          {
+            "front": "For A = {1, 2, 3}, how many equivalence relations contain (1, 2) (Misc Ex Q7)?",
+            "back": "Exactly 2: R₁ = {(1,1),(2,2),(3,3),(1,2),(2,1)} (partition {1,2}, {3}) and the Universal relation R₂ = A × A (adding any pair with 3 forces all remaining pairs!).",
+            "tag": "Board MCQ Favorite"
+          },
+          {
+            "front": "Prove why f(x) = x ÷ (1 + |x|) from ℝ to (−1, 1) is onto (Misc Ex Q1).",
+            "back": "For y ∈ [0, 1), choose x = y ÷ (1 − y) ≥ 0 ⇒ f(x) = y. For y ∈ (−1, 0), choose x = y ÷ (1 + y) < 0 ⇒ f(x) = y. Hence every y ∈ (−1, 1) has a unique pre-image!",
+            "tag": "High-Yield Proof"
+          },
+          {
+            "front": "Why is the subset relation R = {(A, B) : A ⊂ B} on P(X) NOT an equivalence relation (Misc Ex Q3)?",
+            "back": "It is reflexive (A ⊂ A) and transitive (A ⊂ B, B ⊂ C ⇒ A ⊂ C), but NOT symmetric: A ⊂ B does NOT imply B ⊂ A unless A = B.",
+            "tag": "Set Relation"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Check if R = {(a, b) : a ≤ b³} on ℝ is reflexive.",
+            "answer": "Not reflexive — counterexample a = 1 ÷ 2 gives 1 ÷ 2 > (1 ÷ 2)³ = 1 ÷ 8.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Picks a ∈ (0, 1), e.g., a = 1 ÷ 2 (0.5m)",
+              "Shows 1 ÷ 2 ≰ 1 ÷ 8 ⇒ Not reflexive (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the set of all lines in the XY-plane related to y = 2x + 4 under the parallel-lines relation R.",
+            "answer": "All lines with slope 2: {y = 2x + c : c ∈ ℝ}.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Parallel lines share slope m = 2 (0.5m)",
+              "y = 2x + c, c ∈ ℝ (0.5m)"
+            ]
+          },
+          {
+            "question": "For f : ℝ − {3} → ℝ − {1}, f(x) = (x − 2) ÷ (x − 3), find the pre-image x for any y ∈ ℝ − {1}.",
+            "answer": "y(x − 3) = x − 2 ⇒ x(y − 1) = 3y − 2 ⇒ x = (3y − 2) ÷ (y − 1) (≠ 3 since 3y − 2 ≠ 3y − 3).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Solves for x = (3y − 2) ÷ (y − 1) (0.5m)",
+              "Verifies x ≠ 3 (0.5m)"
+            ]
+          },
+          {
+            "question": "How many onto functions exist from {1, 2, 3, ..., n} to itself?",
+            "answer": "n! (for a finite set X → X, onto ⇔ one-one ⇔ permutation of n elements).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Onto ⇔ bijection on finite set (0.5m)",
+              "n! (0.5m)"
+            ]
+          },
+          {
+            "question": "Let R on {1, 2, 3} contain (1, 2) and (1, 3). How many relations are reflexive and symmetric but NOT transitive?",
+            "answer": "Exactly 1: R = {(1,1),(2,2),(3,3),(1,2),(2,1),(1,3),(3,1)} — adding (2,3) and (3,2) would make it transitive too! (Misc Ex Q6)",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Lists mandatory reflexive & symmetric pairs (0.5m)",
+              "Notes adding (2,3) & (3,2) forces transitivity ⇒ 1 relation (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-15",
+          "title": "Session 1: Types of Relations, Equivalence Relations & Equivalence Classes",
+          "description": "Analysing empty, universal, reflexive, symmetric, and transitive relations with rigorous proofs and counterexamples, proving equivalence relations on integers, geometry, and ordered pairs, and constructing equivalence classes.",
+          "subtopics": [
+            "1.1–1.2 Empty (∅) & Universal (A × A) Trivial Relations (Example 1)",
+            "Reflexive, Symmetric & Transitive Tests: Proof Structure vs Counterexample Selection (Examples 2–4, Ex 1.1 Q1–Q6)",
+            "Equivalence Relations & Disjoint Partitions / Equivalence Classes [a] (Examples 5–6, Ex 1.1 Q7–Q14)",
+            "Ordered-Pair Equivalence Relations & Intersection Property (Misc Examples 18–21)"
+          ],
+          "key_concepts": [
+            "Testing Reflexivity, Symmetry & Transitivity (Proofs vs Counterexamples)",
+            "Equivalence Relations & Disjoint Equivalence Classes [a]",
+            "Geometric & Ordered-Pair Equivalence Relations (Misc Examples 18–20)"
+          ],
+          "success_criteria": "Student proves equivalence relations systematically in 3 clean steps, selects valid fractional/negative counterexamples to disprove a ≤ b² or a ≤ b³, and computes exact equivalence classes.",
+          "common_misconceptions": [
+            "Testing only integers when checking a ≤ b² or a ≤ b³ on ℝ (all integers satisfy n ≤ n², hiding the failure at fractions like a = 1 ÷ 2!).",
+            "Thinking a relation with NO (a, b), (b, c) pairs fails transitivity (transitivity is vacuously TRUE whenever the 'if' premise never occurs!).",
+            "Proving a relation is reflexive/symmetric using a single numeric example instead of an arbitrary variable a ∈ A."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Equivalence Relation",
+              "definition": "A relation R on a set A that is simultaneously reflexive ((a, a) ∈ R ∀a ∈ A), symmetric ((a, b) ∈ R ⇒ (b, a) ∈ R), and transitive ((a, b), (b, c) ∈ R ⇒ (a, c) ∈ R).",
+              "si_units": ""
+            },
+            {
+              "concept": "Equivalence Class [a]",
+              "definition": "For an equivalence relation R on X and a ∈ X, the subset [a] = {x ∈ X : (x, a) ∈ R} partitioning X into mutually disjoint non-empty subsets whose union is X.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Example 5 & Partitioning of ℤ (Divisibility by 2)",
+              "problem": "Show that R = {(a, b) : 2 divides a − b} on ℤ is an equivalence relation, and identify its equivalence classes [0] and [1].",
+              "given": "Set A = ℤ (all integers); a R b ⇔ a − b = 2k for some k ∈ ℤ.",
+              "formula": "Check: (1) Reflexive: a − a divisible by 2; (2) Symmetric: 2 | (a − b) ⇒ 2 | (b − a); (3) Transitive: 2 | (a − b) and 2 | (b − c) ⇒ 2 | (a − c).",
+              "substitution": "(1) a − a = 0 = 2(0) ⇒ (a, a) ∈ R ∀a ∈ ℤ. (2) a − b = 2k ⇒ b − a = 2(−k) ⇒ (b, a) ∈ R. (3) a − b = 2k, b − c = 2m ⇒ a − c = (a − b) + (b − c) = 2(k + m) ⇒ (a, c) ∈ R.",
+              "calculation": "All three conditions hold, so R is an equivalence relation. Elements related to 0 satisfy a − 0 = 2r ⇒ [0] = {..., −4, −2, 0, 2, 4, ...} (even integers). Elements related to 1 satisfy a − 1 = 2r ⇒ [1] = {..., −3, −1, 1, 3, ...} (odd integers). Clearly [0] ∩ [1] = ∅ and [0] ∪ [1] = ℤ.",
+              "finalAnswer": "R is an equivalence relation; [0] = even integers, [1] = odd integers.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Miscellaneous Example 19 (Equivalence on Ordered Pairs ℕ × ℕ)",
+              "problem": "On A = ℕ × ℕ, define (x, y) R (u, v) iff xv = yu. Prove that R is an equivalence relation.",
+              "given": "x, y, u, v, a, b ∈ ℕ (positive integers, so non-zero and valid for division).",
+              "formula": "Verify reflexive (xy = yx), symmetric (xv = yu ⇒ uy = vx), and transitive (xv = yu and ub = va ⇒ xb = ya).",
+              "substitution": "(1) Reflexive: xy = yx ∀(x, y) ∈ A ⇒ (x, y) R (x, y). (2) Symmetric: (x, y) R (u, v) ⇒ xv = yu ⇒ uy = vx ⇒ (u, v) R (x, y). (3) Transitive: xv = yu ⇒ x ÷ y = u ÷ v; ub = va ⇒ u ÷ v = a ÷ b.",
+              "calculation": "Equating ratios: x ÷ y = a ÷ b ⇒ xb = ya ⇒ (x, y) R (a, b). (Equivalently multiply xv = yu by a ÷ u and substitute va ÷ u = b to get xb = ya.)",
+              "finalAnswer": "R is reflexive, symmetric, and transitive — hence an equivalence relation.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Testing Reflexivity, Symmetry & Transitivity (Proofs vs Counterexamples)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "proof",
+                  "question": "Check whether R = {(a, b) : a ≤ b³} on ℝ is reflexive, symmetric, or transitive by providing explicit numerical counterexamples for each property that fails (Exercise 1.1 Q5)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Equivalence Relations & Disjoint Equivalence Classes [a]",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "proof",
+                  "question": "Prove R = {(P, Q) : OP = OQ} on points in a plane is an equivalence relation, and describe geometrically the equivalence class of P ≠ (0, 0) (circle centred at origin through P — Exercise 1.1 Q11)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Geometric & Ordered-Pair Equivalence Relations (Misc Examples 18–20)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "proof",
+                  "question": "If R₁ and R₂ are equivalence relations on set A, prove R₁ ∩ R₂ is also an equivalence relation (Misc Ex 18). Does R₁ ∪ R₂ always stay transitive? Give a counterexample on {1, 2, 3}."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Testing Reflexivity, Symmetry & Transitivity (Proofs vs Counterexamples)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "reflexive symmetric transitive relation test flowchart",
+              "search_video_query": "animated short video equivalence relation class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "3-gate verification checklist: Gate 1 Self-loops (a, a) ∀a ∈ A → Gate 2 Reverse arrows (a, b) ⇒ (b, a) → Gate 3 Shortcut arrows (a, b)&(b, c) ⇒ (a, c) → All 3 PASS ⇒ Equivalence Relation; Any 1 FAIL ⇒ Give 1 explicit counterexample."
+            },
+            {
+              "concept_title": "Equivalence Relations & Disjoint Equivalence Classes [a]",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "equivalence classes disjoint partition set diagram",
+              "search_video_query": "animated short video equivalence classes partition",
+              "diagram_type": "shape",
+              "what_to_make": "Partition box of A = {0, 1, ..., 12} sliced into 4 disjoint chambers under |a − b| divisible by 4: [0] = {0,4,8,12}, [1] = {1,5,9}, [2] = {2,6,10}, [3] = {3,7,11}."
+            },
+            {
+              "concept_title": "Geometric & Ordered-Pair Equivalence Relations (Misc Examples 18–20)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "concentric circles parallel lines equivalence classes",
+              "search_video_query": "geometric equivalence classes circles parallel lines",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot concentric circles x² + y² = r² (r = 1, 2, 3) representing equivalence classes of OP = OQ alongside parallel lines y = 2x + c (c = −2, 0, 4) representing Exercise 1.1 Q14."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-16",
+          "title": "Session 2: One-One (Injective), Onto (Surjective) & Bijective Functions",
+          "description": "Mastering algebraic and graphical proofs of injectivity and surjectivity across polynomial, piecewise, rational, greatest-integer, modulus, and signum functions, plus the finite-set bijection theorem.",
+          "subtopics": [
+            "1.3 Injective (One-One) vs Many-One & Surjective (Onto) vs Into Arrow Diagrams (Fig. 1.2)",
+            "Algebraic Verification Protocol: f(x₁) = f(x₂) ⇒ x₁ = x₂ & Solving y = f(x) for Pre-image x (Examples 7–11)",
+            "Piecewise & Rational Bijections: Odd/Even Map (Example 12, Ex 1.2 Q9) & f(x) = (x − 2) ÷ (x − 3) (Ex 1.2 Q10)",
+            "Special Non-Bijective Functions ([x], |x|, sgn(x), x⁴) & Finite-Set One-One ⇔ Onto Theorem (Examples 13–14)"
+          ],
+          "key_concepts": [
+            "Algebraic & Graphical Tests for One-One (Injectivity) and Onto (Surjectivity)",
+            "Piecewise & Rational Function Bijectivity Proofs (Ex 1.2 Q9–Q10)",
+            "Special Functions ([x], |x|, sgn(x)) & Finite vs Infinite Set Contrast"
+          ],
+          "success_criteria": "Student proves or disproves injectivity and surjectivity with exact domain/codomain checks, handles piecewise odd/even cases cleanly, and verifies pre-images belong to the given domain.",
+          "common_misconceptions": [
+            "Checking only f(x₁) = f(x₂) without noticing the domain (e.g., f(x) = x² IS one-one on ℕ, NOT on ℤ or ℝ!).",
+            "Solving y = f(x) for x in an onto proof without verifying that the obtained x actually lies inside the stated domain (e.g., x = y ÷ 2 fails to be in ℕ when y = 1!).",
+            "Assuming an onto function from ℕ to ℕ must be one-one (true ONLY for finite sets; Example 10 disproves it on infinite ℕ!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Bijective Function",
+              "definition": "A function f : X → Y that is both one-one (f(x₁) = f(x₂) ⇒ x₁ = x₂) and onto (for every y ∈ Y there exists x ∈ X with f(x) = y, i.e., Range(f) = Y).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercise 1.2 Q10 (Rational Bijection on Punctured Real Lines)",
+              "problem": "Let A = ℝ − {3} and B = ℝ − {1}. Show that f : A → B defined by f(x) = (x − 2) ÷ (x − 3) is bijective (both one-one and onto).",
+              "given": "Domain A = ℝ − {3}, Codomain B = ℝ − {1}, f(x) = (x − 2) ÷ (x − 3).",
+              "formula": "One-one: f(x₁) = f(x₂) ⇒ x₁ = x₂. Onto: Solve y = (x − 2) ÷ (x − 3) for x and confirm x ∈ A.",
+              "substitution": "One-one: (x₁ − 2) ÷ (x₁ − 3) = (x₂ − 2) ÷ (x₂ − 3). Cross-multiply: (x₁ − 2)(x₂ − 3) = (x₂ − 2)(x₁ − 3).",
+              "calculation": "Expand: x₁x₂ − 3x₁ − 2x₂ + 6 = x₁x₂ − 2x₁ − 3x₂ + 6 ⇒ −3x₁ − 2x₂ = −2x₁ − 3x₂ ⇒ x₂ = x₁ (One-One!). Onto: Let y ∈ ℝ − {1}. Then y(x − 3) = x − 2 ⇒ xy − 3y = x − 2 ⇒ x(y − 1) = 3y − 2 ⇒ x = (3y − 2) ÷ (y − 1). Since y ≠ 1, x ∈ ℝ. Could x = 3? If (3y − 2) ÷ (y − 1) = 3 ⇒ 3y − 2 = 3y − 3 ⇒ −2 = −3 (impossible!). Thus x ∈ A and f(x) = y (Onto!).",
+              "finalAnswer": "f is both one-one and onto, hence bijective.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 12 (Odd-Even Piecewise Bijection on ℕ)",
+              "problem": "Show that f : ℕ → ℕ defined by f(x) = x + 1 (if x is odd) and f(x) = x − 1 (if x is even) is bijective.",
+              "given": "Domain = Codomain = ℕ = {1, 2, 3, ...}.",
+              "formula": "Test 4 parity cases for f(x₁) = f(x₂); exhibit explicit pre-image for any odd or even y ∈ ℕ.",
+              "substitution": "If x₁ is odd & x₂ is even: x₁ + 1 = x₂ − 1 ⇒ x₂ − x₁ = 2 (impossible since even − odd is ALWAYS odd, never 2!). Similarly x₁ even, x₂ odd is impossible.",
+              "calculation": "Thus x₁, x₂ share the same parity. Both odd ⇒ x₁ + 1 = x₂ + 1 ⇒ x₁ = x₂. Both even ⇒ x₁ − 1 = x₂ − 1 ⇒ x₁ = x₂ ⇒ One-One! Onto: Any odd y = 2r + 1 (r ≥ 0) has even pre-image x = 2r + 2 ∈ ℕ since f(2r + 2) = 2r + 1; any even y = 2r (r ≥ 1) has odd pre-image x = 2r − 1 ∈ ℕ since f(2r − 1) = 2r ⇒ Onto!",
+              "finalAnswer": "f is bijective (swaps consecutive odd-even pairs: 1↔2, 3↔4, 5↔6, ...).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Algebraic & Graphical Tests for One-One (Injectivity) and Onto (Surjectivity)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "proof",
+                  "question": "Prove f(x) = 1 ÷ x from ℝ − {0} → ℝ − {0} is bijective, and explain why replacing the domain ℝ − {0} with ℕ preserves injectivity while destroying surjectivity (Exercise 1.2 Q1)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Piecewise & Rational Function Bijectivity Proofs (Ex 1.2 Q9–Q10)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 11,
+                  "type": "proof",
+                  "question": "Check whether f : ℕ → ℕ defined by f(n) = (n + 1) ÷ 2 (n odd) and f(n) = n ÷ 2 (n even) is one-one and onto (Exercise 1.2 Q9: onto YES, one-one NO since f(1) = f(2) = 1!)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Special Functions ([x], |x|, sgn(x)) & Finite vs Infinite Set Contrast",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "conceptual",
+                  "question": "Give explicit counterexamples proving Greatest Integer [x], Modulus |x|, and Signum sgn(x) on ℝ → ℝ are neither one-one nor onto (Exercise 1.2 Q3–Q5)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Algebraic & Graphical Tests for One-One (Injectivity) and Onto (Surjectivity)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "horizontal line test injective parabola line",
+              "search_video_query": "animated short video one one onto bijective functions",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Compare Figs. 1.3–1.4: Line y = 2x (every horizontal line hits exactly once → bijective) vs Parabola y = x² (y = 1 hits x = ±1 → fails one-one; y = −2 hits nowhere → fails onto)."
+            },
+            {
+              "concept_title": "Piecewise & Rational Function Bijectivity Proofs (Ex 1.2 Q9–Q10)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "rational function hyperbola asymptotes bijective graph",
+              "search_video_query": "animated short video proving rational function bijective",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = (x − 2) ÷ (x − 3) with dashed vertical asymptote x = 3 (removed from domain) and horizontal asymptote y = 1 (removed from codomain), showing every remaining horizontal line cuts once."
+            },
+            {
+              "concept_title": "Special Functions ([x], |x|, sgn(x)) & Finite vs Infinite Set Contrast",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "mapping arrow diagrams injective surjective bijective",
+              "search_video_query": "animated short video finite set one one onto",
+              "diagram_type": "shape",
+              "what_to_make": "Reproduce Fig. 1.2(i–iv) four oval arrow diagrams showing (i) One-one into, (ii) Many-one into, (iii) Many-one onto, and (iv) Bijective (1-to-1 and onto)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-17",
+          "title": "Session 3: Counting Relations/Functions, Composition Bridge & Miscellaneous Mastery",
+          "description": "Solving high-weightage CBSE board counting problems on finite sets (Misc Examples 22–24, Misc Ex Q4, Q6, Q7), proving f(x) = x ÷ (1 + |x|) bijectivity, and bridging composition/invertibility to Chapter 2.",
+          "subtopics": [
+            "1.4 Brief Bridge for Chapter 2: Composition g ∘ f & Invertibility ⇔ Bijectivity (Examples 15–17)",
+            "Counting One-One, Onto & Equivalence Relations on Finite Sets (Misc Examples 22–24, Misc Ex Q4, Q6, Q7)",
+            "Counterexamples in Function Algebra: Sum of One-One/Onto Maps Need Not Preserve Property (Misc Examples 25–26)",
+            "Miscellaneous Exercise High-Yield Proofs (Misc Ex Q1–Q5)"
+          ],
+          "key_concepts": [
+            "Counting Special Relations & Bijections on Finite Sets (Examples 22–24)",
+            "Bijectivity of Modulus-Rational Map f(x) = x ÷ (1 + |x|) (Misc Ex Q1)",
+            "Composition & Invertibility Bridge to Inverse Trig (Section 1.4)"
+          ],
+          "success_criteria": "Student systematically counts restricted reflexive/symmetric/transitive/equivalence relations on {1, 2, 3}, proves bijectivity of piecewise-modulus rational functions, and knows invertibility requires bijectivity.",
+          "common_misconceptions": [
+            "Assuming if f and g are one-one (or onto), then f + g is also one-one (or onto) — Misc Examples 25 & 26 disprove both!",
+            "Forgetting that when adding one new pair to a partial equivalence relation, BOTH symmetry AND transitivity closures must be checked together."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Invertible Function",
+              "definition": "A function f : X → Y is invertible iff there exists g : Y → X such that g ∘ f = I_X and f ∘ g = I_Y, which holds if and only if f is bijective.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Miscellaneous Exercise Q1 (Bijectivity of f(x) = x ÷ (1 + |x|))",
+              "problem": "Show that f : ℝ → (−1, 1) defined by f(x) = x ÷ (1 + |x|) is one-one and onto.",
+              "given": "Domain = ℝ, Codomain = (−1, 1); f(x) = x ÷ (1 + x) for x ≥ 0, and f(x) = x ÷ (1 − x) for x < 0.",
+              "formula": "Check sign preservation + f(x₁) = f(x₂) ⇒ x₁ = x₂; solve y = f(x) piecewise for y ≥ 0 and y < 0.",
+              "substitution": "Note f(x) ≥ 0 iff x ≥ 0, and f(x) < 0 iff x < 0, so f(x₁) = f(x₂) forces x₁ and x₂ to have the SAME sign.",
+              "calculation": "One-One: Case x₁, x₂ ≥ 0: x₁ ÷ (1 + x₁) = x₂ ÷ (1 + x₂) ⇒ x₁ + x₁x₂ = x₂ + x₁x₂ ⇒ x₁ = x₂. Case x₁, x₂ < 0: x₁ ÷ (1 − x₁) = x₂ ÷ (1 − x₂) ⇒ x₁ − x₁x₂ = x₂ − x₁x₂ ⇒ x₁ = x₂. Onto: If 0 ≤ y < 1, set x = y ÷ (1 − y) ≥ 0 ⇒ f(x) = [y ÷ (1 − y)] ÷ [1 + y ÷ (1 − y)] = y. If −1 < y < 0, set x = y ÷ (1 + y) < 0 ⇒ f(x) = [y ÷ (1 + y)] ÷ [1 − y ÷ (1 + y)] = y.",
+              "finalAnswer": "f is both one-one and onto (bijective).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Miscellaneous Example 23 (Counting Reflexive & Transitive, Non-Symmetric Relations)",
+              "problem": "On A = {1, 2, 3}, find the number of relations containing (1, 2) and (2, 3) that are reflexive and transitive but NOT symmetric.",
+              "given": "Base pairs: (1, 2), (2, 3); must include reflexive (1, 1), (2, 2), (3, 3); transitivity forces (1, 3).",
+              "formula": "Start with minimal closure R₁ and test adding subsets of the 3 remaining pairs {(2, 1), (3, 2), (3, 1)}.",
+              "substitution": "R₁ = {(1,1),(2,2),(3,3),(1,2),(2,3),(1,3)} — valid (not symmetric). Adding only (2, 1) → R₂ (check transitivity: (2,1)&(1,3)⇒(2,3) already in R₂ → valid!). Adding only (3, 2) → R₃ (check: (1,2)&(2,3) OK, (3,2)&(2,3)⇒(3,3) OK → valid!).",
+              "calculation": "Adding (3, 1) alone forces (3,1)&(1,2)⇒(3,2) AND (2,3)&(3,1)⇒(2,1) → becomes universal (symmetric, rejected!). Adding both (2,1) and (3,2) forces (3,2)&(2,1)⇒(3,1) → universal (symmetric, rejected!). Total = 3 relations (R₁, R₂, R₃).",
+              "finalAnswer": "3",
+              "unit": "relations"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Counting Special Relations & Bijections on Finite Sets (Examples 22–24)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 16,
+                  "type": "competency",
+                  "question": "On A = {1, 2, 3}, determine (a) the number of equivalence relations containing (1, 2) (Misc Ex Q7: 2) and (b) the number of reflexive & symmetric but NOT transitive relations containing (1, 2) and (1, 3) (Misc Ex Q6: 1)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Bijectivity of Modulus-Rational Map f(x) = x ÷ (1 + |x|) (Misc Ex Q1)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 15,
+                  "type": "proof",
+                  "question": "Check whether f(x) = x² − x and g(x) = 2|x − 1 ÷ 2| − 1 are equal functions on A = {−1, 0, 1, 2} (Misc Ex Q5), and show f + g need not be one-one using sin x and cos x on [0, π ÷ 2] (Misc Ex 26)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Composition & Invertibility Bridge to Inverse Trig (Section 1.4)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 12,
+                  "type": "numerical",
+                  "question": "For f(x) = cos x and g(x) = 3x², compute (g ∘ f)(x) and (f ∘ g)(x) to show g ∘ f ≠ f ∘ g (Example 16), and find the inverse of f(x) = 4x + 3 on ℕ → Y (Example 17)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Counting Special Relations & Bijections on Finite Sets (Examples 22–24)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "counting equivalence relations decision tree finite",
+              "search_video_query": "counting equivalence relations on set 1 2 3",
+              "diagram_type": "flowchart",
+              "what_to_make": "Branching closure tree starting from R₁ = {(1,1),(2,2),(3,3),(1,2),(2,3),(1,3)} testing additions of (2,1), (3,2), and (3,1), marking the 3 valid non-symmetric outcomes vs forced universal collapse."
+            },
+            {
+              "concept_title": "Bijectivity of Modulus-Rational Map f(x) = x ÷ (1 + |x|) (Misc Ex Q1)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "sigmoid rational function bounded minus one",
+              "search_video_query": "graph of x over 1 plus mod x",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = x ÷ (1 + |x|) for x ∈ [−8, 8] smoothly rising between horizontal asymptotes y = −1 and y = +1 through (0, 0), visually confirming strict injectivity and range (−1, 1)."
+            },
+            {
+              "concept_title": "Composition & Invertibility Bridge to Inverse Trig (Section 1.4)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "function composition chain diagram a b",
+              "search_video_query": "animated short video composition and inverse functions",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 1.5 three-set bridge: A (x) →[f] B (f(x)) →[g] C (g(f(x))) with lower direct arc g ∘ f, paired with inverse return arrow f⁻¹ when f is bijective."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

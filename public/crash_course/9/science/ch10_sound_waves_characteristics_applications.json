@@ -1,0 +1,603 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Science",
+      "term": "Final-Term",
+      "chapter_number": 10,
+      "chapter_title": "Sound Waves: Characteristics and Applications",
+      "session_count": 3,
+      "ncert_pdf_filename": "iesc110.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-15",
+          "2027-01-16",
+          "2027-01-18"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Production of Sound & Longitudinal Mechanical Waves",
+          "Compressions, Rarefactions & Vacuum Bell Jar",
+          "Wavelength (λ), Frequency (ν), Time Period (T) & v = λν",
+          "Amplitude, Intensity, Pitch, Loudness & Timbre",
+          "Speed of Sound in Solids, Liquids & Gases",
+          "Reflection of Sound, Echo (17 m), Reverberation, Ultrasound & SONAR"
+        ],
+        "summary_60s": [
+          "Sound is produced by vibrating objects (strings, membranes, air columns, human vocal cords in larynx, tuning fork prongs) and travels as a LONGITUDINAL MECHANICAL wave — it requires a solid, liquid, or gas medium and CANNOT travel in vacuum (bell jar experiment, astronauts on spacewalk).",
+          "During propagation, medium particles ONLY oscillate back and forth about mean positions parallel to wave motion; alternating Compressions (C, high density crests) and Rarefactions (R, low density troughs) transfer ENERGY, not matter.",
+          "Core wave equations: Frequency ν = 1 ÷ T (SI unit: hertz, Hz = s⁻¹); Wave speed v = λ ÷ T = λ × ν (wavelength λ in m). In a given medium, speed v is FIXED by the medium (increasing ν shortens λ, NOT v!).",
+          "Speed order: Solids (~5000 m s⁻¹ in steel, 15–20× air) > Liquids (~1500 m s⁻¹ in water, 4–5× air) > Gases (air: 331 m s⁻¹ at 0°C, 344 m s⁻¹ at 22°C; rises with temperature and humidity).",
+          "Human audible range: 20 Hz to 20 kHz (λ = 17.2 m to 1.72 cm in air at 344 m s⁻¹). Pitch ↔ frequency; Loudness (dB) ↔ amplitude; Timbre ↔ overtone pattern (Sir C.V. Raman's tabla syaahi acoustics); Octave = 2× fundamental frequency.",
+          "Echo needs time gap ≥ 0.1 s → minimum reflecting distance d = (340 × 0.1) ÷ 2 = 17 m (round-trip formula d = v × t ÷ 2 for echo/SONAR); multiple reflections arriving < 0.05 s cause Reverberation. Infrasound (< 20 Hz: earthquakes/elephants) vs Ultrasound (> 20 kHz: bats, SONAR, ultrasonography, kidney stones, metal flaw detection)."
+        ],
+        "flashcards": [
+          {
+            "front": "Why can't two astronauts hear metal clanking or each other's voices directly during a spacewalk (and why are movie space explosions doubly wrong)?",
+            "back": "Space is a near vacuum with no medium for mechanical sound waves to propagate (unlike light/EM waves). Movie explosions showing simultaneous flash + boom fail both because sound can't travel in vacuum AND even in air sound lags light!",
+            "tag": "Mechanical Wave"
+          },
+          {
+            "front": "In a longitudinal sound wave, do air particles travel from the tuning fork to your ear?",
+            "back": "NO! Particles only vibrate back and forth about their mean positions parallel to wave travel; ONLY the density disturbance and ENERGY travel to your ear.",
+            "tag": "Pause & Ponder Q4–Q5"
+          },
+          {
+            "front": "If you increase the frequency of a sound wave in air, what happens to its speed, wavelength, time period, and compressions/sec?",
+            "back": "Speed v stays CONSTANT (fixed by air); Wavelength λ DECREASES; Time period T DECREASES; Number of compressions passing per second INCREASES! (Exercise Q2)",
+            "tag": "Mega Exam Trap"
+          },
+          {
+            "front": "Differentiate Echo vs Reverberation using time gap and minimum distance.",
+            "back": "Echo: distinct single reflection arriving ≥ 0.1 s later (minimum surface distance 17 m at 340 m s⁻¹). Reverberation: persistence of sound from multiple reflections arriving < 0.05 s apart in halls (reduced by curtains/panels).",
+            "tag": "Reflection Mastery"
+          },
+          {
+            "front": "Why must you divide by 2 in Echo and SONAR distance formulas (d = v × t ÷ 2)?",
+            "back": "Because the measured time t is for the ROUND TRIP (source → reflecting cliff/seabed → back to detector), covering distance 2d!",
+            "tag": "Numerical Rule"
+          },
+          {
+            "front": "Distinguish Pitch, Loudness, Intensity, and Timbre.",
+            "back": "Pitch = subjective perception of frequency (shrill vs deep). Loudness = subjective perception of amplitude (dB). Intensity = objective energy per unit area per second. Timbre = tonal quality from overtones distinguishing instruments playing the same note.",
+            "tag": "Perception vs Physics"
+          },
+          {
+            "front": "List 5 major applications of Ultrasonic waves (> 20 kHz) and 2 of Infrasonic waves (< 20 Hz).",
+            "back": "Ultrasound: (1) Ultrasonography organ imaging, (2) Breaking kidney stones, (3) Cleaning/welding delicate parts, (4) Metal block defect detection, (5) Echolocation/SONAR/parking sensors. Infrasound: detecting earthquakes/volcanoes & severe storms.",
+            "tag": "Applications Chart"
+          },
+          {
+            "front": "What is the role of the black patch (syaahi) on an Indian tabla or mridangam studied by Sir C.V. Raman?",
+            "back": "The syaahi modifies membrane vibrations so the drum produces rich, harmonic overtones and nuanced tonal control rarely found in ordinary drums.",
+            "tag": "Indian Science"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If 20 compressions pass a fixed point in 4 s, find the frequency and time period of the sound wave.",
+            "answer": "ν = 20 ÷ 4 = 5 Hz; T = 1 ÷ 5 = 0.2 s.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "ν = 20 ÷ 4 = 5 Hz (0.5m)",
+              "T = 0.2 s (0.5m)"
+            ]
+          },
+          {
+            "question": "A sound wave of wavelength 3.44 m travels at 344 m s⁻¹. Find its frequency and time period.",
+            "answer": "ν = v ÷ λ = 344 ÷ 3.44 = 100 Hz; T = 1 ÷ 100 = 0.01 s.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "ν = 100 Hz (0.5m)",
+              "T = 0.01 s (0.5m)"
+            ]
+          },
+          {
+            "question": "A ship's SONAR detects an echo from a sunken shipwreck after 5 s (v_seawater = 1525 m s⁻¹). Find the depth of the wreck.",
+            "answer": "d = (v × t) ÷ 2 = (1525 × 5) ÷ 2 = 7625 ÷ 2 = 3812.5 m.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Applies d = vt ÷ 2 (0.5m)",
+              "3812.5 m (0.5m)"
+            ]
+          },
+          {
+            "question": "A car's ultrasonic parking sensor beeps when 1.2 m from a wall (v_air = 345 m s⁻¹). Find the round-trip pulse time.",
+            "answer": "t = 2d ÷ v = (2 × 1.2) ÷ 345 = 2.4 ÷ 345 ≈ 0.00696 s ≈ 0.007 s (7 ms).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Uses round-trip 2d = 2.4 m (0.5m)",
+              "t ≈ 0.007 s (0.5m)"
+            ]
+          },
+          {
+            "question": "Sound reaches a cliff and returns to Source A (in air) in 4.5 times the time taken for Source B (in water). Find ratio v_air : v_water.",
+            "answer": "Same distance 2d: v_air ÷ v_water = t_B ÷ t_A = 1 ÷ 4.5 = 2 ÷ 9 (2 : 9).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Inverse relation v ∝ 1 ÷ t for same distance (0.5m)",
+              "Ratio 2 : 9 (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-15",
+          "title": "Session 1: Sound Production, Medium Requirement, Longitudinal Waves & Sound Energy",
+          "description": "Demonstrating vibration as the source of sound (Activities 10.1–10.2, vocal cords), proving propagation through solids/liquids/gases and failure in vacuum (Activities 10.3–10.4, bell jar), modelling compressions and rarefactions (Activity 10.5, piston tube), and proving energy transfer (Activity 10.6).",
+          "subtopics": [
+            "10.1 Production of Sound by Vibrations (Rubber Band Act 10.1, Tuning Fork Act 10.2, Vocal Cords/Larynx)",
+            "10.2 Propagation Through Solids (Act 10.3), Liquids (Act 10.4), Gases & Vacuum Bell Jar Experiment (10.2.1)",
+            "10.3 Longitudinal Mechanical Waves: Slinky (Act 10.5), Piston Compressions (C) & Rarefactions (R), Spherical Waves & Sonic Boom",
+            "10.4 Sound Carries Energy (Jumping Grains Act 10.6, Microphones vs Speakers) & Longitudinal vs Transverse Waves"
+          ],
+          "key_concepts": [
+            "Vibrations as Sound Source & Medium Requirement (Vacuum Bell Jar)",
+            "Longitudinal Mechanical Waves: Compressions (C) & Rarefactions (R)",
+            "Energy Transfer Without Particle Flow & Transducers (Mic/Speaker)"
+          ],
+          "success_criteria": "Student explains the vacuum bell jar result and astronauts' spacewalk silence, contrasts longitudinal sound waves against transverse light waves, and proves sound transfers energy without bulk air flow.",
+          "common_misconceptions": [
+            "Thinking air particles travel all the way from the speaker to the listener's ear (particles only oscillate locally; the disturbance and energy propagate!).",
+            "Thinking sound travels faster in air than in solids because air is 'lighter' and easier to move (tightly packed elastic solids transmit vibrations 15–20× faster than air!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Longitudinal Mechanical Wave",
+              "definition": "A wave requiring a material medium (solid, liquid, or gas) in which medium particles oscillate back and forth parallel to the direction of wave propagation, forming alternating compressions and rarefactions.",
+              "si_units": ""
+            },
+            {
+              "concept": "Compression (C) & Rarefaction (R)",
+              "definition": "A compression is a region of higher-than-average medium density created when particles crowd together; a rarefaction is a region of lower-than-average density when particles spread apart.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 191,
+              "exact_heading": "Activity 10.6 & Pause and Ponder Q4–Q5 (Particle Motion vs Energy Transfer)",
+              "problem": "A metal plate is struck loudly near a stretched rubber sheet sprinkled with coloured semolina grains without touching it (Fig. 10.14). Explain why the grains jump, and evaluate Assertion (A): Compressions/rarefactions move through medium; Reason (R): Individual particles move forward continuously.",
+              "given": "Loud vibrating plate → air medium → stretched membrane with grains; no physical contact between plate and bowl.",
+              "formula": "Mechanical energy of vibrating plate → longitudinal sound wave energy in air → vibration of membrane → kinetic energy of jumping grains.",
+              "substitution": "Air molecules collide sequentially, handing off compressions/rarefactions while oscillating around fixed mean positions.",
+              "calculation": "Because energy reaches the membrane and makes it vibrate, grains jump higher when struck harder (larger amplitude). For Q4: Assertion is TRUE, Reason is FALSE → option (iii).",
+              "finalAnswer": "Sound transfers energy (not air particles) to vibrate the membrane; Q4 answer = (iii).",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Show Activity 10.6 sound energy transfer from struck metal plate via oscillating compressions/rarefactions (zero net air displacement) to jumping grains on rubber membrane.",
+                "diagram_prompt": "Activity 10.6 acoustic wave diagram: vibrating plate → alternating C/R vertical air bands (individual particles oscillate locally ↔) → stretched rubber sheet making semolina grains jump."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Vibrations as Sound Source & Medium Requirement (Vacuum Bell Jar)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 188,
+                  "type": "conceptual",
+                  "question": "Explain the vacuum bell jar experiment (Fig. 10.7, Pause and Ponder Q3) and state the two scientific errors in a sci-fi movie showing a spacecraft exploding in space with simultaneous flash and boom (Exercise Q8)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Longitudinal Mechanical Waves: Compressions (C) & Rarefactions (R)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 193,
+                  "type": "diagram",
+                  "question": "In Fig. 10.17(a) and (b), mark compressions (C) and rarefactions (R), label axes (Distance vs Density), and sketch the matching density-distance sine curves (Pause and Ponder Q6)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Energy Transfer Without Particle Flow & Transducers (Mic/Speaker)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 192,
+                  "type": "conceptual",
+                  "question": "Compare the energy conversion inside a microphone versus a speaker (Fig. 10.15), and explain what happens to air molecules' thermal motion after a sound wave passes."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Vibrations as Sound Source & Medium Requirement (Vacuum Bell Jar)",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "vacuum bell jar experiment sound medium",
+              "search_video_query": "animated short video bell jar sound vacuum experiment",
+              "diagram_type": "image",
+              "what_to_make": "Labeled bell jar setup (Fig. 10.7: glass dome, hanging electric bell, power supply, vacuum pump hose) showing sound fading to silence as air is pumped out while hammer visibly keeps striking."
+            },
+            {
+              "concept_title": "Longitudinal Mechanical Waves: Compressions (C) & Rarefactions (R)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "longitudinal sound wave compressions rarefactions density",
+              "search_video_query": "animated short video longitudinal wave compressions rarefactions",
+              "diagram_type": "shape",
+              "what_to_make": "Aligned two-tier diagram (Fig. 10.16): Top dot-density strip showing alternating crowded C and sparse R bands; Bottom smooth sine curve of Density vs Distance aligning Crests with C and Troughs with R."
+            },
+            {
+              "concept_title": "Energy Transfer Without Particle Flow & Transducers (Mic/Speaker)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "microphone speaker sound electrical energy conversion",
+              "search_video_query": "animated short video how microphone and speaker work",
+              "diagram_type": "flowchart",
+              "what_to_make": "Bidirectional transducer diagram: Sound Wave → Vibrating Mic Diaphragm → Electrical Signal → Speaker Coil/Cone Vibration → Reconstructed Sound Wave."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-16",
+          "title": "Session 2: Wave Characteristics (λ, ν, T, A, v = λν), Media Speeds & Human Perception",
+          "description": "Reading wavelength, amplitude, and frequency from density-distance graphs, applying v = λν across solids/liquids/gases (Examples 10.1–10.4), and connecting physical parameters to pitch, loudness (dB), timbre, ear anatomy, and audible range.",
+          "subtopics": [
+            "10.5–10.6.1 Density-Distance Graphs, Wavelength (λ), Frequency (ν, Hz) & Time Period (T = 1 ÷ ν)",
+            "10.6.2 Amplitude, Energy & Intensity (Inverse-Area Spreading with Distance)",
+            "10.6.3 Wave Speed v = λ × ν & Speed in Solids (5000 m s⁻¹), Liquids (1500 m s⁻¹), Air (331–344 m s⁻¹)",
+            "10.6.4 Human Perception: Pitch, Loudness (dB), Audible Range (20 Hz–20 kHz), Tone vs Note, Timbre, Octave, Ear & C.V. Raman"
+          ],
+          "key_concepts": [
+            "Wavelength (λ), Frequency (ν), Time Period (T) & Graph Reading",
+            "Wave Speed Equation v = λν & Medium/Temperature Dependence",
+            "Pitch, Loudness (dB), Timbre, Audible Range & Human Ear"
+          ],
+          "success_criteria": "Student reads λ and compares amplitude/frequency directly from density graphs (Figs. 10.19, 10.22, 10.30–10.33), converts cm → m and kHz → Hz cleanly, and solves two-medium arrival-time numericals.",
+          "common_misconceptions": [
+            "Confusing half a wavelength (crest to trough, or one loop above axis) with one full wavelength (crest to next crest — Pause and Ponder Q9 & Exercise Q13–Q14!).",
+            "Thinking loudness and intensity are identical (intensity is objective energy per m² per s; loudness is subjective ear perception).",
+            "Thinking higher-frequency sounds travel faster in air (all audible frequencies travel at the same speed in air — otherwise music from an orchestra would arrive out of sync!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Wavelength (λ) & Frequency (ν)",
+              "definition": "Wavelength λ is the distance between two consecutive crests (compressions) or troughs (rarefactions) in metres; frequency ν is the number of complete density oscillations at a fixed point per second in hertz (Hz = s⁻¹).",
+              "si_units": "m; Hz (s⁻¹)"
+            },
+            {
+              "concept": "Intensity of Sound",
+              "definition": "The amount of sound energy passing perpendicularly through unit area in unit time; decreases with distance as spherical wave energy spreads over larger surface area.",
+              "si_units": "J s⁻¹ m⁻² (W m⁻²)"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 197,
+              "exact_heading": "Example 10.2 (Wavelength Limits of Human Hearing: 20 Hz to 20 kHz)",
+              "problem": "Taking speed of sound in air as 344 m s⁻¹, calculate the wavelengths corresponding to the human hearing limits (i) 20 Hz and (ii) 20 kHz.",
+              "given": "v = 344 m s⁻¹; (i) ν₁ = 20 Hz; (ii) ν₂ = 20 kHz = 20,000 Hz.",
+              "formula": "v = λ × ν → λ = v ÷ ν.",
+              "substitution": "(i) λ₁ = 344 ÷ 20; (ii) λ₂ = 344 ÷ 20,000.",
+              "calculation": "(i) λ₁ = 17.2 m. (ii) λ₂ = 0.0172 m = 1.72 cm.",
+              "finalAnswer": "(i) 17.2 m; (ii) 0.0172 m (1.72 cm)",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot inverse frequency-wavelength curve λ = 344 ÷ ν highlighting audible limits (20 Hz → 17.2 m down to 20,000 Hz → 0.0172 m).",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "20 Hz λ (m)", "value": 17.2, "color": "#38bdf8" },
+                    { "label": "200 Hz λ (m)", "value": 1.72, "color": "#22c55e" },
+                    { "label": "20 kHz λ (cm)", "value": 1.72, "color": "#f59e0b" }
+                  ],
+                  "texts": [
+                    { "x": 2, "y": 18, "text": "v = 344 m s⁻¹ constant → λ shrinks 1000× as ν rises 1000×" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 198,
+              "exact_heading": "Pause and Ponder Q11 (Steel Fence vs Air — Two-Sound Arrival Gap)",
+              "problem": "Gunjan puts her ear on a 340 m steel fence when her friend knocks the far end (v_steel = 5000 m s⁻¹, v_air = 340 m s⁻¹). Find the time gap between the two sounds and whether she hears them separately.",
+              "given": "d = 340 m, v_steel = 5000 m s⁻¹, v_air = 340 m s⁻¹, resolution threshold = 0.1 s.",
+              "formula": "t = d ÷ v; Δt = t_air − t_steel.",
+              "substitution": "t_air = 340 ÷ 340; t_steel = 340 ÷ 5000.",
+              "calculation": "t_air = 1.000 s; t_steel = 0.068 s. Δt = 1.000 − 0.068 = 0.932 s. Since 0.932 s > 0.1 s, YES, she clearly hears two distinct knocks (steel first, air second)!",
+              "finalAnswer": "Δt = 0.932 s; Yes, heard separately",
+              "unit": "s",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Compare arrival times over 340 m steel fence (0.068 s) versus air (1.000 s), leaving gap Δt = 0.932 s > 0.1 s echo resolution threshold.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Through Steel (0.068 s)", "value": 0.068, "color": "#22c55e" },
+                    { "label": "Time Gap Δt (0.932 s)", "value": 0.932, "color": "#f59e0b" },
+                    { "label": "Through Air (1.000 s)", "value": 1.0, "color": "#38bdf8" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 206,
+              "exact_heading": "Exercise Q14 & Fig. 10.33 (Extracting λ and ν of Waves A and B from Graph)",
+              "problem": "Waves A and B travel at v = 345 m s⁻¹ (Fig. 10.33). Wave A completes 1 full cycle in 2.5 cm and Wave B completes 1 full cycle in 5.0 cm. Find λ and ν for both.",
+              "given": "v = 345 m s⁻¹; λ_A = 2.5 cm = 0.025 m; λ_B = 5.0 cm = 0.05 m.",
+              "formula": "ν = v ÷ λ.",
+              "substitution": "ν_A = 345 ÷ 0.025; ν_B = 345 ÷ 0.05.",
+              "calculation": "ν_A = 345 × 40 = 13,800 Hz (13.8 kHz); ν_B = 345 × 20 = 6,900 Hz (6.9 kHz) — Wave A has half the wavelength and double the frequency (one octave higher!).",
+              "finalAnswer": "A: λ = 0.025 m, ν = 13,800 Hz; B: λ = 0.05 m, ν = 6,900 Hz",
+              "unit": "m / Hz",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot Wave A (λ = 2.5 cm, double frequency) and Wave B (λ = 5.0 cm, half frequency) over x ∈ [0, 7.5] cm showing direct crest-to-crest measurement.",
+                "mafs_graph_config": {
+                  "formula": "2 * sin((2 * pi / 2.5) * x)",
+                  "points": [
+                    { "x": 0.625, "y": 2, "label": "Wave A Crest 1" },
+                    { "x": 3.125, "y": 2, "label": "Wave A Crest 2 (λ_A = 2.5 cm)" }
+                  ],
+                  "texts": [
+                    { "x": 4.2, "y": -2.4, "text": "Compare λ_A = 2.5 cm vs λ_B = 5.0 cm → ν_A = 2ν_B" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Wavelength (λ), Frequency (ν), Time Period (T) & Graph Reading",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 205,
+                  "type": "diagram",
+                  "question": "In Fig. 10.31 (3 superimposed waves: Green, Red, Blue), match A (max frequency), B (middle), and C (min frequency) to the colours (Exercise Q6), and find λ and ν from Fig. 10.32 where 2 full wavelengths span 8 cm at 340 m s⁻¹ (Exercise Q13: λ = 0.04 m, ν = 8500 Hz)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Wave Speed Equation v = λν & Medium/Temperature Dependence",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 206,
+                  "type": "numerical",
+                  "question": "Find the extra time thunder takes to travel 1720 m at 0°C (331 m s⁻¹) compared to 22°C (344 m s⁻¹) (Exercise Q12: 1720 ÷ 331 − 1720 ÷ 344 = 65 ÷ 331 ≈ 0.196 s)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Pitch, Loudness (dB), Timbre, Audible Range & Human Ear",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 199,
+                  "type": "conceptual",
+                  "question": "Explain how the eardrum, tiny middle-ear bones, and cochlea convert sound waves into brain signals (Fig. 10.24), why two ears pinpoint direction, and why boys' voices deepen during adolescence."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Wavelength (λ), Frequency (ν), Time Period (T) & Graph Reading",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "sound wave amplitude wavelength frequency graph",
+              "search_video_query": "animated short video wavelength frequency amplitude sound",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 10.33: Wave A = 2 sin(2πx ÷ 2.5) (short λ = 2.5 cm, higher amplitude/loudness, higher pitch) and Wave B = 1 sin(2πx ÷ 5.0) (long λ = 5.0 cm, softer, lower pitch) on x ∈ [0, 7.5] cm."
+            },
+            {
+              "concept_title": "Wave Speed Equation v = λν & Medium/Temperature Dependence",
+              "preferred_tool": "draw_table",
+              "search_image_query": "speed of sound steel water air",
+              "search_video_query": "animated short video speed of sound different media",
+              "diagram_type": "table",
+              "what_to_make": "Reproduce Table 10.1 with ratios: Steel 5000 m s⁻¹ (~15× air), Water 1500 m s⁻¹ (~4.4× air, ratio 75:17), Air 331 m s⁻¹ (0°C) → 340 m s⁻¹ (15°C) → 344 m s⁻¹ (22°C)."
+            },
+            {
+              "concept_title": "Pitch, Loudness (dB), Timbre, Audible Range & Human Ear",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "human ear eardrum cochlea labeled diagram",
+              "search_video_query": "animated short video how human ear hears sound",
+              "diagram_type": "image",
+              "what_to_make": "Labeled human ear cutaway (Fig. 10.24: outer canal → eardrum → ossicles amplifier → cochlea electrical nerve signals) paired with tuning-fork pure sine tone vs complex voice note waveform (Fig. 10.25)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-18",
+          "title": "Session 3: Reflection of Sound, Echo, Reverberation, Ultrasound, Echolocation & SONAR",
+          "description": "Applying reflection laws to Echo (≥ 0.1 s, ≥ 17 m) and Reverberation (< 0.05 s, Gol Gumbaz, acoustic design), mapping infrasonic/ultrasonic applications, and solving SONAR, bat echolocation, parking-sensor, and dual-medium echo numericals.",
+          "subtopics": [
+            "10.7 Laws of Reflection of Sound, Echo (≥ 0.1 s → 17 m Minimum Distance) & Example 10.5",
+            "10.7.2 Reverberation (< 0.05 s), Auditorium Acoustic Control & Gol Gumbaz Whispering Gallery",
+            "10.8 Infrasonic (< 20 Hz) vs Ultrasonic (> 20 kHz) Applications (Medical & Industrial Chart)",
+            "10.8.1 Echolocation (Bats/Dolphins), SONAR (Example 10.6), Car Parking Sensors & Audio Surveillance"
+          ],
+          "key_concepts": [
+            "Reflection of Sound, Echo (17 m Rule) & Reverberation Control",
+            "Infrasonic vs Ultrasonic Frequency Spectrum & Real-World Applications",
+            "Echolocation, SONAR & Round-Trip Distance Numericals"
+          ],
+          "success_criteria": "Student derives the 17 m echo distance from 0.1 s persistence, distinguishes echo from reverberation, lists medical/industrial ultrasound uses, and solves round-trip SONAR/parking-sensor numericals cleanly.",
+          "common_misconceptions": [
+            "Forgetting to divide by 2 when calculating cliff/seabed distance from an echo return time (or forgetting to multiply distance by 2 when calculating echo return time!).",
+            "Calling a 0.05 s room reflection an 'echo' (at 0.05 s < 0.1 s, the ear hears REVERBERATION, not a separate echo — Exercise Q4!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Echo vs Reverberation",
+              "definition": "An echo is a distinct reflected sound heard separately when the reflection arrives at least 0.1 s after the original sound (minimum distance ~17 m in air); reverberation is the persistence of sound due to repeated reflections arriving within < 0.05 s.",
+              "si_units": "s / m"
+            },
+            {
+              "concept": "SONAR (Sound Navigation and Ranging)",
+              "definition": "An underwater echolocation technique using reflected ultrasonic waves to determine the distance (d = vt ÷ 2), direction, and speed of underwater objects such as submarines, shipwrecks, or the seabed.",
+              "si_units": "m"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 203,
+              "exact_heading": "Example 10.6 (Naval SONAR Distance to Underwater Object)",
+              "problem": "A naval SONAR signal sent into seawater (v = 1530 m s⁻¹) returns after 0.90 s. Find the distance to the underwater object.",
+              "given": "v = 1530 m s⁻¹, round-trip time t = 0.90 s → one-way time = 0.45 s.",
+              "formula": "d = (v × t) ÷ 2.",
+              "substitution": "d = (1530 m s⁻¹ × 0.90 s) ÷ 2 = 1530 × 0.45.",
+              "calculation": "1530 × 0.45 = 688.5 m.",
+              "finalAnswer": "688.5",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot naval SONAR round-trip acoustic depth ray down to y = −688.5 m and back (2d = 1530 × 0.90 = 1377 m; one-way d = 688.5 m).",
+                "mafs_graph_config": {
+                  "vectors": [
+                    { "from": [-0.5, 0], "to": [0, -6.885], "color": "#38bdf8", "label": "Ping down (0.45 s)" },
+                    { "from": [0, -6.885], "to": [0.5, 0], "color": "#22c55e", "label": "Echo up (0.45 s)" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "Ship SONAR" },
+                    { "x": 0, "y": -6.885, "label": "Target (Depth = 688.5 m)" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 205,
+              "exact_heading": "Exercise Q11 (Car Ultrasonic Parking Sensor Round-Trip Time)",
+              "problem": "A car's 40 kHz parking sensor warns at 1.2 m from an obstacle (v_air = 345 m s⁻¹). Find the round-trip travel time of the ultrasonic pulse.",
+              "given": "One-way distance d = 1.2 m → round-trip distance 2d = 2.4 m; v = 345 m s⁻¹ (frequency 40 kHz does NOT change speed in air!).",
+              "formula": "t = 2d ÷ v.",
+              "substitution": "t = (2 × 1.2 m) ÷ 345 m s⁻¹ = 2.4 ÷ 345.",
+              "calculation": "t = 0.006956 s ≈ 0.007 s (7 milliseconds).",
+              "finalAnswer": "0.007",
+              "unit": "s",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot ultrasonic parking pulse travel across d = 1.2 m (total round-trip path 2d = 2.4 m at 345 m s⁻¹ = 7 ms).",
+                "mafs_graph_config": {
+                  "vectors": [
+                    { "from": [0, 0.3], "to": [1.2, 0.3], "color": "#38bdf8", "label": "Outgoing d = 1.2 m" },
+                    { "from": [1.2, -0.3], "to": [0, -0.3], "color": "#22c55e", "label": "Reflected d = 1.2 m (total 7 ms)" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "Bumper Sensor" },
+                    { "x": 1.2, "y": 0, "label": "Wall (1.2 m)" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 206,
+              "exact_heading": "Exercise Q15 & Fig. 10.34 (Simultaneous Echoes in Air vs Water)",
+              "problem": "Identical sources at A (in air) and B (submerged in water) sit at the same horizontal distance d from a vertical cliff. If echo return time at A is 4.5 times that at B, find the ratio of sound speed in air to water.",
+              "given": "Same round-trip distance 2d; t_A = 4.5 × t_B.",
+              "formula": "v_air = 2d ÷ t_A and v_water = 2d ÷ t_B → v_air ÷ v_water = t_B ÷ t_A.",
+              "substitution": "v_air ÷ v_water = t_B ÷ (4.5 t_B) = 1 ÷ 4.5.",
+              "calculation": "1 ÷ 4.5 = 10 ÷ 45 = 2 ÷ 9 → Ratio v_air : v_water = 2 : 9.",
+              "finalAnswer": "2 : 9",
+              "unit": "dimensionless",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Compare normalized echo return time in Air (4.5×) vs Water (1.0×) across identical cliff distance giving inverse speed ratio v_air : v_water = 2 : 9.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Relative t_air (4.5)", "value": 4.5, "color": "#38bdf8" },
+                    { "label": "Relative t_water (1.0)", "value": 1.0, "color": "#22c55e" }
+                  ],
+                  "texts": [
+                    { "x": 1.5, "y": 5.0, "text": "Equal distance → v_air : v_water = 1 : 4.5 = 2 : 9" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Reflection of Sound, Echo (17 m Rule) & Reverberation Control",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 205,
+                  "type": "conceptual",
+                  "question": "In a room, reflected sound returns 0.05 s after emission — is it an echo or reverberation (Exercise Q4)? How do concert halls balance desirable vs excessive reverberation, and what makes Gol Gumbaz famous?"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Infrasonic vs Ultrasonic Frequency Spectrum & Real-World Applications",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 202,
+                  "type": "conceptual",
+                  "question": "Categorise earthquakes, elephants, human speech, ultrasonography, kidney stone lithotripsy, metal flaw testing, and bat calls into Infrasonic, Audible, or Ultrasonic bands."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Echolocation, SONAR & Round-Trip Distance Numericals",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 203,
+                  "type": "numerical",
+                  "question": "An ocean depth SONAR echo returns after 4 s (v = 1500 m s⁻¹); find ocean depth (Pause and Ponder Q13: 3000 m). Also find minimum reflector distance for a 0.2 s echo at 343 m s⁻¹ (Q12: 34.3 m)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Reflection of Sound, Echo (17 m Rule) & Reverberation Control",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "echo reflection minimum distance 17 metres",
+              "search_video_query": "animated short video echo vs reverberation acoustics",
+              "diagram_type": "shape",
+              "what_to_make": "Two-panel acoustics diagram: Left shows person shouting 17 m from cliff (round trip 34 m ÷ 340 m s⁻¹ = 0.1 s → distinct Echo); Right shows hall with multiple < 0.05 s bounces absorbed by curtains & porous panels (Reverberation control)."
+            },
+            {
+              "concept_title": "Infrasonic vs Ultrasonic Frequency Spectrum & Real-World Applications",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "infrasonic audible ultrasonic frequency spectrum applications",
+              "search_video_query": "animated short video ultrasound infrasound applications class 9",
+              "diagram_type": "flowchart",
+              "what_to_make": "Reproduce page 202 branching chart: Sound Waves → Infrasonic (< 20 Hz: earthquakes, volcanoes, storms, elephants) | Audible (20 Hz–20 kHz) | Ultrasonic (> 20 kHz: ultrasonography, kidney stones, welding/cleaning, metal cracks, bats/SONAR)."
+            },
+            {
+              "concept_title": "Echolocation, SONAR & Round-Trip Distance Numericals",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "bat echolocation ship sonar underwater diagram",
+              "search_video_query": "animated short video how sonar and echolocation work",
+              "diagram_type": "image",
+              "what_to_make": "Paired diagrams (Figs. 10.27–10.28): Bat emitting ultrasonic arcs to moth & receiving reflected echo; Naval ship sending ultrasonic beam down to submarine & receiving reflection with d = (v × t) ÷ 2 callout."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

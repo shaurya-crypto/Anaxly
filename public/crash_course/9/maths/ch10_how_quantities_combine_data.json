@@ -1,0 +1,708 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 10,
+      "chapter_title": "How Quantities Combine: Understanding Data",
+      "session_count": 3,
+      "ncert_pdf_filename": "iemh202.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-12",
+          "2027-01-13",
+          "2027-01-15"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Weighted Mean Formula",
+          "Average of Averages",
+          "Mixture Concentration Problems",
+          "Custom Weights & Ratings",
+          "Cluster vs Stacked Bar Charts",
+          "100% Stacked Bar Charts & Inference Traps"
+        ],
+        "summary_60s": [
+          "Weighted Mean formula: x̄ = (w₁x₁ + w₂x₂ + ... + wₙxₙ) ÷ (w₁ + w₂ + ... + wₙ), first recorded by Brahmagupta (628 CE) and used by Śrīdharācārya (750 CE) for gold Varṇa purity.",
+          "Simple average of group averages ((a + b) ÷ 2) works ONLY when all groups have equal size; otherwise the combined mean pulls closer to the larger group.",
+          "Multiplying all weights by a positive constant k does NOT change the weighted average, but adding a constant (+1) to every weight shifts it toward the unweighted simple average.",
+          "Stacked bar charts show both component breakdown and group totals clearly, whereas cluster-column charts make comparing individual category bars across groups easier (common zero baseline).",
+          "A 100% stacked bar chart compares relative proportions within each bar (alternative to pie charts), NEVER absolute counts across different bars unless group totals are known.",
+          "You can always construct a 100% stacked bar chart from a regular stacked bar chart, but NEVER vice versa without knowing the totals."
+        ],
+        "flashcards": [
+          {
+            "front": "When does the simple average of two group averages (a + b) ÷ 2 equal the true combined mean?",
+            "back": "Only when both groups have the exact same number of observations (n = m) or when a = b.",
+            "tag": "Core Concept"
+          },
+          {
+            "front": "Write the combined average formula for two groups of sizes n, m with averages a, b.",
+            "back": "Combined average = (an + bm) ÷ (n + m).",
+            "tag": "Formula"
+          },
+          {
+            "front": "If pure water (0% spice) is added to 10 L of 8% spiced pani, how do you model its weight and concentration?",
+            "back": "Weight w₂ = x litres, concentration x₂ = 0%. Equation: (10 × 8 + x × 0) ÷ (10 + x) = target %.",
+            "tag": "Mixture Trick"
+          },
+          {
+            "front": "What happens to a weighted average if every weight wᵢ is doubled?",
+            "back": "It stays completely unchanged because the factor 2 cancels out from numerator and denominator: (2∑wᵢxᵢ) ÷ (2∑wᵢ) = ∑wᵢxᵢ ÷ ∑wᵢ.",
+            "tag": "Algebra Insight"
+          },
+          {
+            "front": "Can you conclude from a 100% stacked bar chart that Fatima (50% summer) had more summer blooms than Naveen (40% summer)?",
+            "back": "NO! 100% stacked bars only show percentages of each garden's own total. If Naveen had 240 total blooms (96 summer) and Fatima had 180 (90 summer), Naveen actually had more.",
+            "tag": "Exam Trap"
+          },
+          {
+            "front": "Why is the National Time Use Survey age-group chart (24 hours per day) BOTH a stacked bar chart and a 100% stacked bar chart?",
+            "back": "Because every bar has the exact same absolute total (24 hours = 100% of a day), so bar lengths represent both actual hours and percentage shares simultaneously.",
+            "tag": "Chart Mastery"
+          },
+          {
+            "front": "In ancient Indian mathematics (Śrīdharācārya), what is 16 Varṇa equivalent to in modern gold purity?",
+            "back": "16 Varṇa = pure gold = 24 karat; a purity of k Varṇa means fraction k ÷ 16 is pure gold.",
+            "tag": "IKS Fact"
+          },
+          {
+            "front": "Why is comparing middle segments harder in a stacked bar chart than in a cluster-column chart?",
+            "back": "Because segments after the first do not start from a common 0 baseline, making direct length comparison harder.",
+            "tag": "Data Visualisation"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Section A (30 students) has average score 72 and Section B (25 students) has average 76. Find the combined average.",
+            "answer": "(30 × 72 + 25 × 76) ÷ (30 + 25) = (2160 + 1900) ÷ 55 = 4060 ÷ 55 = 73.82.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Formula (n₁x₁ + n₂x₂) ÷ (n₁ + n₂) (0.5m)",
+              "4060 ÷ 55 ≈ 73.82 (0.5m)"
+            ]
+          },
+          {
+            "question": "A stork averaged 44.5 km/day over 20 days and flew 55 km on day 21. Find its 21-day average.",
+            "answer": "(20 × 44.5 + 55) ÷ 21 = (890 + 55) ÷ 21 = 945 ÷ 21 = 45 km/day.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "20-day sum = 890 km; 21-day sum = 945 km (0.5m)",
+              "945 ÷ 21 = 45 km/day (0.5m)"
+            ]
+          },
+          {
+            "question": "How many litres of plain water must be added to 10 L of 8% spiced pani to reduce spice concentration to 6% (three-fourths of original)?",
+            "answer": "3.33 L (10 ÷ 3 litres).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Set up (10 × 0.08) ÷ (10 + x) = 0.06 (0.5m)",
+              "0.8 = 0.6 + 0.06x → x = 10 ÷ 3 ≈ 3.33 L (0.5m)"
+            ]
+          },
+          {
+            "question": "Can we draw a regular stacked bar chart given ONLY a 100% stacked bar chart? Why?",
+            "answer": "No, because a 100% stacked bar chart hides the absolute total size of each bar.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "States No (0.5m)",
+              "Explains missing absolute totals (0.5m)"
+            ]
+          },
+          {
+            "question": "In a langur facility of 60 langurs, male avg = 16.5 kg, female avg = 13.8 kg, overall avg = 14.925 kg. Without calculating, are there more males or females?",
+            "answer": "More females, because the overall mean (14.925 kg) is closer to the female average (13.8 kg) than the midpoint 15.15 kg.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Midpoint (16.5 + 13.8) ÷ 2 = 15.15 kg (0.5m)",
+              "14.925 < 15.15 → pulled toward females → more females (0.5m)"
+            ]
+          },
+          {
+            "question": "A 600 mL solution with 5% salt is mixed with 300 mL solution with 8% sugar. Find final salt and sugar concentrations.",
+            "answer": "Salt: (30 ÷ 900) × 100 = 3.33%; Sugar: (24 ÷ 900) × 100 = 2.67%.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Total volume = 900 mL; salt = 30 mL, sugar = 24 mL (0.5m)",
+              "Salt = 3.33%, Sugar = 2.67% (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-12",
+          "title": "Session 1: Average of Averages & Weighted Mean in Mixtures",
+          "description": "Deriving the combined average formula for unequal group sizes, applying weighted mean to liquid and alloy mixtures, and exploring Brahmagupta's and Śrīdharācārya's historical applications.",
+          "subtopics": [
+            "10.1.1 Average of Averages (Unequal vs Equal Collection Sizes)",
+            "10.1.2 Mixtures and Concentration Formula",
+            "General Weighted Arithmetic Mean Formula",
+            "Indian Knowledge System: Brahmagupta's Pit Depth & Śrīdharācārya's Varṇa Gold Purity"
+          ],
+          "key_concepts": [
+            "Combined Mean of Unequal vs Equal Group Sizes",
+            "Weighted Mean Formula for Mixtures and Alloys",
+            "Solving for Unknown Weight in a Target Mixture",
+            "Historical Weighted Mean (Brahmagupta & Śrīdharācārya)"
+          ],
+          "success_criteria": "Student computes combined averages without falling into the unweighted average trap, calculates mixture concentrations, and solves algebraically for unknown component weights.",
+          "common_misconceptions": [
+            "Taking the simple mean (a + b) ÷ 2 of two group averages even when group sizes differ.",
+            "Adding percentages directly (e.g., 10% + 20% = 30%) instead of computing total solute divided by total mixture volume.",
+            "Thinking 'weighted' only refers to physical mass in kg rather than any size, count, length, or importance factor."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Weighted Mean (Weighted Average)",
+              "definition": "The average of values x₁, x₂, ..., xₙ assigned respective weights w₁, w₂, ..., wₙ, computed as x̄ = (w₁x₁ + w₂x₂ + ... + wₙxₙ) ÷ (w₁ + w₂ + ... + wₙ).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Example 1 (Badminton Academy Heights)",
+              "problem": "In a badminton academy of 11 trainees, 8 seniors have an average height of 165.5 cm and 3 juniors have an average height of 149.33 cm. Find the average height of the whole group.",
+              "given": "n = 8 seniors, a = 165.5 cm; m = 3 juniors, b = 149.33 cm (exact sum = 448 cm).",
+              "formula": "Combined average = (an + bm) ÷ (n + m)",
+              "substitution": "Combined average = (165.5 × 8 + 149.33 × 3) ÷ (8 + 3)",
+              "calculation": "165.5 × 8 = 1324 cm; 149.33 × 3 ≈ 448 cm. Total sum = 1324 + 448 = 1772 cm. Combined average = 1772 ÷ 11 = 161.09 cm.",
+              "finalAnswer": "161.09",
+              "unit": "cm",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Compare senior (8 @ 165.5 cm) and junior (3 @ 149.33 cm) means with weighted combined average 161.09 cm.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Juniors (n=3)", "value": 149.33, "color": "#38bdf8" },
+                    { "label": "Combined Mean", "value": 161.09, "color": "#22c55e" },
+                    { "label": "Seniors (n=8)", "value": 165.5, "color": "#f59e0b" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Example 4 (Lemonade Jaggery Mixture)",
+              "problem": "A bowl of 500 mL lemonade has 10% jaggery and a glass of 200 mL lemonade has 20% jaggery. Find the concentration of jaggery when mixed.",
+              "given": "w₁ = 500 mL, x₁ = 10% = 0.1; w₂ = 200 mL, x₂ = 20% = 0.2.",
+              "formula": "Concentration = (w₁x₁ + w₂x₂) ÷ (w₁ + w₂)",
+              "substitution": "Concentration = (500 × 0.1 + 200 × 0.2) ÷ (500 + 200)",
+              "calculation": "Numerator = 50 + 40 = 90 mL jaggery. Denominator = 700 mL total lemonade. Ratio = 90 ÷ 700 = 9 ÷ 70 ≈ 0.1286 ≈ 0.13 (12.86% ≈ 13%).",
+              "finalAnswer": "13% (approx. 0.13)",
+              "unit": "%",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Compare 500 mL @ 10% and 200 mL @ 20% jaggery concentrations balancing to 12.86% ≈ 13% when mixed.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Bowl 500 mL (10%)", "value": 10, "color": "#38bdf8" },
+                    { "label": "Mixture 700 mL (~13%)", "value": 12.86, "color": "#22c55e" },
+                    { "label": "Glass 200 mL (20%)", "value": 20, "color": "#f59e0b" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Example 5 (Brass Alloy Batches)",
+              "problem": "Batch A of brass weighs 200 kg (70% copper), Batch B weighs 120 kg (50% copper), and Batch C is 45% copper. Combined, the alloy is 55% copper. Find the weight of Batch C.",
+              "given": "w₁ = 200 kg, x₁ = 0.70; w₂ = 120 kg, x₂ = 0.50; w₃ = y kg, x₃ = 0.45; Combined x̄ = 0.55.",
+              "formula": "x̄ = (w₁x₁ + w₂x₂ + w₃x₃) ÷ (w₁ + w₂ + w₃)",
+              "substitution": "0.55 = (200 × 0.70 + 120 × 0.50 + y × 0.45) ÷ (200 + 120 + y)",
+              "calculation": "Numerator = 140 + 60 + 0.45y = 200 + 0.45y. Denominator = 320 + y. Cross-multiply: 0.55(320 + y) = 200 + 0.45y → 176 + 0.55y = 200 + 0.45y → 0.10y = 24 → y = 24 ÷ 0.10 = 240.",
+              "finalAnswer": "240",
+              "unit": "kg",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot weighted mass contributions summing to the combined 240 kg alloy batch.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Combined Alloy (kg)", "value": 240, "color": "#38bdf8" }
+                  ],
+                  "texts": [
+                    { "x": 1, "y": 260, "text": "Weighted alloy mixture = 240 kg" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Combined Mean of Unequal vs Equal Group Sizes",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "numerical",
+                  "question": "The average rainfall per day in May, June, and July are 3.5 mm, 10 mm, and 8.7 mm respectively. Write an expression for their combined average (accounting for 31, 30, and 31 days). (Exercise Set 10.1, Q4)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Weighted Mean Formula for Mixtures and Alloys",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "numerical",
+                  "question": "Calculate the spice mix concentration when (i) 100 mL at 5%, 200 mL at 10%, and 300 mL at 15% are mixed; (ii) 300 mL at 5%, 200 mL at 10%, and 100 mL at 15% are mixed. (Exercise Set 10.1, Q5)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Solving for Unknown Weight in a Target Mixture",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 16,
+                  "type": "numerical",
+                  "question": "At a panipuri stall, spice concentration in 10 L of pani is 8%. How much regular water should be added to reduce spice level to 3 ÷ 4 of the original? (Exercise Set 10.3, Q4)"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Historical Weighted Mean (Brahmagupta & Śrīdharācārya)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "numerical",
+                  "question": "A goldsmith melts 9 units at 12 varṇa, 5 units at 10 varṇa, and 17 units at 11 varṇa. Find the purity in varṇa of the combined gold. (Exercise Set 10.1, Q3)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Combined Mean of Unequal vs Equal Group Sizes",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "weighted average balance seesaw fulcrum diagram",
+              "search_video_query": "weighted average intuition balance point class 9",
+              "diagram_type": "balance_line_diagram",
+              "what_to_make": "Number line from 145 to 170 cm showing a seesaw beam with 3 blocks at 149.33 cm (Juniors) and 8 blocks at 165.5 cm (Seniors); mark simple midpoint 157.42 cm (unbalanced) vs true weighted balance fulcrum at 161.09 cm."
+            },
+            {
+              "concept_title": "Weighted Mean Formula for Mixtures and Alloys",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "mixing two liquid solutions concentration diagram",
+              "search_video_query": "mixture weighted average percentage problems class 9",
+              "diagram_type": "container_diagram",
+              "what_to_make": "Draw 500 mL beaker (10% jaggery = 50 mL shaded) + 200 mL glass (20% jaggery = 40 mL shaded) pouring into 700 mL jar (90 mL shaded → 12.86% ≈ 13%)."
+            },
+            {
+              "concept_title": "Solving for Unknown Weight in a Target Mixture",
+              "preferred_tool": "draw_table",
+              "search_image_query": "alloy mixture copper weight table calculation",
+              "search_video_query": "solving unknown weight alloy mixture weighted mean",
+              "diagram_type": "calculation_table",
+              "what_to_make": "Structured table with columns Batch (A, B, C, Combined), Weight (200, 120, y, 320 + y), Copper % (70%, 50%, 45%, 55%), Copper Mass (140, 60, 0.45y, 0.55(320 + y)) leading to y = 240 kg."
+            },
+            {
+              "concept_title": "Historical Weighted Mean (Brahmagupta & Śrīdharācārya)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "irregular pit depth sections weighted mean",
+              "search_video_query": "brahmagupta weighted mean pit depth history",
+              "diagram_type": "cross_section_diagram",
+              "what_to_make": "Stepped cross-section of Pṛthūdakasvāmī's 30-hasta pit showing 5 contiguous rectangular blocks of lengths 4, 5, 6, 7, 8 hastas and depths 9, 7, 7, 3, 2 hastas with dashed horizontal mean-depth line."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-13",
+          "title": "Session 2: Custom Weights, Cluster-Column & Stacked Bar Charts",
+          "description": "Applying custom importance weights to exams and rating systems, and comparing cluster-column charts versus stacked bar charts to read component breakdowns and totals.",
+          "subtopics": [
+            "10.1.3 Custom Weights (Assessments, Hotel & Product Ratings)",
+            "10.2.1 Cluster-Column Charts (Grouping by Category vs Group)",
+            "Stacked Bar and Stacked Column Charts",
+            "Comparing Totals vs Comparing Individual Components"
+          ],
+          "key_concepts": [
+            "Custom Weight Ratios in Assessments & Ratings",
+            "Choosing Cluster-Column Orientation (Category vs Entity)",
+            "Constructing & Reading Stacked Bar Charts",
+            "Strengths & Limitations of Stacked vs Clustered Charts"
+          ],
+          "success_criteria": "Student computes weighted scores from marks out of different totals, selects the right cluster-column grouping for a given question, and reads/draws stacked bar charts accurately.",
+          "common_misconceptions": [
+            "Applying custom weights directly to raw marks out of different maximums (like 35/50 and 44/60) without first converting each to a percentage or fraction.",
+            "Reading the top coordinate of a middle stacked segment as its own value instead of subtracting its starting baseline coordinate."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Stacked Bar Chart",
+              "definition": "A bar chart where component bars within each category or group are placed end-to-end in order so that the full bar length displays the overall total alongside its component parts.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Example 6 (Rehmat's Annual Maths Score)",
+              "problem": "Rehmat scored 60% in internal tests, 64% in the project, and 73% in the final exam. The annual percentage combines these in the ratio 3 : 2 : 5. Find Rehmat's annual score.",
+              "given": "x₁ = 60%, w₁ = 3; x₂ = 64%, w₂ = 2; x₃ = 73%, w₃ = 5.",
+              "formula": "Weighted Score = (w₁x₁ + w₂x₂ + w₃x₃) ÷ (w₁ + w₂ + w₃)",
+              "substitution": "Annual Score = (60 × 3 + 64 × 2 + 73 × 5) ÷ (3 + 2 + 5)",
+              "calculation": "Numerator = 180 + 128 + 365 = 673. Denominator = 10. Annual Score = 673 ÷ 10 = 67.3% (compare unweighted mean = 65.6%).",
+              "finalAnswer": "67.3",
+              "unit": "%",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Visualize overall weighted score 67.3% between component percentages.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Overall Weighted %", "value": 67.3, "color": "#22c55e" }
+                  ],
+                  "texts": [
+                    { "x": 1, "y": 75, "text": "Combined Score = 67.3%" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Hotel Rating System (Custom Weights)",
+              "problem": "A customer rates Mean Hotel: Food = 5★, Service = 3★, Ambience = 4★. If weights for Food : Service : Ambience are 4 : 3 : 2, find the overall rating.",
+              "given": "x₁ = 5 (w₁ = 4), x₂ = 3 (w₂ = 3), x₃ = 4 (w₃ = 2).",
+              "formula": "Overall Rating = (w₁x₁ + w₂x₂ + w₃x₃) ÷ (w₁ + w₂ + w₃)",
+              "substitution": "Rating = (5 × 4 + 3 × 3 + 4 × 2) ÷ (4 + 3 + 2)",
+              "calculation": "Numerator = 20 + 9 + 8 = 37. Denominator = 9. Rating = 37 ÷ 9 = 4.111... ≈ 4.11.",
+              "finalAnswer": "4.11",
+              "unit": "stars",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot weighted average rating 4.11 stars against the 5-star scale.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Weighted Mean", "value": 4.11, "color": "#f59e0b" },
+                    { "label": "Max Scale", "value": 5, "color": "#94a3b8" }
+                  ],
+                  "texts": [
+                    { "x": 1.5, "y": 5.5, "text": "Weighted Mean = Σ(r × f) ÷ Σf = 4.11" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 20,
+              "exact_heading": "Table 10.2 & Fig. 10.2 (Three Families Expenditure Stacked Bar)",
+              "problem": "From Table 10.2 (Family A: 1940, 1700, 1280, 1200, 1770, 535; Family B: 1750, 1546, 1500, 1280, 1210, 0; Family C: 950, 1700, 1540, 1400, 1300, 150), find each family's total expenditure and Family C's housing percentage.",
+              "given": "Category-wise weekly expenditure (in ₹) across Housing, Food, Education, Transport, Healthcare, Recreation.",
+              "formula": "Total = Sum of all 6 category bars; Housing % = (Housing ÷ Total) × 100.",
+              "substitution": "Total A = 1940 + 1700 + 1280 + 1200 + 1770 + 535; Total B = 1750 + 1546 + 1500 + 1280 + 1210 + 0; Total C = 950 + 1700 + 1540 + 1400 + 1300 + 150.",
+              "calculation": "Total A = ₹8425; Total B = ₹7286; Total C = ₹7040 (least overall). Family C Housing % = (950 ÷ 7040) × 100 = 13.49% ≈ 13.5%.",
+              "finalAnswer": "Totals: A = ₹8425, B = ₹7286, C = ₹7040 (least); Family C housing ≈ 13.5%",
+              "unit": "₹ / %",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Compare monthly totals for Family A (₹8425), Family B (₹7286), and Family C (₹7040).",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Family A (₹8425)", "value": 8425, "color": "#ef4444" },
+                    { "label": "Family B (₹7286)", "value": 7286, "color": "#38bdf8" },
+                    { "label": "Family C (₹7040)", "value": 7040, "color": "#22c55e" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Custom Weight Ratios in Assessments & Ratings",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 14,
+                  "type": "mcq",
+                  "question": "Savitri scored 35/50 in internals, 44/60 in project, and 80/100 in final exam, combined in ratio 3 : 4 : 5. Identify which weighted expressions yield her annual percentage score. (Exercise Set 10.2, Q1)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Choosing Cluster-Column Orientation (Category vs Entity)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 19,
+                  "type": "data_interpretation",
+                  "question": "Using Choice 1 (grouped by category) and Choice 2 (grouped by family) of Fig. 10.1, decide which chart is easier to find (a) which family spent least on housing, and (b) whether Family A spent more on food or healthcare."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Constructing & Reading Stacked Bar Charts",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "data_interpretation",
+                  "question": "From the IUCN Red List stacked column chart (2007–2019), state what 14,234 above 2019 represents, estimate reptiles in 2016, and identify classes with small increases. (Exercise Set 10.4, Q1)"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Strengths & Limitations of Stacked vs Clustered Charts",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "construction",
+                  "question": "Using the bowler's international wickets table (Home: Test 100, ODI 62, T20 32; Overseas: Test 49, ODI 172, T20 71), draw stacked bar charts comparing (i) Home vs Overseas totals and (ii) totals per format. (Exercise Set 10.4, Q2)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Custom Weight Ratios in Assessments & Ratings",
+              "preferred_tool": "draw_table",
+              "search_image_query": "weighted marks ratio calculation table school",
+              "search_video_query": "weighted average custom weights exam marks class 9",
+              "diagram_type": "weighted_table",
+              "what_to_make": "Table for Rehmat's marks showing Component (Internals, Project, Final), Score % (60, 64, 73), Weight (3, 2, 5), Weighted Contribution (180, 128, 365), Total Weight = 10, Final Weighted % = 67.3%."
+            },
+            {
+              "concept_title": "Choosing Cluster-Column Orientation (Category vs Entity)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "clustered column bar chart comparison categories",
+              "search_video_query": "clustered column chart data interpretation class 9",
+              "diagram_type": "clustered_bar_chart",
+              "what_to_make": "Side-by-side clustered column charts from Table 10.2: Left clusters by Expense Category (Housing, Food, Education, Transport, Healthcare, Recreation) with 3 family bars each; Right clusters by Family (A, B, C) with 6 category bars each."
+            },
+            {
+              "concept_title": "Constructing & Reading Stacked Bar Charts",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "horizontal stacked bar chart family expenditure",
+              "search_video_query": "how to read stacked bar chart class 9",
+              "diagram_type": "stacked_bar_chart",
+              "what_to_make": "Horizontal stacked bar chart for Family A (total ₹8425), Family B (total ₹7286), Family C (total ₹7040) on 0–8500 axis with colour-coded segments for Housing, Food, Education, Transport, Healthcare, Recreation."
+            },
+            {
+              "concept_title": "Strengths & Limitations of Stacked vs Clustered Charts",
+              "preferred_tool": "draw_table",
+              "search_image_query": "stacked bar versus clustered bar chart",
+              "search_video_query": "when to use stacked bar vs clustered bar",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Two-column comparison matrix contrasting Cluster-Column Charts (easy single-category comparison, common zero baseline, hard to see totals) vs Stacked Bar Charts (instant total comparison, part-to-whole sense, middle bars lack common zero baseline)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-15",
+          "title": "Session 3: 100% Stacked Bar Charts, Inference Traps & High-Yield Applications",
+          "description": "Converting stacked bars into 100% stacked bar charts as linear alternatives to pie charts, avoiding percentage-vs-absolute inference traps, and solving high-yield end-of-chapter problems.",
+          "subtopics": [
+            "10.2.2 100% Stacked Bar Charts vs Pie Charts",
+            "Percentage vs Absolute Inference Traps (Fatima vs Naveen Gardens & Play Ratings)",
+            "Subgroup Disaggregation (National Time Use Survey 2024)",
+            "High-Yield End-of-Chapter Applications (Dilution, Langurs, Shares, Weight Scaling)"
+          ],
+          "key_concepts": [
+            "Constructing 100% Stacked Bar Charts from Absolute Data",
+            "Valid vs Invalid Inferences on 100% Stacked Bars",
+            "Hidden Subgroups in Averages (National Time Use Survey)",
+            "Algebraic Properties of Weighted Means & Exam Numericals"
+          ],
+          "success_criteria": "Student converts raw stacked bars to 100% stacked bars, spots invalid cross-bar absolute comparisons immediately, explains why overall averages can mask subgroup differences, and proves weight-scaling properties algebraically.",
+          "common_misconceptions": [
+            "Inferring that a higher percentage slice in Bar A means a larger absolute count than a smaller percentage slice in Bar B.",
+            "Believing that if all three animal populations on a farm decrease, all three percentage shares can simultaneously decrease (impossible — percentages must always sum to 100%).",
+            "Assuming adding +1 to every weight leaves the weighted average unchanged (only multiplying all weights by a constant leaves it unchanged)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "100% Stacked Bar Chart",
+              "definition": "A stacked bar chart in which every group's bar is scaled to the same fixed total length (100%), with each component's length proportional to its percentage share of that group's total.",
+              "si_units": "%"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 23,
+              "exact_heading": "Example 7 (Powering Up! Electricity Consumption 2005 vs 2025)",
+              "problem": "Convert the household electricity data (2005: Lighting 360, Cooling 300, Kitchen 120, Other 220 kWh; 2025: Lighting 220, Cooling 800, Kitchen 460, Other 520 kWh) into percentage shares for a 100% stacked bar chart.",
+              "given": "2005 values: 360, 300, 120, 220 kWh. 2025 values: 220, 800, 460, 520 kWh.",
+              "formula": "Category Share (%) = (Category Value ÷ Yearly Total) × 100",
+              "substitution": "2005 Total = 360 + 300 + 120 + 220 = 1000 kWh. 2025 Total = 220 + 800 + 460 + 520 = 2000 kWh.",
+              "calculation": "2005 shares: Lighting = (360 ÷ 1000) × 100 = 36%, Cooling = 30%, Kitchen = 12%, Other = 22%. 2025 shares: Lighting = (220 ÷ 2000) × 100 = 11%, Cooling = (800 ÷ 2000) × 100 = 40%, Kitchen = (460 ÷ 2000) × 100 = 23%, Other = (520 ÷ 2000) × 100 = 26%.",
+              "finalAnswer": "2005: 36%, 30%, 12%, 22%; 2025: 11%, 40%, 23%, 26%",
+              "unit": "%",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot paired percentage bars comparing 2005 vs 2025 distribution shares across all four categories.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Cat 1 '05", "value": 36, "color": "#38bdf8" },
+                    { "label": "Cat 1 '25", "value": 11, "color": "#f59e0b" },
+                    { "label": "Cat 2 '05", "value": 30, "color": "#38bdf8" },
+                    { "label": "Cat 2 '25", "value": 40, "color": "#f59e0b" },
+                    { "label": "Cat 3 '05", "value": 12, "color": "#38bdf8" },
+                    { "label": "Cat 3 '25", "value": 23, "color": "#f59e0b" },
+                    { "label": "Cat 4 '05", "value": 22, "color": "#38bdf8" },
+                    { "label": "Cat 4 '25", "value": 26, "color": "#f59e0b" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise Set 10.3 — Q7 (Langur Facility Weights)",
+              "problem": "A facility has 60 langurs with overall average weight 14.925 kg. Male average is 16.5 kg and female average is 13.8 kg. Find the number of male langurs, and find the new male average if 2 males weighing 16.9 kg and 16.1 kg are released.",
+              "given": "Total langurs = 60, x̄ = 14.925 kg; Males: count x, avg 16.5 kg; Females: count (60 − x), avg 13.8 kg.",
+              "formula": "(16.5x + 13.8(60 − x)) ÷ 60 = 14.925",
+              "substitution": "16.5x + 828 − 13.8x = 14.925 × 60",
+              "calculation": "2.7x + 828 = 895.5 → 2.7x = 67.5 → x = 67.5 ÷ 2.7 = 25 male langurs (35 females). Original sum of male weights = 25 × 16.5 = 412.5 kg. Removing 16.9 + 16.1 = 33.0 kg leaves 412.5 − 33.0 = 379.5 kg across 23 males. New male average = 379.5 ÷ 23 = 16.5 kg (unchanged, since avg of removed pair was 33 ÷ 2 = 16.5 kg!).",
+              "finalAnswer": "25 male langurs; new male average = 16.5",
+              "unit": "kg",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Visualize male langur count (25) and updated male average mass (16.5 kg).",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Male Count", "value": 25, "color": "#38bdf8" },
+                    { "label": "New Male Mean (kg)", "value": 16.5, "color": "#22c55e" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 31,
+              "exact_heading": "End-of-Chapter Exercise — Q3 (Share Price Averaging)",
+              "problem": "Vaishnavi holds 5 shares at an average price of ₹150. She buys x additional shares at ₹30 each so her new average price becomes ₹70. Find x.",
+              "given": "w₁ = 5 shares, x₁ = ₹150; w₂ = x shares, x₂ = ₹30; New average x̄ = ₹70.",
+              "formula": "x̄ = (w₁x₁ + w₂x₂) ÷ (w₁ + w₂)",
+              "substitution": "70 = (5 × 150 + 30x) ÷ (5 + x)",
+              "calculation": "70(5 + x) = 750 + 30x → 350 + 70x = 750 + 30x → 40x = 400 → x = 10 shares.",
+              "finalAnswer": "10",
+              "unit": "shares",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot weighted mean solution reaching 10 shares.",
+                "mafs_graph_config": {
+                  "points": [
+                    { "x": 10, "y": 0, "label": "Required = 10 shares" }
+                  ],
+                  "bars": [
+                    { "label": "Solved Shares", "value": 10, "color": "#22c55e" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Constructing 100% Stacked Bar Charts from Absolute Data",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 29,
+                  "type": "construction",
+                  "question": "Using Table 10.3 (Smartwatch hours for Pavani, Raghu, Zakir, Sahana, Julie), guess Sahana's daily hours, guess Julie's occupation, and complete the 100% stacked bar chart. (Exercise Set 10.5, Q1)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Valid vs Invalid Inferences on 100% Stacked Bars",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 33,
+                  "type": "data_interpretation",
+                  "question": "Decision Dilemma: Compare Play A, Play B, and Play C using first the 100% rating-share chart and then the absolute stacked bar chart. Explain why your choice of play might change. (End-of-Chapter Q9)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Hidden Subgroups in Averages (National Time Use Survey)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 27,
+                  "type": "reasoning",
+                  "question": "Compare Fig. 10.5 (Average Indian's day) with Fig. 10.6 (Age-wise grouping: Children 6–14, Youth 15–24, Adults 25–59, Elderly 60+). Explain why the overall 5% learning time hides huge differences across age groups."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Algebraic Properties of Weighted Means & Exam Numericals",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 31,
+                  "type": "proof",
+                  "question": "How does the weighted average change if (a) all weights are doubled (Q6), or (b) all weights are increased by a constant 1 (Q15 Challenge)? Justify algebraically. (End-of-Chapter Q6 & Q15)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Constructing 100% Stacked Bar Charts from Absolute Data",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "100 percent stacked bar chart electricity",
+              "search_video_query": "100 percent stacked bar chart vs pie chart",
+              "diagram_type": "stacked_100_bar_chart",
+              "what_to_make": "Paired charts for Example 7: Top regular stacked bar (2005 = 1000 kWh, 2025 = 2000 kWh) and bottom 100% stacked bar (2005: 36%, 30%, 12%, 22%; 2025: 11%, 40%, 23%, 26%) highlighting how total doubled while lighting share fell."
+            },
+            {
+              "concept_title": "Valid vs Invalid Inferences on 100% Stacked Bars",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "100 percent stacked bar misleading comparison",
+              "search_video_query": "interpreting 100 percent stacked bar charts class 9",
+              "diagram_type": "case_comparison_bars",
+              "what_to_make": "Show Fatima (50%, 30%, 20%) vs Naveen (40%, 25%, 35%) 100% bar at top, branching into Case 1 (Fatima total 210 → 105 summer > Naveen total 120 → 48 summer) and Case 2 (Fatima total 180 → 90 summer < Naveen total 240 → 96 summer)."
+            },
+            {
+              "concept_title": "Hidden Subgroups in Averages (National Time Use Survey)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "time use survey stacked column chart",
+              "search_video_query": "why averages hide subgroup differences statistics",
+              "diagram_type": "dual_axis_stacked_column",
+              "what_to_make": "Vertical stacked column chart with left axis 0%–100% and right axis 0h–24h for Children (38% sleep, 22% learning), Youth (34% sleep, 11% learning), Adults (32% sleep, 14% paid, 15% unpaid), Elderly (37% sleep, 33% leisure)."
+            },
+            {
+              "concept_title": "Algebraic Properties of Weighted Means & Exam Numericals",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "weighted average dilution curve graph math",
+              "search_video_query": "weighted average algebra scaling weights class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot average share price y = (750 + 30x) ÷ (5 + x) for x ≥ 0 showing starting point (0, 150), target point (10, 70), and horizontal asymptote y = 30."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 12,
+      "chapter_title": "Limits and Derivatives",
+      "session_count": 4,
+      "ncert_pdf_filename": "kemh112.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-14",
+          "2027-01-15",
+          "2027-01-16",
+          "2027-01-17"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Intuitive Limits, Left-Hand Limit (LHL) vs Right-Hand Limit (RHL) & Piecewise Existence",
+          "0/0 Indeterminate Forms: Factorisation, Rationalisation & Standard Limit lim (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹",
+          "Sandwich Theorem & Standard Trig Limits: lim (sin x)/x = 1, lim (tan x)/x = 1, lim (1 − cos x)/x = 0",
+          "Standard Exponential/Log Limits (lim (eˣ − 1)/x = 1, lim (log(1 + x))/x = 1) per Syllabus",
+          "First Principle of Derivatives f′(x) = limₕ→₀ [f(x + h) − f(x)]/h (Algebraic & Trigonometric)",
+          "Differentiation Rules (Power, Sum/Diff, Product, Quotient) & All 6 Standard Trig Derivatives"
+        ],
+        "summary_60s": [
+          "Existence of Limit: limₓ→ₐ f(x) exists iff BOTH Left-Hand Limit (limₓ→ₐ⁻ f(x)) and Right-Hand Limit (limₓ→ₐ⁺ f(x)) exist and are EQUAL! The value f(a) itself does NOT affect the limit (Fig. 12.7).",
+          "Algebraic 0/0 Limits: ALWAYS plug x = a first! If 0/0, resolve by (1) factoring out (x − a), (2) rationalising surds, or (3) applying Theorem 2: limₓ→ₐ (xⁿ − aⁿ)/(x − a) = n aⁿ⁻¹ (valid for ANY rational n and a > 0).",
+          "Trigonometric Limits (angles in RADIANS!): limₓ→₀ (sin x)/x = 1 (proved via Sandwich Theorem cos x < (sin x)/x < 1, Fig. 12.10), limₓ→₀ (tan x)/x = 1, limₓ→₀ (1 − cos x)/x = 0, and limₓ→₀ (1 − cos x)/x² = 1/2 (using 1 − cos x = 2 sin²(x/2))!",
+          "Exponential & Logarithmic Limits (CBSE Syllabus): limₓ→₀ (eˣ − 1)/x = 1, limₓ→₀ (aˣ − 1)/x = logₑ a, and limₓ→₀ [logₑ(1 + x)]/x = 1.",
+          "First Principle of Derivative: f′(x) = limₕ→₀ [f(x + h) − f(x)]/h = slope of tangent to y = f(x) at x (Fig. 12.11) = instantaneous rate of change (velocity for s(t)).",
+          "Differentiation Toolkit: d/dx(c) = 0; d/dx(xⁿ) = nxⁿ⁻¹; Product Rule (uv)′ = u′v + uv′; Quotient Rule (u/v)′ = (u′v − uv′)/v². Six Trig Derivatives: (sin x)′ = cos x, (cos x)′ = −sin x, (tan x)′ = sec²x, (cot x)′ = −cosec²x, (sec x)′ = sec x tan x, (cosec x)′ = −cosec x cot x (ALL 'co-' functions get a MINUS sign!)."
+        ],
+        "flashcards": [
+          {
+            "front": "Why does limₓ→₀ |x|/x NOT exist (Ex. 12.1 Q25)?",
+            "back": "For x < 0, |x| = −x ⇒ LHL = limₓ→₀⁻ (−x)/x = −1. For x > 0, |x| = +x ⇒ RHL = limₓ→₀⁺ (+x)/x = +1. Since LHL (−1) ≠ RHL (+1), the limit does NOT exist!",
+            "tag": "Classic LHL≠RHL"
+          },
+          {
+            "front": "Evaluate limₓ→π/₂ [tan 2x ÷ (x − π/2)] without L'Hôpital's rule (Ex. 12.1 Q22).",
+            "back": "Substitute y = x − π/2 (so x = π/2 + y and y → 0)! Then tan 2x = tan(π + 2y) = tan 2y ⇒ lim_y→₀ (tan 2y)/y = 2 × lim_y→₀ (tan 2y)/(2y) = 2(1) = 2!",
+            "tag": "#1 Shift-to-Zero Trick"
+          },
+          {
+            "front": "Evaluate limₓ→₀ (cos 2x − 1)/(cos x − 1) (Ex. 12.1 Q17).",
+            "back": "Use 1 − cos 2θ = 2 sin²θ: (cos 2x − 1)/(cos x − 1) = (1 − cos 2x)/(1 − cos x) = [2 sin²x] ÷ [2 sin²(x/2)] = [(sin x)/x]² ÷ [(sin(x/2))/(x/2)]² × 4 → 1²/1² × 4 = 4!",
+            "tag": "Half-Angle Limit Staple"
+          },
+          {
+            "front": "If limₓ→₁ [f(x) − 2]/(x² − 1) = π, find limₓ→₁ f(x) (Ex. 12.1 Q31).",
+            "back": "Write f(x) − 2 = [(f(x) − 2)/(x² − 1)] × (x² − 1). Taking limₓ→₁: limₓ→₁ f(x) − 2 = π × (1² − 1) = 0 ⇒ limₓ→₁ f(x) = 2!",
+            "tag": "Tricky 2-Marker"
+          },
+          {
+            "front": "How do you remember which trigonometric derivatives have a MINUS sign?",
+            "back": "Every 'CO-' trig function has a MINUS sign in its derivative: (cos x)′ = −sin x, (cot x)′ = −cosec²x, (cosec x)′ = −cosec x cot x! The other three (sin, tan, sec) are POSITIVE!",
+            "tag": "Zero-Error Sign Rule"
+          },
+          {
+            "front": "What is the #1 mistake in the Quotient Rule (u/v)′?",
+            "back": "Reversing the numerator subtraction order! It is ALWAYS (u′v − uv′)/v² — derivative of NUMERATOR first, MINUS numerator times derivative of denominator! (Mnemonic: 'Lo d-Hi minus Hi d-Lo over Lo²').",
+            "tag": "Quotient Rule Trap"
+          },
+          {
+            "front": "How do you differentiate (ax + b)ⁿ or sin(x + 1) in Class 11 NCERT WITHOUT using the formative-only Chain Rule (Misc. Ex. Q1, Q12, Q14)?",
+            "back": "For sin(x + a): expand sin x cos a + cos x sin a, then differentiate! For sin(x + 1) from first principle: use sin C − sin D = 2 cos[(2x+2+h)/2] sin(h/2) → cos(x + 1)! For (ax + b)ⁿ: binomial expansion or induction + product rule!",
+            "tag": "Class 11 Strict Scope"
+          },
+          {
+            "front": "For f(x) = x¹⁰⁰/100 + x⁹⁹/99 + ... + x²/2 + x + 1, prove f′(1) = 100 f′(0) (Ex. 12.2 Q5).",
+            "back": "Differentiate term-by-term: f′(x) = x⁹⁹ + x⁹⁸ + ... + x + 1 (100 terms!). Thus f′(0) = 1 and f′(1) = 1 + 1 + ... + 1 (100 times) = 100 = 100 f′(0)!",
+            "tag": "Guaranteed 3-Marker"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Evaluate lim_z→₁ (z¹/³ − 1)/(z¹/⁶ − 1) (Ex. 12.1 Q10).",
+            "answer": "Divide Num & Den by (z − 1) and apply Theorem 2: [(1/3)(1)⁻²/³] ÷ [(1/6)(1)⁻⁵/⁶] = (1/3) ÷ (1/6) = 2.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Apply Theorem 2 to Num & Den",
+              "(1/3)/(1/6) = 2"
+            ]
+          },
+          {
+            "question": "Evaluate limₓ→₀ [(x + 1)⁵ − 1]/x (Ex. 12.1 Q6).",
+            "answer": "Put y = x + 1 (y → 1): lim_y→₁ (y⁵ − 1⁵)/(y − 1) = 5(1)⁴ = 5.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Substitute y = x + 1",
+              "Apply Theorem 2 → 5"
+            ]
+          },
+          {
+            "question": "Evaluate limₓ→₀ (cosec x − cot x) (Ex. 12.1 Q21).",
+            "answer": "(1 − cos x)/sin x = [2 sin²(x/2)] ÷ [2 sin(x/2) cos(x/2)] = tan(x/2) → tan 0 = 0.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Convert to (1 − cos x)/sin x",
+              "Simplify to tan(x/2) → 0"
+            ]
+          },
+          {
+            "question": "If f(x) = {a + bx (x < 1); 4 (x = 1); b − ax (x > 1)} and limₓ→₁ f(x) = f(1), find a and b (Ex. 12.1 Q28).",
+            "answer": "LHL = a + b = 4; RHL = b − a = 4. Adding gives 2b = 8 ⇒ b = 4; subtracting gives a = 0.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "a + b = 4 and b − a = 4",
+              "a = 0, b = 4"
+            ]
+          },
+          {
+            "question": "Find d/dx of (sin x + cos x)/(sin x − cos x) (Misc. Ex. Q17).",
+            "answer": "Quotient rule: [(cos x − sin x)(sin x − cos x) − (sin x + cos x)(cos x + sin x)]/(sin x − cos x)² = [−(sin x − cos x)² − (sin x + cos x)²]/(sin x − cos x)² = −2/(sin x − cos x)².",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Apply quotient rule",
+              "Simplify numerator to −2(sin²x + cos²x) = −2"
+            ]
+          },
+          {
+            "question": "Find d/dx of (sec x − 1)/(sec x + 1) (Misc. Ex. Q18).",
+            "answer": "Quotient rule: [sec x tan x (sec x + 1) − (sec x − 1)(sec x tan x)]/(sec x + 1)² = (2 sec x tan x)/(sec x + 1)².",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Factor out sec x tan x",
+              "Simplify to 2 sec x tan x / (sec x + 1)²"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "scheduled_date": "2027-01-14",
+          "title": "Session 1: Intuitive Limits, LHL vs RHL & Algebraic / Rational Limits",
+          "description": "Build limit intuition from instantaneous velocity and hole/jump graphs (Figs. 12.1–12.7), master LHL = RHL piecewise existence tests (Ex. 12.1 Q23–Q32), and evaluate 0/0 algebraic limits via factorisation and Theorem 2 lim (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹ (Examples 1–3, Ex. 12.1 Q1–Q12).",
+          "subtopics": [
+            "Intuitive derivative as velocity/tangent slope (Fig. 12.1) & definition of LHL, RHL, limₓ→ₐ f(x)",
+            "Algebra of limits (Theorem 1) & direct substitution for polynomials",
+            "Resolving 0/0 rational limits via factorisation & fraction combination (Examples 1–2, Ex. 12.1 Q7–Q8, Q12)",
+            "Theorem 2 proof & applications: limₓ→ₐ (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹ for rational n (Example 3, Ex. 12.1 Q6, Q10)",
+            "Piecewise limit existence & unknown parameter problems (Ex. 12.1 Q23–Q32)"
+          ],
+          "key_concepts": [
+            "LHL = RHL Existence Criterion on Piecewise & Modulus Functions",
+            "Eliminating 0/0 Indeterminacy via Factorisation & Common Denominators",
+            "Theorem 2 Power-Limit Identity & Change of Variable (y = 1 + x)"
+          ],
+          "success_criteria": "Can test limit existence on every piecewise function in Ex. 12.1 Q23–Q32, factor 0/0 polynomials cleanly, and deploy Theorem 2 with substitutions like y = 1 + x in seconds.",
+          "common_misconceptions": [
+            "Cancelling (x − a) without first checking that direct substitution actually gives 0/0 (if denominator ≠ 0, just substitute directly — e.g., Ex. 12.1 Q4, Q11!).",
+            "Assuming a limit fails to exist just because f(a) is undefined or jumps at the single point x = a (Illustration 10, Fig. 12.7!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Limit of a Function & Theorem 2",
+              "definition": "limₓ→ₐ f(x) = l iff limₓ→ₐ⁻ f(x) = limₓ→ₐ⁺ f(x) = l. For any rational n and a > 0, limₓ→ₐ (xⁿ − aⁿ)/(x − a) = n aⁿ⁻¹.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Example 2(v) (Combining Fractions 0/0) & Ex. 12.1 Q32 (Two-Point Piecewise Limit)",
+              "problem": "(a) Evaluate limₓ→₁ [(x − 2)/(x² − x) − 1/(x³ − 3x² + 2x)]. (b) For f(x) = {mx² + n (x < 0); nx + m (0 ≤ x ≤ 1); nx³ + m (x > 1)}, find integers m, n for which BOTH limₓ→₀ f(x) and limₓ→₁ f(x) exist.",
+              "given": "(a) Difference of two rational fractions blowing up at x = 1; (b) 3-piece function with joints at x = 0 and x = 1.",
+              "formula": "(a) Combine into single fraction over LCD x(x − 1)(x − 2); (b) equate LHL = RHL at x = 0 and x = 1.",
+              "substitution": "(a) Factor x² − x = x(x − 1) and x³ − 3x² + 2x = x(x − 1)(x − 2).",
+              "calculation": "Part (a):\nStep 1: Combine over LCD x(x − 1)(x − 2): [(x − 2)² − 1] ÷ [x(x − 1)(x − 2)] = (x² − 4x + 3) ÷ [x(x − 1)(x − 2)].\nStep 2: Factor numerator: (x − 1)(x − 3) ÷ [x(x − 1)(x − 2)].\nStep 3: Since x ≠ 1, cancel (x − 1): limₓ→₁ (x − 3)/[x(x − 2)] = (1 − 3)/[1(1 − 2)] = −2/(−1) = 2.\nPart (b):\nStep 1 (At x = 0): LHL = limₓ→₀⁻ (mx² + n) = n; RHL = limₓ→₀⁺ (nx + m) = m. For limit at 0 to exist: m = n.\nStep 2 (At x = 1): LHL = limₓ→₁⁻ (nx + m) = n + m; RHL = limₓ→₁⁺ (nx³ + m) = n + m. ALWAYS equal for ANY integers m, n!\nStep 3: Therefore limₓ→₀ f(x) exists iff m = n (any equal integers), and limₓ→₁ f(x) exists for all m, n ∈ Z; BOTH exist whenever m = n.",
+              "finalAnswer": "(a) 2; (b) Both limits exist for all integers m, n satisfying m = n.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "LHL = RHL Existence Criterion on Piecewise & Modulus Functions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 22,
+                  "type": "conceptual",
+                  "question": "If f(x) = {|x| + 1 (x < 0); 0 (x = 0); |x| − 1 (x > 0)}, for what real value(s) of 'a' does limₓ→ₐ f(x) exist?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "LHL = RHL Existence Criterion on Piecewise & Modulus Functions",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "left hand limit right hand limit jump discontinuity hole NCERT fig 12.6 12.7",
+              "search_video_query": "left hand limit and right hand limit class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Side-by-side graphs of Fig. 12.6 (jump at x = 0: LHL = −2, RHL = +2, f(0) = 0 → limit DNE) vs Fig. 12.7 (removable hole at x = 1: LHL = RHL = 3, f(1) = 0 → limit EXISTS = 3!)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "scheduled_date": "2027-01-15",
+          "title": "Session 2: Sandwich Theorem, Trigonometric, Exponential & Logarithmic Limits",
+          "description": "Prove cos x < (sin x)/x < 1 geometrically on the unit circle (Fig. 12.10), deduce Theorem 5 via the Sandwich Theorem (Figs. 12.8–12.9), master angle-scaling and shift-to-zero trig limits (Example 4, Ex. 12.1 Q13–Q22), and cover syllabus exponential/logarithmic standard limits.",
+          "subtopics": [
+            "Sandwich Theorem (Theorem 4, Fig. 12.9) & geometric area proof of cos x < (sin x)/x < 1 (Fig. 12.10)",
+            "Theorem 5: limₓ→₀ (sin x)/x = 1, limₓ→₀ (1 − cos x)/x = 0, and limₓ→₀ (tan x)/x = 1 (Example 4)",
+            "Scaling arguments (sin ax / bx, sin ax / sin bx) & half-angle reductions (Ex. 12.1 Q13–Q21)",
+            "Non-zero limit shifts: x → π and x → π/2 via y = π − x or y = x − π/2 (Ex. 12.1 Q15, Q22)",
+            "Syllabus standard exponential & logarithmic limits: limₓ→₀ (eˣ − 1)/x = 1, limₓ→₀ [log(1 + x)]/x = 1"
+          ],
+          "key_concepts": [
+            "Sandwich Theorem Proof of limₓ→₀ (sin x)/x = 1",
+            "Argument-Matching Technique for sin(kx) & Half-Angle (1 − cos x)",
+            "Variable-Shift Trick (x → a ⇒ h = x − a → 0) & Exp/Log Standard Limits"
+          ],
+          "success_criteria": "Can reproduce the unit-circle area inequality proof of lim (sin x)/x = 1, evaluate every trigonometric limit in Ex. 12.1 Q13–Q22 cleanly, and apply standard exponential/log limits.",
+          "common_misconceptions": [
+            "Writing limₓ→₀ (sin x°)/x = 1 (x MUST be in RADIANS! For degrees, sin(πx/180)/x → π/180!).",
+            "Writing limₓ→π (sin x)/x = 1 (sin x / x → 1 ONLY as x → 0! At x → π, direct substitution gives sin π / π = 0!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Standard Trig, Exp & Log Limits",
+              "definition": "As x → 0 (radians): (sin x)/x → 1, (tan x)/x → 1, (1 − cos x)/x → 0, (eˣ − 1)/x → 1, logₑ(1 + x)/x → 1.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Exercise 12.1 Q20 & Q22 (Trigonometric Scaling & π/2 Variable Shift)",
+              "problem": "Evaluate: (a) limₓ→₀ (sin ax + bx)/(ax + sin bx) where a, b, a + b ≠ 0; (b) limₓ→π/₂ [tan 2x ÷ (x − π/2)].",
+              "given": "(a) 0/0 form as x → 0; (b) 0/0 form as x → π/2.",
+              "formula": "Divide Num & Den by x in (a); shift y = x − π/2 → 0 in (b) with tan(π + θ) = tan θ.",
+              "substitution": "(a) [(sin ax)/x + b] ÷ [a + (sin bx)/x]; (b) x = π/2 + y ⇒ 2x = π + 2y.",
+              "calculation": "Part (a):\nStep 1: Divide numerator and denominator by x (x ≠ 0): [a·(sin ax)/(ax) + b] ÷ [a + b·(sin bx)/(bx)].\nStep 2: As x → 0, ax → 0 and bx → 0, so (sin ax)/(ax) → 1 and (sin bx)/(bx) → 1.\nStep 3: Limit = [a(1) + b] ÷ [a + b(1)] = (a + b)/(a + b) = 1.\nPart (b):\nStep 1: Let y = x − π/2; as x → π/2, y → 0, and x = π/2 + y ⇒ 2x = π + 2y.\nStep 2: Rewrite limit: lim_y→₀ tan(π + 2y)/y = lim_y→₀ (tan 2y)/y (since tan(π + θ) = tan θ).\nStep 3: Multiply and divide by 2: 2 × lim_y→₀ (tan 2y)/(2y) = 2 × 1 = 2.",
+              "finalAnswer": "(a) 1; (b) 2.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Argument-Matching Technique for sin(kx) & Half-Angle (1 − cos x)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "numerical",
+                  "question": "Evaluate limₓ→₀ (cos 2x − 1)/(cos x − 1) and limₓ→₀ (ax + x cos x)/(b sin x)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Sandwich Theorem Proof of limₓ→₀ (sin x)/x = 1",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "unit circle area proof sin x less than x less than tan x NCERT fig 12.10",
+              "search_video_query": "sandwich theorem proof limit sin x by x equals 1 class 11",
+              "diagram_type": "shape",
+              "what_to_make": "Unit circle (Fig. 12.10) showing nested areas: inner △OAC (area = (1/2) sin x) < circular sector OAC (area = (1/2) x) < outer right △OAB (area = (1/2) tan x), visually sandwiching cos x < (sin x)/x < 1."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "scheduled_date": "2027-01-16",
+          "title": "Session 3: First Principle of Derivatives (Algebraic & Trigonometric)",
+          "description": "Connect the derivative f′(a) geometrically to the slope of the tangent line (Fig. 12.11), and master computing derivatives strictly from First Principles limₕ→₀ [f(x + h) − f(x)]/h for polynomials, rational functions, sin x, cos x, tan x, x sin x, and shifted trig functions (Examples 5–12, 16–17, 19–20, Ex. 12.2 Q1–Q4, Q10, Misc. Ex. Q1).",
+          "subtopics": [
+            "Derivative at a point f′(a) & geometric meaning as tangent slope tan ψ (Fig. 12.11, Examples 5–8)",
+            "First-principle algebraic derivatives: xⁿ, 1/x, 1/x², (x + 1)/(x − 1), (2x + 3)/(x − 2) (Examples 9–12, 19, Ex. 12.2 Q4)",
+            "First-principle trig derivatives using C–D & compound identities: sin x, cos x, tan x, x sin x, sin(x + 1), cos(x − π/8) (Examples 16–17, 20, Ex. 12.2 Q10, Misc. Ex. Q1)"
+          ],
+          "key_concepts": [
+            "Geometric Secant-to-Tangent Limit Interpretation (Fig. 12.11)",
+            "Algebraic First-Principle Playbook (LCD Combine & Cancel h)",
+            "Trigonometric First-Principle Playbook (C–D Formulae + lim (sin h)/h = 1)"
+          ],
+          "success_criteria": "Can execute any first-principle derivation from Ex. 12.2 Q4, Q10, Examples 16–20, and Misc. Ex. Q1 cleanly without skipping a limit step or dividing by zero prematurely.",
+          "common_misconceptions": [
+            "Dropping 'limₕ→₀' before actually substituting h = 0 (always carry limₕ→₀ on EVERY step until h is cancelled and set to 0!).",
+            "Using shortcut differentiation formulas when the exam explicitly states 'from first principle' (awards 0 marks!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "First Principle of Derivative",
+              "definition": "f′(x) = df/dx = limₕ→₀ [f(x + h) − f(x)]/h wherever this limit exists; geometrically, f′(a) is the slope of the tangent to y = f(x) at (a, f(a)).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 32,
+              "exact_heading": "Example 17 (tan x) & Example 20(ii) (x sin x) from First Principle",
+              "problem": "Find the derivative from first principle: (a) f(x) = tan x; (b) g(x) = x sin x.",
+              "given": "(a) f(x) = tan x = sin x / cos x; (b) g(x) = x sin x.",
+              "formula": "f′(x) = limₕ→₀ [f(x + h) − f(x)]/h; sin(A − B) = sin A cos B − cos A sin B; sin(x + h) = sin x cos h + cos x sin h.",
+              "substitution": "Substitute f(x + h) and f(x) carefully into the difference quotient.",
+              "calculation": "Part (a) f(x) = tan x:\nStep 1: f′(x) = limₕ→₀ [tan(x + h) − tan x]/h = limₕ→₀ (1/h)[sin(x + h)/cos(x + h) − sin x/cos x].\nStep 2: Combine fraction: limₕ→₀ [sin(x + h)cos x − cos(x + h)sin x] ÷ [h cos(x + h) cos x].\nStep 3: Numerator is sin[(x + h) − x] = sin h! Rewrite: limₕ→₀ [(sin h)/h] × [1/(cos(x + h) cos x)].\nStep 4: Apply limit: 1 × [1/(cos x · cos x)] = sec²x.\nPart (b) g(x) = x sin x:\nStep 1: g′(x) = limₕ→₀ [(x + h)sin(x + h) − x sin x]/h.\nStep 2: Split (x + h)sin(x + h) = x sin(x + h) + h sin(x + h) ⇒ limₕ→₀ x[sin(x + h) − sin x]/h + limₕ→₀ sin(x + h).\nStep 3: Apply sin C − sin D to first term: x · limₕ→₀ [2 cos(x + h/2) sin(h/2)]/h + sin x = x · cos x · 1 + sin x = x cos x + sin x.",
+              "finalAnswer": "(a) sec²x; (b) x cos x + sin x.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Trigonometric First-Principle Playbook (C–D Formulae + lim (sin h)/h = 1)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 37,
+                  "type": "proof",
+                  "question": "Find the derivatives of cos x, (x + 1)/(x − 1), and sin(x + 1) strictly from first principle."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Geometric Secant-to-Tangent Limit Interpretation (Fig. 12.11)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "derivative slope of tangent secant line PQ limit h to 0 NCERT fig 12.11",
+              "search_video_query": "first principle of derivatives geometric meaning class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Curve y = f(x) showing fixed point P(a, f(a)), movable point Q(a + h, f(a + h)), right triangle PQR with base h and height f(a + h) − f(a), secant PQ rotating toward tangent line at angle ψ as h → 0."
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "scheduled_date": "2027-01-17",
+          "title": "Session 4: Algebra of Derivatives — Power, Product & Quotient Rules (Polynomial & Trig)",
+          "description": "Master Theorem 5 (Sum, Difference, Product & Quotient Rules) and Theorem 6 (Power Rule d/dx(xⁿ) = nxⁿ⁻¹), derive all six trigonometric derivatives, and conquer high-scoring polynomial and rational-trig differentiation problems (Examples 13–15, 18, 21–22, Ex. 12.2 & Misc. Ex. 12).",
+          "subtopics": [
+            "Power rule d/dx(xⁿ) = nxⁿ⁻¹ (real exponents including negative & fractional √x) & polynomial series (Examples 13–14, Ex. 12.2 Q5–Q6)",
+            "Product rule (uv)′ = u′v + uv′ & applications to sin²x, sin 2x, products of polynomials & trig (Examples 18, 21, Ex. 12.2 Q7, Q9, Q11)",
+            "Quotient rule (u/v)′ = (u′v − uv′)/v² & deriving (cot x)′, (sec x)′, (cosec x)′ (Examples 15, 21–22, Ex. 12.2 Q7–Q9, Q11)",
+            "Mixed high-yield rational & trigonometric derivatives (Misc. Ex. Q2–Q30)"
+          ],
+          "key_concepts": [
+            "Power Rule for Negative/Fractional Powers & Series Evaluation",
+            "Leibnitz Product Rule (uv)′ = u′v + uv′",
+            "Quotient Rule (u/v)′ = (u′v − uv′)/v² & Trig Simplification"
+          ],
+          "success_criteria": "Can differentiate any polynomial, negative-power, product, or quotient of polynomial and trig functions in Ex. 12.2 and Misc. Ex. 12 accurately without sign or algebra slips.",
+          "common_misconceptions": [
+            "Differentiating a product as (uv)′ = u′v′ (NEVER! Always u′v + uv′!).",
+            "Forgetting to rewrite a/x⁴ as a·x⁻⁴ before applying Power Rule (derivative is −4a/x⁵, NOT a/(4x³)!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Product & Quotient Rules (Theorem 5)",
+              "definition": "For differentiable u, v: (u ± v)′ = u′ ± v′; (uv)′ = u′v + uv′; (u/v)′ = (u′v − uv′)/v² (v ≠ 0).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 36,
+              "exact_heading": "Example 22(i) & Miscellaneous Exercise Q21 (Quotient Rule with Trig)",
+              "problem": "Differentiate with respect to x: (a) (x⁵ − cos x)/sin x; (b) sin(x + a)/cos x.",
+              "given": "Quotients of polynomial/trig functions; a is a fixed constant.",
+              "formula": "(u/v)′ = (u′v − uv′)/v²; expand sin(x + a) = sin x cos a + cos x sin a (Class 11 scope without chain rule!).",
+              "substitution": "(a) u = x⁵ − cos x, v = sin x; (b) rewrite sin(x + a)/cos x = tan x cos a + sin a!",
+              "calculation": "Part (a):\nStep 1: u′ = 5x⁴ − (−sin x) = 5x⁴ + sin x; v′ = cos x.\nStep 2: Apply Quotient Rule: [(5x⁴ + sin x)sin x − (x⁵ − cos x)cos x] ÷ sin²x.\nStep 3: Expand numerator: 5x⁴ sin x + sin²x − x⁵ cos x + cos²x.\nStep 4: Use sin²x + cos²x = 1: (5x⁴ sin x − x⁵ cos x + 1) ÷ sin²x.\nPart (b) (Smart Trig Split!):\nStep 1: Expand numerator: [sin x cos a + cos x sin a]/cos x = (cos a) tan x + sin a.\nStep 2: Since cos a and sin a are CONSTANTS, differentiate directly: d/dx[(cos a) tan x + sin a] = (cos a) sec²x + 0 = (cos a)/cos²x!",
+              "finalAnswer": "(a) (5x⁴ sin x − x⁵ cos x + 1)/sin²x; (b) cos a · sec²x (or cos a / cos²x).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Quotient Rule (u/v)′ = (u′v − uv′)/v² & Trig Simplification",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 37,
+                  "type": "numerical",
+                  "question": "Find the derivative of: (i) (ax + b)/(px² + qx + r); (ii) (a + b sin x)/(c + d cos x); (iii) (x + sec x)(x − tan x)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Quotient Rule (u/v)′ = (u′v − uv′)/v² & Trig Simplification",
+              "preferred_tool": "draw_table",
+              "search_image_query": "standard derivatives rules power product quotient trig table class 11",
+              "search_video_query": "product rule quotient rule derivatives of trigonometric functions class 11",
+              "diagram_type": "table",
+              "what_to_make": "2-column Exam Cheat Table: Left = Algebra Rules (Constant, Power xⁿ, Sum/Diff, Product, Quotient); Right = All 6 Trig Derivatives color-coding the 3 positive (+: sin, tan, sec) vs 3 negative (−: cos, cot, cosec)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

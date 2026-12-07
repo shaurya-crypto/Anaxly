@@ -1,0 +1,412 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 10,
+      "chapter_title": "Conic Sections",
+      "session_count": 4,
+      "ncert_pdf_filename": "kemh110.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-08",
+          "2027-01-09",
+          "2027-01-10",
+          "2027-01-11"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Cone Sections (β vs α): Circle, Ellipse, Parabola, Hyperbola & Degenerated Cases",
+          "Circle: Standard Form (x − h)² + (y − k)² = r² & Completing the Square",
+          "Four Standard Parabolas (y² = ±4ax, x² = ±4ay), Directrix & Latus Rectum (4a)",
+          "Ellipse: x²/a² + y²/b² = 1 vs x²/b² + y²/a² = 1, c² = a² − b², e = c/a < 1, LR = 2b²/a",
+          "Hyperbola: x²/a² − y²/b² = 1 vs y²/a² − x²/b² = 1, c² = a² + b², e = c/a > 1, LR = 2b²/a",
+          "Real-World Conics: Parabolic Mirrors, Deflected Beams, Bridges, Semi-Elliptical Arches & Rod Locus"
+        ],
+        "summary_60s": [
+          "Sections of a double-napped cone (semi-vertical angle α, plane angle β): non-vertex cuts give Circle (β = 90°), Ellipse (α < β < 90°), Parabola (β = α), Hyperbola (0 ≤ β < α); vertex cuts give degenerated Point, Straight Line, or Pair of Intersecting Lines.",
+          "Circle: (x − h)² + (y − k)² = r². From general form x² + y² + 2gx + 2fy + c = 0, complete the square (first divide by leading coefficient if ≠ 1, e.g., Ex. 10.1 Q9: 2x² + 2y² − x = 0!). Point (x₁, y₁) lies inside/on/outside x² + y² = r² as x₁² + y₁² <, =, > r².",
+          "Parabola (PF = PB, eccentricity e = 1): y² = 4ax opens right (focus (a, 0), directrix x = −a); y² = −4ax opens left; x² = 4ay opens up; x² = −4ay opens down. Latus rectum length = 4a in all four cases.",
+          "Ellipse (PF₁ + PF₂ = 2a, 0 < e < 1): Major axis lies under the LARGER denominator! Always a > b, c = √(a² − b²), foci at ±c on major axis, vertices at ±a, e = c/a < 1, latus rectum = 2b²/a.",
+          "Hyperbola (|PF₁ − PF₂| = 2a, e > 1): Transverse axis lies under the POSITIVE term (regardless of whether a > b or a < b!). Always c = √(a² + b²), foci at ±c on transverse axis, vertices at ±a, e = c/a > 1, latus rectum = 2b²/a.",
+          "Applied Conic Word Problems (Examples 17–19, Misc. Ex. 10): ALWAYS set the vertex/centre at (0, 0), watch unit conversions (3 cm = 0.03 m in Example 18!), and remember that suspension-bridge shortest wire (6 m) sits AT the vertex so cable height above vertex is (y_total − 6)!"
+        ],
+        "flashcards": [
+          {
+            "front": "State the angle conditions (β vs α) for ALL 4 conic sections and ALL 3 degenerated conics.",
+            "back": "Not through vertex: Circle (β = 90°), Ellipse (α < β < 90°), Parabola (β = α), Hyperbola (0 ≤ β < α). Through vertex (degenerated): Point (α < β ≤ 90°), Straight line (β = α), Pair of intersecting lines (0 ≤ β < α).",
+            "tag": "Section 10.2 Theory"
+          },
+          {
+            "front": "Find the centre and radius of 2x² + 2y² − x = 0 (Ex. 10.1 Q9).",
+            "back": "FIRST divide by 2: x² + y² − (1/2)x = 0 ⇒ (x − 1/4)² + y² = 1/16. Centre = (1/4, 0), Radius = 1/4! (Forgetting to divide by 2 is the #1 circle trap!)",
+            "tag": "Circle Completing-Square Trap"
+          },
+          {
+            "front": "How do you instantly tell whether the foci lie on the x-axis or y-axis for an ELLIPSE vs a HYPERBOLA?",
+            "back": "ELLIPSE (both +): foci lie under the LARGER denominator (a² > b²). HYPERBOLA (one +, one −): foci lie under the POSITIVE term (a² can be smaller than b², e.g., x²/9 − y²/16 = 1 has foci on x-axis!).",
+            "tag": "#1 Conic Identification Rule"
+          },
+          {
+            "front": "Compare the c–a–b relation for Ellipse vs Hyperbola.",
+            "back": "ELLIPSE: a is largest ⇒ c² = a² − b² (e = c/a < 1). HYPERBOLA: c is largest ⇒ c² = a² + b² (e = c/a > 1). Latus rectum is 2b²/a for BOTH!",
+            "tag": "Formula Swap Trap"
+          },
+          {
+            "front": "What is the circle passing through (0, 0) making intercepts a and b on the coordinate axes (Ex. 10.1 Q13)?",
+            "back": "Circle passes through (0, 0), (a, 0), (0, b). Centre is midpoint (a/2, b/2), r² = (a² + b²)/4 ⇒ (x − a/2)² + (y − b/2)² = (a² + b²)/4 ⇒ x² + y² − ax − by = 0!",
+            "tag": "Circle Intercept Classic"
+          },
+          {
+            "front": "A rod AB of length 15 cm slides with A on x-axis and B on y-axis; P(x, y) is 6 cm from A. What is the locus of P (Example 19)?",
+            "back": "PB = 15 − 6 = 9 cm. Using angle θ with x-axis: cos θ = x/9, sin θ = y/6 ⇒ cos²θ + sin²θ = 1 ⇒ x²/81 + y²/36 = 1 (an ellipse!).",
+            "tag": "Sliding-Rod Locus Gem"
+          },
+          {
+            "front": "An equilateral triangle is inscribed in y² = 4ax with one vertex at (0, 0). Find its side length (Misc. Ex. Q8).",
+            "back": "By symmetry, the other two vertices are (l cos 30°, ±l sin 30°) = (l√3/2, ±l/2). Plug into y² = 4ax: l²/4 = 4a(l√3/2) ⇒ l = 8√3 a!",
+            "tag": "Misc Ex Q8 Classic"
+          },
+          {
+            "front": "In Misc. Ex. Q3 (suspension bridge: 100 m roadway, shortest wire 6 m, longest wire 30 m), what point on x² = 4ay do you plug in?",
+            "back": "Put vertex (0, 0) at the lowest point of the cable (6 m above roadway). At x = 50 m (half span), height ABOVE vertex is y = 30 − 6 = 24 m! Plug (50, 24) → 4a = 2500/24; at x = 18 m, y = 18²/(2500/24) = 3.11 m ⇒ wire length = 6 + 3.11 = 9.11 m!",
+            "tag": "Bridge Wire Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the centre and radius of x² + y² + 8x + 10y − 8 = 0 (Example 3).",
+            "answer": "(x + 4)² + (y + 5)² = 8 + 16 + 25 = 49 ⇒ Centre = (−4, −5), Radius = 7.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Complete squares → (x + 4)² + (y + 5)² = 49",
+              "Centre (−4, −5), r = 7"
+            ]
+          },
+          {
+            "question": "Does the point (−2.5, 3.5) lie inside, outside, or on the circle x² + y² = 25 (Ex. 10.1 Q15)?",
+            "answer": "(−2.5)² + (3.5)² = 6.25 + 12.25 = 18.5 < 25 ⇒ lies INSIDE the circle.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Compute x² + y² = 18.5",
+              "18.5 < 25 ⇒ inside"
+            ]
+          },
+          {
+            "question": "For the parabola x² = −16y, find focus, axis, directrix, and latus rectum (Ex. 10.2 Q4).",
+            "answer": "Compare with x² = −4ay ⇒ a = 4. Axis: y-axis (opens down); Focus: (0, −4); Directrix: y = 4; Latus rectum = 4a = 16.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "a = 4, Focus (0, −4)",
+              "Directrix y = 4, LR = 16"
+            ]
+          },
+          {
+            "question": "Find foci, vertices, eccentricity, and latus rectum of 9x² + 4y² = 36 (Example 10).",
+            "answer": "x²/4 + y²/9 = 1 (major axis y-axis). a = 3, b = 2, c = √(9 − 4) = √5. Vertices (0, ±3), Foci (0, ±√5), e = √5/3, LR = 2(4)/3 = 8/3.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identify a = 3 on y-axis, b = 2, c = √5",
+              "Foci (0, ±√5), e = √5/3, LR = 8/3"
+            ]
+          },
+          {
+            "question": "Find foci, vertices, eccentricity, and latus rectum of x²/9 − y²/16 = 1 (Example 14).",
+            "answer": "a = 3, b = 4, c = √(9 + 16) = 5. Vertices (±3, 0), Foci (±5, 0), e = 5/3, LR = 2(16)/3 = 32/3.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "a = 3, b = 4, c = 5",
+              "Foci (±5, 0), e = 5/3, LR = 32/3"
+            ]
+          },
+          {
+            "question": "Find the area of the triangle formed by joining the vertex of x² = 12y to the ends of its latus rectum (Misc. Ex. Q6).",
+            "answer": "4a = 12 ⇒ a = 3. Base = LR = 12, height = a = 3 ⇒ Area = (1/2) × 12 × 3 = 18 sq. units.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "a = 3, LR = 12",
+              "Area = (1/2)(12)(3) = 18 sq. units"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "scheduled_date": "2027-01-08",
+          "title": "Session 1: Sections of a Cone & Equations of Circles",
+          "description": "Classify all non-degenerate and degenerate conic sections by plane inclination β vs cone semi-vertical angle α (Figs. 10.1–10.10), derive the standard circle equation (x − h)² + (y − k)² = r², and master completing-the-square and constrained-centre circle problems (Examples 1–4, Ex. 10.1).",
+          "subtopics": [
+            "Double-napped cone sections (β = 90°, α < β < 90°, β = α, 0 ≤ β < α) & degenerated cases",
+            "Standard equation (x − h)² + (y − k)² = r² & completing the square (Examples 1–3, Ex. 10.1 Q1–Q9)",
+            "Circle passing through two points with centre on a given line (Example 4, Ex. 10.1 Q10–Q11)",
+            "Centre on x-axis, axis-intercept circle & point-position test (Ex. 10.1 Q12–Q15)"
+          ],
+          "key_concepts": [
+            "Cone-Cutting Angle Conditions & Degenerate Conics",
+            "Standard ↔ General Circle Form (Completing the Square)",
+            "Finding Circles from 2 Points + Centre-Line Constraints"
+          ],
+          "success_criteria": "Can identify any conic or degenerate conic from β vs α, convert any circle equation to centre-radius form (even with leading coefficient ≠ 1), and solve the 3-equation system for centre (h, k) and radius r.",
+          "common_misconceptions": [
+            "Reading centre of (x + 5)² + (y − 3)² = 36 as (+5, −3) instead of (−5, +3)!",
+            "Forgetting to divide through by 2 in 2x² + 2y² − x = 0 before completing the square."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Circle",
+              "definition": "Set of all points P(x, y) in a plane at fixed distance r (radius) from fixed point C(h, k) (centre): (x − h)² + (y − k)² = r².",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 4 & Exercise 10.1 Q10 (Circle Through Two Points with Centre on a Line)",
+              "problem": "Find the equation of the circle passing through (4, 1) and (6, 5) whose centre lies on the line 4x + y = 16.",
+              "given": "Points A(4, 1), B(6, 5) on circle; centre C(h, k) satisfies 4h + k = 16.",
+              "formula": "(x − h)² + (y − k)² = r²; equate CA² = CB² to get a linear equation in h, k.",
+              "substitution": "(4 − h)² + (1 − k)² = (6 − h)² + (5 − k)² and 4h + k = 16.",
+              "calculation": "Step 1: Expand CA² = CB²: 16 − 8h + h² + 1 − 2k + k² = 36 − 12h + h² + 25 − 10k + k².\nStep 2: Cancel h² and k²: 17 − 8h − 2k = 61 − 12h − 10k ⇒ 4h + 8k = 44 ⇒ h + 2k = 11.\nStep 3: Solve h + 2k = 11 with 4h + k = 16: multiply second by 2 → 8h + 2k = 32; subtract first → 7h = 21 ⇒ h = 3.\nStep 4: Substitute h = 3 into 4h + k = 16 ⇒ k = 4 → Centre C(3, 4).\nStep 5: Compute r² = (4 − 3)² + (1 − 4)² = 1 + 9 = 10.\nStep 6: Equation: (x − 3)² + (y − 4)² = 10 (or x² + y² − 6x − 8y + 15 = 0).",
+              "finalAnswer": "(x − 3)² + (y − 4)² = 10",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Finding Circles from 2 Points + Centre-Line Constraints",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "numerical",
+                  "question": "Find the equation of the circle with radius 5 whose centre lies on the x-axis and which passes through (2, 3) (note: TWO circles exist!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Cone-Cutting Angle Conditions & Degenerate Conics",
+              "preferred_tool": "draw_table",
+              "search_image_query": "conic sections plane intersecting double cone alpha beta NCERT",
+              "search_video_query": "sections of a cone circle ellipse parabola hyperbola class 11",
+              "diagram_type": "table",
+              "what_to_make": "2-part angle-classification table comparing Non-Degenerate (plane avoids vertex: β = 90° Circle, α < β < 90° Ellipse, β = α Parabola, 0 ≤ β < α Hyperbola) vs Degenerate (plane hits vertex: Point, Line, Intersecting Lines)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "scheduled_date": "2027-01-09",
+          "title": "Session 2: Standard Parabolas, Latus Rectum & Parabolic Applications",
+          "description": "Derive y² = 4ax from PF = PB, master all four standard parabola orientations (Fig. 10.15), compute focus, directrix, and latus rectum (4a) effortlessly (Examples 5–8, Ex. 10.2), and solve parabolic reflector, deflected beam, and bridge-cable applications (Examples 17–18, Misc. Ex. Q1–Q3, Q6, Q8).",
+          "subtopics": [
+            "Geometric definition PF = PB & derivation of y² = 4ax (Fig. 10.16)",
+            "Four standard orientations: y² = ±4ax and x² = ±4ay (Fig. 10.15)",
+            "Latus rectum definition & length 4a (Figs. 10.17–10.18, Examples 5–8, Ex. 10.2)",
+            "Applied parabolas: parabolic mirror, deflected beam, parabolic arch & suspension bridge (Examples 17–18, Misc. Ex. Q1–Q3, Q8)"
+          ],
+          "key_concepts": [
+            "Four Standard Parabolas: Orientation, Focus & Directrix Map",
+            "Latus Rectum Length 4a & Finding Equations from Passing Points",
+            "Applied Parabola Coordinate Modelling (Mirrors, Arches, Cables)"
+          ],
+          "success_criteria": "Can match any parabola equation to its exact orientation, focus, directrix, and latus rectum instantly, determine the sign of ±4a from a passing point's quadrant (Example 8), and solve Misc. Ex. Q1–Q3 and Q8 cleanly.",
+          "common_misconceptions": [
+            "Putting focus of y² = 12x at (0, 3) instead of (3, 0) (linear variable tells you the axis: y² = 4ax has axis along x-axis!).",
+            "Forgetting to convert 3 cm = 3/100 m when the span is in metres (12 m) in Example 18!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Parabola & Latus Rectum",
+              "definition": "Set of all points equidistant from fixed focus F and fixed directrix line l (PF = PB). Latus rectum is the focal chord perpendicular to the axis; its length is 4a.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 28,
+              "exact_heading": "Example 18 (Deflected Beam) & Misc. Ex. Q3 (Suspension Bridge Cable)",
+              "problem": "The cable of a uniformly loaded suspension bridge hangs as a parabola over a 100 m horizontal roadway. The longest vertical wire is 30 m and the shortest is 6 m. Find the length of a supporting wire attached 18 m from the middle.",
+              "given": "Span = 100 m (half-span = 50 m), shortest wire at middle = 6 m, longest wire at end (x = 50 m) = 30 m; target at x = 18 m.",
+              "formula": "Place vertex (0, 0) at lowest point of cable (6 m above roadway): x² = 4ay; total wire length = y + 6.",
+              "substitution": "At x = 50 m, cable height above vertex is y = 30 − 6 = 24 m ⇒ point (50, 24) lies on x² = 4ay.",
+              "calculation": "Step 1: Plug (50, 24) into x² = 4ay: 50² = 4a(24) ⇒ 4a = 2500/24 = 625/6.\nStep 2: Parabola equation is x² = (625/6)y ⇒ y = (6/625)x².\nStep 3: At x = 18 m from middle: y = (6 × 18²)/625 = (6 × 324)/625 = 1944/625 = 3.1104 m.\nStep 4: Add the 6 m clearance between vertex and roadway: total wire length = 6 + 3.11 = 9.11 m (approx.).",
+              "finalAnswer": "9.11 m (approx.)",
+              "unit": "m"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Applied Parabola Coordinate Modelling (Mirrors, Arches, Cables)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 29,
+                  "type": "numerical",
+                  "question": "A parabolic arch with vertical axis is 10 m high and 5 m wide at the base. How wide is it 2 m from the vertex?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Four Standard Parabolas: Orientation, Focus & Directrix Map",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "four standard forms of parabola focus directrix NCERT fig 10.15",
+              "search_video_query": "parabola standard equations focus directrix latus rectum class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "4-quadrant grid plotting y² = 4ax (F(a,0), x = −a), y² = −4ax (F(−a,0), x = a), x² = 4ay (F(0,a), y = −a), and x² = −4ay (F(0,−a), y = a) with dashed directrices and latus rectum segments of length 4a."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "scheduled_date": "2027-01-10",
+          "title": "Session 3: Standard Ellipses, Eccentricity & Elliptical Applications",
+          "description": "Derive x²/a² + y²/b² = 1 from PF₁ + PF₂ = 2a with c² = a² − b² (Figs. 10.20–10.26), distinguish horizontal vs vertical ellipses cleanly, extract foci/vertices/eccentricity/latus rectum (Examples 9–13, Ex. 10.3), and solve semi-elliptical arch, racecourse, and sliding-rod locus problems (Example 19, Misc. Ex. Q4–Q5, Q7).",
+          "subtopics": [
+            "Geometric definition PF₁ + PF₂ = 2a, relation a² = b² + c², eccentricity e = c/a < 1 (Figs. 10.20–10.23)",
+            "Horizontal (x²/a² + y²/b² = 1) vs Vertical (x²/b² + y²/a² = 1) standard ellipses & latus rectum 2b²/a (Examples 9–12, Ex. 10.3 Q1–Q18)",
+            "Ellipse passing through two given points via linear system in 1/a² and 1/b² (Example 13, Ex. 10.3 Q19–Q20)",
+            "Applied ellipses: sliding rod locus, semi-elliptical arch & flag-post racecourse (Example 19, Misc. Ex. Q4–Q5, Q7)"
+          ],
+          "key_concepts": [
+            "Horizontal vs Vertical Ellipse Rule (Larger Denominator = a²)",
+            "Ellipse Parameter Link (c² = a² − b², e = c/a, LR = 2b²/a)",
+            "Two-Point Ellipse Linearisation & Semi-Elliptical Arch / Rod Locus"
+          ],
+          "success_criteria": "Can convert Ax² + By² = C to standard form, extract all 6 ellipse features without swapping a and b, solve 2-point systems cleanly using u = 1/a² and v = 1/b², and nail Misc. Ex. Q4, Q5, and Q7.",
+          "common_misconceptions": [
+            "In Misc. Ex. Q4 (arch 8 m wide, 2 m high; find height 1.5 m from ONE END), plugging x = 1.5 instead of x = 4 − 1.5 = 2.5 m from the CENTRE!",
+            "Using c² = a² + b² instead of c² = a² − b² for an ellipse."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Ellipse",
+              "definition": "Set of all points whose sum of distances from two foci F₁, F₂ is constant 2a (> 2c). Standard form x²/a² + y²/b² = 1 (major axis along x-axis, a > b) with c² = a² − b², e = c/a < 1, latus rectum = 2b²/a.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 29,
+              "exact_heading": "Example 13 (Ellipse Through Two Points) & Misc. Ex. Q4 (Semi-Elliptical Arch)",
+              "problem": "(a) Find the equation of the ellipse with major axis along x-axis passing through (4, 3) and (−1, 4). (b) A semi-elliptical arch is 8 m wide and 2 m high at the centre. Find its height at a point 1.5 m from one end.",
+              "given": "(a) x²/a² + y²/b² = 1 through (4, 3) & (−1, 4); (b) 2a = 8 ⇒ a = 4 m, b = 2 m; point is 1.5 m from end ⇒ x = 4 − 1.5 = 2.5 m from centre.",
+              "formula": "(a) Let u = 1/a², v = 1/b² to solve linearly; (b) x²/16 + y²/4 = 1.",
+              "substitution": "(a) 16u + 9v = 1 and u + 16v = 1; (b) x = 2.5 = 5/2.",
+              "calculation": "Part (a):\nStep 1: From eq (2), u = 1 − 16v. Substitute into eq (1): 16(1 − 16v) + 9v = 1 ⇒ 16 − 247v = 1 ⇒ v = 15/247 ⇒ b² = 247/15.\nStep 2: u = 1 − 16(15/247) = (247 − 240)/247 = 7/247 ⇒ a² = 247/7.\nStep 3: Equation: 7x²/247 + 15y²/247 = 1 ⇒ 7x² + 15y² = 247.\nPart (b):\nStep 1: Equation of arch: x²/4² + y²/2² = 1 ⇒ x²/16 + y²/4 = 1.\nStep 2: Distance from centre = 4 − 1.5 = 2.5 m = 5/2 m.\nStep 3: Plug x = 5/2: (25/4)/16 + y²/4 = 1 ⇒ 25/64 + y²/4 = 1 ⇒ y²/4 = 39/64 ⇒ y² = 39/16 ⇒ y = √39 / 4 ≈ 6.245/4 ≈ 1.56 m.",
+              "finalAnswer": "(a) 7x² + 15y² = 247; (b) √39 / 4 ≈ 1.56 m.",
+              "unit": "m"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Two-Point Ellipse Linearisation & Semi-Elliptical Arch / Rod Locus",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 29,
+                  "type": "numerical",
+                  "question": "A man running a racecourse notes that the sum of his distances from two flag posts is always 10 m and the flag posts are 8 m apart. Find the equation of the path traced by him."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Ellipse Parameter Link (c² = a² − b², e = c/a, LR = 2b²/a)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "ellipse major minor axis foci relation NCERT fig 10.23",
+              "search_video_query": "ellipse standard equations eccentricity latus rectum class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot x²/25 + y²/9 = 1 showing vertices (±5, 0), co-vertices (0, ±3), foci (±4, 0), right triangle OQF₂ with legs b = 3, c = 4 and hypotenuse a = 5, and both vertical latus rectum chords at x = ±4."
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "scheduled_date": "2027-01-11",
+          "title": "Session 4: Standard Hyperbolas, Transverse/Conjugate Axes & Master Conic Comparison",
+          "description": "Derive x²/a² − y²/b² = 1 from |PF₁ − PF₂| = 2a with c² = a² + b² (Figs. 10.27–10.30), master horizontal vs vertical hyperbolas, latus-rectum quadratics (Example 16), and consolidate all 4 conics into one exam-ready master reference (Examples 14–16, Ex. 10.4).",
+          "subtopics": [
+            "Geometric definition |PF₁ − PF₂| = 2a, transverse axis 2a, conjugate axis 2b, c² = a² + b², e = c/a > 1",
+            "Horizontal (x²/a² − y²/b² = 1) vs Vertical (y²/a² − x²/b² = 1) hyperbolas (positive term determines axis!)",
+            "Equilateral hyperbola (a = b ⇒ e = √2) & latus rectum 2b²/a (Examples 14–15, Ex. 10.4 Q1–Q11, Q14–Q15)",
+            "Solving quadratic equations in 'a' when foci c and latus rectum 2b²/a are given (Example 16, Ex. 10.4 Q12–Q13)"
+          ],
+          "key_concepts": [
+            "Positive-Term Rule for Transverse Axis (a Need NOT Exceed b!)",
+            "Hyperbola Parameter Link (c² = a² + b², e > 1, LR = 2b²/a)",
+            "Quadratic Elimination for Foci + Latus Rectum Problems (Example 16)"
+          ],
+          "success_criteria": "Can distinguish all four conics and their formulas without cross-contaminating ellipse/hyperbola signs, extract all hyperbola elements from non-standard forms like 5y² − 9x² = 36, and solve Example 16 / Ex. 10.4 Q12–Q13 cleanly.",
+          "common_misconceptions": [
+            "In x²/9 − y²/16 = 1, thinking a = 4 and b = 3 because 16 > 9 (WRONG! In a hyperbola, a² is ALWAYS the denominator of the POSITIVE term, so a = 3, b = 4!).",
+            "Forgetting to reject the negative root of 'a' in the latus-rectum quadratic (Example 16: a = −24 rejected, a = 6 accepted)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Hyperbola",
+              "definition": "Set of all points whose absolute difference of distances from two foci F₁, F₂ is constant 2a (< 2c). Standard form x²/a² − y²/b² = 1 (transverse axis along x-axis) with c² = a² + b², e = c/a > 1, latus rectum = 2b²/a.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Example 16 & Exercise 10.4 Q12 (Hyperbola from Foci & Latus Rectum)",
+              "problem": "Find the equation of the hyperbola with foci (0, ±12) and length of the latus rectum equal to 36.",
+              "given": "Foci (0, ±12) on y-axis ⇒ c = 12 and vertical hyperbola y²/a² − x²/b² = 1; LR = 2b²/a = 36.",
+              "formula": "c² = a² + b² and 2b²/a = 36 ⇒ b² = 18a.",
+              "substitution": "12² = a² + 18a ⇒ a² + 18a − 144 = 0.",
+              "calculation": "Step 1: From 2b²/a = 36, express b² = 18a.\nStep 2: Substitute into c² = a² + b²: 144 = a² + 18a ⇒ a² + 18a − 144 = 0.\nStep 3: Factor: (a + 24)(a − 6) = 0 ⇒ a = −24 or a = 6.\nStep 4: Since semi-transverse length a > 0, reject −24 ⇒ a = 6, so a² = 36.\nStep 5: Compute b² = 18(6) = 108.\nStep 6: Equation: y²/36 − x²/108 = 1 (or 3y² − x² = 108).",
+              "finalAnswer": "y²/36 − x²/108 = 1 (i.e., 3y² − x² = 108)",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Quadratic Elimination for Foci + Latus Rectum Problems (Example 16)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 26,
+                  "type": "numerical",
+                  "question": "Find the equation of the hyperbola with foci (±3√5, 0) and latus rectum of length 8; also find the hyperbola with foci (0, ±√10) passing through (2, 3)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Hyperbola Parameter Link (c² = a² + b², e > 1, LR = 2b²/a)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "hyperbola standard graph foci vertices asymptotes NCERT fig 10.29",
+              "search_video_query": "hyperbola standard equations eccentricity latus rectum class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Side-by-side plots of Fig. 10.29: (a) x²/9 − y²/16 = 1 opening left/right with vertices (±3, 0), foci (±5, 0), dashed guidelines x = ±3; (b) y²/16 − x²/1 = 1 opening up/down with vertices (0, ±4), foci (0, ±√17)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

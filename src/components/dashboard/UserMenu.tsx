@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useTransition } from 'react'
+import React, { useState, useTransition } from 'react'
 import Link from 'next/link'
 import * as Menu from '@radix-ui/react-dropdown-menu'
 import {
@@ -79,17 +79,24 @@ function Item({
 }
 
 function Initial({ name, avatarUrl, size }: { name: string; avatarUrl?: string | null; size: string }) {
+  const [imgError, setImgError] = useState(false)
+  const showImage = Boolean(avatarUrl) && !imgError
   return (
     <div
       className={cn(
-        'flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-subtle bg-gradient-to-br from-accent-warm-soft to-surface',
+        'flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-subtle bg-canvas-soft',
         size
       )}
     >
-      {avatarUrl ? (
-        <img className="h-full w-full object-cover" alt="" src={avatarUrl} />
+      {showImage ? (
+        <img
+          className="h-full w-full object-cover"
+          alt=""
+          src={avatarUrl!}
+          onError={() => setImgError(true)}
+        />
       ) : (
-        <span className="font-semibold text-accent-warm">{name.charAt(0).toUpperCase()}</span>
+        <span className="font-semibold text-accent-warm">{(name || 'S').charAt(0).toUpperCase()}</span>
       )}
     </div>
   )
@@ -112,7 +119,7 @@ export function UserMenu({
       <Menu.Trigger asChild>
         <button
           type="button"
-          className="group flex cursor-pointer items-center gap-2.5 rounded-full border border-transparent p-1 pr-2 text-left transition-all hover:border-border-subtle hover:bg-surface hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm data-[state=open]:border-border-subtle data-[state=open]:bg-surface data-[state=open]:shadow-sm"
+          className="group flex cursor-pointer items-center gap-2.5 rounded-full border border-transparent p-1 pr-2 text-left transition-colors hover:border-border-subtle hover:bg-surface hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm data-[state=open]:border-border-subtle data-[state=open]:bg-surface data-[state=open]:shadow-sm"
           aria-label={`Account menu for ${name}`}
         >
           <div className="relative">
@@ -131,7 +138,7 @@ export function UserMenu({
           className="z-50 w-[19rem] origin-[var(--radix-dropdown-menu-content-transform-origin)] rounded-2xl border border-border-subtle bg-surface p-1.5 shadow-xl shadow-black/5 backdrop-blur-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2"
         >
           {/* Identity card */}
-          <div className="rounded-xl bg-gradient-to-br from-accent-warm-soft via-surface to-canvas-soft p-3">
+          <div className="rounded-xl border border-border-subtle/70 bg-canvas-soft p-3">
             <div className="flex items-center gap-3">
               <Initial name={name} avatarUrl={avatarUrl} size="h-11 w-11 text-base" />
               <div className="min-w-0 flex-1">
@@ -143,7 +150,7 @@ export function UserMenu({
           </div>
 
           <Menu.Group className="mt-1.5">
-            <Item href={`/dashboard/${userId}/profile`} icon={NotebookPen} label="Profile & notes" />
+            <Item href={`/dashboard/${userId}/progress`} icon={NotebookPen} label="Lessons & notes" />
             <Item href={settings('account')} icon={User} label="Account" />
             {onOpenQuickPreferences && (
               <Item icon={SlidersHorizontal} label="Quick preferences" onSelect={onOpenQuickPreferences} />

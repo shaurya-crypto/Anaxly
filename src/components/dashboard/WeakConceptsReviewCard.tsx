@@ -99,7 +99,7 @@ export function WeakConceptsReviewCard({
           return (
             <div
               key={mod.id}
-              className="bg-canvas rounded-2xl border border-border-subtle p-4 flex flex-col justify-between space-y-3 hover:border-ink-muted transition-all"
+              className="bg-canvas/85 rounded-2xl border border-border-subtle p-4 flex flex-col justify-between space-y-3 transition-[border-color,background-color] duration-150 hover:border-border-strong hover:bg-canvas"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
@@ -131,7 +131,7 @@ export function WeakConceptsReviewCard({
               <Link
                 href={`/dashboard/${userId}/class/${mod.id}`}
                 onClick={(e) => onModuleClick?.(e, mod.id)}
-                className="w-full inline-flex items-center justify-center gap-1.5 bg-surface hover:bg-canvas-soft text-ink-primary border border-border-subtle text-xs font-medium py-2 rounded-xl transition-all shadow-xs hover:border-ink-muted cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1.5 bg-surface hover:bg-canvas-soft text-ink-primary border border-border-subtle text-xs font-medium py-2 rounded-lg transition-colors active:scale-[0.98] shadow-xs hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm cursor-pointer"
               >
                 <span>Revise</span>
                 <ArrowRight className="w-3.5 h-3.5 text-primary" />

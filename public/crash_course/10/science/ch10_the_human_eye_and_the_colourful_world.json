@@ -1,0 +1,301 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Science",
+      "term": "Mid-Term",
+      "chapter_number": 10,
+      "chapter_title": "The Human Eye and the Colourful World",
+      "session_count": 2,
+      "ncert_pdf_filename": "jesc110.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-08",
+          "2027-01-09"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Human Eye Structure, Power of Accommodation & Near/Far Points",
+          "Myopia, Hypermetropia & Presbyopia (Causes, Ray Diagrams & Power Numericals)",
+          "Prism Refraction (Angle of Deviation) & Dispersion (VIBGYOR, Newton's Recombination)",
+          "Rainbow Formation (Refraction, Dispersion & Internal Reflection)",
+          "Atmospheric Refraction (Twinkling Stars vs Planets, Advance Sunrise/Delayed Sunset)",
+          "Tyndall Effect, Blue Sky & Red Danger Signals"
+        ],
+        "summary_60s": [
+          "Human eye (~2.3 cm diameter): Most refraction occurs at outer surface of CORNEA; crystalline lens makes fine focal adjustments via CILIARY MUSCLES (relaxed → thin lens, larger f, distant view; contracted → thick lens, smaller f, near view). Iris controls pupil size; real, inverted image forms on retina.",
+          "Normal eye range: Near point (least distance of distinct vision) = 25 cm; Far point = infinity (∞). Image distance inside the eye stays CONSTANT (~2.3 cm) even as object distance changes because ciliary muscles adjust focal length!",
+          "Three refractive defects: (1) Myopia (near-sighted, image IN FRONT of retina; excessive lens curvature or elongated eyeball → CONCAVE lens, f = −far point); (2) Hypermetropia (far-sighted, image BEHIND retina; long focal length or small eyeball → CONVEX lens, u = −25 cm, v = −near point); (3) Presbyopia (ageing weak ciliary muscles → bifocal: upper concave, lower convex). Cataract = milky/cloudy lens (surgery).",
+          "Prism & Dispersion: Inclined prism faces bend emergent ray by angle of deviation ∠D; white light splits into VIBGYOR (Violet bends MOST, Red bends LEAST). Inverted second prism recombines spectrum back into white light (Fig. 10.6). Rainbow forms opposite the Sun via refraction + dispersion + internal reflection + refraction in raindrops.",
+          "Atmospheric refraction: Twinkling of stars (point-sized sources whose apparent higher position fluctuates in turbulent air); planets don't twinkle (extended sources average variations to zero). Sun appears 2 min BEFORE actual sunrise and 2 min AFTER actual sunset (+4 min total daylight).",
+          "Scattering of light: Tyndall effect makes light beams visible in smoke/forest mist. Fine air molecules scatter shorter blue wavelengths (~1.8× shorter than red) strongly → clear sky appears BLUE (astronauts/high altitude see DARK sky due to no atmosphere). Red scatters LEAST through fog/smoke → danger signals are red."
+        ],
+        "flashcards": [
+          {
+            "front": "Where does MOST of the refraction of light entering the human eye occur?",
+            "back": "At the outer surface of the CORNEA (NOT the crystalline lens! The crystalline lens only provides finer focal-length adjustments for accommodation).",
+            "tag": "Anatomy MCQ Trap"
+          },
+          {
+            "front": "What happens to the IMAGE DISTANCE inside the eye when we move an object farther away (Exercise Q9)?",
+            "back": "It remains CONSTANT! Because the retina's distance from the eye lens is fixed (~2.3 cm); instead, ciliary muscles relax to INCREASE the focal length of the eye lens so the image stays sharp on the retina.",
+            "tag": "Classic CBSE Trap"
+          },
+          {
+            "front": "How do you set u and v in the Lens Formula for a Myopic vs Hypermetropic corrective lens numerical?",
+            "back": "MYOPIA (far point d): u = −∞, v = −d → f = −d (concave, P < 0). HYPERMETROPIA (near point d): u = −25 cm, v = −d → 1/f = 1/(−d) − 1/(−25) (convex, P > 0). Always convert f to METRES for Dioptres!",
+            "tag": "Numerical Playbook"
+          },
+          {
+            "front": "In a bifocal lens for presbyopia, which lens is on TOP and which is at the BOTTOM?",
+            "back": "UPPER portion = CONCAVE lens (for distant vision); LOWER portion = CONVEX lens (for reading / near vision).",
+            "tag": "Bifocal Memory"
+          },
+          {
+            "front": "Why do stars twinkle while planets do NOT twinkle?",
+            "back": "Stars are extremely distant point-sized light sources, so atmospheric refraction fluctuations cause rapid brightness flickering. Planets are much closer extended sources (many point sources), whose individual fluctuations average out to zero.",
+            "tag": "3-Mark Staple"
+          },
+          {
+            "front": "State the three optical phenomena responsible for Rainbow formation in raindrops (Fig. 10.8).",
+            "back": "(1) Refraction & Dispersion as sunlight enters the water droplet, (2) Internal reflection off the back inner surface of the droplet, and (3) Second refraction as rays exit toward the observer (always opposite the Sun).",
+            "tag": "Rainbow Steps"
+          },
+          {
+            "front": "Why does the sky appear dark (black) to an astronaut in space or passengers at very high altitudes?",
+            "back": "In space (no atmosphere) or at very high altitudes (negligible air particles), there is NO scattering of sunlight, so no scattered blue light reaches the eye and the sky looks dark.",
+            "tag": "Scattering Core"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "The far point of a myopic person is 80 cm in front of the eye. Find the nature and power of the corrective lens.",
+            "answer": "u = −∞, v = −80 cm → f = −80 cm = −0.8 m → P = 1/(−0.8) = −1.25 D (concave lens).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "u = −∞, v = −80 cm → f = −0.8 m",
+              "P = −1.25 D (concave lens)"
+            ]
+          },
+          {
+            "question": "A person needs −5.5 D for distant vision and +1.5 D for near vision. Find focal lengths of both lenses.",
+            "answer": "Distant: f₁ = 1/(−5.5) = −0.182 m (−18.2 cm); Near: f₂ = 1/(+1.5) = +0.667 m (+66.7 cm).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "f₁ = −0.182 m",
+              "f₂ = +0.667 m"
+            ]
+          },
+          {
+            "question": "The near point of a hypermetropic eye is 1 m. Find the power of the corrective convex lens (normal near point = 25 cm).",
+            "answer": "u = −25 cm = −0.25 m, v = −1 m → 1/f = 1/(−1) − 1/(−0.25) = −1 + 4 = +3 m⁻¹ → P = +3.0 D (convex lens).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "u = −0.25 m, v = −1 m",
+              "P = 1/f = +3.0 D (convex)"
+            ]
+          },
+          {
+            "question": "Why are 'danger' signal lights red in colour?",
+            "answer": "Red light has the longest wavelength in the visible spectrum (~1.8× blue), so it is scattered the LEAST by fog or smoke and remains clearly visible from a long distance.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Red has longest wavelength → least scattered by fog/smoke",
+              "Visible from far distance"
+            ]
+          },
+          {
+            "question": "Why is a normal eye unable to see clearly objects placed closer than 25 cm?",
+            "answer": "Because ciliary muscles cannot contract beyond a certain limit, so the focal length of the eye lens cannot be decreased below a minimum limit to focus closer objects on the retina.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Minimum focal-length limit of ciliary muscles / eye lens"
+            ]
+          },
+          {
+            "question": "A student sitting in the last row has difficulty reading the blackboard. Name the defect, its two causes, and its correction.",
+            "answer": "Myopia (near-sightedness). Causes: (1) excessive curvature of eye lens, (2) elongation of eyeball. Corrected using a concave lens of suitable power.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Myopia",
+              "Two causes + Concave lens correction"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-08",
+          "title": "Session 1: Human Eye Anatomy, Accommodation & Vision Defects (with Power Numericals)",
+          "description": "Map every functional part of the human eye (Fig. 10.1), explain power of accommodation and cataract, and master causes, 3-panel ray diagrams (Figs. 10.2–10.3), and corrective lens power numericals for myopia, hypermetropia, and presbyopia.",
+          "subtopics": [
+            "Human eye structure: cornea, aqueous humour, iris, pupil, crystalline lens, ciliary muscles, vitreous humour, retina, optic nerve (Fig. 10.1)",
+            "Power of accommodation, near point (25 cm), far point (∞), and cataract",
+            "Myopia (near-sightedness): causes, ray diagrams (Fig. 10.2), concave lens correction & numericals",
+            "Hypermetropia (far-sightedness): causes, ray diagrams (Fig. 10.3), convex lens correction & numericals",
+            "Presbyopia: ageing ciliary muscles/lens flexibility & bifocal lenses"
+          ],
+          "key_concepts": [
+            "Human Eye Parts & Power of Accommodation",
+            "Myopia vs Hypermetropia vs Presbyopia (Causes, Ray Diagrams & Corrections)",
+            "Corrective Lens Power Numericals (u, v Sign Convention)"
+          ],
+          "success_criteria": "Can draw all 3-part ray diagrams for myopia and hypermetropia cleanly, explain ciliary muscle relaxation vs contraction, and solve every vision-defect power numerical with proper cm → m conversion.",
+          "common_misconceptions": [
+            "Putting v = +80 cm instead of v = −80 cm for a myopic corrective lens (the virtual image formed by the spectacle lens MUST be on the SAME side as the object → v is NEGATIVE!).",
+            "Confusing myopia (near-sighted: sees NEAR clearly, NOT far!) with hypermetropia (far-sighted: sees FAR clearly, NOT near!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Power of Accommodation",
+              "definition": "The ability of the human eye lens to adjust its focal length via ciliary muscles so as to focus both distant and nearby objects sharply onto the retina.",
+              "si_units": ""
+            },
+            {
+              "concept": "Least Distance of Distinct Vision (Near Point)",
+              "definition": "The minimum distance from the eye at which an object can be seen most distinctly without strain (~25 cm for a normal young adult).",
+              "si_units": "cm"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Exercise Q6 & Q7 (Myopia & Hypermetropia Power Calculations)",
+              "problem": "(a) Far point of a myopic eye is 80 cm. Find nature and power of corrective lens. (b) Near point of a hypermetropic eye is 1 m. Find nature and power of corrective lens (normal near point = 25 cm).",
+              "given": "(a) Myopia: u = −∞, v = −80 cm = −0.80 m; (b) Hypermetropia: u = −25 cm = −0.25 m, v = −1 m.",
+              "formula": "Lens formula 1/f = 1/v − 1/u; Power P = 1/f(m).",
+              "substitution": "(a) 1/f = 1/(−0.80) − 1/(−∞); (b) 1/f = 1/(−1) − 1/(−0.25).",
+              "calculation": "Part (a) Myopia:\nStep 1: 1/f = 1/(−0.80) − 0 = −1/0.80 = −1.25 m⁻¹.\nStep 2: P = −1.25 D; f = −0.80 m = −80 cm → negative sign indicates CONCAVE lens.\nPart (b) Hypermetropia:\nStep 1: 1/f = −1 + 1/0.25 = −1 + 4 = +3.0 m⁻¹.\nStep 2: P = +3.0 D; f = +1/3 m ≈ +33.3 cm → positive sign indicates CONVEX lens.",
+              "finalAnswer": "(a) Concave lens, P = −1.25 D; (b) Convex lens, P = +3.0 D.",
+              "unit": "D"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Myopia vs Hypermetropia vs Presbyopia (Causes, Ray Diagrams & Corrections)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "diagram",
+                  "question": "Draw labelled ray diagrams showing (a) a hypermetropic eye and (b) its correction using a convex lens."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Human Eye Parts & Power of Accommodation",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "human eye labeled diagram NCERT figure 10.1",
+              "search_video_query": "human eye structure and power of accommodation animation",
+              "diagram_type": "image",
+              "what_to_make": "Clean labeled cross-section of Fig. 10.1 showing Cornea, Aqueous humour, Iris, Pupil, Crystalline lens, Ciliary muscles, Vitreous humour, Retina, and Optic nerve."
+            },
+            {
+              "concept_title": "Myopia vs Hypermetropia vs Presbyopia (Causes, Ray Diagrams & Corrections)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "myopia hypermetropia presbyopia comparison table class 10",
+              "search_video_query": "defects of vision myopia hypermetropia correction ray diagrams",
+              "diagram_type": "table",
+              "what_to_make": "3-row comparison table (Myopia, Hypermetropia, Presbyopia) with columns: Common Name, Image Forms Where?, Two Biological Causes, Corrective Lens & Sign of Power, Lens-Formula Setup (u, v)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-09",
+          "title": "Session 2: Prism Dispersion, Rainbow, Atmospheric Refraction & Scattering",
+          "description": "Trace prism refraction and angle of deviation (Activity 10.1, Fig. 10.4), explain VIBGYOR dispersion, Newton's inverted-prism recombination, and rainbow droplets (Activity 10.2, Figs. 10.5–10.8), and master atmospheric refraction and Tyndall/Rayleigh scattering (excluding sunrise/sunset sun colour per 2026–27 CBSE syllabus).",
+          "subtopics": [
+            "Refraction through a triangular glass prism: ∠A, ∠i, ∠r, ∠e, ∠D (Activity 10.1, Fig. 10.4)",
+            "Dispersion of white light into VIBGYOR & Newton's double-prism recombination (Activity 10.2, Figs. 10.5–10.6)",
+            "Rainbow formation by atmospheric raindrops (Figs. 10.7–10.8)",
+            "Atmospheric refraction: twinkling of stars vs non-twinkling planets, advance sunrise & delayed sunset (+2 min each, Figs. 10.9–10.10)",
+            "Scattering of light: Tyndall effect, why clear sky is blue, dark sky in space, red danger signals"
+          ],
+          "key_concepts": [
+            "Prism Angle of Deviation & VIBGYOR Dispersion / Recombination",
+            "Rainbow Formation & Atmospheric Refraction Phenomena",
+            "Tyndall Effect & Wavelength-Dependent Scattering (Blue Sky & Red Signals)"
+          ],
+          "success_criteria": "Can label every angle in Fig. 10.4, explain why violet bends most and red least, draw Newton's recombination and rainbow droplet diagrams, and distinguish atmospheric refraction phenomena from scattering phenomena.",
+          "common_misconceptions": [
+            "Confusing the cause of twinkling stars (ATMOSPHERIC REFRACTION) with the cause of blue sky (SCATTERING OF LIGHT).",
+            "In a prism dispersion diagram, placing Red at the bottom and Violet at the top (Violet bends MOST toward the prism base → Violet is at the BOTTOM, Red at the TOP!).",
+            "Studying 'reddish colour of sun at sunrise/sunset' for board exams (explicitly EXCLUDED in CBSE 2026–27 syllabus!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Dispersion & Spectrum",
+              "definition": "The splitting of white light into its seven component colours (VIBGYOR) on passing through a prism is dispersion; the resulting coloured band is called a spectrum.",
+              "si_units": ""
+            },
+            {
+              "concept": "Tyndall Effect",
+              "definition": "The scattering of a beam of light by colloidal/minute suspended particles (smoke, dust, water droplets in forest mist) making the path of the light beam visible.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Activity 10.1 & Activity 10.2 (Prism Deviation, Dispersion & Recombination)",
+              "problem": "Trace a light ray through a triangular glass prism ABC (Fig. 10.4), explain why white light disperses into VIBGYOR (Fig. 10.5), and show how Newton proved sunlight consists of 7 colours (Fig. 10.6).",
+              "given": "Triangular glass prism ABC with prism angle ∠A; narrow beam of white sunlight.",
+              "formula": "Bending toward normal at face AB (air → glass) and away from normal at face AC (glass → air), BOTH toward the prism base BC.",
+              "substitution": "Incident ray PE → Refracted ray EF → Emergent ray FS; angle between extended PE and backward-extended FS = ∠D (angle of deviation).",
+              "calculation": "Step 1 (Activity 10.1): Unlike a parallel-sided glass slab where bendings cancel, inclined prism faces AB and AC cause both refractions to bend the ray downward toward base BC, producing net deviation ∠D.\nStep 2 (Activity 10.2 — Dispersion): Different colours travel at slightly different speeds in glass, so they bend by different angles: Red bends LEAST (top), Violet bends MOST (bottom) → VIBGYOR spectrum.\nStep 3 (Newton's Recombination, Fig. 10.6): Placing an identical second prism P₂ inverted next to P₁ bends the dispersed rays back together so white light emerges from P₂, proving white light is a composite of 7 colours.",
+              "finalAnswer": "Prism deviates ray by ∠D; disperses white light (Red least, Violet most); inverted prism recombines to white light.",
+              "unit": "°"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Rainbow Formation & Atmospheric Refraction Phenomena",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "diagram",
+                  "question": "Explain with diagrams: (i) why stars appear higher than their actual position and twinkle while planets do not, and (ii) advance sunrise and delayed sunset."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Tyndall Effect & Wavelength-Dependent Scattering (Blue Sky & Red Signals)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "conceptual",
+                  "question": "Why is the clear sky blue on Earth, dark to an astronaut in space, and why are clouds white (larger particles)?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Prism Angle of Deviation & VIBGYOR Dispersion / Recombination",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "refraction and dispersion through glass prism NCERT figure 10.4 10.5",
+              "search_video_query": "dispersion of light through prism and rainbow class 10",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 10.4 labeled glass prism ABC showing incident ray PE, normals NN' and MM', refracted ray EF, emergent ray FS, and dotted intersection G marking Angle of Deviation ∠D, alongside Fig. 10.6 inverted-prism recombination."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

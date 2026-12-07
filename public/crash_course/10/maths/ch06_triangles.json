@@ -1,0 +1,491 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 6,
+      "chapter_title": "Triangles",
+      "session_count": 3,
+      "ncert_pdf_filename": "jemh106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30"
+        ],
+        "board_weightage_marks": 9,
+        "high_yield_tags": [
+          "Basic Proportionality Theorem (Thales Theorem) Proof",
+          "Converse of BPT & Trapezium Diagonals",
+          "AA / AAA, SSS, SAS Similarity Criteria",
+          "Vertex Correspondence Ordering",
+          "Shadow-Height & Median Similarity Proofs"
+        ],
+        "summary_60s": [
+          "Two polygons of the same number of sides are similar iff (i) corresponding angles are equal AND (ii) corresponding sides are proportional. All congruent figures are similar, but similar figures need not be congruent.",
+          "Theorem 6.1 (BPT / Thales): If a line DE ∥ BC intersects AB at D and AC at E in △ABC, then AD/DB = AE/EC (and corollaries AD/AB = AE/AC, DB/AB = EC/AC).",
+          "Theorem 6.2 (Converse of BPT): If a line divides two sides of a triangle in the same ratio (AD/DB = AE/EC), then the line is parallel to the third side (DE ∥ BC).",
+          "Three Triangle Similarity Criteria: AA (or AAA — two pairs of equal angles suffice), SSS (all three pairs of corresponding sides proportional), SAS (two pairs of sides proportional AND the INCLUDED angles equal).",
+          "Vertex order in △ABC ∼ △DEF is mandatory: A ↔ D, B ↔ E, C ↔ F gives AB/DE = BC/EF = CA/FD and ∠A = ∠D, ∠B = ∠E, ∠C = ∠F.",
+          "For similar triangles, corresponding medians, altitudes, and angle bisectors are in the exact same ratio as corresponding sides."
+        ],
+        "flashcards": [
+          {
+            "front": "Why are a square and a rectangle NOT similar, and a square and a rhombus NOT similar?",
+            "back": "Square vs rectangle: corresponding angles are all 90° (equal) but sides are NOT proportional. Square vs rhombus: sides are proportional but corresponding angles are NOT equal. Polygons need BOTH!",
+            "tag": "Counterexample"
+          },
+          {
+            "front": "State the exact 4 construction lines needed to prove BPT (Theorem 6.1).",
+            "back": "In △ABC with DE ∥ BC: join BE and CD, and draw perpendiculars DM ⊥ AC and EN ⊥ AB. Then compare ar(△ADE)/ar(△BDE) and ar(△ADE)/ar(△DEC), noting ar(△BDE) = ar(△DEC) on same base DE between parallels DE ∥ BC.",
+            "tag": "5-Mark Board Proof"
+          },
+          {
+            "front": "In △ABC with DE ∥ BC, if you need the full side AB instead of DB, what quick corollary of BPT applies?",
+            "back": "AD/AB = AE/AC (obtained by inverting AD/DB = AE/EC to DB/AD = EC/AE, adding 1 to both sides, and inverting back). Also note DE/BC = AD/AB (NOT AD/DB!).",
+            "tag": "Ratio Trap"
+          },
+          {
+            "front": "What is the biggest trap in SAS similarity?",
+            "back": "The equal angle MUST be the INCLUDED angle between the two proportional sides! If the equal angle is not between those two sides (SSA), similarity is NOT guaranteed (see Ex 6.3 Q1(v)).",
+            "tag": "SAS Trap"
+          },
+          {
+            "front": "If AB/RQ = BC/QP = CA/PR, how must you write the similarity symbolically?",
+            "back": "Match opposite vertices: △ABC ∼ △RQP (NOT △ABC ∼ △PQR!). Here ∠A = ∠R, ∠B = ∠Q, ∠C = ∠P.",
+            "tag": "Vertex Order Trap"
+          },
+          {
+            "front": "How do you prove OA/OC = OB/OD for a trapezium ABCD (AB ∥ DC) with diagonals intersecting at O?",
+            "back": "Method 1 (Similarity): In △AOB and △COD, ∠OAB = ∠OCD (alternate), ∠OBA = ∠ODC (alternate), ∠AOB = ∠COD (VOA) → △AOB ∼ △COD (AA) → OA/OC = OB/OD. Method 2 (BPT): Draw OE ∥ AB through O.",
+            "tag": "Two-Way Proof"
+          },
+          {
+            "front": "In shadow-length problems (girl walking away from lamp-post at speed v for t sec), what are the two similar triangles?",
+            "back": "Right △ABE (lamp-post) and right △CDE (girl) share angle ∠E and have ∠B = ∠D = 90° → △ABE ∼ △CDE (AA) → (BD + DE)/DE = AB/CD. Remember to convert cm to m!",
+            "tag": "Unit Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "In △ABC, DE ∥ BC with AD = 1.5 cm, DB = 3 cm, AE = 1 cm. Find EC.",
+            "answer": "By BPT: AD/DB = AE/EC → 1.5/3 = 1/EC → 1/2 = 1/EC → EC = 2 cm.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Apply BPT AD/DB = AE/EC",
+              "Substitute 1.5/3 = 1/EC → EC = 2 cm"
+            ]
+          },
+          {
+            "question": "In △PQR, points E on PQ and F on PR have PE = 4 cm, QE = 4.5 cm, PF = 8 cm, RF = 9 cm. Is EF ∥ QR?",
+            "answer": "PE/QE = 4/4.5 = 8/9 and PF/RF = 8/9. Since PE/QE = PF/RF, by Converse of BPT (Theorem 6.2), EF ∥ QR.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Compute both ratios = 8/9",
+              "Cite Converse of BPT → EF ∥ QR"
+            ]
+          },
+          {
+            "question": "Given △ODC ∼ △OBA with ∠BOC = 125° and ∠CDO = 70°, find ∠DOC, ∠DCO, and ∠OAB.",
+            "answer": "∠DOC = 180° − 125° = 55° (linear pair); ∠DCO = 180° − (70° + 55°) = 55°; since △ODC ∼ △OBA, ∠OAB = ∠OCD = 55°.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Linear pair ∠DOC = 55°",
+              "Angle sum ∠DCO = 55°",
+              "Corresponding angle ∠OAB = ∠OCD = 55°"
+            ]
+          },
+          {
+            "question": "A vertical pole of length 6 m casts a 4 m shadow while a tower casts a 28 m shadow at the same time. Find the height of the tower.",
+            "answer": "Sun's elevation is equal → right triangles are similar (AA): h/6 = 28/4 = 7 → h = 42 m.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Set up proportion h/6 = 28/4 via AA similarity",
+              "Compute h = 42 m"
+            ]
+          },
+          {
+            "question": "In △ABC, D is a point on BC such that ∠ADC = ∠BAC. Show that CA² = CB × CD.",
+            "answer": "In △ABC and △DAC: ∠BAC = ∠ADC (given) and ∠C = ∠C (common) → △ABC ∼ △DAC (AA) → CB/CA = CA/CD → CA² = CB × CD.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Prove △ABC ∼ △DAC by AA",
+              "Write CB/CA = CA/CD and cross-multiply"
+            ]
+          },
+          {
+            "question": "Are two equilateral triangles of sides 3 cm and 7 cm similar? What is their scale factor?",
+            "answer": "Yes, all equilateral triangles are similar (all angles 60°, sides proportional); scale factor is 3 : 7.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Confirm similarity (all angles 60°)",
+              "State scale factor 3 : 7"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-28",
+          "title": "Session 1: Similar Figures & Basic Proportionality Theorem (BPT)",
+          "description": "Distinguish similarity from congruence with geometric counterexamples, master the complete CBSE board proof of Theorem 6.1 (BPT / Thales Theorem) and its converse Theorem 6.2, and apply BPT to triangles and trapeziums.",
+          "subtopics": [
+            "Similar vs congruent figures; conditions for polygon similarity",
+            "Theorem 6.1: Basic Proportionality Theorem (complete proof)",
+            "Theorem 6.2: Converse of BPT (statement and application)",
+            "BPT corollaries (AD/AB = AE/AC) and trapezium parallel-line problems"
+          ],
+          "key_concepts": [
+            "Two Necessary Conditions for Polygon Similarity",
+            "Theorem 6.1 (BPT) Proof via Equal-Area Triangles",
+            "Theorem 6.2 (Converse of BPT) & Multi-Triangle Chaining"
+          ],
+          "success_criteria": "Can reproduce the complete Theorem 6.1 proof from memory with diagram and area reasoning, and solve all Exercise 6.2 numerical and proof problems by chaining BPT across adjacent triangles.",
+          "common_misconceptions": [
+            "Assuming DE/BC = AD/DB instead of DE/BC = AD/AB.",
+            "Using BPT when the line is not yet proved parallel to the third side.",
+            "Forgetting to justify ar(△BDE) = ar(△DEC) using 'same base DE and between the same parallels DE and BC'."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Similar Polygons",
+              "definition": "Two polygons of the same number of sides are similar if (i) their corresponding angles are equal and (ii) their corresponding sides are in the same ratio (proportion).",
+              "si_units": ""
+            },
+            {
+              "concept": "Basic Proportionality Theorem (Theorem 6.1)",
+              "definition": "If a line is drawn parallel to one side of a triangle to intersect the other two sides in distinct points, the other two sides are divided in the same ratio.",
+              "si_units": ""
+            },
+            {
+              "concept": "Converse of BPT (Theorem 6.2)",
+              "definition": "If a line divides any two sides of a triangle in the same ratio, then the line is parallel to the third side.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Theorem 6.1 (Basic Proportionality Theorem)",
+              "problem": "Prove that if a line is drawn parallel to one side of a triangle to intersect the other two sides in distinct points, the other two sides are divided in the same ratio.",
+              "given": "△ABC with a line DE ∥ BC intersecting AB at D and AC at E (Fig. 6.10).",
+              "formula": "Area of triangle = (1/2) × base × altitude; triangles on the same base and between the same parallels have equal areas.",
+              "substitution": "Construction: Join BE and CD; draw DM ⊥ AC and EN ⊥ AB.",
+              "calculation": "Step 1: ar(△ADE) = (1/2) × AD × EN and ar(△BDE) = (1/2) × DB × EN.\nStep 2: Divide: ar(△ADE) ÷ ar(△BDE) = [(1/2) × AD × EN] ÷ [(1/2) × DB × EN] = AD/DB ... (1).\nStep 3: Similarly, ar(△ADE) = (1/2) × AE × DM and ar(△DEC) = (1/2) × EC × DM.\nStep 4: Divide: ar(△ADE) ÷ ar(△DEC) = [(1/2) × AE × DM] ÷ [(1/2) × EC × DM] = AE/EC ... (2).\nStep 5: △BDE and △DEC lie on the same base DE and between the same parallel lines BC and DE, so ar(△BDE) = ar(△DEC) ... (3).\nStep 6: From (1), (2), and (3), LHS of (1) equals LHS of (2), hence AD/DB = AE/EC.",
+              "finalAnswer": "AD/DB = AE/EC (Proved).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Example 2 (Fig. 6.14 & Fig. 6.15)",
+              "problem": "ABCD is a trapezium with AB ∥ DC. E and F lie on non-parallel sides AD and BC such that EF ∥ AB. Show that AE/ED = BF/FC.",
+              "given": "Trapezium ABCD with AB ∥ DC and EF ∥ AB.",
+              "formula": "BPT (Theorem 6.1) applied twice via diagonal construction.",
+              "substitution": "Join diagonal AC intersecting EF at G. Since AB ∥ DC and EF ∥ AB, we have EF ∥ DC.",
+              "calculation": "Step 1: In △ADC, EG ∥ DC → by BPT, AE/ED = AG/GC ... (1).\nStep 2: In △CAB, GF ∥ AB → by BPT, CG/AG = CF/BF.\nStep 3: Take reciprocals of Step 2: AG/GC = BF/FC ... (2).\nStep 4: Equate (1) and (2): AE/ED = BF/FC.",
+              "finalAnswer": "AE/ED = BF/FC (Proved).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Example 3 (Fig. 6.16)",
+              "problem": "In △PQR, PS/SQ = PT/TR and ∠PST = ∠PRQ. Prove that △PQR is an isosceles triangle.",
+              "given": "PS/SQ = PT/TR and ∠PST = ∠PRQ.",
+              "formula": "Theorem 6.2 (Converse of BPT) + corresponding angles + sides opposite equal angles.",
+              "substitution": "PS/SQ = PT/TR → ST ∥ QR.",
+              "calculation": "Step 1: Since PS/SQ = PT/TR, by Theorem 6.2 (Converse of BPT), ST ∥ QR.\nStep 2: Therefore ∠PST = ∠PQR (corresponding angles) ... (1).\nStep 3: Given ∠PST = ∠PRQ ... (2).\nStep 4: From (1) and (2), ∠PQR = ∠PRQ.\nStep 5: Sides opposite equal angles in △PQR are equal → PQ = PR.",
+              "finalAnswer": "△PQR is an isosceles triangle (Proved).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Two Necessary Conditions for Polygon Similarity",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "conceptual",
+                  "question": "State whether quadrilateral PQRS (rhombus of side 1.5 cm) and ABCD (square of side 3 cm) in Fig. 6.8 are similar or not, and justify."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Theorem 6.1 (BPT) Proof via Equal-Area Triangles",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 12,
+                  "type": "proof",
+                  "question": "In Fig. 6.18, if LM ∥ CB and LN ∥ CD, prove that AM/AB = AN/AD."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 12,
+                  "type": "proof",
+                  "question": "In Fig. 6.19, DE ∥ AC and DF ∥ AE. Prove that BF/FE = BE/EC."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Theorem 6.2 (Converse of BPT) & Multi-Triangle Chaining",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "proof",
+                  "question": "The diagonals of a quadrilateral ABCD intersect at O such that AO/BO = CO/DO. Show that ABCD is a trapezium."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Theorem 6.1 (BPT) Proof via Equal-Area Triangles",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "basic proportionality theorem BPT proof diagram",
+              "search_video_query": "basic proportionality theorem proof class 10",
+              "diagram_type": "shape",
+              "what_to_make": "Draw △ABC (Fig. 6.10) with horizontal base BC, parallel segment DE ∥ BC, dashed diagonals BE and CD, and dashed perpendiculars EN ⊥ AB and DM ⊥ AC with right-angle markers, highlighting equal-area triangles △BDE and △DEC."
+            },
+            {
+              "concept_title": "Theorem 6.2 (Converse of BPT) & Multi-Triangle Chaining",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "trapezium BPT diagonal construction diagram",
+              "search_video_query": "example 2 triangles chapter 6 class 10",
+              "diagram_type": "shape",
+              "what_to_make": "Draw trapezium ABCD (Fig. 6.15) with AB ∥ EF ∥ DC and dashed diagonal AC crossing EF at G, shading △ADC and △CAB to show shared ratio AG/GC."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-29",
+          "title": "Session 2: Similarity Criteria (AA / AAA, SSS, SAS) & Symbolic Matching",
+          "description": "State and apply Theorems 6.3 (AAA/AA), 6.4 (SSS), and 6.5 (SAS) to prove triangle similarity, align vertices in exact symbolic correspondence, and solve missing-angle and side-ratio numericals.",
+          "subtopics": [
+            "Theorem 6.3: AAA and AA similarity criterion",
+            "Theorem 6.4: SSS similarity criterion",
+            "Theorem 6.5: SAS similarity criterion (included angle requirement)",
+            "Exact symbolic correspondence △ABC ∼ △RQP",
+            "Proving similarity in intersecting-chord, parallel-line, and altitude configurations"
+          ],
+          "key_concepts": [
+            "AA (Two-Angle) Similarity Criterion",
+            "SSS Proportional-Sides Criterion & Vertex Pairing",
+            "SAS Criterion & Strict Included-Angle Verification"
+          ],
+          "success_criteria": "Can select the fastest valid criterion (AA, SSS, or SAS) for any figure, write vertex correspondence without permutation mistakes, and deduce equal angles or proportional sides from similarity.",
+          "common_misconceptions": [
+            "Writing △ABC ∼ △PQR when side AB corresponds to RQ instead of PQ.",
+            "Claiming SAS similarity when the equal angle is NOT between the two proportional sides.",
+            "Thinking equal angles + proportional sides must BOTH be checked for triangles (unlike general polygons, for triangles one implies the other!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "AA Similarity Criterion",
+              "definition": "If two angles of one triangle are respectively equal to two angles of another triangle, then the two triangles are similar.",
+              "si_units": ""
+            },
+            {
+              "concept": "SSS Similarity Criterion (Theorem 6.4)",
+              "definition": "If in two triangles, sides of one triangle are proportional to the sides of the other triangle, then their corresponding angles are equal and the triangles are similar.",
+              "si_units": ""
+            },
+            {
+              "concept": "SAS Similarity Criterion (Theorem 6.5)",
+              "definition": "If one angle of a triangle is equal to one angle of another triangle and the sides including these angles are proportional, then the two triangles are similar.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 19,
+              "exact_heading": "Example 4 & Example 5 (Figs. 6.29–6.30)",
+              "problem": "(a) If PQ ∥ RS in Fig. 6.29, prove △POQ ∼ △SOR. (b) In Fig. 6.30, △ABC has AB = 3.8, BC = 6, CA = 3√3, ∠A = 80°, ∠B = 60°; △PQR has RQ = 7.6, QP = 12, PR = 6√3. Find ∠P.",
+              "given": "(a) PQ ∥ RS; (b) All 3 sides of △ABC and △PQR, plus ∠A = 80°, ∠B = 60°.",
+              "formula": "(a) Alternate interior angles + AA similarity; (b) SSS similarity + angle sum property (180°).",
+              "substitution": "(b) Match ratios: AB/RQ = 3.8/7.6, BC/QP = 6/12, CA/PR = 3√3/(6√3).",
+              "calculation": "Part (a):\nStep 1: Since PQ ∥ RS, ∠P = ∠S and ∠Q = ∠R (alternate interior angles).\nStep 2: ∠POQ = ∠SOR (vertically opposite angles) → △POQ ∼ △SOR (AAA/AA).\nPart (b):\nStep 1: Compute side ratios: AB/RQ = 3.8/7.6 = 1/2; BC/QP = 6/12 = 1/2; CA/PR = 3√3/(6√3) = 1/2.\nStep 2: All ratios equal 1/2 → △ABC ∼ △RQP (by SSS similarity).\nStep 3: Corresponding angles: ∠P = ∠C.\nStep 4: In △ABC, ∠C = 180° − (80° + 60°) = 40° → ∠P = 40°.",
+              "finalAnswer": "(a) △POQ ∼ △SOR (Proved); (b) ∠P = 40°.",
+              "unit": "°"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 20,
+              "exact_heading": "Example 6 (Fig. 6.31)",
+              "problem": "In Fig. 6.31, OA × OB = OC × OD. Show that ∠A = ∠C and ∠B = ∠D.",
+              "given": "OA × OB = OC × OD.",
+              "formula": "Rearrange product into proportion + vertically opposite angles → SAS similarity.",
+              "substitution": "OA/OC = OD/OB and ∠AOD = ∠COB.",
+              "calculation": "Step 1: Rewrite OA × OB = OC × OD as OA/OC = OD/OB ... (1).\nStep 2: ∠AOD = ∠COB (vertically opposite angles, included between the proportional sides) ... (2).\nStep 3: From (1) and (2), △AOD ∼ △COB (SAS similarity).\nStep 4: Corresponding angles of similar triangles are equal: ∠A = ∠C and ∠D = ∠B.",
+              "finalAnswer": "∠A = ∠C and ∠B = ∠D (Proved).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "AA (Two-Angle) Similarity Criterion",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 24,
+                  "type": "proof",
+                  "question": "In Fig. 6.38, altitudes AD and CE of △ABC intersect at P. Show that (i) △AEP ∼ △CDP, (ii) △ABD ∼ △CBE, (iii) △AEP ∼ △ADB, (iv) △PDC ∼ △BEC."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 24,
+                  "type": "proof",
+                  "question": "E is a point on side AD produced of parallelogram ABCD and BE intersects CD at F. Show that △ABE ∼ △CFB."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "SAS Criterion & Strict Included-Angle Verification",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 24,
+                  "type": "proof",
+                  "question": "In Fig. 6.36, QR/QS = QT/PR and ∠1 = ∠2. Show that △PQS ∼ △TQR."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "SAS Criterion & Strict Included-Angle Verification",
+              "preferred_tool": "draw_table",
+              "search_image_query": "triangle similarity criteria AA SSS SAS table",
+              "search_video_query": "criteria for similarity of triangles class 10",
+              "diagram_type": "table",
+              "what_to_make": "Comparison table of AA, SSS, and SAS similarity criteria showing Required Conditions, Valid Example, Common Invalid Trap (e.g., SSA non-included angle), and Resulting Conclusions."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-30",
+          "title": "Session 3: High-Yield Board Proofs (Medians, Shadows & Extended Constructions)",
+          "description": "Solve CBSE's toughest 4–5 mark similarity problems: lamp-post shadow calculations, proportional medians in similar triangles (Ex 6.3 Q12 & Q14), and angle-bisector similarity proofs.",
+          "subtopics": [
+            "Indirect height/shadow measurement using AA similarity (Example 7)",
+            "Proving corresponding medians are proportional (Example 8)",
+            "Ex 6.3 Q12 (two sides + base median) vs Q14 (two sides + included median via parallelogram construction)",
+            "Angle bisectors of similar triangles (Ex 6.3 Q10) and isosceles altitude proof (Q11)"
+          ],
+          "key_concepts": [
+            "Shadow & Indirect-Height Right-Triangle Similarity",
+            "Proportionality of Corresponding Medians & Angle Bisectors",
+            "Parallelogram-Doubling Construction for Ex 6.3 Q14"
+          ],
+          "success_criteria": "Can execute both standard median proofs (Q12 via half-base SSS/SAS and Q14 via extending AD to E with AD = DE) and solve shadow-length problems with clean unit conversion.",
+          "common_misconceptions": [
+            "Confusing Ex 6.3 Q12 (AB, BC, median AD → directly halve BC to get BD) with Q14 (AB, AC, median AD → requires extending AD to E with DE = AD!).",
+            "Forgetting to convert 90 cm to 0.9 m in Example 7 before setting up proportions."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Corresponding Parts of Similar Triangles",
+              "definition": "If △ABC ∼ △PQR, then corresponding angles are equal and corresponding sides, medians, altitudes, and angle bisectors are all in the same scale ratio.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 20,
+              "exact_heading": "Example 7 (Fig. 6.32)",
+              "problem": "A girl of height 90 cm walks away from the base of a 3.6 m high lamp-post at 1.2 m/s. Find the length of her shadow after 4 seconds.",
+              "given": "Lamp-post AB = 3.6 m, girl CD = 90 cm = 0.9 m, speed = 1.2 m/s, time = 4 s.",
+              "formula": "Distance = speed × time; AA similarity for right triangles △ABE and △CDE.",
+              "substitution": "BD = 1.2 × 4 = 4.8 m; let shadow DE = x m, so BE = (4.8 + x) m.",
+              "calculation": "Step 1: Convert girl's height: CD = 90/100 = 0.9 m.\nStep 2: Distance walked in 4 s: BD = 1.2 × 4 = 4.8 m.\nStep 3: In △ABE and △CDE: ∠B = ∠D = 90° (vertical) and ∠E = ∠E (common) → △ABE ∼ △CDE (AA).\nStep 4: Ratio of corresponding sides: BE/DE = AB/CD → (4.8 + x)/x = 3.6/0.9.\nStep 5: Simplify 3.6/0.9 = 4 → (4.8 + x)/x = 4 → 4.8 + x = 4x → 3x = 4.8 → x = 1.6 m.",
+              "finalAnswer": "1.6 m",
+              "unit": "m"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Example 8 (Fig. 6.33)",
+              "problem": "CM and RN are medians of △ABC and △PQR. If △ABC ∼ △PQR, prove: (i) △AMC ∼ △PNR, (ii) CM/RN = AB/PQ, (iii) △CMB ∼ △RNQ.",
+              "given": "△ABC ∼ △PQR; M is midpoint of AB, N is midpoint of PQ.",
+              "formula": "Similar triangle ratios + midpoint halving (AB = 2AM, PQ = 2PN) + SAS similarity.",
+              "substitution": "AB/PQ = BC/QR = CA/RP and ∠A = ∠P, ∠B = ∠Q, ∠C = ∠R.",
+              "calculation": "Step 1 (i): Substitute AB = 2AM and PQ = 2PN into AB/PQ = CA/RP → (2AM)/(2PN) = CA/RP → AM/PN = CA/RP.\nStep 2: Also ∠MAC = ∠NPR (since ∠A = ∠P) → △AMC ∼ △PNR (SAS similarity).\nStep 3 (ii): From △AMC ∼ △PNR, CM/RN = CA/RP. Since CA/RP = AB/PQ, we get CM/RN = AB/PQ.\nStep 4 (iii): Similarly BM/QN = (2BM)/(2QN) = AB/PQ = BC/QR and ∠B = ∠Q → △CMB ∼ △RNQ (SAS).",
+              "finalAnswer": "(i) △AMC ∼ △PNR, (ii) CM/RN = AB/PQ, (iii) △CMB ∼ △RNQ (Proved).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Proportionality of Corresponding Medians & Angle Bisectors",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 24,
+                  "type": "proof",
+                  "question": "CD and GH are bisectors of ∠ACB and ∠EGF (D on AB, H on FE). If △ABC ∼ △FEG, show that (i) CD/GH = AC/FG, (ii) △DCB ∼ △HGE, (iii) △DCA ∼ △HGF."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 25,
+                  "type": "proof",
+                  "question": "Sides AB and BC and median AD of △ABC are respectively proportional to sides PQ and QR and median PM of △PQR. Show that △ABC ∼ △PQR."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Parallelogram-Doubling Construction for Ex 6.3 Q14",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 25,
+                  "type": "proof",
+                  "question": "Sides AB and AC and median AD of △ABC are respectively proportional to sides PQ and PR and median PM of △PQR. Show that △ABC ∼ △PQR."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Shadow & Indirect-Height Right-Triangle Similarity",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "lamp post girl shadow similar triangles diagram",
+              "search_video_query": "triangles example 7 shadow length class 10",
+              "diagram_type": "shape",
+              "what_to_make": "Draw nested right triangles △ABE and △CDE (Fig. 6.32) with vertical lamp AB = 3.6 m, girl CD = 0.9 m, ground segment BD = 4.8 m, shadow DE = x m, right-angle markers at B and D, and shared vertex angle E."
+            },
+            {
+              "concept_title": "Parallelogram-Doubling Construction for Ex 6.3 Q14",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "median proportional triangle similarity parallelogram construction",
+              "search_video_query": "exercise 6.3 question 14 class 10 maths",
+              "diagram_type": "shape",
+              "what_to_make": "Draw △ABC and △PQR with medians AD and PM extended to E and N such that AD = DE and PM = MN, forming parallelograms ABEC and PQNR so △ABE ∼ △PQN by SSS."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

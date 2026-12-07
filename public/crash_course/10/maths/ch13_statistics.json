@@ -1,0 +1,400 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 13,
+      "chapter_title": "Statistics",
+      "session_count": 3,
+      "ncert_pdf_filename": "jemh113.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-13",
+          "2027-01-14",
+          "2027-01-15"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Mean: Direct, Assumed Mean & Step-Deviation",
+          "Missing Frequency in Mean Distribution",
+          "Mode of Grouped Data Formula",
+          "Median of Grouped Data & Less-Than/More-Than Conversion",
+          "Continuous Class Boundary Adjustment (Inclusive → Exclusive)",
+          "Two Missing Frequencies (x, y) & Empirical Relation"
+        ],
+        "summary_60s": [
+          "Class mark (midpoint): xᵢ = (Upper limit + Lower limit) ÷ 2. All three Mean methods give the EXACT same value for a given grouped table.",
+          "Three Mean formulae: Direct x̄ = ∑fᵢxᵢ ÷ ∑fᵢ; Assumed Mean x̄ = a + (∑fᵢdᵢ ÷ ∑fᵢ) where dᵢ = xᵢ − a; Step-Deviation x̄ = a + h × (∑fᵢuᵢ ÷ ∑fᵢ) where uᵢ = (xᵢ − a) ÷ h.",
+          "Mode of grouped data: Mode = l + [(f₁ − f₀) ÷ (2f₁ − f₀ − f₂)] × h, where modal class has maximum frequency f₁ (preceding f₀, succeeding f₂).",
+          "Median of grouped data: Locate median class whose cumulative frequency (cf) is just greater than (or equal to) n/2; then Median = l + [(n/2 − cf) ÷ f] × h, where cf is the cumulative frequency of the PRECEDING class!",
+          "Continuous class mandatory check: For inclusive intervals like 118–126, 127–135 (gap = 1), subtract 0.5 from lower limits and add 0.5 to upper limits (117.5–126.5, h = 9) BEFORE applying Mode or Median!",
+          "Empirical relationship: 3 Median = Mode + 2 Mean (used to find the third measure instantly when two are known)."
+        ],
+        "flashcards": [
+          {
+            "front": "In the Median formula l + [(n/2 − cf) ÷ f] × h, which class does 'cf' belong to vs 'f'?",
+            "back": "'f' is the frequency of the MEDIAN CLASS itself, whereas 'cf' is the cumulative frequency of the class IMMEDIATELY PRECEDING the median class! Mixing them is the #1 Statistics mistake.",
+            "tag": "Median Trap"
+          },
+          {
+            "front": "Why must inclusive classes like 118–126, 127–135 be made continuous for Mode and Median, and what is h?",
+            "back": "Because Mode and Median assume no gaps between classes! Adjust by ±0.5 → 117.5–126.5, 126.5–135.5. Notice class size h = 126.5 − 117.5 = 9 (NOT 126 − 118 = 8!).",
+            "tag": "Class-Width Trap"
+          },
+          {
+            "front": "When given a 'Less than 140, Less than 145, ...' table, are the numbers frequencies (f) or cumulative frequencies (cf)?",
+            "back": "They are ALREADY cumulative frequencies (cf)! Obtain individual frequencies by subtracting consecutive entries: f₁ = cf₁, f₂ = cf₂ − cf₁, f₃ = cf₃ − cf₂, ...",
+            "tag": "Cumulative Table Trap"
+          },
+          {
+            "front": "In missing-frequency Median problems (Example 8: Median = 525, n = 100), how do you pick the median class when x and y are unknown?",
+            "back": "Directly from the GIVEN MEDIAN VALUE! Since 525 lies inside 500–600, the median class MUST be 500–600! Then solve 525 = 500 + [(50 − (36 + x))/20] × 100 for x, and use total frequency for y.",
+            "tag": "5-Mark Board Trick"
+          },
+          {
+            "front": "What happens in the Mode formula if the modal class is the VERY FIRST class or the VERY LAST class?",
+            "back": "If first class → preceding frequency f₀ = 0; if last class → succeeding frequency f₂ = 0.",
+            "tag": "Boundary Edge Case"
+          },
+          {
+            "front": "State the Empirical Relationship connecting Mean, Median, and Mode.",
+            "back": "3 Median = Mode + 2 Mean (equivalently: Mode = 3 Median − 2 Mean).",
+            "tag": "1-Mark MCQ Staple"
+          },
+          {
+            "front": "When should you choose Direct vs Assumed Mean vs Step-Deviation for Mean?",
+            "back": "Small xᵢ and fᵢ → Direct; Large xᵢ with unequal/awkward gaps → Assumed Mean; Large xᵢ whose deviations dᵢ share a common factor h → Step-Deviation (even with unequal class widths if h divides all dᵢ!).",
+            "tag": "Speed Strategy"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If Mean = 28 and Median = 30 for a moderately skewed distribution, find Mode using the empirical relation.",
+            "answer": "3 Median = Mode + 2 Mean → Mode = 3(30) − 2(28) = 90 − 56 = 34.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "State 3 Median = Mode + 2 Mean",
+              "Compute 90 − 56 = 34"
+            ]
+          },
+          {
+            "question": "Convert inclusive class 50–52, 53–55, 56–58 to continuous form and state class size h and class mark of 53–55.",
+            "answer": "49.5–52.5, 52.5–55.5, 55.5–58.5; h = 52.5 − 49.5 = 3; class mark = (53 + 55)/2 = 54 (unchanged!).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Adjust boundaries by ±0.5 → h = 3",
+              "Class mark = 54"
+            ]
+          },
+          {
+            "question": "In a grouped distribution, modal class is 40–55 with f₀ = 3, f₁ = 7, f₂ = 6. Find the Mode.",
+            "answer": "Mode = 40 + [(7 − 3) ÷ (14 − 3 − 6)] × 15 = 40 + (4/5) × 15 = 40 + 12 = 52.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Substitute l = 40, h = 15, f₀ = 3, f₁ = 7, f₂ = 6",
+              "Compute 40 + 12 = 52"
+            ]
+          },
+          {
+            "question": "For a grouped data with n = 53, median class 60–70 has f = 7 and preceding cf = 22. Find the Median.",
+            "answer": "n/2 = 26.5; Median = 60 + [(26.5 − 22) ÷ 7] × 10 = 60 + 45/7 ≈ 66.43.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Use n/2 = 26.5, cf = 22, f = 7, h = 10",
+              "Compute 60 + 45/7 ≈ 66.43"
+            ]
+          },
+          {
+            "question": "In a step-deviation table with a = 50, h = 10, ∑fᵢ = 35, and ∑fᵢuᵢ = −36, compute the Mean.",
+            "answer": "x̄ = 50 + 10 × (−36/35) = 50 − 360/35 = 50 − 10.29 = 39.71.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Apply x̄ = a + h(∑fᵢuᵢ / ∑fᵢ)",
+              "Compute 50 − 10.29 = 39.71"
+            ]
+          },
+          {
+            "question": "Given 'Less than 20: 4, Less than 30: 11, Less than 40: 29', find the frequency of class 30–40.",
+            "answer": "f(30–40) = cf(40) − cf(30) = 29 − 11 = 18.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Subtract consecutive cumulative frequencies 29 − 11 = 18"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-13",
+          "title": "Session 1: Mean of Grouped Data (Direct, Assumed Mean & Step-Deviation)",
+          "description": "Compute the mean of grouped frequency distributions using all three NCERT methods, prove algebraically why they yield identical answers, handle unequal class widths, and solve missing-frequency mean problems.",
+          "subtopics": [
+            "Class marks xᵢ = (Lower + Upper)/2 and mid-point assumption",
+            "Direct method x̄ = ∑fᵢxᵢ ÷ ∑fᵢ",
+            "Assumed Mean method x̄ = a + ∑fᵢdᵢ ÷ ∑fᵢ",
+            "Step-Deviation method x̄ = a + h × (∑fᵢuᵢ ÷ ∑fᵢ) including unequal class sizes (Example 3)",
+            "Finding missing frequency f when mean is given (Ex 13.1 Q3)"
+          ],
+          "key_concepts": [
+            "Class Marks & Direct Method",
+            "Assumed Mean & Step-Deviation Simplification",
+            "Solving Missing-Frequency Mean Equations"
+          ],
+          "success_criteria": "Can build clean 5–6 column statistical tables without arithmetic errors, choose the fastest method per dataset, and solve for unknown frequency f cleanly.",
+          "common_misconceptions": [
+            "Forgetting to multiply (∑fᵢuᵢ ÷ ∑fᵢ) by h in Step-Deviation.",
+            "Adding f incorrectly in ∑fᵢ = 44 + f (forgetting f in the denominator when solving Ex 13.1 Q3!).",
+            "Thinking inclusive intervals change class marks (note: midpoint of 50–52 is 51, identical to 49.5–52.5!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Class Mark (xᵢ)",
+              "definition": "The representative midpoint of a class interval: xᵢ = (Upper class limit + Lower class limit) ÷ 2.",
+              "si_units": ""
+            },
+            {
+              "concept": "Step-Deviation Mean Formula",
+              "definition": "x̄ = a + h × (∑fᵢuᵢ ÷ ∑fᵢ), where a is the assumed mean, h is a common divisor of deviations, and uᵢ = (xᵢ − a) ÷ h.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Example 2 (Table 13.7)",
+              "problem": "Find the mean percentage of female teachers across 35 states/U.T. (classes 15–25 to 75–85, frequencies 6, 11, 7, 4, 4, 2, 1) using Step-Deviation and verify with Direct method.",
+              "given": "xᵢ = 20, 30, 40, 50, 60, 70, 80; fᵢ = 6, 11, 7, 4, 4, 2, 1; ∑fᵢ = 35.",
+              "formula": "x̄ = a + h × (∑fᵢuᵢ ÷ ∑fᵢ) with a = 50, h = 10.",
+              "substitution": "uᵢ = −3, −2, −1, 0, 1, 2, 3 → fᵢuᵢ = −18, −22, −7, 0, 4, 4, 3.",
+              "calculation": "Step 1: Sum negative fᵢuᵢ: −18 − 22 − 7 = −47; sum positive fᵢuᵢ: 4 + 4 + 3 = +11.\nStep 2: ∑fᵢuᵢ = −47 + 11 = −36.\nStep 3: x̄ = 50 + 10 × (−36 ÷ 35) = 50 − 360/35 = 50 − 72/7 ≈ 50 − 10.29 = 39.71.\nStep 4: Direct check: ∑fᵢxᵢ = 120 + 330 + 280 + 200 + 240 + 140 + 80 = 1390 → 1390 ÷ 35 = 39.71.",
+              "finalAnswer": "39.71%",
+              "unit": "%"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercise 13.1 Q3 (Missing Frequency f)",
+              "problem": "Daily pocket allowance classes 11–13, 13–15, 15–17, 17–19, 19–21, 21–23, 23–25 have frequencies 7, 6, 9, 13, f, 5, 4. If mean = ₹18, find f.",
+              "given": "xᵢ = 12, 14, 16, 18, 20, 22, 24; fᵢ = 7, 6, 9, 13, f, 5, 4; x̄ = 18.",
+              "formula": "Assumed mean with a = 18 (equals exact mean → ∑fᵢdᵢ MUST equal 0!).",
+              "substitution": "dᵢ = xᵢ − 18 = −6, −4, −2, 0, +2, +4, +6.",
+              "calculation": "Step 1: Compute fᵢdᵢ: 7(−6) = −42, 6(−4) = −24, 9(−2) = −18, 13(0) = 0, f(+2) = 2f, 5(+4) = 20, 4(+6) = 24.\nStep 2: Sum ∑fᵢdᵢ = (−42 − 24 − 18) + (20 + 24) + 2f = −84 + 44 + 2f = 2f − 40.\nStep 3: Since x̄ = a + (∑fᵢdᵢ)/(44 + f) and x̄ = a = 18, we immediately get (2f − 40)/(44 + f) = 0.\nStep 4: 2f − 40 = 0 → f = 20.",
+              "finalAnswer": "f = 20",
+              "unit": "children"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Assumed Mean & Step-Deviation Simplification",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 12,
+                  "type": "numerical",
+                  "question": "Find the mean number of mangoes per packing box for inclusive classes 50–52 (15), 53–55 (110), 56–58 (135), 59–61 (115), 62–64 (25)."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "numerical",
+                  "question": "Find the mean number of absentee days for unequal classes 0–6 (10), 6–10 (11), 10–14 (7), 14–20 (4), 20–28 (4), 28–38 (3), 38–40 (1)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Assumed Mean & Step-Deviation Simplification",
+              "preferred_tool": "draw_table",
+              "search_image_query": "mean direct assumed mean step deviation comparison table",
+              "search_video_query": "mean of grouped data three methods class 10",
+              "diagram_type": "table",
+              "what_to_make": "Comparison table contrasting Direct, Assumed Mean, and Step-Deviation across Formula, Auxiliary Columns, Best Use Case, and Worked Output on Example 2 (all giving 39.71)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-14",
+          "title": "Session 2: Mode of Grouped Data & Mean vs Mode Interpretation",
+          "description": "Identify the modal class of a continuous grouped distribution, execute the Mode formula cleanly (including edge cases where f₀ = 0 or f₂ = 0), and interpret what Mode vs Mean tells us in real-world data.",
+          "subtopics": [
+            "Modal class identification (maximum frequency)",
+            "Mode formula l + [(f₁ − f₀) ÷ (2f₁ − f₀ − f₂)] × h",
+            "Ensuring continuous equal-width classes before computing Mode",
+            "Comparing and interpreting Mode vs Mean (Example 6, Ex 13.2 Q1, Q3, Q4)"
+          ],
+          "key_concepts": [
+            "Modal Class & Interpolation Formula",
+            "Handling Zero Adjacent Frequencies & Decimal Rounding",
+            "Contextual Comparison of Mode vs Mean"
+          ],
+          "success_criteria": "Can compute Mode accurately for any grouped dataset, verify that the computed Mode lies strictly inside the modal class [l, l + h], and write concise one-line interpretations comparing Mean and Mode.",
+          "common_misconceptions": [
+            "Writing f₁ − f₀ − f₂ in the denominator instead of 2f₁ − f₀ − f₂ (forgetting the factor 2!).",
+            "Dividing only part of the expression or adding l BEFORE multiplying the fraction by h.",
+            "Obtaining a Mode outside the modal class interval (immediate red flag of arithmetic error!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Mode of Grouped Data",
+              "definition": "Mode = l + [(f₁ − f₀) ÷ (2f₁ − f₀ − f₂)] × h, where l is the lower limit of the modal class (highest frequency f₁), f₀ and f₂ are frequencies of preceding and succeeding classes, and h is class size.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Example 5",
+              "problem": "Find the mode of family sizes: 1–3 (7), 3–5 (8), 5–7 (2), 7–9 (2), 9–11 (1).",
+              "given": "Maximum frequency is 8 in class 3–5 → modal class = 3–5, l = 3, h = 2, f₁ = 8, f₀ = 7, f₂ = 2.",
+              "formula": "Mode = l + [(f₁ − f₀) ÷ (2f₁ − f₀ − f₂)] × h.",
+              "substitution": "Mode = 3 + [(8 − 7) ÷ (2 × 8 − 7 − 2)] × 2.",
+              "calculation": "Step 1: Numerator = 8 − 7 = 1.\nStep 2: Denominator = 16 − 7 − 2 = 7.\nStep 3: Mode = 3 + (1/7) × 2 = 3 + 2/7 = 3 + 0.2857... ≈ 3.286.\nStep 4: Sanity check: 3.286 lies inside [3, 5].",
+              "finalAnswer": "3.286",
+              "unit": "members"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Modal Class & Interpolation Formula",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 16,
+                  "type": "numerical",
+                  "question": "Determine the modal lifetime of 225 electrical components: 0–20 (10), 20–40 (35), 40–60 (52), 60–80 (61), 80–100 (38), 100–120 (29)."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 17,
+                  "type": "numerical",
+                  "question": "Find the mode of runs scored by top batsmen (Ex 13.2 Q5): 3000–4000 (4), 4000–5000 (18), 5000–6000 (9), 6000–7000 (7), 7000–8000 (6), 8000–9000 (3), 9000–10000 (1), 10000–11000 (1)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Modal Class & Interpolation Formula",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "histogram modal class f0 f1 f2 mode visualization",
+              "search_video_query": "mode of grouped data class 10 maths",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Draw histogram bars for Example 5 family sizes [1–3: 7, 3–5: 8, 5–7: 2, 7–9: 2, 9–11: 1], highlighting the tallest modal bar (3–5, f₁ = 8) flanked by f₀ = 7 and f₂ = 2, marking Mode = 3.286 inside [3, 5]."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-15",
+          "title": "Session 3: Median of Grouped Data, Cumulative Conversions & Empirical Relation",
+          "description": "Construct cumulative frequency tables, convert less-than/more-than distributions and inclusive intervals into continuous class tables, compute Median including two-missing-frequency board questions (x, y), and apply 3 Median = Mode + 2 Mean.",
+          "subtopics": [
+            "Less-than and more-than cumulative frequency distributions",
+            "Locating the median class via n/2 and applying Median = l + [(n/2 − cf) ÷ f] × h",
+            "Converting 'Below / Less than' tables to class intervals & frequencies (Example 7, Ex 13.3 Q3)",
+            "Converting inclusive classes to continuous boundaries (Ex 13.3 Q4: leaf lengths)",
+            "Two-missing-frequency Median problems (Example 8, Ex 13.3 Q2) and Empirical Relation"
+          ],
+          "key_concepts": [
+            "Cumulative Frequency & Median Class Interpolation",
+            "Less-Than Conversion & Continuous Boundary Adjustment",
+            "Two-Missing-Frequency (x, y) Problems & 3 Median = Mode + 2 Mean"
+          ],
+          "success_criteria": "Can execute all four median archetypes (standard table, less-than table, inclusive classes, and dual missing frequencies x, y) accurately and check that the final median lies inside the median class.",
+          "common_misconceptions": [
+            "Using the median class's OWN cumulative frequency as cf instead of the PRECEDING class's cf.",
+            "Forgetting to subtract consecutive values when converting a 'Below 20, Below 25, ...' table into frequencies.",
+            "Using h = 8 instead of h = 9 for inclusive classes 118–126, 127–135."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Median of Grouped Data",
+              "definition": "Median = l + [(n/2 − cf) ÷ f] × h, where l is the lower limit of the median class, n = ∑fᵢ, cf is the cumulative frequency of the class preceding the median class, f is the frequency of the median class, and h is the class size.",
+              "si_units": ""
+            },
+            {
+              "concept": "Empirical Relationship",
+              "definition": "3 Median = Mode + 2 Mean.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 24,
+              "exact_heading": "Example 7 (Table 13.16)",
+              "problem": "Heights of 51 girls: Less than 140 (4), < 145 (11), < 150 (29), < 155 (40), < 160 (46), < 165 (51). Find the median height.",
+              "given": "Less-than cumulative frequencies: 4, 11, 29, 40, 46, 51; n = 51.",
+              "formula": "fᵢ = cfᵢ − cfᵢ₋₁; Median = l + [(n/2 − cf) ÷ f] × h.",
+              "substitution": "n/2 = 51/2 = 25.5 → nearest cf > 25.5 is 29 → median class 145–150; l = 145, cf = 11, f = 29 − 11 = 18, h = 5.",
+              "calculation": "Step 1: Recover frequencies: Below 140 → 4; 140–145 → 11 − 4 = 7; 145–150 → 29 − 11 = 18; 150–155 → 11; 155–160 → 6; 160–165 → 5.\nStep 2: Median = 145 + [(25.5 − 11) ÷ 18] × 5 = 145 + (14.5 × 5) ÷ 18 = 145 + 72.5 ÷ 18.\nStep 3: 72.5 ÷ 18 ≈ 4.03 → Median = 145 + 4.03 = 149.03 cm.",
+              "finalAnswer": "149.03 cm",
+              "unit": "cm"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Example 8 (Two Missing Frequencies x and y)",
+              "problem": "The median of the following data (classes 0–100 to 900–1000, frequencies 2, 5, x, 12, 17, 20, y, 9, 7, 4) is 525 and total frequency is 100. Find x and y.",
+              "given": "Median = 525, n = 100 → n/2 = 50.",
+              "formula": "∑fᵢ = 100; Median = l + [(n/2 − cf) ÷ f] × h.",
+              "substitution": "Since 525 ∈ [500, 600], median class is 500–600: l = 500, f = 20, cf = 36 + x, h = 100.",
+              "calculation": "Step 1: Total frequency: 2 + 5 + x + 12 + 17 + 20 + y + 9 + 7 + 4 = 76 + x + y = 100 → x + y = 24 ... (1).\nStep 2: Cumulative frequency up to 400–500 is 2 + 5 + x + 12 + 17 = 36 + x.\nStep 3: Substitute into Median formula: 525 = 500 + [(50 − (36 + x)) ÷ 20] × 100.\nStep 4: 25 = (14 − x) × 5 → divide by 5: 5 = 14 − x → x = 9.\nStep 5: From (1): y = 24 − 9 = 15.",
+              "finalAnswer": "x = 9, y = 15",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Less-Than Conversion & Continuous Boundary Adjustment",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 29,
+                  "type": "numerical",
+                  "question": "Find the median length of 40 leaves given inclusive classes 118–126 (3), 127–135 (5), 136–144 (9), 145–153 (12), 154–162 (5), 163–171 (4), 172–180 (2)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Two-Missing-Frequency (x, y) Problems & 3 Median = Mode + 2 Mean",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 28,
+                  "type": "competency",
+                  "question": "If the median of classes 0–10 (5), 10–20 (x), 20–30 (20), 30–40 (15), 40–50 (y), 50–60 (5) with total frequency 60 is 28.5, find x and y."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Two-Missing-Frequency (x, y) Problems & 3 Median = Mode + 2 Mean",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "median grouped data missing frequency x y steps",
+              "search_video_query": "median missing frequency x and y class 10",
+              "diagram_type": "flowchart",
+              "what_to_make": "5-step flowchart: [1. Verify continuous classes & frequencies] → [2. Build cf column containing x, y] → [3. Equation 1 from total cf = n] → [4. Locate median class directly from GIVEN Median value] → [5. Plug into Median formula to solve x, then substitute into Eq 1 for y]."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

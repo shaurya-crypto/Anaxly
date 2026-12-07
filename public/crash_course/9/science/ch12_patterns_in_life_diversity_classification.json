@@ -1,0 +1,366 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Science",
+      "term": "Final-Term",
+      "chapter_number": 12,
+      "chapter_title": "Patterns in Life: Diversity and Classification",
+      "session_count": 2,
+      "ncert_pdf_filename": "iesc112.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-23",
+          "2027-01-25"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "India's Biodiversity Hotspots & Endemic Species",
+          "Evolution of Classification (2 → 3 → 4 → 5 Kingdoms & 3 Domains)",
+          "Whittaker's Five Kingdoms (Monera, Protista, Fungi, Plantae, Animalia)",
+          "Five Plant Classes (Thallophyta to Angiosperms)",
+          "Animal Phyla (8 Invertebrate Phyla, Protochordates & 5 Vertebrate Classes)",
+          "Taxonomic Hierarchy, Binomial Nomenclature, Viruses & Fossils"
+        ],
+        "summary_60s": [
+          "India hosts 4 global biodiversity hotspots (Western Ghats, Himalayas, Indo-Burma/NE India, Sundaland/Nicobar) with endemic species like Nilgiri tahr, Lion-tailed macaque, Nepenthes khasiana, Neelakurinji, Purple Frog, and Manipur's Sangai deer on Loktak phumdis.",
+          "Classification evolved with new tools: Aristotle (habitat) → Linnaeus 1758 (2 Kingdoms) → Haeckel 1866 (+Protista) → Copeland 1938 (+Monera) → Whittaker 1969 (5 Kingdoms: Monera, Protista, Fungi, Plantae, Animalia based on cell type, organisation, cell wall, nutrition & ecological role) → Carl Woese 1977 (3 Domains by DNA: Bacteria, Archaea, Eukarya).",
+          "Microbial & Fungal Kingdoms: Monera (unicellular prokaryotes: bacteria, cyanobacteria [oxygenated Earth 2.5 BYA], Ram Bux Singh biogas), Protista (unicellular eukaryotes: Amoeba, Paramecium, Euglena, Chlamydomonas), Fungi (chitin cell wall, saprophytic decomposers/mycelium, unicellular yeast, Penicillium; lichens = alga + fungus bioindicators).",
+          "Kingdom Plantae (cellulose wall, autotrophic) shows progressive land adaptation: Thallophyta (Spirogyra, aquatic thallus) → Bryophyta (moss/Marchantia, rhizoids, plant amphibians) → Pteridophyta (ferns, first vascular xylem/phloem, seedless) → Gymnosperms (pines, naked seeds on cones, no water needed) → Angiosperms (flowers & fruit-enclosed seeds, most diverse).",
+          "Kingdom Animalia (no cell wall, heterotrophic): 8 Invertebrate phyla (no notochord) — Porifera (cellular pores) → Cnidaria (tissues/tentacles, 1 opening) → Platyhelminthes (bilateral flatworms, 1 opening) → Nematoda (roundworms, 2 openings) → Annelida (segmented + body cavity) → Arthropoda (jointed legs + exoskeleton) → Mollusca (soft body + shell/muscular foot) → Echinodermata (spiny CaCO₃ endoskeleton); then Protochordates (Amphioxus) → Vertebrates (fish, amphibians, reptiles, birds, mammals).",
+          "Taxonomic hierarchy (broad → specific, fewer members & more shared traits moving down): Kingdom → Phylum → Class → Order → Family → Genus → Species. Binomial Nomenclature (Linnaeus): Genus (Capital) + species (lowercase), italicised or underlined (Panthera tigris, Mangifera indica). Acellular VIRUSES sit outside all 5 kingdoms!"
+        ],
+        "flashcards": [
+          {
+            "front": "Why is unicellular YEAST placed in Kingdom Fungi instead of Kingdom Protista (Exercise Q14)?",
+            "back": "Because yeast has a cell wall made of CHITIN and absorbs nutrients heterotrophically like other fungi, whereas protists lack chitin cell walls.",
+            "tag": "Exam Favorite"
+          },
+          {
+            "front": "Why are VIRUSES excluded from all five of Whittaker's kingdoms (Exercise Q8–Q10)?",
+            "back": "Whittaker's system begins with cellular organisation (prokaryotic vs eukaryotic cells); viruses are ACELLULAR (just genetic material + protein coat) and stay inactive outside a host cell.",
+            "tag": "Board Favorite"
+          },
+          {
+            "front": "Why are Bryophytes called 'amphibians of the plant kingdom', and what major upgrade distinguishes Pteridophytes from them?",
+            "back": "Bryophytes colonise moist land via rhizoids yet still need water for male gametes to swim to female cells. Pteridophytes (ferns) upgrade to true roots/stems/leaves AND vascular tissues (xylem & phloem), though they still lack seeds.",
+            "tag": "Plant Evolution"
+          },
+          {
+            "front": "What is a Lichen (patthar ke phool), and why is it a natural bioindicator?",
+            "back": "A symbiotic association of an autotrophic alga (makes food) and heterotrophic fungus (provides protection). Lichens change colour or die in air pollution, signalling clean air.",
+            "tag": "Symbiosis"
+          },
+          {
+            "front": "Trace the 4 major body-plan upgrades across Invertebrates: Porifera → Cnidaria → Platyhelminthes → Nematoda → Annelida → Arthropoda.",
+            "back": "Porifera (cellular) → Cnidaria (true tissues, 1 opening) → Platyhelminthes (bilateral symmetry) → Nematoda (2 openings: mouth & anus) → Annelida (segmentation + body cavity) → Arthropoda (jointed appendages + hard exoskeleton).",
+            "tag": "Animal Ladder"
+          },
+          {
+            "front": "In the taxonomic hierarchy (Kingdom → Species), which has FEWER organisms but MORE features in common: Class or Genus?",
+            "back": "GENUS! Moving down the pyramid narrows the group to fewer, much more closely related species (e.g., Panthera includes tiger & lion, far narrower than Class Mammalia).",
+            "tag": "Exercise Q12"
+          },
+          {
+            "front": "State the 3 rules of Binomial Nomenclature (Linnaeus) using Tiger and Mango.",
+            "back": "(1) Two Latinised words: Genus + species; (2) Genus starts with CAPITAL, species with lowercase; (3) Italicised when printed or underlined when handwritten (Panthera tigris, Mangifera indica).",
+            "tag": "Naming Rules"
+          },
+          {
+            "front": "Which Indian scientist founded the Birbal Sahni Institute of Palaeosciences (BSIP) in Lucknow, and what do fossil rock layers prove?",
+            "back": "Birbal Sahni studied fossil plants. Deeper/older rock strata hold simpler organisms while newer/upper layers contain progressively more complex life forms.",
+            "tag": "Fossil Evidence"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Hari says a garden animal is an insect; Meena says it is an earthworm. Which single feature confirms it is an insect?",
+            "answer": "Jointed legs (and hard exoskeleton) — hallmark of Phylum Arthropoda (Exercise Q1 option ii).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Jointed appendages / legs (0.5m)",
+              "Phylum Arthropoda (0.5m)"
+            ]
+          },
+          {
+            "question": "An unlabelled slide shows a single-celled organism with a true membrane-bound nucleus and multiple cilia. Name its kingdom and likely example.",
+            "answer": "Kingdom Protista (unicellular eukaryote) — e.g., Paramecium.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Kingdom Protista (0.5m)",
+              "Unicellular eukaryote / Paramecium (0.5m)"
+            ]
+          },
+          {
+            "question": "Differentiate Gymnosperms vs Angiosperms on two key features with one example each.",
+            "answer": "Gymnosperms (pine): naked seeds exposed on cones, no flowers/fruits. Angiosperms (gulmohar/mango): flowers present, seeds enclosed inside fruits.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Naked seeds on cones vs seeds in fruits/flowers (0.5m)",
+              "One valid example each (0.5m)"
+            ]
+          },
+          {
+            "question": "How does a hard external skeleton help a beetle (Arthropoda) survive better on dry land than an earthworm (Annelida)?",
+            "answer": "Protects soft organs from predators/injury, prevents water loss (desiccation), and anchors strong muscles for land/air movement.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Reduces water loss + protection (0.5m)",
+              "Supports muscle attachment for movement (0.5m)"
+            ]
+          },
+          {
+            "question": "In Exercise Q15 case study: Organism P has no true nucleus; Q is multicellular filamentous heterotroph with cell wall; R is unicellular eukaryote with flagella (mixotrophic); T is acellular. Classify P, Q, R, T.",
+            "answer": "P = Monera; Q = Fungi; R = Protista (Euglena); T = Virus (outside all 5 kingdoms).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "P Monera & Q Fungi (0.5m)",
+              "R Protista & T acellular Virus outside 5 kingdoms (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-23",
+          "title": "Session 1: Biodiversity Hotspots, Evolution of Kingdoms, Monera, Protista, Fungi & Plantae",
+          "description": "Exploring India's endemic biodiversity and hotspots (Pakke hornbills, Sangai deer), tracing classification from Aristotle to Whittaker's 5 Kingdoms and Woese's 3 Domains, and mastering Monera, Protista, Fungi, and the 5 progressive classes of Plantae.",
+          "subtopics": [
+            "12.1–12.4 Biodiversity, India's 4 Hotspots, Endemic Species & Need for Classification (Pakke Tiger Reserve Act 12.2)",
+            "12.5–12.6 Evolution of Systems (2 → 3 → 4 → 5 Kingdoms & 3 Domains) & Whittaker's Classification Criteria (Fig. 12.5)",
+            "12.6.1–12.6.3 Kingdom Monera (Bacteria, Cyanobacteria, Biogas), Protista (Hay Infusion Act 12.5) & Fungi (Chitin, Mycelium, Lichens)",
+            "12.6.4 Kingdom Plantae: Thallophyta → Bryophyta → Pteridophyta → Gymnosperms → Angiosperms (Table 12.3)"
+          ],
+          "key_concepts": [
+            "Biodiversity Hotspots & Evolution of Classification (Whittaker 5 Kingdoms & Woese 3 Domains)",
+            "Kingdoms Monera, Protista & Fungi (Criteria & Ecological Roles)",
+            "Five Classes of Kingdom Plantae: Evolutionary Conquest of Land (Table 12.3)"
+          ],
+          "success_criteria": "Student places any microbe, fungus, or plant into its exact kingdom/class using cellular and structural criteria, and explains the water-to-land progression from Thallophyta to Angiosperms.",
+          "common_misconceptions": [
+            "Grouping all single-celled organisms into one kingdom (fails because prokaryotic Monera lack a nucleus/organelles while eukaryotic Protista possess them — Exercise Q7!).",
+            "Thinking fungi are non-green plants (fungi have CHITIN walls, not cellulose, and are heterotrophic decomposers!).",
+            "Thinking ferns (Pteridophyta) produce seeds (they have xylem/phloem yet remain seedless and need water for fertilisation)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Biodiversity Hotspot & Endemic Species",
+              "definition": "Endemic species occur naturally ONLY in a specific geographical region (e.g., Nilgiri tahr, Sangai deer); biodiversity hotspots are regions rich in endemic species that have suffered significant habitat loss.",
+              "si_units": ""
+            },
+            {
+              "concept": "Five-Kingdom Classification (Whittaker, 1969)",
+              "definition": "Classification of cellular life into Monera, Protista, Fungi, Plantae, and Animalia based on cell type (prokaryotic/eukaryotic), body organisation (unicellular/multicellular), cell wall presence/composition, nutrition, and ecological role.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 250,
+              "exact_heading": "Exercise Q15 (Ecological Study Classification Key — Organisms P, Q, R, S, T)",
+              "problem": "Classify unknown specimens P (no true nucleus, extremophile), Q (multicellular filamentous, cell wall, no chlorophyll, saprophyte), R (unicellular, true nucleus, flagella, photosynthetic in light / heterotrophic in dark), S (multicellular, backbone, early aquatic respiration), and T (acellular, genetic material, inactive outside host).",
+              "given": "Whittaker's 5-kingdom decision tree (Fig. 12.5): Cellular? → Prokaryote/Eukaryote → Unicellular/Multicellular → Cell Wall & Nutrition.",
+              "formula": "Apply hierarchical binary criteria sequentially from cell structure down to nutrition.",
+              "substitution": "T lacks cells → Virus (outside 5 kingdoms). P lacks true nucleus → Monera. R is unicellular eukaryote → Protista (Euglena). Q is multicellular eukaryote with wall, no chlorophyll, absorptive → Fungi. S has backbone & early aquatic breathing → Animalia (Vertebrata — Amphibian).",
+              "calculation": "Separating R vs Q: level of organisation (unicellular vs multicellular). Grouping by habitat alone would wrongly merge aquatic R, S, and pond bacteria, hiding true evolutionary relationships!",
+              "finalAnswer": "P = Monera, Q = Fungi, R = Protista, S = Animalia (Amphibian), T = Acellular Virus (outside 5 kingdoms).",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Draw binary taxonomic identification decision tree classifying unknown specimens P, Q, R, S, T across Whittaker's 5 kingdoms and acellular viruses.",
+                "diagram_prompt": "Taxonomic decision key flowchart routing Cellular? (No → T: Virus) → Nucleus? (No → P: Monera) → Unicellular? (Yes → R: Protista) → Cell Wall? (Yes+Absorptive → Q: Fungi; No+Backbone → S: Amphibian/Animalia)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Biodiversity Hotspots & Evolution of Classification (Whittaker 5 Kingdoms & Woese 3 Domains)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 249,
+                  "type": "conceptual",
+                  "question": "Why is cellular organisation a more fundamental classification criterion than presence of xylem and phloem (Exercise Q4), and how did DNA studies lead Carl Woese (1977) to propose the 3-Domain system?"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Kingdoms Monera, Protista & Fungi (Criteria & Ecological Roles)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 250,
+                  "type": "competency",
+                  "question": "How did ancient cyanobacteria transform Earth's atmosphere 2.5 billion years ago? And if a newly found unicellular organism moves and photosynthesises, which features place it in Protista (Exercise Q13)?"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Five Classes of Kingdom Plantae: Evolutionary Conquest of Land (Table 12.3)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 249,
+                  "type": "conceptual",
+                  "question": "Both Bryophytes and Pteridophytes lack flowers and seeds — justify placing them in separate classes (Exercise Q11), and compare the vascular arrangement of a fern stem vs sunflower stem (Activity 12.7)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Biodiversity Hotspots & Evolution of Classification (Whittaker 5 Kingdoms & Woese 3 Domains)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "whittaker five kingdom classification concept map",
+              "search_video_query": "animated short video five kingdom classification whittaker",
+              "diagram_type": "flowchart",
+              "what_to_make": "Reproduce Fig. 12.5 decision tree: Living Organisms → Prokaryotes (Monera) vs Eukaryotes → Unicellular (Protista) vs Multicellular → With Cell Wall (Chitin/Decomposers = Fungi; Cellulose/Producers = Plantae) vs Without Cell Wall (Consumers = Animalia)."
+            },
+            {
+              "concept_title": "Kingdoms Monera, Protista & Fungi (Criteria & Ecological Roles)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "monera protista fungi comparison cell wall",
+              "search_video_query": "animated short video monera protista fungi differences",
+              "diagram_type": "table",
+              "what_to_make": "3-column comparison of Monera (prokaryotic, bacteria/cyanobacteria), Protista (unicellular eukaryotic, Amoeba/Paramecium/Euglena), and Fungi (chitin wall, saprophytic mycelium, yeast/Aspergillus/mushrooms)."
+            },
+            {
+              "concept_title": "Five Classes of Kingdom Plantae: Evolutionary Conquest of Land (Table 12.3)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "five classes plantae thallophyta bryophyta angiosperms",
+              "search_video_query": "animated short video classification of plants class 9",
+              "diagram_type": "table",
+              "what_to_make": "Progressive evolutionary table (Table 12.3) across Thallophyta, Bryophyta, Pteridophyta, Gymnosperms, and Angiosperms showing Body Differentiation, Vascular Tissue (Xylem/Phloem), Water Needed for Fertilisation?, Seeds/Fruits, and Example."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-25",
+          "title": "Session 2: Kingdom Animalia (Invertebrates to Vertebrates), Taxonomic Hierarchy, Binomial Naming & Fossils",
+          "description": "Tracing structural complexity across 8 invertebrate phyla, protochordates, and 5 vertebrate classes, reading taxonomic pyramids (Tiger & Pea), applying Linnaeus's binomial nomenclature, and linking fossils and conservation.",
+          "subtopics": [
+            "12.6.5 Non-Chordata (8 Invertebrate Phyla: Porifera → Cnidaria → Platyhelminthes → Nematoda → Annelida → Arthropoda → Mollusca → Echinodermata)",
+            "Chordata: Protochordates (Amphioxus) & Five Vertebrate Classes (Fish, Amphibians, Reptiles, Birds, Mammals) + Structural Adaptations",
+            "12.7.1–12.8 Taxonomic Hierarchy (Kingdom → Species: Tiger & Pea Pyramids) & Binomial Nomenclature Rules",
+            "12.9–12.10 Fossils as Evolutionary Evidence (Birbal Sahni), Forest Disaster Barriers (Mangroves, KFD) & Threatened Endemics (Sangai Deer)"
+          ],
+          "key_concepts": [
+            "Eight Invertebrate Phyla: Increasing Structural Complexity (Fig. 12.16)",
+            "Protochordates, Five Vertebrate Classes & Structural Adaptations",
+            "Taxonomic Hierarchy, Binomial Nomenclature, Fossils & Biodiversity Conservation"
+          ],
+          "success_criteria": "Student identifies any animal phylum from symmetry/openings/segmentation/skeleton/notochord clues, writes valid binomial names, and explains how fossils and rich forests sustain ecosystems.",
+          "common_misconceptions": [
+            "Thinking starfish (Echinodermata) is a fish or has a backbone (starfish is a marine INVERTEBRATE with a spiny CaCO₃ endoskeleton and NO notochord!).",
+            "Capitalising BOTH words of a scientific name (ONLY the Genus is capitalised; the species epithet is ALWAYS lowercase, e.g., Panthera tigris, NOT Panthera Tigris!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Notochord",
+              "definition": "A flexible rod-shaped internal support structure present in chordates (at least once in life in protochordates; precursor to the vertebral column in vertebrates) that separates Chordata from Non-Chordata.",
+              "si_units": ""
+            },
+            {
+              "concept": "Binomial Nomenclature",
+              "definition": "The universal two-part scientific naming system introduced by Carolus Linnaeus consisting of a capitalised Genus name followed by a lowercase species name, printed in italics or underlined when handwritten.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 245,
+              "exact_heading": "Fig. 12.17 (Complete Taxonomic Address of Tiger & Pea Plant)",
+              "problem": "Write the full 7-level taxonomic hierarchy (plus sub-phylum for Tiger) and valid binomial scientific name for both Tiger and Garden Pea.",
+              "given": "Taxonomic ladder: Kingdom → Phylum → (Sub-phylum) → Class → Order → Family → Genus → Species.",
+              "formula": "Binomial name = Genus (Capital) + species (lowercase), italicised.",
+              "substitution": "Tiger: Animalia → Chordata → Vertebrata → Mammalia → Carnivora → Felidae → Panthera → P. tigris. Pea: Plantae → Magnoliophyta → Magnoliopsida → Fabales → Fabaceae → Pisum → P. sativum.",
+              "calculation": "Each downward step reduces member count while increasing shared traits (e.g., Panthera tigris & Panthera leo share the roaring-cat genus Panthera).",
+              "finalAnswer": "Tiger: Panthera tigris; Pea: Pisum sativum",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Draw side-by-side 7-level taxonomic hierarchy funnels from Kingdom down to Species for Panthera tigris and Pisum sativum.",
+                "diagram_prompt": "Inverted taxonomic hierarchy pyramid contrasting Tiger (Animalia → Chordata → Vertebrata → Mammalia → Carnivora → Felidae → Panthera → Panthera tigris) and Pea (Plantae → Magnoliophyta → Magnoliopsida → Fabales → Fabaceae → Pisum → Pisum sativum)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Eight Invertebrate Phyla: Increasing Structural Complexity (Fig. 12.16)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 249,
+                  "type": "conceptual",
+                  "question": "Why are sponges classified under Kingdom Animalia despite lacking tissues and organs (Exercise Q2: cell membrane without cell wall + multicellular heterotrophs)? Also explain why a multicellular eukaryote lacking chlorophyll that absorbs nutrients externally from a host fits Fungi better than Animalia (Q15 vii)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Protochordates, Five Vertebrate Classes & Structural Adaptations",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 244,
+                  "type": "conceptual",
+                  "question": "Match structural adaptations (fins/gills, hollow bones/feathers, mammary glands, thick fur/fat storage) to vertebrate classes and explain how protochordates bridge invertebrates and vertebrates."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Taxonomic Hierarchy, Binomial Nomenclature, Fossils & Biodiversity Conservation",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 248,
+                  "type": "competency",
+                  "question": "Explain how biodiversity acted as a barrier during the 1999 Orissa cyclone (mangroves) and against Monkey Fever (KFD) in the Western Ghats, and suggest conservation steps for Manipur's endangered Sangai deer and Loktak phumdis."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Eight Invertebrate Phyla: Increasing Structural Complexity (Fig. 12.16)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "invertebrate phyla porifera to echinodermata table",
+              "search_video_query": "animated short video animal kingdom invertebrate phyla",
+              "diagram_type": "table",
+              "what_to_make": "Master Fig. 12.16 table across all 8 invertebrate phyla: Habitat, Organisation (Cellular → Tissue → Organ → Organ System), Key Hallmark (pores, tentacles, flat bilateral, 2 openings, segments, jointed legs+exoskeleton, soft+shell, spiny CaCO₃ endoskeleton), and Example."
+            },
+            {
+              "concept_title": "Protochordates, Five Vertebrate Classes & Structural Adaptations",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "chordata protochordata five vertebrate classes chart",
+              "search_video_query": "animated short video vertebrates fish amphibians reptiles birds mammals",
+              "diagram_type": "flowchart",
+              "what_to_make": "Chordata branching tree: Notochord Present → Protochordata (Amphioxus) vs Vertebrata (backbone) → Fish (gills/fins) | Amphibians | Reptiles | Birds (feathers/hollow bones) | Mammals (mammary glands)."
+            },
+            {
+              "concept_title": "Taxonomic Hierarchy, Binomial Nomenclature, Fossils & Biodiversity Conservation",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "taxonomic hierarchy pyramid kingdom to species",
+              "search_video_query": "animated short video taxonomic hierarchy binomial nomenclature",
+              "diagram_type": "shape",
+              "what_to_make": "Inverted taxonomic pyramid (Fig. 12.17) narrowing from Kingdom (broadest) → Phylum → Class → Order → Family → Genus → Species (most specific) for Panthera tigris and Pisum sativum, plus binomial formatting checklist."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

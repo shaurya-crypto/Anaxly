@@ -1,0 +1,410 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Science",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Tissues in Action",
+      "session_count": 2,
+      "ncert_pdf_filename": "iesc103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-21",
+          "2026-12-22"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Meristematic Tissues (Apical, Lateral, Intercalary)",
+          "Simple Permanent Tissues (Parenchyma, Collenchyma, Sclerenchyma)",
+          "Complex Permanent Tissues (Xylem & Phloem)",
+          "Animal Tissues (Epithelial, Connective, Muscular, Nervous)",
+          "Musculoskeletal System & Four Types of Joints",
+          "Plant Totipotency (F.C. Steward) & Crown Gall"
+        ],
+        "summary_60s": [
+          "Division of labour: Cells → Tissues → Organs → Organ Systems → Organism. Plants are stationary (rigid cellulose walls, localised lifelong growth); animals are mobile (flexible membranes, uniform limited growth).",
+          "Plant Meristems (thin walls, dense cytoplasm, large nucleus, NO vacuoles): Apical (tips → length, Activity 3.1), Lateral (stem ring → girth & annual rings), Intercalary (nodes/internode base → regrowth of mowed grass & sugarcane cuttings). Differentiation converts meristems into permanent tissues.",
+          "Simple Permanent Tissues: Parenchyma (living, thin-walled, food storage/photosynthesis/buoyancy), Collenchyma (living, pectin-thickened corners → flexibility in young stems/tendrils), Sclerenchyma (dead, lignified thick walls → hardness in coconut husk/walnut shell).",
+          "Complex Permanent Tissues: Xylem (tracheids, vessels, fibres [dead] + xylem parenchyma [only living] → upward water/minerals + support); Phloem (sieve tubes, companion cells, phloem parenchyma [living] + phloem fibres [dead] → food transport).",
+          "Four Animal Tissues: Epithelial (exchange, protection, secretion, sensory, absorption), Connective (fluid blood [55% plasma, 45% RBC/WBC/platelets], rigid bone [Ca/P], flexible cartilage, Tendon = muscle-to-bone, Ligament = bone-to-bone), Muscular (voluntary striated skeletal, involuntary smooth, tireless branched cardiac), Nervous (neurons: dendrites → cell body → axon → axon terminals).",
+          "Four Human Joints: Ball-and-socket (shoulder/hip, all directions), Hinge (elbow/knee, one plane), Pivot (neck/skull, side-to-side), Fixed (skull bones, immovable). Rib cage (12 pairs joined by flexible cartilage) protects heart/lungs while expanding for breathing."
+        ],
+        "flashcards": [
+          {
+            "front": "Why do meristematic cells lack vacuoles?",
+            "back": "They are specialised for continuous, rapid mitotic division rather than storage; dense cytoplasm and a large prominent nucleus without bulky vacuoles allow quick division.",
+            "tag": "Core Reasoning"
+          },
+          {
+            "front": "Why did onion roots in Jar B stop growing after cutting 1 cm off the tips (Activity 3.1)?",
+            "back": "Cutting the tip removed the root apical meristem, the only zone of actively dividing cells responsible for lengthwise root growth.",
+            "tag": "NCERT Activity 3.1"
+          },
+          {
+            "front": "Differentiate Collenchyma vs Sclerenchyma (living status, thickening chemical, role).",
+            "back": "Collenchyma: LIVING, unevenly thickened corners with PECTIN → flexibility without breaking (young stems/coriander stalk). Sclerenchyma: DEAD, uniformly thick walls with LIGNIN → hardness/strength (coconut husk, walnut shell).",
+            "tag": "High-Yield Contrast"
+          },
+          {
+            "front": "Name the ONLY living component of xylem and the ONLY dead component of phloem.",
+            "back": "Xylem's only living element = Xylem parenchyma. Phloem's only dead element = Phloem fibres (sclerenchymatous).",
+            "tag": "Exam Favorite"
+          },
+          {
+            "front": "Differentiate Tendon vs Ligament — NEVER swap them!",
+            "back": "TENDON connects MUSCLE to BONE (transmits pulling force for movement). LIGAMENT connects BONE to BONE (stabilises joint and prevents dislocation).",
+            "tag": "Mega Exam Trap"
+          },
+          {
+            "front": "Compare Skeletal, Smooth, and Cardiac muscles (control, shape, nuclei, striations).",
+            "back": "Skeletal: voluntary, long cylindrical unbranched, multinucleate, striated. Smooth: involuntary, spindle-shaped, uninucleate, unstriated (gut). Cardiac: involuntary, cylindrical branched, uninucleate, faint striations, tireless (heart only).",
+            "tag": "Muscle Table"
+          },
+          {
+            "front": "Why did sugarcane cutting B sprout while cutting A did not (Exercise Q10)?",
+            "back": "Cutting B contained a NODE with intercalary meristem capable of dividing and sprouting new shoots/roots, whereas cutting A was only an internode lacking a node.",
+            "tag": "Competency Case"
+          },
+          {
+            "front": "What did F.C. Steward's 1958 carrot phloem experiment prove?",
+            "back": "Totipotency: mature differentiated plant cells (carrot phloem) can dedifferentiate in nutrient medium, divide, and redifferentiate into an entire adult plant.",
+            "tag": "Scientist Spotlight"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If an elephant severely debarks a tree (removing phloem just beneath bark), which plant function is hampered first?",
+            "answer": "Protection against water loss/injury/pathogens is lost first; damaging inner phloem halts downward transport of food from leaves to roots, eventually killing the roots and tree.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Loss of protective bark/cork layer (0.5m)",
+              "Phloem damage halts food transport to roots (0.5m)"
+            ]
+          },
+          {
+            "question": "Why are epithelial linings of lung alveoli and blood vessels only one thin flat cell layer thick?",
+            "answer": "Minimises diffusion distance so rapid exchange of O₂, CO₂, and nutrients occurs efficiently.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Short diffusion pathway (0.5m)",
+              "Rapid exchange of gases/liquids (0.5m)"
+            ]
+          },
+          {
+            "question": "Assertion: Cardiac muscle contracts continuously without fatigue. Reason: Cardiac cells have abundant mitochondria and rich blood supply. Choose (i)–(iv).",
+            "answer": "(i) Both A and R are true, and R is the correct explanation of A.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Selects (i) (0.5m)",
+              "Links continuous ATP supply from mitochondria + O₂ from blood (0.5m)"
+            ]
+          },
+          {
+            "question": "Name the tissue giving flexibility to a young mango sapling in monsoon winds, and predict what happens if replaced by sclerenchyma.",
+            "answer": "Collenchyma (pectin-thickened corners). If replaced by rigid, dead, lignified sclerenchyma, the sapling would become brittle and snap under strong wind.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Names collenchyma (0.5m)",
+              "Predicts rigid/brittle stem snapping in wind (0.5m)"
+            ]
+          },
+          {
+            "question": "Identify the joint type at: (a) shoulder, (b) knee, (c) neck, and (d) skull.",
+            "answer": "(a) Ball and socket, (b) Hinge, (c) Pivot, (d) Fixed joint.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Shoulder & knee correct (0.5m)",
+              "Neck & skull correct (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-21",
+          "title": "Session 1: Plant Tissues — Meristems, Simple & Complex Permanent Tissues, Tissue Systems",
+          "description": "Analysing why plant and animal tissues differ, studying apical/lateral/intercalary meristems (Activity 3.1, annual rings), epidermis/cuticle/cork, parenchyma/collenchyma/sclerenchyma, xylem/phloem, and Steward's totipotency.",
+          "subtopics": [
+            "3.1 Hierarchy of Organisation & Plant vs Animal Tissue Differences",
+            "3.2 Meristematic Tissues: Apical (Activity 3.1), Lateral (Annual Rings) & Intercalary + Differentiation",
+            "3.2.4 Permanent Tissues: Epidermis (Cuticle, Root Hairs, Stomata), Simple (Parenchyma, Collenchyma, Sclerenchyma)",
+            "Complex Permanent Tissues (Xylem & Phloem), Three Tissue Systems, Cork & Steward's Totipotency"
+          ],
+          "key_concepts": [
+            "Meristematic Tissues (Apical, Lateral, Intercalary) & Activity 3.1",
+            "Protective Epidermis & Simple Permanent Tissues (Parenchyma, Collenchyma, Sclerenchyma)",
+            "Complex Conducting Tissues (Xylem vs Phloem) & Plant Tissue Systems"
+          ],
+          "success_criteria": "Student identifies all three meristems from growth scenarios (length, girth, mowed grass), compares parenchyma/collenchyma/sclerenchyma by cell wall chemistry, and lists all 4 components of xylem and phloem.",
+          "common_misconceptions": [
+            "Thinking 'all tissues are made of only one identical type of cell' (true for simple tissues, NOT complex tissues like xylem and phloem which combine multiple cell types for one shared function — Exercise Q11!).",
+            "Assuming meristems exist ONLY at root and shoot tips (ignoring lateral meristem for girth and intercalary meristem at nodes — Exercise Q13!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Differentiation",
+              "definition": "The process by which actively dividing meristematic cells lose their ability to divide and undergo structural and functional specialisation to form permanent tissues.",
+              "si_units": ""
+            },
+            {
+              "concept": "Totipotency",
+              "definition": "The capacity of certain mature plant cells (such as carrot phloem cells in F.C. Steward's 1958 experiment) to dedifferentiate, divide, and redifferentiate into an entire plant under suitable nutrient and hormonal conditions.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 29,
+              "exact_heading": "Activity 3.1 & Fig. 3.2 (Onion Root Apical Meristem Growth Curve)",
+              "problem": "Onion bulbs are grown in Jar A (control) and Jar B (root tips cut by 1 cm on Day 3/4). Interpret the root-length vs days graph (Fig. 3.2).",
+              "given": "Jar A grows from ~0.2 cm (Day 1) to ~5.8 cm (Day 7); Jar B grows to ~2.6 cm, drops to 1.6 cm when cut by 1 cm, then stays flat at 1.6 cm through Day 7.",
+              "formula": "Growth rate = ΔLength ÷ ΔTime (slope of length-time graph).",
+              "substitution": "Jar A (Days 4–7): ΔL ≈ 5.8 − 2.9 = 2.9 cm over 3 days (~1 cm/day). Jar B (Days 4–7): ΔL = 1.6 − 1.6 = 0 cm.",
+              "calculation": "Removing the 1 cm tip eliminates the root apical meristem, halting cell division and reducing slope to 0. Thus lengthwise growth is strictly localised at the root tip.",
+              "finalAnswer": "Jar A grows continuously (~1 cm/day); Jar B halts at 1.6 cm because apical meristem was removed.",
+              "unit": "cm",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot onion root length vs Day 1–5 comparing Jar A (intact apical meristem growing linearly) against Jar B (excised tip halting at 1.6 cm).",
+                "mafs_graph_config": {
+                  "points": [
+                    { "x": 1, "y": 1.0, "label": "Day 1" },
+                    { "x": 3, "y": 3.0, "label": "Jar A: 3.0 cm" },
+                    { "x": 5, "y": 5.0, "label": "Jar A: 5.0 cm" },
+                    { "x": 3, "y": 1.6, "label": "Jar B tip cut" },
+                    { "x": 5, "y": 1.6, "label": "Jar B halts at 1.6 cm" }
+                  ],
+                  "segments": [
+                    { "from": [1, 1.0], "to": [5, 5.0], "color": "#22c55e", "label": "Jar A (Intact Apical Meristem)" },
+                    { "from": [1, 1.0], "to": [3, 1.6], "color": "#ef4444" },
+                    { "from": [3, 1.6], "to": [5, 1.6], "color": "#ef4444", "label": "Jar B (Apical Meristem Removed)" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 45,
+              "exact_heading": "Exercise Q7 & Table 3.7 (Teak Tree Age, Diameter & Annual Rings)",
+              "problem": "Using Table 3.7 (Age: 5, 10, 20, 25, 30, 40 yrs; DBH: 4, 8, 24, 28, 32, 40 cm; Annual rings: 5, 10, 20, 25, 30, 40), analyse stem diameter growth, relate diameter to annual rings, and name the responsible tissue.",
+              "given": "Age (years) equals annual ring count (1 ring/year); DBH increases from 4 cm (5 yr) to 40 cm (40 yr).",
+              "formula": "Average growth rate = ΔDBH ÷ ΔAge.",
+              "substitution": "5–10 yr: (8 − 4) ÷ 5 = 0.8 cm/yr; 10–20 yr: (24 − 8) ÷ 10 = 1.6 cm/yr (fastest growth — favourable climate); 20–40 yr: (40 − 24) ÷ 20 = 0.8 cm/yr.",
+              "calculation": "Stem diameter increases steadily with age and annual ring count; wider ring spacing (years 10–20) indicates favourable growing conditions. Responsible tissue: Lateral meristem arranged in a ring along the stem circumference.",
+              "finalAnswer": "DBH grows positively with annual rings (fastest 1.6 cm/yr during yrs 10–20); caused by lateral meristem.",
+              "unit": "cm / year",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot tree trunk DBH growth rate across age bands peaking at 1.6 cm/yr during years 10–20 due to lateral meristem activity.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Yrs 5–10 (0.8)", "value": 0.8, "color": "#38bdf8" },
+                    { "label": "Yrs 10–20 (1.6 Peak)", "value": 1.6, "color": "#22c55e" },
+                    { "label": "Yrs 20–40 (0.8)", "value": 0.8, "color": "#f59e0b" }
+                  ],
+                  "texts": [
+                    { "x": 2, "y": 1.85, "text": "Secondary girth driven by Lateral Meristem" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Meristematic Tissues (Apical, Lateral, Intercalary) & Activity 3.1",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 46,
+                  "type": "competency",
+                  "question": "In Sohan's sugarcane experiment (Fig. 3.23), cutting B sprouted while cutting A did not. Explain the structural difference (node with intercalary meristem) and list variables to keep constant for a fair test. (Exercise Q10)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Protective Epidermis & Simple Permanent Tissues (Parenchyma, Collenchyma, Sclerenchyma)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 34,
+                  "type": "conceptual",
+                  "question": "Why is a thick waxy cuticle advantageous for a desert plant but disadvantageous for an underwater aquatic plant? (Pause and Ponder Q2)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Complex Conducting Tissues (Xylem vs Phloem) & Plant Tissue Systems",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 34,
+                  "type": "conceptual",
+                  "question": "How do the dead tubular vessels/tracheids of xylem work together with living leaf cells (stomata & transpiration pull) to lift water against gravity? (Pause and Ponder Q3)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Meristematic Tissues (Apical, Lateral, Intercalary) & Activity 3.1",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "onion root growth graph apical meristem",
+              "search_video_query": "animated short video plant meristematic tissues types",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 3.2: Plot Jar A rising linearly from (1, 0.2) to (7, 5.8) cm and Jar B rising to (4, 2.6), dropping vertically to (4, 1.6) upon tip cut, and staying horizontal to (7, 1.6) cm."
+            },
+            {
+              "concept_title": "Protective Epidermis & Simple Permanent Tissues (Parenchyma, Collenchyma, Sclerenchyma)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "parenchyma collenchyma sclerenchyma structure comparison table",
+              "search_video_query": "animated short video simple permanent tissues plants",
+              "diagram_type": "table",
+              "what_to_make": "Comparison table for Parenchyma, Collenchyma, and Sclerenchyma covering Living/Dead status, Wall Material (cellulose vs pectin corners vs lignin), Intercellular Spaces, Function, and Examples (coriander stalk vs coconut husk)."
+            },
+            {
+              "concept_title": "Complex Conducting Tissues (Xylem vs Phloem) & Plant Tissue Systems",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "xylem phloem vascular bundle labeled diagram",
+              "search_video_query": "animated short video xylem and phloem transport",
+              "diagram_type": "image",
+              "what_to_make": "Paired cutaway diagram (Fig. 3.9): Xylem (tracheids, vessels, xylem fibres, xylem parenchyma — upward water arrow) vs Phloem (sieve tubes with sieve pores, companion cells, phloem parenchyma, phloem fibres — bidirectional food arrows)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2026-12-22",
+          "title": "Session 2: Animal Tissues, Nervous Control, Musculoskeletal System & Joints",
+          "description": "Linking structure to function across epithelial, connective, muscular, and nervous tissues, analysing blood components and joint mechanics (ball-and-socket, hinge, pivot, fixed), and connecting posture, yoga, and rib-cage breathing.",
+          "subtopics": [
+            "3.3.1 Epithelial Tissues: 5 Functional Types (Exchange, Protection, Secretion, Sensory, Absorption — Table 3.2)",
+            "3.3.2 Connective Tissues: Blood (55% Plasma, 45% RBC/WBC/Platelets), Bone, Cartilage, Tendons & Ligaments",
+            "3.3.3–3.3.4 Muscular Tissues (Skeletal, Smooth, Cardiac) & Nervous Tissue (Neuron Structure)",
+            "3.4–3.6 Musculoskeletal System, Four Joint Types, Vertebral Column, Rib Cage & Yoga/Posture"
+          ],
+          "key_concepts": [
+            "Epithelial & Connective Tissues (Blood, Bone, Cartilage, Tendon, Ligament)",
+            "Three Muscular Tissues & Neuron Impulse Pathway",
+            "Musculoskeletal System, Four Joint Types & Rib-Cage Mechanics"
+          ],
+          "success_criteria": "Student matches all 5 epithelial types to organ sites, distinguishes tendons/ligaments/cartilage/bone by matrix & role, identifies skeletal/smooth/cardiac fibres, and classifies body movements by joint type.",
+          "common_misconceptions": [
+            "Swapping tendons (muscle-to-bone) and ligaments (bone-to-bone) — Exercise Q6C explicitly tests this!",
+            "Thinking muscles can push bones (muscles only PULL by contracting; tendons transmit that pulling force to bones across joints).",
+            "Thinking the rib cage is completely immovable because it protects the heart and lungs (flexible cartilage lets it expand and contract during breathing)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Neuron",
+              "definition": "The specialised cell of nervous tissue comprising a cell body (with nucleus), signal-receiving dendrites, and a long impulse-conducting axon ending in axon terminals.",
+              "si_units": ""
+            },
+            {
+              "concept": "Connective Tissue",
+              "definition": "Animal tissue that connects, binds, and supports body parts, characterised by cells embedded in a fluid (blood), jelly-like (cartilage), or rigid calcified (bone) matrix.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 39,
+              "exact_heading": "Activity 3.4 (Estimating Human Bone & Muscle Mass)",
+              "problem": "An adult male weighs 60 kg (average adult bone mass ≈ 12–15%, adult male muscle mass ≈ 40–50%). Estimate his bone mass and muscle mass ranges.",
+              "given": "Total body mass = 60 kg; bone % = 12%–15%; muscle % = 40%–50%.",
+              "formula": "Component mass = Total body mass × (percentage ÷ 100).",
+              "substitution": "Bone mass: 60 × 0.12 to 60 × 0.15; Muscle mass: 60 × 0.40 to 60 × 0.50.",
+              "calculation": "Bone mass = 7.2 kg to 9.0 kg. Muscle mass = 24.0 kg to 30.0 kg.",
+              "finalAnswer": "Bones: 7.2–9.0 kg; Muscles: 24–30 kg",
+              "unit": "kg",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Compare connective skeleton bone mass (7.2–9.0 kg) versus muscular tissue mass (24–30 kg) in a 60 kg student.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Bones (12–15%)", "value": 8.1, "color": "#94a3b8" },
+                    { "label": "Muscles (40–50%)", "value": 27, "color": "#ef4444" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Epithelial & Connective Tissues (Blood, Bone, Cartilage, Tendon, Ligament)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 36,
+                  "type": "conceptual",
+                  "question": "Explain the blood-component basis of: (a) red colour and 4-month lifespan, (b) clotting at a cut, (c) redness/swelling/pus at a skin infection, and (d) faster breathing & flushed face while running. (Activity 3.2)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Three Muscular Tissues & Neuron Impulse Pathway",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 38,
+                  "type": "diagram",
+                  "question": "Compare skeletal, smooth, and cardiac muscle tissues on location, voluntary/involuntary control, cell shape, nuclei, and striations, and draw a labelled neuron showing impulse direction."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Musculoskeletal System, Four Joint Types & Rib-Cage Mechanics",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 44,
+                  "type": "competency",
+                  "question": "Compare a straight-leg jump vs a normal bent-knee jump (Exercise Q4–Q5), identify the hinge joints involved, and explain how cartilage discs in the vertebral column and rib cage aid movement and breathing."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Epithelial & Connective Tissues (Blood, Bone, Cartilage, Tendon, Ligament)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "epithelial connective tissues human body table",
+              "search_video_query": "animated short video epithelial and connective tissues",
+              "diagram_type": "table",
+              "what_to_make": "Compact 2-part table: Top summarises Table 3.2 (5 epithelial functions, structure, organ sites); Bottom summarises connective tissues (Blood 55% plasma/45% cells, Bone Ca/P, Cartilage cushioning, Tendon muscle→bone, Ligament bone→bone)."
+            },
+            {
+              "concept_title": "Three Muscular Tissues & Neuron Impulse Pathway",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "skeletal smooth cardiac muscle neuron labeled",
+              "search_video_query": "animated short video muscle tissues and neuron",
+              "diagram_type": "image",
+              "what_to_make": "Labeled 4-panel anatomy card (Figs. 3.13–3.14): Skeletal (striated multinucleate), Smooth (spindle uninucleate), Cardiac (branched intercalated faint striations), and Neuron with signal arrows Dendrites → Cell Body → Axon → Axon Terminals."
+            },
+            {
+              "concept_title": "Musculoskeletal System, Four Joint Types & Rib-Cage Mechanics",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "human skeleton ball socket hinge pivot",
+              "search_video_query": "animated short video types of joints skeleton",
+              "diagram_type": "image",
+              "what_to_make": "Human skeleton diagram (Fig. 3.16) calling out 4 mechanical analogies: Fixed Joint (interlocking puzzle skull), Pivot Joint (doorknob neck), Hinge Joint (door hinge elbow/knee), Ball-and-Socket Joint (shoulder/hip)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -20,7 +20,11 @@ import {
   switchAccountAction,
   exportMyDataAction,
 } from '@/app/dashboard/actions'
-import { VOICE_OPTIONS } from '@/lib/voiceAndLanguageConfig'
+import {
+  VOICE_OPTIONS,
+  resolveAvatarIdForVoice,
+  resolveDefaultVoiceForAvatar,
+} from '@/lib/voiceAndLanguageConfig'
 
 
 export interface PrebuiltAvatar {
@@ -44,9 +48,9 @@ export const PREBUILT_AVATARS: PrebuiltAvatar[] = [
     description:
       'Builds intuition first, then works through board-style numericals step by step.',
     image: '/avatars/80459b57-2d66-4ca7-8682-59e1c649bc53.jpg',
-    badge: 'Default',
+    badge: 'Primary Default',
     recommendedBoard: 'CBSE & ICSE Classes 9-12',
-    engine: 'Simli Ultra-Fast WebRTC',
+    engine: 'TalkingHead 3D (Lip-Sync & Gestures)',
   },
   {
     id: 'a6d08e06-038a-4b32-84ae-b02e0f0f1140',
@@ -58,7 +62,7 @@ export const PREBUILT_AVATARS: PrebuiltAvatar[] = [
     image: '/avatars/a6d08e06-038a-4b32-84ae-b02e0f0f1140.jpg',
     badge: 'Available Free',
     recommendedBoard: 'CBSE & IB Mathematics',
-    engine: 'Simli Ultra-Fast WebRTC',
+    engine: 'TalkingHead 3D (Lip-Sync & Gestures)',
   },
   {
     id: '20cfe7d7-cfd7-43ee-9301-72a7c7056eaf',
@@ -70,7 +74,7 @@ export const PREBUILT_AVATARS: PrebuiltAvatar[] = [
     image: '/avatars/20cfe7d7-cfd7-43ee-9301-72a7c7056eaf.jpg',
     badge: 'Available Free',
     recommendedBoard: 'ICSE & IB Chemistry',
-    engine: 'Simli Ultra-Fast WebRTC',
+    engine: 'TalkingHead 3D (Lip-Sync & Gestures)',
   },
   {
     id: 'd9c96b08-b2ca-48ef-b458-5c4471d9fe09',
@@ -82,7 +86,7 @@ export const PREBUILT_AVATARS: PrebuiltAvatar[] = [
     image: '/avatars/d9c96b08-b2ca-48ef-b458-5c4471d9fe09.jpg',
     badge: 'Available Free',
     recommendedBoard: 'CBSE & ICSE Classes 9-12',
-    engine: 'Simli Ultra-Fast WebRTC',
+    engine: 'TalkingHead 3D (Lip-Sync & Gestures)',
   },
 ]
 
@@ -101,9 +105,10 @@ export const BOARD_OPTIONS = [
   },
   {
     id: 'IB',
-    name: 'IB (International Baccalaureate - Coming Soon)',
-    desc: 'Coming Soon - Statement of Inquiry (SOI), official IB command terms, measurement uncertainty.',
+    name: 'IB (International Baccalaureate)',
+    desc: 'Coming soon — Statement of Inquiry (SOI), official IB command terms, measurement uncertainty.',
     disabled: true,
+    comingSoon: true,
   },
 ]
 
@@ -180,6 +185,7 @@ interface SettingsViewProps {
   user: { id: string; email?: string; createdAt?: string; lastSignIn?: string; provider?: string }
   profile: any
   studyPlan?: { target_exam_date?: string | null; daily_study_minutes?: number | null } | null
+  lockedClassLevel?: string | null
 }
 
 type TabType =
@@ -264,7 +270,7 @@ function Segmented<T extends string>({ value, onChange, options }: { value: T; o
           key={o.id}
           type="button"
           onClick={() => onChange(o.id)}
-          className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+          className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-[background-color,color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
             value === o.id ? 'bg-surface text-ink-primary shadow-xs' : 'text-ink-muted hover:text-ink-primary'
           }`}
         >
@@ -280,7 +286,7 @@ function ChoiceCard({ active, onClick, title, desc, badge }: { active: boolean; 
     <button
       type="button"
       onClick={onClick}
-      className={`group relative w-full cursor-pointer rounded-xl border p-4 text-left transition-all ${
+      className={`group relative w-full cursor-pointer rounded-xl border p-4 text-left transition-[transform,border-color,background-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm active:scale-[0.99] ${
         active
           ? 'border-accent-warm bg-accent-warm-soft ring-1 ring-accent-warm-border'
           : 'border-border-subtle bg-surface hover:-translate-y-0.5 hover:border-accent-warm-border hover:shadow-sm'
@@ -305,9 +311,9 @@ function ChoiceCard({ active, onClick, title, desc, badge }: { active: boolean; 
 const inputClass =
   'w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-ink-primary transition-shadow placeholder:text-ink-hairline focus:border-accent-warm focus:outline-none focus:ring-4 focus:ring-accent-warm-soft disabled:cursor-not-allowed disabled:bg-canvas-soft disabled:text-ink-muted'
 const primaryBtn =
-  'inline-flex cursor-pointer items-center gap-2 rounded-xl bg-accent-warm px-4 py-2 text-sm font-medium text-white shadow-xs transition-all hover:bg-accent-warm-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50'
+  'inline-flex cursor-pointer items-center gap-2 rounded-xl bg-accent-warm px-4 py-2 text-sm font-medium text-white shadow-xs transition-[background-color,transform,box-shadow] hover:bg-accent-warm-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
 const ghostBtn =
-  'inline-flex cursor-pointer items-center gap-2 rounded-xl border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-ink-primary transition-colors hover:bg-canvas-soft disabled:opacity-50'
+  'inline-flex cursor-pointer items-center gap-2 rounded-xl border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-ink-primary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm disabled:opacity-50'
 
 function passwordStrength(pw: string) {
   let s = 0
@@ -321,7 +327,7 @@ function passwordStrength(pw: string) {
 // ---------------------------------------------------------------------------
 // Main view
 // ---------------------------------------------------------------------------
-export function SettingsView({ user, profile, studyPlan = null }: SettingsViewProps) {
+export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel = null }: SettingsViewProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const paramTab = searchParams.get('tab') as TabType | null
@@ -338,7 +344,7 @@ export function SettingsView({ user, profile, studyPlan = null }: SettingsViewPr
   // Server-backed
   const [selectedAvatarId, setSelectedAvatarId] = useState<string>(profile?.selected_avatar_id || PREBUILT_AVATARS[0].id)
   const [fullName, setFullName] = useState<string>(profile?.full_name || '')
-  const [classLevel, setClassLevel] = useState<string>(profile?.class_level || 'Class 10')
+  const [classLevel, setClassLevel] = useState<string>(lockedClassLevel || profile?.class_level || 'Class 10')
   const [targetBoard, setTargetBoard] = useState<string>(profile?.target_board || 'CBSE')
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -417,12 +423,22 @@ export function SettingsView({ user, profile, studyPlan = null }: SettingsViewPr
 
   const handleSelectAvatar = async (avatar: PrebuiltAvatar) => {
     setSelectedAvatarId(avatar.id)
+    const matchedVoice = resolveDefaultVoiceForAvatar(avatar.id, prefs.language)
+    setPreferredVoice(matchedVoice)
     try {
       localStorage.setItem('ai_tutor_selected_face_id', avatar.id)
       localStorage.setItem('ai_tutor_avatar_preview', avatar.image)
       localStorage.removeItem('ai_tutor_avatar_config')
     } catch {}
-    await run('avatar', () => updateAvatarPreferenceAction({ avatarId: avatar.id, avatarUrl: avatar.image }), `${avatar.name} is now your tutor`)
+    await run(
+      'avatar',
+      async () => {
+        const res = await updateAvatarPreferenceAction({ avatarId: avatar.id, avatarUrl: avatar.image })
+        await updateGeneralSettingsAction({ preferredTeacherVoice: matchedVoice })
+        return res
+      },
+      `${avatar.name} & matching ${matchedVoice} voice are now active`
+    )
   }
 
   const handleExport = async () => {
@@ -462,12 +478,12 @@ export function SettingsView({ user, profile, studyPlan = null }: SettingsViewPr
   return (
     <div className="min-h-screen bg-canvas text-ink-primary">
       {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-border-subtle bg-canvas backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-border-subtle bg-canvas/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href={`/dashboard/${user.id}`}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-subtle bg-surface text-ink-secondary transition-colors hover:bg-canvas-soft hover:text-ink-primary"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-subtle bg-surface text-ink-secondary transition-colors hover:bg-canvas-soft hover:text-ink-primary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
               aria-label="Back to dashboard"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -484,8 +500,8 @@ export function SettingsView({ user, profile, studyPlan = null }: SettingsViewPr
         {/* Sidebar */}
         <aside className="w-full shrink-0 md:sticky md:top-24 md:h-fit md:w-64">
           {/* Identity */}
-          <div className="mb-4 overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-xs">
-            <div className="h-14 bg-gradient-to-r from-accent-warm via-accent-primary to-accent-sage opacity-90" />
+          <div className="mb-4 overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_1px_2px_rgba(31,56,82,0.04)]">
+            <div className="h-14 border-b border-accent-primary/20 bg-accent-primary" />
             <div className="relative -mt-7 px-4 pb-4">
               <div className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-surface bg-accent-warm-soft font-editorial text-xl text-accent-warm">
                 {(fullName || 'S').charAt(0).toUpperCase()}
@@ -520,7 +536,7 @@ export function SettingsView({ user, profile, studyPlan = null }: SettingsViewPr
                         key={t.id}
                         type="button"
                         onClick={() => go(t.id)}
-                        className={`relative flex w-full shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2 text-left text-sm font-medium transition-all ${
+                        className={`relative flex w-full shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2 text-left text-sm font-medium transition-[background-color,color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
                           active ? 'bg-surface text-ink-primary shadow-xs ring-1 ring-border-subtle' : 'text-ink-secondary hover:bg-canvas-soft hover:text-ink-primary'
                         }`}
                       >
@@ -532,11 +548,11 @@ export function SettingsView({ user, profile, studyPlan = null }: SettingsViewPr
                   })}
                 {g === 'You' && (
                   <Link
-                    href={`/dashboard/${user.id}/profile`}
-                    className="flex w-full shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2 text-left text-sm font-medium text-ink-secondary transition-all hover:bg-canvas-soft hover:text-ink-primary"
+                    href={`/dashboard/${user.id}/progress`}
+                    className="flex w-full shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2 text-left text-sm font-medium text-ink-secondary transition-colors hover:bg-canvas-soft hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
                   >
                     <NotebookPen className="h-4 w-4 text-ink-muted" />
-                    <span className="flex-1">Profile &amp; notes</span>
+                    <span className="flex-1">Progress & history</span>
                     <ExternalLink className="hidden h-3.5 w-3.5 text-ink-hairline md:block" />
                   </Link>
                 )}
@@ -553,7 +569,7 @@ export function SettingsView({ user, profile, studyPlan = null }: SettingsViewPr
         </aside>
 
         {/* Content */}
-        <main key={activeTab} className="min-w-0 flex-1 animate-in fade-in-0 slide-in-from-bottom-2 duration-300">
+        <main key={activeTab} className="min-w-0 flex-1 animate-in fade-in-0 slide-in-from-bottom-2 duration-300 motion-reduce:animate-none">
           <div className="mb-6">
             <h2 className="font-editorial text-3xl">{current.label}</h2>
             <p className="mt-1 text-sm text-ink-muted">{current.desc}</p>
@@ -593,31 +609,56 @@ export function SettingsView({ user, profile, studyPlan = null }: SettingsViewPr
                             type="button"
                             disabled={b.disabled}
                             onClick={() => setTargetBoard(b.id)}
-                            className={`cursor-pointer rounded-xl border px-3 py-2.5 text-left transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
+                            className={`relative overflow-hidden cursor-pointer rounded-xl border px-3 py-2.5 text-left transition-[border-color,background-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm disabled:cursor-not-allowed ${
                               targetBoard === b.id ? 'border-accent-warm bg-accent-warm-soft ring-1 ring-accent-warm-border' : 'border-border-subtle hover:bg-canvas-soft'
                             }`}
                           >
-                            <p className="text-sm font-semibold">{b.id}</p>
-                            <p className="text-xs text-ink-muted">{b.disabled ? 'Coming soon' : b.name.split('(')[1]?.replace(')', '') || ''}</p>
+                            <div className={b.comingSoon ? 'blur-[1.5px] opacity-60' : ''}>
+                              <p className="text-sm font-semibold">{b.id}</p>
+                              <p className="text-xs text-ink-muted">{b.disabled ? 'International Baccalaureate' : b.name.split('(')[1]?.replace(')', '') || ''}</p>
+                            </div>
+                            {b.comingSoon && (
+                              <span className="absolute inset-0 flex items-center justify-center bg-surface/40 backdrop-blur-[2px]">
+                                <span className="rounded-md border border-border-subtle bg-surface/90 px-2.5 py-0.5 text-xs font-medium text-ink-primary shadow-xs">
+                                  Coming soon
+                                </span>
+                              </span>
+                            )}
                           </button>
                         ))}
                       </div>
                     </div>
                     <div className="space-y-1.5">
-                      <span className="text-xs font-medium text-ink-secondary">Class</span>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-medium text-ink-secondary">Class</span>
+                        {lockedClassLevel && (
+                          <span className="rounded-full border border-secondary/30 bg-secondary/10 px-2.5 py-0.5 text-[11px] font-medium text-secondary">
+                            Locked to {lockedClassLevel} (Crash Course)
+                          </span>
+                        )}
+                      </div>
                       <div className="flex flex-wrap gap-2">
-                        {CLASS_LEVEL_OPTIONS.map((c) => (
-                          <button
-                            key={c.id}
-                            type="button"
-                            onClick={() => setClassLevel(c.label)}
-                            className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all ${
-                              classLevel === c.label ? 'border-accent-warm bg-accent-warm text-white' : 'border-border-subtle bg-surface hover:border-accent-warm-border'
-                            }`}
-                          >
-                            {c.label}
-                          </button>
-                        ))}
+                        {CLASS_LEVEL_OPTIONS.map((c) => {
+                          const isLockedOther = Boolean(lockedClassLevel) && c.label !== lockedClassLevel
+                          const isActive = (lockedClassLevel || classLevel) === c.label
+                          return (
+                            <button
+                              key={c.id}
+                              type="button"
+                              disabled={isLockedOther}
+                              onClick={() => {
+                                if (!lockedClassLevel) setClassLevel(c.label)
+                              }}
+                              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                                isActive
+                                  ? 'border-accent-warm bg-accent-warm text-white'
+                                  : 'cursor-pointer border-border-subtle bg-surface hover:border-accent-warm-border'
+                              }`}
+                            >
+                              {c.label}
+                            </button>
+                          )
+                        })}
                       </div>
                     </div>
                     <div className="flex justify-end">
@@ -751,13 +792,13 @@ export function SettingsView({ user, profile, studyPlan = null }: SettingsViewPr
               <>
                 <div className="flex flex-col items-center gap-6 rounded-2xl border border-border-subtle bg-surface p-6 shadow-xs sm:flex-row">
                   <div className="relative h-32 w-32 shrink-0">
-                    <div className="absolute inset-0 animate-pulse rounded-full bg-accent-warm-soft blur-xl" />
+                    <div className="absolute -inset-1 rounded-full border border-border-subtle bg-canvas-soft/60" aria-hidden="true" />
                     <img
                       src={activeAvatar.image}
                       alt={activeAvatar.name}
-                      className="relative h-full w-full rounded-full border-4 border-surface object-cover shadow-lg"
+                      className="relative h-full w-full rounded-full border-4 border-surface object-cover shadow-soft"
                       onError={(e) => {
-                        ;(e.currentTarget as HTMLImageElement).src = `https://app.simli.com/characters/trinity2/${activeAvatar.id}.jpg`
+                        ;(e.currentTarget as HTMLImageElement).src = '/avatars/80459b57-2d66-4ca7-8682-59e1c649bc53.jpg'
                       }}
                     />
                   </div>
@@ -777,8 +818,8 @@ export function SettingsView({ user, profile, studyPlan = null }: SettingsViewPr
                         type="button"
                         disabled={sel || busy === 'avatar'}
                         onClick={() => handleSelectAvatar(a)}
-                        className={`group flex cursor-pointer gap-4 rounded-2xl border p-4 text-left transition-all disabled:cursor-default ${
-                          sel ? 'border-accent-warm bg-accent-warm-soft ring-1 ring-accent-warm-border' : 'border-border-subtle bg-surface hover:-translate-y-0.5 hover:shadow-md'
+                        className={`group flex cursor-pointer gap-4 rounded-2xl border p-4 text-left transition-[transform,border-color,box-shadow,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm disabled:cursor-default ${
+                          sel ? 'border-accent-warm bg-accent-warm-soft ring-1 ring-accent-warm-border' : 'border-border-subtle bg-surface hover:-translate-y-0.5 hover:border-border-strong hover:shadow-soft'
                         }`}
                       >
                         <img src={a.image} alt="" className="h-16 w-16 shrink-0 rounded-full object-cover transition-transform group-hover:scale-105" />
@@ -817,7 +858,25 @@ export function SettingsView({ user, profile, studyPlan = null }: SettingsViewPr
                     <button
                       type="button"
                       disabled={busy === 'voice'}
-                      onClick={() => run('voice', () => updateGeneralSettingsAction({ preferredTeacherVoice: preferredVoice }), 'Voice saved')}
+                      onClick={() =>
+                        run(
+                          'voice',
+                          async () => {
+                            const matchedAvatarId = resolveAvatarIdForVoice(preferredVoice, selectedAvatarId)
+                            const matchedAvatar = PREBUILT_AVATARS.find((a) => a.id === matchedAvatarId) || PREBUILT_AVATARS[0]
+                            if (matchedAvatar.id !== selectedAvatarId) {
+                              setSelectedAvatarId(matchedAvatar.id)
+                              try {
+                                localStorage.setItem('ai_tutor_selected_face_id', matchedAvatar.id)
+                                localStorage.setItem('ai_tutor_avatar_preview', matchedAvatar.image)
+                              } catch {}
+                              await updateAvatarPreferenceAction({ avatarId: matchedAvatar.id, avatarUrl: matchedAvatar.image })
+                            }
+                            return updateGeneralSettingsAction({ preferredTeacherVoice: preferredVoice })
+                          },
+                          'Voice & matching teacher avatar saved'
+                        )
+                      }
                       className={primaryBtn}
                     >
                       {busy === 'voice' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} Save

@@ -1,0 +1,559 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Science",
+      "term": "Final-Term",
+      "chapter_number": 6,
+      "chapter_title": "How Forces Affect Motion",
+      "session_count": 3,
+      "ncert_pdf_filename": "iesc106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-02"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Balanced vs Unbalanced Net Force",
+          "Force of Friction & Galileo's Thought Experiment",
+          "Newton's First Law & Inertia",
+          "Newton's Second Law (F = ma & Weight F = mg)",
+          "Newton's Third Law (Action-Reaction Pairs)",
+          "Connected Two-Box System (a = F ÷ (m₁ + m₂))"
+        ],
+        "summary_60s": [
+          "Force has both magnitude (SI unit: newton, N = kg m s⁻², small 'n' when spelled out) and direction; balanced forces give zero net force (no acceleration), while unbalanced forces produce a non-zero net force.",
+          "Friction opposes relative motion between surfaces (Activities 6.1–6.2); Galileo's frictionless thought experiment revealed that NO continuous force is needed to maintain constant velocity.",
+          "Newton's First Law (Inertia): An object remains at rest or in constant-velocity straight-line motion unless a non-zero net force acts on it (x-t is flat or straight inclined; v-t is flat).",
+          "Newton's Second Law: Net force produces acceleration in its direction with a = F ÷ m (F = ma); weight near Earth is F = mg (g = 9.8 m s⁻²). Pulling hands back while catching a cricket ball or deploying car airbags increases stopping time → lowers acceleration → lowers impact force.",
+          "Newton's Third Law: Whenever object A exerts force on B, B simultaneously exerts an EQUAL and OPPOSITE force on A (two spring balances, Activity 6.6). Because these forces act on TWO DIFFERENT objects, they NEVER cancel each other — and produce different accelerations when masses differ (bullet vs gun, fruit vs Earth).",
+          "Connected System (Section 6.7): Internal tension T cancels inside a two-box system (m₁ + m₂), giving a = F_external ÷ (m₁ + m₂)."
+        ],
+        "flashcards": [
+          {
+            "front": "Define 1 newton (1 N) of force and give a real-life feel for 1 N.",
+            "back": "The force that produces an acceleration of 1 m s⁻² in a 1 kg mass (1 N = 1 kg m s⁻²). Feels roughly like holding a 100 g mass steady on your palm.",
+            "tag": "SI Unit"
+          },
+          {
+            "front": "If a box slides across the floor at CONSTANT velocity under a horizontal push F, what is the frictional force?",
+            "back": "Exactly equal in magnitude to F and opposite in direction! Constant velocity means a = 0 → net force = 0 (forces are balanced).",
+            "tag": "Exam Trap"
+          },
+          {
+            "front": "Why do action-reaction forces in Newton's Third Law NEVER cancel each other?",
+            "back": "Because they act on TWO DIFFERENT objects (e.g., paddle pushes water backward; water pushes paddle/canoe forward). Only equal and opposite forces acting on the SAME object balance each other.",
+            "tag": "Core Principle"
+          },
+          {
+            "front": "Why does a fielder pull their hands backward while catching a fast cricket ball (or why do car airbags save lives)?",
+            "back": "Increasing the stopping time Δt reduces deceleration magnitude |a| = |Δv| ÷ Δt, so by F = ma the stopping force exerted on the hand/passenger drops sharply, preventing injury.",
+            "tag": "2nd Law Application"
+          },
+          {
+            "front": "When a 0.1 kg bullet is fired from a 5 kg gun with 2 N force, why does the bullet accelerate 50× faster than the gun?",
+            "back": "Both experience equal 2 N force (3rd Law), but a = F ÷ m: bullet a = 2 ÷ 0.1 = 20 m s⁻², gun recoil a = 2 ÷ 5 = 0.4 m s⁻².",
+            "tag": "Example 6.8"
+          },
+          {
+            "front": "How does friction actually HELP us walk or climb a coconut tree?",
+            "back": "Foot pushes ground backward (or tree trunk downward) → by Newton's 3rd Law, static friction pushes the person forward (or upward). Smooth wet ice/trunks reduce this forward/upward grip.",
+            "tag": "Daily Physics"
+          },
+          {
+            "front": "A tractor pulls harrow m₁ with force F (acc a₁) and trolley m₂ with force F (acc a₂). What acceleration a results when pulling BOTH together with force F?",
+            "back": "m₁ = F ÷ a₁, m₂ = F ÷ a₂ → a = F ÷ (m₁ + m₂) = (a₁ × a₂) ÷ (a₁ + a₂). (Exercise Q15!)",
+            "tag": "Challenge Formula"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "In a Kerala snake boat race, 95 oarsmen propel forward (200 N each) while 5 mistakenly row backward (200 N each). Find the net force.",
+            "answer": "Forward = 95 × 200 = 19,000 N; Backward = 5 × 200 = 1,000 N → Net force = 18,000 N forward.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Computes (95 − 5) × 200 N (0.5m)",
+              "18,000 N forward (0.5m)"
+            ]
+          },
+          {
+            "question": "A toy car of mass 100 g moves at a constant velocity of 0.5 m s⁻¹. What is the net force acting on it?",
+            "answer": "0 N (constant velocity → a = 0 → F_net = ma = 0 N).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identifies constant velocity → a = 0 (0.5m)",
+              "Net force = 0 N (0.5m)"
+            ]
+          },
+          {
+            "question": "A 50 g bullet at 100 m s⁻¹ stops after penetrating 50 cm into wood. Estimate the stopping force.",
+            "answer": "m = 0.05 kg, s = 0.5 m; 0 = 100² + 2a(0.5) → a = −10,000 m s⁻² → F = 0.05 × (−10,000) = −500 N (500 N opposing motion).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "SI conversions 0.05 kg, 0.5 m & a = −10,000 m s⁻² (0.5m)",
+              "F = −500 N (500 N opposing) (0.5m)"
+            ]
+          },
+          {
+            "question": "A loaded vegetable cart collides with an identical empty cart. Which cart exerts a larger force during collision?",
+            "answer": "Neither — by Newton's Third Law, both carts exert EQUAL and opposite forces on each other (the empty cart merely accelerates more due to smaller mass).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "States equal magnitude forces (0.5m)",
+              "Cites Newton's Third Law (0.5m)"
+            ]
+          },
+          {
+            "question": "A 0.4 kg football is kicked from rest to 108 km h⁻¹ (30 m s⁻¹) by an 800 N force. Find the contact time.",
+            "answer": "a = F ÷ m = 800 ÷ 0.4 = 2000 m s⁻²; t = (v − u) ÷ a = 30 ÷ 2000 = 0.015 s.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "u = 0, v = 30 m s⁻¹, a = 2000 m s⁻² (0.5m)",
+              "t = 0.015 s (15 ms) (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-31",
+          "title": "Session 1: Forces, Balanced/Unbalanced Net Force, Friction & Newton's First Law",
+          "description": "Measuring forces with a spring balance, summing collinear forces into net force (Example 6.1), investigating surface friction (Activities 6.1–6.2), Galileo's thought experiment, and Newton's First Law (inertia) with motion graphs.",
+          "subtopics": [
+            "6.1 Force Magnitude, Direction, SI Unit (newton, N) & Spring Balance",
+            "6.2 Balanced vs Unbalanced Forces & Collinear Net Force (Tug-of-War, Example 6.1)",
+            "6.3 Force of Friction, Normal Force & Surface Dependence (Activities 6.1 & 6.2)",
+            "6.4 Galileo's Thought Experiment, Inertia & Newton's First Law (Examples 6.2–6.3)"
+          ],
+          "key_concepts": [
+            "Balanced vs Unbalanced Forces & Net Force Calculation",
+            "Friction on Different Surfaces (Activities 6.1–6.2) & Normal Force",
+            "Galileo's Thought Experiment & Newton's First Law (Inertia & Graphs)"
+          ],
+          "success_criteria": "Student computes net force for parallel/anti-parallel forces, draws all 4 forces on a pushed box (applied, friction, weight, normal), and matches zero-net-force motion to x-t and v-t graphs.",
+          "common_misconceptions": [
+            "Believing a continuous net force is required to keep an object moving at constant speed (Aristotelian misconception disproved by Galileo & Newton!).",
+            "Forgetting vertical balanced forces (weight downward, normal force upward) when analysing a horizontal push."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Newton's First Law of Motion",
+              "definition": "An object at rest remains at rest, and an object in motion continues to move with a constant velocity (same speed and direction), unless a non-zero net external force acts upon it.",
+              "si_units": "N"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 96,
+              "exact_heading": "Example 6.1 (Collinear Net Force on a Block)",
+              "problem": "Forces of 10 N and 6 N act on a block in three configurations (Fig. 6.6): (a) both right, (b) 10 N right & 6 N left, (c) 6 N right & 10 N left. Find magnitude and direction of net force.",
+              "given": "F₁ = 10 N, F₂ = 6 N acting horizontally.",
+              "formula": "Same direction: F_net = F₁ + F₂; Opposite directions: F_net = |F₁ − F₂| along the larger force.",
+              "substitution": "(a) 10 + 6; (b) 10 − 6 (right > left); (c) 10 − 6 (left > right).",
+              "calculation": "(a) 16 N towards right; (b) 4 N towards right; (c) 4 N towards left.",
+              "finalAnswer": "(a) 16 N right; (b) 4 N right; (c) 4 N left",
+              "unit": "N",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Draw net horizontal force vectors for cases (a) +16 N right, (b) +4 N right, and (c) −4 N left.",
+                "mafs_graph_config": {
+                  "vectors": [
+                    { "from": [0, 3], "to": [16, 3], "color": "#ef4444", "label": "(a) Net = 16 N right" },
+                    { "from": [0, 1], "to": [4, 1], "color": "#22c55e", "label": "(b) Net = 4 N right" },
+                    { "from": [0, -1], "to": [-4, -1], "color": "#38bdf8", "label": "(c) Net = 4 N left" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Balanced vs Unbalanced Forces & Net Force Calculation",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 112,
+                  "type": "conceptual",
+                  "question": "Block P has 5 N left and 4 N right acting on it; Block Q moves at constant velocity on a smooth surface (Fig. 6.36). Which experiences a net force? (Exercise Q3)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Friction on Different Surfaces (Activities 6.1–6.2) & Normal Force",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 98,
+                  "type": "competency",
+                  "question": "In Activities 6.1 & 6.2, explain why the coin stack slides farthest on polished marble and shortest on rough wood, and how a spring balance reading confirms the relative friction magnitudes."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Galileo's Thought Experiment & Newton's First Law (Inertia & Graphs)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 113,
+                  "type": "diagram",
+                  "question": "From the four position-time graphs in Fig. 6.37 (A straight inclined, B horizontal, C curved upward, D straight steeper), identify which object(s) experience a non-zero net force and justify. (Exercise Q6)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Balanced vs Unbalanced Forces & Net Force Calculation",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "balanced versus unbalanced forces block arrows",
+              "search_video_query": "animated short video balanced and unbalanced forces",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 6.6 & Fig. 6.11: Free-body block showing four arrows (Normal ↑ = Gravitational ↓ balanced; Applied → vs Friction ← determining net force) plus collinear addition/subtraction cases."
+            },
+            {
+              "concept_title": "Friction on Different Surfaces (Activities 6.1–6.2) & Normal Force",
+              "preferred_tool": "draw_table",
+              "search_image_query": "coin stack friction surfaces distance table",
+              "search_video_query": "animated short video force of friction surfaces",
+              "diagram_type": "table",
+              "what_to_make": "Comparison table across 3 surfaces (Rough Wood, Laminated Top, Polished Marble) showing Spring Balance Reading (High → Medium → Low), Stopping Distance (Short → Medium → Long), and Deceleration Rate."
+            },
+            {
+              "concept_title": "Galileo's Thought Experiment & Newton's First Law (Inertia & Graphs)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "zero net force position velocity graphs",
+              "search_video_query": "animated short video newtons first law inertia",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Side-by-side pairs (Figs. 6.15–6.16): Object at Rest (x = const, v = 0) and Constant Velocity (x = vt straight line, v = const horizontal line), both labeled F_net = 0, a = 0."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-01",
+          "title": "Session 2: Newton's Second Law (F = ma), Cart-Pulley Experiments & Impact Safety",
+          "description": "Experimentally discovering a ∝ F and a ∝ 1 ÷ m using the cart-pulley setup (Activities 6.3–6.4), applying F = ma and weight F = mg, analysing impact cushioning (cricket catch, airbags, high-jump mats), and solving multi-stage v-t force problems.",
+          "subtopics": [
+            "6.5 Cart-Pulley Slow-Motion Experiments: Doubling Force (Activity 6.3) & Doubling Mass (Activity 6.4)",
+            "Newton's Second Law F = ma, Definition of 1 N & Gravitational Weight F = mg",
+            "Extending Stopping Time to Reduce Force (Cricket Catch, Car Airbags, High-Jump Mat, Coconut Cracking)",
+            "Coupled Kinematics + F = ma Numericals (Examples 6.4–6.6, Ex Q10–Q14)"
+          ],
+          "key_concepts": [
+            "Experimental Law a = F ÷ m (Activities 6.3–6.4) & Definition of 1 N",
+            "Impact-Time Cushioning Applications (Airbags, Cricket Catch, High Jump)",
+            "Combined Kinematics, v-t Graphs & F = ma Problem Solving"
+          ],
+          "success_criteria": "Student derives acceleration ratios from slow-motion travel times a₁ ÷ a₂ = T₂² ÷ T₁², explains cushioning via smaller deceleration over longer time, and solves coupled F = ma + kinematic numericals with strict SI units.",
+          "common_misconceptions": [
+            "Forgetting to subtract friction before plugging F into F = ma (only NET force causes acceleration — Example 6.5!).",
+            "Forgetting to convert grams to kg (50 g = 0.05 kg) or cm to m (50 cm = 0.5 m) before computing newtons."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Newton's Second Law of Motion",
+              "definition": "When a net force F acts on an object of mass m, it accelerates in the direction of the net force with magnitude directly proportional to F and inversely proportional to m: a = F ÷ m (F = ma).",
+              "si_units": "N (kg m s⁻²)"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 105,
+              "exact_heading": "Example 6.5 (Pushing a 25 kg Block Against 50 N Friction)",
+              "problem": "A 25 kg stationary block experiences max friction 50 N. Find its displacement in 2 s when pushed forward with (i) 50 N and (ii) 55 N.",
+              "given": "m = 25 kg, u = 0 m s⁻¹, f = 50 N opposing, t = 2 s.",
+              "formula": "F_net = F_applied − f; a = F_net ÷ m; s = ut + (1 ÷ 2)at².",
+              "substitution": "(i) F_net = 50 − 50 = 0 N. (ii) F_net = 55 − 50 = 5 N → a = 5 ÷ 25.",
+              "calculation": "(i) Balanced forces → a = 0 → s = 0 m (stays stationary). (ii) a = 0.2 m s⁻² → s = 0 + (1 ÷ 2)(0.2)(2²) = 0.4 m forward.",
+              "finalAnswer": "(i) 0 m (remains at rest); (ii) 0.4 m forward",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Compare balanced block at 50 N = 50 N friction (0 m shift) versus 55 N − 50 N = 5 N net force moving 0.4 m in 2 s.",
+                "mafs_graph_config": {
+                  "vectors": [
+                    { "from": [0, 1], "to": [0.4, 1], "color": "#22c55e", "label": "(ii) F_net = 5 N → +0.4 m in 2 s" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "(i) Balanced 50 N = 50 N → 0 m" },
+                    { "x": 0.4, "y": 1, "label": "s = 0.4 m" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 106,
+              "exact_heading": "Example 6.6 & Fig. 6.21 (Force on 1500 kg Sports Car from v-t Graph)",
+              "problem": "A 1500 kg car moving east has v-t graph: 0→10 m s⁻¹ (0–5 s), steady 10 m s⁻¹ (5–10 s), 10→0 m s⁻¹ (10–15 s). Find net force in each interval.",
+              "given": "m = 1500 kg; three 5-second intervals from Fig. 6.21.",
+              "formula": "a = (v − u) ÷ t; F = ma.",
+              "substitution": "(i) a₁ = (10 − 0) ÷ 5; (ii) a₂ = (10 − 10) ÷ 5; (iii) a₃ = (0 − 10) ÷ 5.",
+              "calculation": "(i) a₁ = +2 m s⁻² → F₁ = 1500 × 2 = +3000 N (east). (ii) a₂ = 0 → F₂ = 0 N. (iii) a₃ = −2 m s⁻² → F₃ = 1500 × (−2) = −3000 N (3000 N west).",
+              "finalAnswer": "(i) 3000 N east; (ii) 0 N; (iii) 3000 N west",
+              "unit": "N",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot net force vectors across acceleration (+3000 N east), constant velocity (0 N), and deceleration (−3000 N west).",
+                "mafs_graph_config": {
+                  "vectors": [
+                    { "from": [0, 2], "to": [3, 2], "color": "#22c55e", "label": "(i) +3000 N East" },
+                    { "from": [0, -2], "to": [-3, -2], "color": "#ef4444", "label": "(iii) −3000 N West" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "(ii) Constant velocity → F_net = 0 N" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 114,
+              "exact_heading": "Exercise Q14 (2 kg Object Stopping Under Friction + Extra Opposing Force)",
+              "problem": "A 2 kg object moving at 10 m s⁻¹ enters a rough patch with 7 N friction plus an extra 3 N opposing force. Find the distance travelled before stopping.",
+              "given": "m = 2 kg, u = 10 m s⁻¹, v = 0 m s⁻¹; total opposing force F_net = −(7 + 3) = −10 N.",
+              "formula": "a = F_net ÷ m; v² = u² + 2as → s = −u² ÷ (2a).",
+              "substitution": "a = −10 ÷ 2 = −5 m s⁻²; 0² = 10² + 2(−5)s.",
+              "calculation": "10s = 100 → s = 10 m.",
+              "finalAnswer": "10",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot deceleration curve of 2 kg block entering rough patch at u = 10 m s⁻¹ under 10 N opposing force stopping at s = 10 m.",
+                "mafs_graph_config": {
+                  "vectors": [
+                    { "from": [0, 1], "to": [10, 1], "color": "#f59e0b", "label": "Stopping distance s = 10 m" },
+                    { "from": [10, 2], "to": [0, 2], "color": "#ef4444", "label": "Opposing F_net = −10 N (a = −5 m s⁻²)" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Experimental Law a = F ÷ m (Activities 6.3–6.4) & Definition of 1 N",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 114,
+                  "type": "numerical",
+                  "question": "From the acceleration-mass hyperbola in Fig. 6.40 ((1 kg, 10 m s⁻²), (2 kg, 5 m s⁻²), (4 kg, 2.5 m s⁻²), (5 kg, 2 m s⁻²)), calculate F = ma at each point and plot the Force-Mass graph (constant 10 N horizontal line!). (Exercise Q10)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Impact-Time Cushioning Applications (Airbags, Cricket Catch, High Jump)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 113,
+                  "type": "conceptual",
+                  "question": "Explain using Newton's Second Law why (a) high-jump athletes land on soft mats/sand beds (Exercise Q8) and (b) glass items are wrapped in bubble wrap/hay (Pause and Ponder Q8)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Combined Kinematics, v-t Graphs & F = ma Problem Solving",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 114,
+                  "type": "numerical",
+                  "question": "From Fig. 6.41 (v-t line from (0, 10) to (8, 30) m s⁻¹ for a 10 kg object), find the net force acting on the object (Exercise Q11). Also solve Exercise Q12 (bullet in wood) and Q13 (football contact time)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Experimental Law a = F ÷ m (Activities 6.3–6.4) & Definition of 1 N",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "acceleration versus mass inverse curve constant",
+              "search_video_query": "animated short video newtons second law f equals ma",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 6.40: a = 10 ÷ m for m ∈ [1, 5] kg passing through (1, 10), (2, 5), (4, 2.5), (5, 2) alongside the flat F = 10 N force-mass graph."
+            },
+            {
+              "concept_title": "Impact-Time Cushioning Applications (Airbags, Cricket Catch, High Jump)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "airbag cricket catch longer time smaller",
+              "search_video_query": "animated short video airbags physics newtons second law",
+              "diagram_type": "flowchart",
+              "what_to_make": "Causal chain: Soft Airbag / Pulling Hands Back → Increases Stopping Time Δt → Smaller Deceleration a = Δv ÷ Δt → Smaller Impact Force F = ma → Prevents Injury (contrasted with hard concrete coconut crack)."
+            },
+            {
+              "concept_title": "Combined Kinematics, v-t Graphs & F = ma Problem Solving",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "sports car velocity time graph three",
+              "search_video_query": "animated short video finding force from velocity graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 6.21 trapezoidal v-t graph: (0, 0)→(5, 10) labeled F = +3000 N east, (5, 10)→(10, 10) labeled F = 0 N, (10, 10)→(15, 0) labeled F = −3000 N west."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-02",
+          "title": "Session 3: Newton's Third Law, Equal Forces with Unequal Accelerations & Two-Box Systems",
+          "description": "Verifying equal and opposite interaction pairs (Activities 6.5–6.7), explaining walking, rowing, Chandrayaan-3 retro-rockets, gun recoil, non-contact pairs, and analysing connected two-box systems via internal vs external forces.",
+          "subtopics": [
+            "6.6 Newton's Third Law: Wheeled Chair (Activity 6.5), Two Spring Balances (Activity 6.6) & Balloon Rocket (Activity 6.7)",
+            "Everyday 3rd-Law Pairs: Walking, Climbing Trees, Canoe Rowing, Rockets (Chandrayaan-3 Vikram) & Boat Jump",
+            "Non-Contact Pairs & Unequal Accelerations for Different Masses (Fruit–Earth, Bullet–Gun, Compass–Magnet)",
+            "6.7 Connected Two-Box System: Internal Tension T vs External Force F (a = F ÷ (m₁ + m₂))"
+          ],
+          "key_concepts": [
+            "Newton's Third Law Interaction Pairs (Contact & Non-Contact)",
+            "Equal Force but Different Accelerations (Bullet–Gun, Fruit–Earth, Magnet–Compass)",
+            "System Approach for Connected Objects: a = F ÷ (m₁ + m₂)"
+          ],
+          "success_criteria": "Student identifies exact action-reaction object pairs, explains why they never cancel, calculates different accelerations from equal interaction forces, and solves connected-system problems cleanly.",
+          "common_misconceptions": [
+            "Saying a moving rocket pushes against the air or ground to fly (false — rockets work even in the vacuum of space like Chandrayaan-3 by pushing exhaust gas backward so the gas pushes the rocket forward!).",
+            "Thinking a heavier body (loaded cart or Earth) exerts a LARGER force than the lighter body during interaction (forces are strictly equal in magnitude!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Newton's Third Law of Motion",
+              "definition": "Whenever one object exerts a force on a second object, the second object simultaneously exerts a force of equal magnitude and opposite direction on the first object.",
+              "si_units": "N"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 110,
+              "exact_heading": "Example 6.8 (Gun Recoil vs Bullet Acceleration)",
+              "problem": "A 0.1 kg bullet is fired from a 5 kg gun with a force of 2 N. Find the initial magnitudes of acceleration of the bullet and the gun.",
+              "given": "m_bullet = 0.1 kg, m_gun = 5 kg; F_on_bullet = 2 N forward.",
+              "formula": "By Newton's 3rd Law, F_on_gun = 2 N backward. By Newton's 2nd Law, a = F ÷ m.",
+              "substitution": "a_bullet = 2 N ÷ 0.1 kg; a_gun = 2 N ÷ 5 kg.",
+              "calculation": "a_bullet = 20 m s⁻² forward; a_gun = 0.4 m s⁻² backward (50× smaller because gun mass is 50× larger).",
+              "finalAnswer": "Bullet: 20 m s⁻²; Gun: 0.4 m s⁻²",
+              "unit": "m s⁻²",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Show equal-and-opposite action-reaction force vectors yielding a_bullet = +20 m s⁻² vs massive gun recoil a_gun = −0.4 m s⁻².",
+                "mafs_graph_config": {
+                  "vectors": [
+                    { "from": [0, 1], "to": [20, 1], "color": "#ef4444", "label": "Bullet a = +20 m s⁻²" },
+                    { "from": [0, -1], "to": [-0.4, -1], "color": "#38bdf8", "label": "Gun a = −0.4 m s⁻²" }
+                  ],
+                  "texts": [
+                    { "x": 8, "y": 2.5, "text": "Equal F = ma → Smaller mass accelerates 50× faster" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 114,
+              "exact_heading": "Exercise Q15 (Connected Tractor–Harrow–Trolley System)",
+              "problem": "A tractor pulls harrow m₁ with force F giving acceleration a₁, and trolley m₂ with force F giving a₂. Find acceleration a when pulling both together with the same force F.",
+              "given": "F = m₁a₁ and F = m₂a₂; combined system mass M = m₁ + m₂ pulled by external force F.",
+              "formula": "a = F ÷ (m₁ + m₂) (Section 6.7, Eq. 6.4).",
+              "substitution": "Substitute m₁ = F ÷ a₁ and m₂ = F ÷ a₂ → a = F ÷ (F ÷ a₁ + F ÷ a₂).",
+              "calculation": "Cancel F from numerator and denominator: a = 1 ÷ (1 ÷ a₁ + 1 ÷ a₂) = (a₁ × a₂) ÷ (a₁ + a₂).",
+              "finalAnswer": "(a₁ × a₂) ÷ (a₁ + a₂)",
+              "unit": "m s⁻²",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Visualize combined-mass acceleration harmonic rule (a₁a₂) ÷ (a₁ + a₂) smaller than both individual accelerations.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "a₁ (mass m₁)", "value": 6, "color": "#38bdf8" },
+                    { "label": "a₂ (mass m₂)", "value": 3, "color": "#f59e0b" },
+                    { "label": "Combined (m₁+m₂)", "value": 2, "color": "#22c55e" }
+                  ],
+                  "texts": [
+                    { "x": 2, "y": 6.8, "text": "Example: (6 × 3) ÷ (6 + 3) = 2" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Newton's Third Law Interaction Pairs (Contact & Non-Contact)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 113,
+                  "type": "conceptual",
+                  "question": "A sailor jumps forward from a small boat to the shore (Fig. 6.38). In which direction does the boat move and why (Exercise Q7)? Also explain how Chandrayaan-3's Vikram lander slowed down in vacuum."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Equal Force but Different Accelerations (Bullet–Gun, Fruit–Earth, Magnet–Compass)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 114,
+                  "type": "conceptual",
+                  "question": "A bar magnet and compass needle exert equal and opposite magnetic forces on each other (Fig. 6.42). Explain why the compass needle swings while the bar magnet stays still. (Exercise Q16)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "System Approach for Connected Objects: a = F ÷ (m₁ + m₂)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 111,
+                  "type": "conceptual",
+                  "question": "In Fig. 6.34–6.35 (two boxes of masses m₁ and m₂ joined by a taut string pulled by F), explain why string tension T does not appear in the system equation a = F ÷ (m₁ + m₂)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Newton's Third Law Interaction Pairs (Contact & Non-Contact)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "newtons third law canoe rocket walking",
+              "search_video_query": "animated short video newtons third law action reaction",
+              "diagram_type": "shape",
+              "what_to_make": "4-panel interaction-pair card (Figs. 6.25–6.30): Walking (foot ← ground; ground → foot), Canoe (paddle ← water; water → paddle), Rocket (engine ↓ gas; gas ↑ rocket), Two Spring Balances reading identical N."
+            },
+            {
+              "concept_title": "Equal Force but Different Accelerations (Bullet–Gun, Fruit–Earth, Magnet–Compass)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "equal force unequal acceleration mass comparison",
+              "search_video_query": "animated short video gun recoil newtons third law",
+              "diagram_type": "table",
+              "what_to_make": "Comparison table for Bullet vs Gun (0.1 kg → 20 m s⁻² vs 5 kg → 0.4 m s⁻²), Papaya vs Earth, and Compass Needle vs Bar Magnet proving equal F produces drastically different a = F ÷ m."
+            },
+            {
+              "concept_title": "System Approach for Connected Objects: a = F ÷ (m₁ + m₂)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "two boxes connected string system external",
+              "search_video_query": "animated short video connected blocks system forces",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 6.34–6.35: Dashed system boundary enclosing Box 1 (m₁), Box 2 (m₂), and string (internal opposing tensions T cancelled inside), with external pull F →, downward (m₁ + m₂)g, and upward N₁ + N₂."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

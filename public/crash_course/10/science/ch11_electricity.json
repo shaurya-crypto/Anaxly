@@ -1,0 +1,397 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Science",
+      "term": "Final-Term",
+      "chapter_number": 11,
+      "chapter_title": "Electricity",
+      "session_count": 3,
+      "ncert_pdf_filename": "jesc111.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-10",
+          "2027-01-11",
+          "2027-01-12"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Current (I = Q/t), Charge Quantisation & Potential Difference (V = W/Q)",
+          "Ohm's Law (V = IR), V–I Graph Slope & Ammeter/Voltmeter Connection",
+          "Resistance Factors (R = ρl/A) & Wire Stretching/Doubling Ratios",
+          "Series vs Parallel Combinations & Mixed Circuit Numericals",
+          "Joule's Law of Heating (H = I²Rt = VIt = V²t/R), Bulb Filament & Fuse Rating",
+          "Electric Power (P = VI = I²R = V²/R) & Commercial Energy Billing (1 kWh = 3.6 × 10⁶ J)"
+        ],
+        "summary_60s": [
+          "Electric current I = Q/t (SI: Ampere, 1 A = 1 C/s; 1 C ≈ 6.25 × 10¹⁸ electrons since e = 1.6 × 10⁻¹⁹ C; conventional current flows + to −, opposite to electrons). Potential difference V = W/Q (SI: Volt, 1 V = 1 J/C). Ammeter in SERIES (low R); Voltmeter in PARALLEL (high R).",
+          "Ohm's Law: V = IR at constant temperature; V–I graph is a straight line through origin whose slope V/I = R (SI: ohm, Ω). Rheostat varies current without changing battery voltage.",
+          "Resistance R = ρ(l/A) (resistivity ρ in Ω m depends ONLY on material & temperature, NOT length or area!). Alloys (nichrome) have high resistivity & don't oxidise at high temperatures → heating elements; tungsten (MP 3380 °C) → bulb filaments; Cu/Al → transmission wires.",
+          "Resistors in Series: same current I, voltages add (V = V₁ + V₂ + V₃), Rₛ = R₁ + R₂ + R₃ (increases total R). Resistors in Parallel: same voltage V, currents add (I = I₁ + I₂ + I₃), 1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃ (Rₚ < smallest individual resistor; used in homes so devices work independently at 220 V).",
+          "Joule's Law of Heating: H = I²Rt = VIt = (V²/R)t (SI: Joule, J). Electric fuse (low-MP wire in series) melts via Joule heating during overcurrent; choose fuse rating just ABOVE normal operating current (e.g., 4.54 A → 5 A fuse).",
+          "Electric Power: P = VI = I²R = V²/R (SI: Watt, 1 W = 1 V A). Commercial unit of electrical energy: 1 kWh ('1 unit') = 1000 W × 3600 s = 3.6 × 10⁶ J. For voltage-change bulb problems, find constant R = V²/P first!"
+        ],
+        "flashcards": [
+          {
+            "front": "Calculate the number of electrons constituting 1 coulomb of charge (Intext Q3).",
+            "back": "n = Q/e = 1 C ÷ (1.6 × 10⁻¹⁹ C) = 6.25 × 10¹⁸ electrons (NCERT rounds as nearly 6 × 10¹⁸ electrons).",
+            "tag": "Standard 1-Marker"
+          },
+          {
+            "front": "Does cutting a wire in half or doubling its diameter change its RESISTIVITY (ρ)?",
+            "back": "NO! Resistivity ρ is an intrinsic property of the MATERIAL (and temperature) only. Changing length l or area A changes RESISTANCE R, NEVER resistivity ρ!",
+            "tag": "#1 Conceptual Trap"
+          },
+          {
+            "front": "A wire of resistance R is cut into 5 equal parts and connected in parallel to give R'. What is R/R' (Exercise Q1)?",
+            "back": "Each piece has resistance R/5. Five identical resistors of R/5 in parallel give R' = (R/5) ÷ 5 = R/25 → R/R' = 25!",
+            "tag": "Board MCQ Classic"
+          },
+          {
+            "front": "A bulb rated 220 V, 100 W is operated at 110 V. Why is its power 25 W and NOT 50 W (Exercise Q3)?",
+            "back": "Bulb resistance R = V²/P = 220²/100 = 484 Ω stays constant! At 110 V, P' = V'²/R = 110²/484 = 12100/484 = 25 W (halving V quarters P because P ∝ V²!).",
+            "tag": "Power-Rating Trap"
+          },
+          {
+            "front": "Two identical wires are connected first in series and then in parallel across the SAME voltage V. What is the ratio H_series : H_parallel (Exercise Q4)?",
+            "back": "R_s = 2R, R_p = R/2. Across the SAME voltage V, use H = (V²/R)t → H_s/H_p = R_p/R_s = (R/2)/(2R) = 1 : 4! (Don't mistakenly use I²Rt with same I!)",
+            "tag": "Formula Selection Trap"
+          },
+          {
+            "front": "Why does the cord of an electric heater NOT glow while its nichrome heating element glows red-hot?",
+            "back": "Both are in series (same current I), so H = I²Rt ∝ R. The copper cord has extremely low resistance (negligible heat), whereas the nichrome heating element has very high resistance (intense heat & glow).",
+            "tag": "Joule Heating Classic"
+          },
+          {
+            "front": "How do you connect three 6 Ω resistors to obtain (i) 9 Ω and (ii) 4 Ω (Exercise Q11)?",
+            "back": "(i) For 9 Ω: connect two 6 Ω in PARALLEL (giving 3 Ω) in SERIES with the third 6 Ω (3 + 6 = 9 Ω). (ii) For 4 Ω: connect two 6 Ω in SERIES (giving 12 Ω) in PARALLEL with the third 6 Ω (1/12 + 1/6 = 3/12 → 4 Ω).",
+            "tag": "Combination Puzzle"
+          },
+          {
+            "front": "Convert 1 kWh into Joules step-by-step.",
+            "back": "1 kWh = 1000 W × 1 hour = 1000 (J/s) × 3600 s = 3,600,000 J = 3.6 × 10⁶ J.",
+            "tag": "Unit Conversion"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "When a 12 V battery is connected across an unknown resistor, a current of 2.5 mA flows. Find the resistance.",
+            "answer": "I = 2.5 mA = 2.5 × 10⁻³ A; R = V/I = 12 ÷ (2.5 × 10⁻³) = 4800 Ω = 4.8 kΩ.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Convert 2.5 mA = 2.5 × 10⁻³ A",
+              "R = 12 / 0.0025 = 4800 Ω"
+            ]
+          },
+          {
+            "question": "A wire of length l and area A has resistance 4 Ω. Find the resistance of another wire of the same material with length l/2 and area 2A.",
+            "answer": "R₂ = ρ(l/2)/(2A) = (1/4)ρ(l/A) = (1/4) × 4 = 1 Ω.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Write R₂ = (1/4)R₁",
+              "Compute 1 Ω"
+            ]
+          },
+          {
+            "question": "How many 176 Ω resistors in parallel are required to carry 5 A on a 220 V line?",
+            "answer": "Required R_eq = V/I = 220/5 = 44 Ω. For n equal resistors in parallel, R_eq = 176/n = 44 → n = 176/44 = 4 resistors.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "R_eq = 220/5 = 44 Ω",
+              "n = 176/44 = 4 resistors"
+            ]
+          },
+          {
+            "question": "100 J of heat is produced each second in a 4 Ω resistor. Find the potential difference across it.",
+            "answer": "H = 100 J, t = 1 s → P = 100 W; I = √(P/R) = √(100/4) = 5 A → V = IR = 5 × 4 = 20 V (or V = √(PR) = √400 = 20 V).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "I = √(100/4) = 5 A",
+              "V = 5 × 4 = 20 V"
+            ]
+          },
+          {
+            "question": "Which uses more energy: a 250 W TV in 1 hour, or a 1200 W toaster in 10 minutes?",
+            "answer": "TV: 250 W × 1 h = 250 Wh; Toaster: 1200 W × (10/60) h = 200 Wh. The 250 W TV uses MORE energy!",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "TV = 250 Wh, Toaster = 200 Wh",
+              "Conclude TV uses more energy"
+            ]
+          },
+          {
+            "question": "How many 10 W bulbs rated at 220 V can be connected in parallel across a 220 V line with maximum allowable current 5 A?",
+            "answer": "Current per bulb I₁ = P/V = 10/220 = 1/22 A; max bulbs n = 5 ÷ (1/22) = 110 bulbs (or P_max = 220 × 5 = 1100 W → 1100/10 = 110).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "P_max = 220 × 5 = 1100 W",
+              "n = 1100 / 10 = 110 lamps"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-10",
+          "title": "Session 1: Current, Potential Difference, Ohm's Law & Resistivity",
+          "description": "Define electric current, charge, and potential difference with exact SI units and circuit symbols (Table 11.1), verify Ohm's Law via V–I graphs (Activity 11.1, Fig. 11.3), and master resistance factors R = ρl/A and unit conversions (Examples 11.1–11.6).",
+          "subtopics": [
+            "Electric current I = Q/t, 1 A, mA/μA conversions, ammeter in series (Example 11.1)",
+            "Potential difference V = W/Q, 1 V, voltmeter in parallel (Example 11.2), Circuit symbols (Table 11.1)",
+            "Ohm's law V = IR, V–I linear graph & slope = R (Activities 11.1–11.2, Figs. 11.2–11.3, Examples 11.3–11.4)",
+            "Factors affecting resistance (Activity 11.3, Fig. 11.5): R = ρl/A, resistivity ρ (Table 11.2), diameter/area conversions (Examples 11.5–11.6)"
+          ],
+          "key_concepts": [
+            "I = Q/t and V = W/Q with Circuit Measurement Rules",
+            "Ohm's Law (V = IR) & Extracting R from V–I Graph Slope",
+            "Resistance & Resistivity Formula R = ρ(l/A) with mm → m Conversions"
+          ],
+          "success_criteria": "Can convert min → s, mA → A, and mm → m cleanly, plot and compute resistance from V–I data (Exercise Q7), and solve cross-sectional diameter/length scaling problems accurately.",
+          "common_misconceptions": [
+            "Using diameter d instead of radius r = d/2 in A = πr² (remember A = πd²/4!).",
+            "Forgetting to convert diameter from mm to m (0.3 mm = 3 × 10⁻⁴ m, NOT 3 × 10⁻³ m!).",
+            "Thinking resistivity changes when a wire is stretched or doubled in diameter."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Ohm's Law",
+              "definition": "The potential difference V across the ends of a metallic wire in an electric circuit is directly proportional to the current I flowing through it, provided its temperature remains constant: V = IR.",
+              "si_units": "R in Ω (ohm)"
+            },
+            {
+              "concept": "Electrical Resistivity (ρ)",
+              "definition": "A characteristic material property equal to the resistance of a conductor of unit length (1 m) and unit cross-sectional area (1 m²): ρ = RA/l.",
+              "si_units": "Ω m"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 11.5 (Resistivity from Wire Diameter)",
+              "problem": "Resistance of a 1 m long metal wire is 26 Ω at 20 °C. If its diameter is 0.3 mm, find the resistivity and identify the metal using Table 11.2.",
+              "given": "R = 26 Ω, l = 1 m, d = 0.3 mm = 0.3 × 10⁻³ m = 3 × 10⁻⁴ m.",
+              "formula": "R = ρl/A → ρ = RA/l = (R × πd²) ÷ (4l).",
+              "substitution": "ρ = [26 × (22/7) × (3 × 10⁻⁴)²] ÷ (4 × 1).",
+              "calculation": "Step 1: Convert diameter to metres: d = 0.3 ÷ 1000 = 3 × 10⁻⁴ m → d² = 9 × 10⁻⁸ m².\nStep 2: Area A = (πd²)/4 = (3.1416 × 9 × 10⁻⁸) ÷ 4 ≈ 7.069 × 10⁻⁸ m².\nStep 3: ρ = (26 × 7.069 × 10⁻⁸) ÷ 1 = 183.8 × 10⁻⁸ = 1.84 × 10⁻⁶ Ω m.\nStep 4: From Table 11.2, 1.84 × 10⁻⁶ Ω m matches Manganese.",
+              "finalAnswer": "ρ = 1.84 × 10⁻⁶ Ω m (Manganese)",
+              "unit": "Ω m"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 23,
+              "exact_heading": "Exercise Q6 (Copper Wire Length & Doubled Diameter)",
+              "problem": "A copper wire has diameter 0.5 mm and resistivity 1.6 × 10⁻⁸ Ω m. Find the length needed to make its resistance 10 Ω, and how much resistance changes if the diameter is doubled.",
+              "given": "d = 0.5 mm = 5 × 10⁻⁴ m → r = 2.5 × 10⁻⁴ m; ρ = 1.6 × 10⁻⁸ Ω m; R = 10 Ω.",
+              "formula": "l = (R × πr²) ÷ ρ; R ∝ 1/d².",
+              "substitution": "l = [10 × 3.14 × (2.5 × 10⁻⁴)²] ÷ (1.6 × 10⁻⁸).",
+              "calculation": "Step 1: r² = (2.5 × 10⁻⁴)² = 6.25 × 10⁻⁸ m².\nStep 2: Area A = 3.14 × 6.25 × 10⁻⁸ = 19.625 × 10⁻⁸ m².\nStep 3: Length l = (10 × 19.625 × 10⁻⁸) ÷ (1.6 × 10⁻⁸) = 196.25 ÷ 1.6 ≈ 122.7 m.\nStep 4 (Doubling diameter): If d' = 2d, area A' = π(2d)²/4 = 4A → R' = R/4 = 10/4 = 2.5 Ω (resistance becomes one-fourth!).",
+              "finalAnswer": "l ≈ 122.7 m; doubling diameter reduces resistance to 1/4 (2.5 Ω).",
+              "unit": "m"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Ohm's Law (V = IR) & Extracting R from V–I Graph Slope",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 23,
+                  "type": "numerical",
+                  "question": "Plot a V–I graph for I = (0.5, 1.0, 2.0, 3.0, 4.0) A and V = (1.6, 3.4, 6.7, 10.2, 13.2) V and calculate the resistance of the resistor from its slope."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Ohm's Law (V = IR) & Extracting R from V–I Graph Slope",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "Ohm law V-I straight line graph slope resistance NCERT figure 11.3",
+              "search_video_query": "Ohm's law experiment V-I graph class 10",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Exercise Q7 V–I data points (0.5, 1.6), (1.0, 3.4), (2.0, 6.7), (3.0, 10.2), (4.0, 13.2) with best-fit straight line through (0, 0), marking ΔV/ΔI ≈ 3.3 Ω slope triangle."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-11",
+          "title": "Session 2: Series, Parallel & Mixed Resistor Networks",
+          "description": "Derive equivalent resistance rules for series (Rₛ = R₁ + R₂ + R₃, Activities 11.4–11.5) and parallel (1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃, Activity 11.6), solve multi-stage series-parallel circuits (Examples 11.7–11.9), and justify domestic parallel wiring.",
+          "subtopics": [
+            "Resistors in series: constant I, additive V, Rₛ = R₁ + R₂ + R₃ (Example 11.7)",
+            "Resistors in parallel: constant V, additive I, 1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃ (Example 11.8)",
+            "Mixed series–parallel networks (Example 11.9, Fig. 11.12)",
+            "Target-resistance design puzzles (2, 3, 6 Ω → 4 Ω or 1 Ω; three 6 Ω → 9 Ω or 4 Ω)",
+            "4 advantages of parallel over series wiring in domestic circuits"
+          ],
+          "key_concepts": [
+            "Series Rules (Same I, V Divides, Rₛ Maximises Resistance)",
+            "Parallel Rules (Same V, I Divides, Rₚ Minimises Resistance)",
+            "Step-by-Step Reduction of Mixed Series–Parallel Circuits"
+          ],
+          "success_criteria": "Can reduce any mixed resistor network to R_eq, compute total current I and every branch current or voltage drop, and solve target-resistance puzzles rapidly.",
+          "common_misconceptions": [
+            "Leaving 1/Rₚ = 1/3 as Rₚ = 1/3 Ω instead of taking the reciprocal Rₚ = 3 Ω!",
+            "Forgetting that in a series circuit, EVERY resistor carries the EXACT same total current (Exercise Q9: 12 Ω resistor gets the same 0.67 A as the whole series string!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Equivalent Resistance (Series & Parallel)",
+              "definition": "In series: Rₛ = R₁ + R₂ + R₃ (greater than largest individual R); in parallel: 1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃ (smaller than smallest individual R).",
+              "si_units": "Ω"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Example 11.9 (Mixed Series–Parallel Network, Fig. 11.12)",
+              "problem": "In Fig. 11.12, R₁ = 10 Ω and R₂ = 40 Ω are in parallel; R₃ = 30 Ω, R₄ = 20 Ω, R₅ = 60 Ω are in parallel; both parallel blocks are connected in series to a 12 V battery. Find total resistance and total current.",
+              "given": "Block 1: 10 Ω ∥ 40 Ω; Block 2: 30 Ω ∥ 20 Ω ∥ 60 Ω; V = 12 V.",
+              "formula": "1/Rₚ = ∑(1/Rᵢ); R_total = R' + R''; I = V ÷ R_total.",
+              "substitution": "1/R' = 1/10 + 1/40; 1/R'' = 1/30 + 1/20 + 1/60.",
+              "calculation": "Step 1 (Block 1): 1/R' = (4 + 1)/40 = 5/40 = 1/8 → R' = 8 Ω.\nStep 2 (Block 2): 1/R'' = (2 + 3 + 1)/60 = 6/60 = 1/10 → R'' = 10 Ω.\nStep 3 (Series total): R_total = R' + R'' = 8 + 10 = 18 Ω.\nStep 4 (Total current): I = V ÷ R_total = 12 ÷ 18 = 2/3 ≈ 0.67 A.",
+              "finalAnswer": "R_total = 18 Ω; I = 0.67 A.",
+              "unit": "Ω, A"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Step-by-Step Reduction of Mixed Series–Parallel Circuits",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 23,
+                  "type": "numerical",
+                  "question": "A hot plate on a 220 V line has two 24 Ω coils A and B usable separately, in series, or in parallel. Calculate the current in all three cases."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 23,
+                  "type": "numerical",
+                  "question": "Compare the power used in the 2 Ω resistor in: (i) a 6 V battery in series with 1 Ω and 2 Ω, and (ii) a 4 V battery in parallel with 12 Ω and 2 Ω."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Step-by-Step Reduction of Mixed Series–Parallel Circuits",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "mixed series parallel resistors circuit diagram NCERT figure 11.12",
+              "search_video_query": "series and parallel combination of resistors numericals class 10",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 11.12 circuit showing 12 V battery, key K, ammeter A, Block 1 (10 Ω ∥ 40 Ω → 8 Ω) in series with Block 2 (30 Ω ∥ 20 Ω ∥ 60 Ω → 10 Ω), plus reduction arrow to single 18 Ω resistor carrying 0.67 A."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-12",
+          "title": "Session 3: Joule's Law of Heating, Electric Power & Commercial Energy Billing",
+          "description": "Derive Joule's Law (H = I²Rt = VIt = V²t/R), apply heating principles to incandescent bulbs (tungsten + N₂/Ar) and series safety fuses, and master electric power and kWh electricity-bill numericals (Examples 11.10–11.13).",
+          "subtopics": [
+            "Joule's Law of Heating derivation (H = VIt = I²Rt) & proportionalities (Examples 11.10–11.11)",
+            "Practical applications: heating alloys, tungsten filament (3380 °C + inert N₂/Ar), electric fuse in series & fuse rating calculation",
+            "Electric power formulae: P = VI = I²R = V²/R (Example 11.12)",
+            "Commercial unit of energy: 1 kWh = 3.6 × 10⁶ J & monthly electricity cost calculation (Example 11.13)"
+          ],
+          "key_concepts": [
+            "Joule's Law of Heating & Choosing the Right Formula (I²Rt vs V²t/R)",
+            "Incandescent Bulb Filament & Fuse-Rating Safety Calculations",
+            "Electric Power & kWh Electricity Bill Numericals"
+          ],
+          "success_criteria": "Can pick the fastest power/heat formula without algebra detours, compute exact fuse ratings for appliances, convert W × h → kWh → ₹ cost cleanly, and answer every conceptual reasoning prompt in Exercise Q18.",
+          "common_misconceptions": [
+            "Forgetting to divide Watt-hours by 1000 to get kWh before multiplying by the electricity tariff rate!",
+            "Multiplying power by time when asked for 'RATE at which heat is developed' (rate of heat = POWER P = I²R in Watts, NOT energy H = I²Rt in Joules — watch Exercise Q17!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Joule's Law of Heating",
+              "definition": "The heat H produced in a resistor is directly proportional to the square of current (I²), directly proportional to resistance (R), and directly proportional to time (t): H = I²Rt.",
+              "si_units": "J (joule)"
+            },
+            {
+              "concept": "Electric Power & Kilowatt-Hour (kWh)",
+              "definition": "Rate of electrical energy consumption P = VI = I²R = V²/R (SI unit: Watt). 1 kWh is the commercial unit of electrical energy consumed by a 1000 W device in 1 hour (3.6 × 10⁶ J).",
+              "si_units": "W; kWh"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 19,
+              "exact_heading": "Example 11.10 (Electric Iron Dual Heating Rates)",
+              "problem": "An electric iron consumes 840 W at maximum heating and 360 W at minimum heating on a 220 V line. Find current and resistance in each case.",
+              "given": "V = 220 V; P_max = 840 W; P_min = 360 W.",
+              "formula": "P = VI → I = P/V; R = V/I (or R = V²/P).",
+              "substitution": "(a) I = 840/220; (b) I = 360/220.",
+              "calculation": "Step 1 (Max heating): I₁ = 840 ÷ 220 = 42/11 ≈ 3.82 A; R₁ = 220 ÷ 3.82 ≈ 57.60 Ω.\nStep 2 (Min heating): I₂ = 360 ÷ 220 = 18/11 ≈ 1.64 A; R₂ = 220 ÷ 1.64 ≈ 134.15 Ω.\nStep 3 (Sanity check): Higher power corresponds to LOWER resistance (R₁ < R₂) at fixed 220 V!",
+              "finalAnswer": "Max: 3.82 A, 57.60 Ω; Min: 1.64 A, 134.15 Ω.",
+              "unit": "A, Ω"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Example 11.13 (30-Day Electricity Bill Calculation)",
+              "problem": "A 400 W refrigerator operates 8 hours/day for 30 days. Calculate the energy cost at ₹3.00 per kWh.",
+              "given": "P = 400 W = 0.4 kW, daily time = 8 h, days = 30, rate = ₹3.00/kWh.",
+              "formula": "E(kWh) = [P(W) × total hours] ÷ 1000; Cost = E × rate.",
+              "substitution": "E = (400 × 8 × 30) ÷ 1000.",
+              "calculation": "Step 1: Total Watt-hours = 400 W × 8 h/day × 30 days = 96000 Wh.\nStep 2: Convert to kWh: 96000 ÷ 1000 = 96 kWh (96 units).\nStep 3: Total cost = 96 kWh × ₹3.00/kWh = ₹288.00.",
+              "finalAnswer": "₹288.00 (96 kWh)",
+              "unit": "₹"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Joule's Law of Heating & Choosing the Right Formula (I²Rt vs V²t/R)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 24,
+                  "type": "numerical",
+                  "question": "An electric heater of resistance 44 Ω draws 5 A from service mains for 2 hours. Calculate the RATE at which heat is developed in the heater."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Incandescent Bulb Filament & Fuse-Rating Safety Calculations",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 24,
+                  "type": "conceptual",
+                  "question": "Explain why (a) tungsten is used for bulb filaments (and bulbs are filled with N₂/Ar), (b) alloys are used in toasters/irons, and (c) series wiring is avoided in homes."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Joule's Law of Heating & Choosing the Right Formula (I²Rt vs V²t/R)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "electricity formulas summary wheel P V I R H class 10",
+              "search_video_query": "Joule law of heating and electric power class 10",
+              "diagram_type": "table",
+              "what_to_make": "Formula Decision Matrix mapping Given Pair → Optimal Formula for Power (P) & Heat (H): (V, I) → VI & VIt; (I, R — Series!) → I²R & I²Rt; (V, R — Parallel!) → V²/R & (V²/R)t."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

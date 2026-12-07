@@ -1,0 +1,255 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 7,
+      "chapter_title": "Binomial Theorem",
+      "session_count": 2,
+      "ncert_pdf_filename": "kemh107.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-31",
+          "2027-01-01"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Pascal's Triangle (Meru Prastara) & Binomial Coefficients ⁿCᵣ",
+          "Binomial Theorem Statement & Proof for Positive Integral n",
+          "Special Cases: (x − y)ⁿ, (1 + x)ⁿ, (1 − x)ⁿ & Coefficient Sums (2ⁿ, 0)",
+          "Exact Numerical Powers ((98)⁵, (102)⁵) & Large-Number Comparisons ((1.01)¹⁰⁰⁰⁰⁰⁰ vs 10000)",
+          "Even/Odd Term Cancellation in (a + b)ⁿ ± (a − b)ⁿ (Surd Evaluations)",
+          "Divisibility & Remainder Proofs (6ⁿ − 5n, 9ⁿ⁺¹ − 8n − 9, aⁿ − bⁿ) + Trinomials"
+        ],
+        "summary_60s": [
+          "Binomial Theorem for positive integer n: (a + b)ⁿ = ∑ₖ₌₀ⁿ ⁿCₖ aⁿ⁻ᵏ bᵏ = ⁿC₀aⁿ + ⁿC₁aⁿ⁻¹b + ... + ⁿCₙbⁿ. Key properties: (n + 1) total terms; power of a drops by 1, power of b rises by 1; sum of exponents in every term equals n.",
+          "Pascal's Triangle (Pingala's Meru Prastara): each interior entry equals the sum of the two entries directly above it (ⁿCᵣ = ⁿ⁻¹Cᵣ₋₁ + ⁿ⁻¹Cᵣ), symmetric left-to-right (ⁿCᵣ = ⁿCₙ₋ᵣ).",
+          "Special identities: (1 + x)ⁿ = ⁿC₀ + ⁿC₁x + ... + ⁿCₙxⁿ. Setting x = 1 gives ∑ ⁿCᵣ = 2ⁿ; setting x = −1 gives alternating sum = 0; setting x = 3 gives ∑ 3ʳ ⁿCᵣ = 4ⁿ (Ex. 7.1 Q14)!",
+          "Conjugate surd cancellation: (a + b)ⁿ + (a − b)ⁿ = 2[ⁿC₀aⁿ + ⁿC₂aⁿ⁻²b² + ...] (keeps EVEN-index b terms only!); (a + b)ⁿ − (a − b)ⁿ = 2[ⁿC₁aⁿ⁻¹b + ⁿC₃aⁿ⁻³b³ + ...] (keeps ODD-index b terms only!).",
+          "Divisibility & remainder proofs: split the base as (1 + m)ⁿ! E.g., 6ⁿ = (1 + 5)ⁿ = 1 + 5n + 25k ⇒ 6ⁿ − 5n leaves remainder 1 mod 25; 9ⁿ⁺¹ = (1 + 8)ⁿ⁺¹ = 1 + 8(n + 1) + 64k ⇒ 9ⁿ⁺¹ − 8n − 9 is divisible by 64!",
+          "Trinomial expansions like (1 + x/2 − 2/x)⁴ (Misc. Ex. Q5–Q6): group two terms into a single bracket [(1 + x/2) − 2/x]⁴ and apply the binomial theorem twice!"
+        ],
+        "flashcards": [
+          {
+            "front": "How many terms are in (a + b)ⁿ, and what is the sum of exponents of a and b in every term?",
+            "back": "Total terms = n + 1. Sum of exponents of a and b in every single term (n − k) + k = n.",
+            "tag": "Basic Structure"
+          },
+          {
+            "front": "How do you prove ∑ᵣ₌₀ⁿ 3ʳ · ⁿCᵣ = 4ⁿ in 2 lines (Ex. 7.1 Q14)?",
+            "back": "Write (1 + x)ⁿ = ∑ᵣ₌₀ⁿ ⁿCᵣ xʳ and substitute x = 3! LHS = (1 + 3)ⁿ = 4ⁿ = RHS.",
+            "tag": "2-Line Board Gem"
+          },
+          {
+            "front": "Compare (1.1)¹⁰⁰⁰⁰ and 1000 using the Binomial Theorem (Ex. 7.1 Q10).",
+            "back": "(1.1)¹⁰⁰⁰⁰ = (1 + 0.1)¹⁰⁰⁰⁰ = ¹⁰⁰⁰⁰C₀ + ¹⁰⁰⁰⁰C₁(0.1) + (positive terms) = 1 + 10000(0.1) + (+ve) = 1 + 1000 + (+ve) > 1000! Hence (1.1)¹⁰⁰⁰⁰ is larger.",
+            "tag": "Inequality Staple"
+          },
+          {
+            "front": "Why is (a + b)ⁿ ± (a − b)ⁿ so fast for evaluating (√3 + √2)⁴ − (√3 − √2)⁴ (Ex. 7.1 Q11)?",
+            "back": "Half the terms CANCEL immediately! (a + b)⁴ − (a − b)⁴ = 2[⁴C₁a³b + ⁴C₃ab³] = 8ab(a² + b²). Plugging a = √3, b = √2 gives 8√6(3 + 2) = 40√6!",
+            "tag": "Cancellation Shortcut"
+          },
+          {
+            "front": "How do you prove 9ⁿ⁺¹ − 8n − 9 is divisible by 64 for all positive integers n (Ex. 7.1 Q13)?",
+            "back": "Expand 9ⁿ⁺¹ = (1 + 8)ⁿ⁺¹ = 1 + (n + 1)8 + ⁿ⁺¹C₂·8² + ⁿ⁺¹C₃·8³ + ... = 9 + 8n + 64(ⁿ⁺¹C₂ + 8·ⁿ⁺¹C₃ + ...). Subtract (8n + 9) ⇒ 64 × integer!",
+            "tag": "Guaranteed 4-Marker"
+          },
+          {
+            "front": "How do you prove (a − b) is a factor of (aⁿ − bⁿ) using Binomial Theorem (Misc. Ex. Q1)?",
+            "back": "Write aⁿ = [(a − b) + b]ⁿ = ⁿC₀(a − b)ⁿ + ... + ⁿCₙ₋₁(a − b)bⁿ⁻¹ + bⁿ. Subtract bⁿ: every remaining term has a factor of (a − b)!",
+            "tag": "Misc Ex Q1 Proof"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Expand (x² + 3/x)⁴, x ≠ 0 (Example 1).",
+            "answer": "x⁸ + 4(x⁶)(3/x) + 6(x⁴)(9/x²) + 4(x²)(27/x³) + 81/x⁴ = x⁸ + 12x⁵ + 54x² + 108/x + 81/x⁴.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Binomial coefficients 1, 4, 6, 4, 1",
+              "Simplified powers of x"
+            ]
+          },
+          {
+            "question": "Find an approximation of (0.99)⁵ using the first three terms of its binomial expansion (Misc. Ex. Q4).",
+            "answer": "(1 − 0.01)⁵ ≈ 1 − 5(0.01) + 10(0.01)² = 1 − 0.05 + 0.001 = 0.951.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Split 0.99 = 1 − 0.01",
+              "1 − 0.05 + 0.001 = 0.951"
+            ]
+          },
+          {
+            "question": "Evaluate (√2 + 1)⁶ + (√2 − 1)⁶ using (x + 1)⁶ + (x − 1)⁶ (Ex. 7.1 Q12).",
+            "answer": "2[⁶C₀x⁶ + ⁶C₂x⁴ + ⁶C₄x² + ⁶C₆] = 2(x⁶ + 15x⁴ + 15x² + 1). At x = √2: 2(8 + 60 + 30 + 1) = 2(99) = 198.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Keep even powers: 2(x⁶ + 15x⁴ + 15x² + 1)",
+              "Substitute x = √2 → 198"
+            ]
+          },
+          {
+            "question": "Using binomial theorem, prove that 6ⁿ − 5n always leaves remainder 1 when divided by 25 (Example 4).",
+            "answer": "6ⁿ = (1 + 5)ⁿ = 1 + 5n + 5²(ⁿC₂ + 5·ⁿC₃ + ... + 5ⁿ⁻²) ⇒ 6ⁿ − 5n = 25k + 1 (remainder 1).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Expand (1 + 5)ⁿ",
+              "Factor out 25 from k ≥ 2 terms → 25k + 1"
+            ]
+          },
+          {
+            "question": "Evaluate (101)⁴ using Binomial Theorem (Ex. 7.1 Q8).",
+            "answer": "(100 + 1)⁴ = 100⁴ + 4(100³) + 6(100²) + 4(100) + 1 = 100,000,000 + 4,000,000 + 60,000 + 400 + 1 = 104,060,401.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Coefficients 1, 4, 6, 4, 1",
+              "Exact value 104,060,401"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-31",
+          "title": "Session 1: Pascal's Triangle, Binomial Theorem Expansion & Special Cases",
+          "description": "Connect Pascal's Triangle (Figs. 7.1–7.3) to combinations ⁿCᵣ, understand the statement and inductive proof of (a + b)ⁿ, expand algebraic and fractional binomials cleanly, and evaluate exact powers like (98)⁵ and (102)⁵ (Examples 1–2, Ex. 7.1 Q1–Q9).",
+          "subtopics": [
+            "Pascal's Triangle / Meru Prastara & rewriting rows as ⁿCᵣ (Figs. 7.1–7.3)",
+            "Binomial theorem for positive integral index n & key structural observations",
+            "Alternating signs in (x − y)ⁿ & special coefficient sums (1 + 1)ⁿ = 2ⁿ, (1 − 1)ⁿ = 0",
+            "Algebraic expansions (Example 1, Ex. 7.1 Q1–Q5) & exact numerical powers (Example 2, Ex. 7.1 Q6–Q9)"
+          ],
+          "key_concepts": [
+            "Pascal's Triangle ↔ ⁿCᵣ Expansion Rule",
+            "Sign-Alternation Discipline in (x − y)ⁿ & Fractional Powers",
+            "Exact Numerical Computation by Splitting Near Powers of 10"
+          ],
+          "success_criteria": "Can expand any positive-integer binomial (including negative terms and fractions like (2/x − x/2)⁵) without sign or exponent errors, and compute exact powers like (98)⁵ cleanly.",
+          "common_misconceptions": [
+            "Dropping the minus sign on odd powers of b in (a − b)ⁿ (always keep b = (−term) inside parentheses!).",
+            "Forgetting to raise numerical coefficients inside the term to the power (writing (2x)⁴ as 2x⁴ instead of 16x⁴!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Binomial Theorem (Positive Integral Index)",
+              "definition": "For any real numbers a, b and positive integer n: (a + b)ⁿ = ∑ₖ₌₀ⁿ ⁿCₖ aⁿ⁻ᵏ bᵏ, containing (n + 1) terms.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 2 ((98)⁵) & Exercise 7.1 Q2 ((2/x − x/2)⁵)",
+              "problem": "(a) Expand (2/x − x/2)⁵, x ≠ 0. (b) Compute (98)⁵ using the Binomial Theorem.",
+              "given": "(a) a = 2/x, b = −x/2, n = 5; (b) 98 = 100 − 2, n = 5.",
+              "formula": "Row 5 of Pascal's triangle: 1, 5, 10, 10, 5, 1 with alternating signs +, −, +, −, +, −.",
+              "substitution": "Substitute a, b into a⁵ − 5a⁴b + 10a³b² − 10a²b³ + 5ab⁴ − b⁵.",
+              "calculation": "Part (a):\nStep 1: (2/x)⁵ − 5(2/x)⁴(x/2) + 10(2/x)³(x/2)² − 10(2/x)²(x/2)³ + 5(2/x)(x/2)⁴ − (x/2)⁵.\nStep 2: Simplify each term: 32/x⁵ − 5(16/x⁴)(x/2) + 10(8/x³)(x²/4) − 10(4/x²)(x³/8) + 5(2/x)(x⁴/16) − x⁵/32.\nStep 3: = 32/x⁵ − 40/x³ + 20/x − 5x + (5/8)x³ − x⁵/32.\nPart (b):\nStep 1: (100 − 2)⁵ = 100⁵ − 5(100⁴)(2) + 10(100³)(4) − 10(100²)(8) + 5(100)(16) − 32.\nStep 2: = 10,000,000,000 − 1,000,000,000 + 40,000,000 − 800,000 + 8,000 − 32.\nStep 3: Positive sum = 10,040,008,000; Negative sum = 1,000,800,032 ⇒ Difference = 9,039,207,968.",
+              "finalAnswer": "(a) 32/x⁵ − 40/x³ + 20/x − 5x + 5x³/8 − x⁵/32; (b) 9,039,207,968.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Exact Numerical Computation by Splitting Near Powers of 10",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 8,
+                  "type": "numerical",
+                  "question": "Evaluate (99)⁵ and (102)⁵ using the Binomial Theorem."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Pascal's Triangle ↔ ⁿCᵣ Expansion Rule",
+              "preferred_tool": "draw_table",
+              "search_image_query": "Pascal triangle binomial coefficients nCr NCERT fig 7.2 7.3",
+              "search_video_query": "binomial theorem and Pascal triangle class 11",
+              "diagram_type": "table",
+              "what_to_make": "6-row Pascal's Triangle (n = 0 to 5) displaying both numeric entries (1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1; 1 5 10 10 5 1) and their ⁿCᵣ labels with arrows showing ⁿ⁻¹Cᵣ₋₁ + ⁿ⁻¹Cᵣ = ⁿCᵣ."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-01",
+          "title": "Session 2: Divisibility Proofs, Surd Cancellations, Comparisons & Trinomials",
+          "description": "Apply the Binomial Theorem to prove divisibility and remainders (Example 4, Ex. 7.1 Q13, Misc. Ex. Q1), compare astronomical powers (Example 3, Ex. 7.1 Q10), collapse conjugate surds via (a + b)ⁿ ± (a − b)ⁿ, and expand grouped trinomials (Misc. Ex. Q2–Q6).",
+          "subtopics": [
+            "Large-power inequalities: (1.01)¹⁰⁰⁰⁰⁰⁰ vs 10000 and (1.1)¹⁰⁰⁰⁰ vs 1000 (Example 3, Ex. 7.1 Q10)",
+            "Even/odd term cancellation in (a + b)ⁿ ± (a − b)ⁿ for surds (Ex. 7.1 Q11–Q12, Misc. Ex. Q2–Q3)",
+            "Divisibility & remainder proofs by rewriting base as (1 + m)ⁿ or [(a − b) + b]ⁿ (Example 4, Ex. 7.1 Q13, Misc. Ex. Q1)",
+            "Trinomial expansions via nested binomial grouping (Misc. Ex. Q5–Q6)"
+          ],
+          "key_concepts": [
+            "Conjugate-Pair Cancellation in (a + b)ⁿ ± (a − b)ⁿ",
+            "Divisibility & Remainder Proofs via (1 + m)ⁿ Decomposition",
+            "Large-Power Bounding & Nested Trinomial Grouping"
+          ],
+          "success_criteria": "Can crack any CBSE divisibility/remainder proof by choosing the right split (e.g., 9 = 1 + 8, 6 = 1 + 5), collapse surd expressions cleanly, and expand trinomials systematically.",
+          "common_misconceptions": [
+            "Expanding (√3 + √2)⁶ and (√3 − √2)⁶ separately before subtracting (wastes huge time and invites sign errors — ALWAYS cancel symbolically in (a + b)⁶ − (a − b)⁶ FIRST!).",
+            "Stopping at 9ⁿ⁺¹ − 8n − 9 = 8²(...) without explicitly noting the bracket is an integer!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Conjugate Binomial Identities",
+              "definition": "(a + b)ⁿ + (a − b)ⁿ = 2(sum of odd-numbered/even-k terms); (a + b)ⁿ − (a − b)ⁿ = 2(sum of even-numbered/odd-k terms).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 7.1 Q13 (Divisibility by 64) & Misc. Ex. Q2 (Surd Difference)",
+              "problem": "(a) Prove that 9ⁿ⁺¹ − 8n − 9 is divisible by 64 for every positive integer n. (b) Evaluate (√3 + √2)⁶ − (√3 − √2)⁶.",
+              "given": "(a) n ∈ N, target divisor 64 = 8²; (b) a = √3, b = √2, n = 6.",
+              "formula": "(1 + 8)ⁿ⁺¹ expansion; (a + b)⁶ − (a − b)⁶ = 2[⁶C₁a⁵b + ⁶C₃a³b³ + ⁶C₅ab⁵].",
+              "substitution": "(a) Write 9 = 1 + 8; (b) plug a² = 3, b² = 2, ab = √6.",
+              "calculation": "Part (a):\nStep 1: 9ⁿ⁺¹ = (1 + 8)ⁿ⁺¹ = ⁿ⁺¹C₀ + ⁿ⁺¹C₁(8) + ⁿ⁺¹C₂(8²) + ⁿ⁺¹C₃(8³) + ... + ⁿ⁺¹Cₙ₊₁(8ⁿ⁺¹).\nStep 2: Simplify first two terms: 1 + 8(n + 1) = 8n + 9.\nStep 3: Move (8n + 9) to LHS and factor out 8² = 64 from remaining terms: 9ⁿ⁺¹ − 8n − 9 = 64[ⁿ⁺¹C₂ + 8·ⁿ⁺¹C₃ + ... + 8ⁿ⁻¹·ⁿ⁺¹Cₙ₊₁] = 64k, where k ∈ Z.\nStep 4: Therefore 9ⁿ⁺¹ − 8n − 9 is divisible by 64.\nPart (b):\nStep 1: (a + b)⁶ − (a − b)⁶ = 2[6a⁵b + 20a³b³ + 6ab⁵] = 2ab[6a⁴ + 20a²b² + 6b⁴].\nStep 2: Substitute a = √3 (a² = 3, a⁴ = 9), b = √2 (b² = 2, b⁴ = 4), ab = √6:\nStep 3: = 2√6 [6(9) + 20(3)(2) + 6(4)] = 2√6 [54 + 120 + 24] = 2√6 (198) = 396√6.",
+              "finalAnswer": "(a) 64k (divisible by 64); (b) 396√6.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Large-Power Bounding & Nested Trinomial Grouping",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 8,
+                  "type": "numerical",
+                  "question": "Find the value of (a² + √(a² − 1))⁴ + (a² − √(a² − 1))⁴ and expand (1 + x/2 − 2/x)⁴ using the Binomial Theorem."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Divisibility & Remainder Proofs via (1 + m)ⁿ Decomposition",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "binomial theorem divisibility proof flowchart class 11",
+              "search_video_query": "binomial theorem divisibility and surd problems class 11",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-step Divisibility Proof Playbook: [Target: Bⁿ − linear(n) mod m²] → [Split B = 1 + m] → [Expand (1 + m)ⁿ = 1 + mn + m²(integer k)] → [Subtract linear terms → isolate m²k]."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

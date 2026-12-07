@@ -1,0 +1,330 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 10,
+      "chapter_title": "Circles",
+      "session_count": 2,
+      "ncert_pdf_filename": "jemh110.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Theorem 10.1 (Radius ⊥ Tangent) Proof",
+          "Theorem 10.2 (Equal Tangents from External Point) Proof",
+          "Concentric Circles Chord Bisection",
+          "Circumscribed Quadrilateral (AB + CD = AD + BC)",
+          "Parallel Tangents & ∠AOB = 90° Proof",
+          "Circumscribed Triangle Heron's Formula Problem (Ex 10.2 Q12)"
+        ],
+        "summary_60s": [
+          "A tangent intersects a circle at exactly ONE point (point of contact); a secant intersects at TWO points. A circle has infinitely many tangents, at most TWO parallel tangents to any given direction.",
+          "Number of tangents from point P: Inside circle → 0; On circle → 1; Outside circle → exactly 2.",
+          "Theorem 10.1 (Prove): The tangent at any point of a circle is perpendicular to the radius through the point of contact (OP ⊥ XY, proved via shortest-distance property OQ > OP).",
+          "Theorem 10.2 (Prove): Lengths of the two tangents drawn from an external point to a circle are equal (PQ = PR, proved via RHS congruence △OQP ≅ △ORP). Moreover, OP bisects ∠QPR and ∠QOR.",
+          "Supplementary angle property: ∠PTQ + ∠POQ = 180°, and ∠PTQ = 2∠OPQ (Example 2).",
+          "Circumscribed quadrilateral property: AB + CD = AD + BC (Ex 10.2 Q8) → any parallelogram circumscribing a circle is a RHOMBUS (Q11)."
+        ],
+        "flashcards": [
+          {
+            "front": "In Ex 10.1 Q3, tangent PQ at P of a circle of radius 5 cm meets line OQ with OQ = 12 cm. Why is PQ NOT 13 cm?",
+            "back": "Because ∠OPQ = 90° (radius ⊥ tangent), OQ = 12 cm is the HYPOTENUSE, NOT a leg! So PQ = √(12² − 5²) = √(144 − 25) = √119 cm (classic MCQ trap!).",
+            "tag": "MCQ Hypotenuse Trap"
+          },
+          {
+            "front": "How do you prove Theorem 10.1 (OP ⊥ XY)?",
+            "back": "Pick any point Q ≠ P on tangent XY. Since XY touches the circle only at P, Q must lie outside the circle → OQ > OP (radius). Hence OP is the shortest segment from O to XY → OP ⊥ XY.",
+            "tag": "Board Theorem Proof"
+          },
+          {
+            "front": "How do you prove Theorem 10.2 (PQ = PR from external point P)?",
+            "back": "Join OP, OQ, OR. By Theorem 10.1, ∠OQP = ∠ORP = 90°. In right △OQP and △ORP: OQ = OR (radii), OP = OP (common) → △OQP ≅ △ORP (RHS) → PQ = PR (CPCT).",
+            "tag": "Board Theorem Proof"
+          },
+          {
+            "front": "What is the exact relationship between ∠PTQ and ∠OPQ (Example 2), and between ∠PTQ and ∠POQ (Ex 10.2 Q10)?",
+            "back": "∠PTQ = 2∠OPQ (using isosceles △TPQ + 90° radius-tangent) AND ∠PTQ + ∠POQ = 180° (quadrilateral OPTQ sum 360° minus two 90° angles).",
+            "tag": "Angle Shortcuts"
+          },
+          {
+            "front": "How do you prove AB + CD = AD + BC for quadrilateral ABCD circumscribing a circle (touching at P, Q, R, S)?",
+            "back": "By Theorem 10.2: AP = AS, BP = BQ, CR = CQ, DR = DS. Add all four LHS and RHS: (AP + BP) + (CR + DR) = (AS + DS) + (BQ + CQ) → AB + CD = AD + BC.",
+            "tag": "4-Line Classic Proof"
+          },
+          {
+            "front": "In Example 3 (chord PQ = 8 cm, radius = 5 cm), what is the fastest way to find tangent length TP?",
+            "back": "OT ⊥ PQ bisects PQ → PR = 4 cm → OR = √(5² − 4²) = 3 cm. By AA similarity △TRP ∼ △PRO → TP/PO = RP/RO → TP/5 = 4/3 → TP = 20/3 cm!",
+            "tag": "Similarity Shortcut"
+          },
+          {
+            "front": "How do you solve Ex 10.2 Q12 (△ABC circumscribing radius 4 cm with BD = 8 cm, DC = 6 cm)?",
+            "back": "Let AF = AE = x → sides are 14, x + 8, x + 6; semi-perimeter s = x + 14. Equate area via Heron's formula √[(x + 14)(x)(6)(8)] to sum of 3 inner triangles (1/2) × 4 × (2x + 28) = 4(x + 14), solve x = 7 → AB = 15 cm, AC = 13 cm.",
+            "tag": "5-Mark Board Classic"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "From an external point Q, tangent length is 24 cm and OQ = 25 cm. Find the radius of the circle.",
+            "answer": "∠OPQ = 90° → r = √(25² − 24²) = √(625 − 576) = √49 = 7 cm.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Cite Theorem 10.1 (∠OPQ = 90°)",
+              "Compute r = √(625 − 576) = 7 cm"
+            ]
+          },
+          {
+            "question": "If tangents TP and TQ satisfy ∠POQ = 110°, find ∠PTQ.",
+            "answer": "∠PTQ + ∠POQ = 180° → ∠PTQ = 180° − 110° = 70°.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Apply ∠PTQ + ∠POQ = 180°",
+              "Compute 70°"
+            ]
+          },
+          {
+            "question": "Tangents PA and PB from P are inclined at 80° to each other. Find ∠POA.",
+            "answer": "OP bisects ∠APB → ∠OPA = 40°; ∠OAP = 90° → ∠POA = 180° − (90° + 40°) = 50°.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "∠OPA = 40°, ∠OAP = 90°",
+              "∠POA = 50°"
+            ]
+          },
+          {
+            "question": "Two concentric circles have radii 5 cm and 3 cm. Find the length of the chord of the larger circle touching the smaller circle.",
+            "answer": "OP ⊥ AB bisects AB → AP = √(5² − 3²) = 4 cm → full chord AB = 2 × 4 = 8 cm.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Compute half-chord AP = 4 cm",
+              "Double to get AB = 8 cm"
+            ]
+          },
+          {
+            "question": "A circle touches sides AB, BC, CD, DA of quadrilateral ABCD. If AB = 6 cm, BC = 7 cm, CD = 4 cm, find AD.",
+            "answer": "AB + CD = AD + BC → 6 + 4 = AD + 7 → AD = 3 cm.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Apply AB + CD = AD + BC",
+              "Solve AD = 3 cm"
+            ]
+          },
+          {
+            "question": "How many parallel tangents can a circle have at the most? How many tangents in total?",
+            "answer": "At most 2 parallel tangents (to a given direction); infinitely many tangents in total (one at every point of the circle).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "At most 2 parallel tangents",
+              "Infinitely many total tangents"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-07",
+          "title": "Session 1: Tangents, Theorem 10.1 & Concentric Circle Applications",
+          "description": "Distinguish non-intersecting lines, secants, and tangents, prove Theorem 10.1 (radius perpendicular to tangent at point of contact), and apply it to right-triangle length problems and concentric circle chord bisection.",
+          "subtopics": [
+            "Line-circle positions: non-intersecting, secant, tangent",
+            "Tangent as limiting case of secant; maximum 2 parallel tangents",
+            "Theorem 10.1 (complete proof via shortest distance)",
+            "Concentric circles chord-bisection proof (Example 1 & Ex 10.2 Q7)",
+            "Parallel tangents at ends of a diameter (Ex 10.2 Q4)"
+          ],
+          "key_concepts": [
+            "Secant vs Tangent & Point of Contact",
+            "Theorem 10.1 Proof (OP ⊥ XY)",
+            "Pythagoras & Concentric-Chord Applications"
+          ],
+          "success_criteria": "Can prove Theorem 10.1 cleanly, avoid the hypotenuse trap in right-triangle tangent numericals, and prove that tangents at endpoints of a diameter are parallel.",
+          "common_misconceptions": [
+            "Treating distance from centre OQ as a leg instead of the hypotenuse in right △OPQ.",
+            "Forgetting to double AP to get full chord length AB in concentric circle problems."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Tangent to a Circle",
+              "definition": "A line intersecting a circle at only one point (the point of contact); it is a special case of a secant when both endpoints of the chord coincide.",
+              "si_units": ""
+            },
+            {
+              "concept": "Theorem 10.1",
+              "definition": "The tangent at any point of a circle is perpendicular to the radius through the point of contact.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Theorem 10.1 (Fig. 10.5)",
+              "problem": "Prove that the tangent at any point of a circle is perpendicular to the radius through the point of contact.",
+              "given": "Circle with centre O and tangent XY touching the circle at P.",
+              "formula": "The shortest distance from a point to a line is the perpendicular segment.",
+              "substitution": "Take any point Q on XY other than P and join OQ.",
+              "calculation": "Step 1: Every point Q on tangent XY other than P must lie OUTSIDE the circle (otherwise XY would cut the circle at two points and become a secant).\nStep 2: Therefore, OQ > radius OP for every Q ≠ P on XY.\nStep 3: Hence OP is the shortest of all distances from centre O to points on line XY.\nStep 4: Since the shortest segment from a point to a line is perpendicular to it, OP ⊥ XY.",
+              "finalAnswer": "OP ⊥ XY (Proved).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 1 (Fig. 10.8)",
+              "problem": "Prove that in two concentric circles, the chord of the larger circle which touches the smaller circle is bisected at the point of contact.",
+              "given": "Concentric circles C₁ (larger) and C₂ (smaller) with common centre O; chord AB of C₁ touches C₂ at P.",
+              "formula": "Theorem 10.1 (OP ⊥ AB) + Class 9 theorem (perpendicular from centre to a chord bisects the chord).",
+              "substitution": "Join radius OP of smaller circle C₂.",
+              "calculation": "Step 1: AB is tangent to C₂ at P and OP is its radius → by Theorem 10.1, OP ⊥ AB.\nStep 2: Now AB is a chord of the larger circle C₁ and OP ⊥ AB from centre O.\nStep 3: Since the perpendicular from the centre of a circle to a chord bisects the chord, AP = BP.",
+              "finalAnswer": "AP = BP (Proved).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Pythagoras & Concentric-Chord Applications",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 4,
+                  "type": "numerical",
+                  "question": "A tangent PQ at point P of a circle of radius 5 cm meets a line through centre O at Q so that OQ = 12 cm. Find length PQ."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "proof",
+                  "question": "Prove that the tangents drawn at the ends of a diameter of a circle are parallel."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Theorem 10.1 Proof (OP ⊥ XY)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "tangent perpendicular to radius theorem 10.1 diagram",
+              "search_video_query": "theorem 10.1 circles class 10 proof",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 10.5: circle with centre O, bottom tangent XY touching at P, solid radius OP with 90° marker, and dashed line OQ to external point Q on XY illustrating OQ > OP."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-08",
+          "title": "Session 2: Theorem 10.2 & High-Yield Circumscribed Polygon Proofs",
+          "description": "Prove Theorem 10.2 (equal tangents from an external point), master angle and chord-tangent relations (Examples 2 & 3), and nail every CBSE board proof in Exercise 10.2 (Q8, Q9, Q11, Q12, Q13).",
+          "subtopics": [
+            "Number of tangents from interior (0), boundary (1), and exterior (2) points",
+            "Theorem 10.2 proof via RHS congruence (and Pythagoras alternative)",
+            "Example 2 (∠PTQ = 2∠OPQ) and Example 3 (chord-tangent length via AA similarity)",
+            "Circumscribed quadrilateral (AB + CD = AD + BC) and rhombus proof",
+            "Parallel tangents ∠AOB = 90° (Ex 10.2 Q9) and circumscribed triangle (Q12)"
+          ],
+          "key_concepts": [
+            "Theorem 10.2 Proof (PQ = PR) & Symmetry of Centre-External Line",
+            "Chord-Tangent Similarity & Angle Identities (Examples 2 & 3)",
+            "Circumscribed Quadrilateral, Parallel-Tangent & Triangle Area Proofs"
+          ],
+          "success_criteria": "Can prove Theorem 10.2, Example 2, Example 3, and Ex 10.2 Q8, Q9, Q11, Q12, Q13 cleanly with full geometric justifications.",
+          "common_misconceptions": [
+            "In Ex 10.2 Q8, adding tangents in mismatched order like AP + PB = AS + BQ instead of grouping AP + BP on LHS and AS + DS on RHS.",
+            "In Ex 10.2 Q12, forgetting to compute area using BOTH Heron's formula and (1/2) × r × perimeter to form the equation in x."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Theorem 10.2",
+              "definition": "The lengths of tangents drawn from an external point to a circle are equal.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Example 2 (Fig. 10.9)",
+              "problem": "Two tangents TP and TQ are drawn to a circle with centre O from an external point T. Prove that ∠PTQ = 2∠OPQ.",
+              "given": "Tangents TP, TQ from T to circle with centre O.",
+              "formula": "Theorem 10.2 (TP = TQ) + isosceles triangle angle sum + Theorem 10.1 (∠OPT = 90°).",
+              "substitution": "Let ∠PTQ = θ.",
+              "calculation": "Step 1: By Theorem 10.2, TP = TQ, so △TPQ is isosceles with ∠TPQ = ∠TQP.\nStep 2: By angle sum of △TPQ: ∠TPQ = (1/2)(180° − θ) = 90° − θ/2.\nStep 3: By Theorem 10.1, OP ⊥ TP → ∠OPT = 90°.\nStep 4: ∠OPQ = ∠OPT − ∠TPQ = 90° − (90° − θ/2) = θ/2 = (1/2)∠PTQ.\nStep 5: Multiply by 2: ∠PTQ = 2∠OPQ.",
+              "finalAnswer": "∠PTQ = 2∠OPQ (Proved).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Example 3 (Fig. 10.10)",
+              "problem": "PQ is a chord of length 8 cm of a circle of radius 5 cm. Tangents at P and Q intersect at T. Find the length TP.",
+              "given": "Radius OP = 5 cm, chord PQ = 8 cm.",
+              "formula": "OT ⊥ PQ bisects PQ; Pythagoras OR = √(OP² − PR²); AA similarity △TRP ∼ △PRO.",
+              "substitution": "PR = 8/2 = 4 cm, OP = 5 cm.",
+              "calculation": "Step 1: △TPQ is isosceles and TO bisects ∠PTQ → OT ⊥ PQ and PR = RQ = 4 cm.\nStep 2: In right △PRO: OR = √(5² − 4²) = √(25 − 16) = 3 cm.\nStep 3: ∠TPR + ∠RPO = 90° (since ∠OPT = 90°) and ∠TPR + ∠PTR = 90° (in right △TRP) → ∠RPO = ∠PTR.\nStep 4: Also ∠TRP = ∠PRO = 90° → △TRP ∼ △PRO (AA similarity).\nStep 5: TP/PO = RP/RO → TP/5 = 4/3 → TP = 20/3 cm.",
+              "finalAnswer": "TP = 20/3 cm",
+              "unit": "cm"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Exercise 10.2 Q9 (Fig. 10.13)",
+              "problem": "XY and X'Y' are two parallel tangents to a circle with centre O and another tangent AB with point of contact C intersects XY at A and X'Y' at B. Prove that ∠AOB = 90°.",
+              "given": "XY ∥ X'Y', diameter PQ through O (P on XY, Q on X'Y'), tangent AB touching at C.",
+              "formula": "Theorem 10.2 + SSS/RHS congruence + linear pair on diameter POQ (180°).",
+              "substitution": "Join OC.",
+              "calculation": "Step 1: In △OPA and △OCA: OP = OC (radii), AP = AC (Theorem 10.2), OA = OA (common) → △OPA ≅ △OCA (SSS) → ∠POA = ∠COA ... (1).\nStep 2: Similarly △OQB ≅ △OCB → ∠QOB = ∠COB ... (2).\nStep 3: Since POQ is a straight line (diameter): ∠POA + ∠COA + ∠COB + ∠QOB = 180°.\nStep 4: Substitute (1) and (2): 2∠COA + 2∠COB = 180° → ∠COA + ∠COB = 90° → ∠AOB = 90°.",
+              "finalAnswer": "∠AOB = 90° (Proved).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Circumscribed Quadrilateral, Parallel-Tangent & Triangle Area Proofs",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "proof",
+                  "question": "Prove that a parallelogram circumscribing a circle is a rhombus."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "competency",
+                  "question": "△ABC circumscribes a circle of radius 4 cm such that BD = 8 cm and DC = 6 cm (Fig. 10.14). Find sides AB and AC."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "proof",
+                  "question": "Prove that opposite sides of a quadrilateral circumscribing a circle subtend supplementary angles at the centre."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Circumscribed Quadrilateral, Parallel-Tangent & Triangle Area Proofs",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "parallel tangents circle angle AOB 90 degrees",
+              "search_video_query": "exercise 10.2 question 9 circles class 10",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 10.13: circle with centre O, parallel horizontal tangents XY (top, at P) and X'Y' (bottom, at Q), vertical diameter PQ, slanted tangent AB touching at C, with radii OP, OC, OQ and angle-bisector pairs ∠POA = ∠COA and ∠QOB = ∠COB."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,607 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Exploring Algebraic Identities",
+      "session_count": 3,
+      "ncert_pdf_filename": "iemh104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-23",
+          "2026-12-24",
+          "2026-12-26"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Geometric Proof of Identities",
+          "Śhrīdharāchārya's Squaring Identity",
+          "Algebra Tiles & Splitting Middle Term",
+          "Cubic Identities (a ± b)³ & x³ ± y³",
+          "x³ + y³ + z³ − 3xyz Identity",
+          "Simplifying Rational Expressions",
+          "CG-7 / C-7.2 / CG-9"
+        ],
+        "summary_60s": [
+          "An identity holds for ALL values of its variables, whereas an equation holds only for specific solutions.",
+          "Square identities: (a ± b)² = a² ± 2ab + b²; a² − b² = (a + b)(a − b); (a + b + c)² = a² + b² + c² + 2ab + 2bc + 2ca.",
+          "Śhrīdharāchārya's rapid-squaring form (750 CE): a² = (a + b)(a − b) + b² (e.g., 55² = 60 × 50 + 25 = 3025).",
+          "Quadratic factorisation: x² + (a + b)x + ab = (x + a)(x + b) and (px + a)(qx + b) = pqx² + (pb + qa)x + ab, visualised via algebra tiles.",
+          "Cubic identities: (a ± b)³ = a³ ± 3a²b + 3ab² ± b³; x³ − y³ = (x − y)(x² + xy + y²); x³ + y³ = (x + y)(x² − xy + y²).",
+          "Three-variable cubic identity: x³ + y³ + z³ − 3xyz = (x + y + z)(x² + y² + z² − xy − yz − zx); if x + y + z = 0 then x³ + y³ + z³ = 3xyz."
+        ],
+        "flashcards": [
+          {
+            "front": "What is the exact difference between an algebraic equation and an algebraic identity?",
+            "back": "An equation (like x² − 1 = 24) is true only for certain values (x = ±5); an identity (like (x + y)² = x² + 2xy + y²) is true for ALL values of the variables.",
+            "tag": "Core Concept"
+          },
+          {
+            "front": "When is (a + b)² < a² + b²?",
+            "back": "When 2ab < 0, i.e., a and b have opposite signs (one positive, one negative).",
+            "tag": "Sign Analysis"
+          },
+          {
+            "front": "State Śhrīdharāchārya's identity for quick mental squaring.",
+            "back": "a² = (a + b)(a − b) + b². For 55², take b = 5: 60 × 50 + 25 = 3025.",
+            "tag": "IKS Heritage"
+          },
+          {
+            "front": "What is the sign trap between x³ − y³ and x³ + y³?",
+            "back": "x³ − y³ = (x − y)(x² + xy + y²) has +xy inside; x³ + y³ = (x + y)(x² − xy + y²) has −xy inside (no factor of 2!).",
+            "tag": "Cubic Sign Trap"
+          },
+          {
+            "front": "How do the 8 pieces of a cube of edge (a + b) match (a + b)³?",
+            "back": "Two cubes (a³ and b³) + three cuboids of volume a²b + three cuboids of volume ab² → a³ + 3a²b + 3ab² + b³.",
+            "tag": "3-D Visualisation"
+          },
+          {
+            "front": "If x + y + z = 0, what does x³ + y³ + z³ equal?",
+            "back": "3xyz, because x³ + y³ + z³ − 3xyz = (0)(x² + y² + z² − xy − yz − zx) = 0.",
+            "tag": "Exam Shortcut"
+          },
+          {
+            "front": "What condition must hold before cancelling a common factor (x − 4) in a rational expression?",
+            "back": "The cancelled factor must be non-zero (x − 4 ≠ 0, i.e., denominator ≠ 0).",
+            "tag": "Rational Simplification"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Evaluate 55² using Śhrīdharāchārya's identity.",
+            "answer": "3025",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "55² = (55 + 5)(55 − 5) + 5² (0.5m)",
+              "= 60 × 50 + 25 = 3000 + 25 = 3025 (0.5m)"
+            ]
+          },
+          {
+            "question": "Factorise completely: 50p² + 60pq + 18q².",
+            "answer": "2(5p + 3q)²",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Factor out 2: 2(25p² + 30pq + 9q²) (0.5m)",
+              "Apply (a + b)²: 2(5p + 3q)² (0.5m)"
+            ]
+          },
+          {
+            "question": "Factorise x² − 5x + 6 by splitting the middle term.",
+            "answer": "(x − 2)(x − 3)",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Find a + b = −5, ab = 6 → a = −2, b = −3 (0.5m)",
+              "Write (x − 2)(x − 3) (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the value of x³ + y³ − 12xy + 64 when x + y = −4.",
+            "answer": "0",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Rewrite x + y + 4 = 0, letting z = 4 (0.5m)",
+              "x³ + y³ + 4³ − 3(x)(y)(4) = 0 → x³ + y³ + 64 − 12xy = 0 (0.5m)"
+            ]
+          },
+          {
+            "question": "Simplify (4x² + 4x + 1) ÷ (4x² − 1), assuming 4x² − 1 ≠ 0.",
+            "answer": "(2x + 1) ÷ (2x − 1)",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Factorise: (2x + 1)² ÷ [(2x + 1)(2x − 1)] (0.5m)",
+              "Cancel (2x + 1) → (2x + 1) ÷ (2x − 1) (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-23",
+          "title": "Session 1: Geometric Models of Square Identities & Rapid Computation",
+          "description": "Distinguishing identities from equations, proving (a + b)², (a − b)², (a + b + c)², and a² − b² via area models, applying Śhrīdharāchārya's squaring trick, and factorising perfect-square trinomials.",
+          "subtopics": [
+            "4.1–4.2 Visualising (a + b)² & Identity vs Equation",
+            "4.3 Factorisation Using (a + b)² & (a − b)² + Consecutive Squares Proof",
+            "4.4 Trinomial Square (a + b + c)² & Śhrīdharāchārya's Identity"
+          ],
+          "key_concepts": [
+            "Geometric Area Proofs of (a + b)² and (a − b)²",
+            "Factorising Perfect-Square Trinomials (with Common Factors)",
+            "Trinomial Square (a + b + c)² & Śhrīdharāchārya's Method"
+          ],
+          "success_criteria": "Student proves square identities geometrically and algebraically, evaluates mental squares/products via identities, and factors perfect-square expressions completely (CG-7, C-7.2).",
+          "common_misconceptions": [
+            "Writing (a + b)² = a² + b² and omitting the middle term 2ab.",
+            "Forgetting to pull out a numerical common factor (like 2 in 50p² + 60pq + 18q²) before matching a² + 2ab + b².",
+            "Missing negative signs in cross terms 2ab, 2bc, 2ca when expanding (3x − 2y + 4z)²."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Algebraic Identity",
+              "definition": "An algebraic equality that holds true for all values of the variables occurring in it.",
+              "si_units": ""
+            },
+            {
+              "concept": "Śhrīdharāchārya's Squaring Identity",
+              "definition": "a² = (a + b)(a − b) + b², rearranged from the difference of squares a² − b² = (a + b)(a − b).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 73,
+              "exact_heading": "Example 1 Proof & Example 7",
+              "problem": "(a) Prove that for any three consecutive squares, (smallest + largest) − 2 × (middle) always equals 2. (b) Factorise 50p² + 60pq + 18q² completely.",
+              "given": "(a) Three consecutive integers n − 1, n, n + 1; (b) Expression 50p² + 60pq + 18q².",
+              "formula": "(a ± b)² = a² ± 2ab + b²",
+              "substitution": "(a) [(n − 1)² + (n + 1)²] − 2n²; (b) Take out common factor 2: 2(25p² + 30pq + 9q²).",
+              "calculation": "(a) (n² − 2n + 1) + (n² + 2n + 1) − 2n² = 2n² + 2 − 2n² = 2 (for all n). (b) 2[(5p)² + 2(5p)(3q) + (3q)²] = 2(5p + 3q)².",
+              "finalAnswer": "(a) Always equals 2; (b) 2(5p + 3q)²",
+              "unit": "",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Identity Verification & Area Model 2(5p + 3q)²",
+                "what": "Show two square partitions of side (5p + 3q) representing 2(25p² + 30pq + 9q²) alongside algebraic cancellation of ±2n terms."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 76,
+              "exact_heading": "Example 9 & Exercise Set 4.3 (Q2 v)",
+              "problem": "(a) Compute 119² using (a + b + c)². (b) Factorise 9a² + 4b² + c² − 12ab + 6ac − 4bc.",
+              "given": "(a) 119 = 100 + 10 + 9; (b) 6-term quadratic expression with negative ab and bc terms.",
+              "formula": "(x + y + z)² = x² + y² + z² + 2xy + 2yz + 2zx.",
+              "substitution": "(a) a = 100, b = 10, c = 9. (b) Both negative terms contain b, so take y = −2b, x = 3a, z = c.",
+              "calculation": "(a) 100² + 10² + 9² + 2(100)(10) + 2(100)(9) + 2(10)(9) = 10000 + 100 + 81 + 2000 + 1800 + 180 = 14161. (b) (3a)² + (−2b)² + c² + 2(3a)(−2b) + 2(−2b)(c) + 2(3a)(c) = (3a − 2b + c)².",
+              "finalAnswer": "(a) 14161; (b) (3a − 2b + c)²",
+              "unit": "",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "3×3 Trinomial Grid for 119² = (100+10+9)² and (3a−2b+c)²",
+                "what": "Draw 3×3 grid labeled 100, 10, 9 horizontally and vertically showing 10000, 100, 81 diagonal squares and cross-products summing to 14161."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Geometric Area Proofs of (a + b)² and (a − b)²",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 71,
+                  "type": "reasoning",
+                  "question": "Using the expansion of (a + b)², determine the conditions on a and b for (a + b)² < a² + b², (a + b)² > a² + b², and (a + b)² = a² + b²."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Factorising Perfect-Square Trinomials (with Common Factors)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 75,
+                  "type": "numerical",
+                  "question": "Factorise completely: (i) 3a² + 4ab + (4 ÷ 3)b², (ii) (9 ÷ 5)s² + 6sv + 5v²."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Trinomial Square (a + b + c)² & Śhrīdharāchārya's Method",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 77,
+                  "type": "reasoning",
+                  "question": "Check whether (a + b − c)² + (a − b + c)² + (a − b − c)² = 2a² + 2b² + 2c² is an identity or not."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Geometric Area Proofs of (a + b)² and (a − b)²",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "geometric proof square identity area partition",
+              "search_video_query": "visual proof of a plus b whole square class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw partitioned square of side (a + b) (Fig. 4.2) with regions a², ab, ab, b² and beside it square of side a partitioned into (a − b)², b(a − b), and ab (Fig. 4.3)."
+            },
+            {
+              "concept_title": "Factorising Perfect-Square Trinomials (with Common Factors)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "factoring perfect square trinomial steps flowchart",
+              "search_video_query": "factorisation using algebraic identities class 9",
+              "diagram_type": "chalkboard_flowchart",
+              "what_to_make": "Draw 4-step flowchart: [Check & Pull Out Common Factor] → [Identify Square Terms A² and B²] → [Verify Middle Term = ±2AB] → [Write k(A ± B)²] with 50p² + 60pq + 18q² → 2(5p + 3q)²."
+            },
+            {
+              "concept_title": "Trinomial Square (a + b + c)² & Śhrīdharāchārya's Method",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "3 by 3 grid geometric model a plus b plus c squared",
+              "search_video_query": "geometric proof of a plus b plus c whole square",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw 3 × 3 partitioned square of side (a + b + c) matching Fig. 4.4 with labeled cells: diagonal squares a², b², c² and symmetric rectangles ab, ac, bc."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-24",
+          "title": "Session 2: Quadratic Factorisation via Algebra Tiles & Splitting the Middle Term",
+          "description": "Visualising products and factors of quadratics x² + (a + b)x + ab and (px + a)(qx + b) with algebra tiles, then factoring general quadratics algebraically by splitting the middle term.",
+          "subtopics": [
+            "4.5 Factorisation Using Algebra Tiles: (x + a)(x + b) & (px + a)(qx + b)",
+            "4.6 Factorisation Without Algebra Tiles (Splitting the Middle Term)"
+          ],
+          "key_concepts": [
+            "Visualising Quadratic Products & Factors with Algebra Tiles",
+            "General Binomial Product (px + a)(qx + b) & Tile Array",
+            "Splitting the Middle Term for Positive & Negative Coefficients"
+          ],
+          "success_criteria": "Student lays out algebra tiles to form factor rectangles and systematically splits the middle term to factor monic and non-monic quadratics (C-7.2, CG-9).",
+          "common_misconceptions": [
+            "Choosing two numbers whose sum matches b without checking that their product matches c (or vice versa, like 2 + 15 ≠ 11 for 30).",
+            "Sign errors when product ab is positive but sum a + b is negative (both factors must be negative, as in x² − 5x + 6 = (x − 2)(x − 3)).",
+            "Forgetting to multiply leading coefficient and constant term (ac) when splitting the middle term of non-monic quadratics like 6x² + 7x + 2."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Monic Quadratic Identity",
+              "definition": "(x + a)(x + b) = x² + (a + b)x + ab; factorisation finds integers a, b matching sum = x-coefficient and product = constant term.",
+              "si_units": ""
+            },
+            {
+              "concept": "General Binomial Product",
+              "definition": "(px + a)(qx + b) = pqx² + (pb + qa)x + ab.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 79,
+              "exact_heading": "Section 4.5 (Fig. 4.7 & Fig. 4.8)",
+              "problem": "(a) Visualise and verify x² + 7x + 12 using algebra tiles. (b) Expand (2x + 3)(3x + 1) using the tile model.",
+              "given": "(a) One x²-tile, seven x-tiles, twelve 1-tiles; (b) Rectangle sides (2x + 3) and (3x + 1).",
+              "formula": "(x + a)(x + b) = x² + (a + b)x + ab; (px + a)(qx + b) = pqx² + (pb + qa)x + ab.",
+              "substitution": "(a) Split 7x as 3x + 4x because 3 × 4 = 12 forms a 3 × 4 unit-tile array. (b) p = 2, q = 3, a = 3, b = 1.",
+              "calculation": "(a) Rectangle dimensions are (x + 3) by (x + 4), so x² + 7x + 12 = (x + 3)(x + 4). (b) (2 × 3)x² + (2 × 1 + 3 × 3)x + (3 × 1) = 6x² + 11x + 3 (six x²-tiles, eleven x-tiles, three 1-tiles).",
+              "finalAnswer": "(a) (x + 3)(x + 4); (b) 6x² + 11x + 3",
+              "unit": "",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Algebra Tile Rectangles: (x+3)(x+4) & (2x+3)(3x+1)",
+                "what": "Draw labeled tile array: Left (x+3)×(x+4) with x², 7x strips, and 3×4 unit grid (12); Right (2x+3)×(3x+1) with six x², eleven x, and three 1-tiles."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 81,
+              "exact_heading": "Example 11, Example 12 & Exercise Set 4.4 (Q1 iv)",
+              "problem": "Factorise without algebra tiles: (a) x² + 11x + 30, (b) x² − 5x + 6, (c) 6x² + 7x + 2.",
+              "given": "Three quadratic polynomials.",
+              "formula": "Split middle term into two terms whose product equals (first term) × (last term).",
+              "substitution": "(a) a + b = 11, ab = 30 → 5 and 6; (b) a + b = −5, ab = 6 → −2 and −3; (c) sum = 7, product = 6 × 2 = 12 → 3 and 4.",
+              "calculation": "(a) x² + 5x + 6x + 30 = (x + 5)(x + 6). (b) x² − 2x − 3x + 6 = (x − 2)(x − 3). (c) 6x² + 3x + 4x + 2 = 3x(2x + 1) + 2(2x + 1) = (3x + 2)(2x + 1).",
+              "finalAnswer": "(a) (x + 5)(x + 6); (b) (x − 2)(x − 3); (c) (3x + 2)(2x + 1)",
+              "unit": "",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Parabola Roots Equal Linear Factors (y = x² − 5x + 6)",
+                "formula": "x^2 - 5*x + 6",
+                "points": "(2, 0), (3, 0), (0, 6)",
+                "domain": "[-1, 6]",
+                "range": "[-2, 8]",
+                "what": "Plot y = x² − 5x + 6 showing x-intercepts at roots x = 2 and x = 3 corresponding directly to factors (x − 2)(x − 3)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Visualising Quadratic Products & Factors with Algebra Tiles",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 79,
+                  "type": "reasoning",
+                  "question": "For x² + 7x + 12, if 7x is split as 2x + 5x instead of 3x + 4x, why can the 12 unit tiles NOT complete a rectangle?"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "General Binomial Product (px + a)(qx + b) & Tile Array",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 81,
+                  "type": "numerical",
+                  "question": "Complete the identities: (i) (__)(x + 1) = 3x² − 4x − 7, (ii) 10x² − 11x − 6 = (2x − __)(__ + 2)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Splitting the Middle Term for Positive & Negative Coefficients",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 82,
+                  "type": "numerical",
+                  "question": "Factorise r² − r − 42 and s² − 11s + 24."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 90,
+                  "type": "application",
+                  "question": "A rectangular pool has area 2x² + 7x + 3 square hastas and width 2x + 1 hastas. Find its length."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Visualising Quadratic Products & Factors with Algebra Tiles",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "algebra tiles rectangle x squared 7x 12",
+              "search_video_query": "factoring quadratics using algebra tiles class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw Fig. 4.7 rectangle of width (x + 3) and height (x + 4): one yellow x²-square, 3 blue vertical x-strips on right, 4 blue horizontal x-strips below, and a 3 × 4 block of 12 red unit squares."
+            },
+            {
+              "concept_title": "General Binomial Product (px + a)(qx + b) & Tile Array",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "algebra tiles 2x plus 3 times 3x plus 1",
+              "search_video_query": "multiplying binomials using algebra tiles model",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw Fig. 4.8 tile rectangle of width (2x + 3) and height (3x + 1): 2 × 3 grid of six x²-tiles, nine vertical x-strips on right, two horizontal x-strips on bottom, and three unit squares at bottom-right."
+            },
+            {
+              "concept_title": "Splitting the Middle Term for Positive & Negative Coefficients",
+              "preferred_tool": "draw_table",
+              "search_image_query": "splitting middle term sign rules table",
+              "search_video_query": "splitting the middle term factorisation class 9",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Draw 4-column sign-guide table [Sign of ab (c), Sign of a + b (b), Signs of Factors a & b, Example] covering (+, + → both +: x²+11x+30), (+, − → both −: x²−5x+6), (−, + → larger +), (−, − → larger −: r²−r−42)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-26",
+          "title": "Session 3: Cubic Identities, Three-Variable Identity & Rational Expressions",
+          "description": "Deriving (a ± b)³ via 3-D cube dissection, sum and difference of cubes, the x³ + y³ + z³ − 3xyz identity, simplifying rational algebraic expressions, and solving word problems.",
+          "subtopics": [
+            "4.7 Cubic Identities: (a + b)³, (a − b)³, x³ ± y³ & x³ + y³ + z³ − 3xyz",
+            "4.8 Simplifying Rational Expressions by Factorisation",
+            "Word Problems & End-of-Chapter Applications"
+          ],
+          "key_concepts": [
+            "Cube Dissection & Binomial Cubes (a + b)³ and (a − b)³",
+            "Sum/Difference of Cubes (x³ ± y³) & Three-Variable Identity",
+            "Simplifying Rational Algebraic Expressions",
+            "Geometry & Quadratic Word Problems via Factorisation"
+          ],
+          "success_criteria": "Student expands and factors cubic polynomials, solves conditional sum-of-cubes problems, simplifies rational expressions by cancelling non-zero common factors, and models area/volume word problems (C-7.2, CG-9).",
+          "common_misconceptions": [
+            "Writing (a − b)³ = a³ − 3a²b − 3ab² − b³ instead of alternating signs (+, −, +, −).",
+            "Cancelling individual terms across addition/subtraction in rational expressions (e.g., cancelling x² in (x² − 7x + 12) ÷ (5x² + 5x − 100)) instead of factoring first.",
+            "Keeping negative root lengths (like x = −8 m) in physical geometry word problems."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Binomial & Sum/Difference of Cubes Identities",
+              "definition": "(a ± b)³ = a³ ± 3a²b + 3ab² ± b³; x³ − y³ = (x − y)(x² + xy + y²); x³ + y³ = (x + y)(x² − xy + y²).",
+              "si_units": ""
+            },
+            {
+              "concept": "Three-Variable Cubic Identity",
+              "definition": "x³ + y³ + z³ − 3xyz = (x + y + z)(x² + y² + z² − xy − yz − zx).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 84,
+              "exact_heading": "Example 14",
+              "problem": "Express 8n³ − 60n²m + 150nm² − 125m³ in the form (a − b)³ and identify a and b.",
+              "given": "Cubic expression 8n³ − 60n²m + 150nm² − 125m³.",
+              "formula": "(a − b)³ = a³ − 3a²b + 3ab² − b³.",
+              "substitution": "Take a = 2n (since (2n)³ = 8n³) and b = 5m (since (5m)³ = 125m³).",
+              "calculation": "Check middle terms: −3(2n)²(5m) = −3(4n²)(5m) = −60n²m; +3(2n)(5m)² = +3(2n)(25m²) = +150nm². Matches exactly, so expression = (2n − 5m)³.",
+              "finalAnswer": "(2n − 5m)³ with a = 2n and b = 5m",
+              "unit": "",
+              "visual_cue": {
+                "tool": "open_interactive_simulation",
+                "sceneType": "geometry_3d",
+                "title": "Binomial Cube Volume (2n − 5m)³",
+                "what": "Open interactive 3D cube or render 3D dissection of (a − b)³ showing core cube a³, subtracted 3a²b, added 3ab², and −b³."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 85,
+              "exact_heading": "Example 15",
+              "problem": "The sum of three numbers is 10, their product is 25, and the sum of their squares is 38. Find the sum of their cubes.",
+              "given": "x + y + z = 10, xyz = 25, x² + y² + z² = 38.",
+              "formula": "(x + y + z)² = x² + y² + z² + 2(xy + yz + zx); x³ + y³ + z³ − 3xyz = (x + y + z)(x² + y² + z² − (xy + yz + zx)).",
+              "substitution": "10² = 38 + 2(xy + yz + zx); then substitute into cubic identity.",
+              "calculation": "100 − 38 = 2(xy + yz + zx) → 62 ÷ 2 = 31 = xy + yz + zx. Next: x³ + y³ + z³ − 3(25) = 10(38 − 31) → x³ + y³ + z³ − 75 = 10 × 7 = 70 → x³ + y³ + z³ = 70 + 75 = 145.",
+              "finalAnswer": "145",
+              "unit": "",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Bridge Between Symmetric Identities: (x+y+z)³ → x³+y³+z³",
+                "what": "Two-step bridge box: [(x+y+z)² → xy+yz+zx = 31] feeding directly into [x³+y³+z³−3xyz = 10×(38−31) = 70 → 145]."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 86,
+              "exact_heading": "Example 16",
+              "problem": "Simplify (x² − 7x + 12) ÷ (5x² + 5x − 100), assuming 5x² + 5x − 100 ≠ 0.",
+              "given": "Numerator x² − 7x + 12; Denominator 5x² + 5x − 100 ≠ 0.",
+              "formula": "Factorise numerator and denominator completely, then cancel non-zero common factors.",
+              "substitution": "Numerator: a + b = −7, ab = 12 → (x − 3)(x − 4). Denominator: 5(x² + x − 20) → 5(x − 4)(x + 5).",
+              "calculation": "[(x − 4)(x − 3)] ÷ [5(x − 4)(x + 5)]. Since denominator ≠ 0, x − 4 ≠ 0, so cancel (x − 4) to obtain (x − 3) ÷ [5(x + 5)].",
+              "finalAnswer": "(x − 3) ÷ [5(x + 5)]",
+              "unit": "",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Factored Cancellation Diagram (x−4) ÷ (x−4)",
+                "what": "Visual fraction bar with numerator (x−4)(x−3) over denominator 5(x−4)(x+5), striking through common factor (x−4) ≠ 0."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 88,
+              "exact_heading": "Example 18",
+              "problem": "A rectangular pool has breadth 4 m less than its length and area 96 sq. m. Find its length and breadth.",
+              "given": "Length = x m, breadth = (x − 4) m, Area = 96 sq. m.",
+              "formula": "x(x − 4) = 96 → x² − 4x − 96 = 0.",
+              "substitution": "Find factors of −96 adding to −4: −12 and +8.",
+              "calculation": "x² − 12x + 8x − 96 = 0 → x(x − 12) + 8(x − 12) = 0 → (x − 12)(x + 8) = 0 → x = 12 or x = −8. Since length cannot be negative, x = 12 m; breadth = 12 − 4 = 8 m.",
+              "finalAnswer": "Length = 12 m, Breadth = 8 m",
+              "unit": "m",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Rectangular Pool (12 m × 8 m) & Area Parabola x(x−4) = 96",
+                "formula": "x^2 - 4*x - 96",
+                "points": "(12, 0), (-8, 0)",
+                "polygons": [
+                  "{\"points\":[[0,0],[12,0],[12,8],[0,8]],\"label\":\"Pool 12m × 8m (96 m²)\",\"fillColor\":\"#3B82F6\",\"fillOpacity\":0.2}"
+                ],
+                "what": "Plot 12 × 8 rectangular pool polygon [0,12]×[0,8] (area 96 m²) alongside valid positive root x = 12."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Cube Dissection & Binomial Cubes (a + b)³ and (a − b)³",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 89,
+                  "type": "numerical",
+                  "question": "Evaluate 199³ and (−107)³ using binomial cube identities."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Sum/Difference of Cubes (x³ ± y³) & Three-Variable Identity",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 90,
+                  "type": "proof",
+                  "question": "If a + b + c = 5 and ab + bc + ca = 10, prove that a³ + b³ + c³ − 3abc = −25."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 90,
+                  "type": "proof",
+                  "question": "Factorise n³ − n completely and prove why it is always divisible by 6 for every natural number n."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Simplifying Rational Algebraic Expressions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 87,
+                  "type": "numerical",
+                  "question": "Simplify [(x² + x − 6)(x² − 7x + 12)] ÷ [(x² − 6x + 8)(x² − 9)] and (p⁴ − 16) ÷ (p² − 4p + 4), assuming non-zero denominators."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Geometry & Quadratic Word Problems via Factorisation",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 89,
+                  "type": "application",
+                  "question": "Find possible length, breadth, and height expressions for cuboids of volumes (i) 6a² − 24b² and (ii) 3ps² − 15ps + 12p."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Cube Dissection & Binomial Cubes (a + b)³ and (a − b)³",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "cube dissection volume a plus b cubed",
+              "search_video_query": "3d visual proof of a plus b whole cube",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw 3-D exploded cube of side (a + b) matching Fig. 4.10 showing 8 pieces: one a³ cube, one b³ cube, three a × a × b cuboids (3a²b), and three a × b × b cuboids (3ab²)."
+            },
+            {
+              "concept_title": "Sum/Difference of Cubes (x³ ± y³) & Three-Variable Identity",
+              "preferred_tool": "draw_table",
+              "search_image_query": "cubic algebraic identities master summary table",
+              "search_video_query": "cubic algebraic identities class 9 ncert",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Create 3-column Master Cubic Identity table [Identity Name, Formula, Key Sign / Condition Note] listing (x ± y)³, x³ − y³, x³ + y³, and x³ + y³ + z³ − 3xyz (highlighting x + y + z = 0 → x³ + y³ + z³ = 3xyz)."
+            },
+            {
+              "concept_title": "Simplifying Rational Algebraic Expressions",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "simplifying rational algebraic expressions flowchart",
+              "search_video_query": "simplifying rational expressions by factorisation class 9",
+              "diagram_type": "chalkboard_flowchart",
+              "what_to_make": "Draw 4-step pipeline: [1. Pull Out Common Factors] → [2. Factor Numerator & Denominator via Identities/Splitting] → [3. State Denominator ≠ 0] → [4. Cancel Common Factors] using Example 16."
+            },
+            {
+              "concept_title": "Geometry & Quadratic Word Problems via Factorisation",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "rectangular pool area quadratic factorisation diagram",
+              "search_video_query": "quadratic area word problems factorisation class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw rectangular pool labeled length = x m, breadth = (x − 4) m, interior area = 96 m², with side equation box x(x − 4) = 96 → (x − 12)(x + 8) = 0 → 12 m × 8 m."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

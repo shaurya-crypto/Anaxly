@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 import type { EmailOtpType } from '@supabase/supabase-js'
+import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
+import { invalidateUserProfileCache } from '@/lib/cache/dataCache'
 
 // In-memory sliding cache to deduplicate rapid dual clicks from email scanners or double-clicks (TTL: 60s)
 const processedExchangeCache = new Map<string, { destination: string; timestamp: number }>()
@@ -15,20 +17,39 @@ function cleanupOldCacheEntries() {
 }
 
 async function getPostAuthDestination(supabase: any, user: any, nextParam: string | null): Promise<string> {
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('onboarding_completed')
-    .eq('id', user.id)
-    .single()
+  const [{ data: profile }, entitlement] = await Promise.all([
+    supabase
+      .from('profiles')
+      .select('onboarding_completed, class_level')
+      .eq('id', user.id)
+      .single(),
+    getWaitlistEntitlementForEmail(user.email),
+  ])
+
+  const effectiveClassLevel =
+    entitlement.lockedClassLevel ||
+    (user.user_metadata?.class_level as string) ||
+    profile?.class_level ||
+    null
 
   if (!profile) {
     await supabase.from('profiles').upsert({
       id: user.id,
       email: user.email || '',
       full_name: (user.user_metadata?.full_name as string) || null,
-      class_level: (user.user_metadata?.class_level as string) || null,
+      class_level: effectiveClassLevel,
       onboarding_completed: false,
     })
+    invalidateUserProfileCache(user.id)
+  } else if (entitlement.lockedClassLevel && profile.class_level !== entitlement.lockedClassLevel) {
+    await supabase
+      .from('profiles')
+      .update({
+        class_level: entitlement.lockedClassLevel,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', user.id)
+    invalidateUserProfileCache(user.id)
   }
 
   if (nextParam) return nextParam

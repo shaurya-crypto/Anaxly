@@ -1,0 +1,486 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Determinants",
+      "session_count": 3,
+      "ncert_pdf_filename": "lemh104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Determinants up to Order 3 & |kA| = kⁿ|A|",
+          "Area of Triangle, Collinearity & Line Equation",
+          "Minors (M_ij), Cofactors (A_ij) & Zero Alien-Cofactor Sum",
+          "Adjoint (adj A), |adj A| = |A|ⁿ⁻¹ & Inverse A⁻¹ = (1 ÷ |A|) adj A",
+          "Singular vs Non-Singular & Polynomial Inverse Trick",
+          "Matrix Method (X = A⁻¹B) & Consistency Classification"
+        ],
+        "summary_60s": [
+          "Determinant |A| assigns a unique real number to every SQUARE matrix: 2 × 2 gives a₁₁a₂₂ − a₂₁a₁₂; 3 × 3 expands along whichever row/column has the MOST ZEROS using alternating signs (−1)ⁱ⁺ʲ. Scalar rule: |kA| = kⁿ|A| for an n × n matrix!",
+          "Area of △ with vertices (x₁, y₁), (x₂, y₂), (x₃, y₃) is Δ = (1 ÷ 2)|det[[x₁, y₁, 1], [x₂, y₂, 1], [x₃, y₃, 1]]|. Always take BOTH ±Δ when solving for an unknown vertex k from a given area! Three points are collinear iff Δ = 0.",
+          "Minor M_ij deletes row i and column j; Cofactor A_ij = (−1)ⁱ⁺ʲ M_ij. Expanding a row with its OWN cofactors gives |A|; multiplying a row with ANOTHER row's cofactors ALWAYS gives 0!",
+          "Adjoint adj(A) = transpose of the cofactor matrix (for 2 × 2: swap main diagonal, negate off-diagonal!). Key identities: A(adj A) = (adj A)A = |A|I, |AB| = |A||B|, |adj A| = |A|ⁿ⁻¹, and |A⁻¹| = 1 ÷ |A|.",
+          "Invertibility Theorem: A square matrix A is invertible iff it is NON-SINGULAR (|A| ≠ 0), with A⁻¹ = (1 ÷ |A|) adj(A). If A satisfies a polynomial like A² − 4A + I = O, post-multiply by A⁻¹ to get A⁻¹ = 4I − A instantly!",
+          "Linear System AX = B: If |A| ≠ 0 ⇒ consistent with UNIQUE solution X = A⁻¹B (Matrix Method). If |A| = 0 and (adj A)B ≠ O ⇒ INCONSISTENT (no solution). If |A| = 0 and (adj A)B = O ⇒ either infinitely many solutions or no solution."
+        ],
+        "flashcards": [
+          {
+            "front": "If A is a 3 × 3 non-singular matrix with |A| = 5, find |3A|, |adj A|, |A⁻¹|, and |A · adj A|.",
+            "back": "|3A| = 3³|A| = 27 × 5 = 135; |adj A| = |A|³⁻¹ = 5² = 25; |A⁻¹| = 1 ÷ 5; |A · adj A| = |A|³ = 125.",
+            "tag": "Board MCQ Goldmine"
+          },
+          {
+            "front": "Why do we write ±35 (NOT just +35) when finding k for a triangle of given area 35 sq units (Ex 4.2 Q5)?",
+            "back": "The raw determinant can be either +70 or −70 since Area = |det| ÷ 2 = 35! Using both signs gives k = 12 AND k = −2 (missing −2 loses half marks!).",
+            "tag": "Classic Area Trap"
+          },
+          {
+            "front": "What is the 2-second shortcut to write adj A for any 2 × 2 matrix [[a, b], [c, d]]?",
+            "back": "Swap the main diagonal (a ↔ d) and negate the off-diagonal (b → −b, c → −c): adj A = [[d, −b], [−c, a]].",
+            "tag": "Speed Shortcut"
+          },
+          {
+            "front": "What happens when you sum products of elements of Row 1 with cofactors of Row 3: a₁₁A₃₁ + a₁₂A₃₂ + a₁₃A₃₃?",
+            "back": "Always equals ZERO! (Equivalently a determinant with two identical rows R₁ and R₃ vanishes — Ex 4.3 Q5 & Example 11.)",
+            "tag": "Cofactor Identity"
+          },
+          {
+            "front": "How do you solve a 3-variable system when the question ALREADY gives you the product AB = kI (Misc Example 19)?",
+            "back": "From AB = kI, immediately write A⁻¹ = (1 ÷ k)B without computing ANY cofactors, then compute X = A⁻¹C = (1 ÷ k)BC! Watch out if the system matrix is A′ instead of A — then (A′)⁻¹ = (A⁻¹)′!",
+            "tag": "5-Mark Board Shortcut"
+          },
+          {
+            "front": "For A = [[1, sin θ, 1], [−sin θ, 1, sin θ], [−1, −sin θ, 1]] (0 ≤ θ ≤ 2π), find the range of det(A) (Misc Ex Q9).",
+            "back": "det(A) = 2 + 2 sin²θ. Since 0 ≤ sin²θ ≤ 1, 2 ≤ det(A) ≤ 4 ⇒ det(A) ∈ [2, 4]!",
+            "tag": "Board MCQ Favorite"
+          },
+          {
+            "front": "What is the inverse of the diagonal matrix diag(x, y, z) for non-zero x, y, z (Misc Ex Q8)?",
+            "back": "Simply invert each diagonal entry: diag(x⁻¹, y⁻¹, z⁻¹) = [[1 ÷ x, 0, 0], [0, 1 ÷ y, 0], [0, 0, 1 ÷ z]].",
+            "tag": "Diagonal Shortcut"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If det([[x, 2], [18, x]]) = det([[6, 2], [18, 6]]), find x (Ex 4.1 Q8).",
+            "answer": "x² − 36 = 36 − 36 = 0 ⇒ x² = 36 ⇒ x = ±6.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Expands x² − 36 = 0 (0.5m)",
+              "x = ±6 (both signs!) (0.5m)"
+            ]
+          },
+          {
+            "question": "Find k if the area of △ with vertices (k, 0), (4, 0), (0, 2) is 4 sq units (Ex 4.2 Q3 i).",
+            "answer": "(1 ÷ 2)|k(0 − 2) − 0 + 1(8 − 0)| = 4 ⇒ |8 − 2k| = 8 ⇒ 8 − 2k = ±8 ⇒ k = 0 or k = 8.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets up 8 − 2k = ±8 (0.5m)",
+              "k = 0, 8 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the equation of the line joining (1, 2) and (3, 6) using determinants (Ex 4.2 Q4 i).",
+            "answer": "det([[x, y, 1], [1, 2, 1], [3, 6, 1]]) = 0 ⇒ x(−4) − y(−2) + 0 = 0 ⇒ 2y − 4x = 0 ⇒ y = 2x.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "3 × 3 collinearity determinant = 0 (0.5m)",
+              "y = 2x (0.5m)"
+            ]
+          },
+          {
+            "question": "Using A² − 5A + 7I = O for A = [[3, 1], [−1, 2]], find A⁻¹ without cofactors (Ex 4.4 Q13).",
+            "answer": "Post-multiply by A⁻¹: A − 5I + 7A⁻¹ = O ⇒ A⁻¹ = (1 ÷ 7)(5I − A) = (1 ÷ 7)[[2, −1], [1, 3]].",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Rearranges A⁻¹ = (1 ÷ 7)(5I − A) (0.5m)",
+              "(1 ÷ 7)[[2, −1], [1, 3]] (0.5m)"
+            ]
+          },
+          {
+            "question": "Check consistency of x + 3y = 5 and 2x + 6y = 8 using determinants (Ex 4.5 Q3).",
+            "answer": "|A| = 6 − 6 = 0; (adj A)B = [[6, −3], [−2, 1]] · [[5], [8]] = [[6], [−2]] ≠ O ⇒ Inconsistent (no solution).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "|A| = 0 (0.5m)",
+              "(adj A)B ≠ O ⇒ Inconsistent (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-24",
+          "title": "Session 1: Determinants (Order 1–3), |kA| = kⁿ|A|, Area of Triangle, Minors & Cofactors",
+          "description": "Evaluating 2 × 2 and 3 × 3 determinants efficiently along zero-rich rows/columns, applying |kA| = kⁿ|A|, computing triangle areas and line equations via determinants, and mastering minors & cofactors.",
+          "subtopics": [
+            "4.2 Determinants of Order 1, 2, 3, Strategic Expansion Along Max-Zero Row/Col & |kA| = kⁿ|A| (Examples 1–5, Ex 4.1)",
+            "4.3 Area of Triangle, ±Δ Unknown-Vertex Problems, Collinearity & Line Equations (Examples 6–7, Ex 4.2)",
+            "4.4 Minors M_ij, Cofactors A_ij = (−1)ⁱ⁺ʲM_ij & Own-Row vs Alien-Row Expansion (Examples 8–11, Ex 4.3)"
+          ],
+          "key_concepts": [
+            "Evaluating 2 × 2 & 3 × 3 Determinants & Scalar Scaling |kA| = kⁿ|A|",
+            "Determinant Area of Triangle, Collinearity & Equation of a Line",
+            "Minors, Cofactors & Zero Sum of Alien-Row Cofactor Products"
+          ],
+          "success_criteria": "Student evaluates any 3 × 3 determinant rapidly along its zero-rich row/column, never misses the ± sign in given-area problems, and writes all 9 cofactors of a 3 × 3 determinant with zero sign slips.",
+          "common_misconceptions": [
+            "Confusing |A| (determinant of matrix A, which can be NEGATIVE!) with absolute value/modulus.",
+            "Writing |2A| = 2|A| instead of 2ⁿ|A| (for 3 × 3, every row contributes a factor of 2, so |2A| = 2³|A| = 8|A|!).",
+            "Forgetting the checkerboard sign pattern [[+, −, +], [−, +, −], [+, −, +]] when converting minors M_ij into cofactors A_ij."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Minor & Cofactor",
+              "definition": "The minor M_ij of entry a_ij is the (n − 1)-order determinant remaining after deleting row i and column j; its cofactor is A_ij = (−1)ⁱ⁺ʲ M_ij.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 83,
+              "exact_heading": "Example 7 (Line Equation & Point D(k, 0) for Area 3 sq units)",
+              "problem": "Find the equation of the line joining A(1, 3) and B(0, 0) using determinants, and find k if D(k, 0) makes area of △ABD equal to 3 sq units.",
+              "given": "A(1, 3), B(0, 0), D(k, 0); Area(△ABD) = 3 sq units.",
+              "formula": "Line: det([[0, 0, 1], [1, 3, 1], [x, y, 1]]) = 0; Area: (1 ÷ 2) det([[1, 3, 1], [0, 0, 1], [k, 0, 1]]) = ±3.",
+              "substitution": "Line (expand along R₁): 1 · (1 · y − 3 · x) = 0. Area (expand along C₂): −3 · (0 − k) ÷ 2 = ±3 (or along R₂: −1 · (0 − 3k) ÷ 2 = ±3).",
+              "calculation": "Line: y − 3x = 0 ⇒ y = 3x. Area: (1 ÷ 2)(−3k) = ±3 ⇒ −3k = ±6 ⇒ k = ∓2, i.e., k = 2 or k = −2.",
+              "finalAnswer": "Line: y = 3x; k = ±2",
+              "unit": "sq units"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 87,
+              "exact_heading": "Exercise 4.3 Q4 (Evaluating a Cyclic Determinant via Column-3 Cofactors)",
+              "problem": "Evaluate Δ = det([[1, x, yz], [1, y, zx], [1, z, xy]]) using cofactors of the third column.",
+              "given": "C₃ elements: a₁₃ = yz, a₂₃ = zx, a₃₃ = xy.",
+              "formula": "Δ = a₁₃A₁₃ + a₂₃A₂₃ + a₃₃A₃₃ with signs (+, −, +) along C₃.",
+              "substitution": "A₁₃ = +(z − y), A₂₃ = −(z − x) = (x − z), A₃₃ = +(y − x).",
+              "calculation": "Δ = yz(z − y) + zx(x − z) + xy(y − x) = yz² − y²z + x²z − xz² + xy² − x²y = (x − y)[z² − z(x + y) + xy] = (x − y)(y − z)(z − x).",
+              "finalAnswer": "(x − y)(y − z)(z − x)",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Evaluating 2 × 2 & 3 × 3 Determinants & Scalar Scaling |kA| = kⁿ|A|",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 81,
+                  "type": "numerical",
+                  "question": "Verify |3A| = 27|A| for the upper-triangular matrix A = [[1, 0, 1], [0, 1, 2], [0, 0, 4]] (Ex 4.1 Q4) and prove the skew-symmetric 3 × 3 determinant in Example 4 equals 0."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Determinant Area of Triangle, Collinearity & Equation of a Line",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 83,
+                  "type": "proof",
+                  "question": "Prove points A(a, b + c), B(b, c + a), and C(c, a + b) are collinear using determinants (Ex 4.2 Q2) and solve Ex 4.2 Q5 (k = 12, −2)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Minors, Cofactors & Zero Sum of Alien-Row Cofactor Products",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 87,
+                  "type": "numerical",
+                  "question": "Using cofactors of Row 2, evaluate det([[5, 3, 8], [2, 0, 1], [1, 2, 3]]) (Ex 4.3 Q3: 7) and verify a₁₁A₃₁ + a₁₂A₃₂ + a₁₃A₃₃ = 0."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Evaluating 2 × 2 & 3 × 3 Determinants & Scalar Scaling |kA| = kⁿ|A|",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "determinant checkerboard sign matrix cofactor expansion",
+              "search_video_query": "animated short video 3x3 determinant cofactor expansion",
+              "diagram_type": "shape",
+              "what_to_make": "3 × 3 checkerboard sign pattern [[+, −, +], [−, +, −], [+, −, +]] paired with cross-arrow 2 × 2 rule (a₁₁a₂₂ − a₂₁a₁₂) and scaling badge |kA| = kⁿ|A|."
+            },
+            {
+              "concept_title": "Determinant Area of Triangle, Collinearity & Equation of a Line",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "triangle vertices area determinant coordinate plane",
+              "search_video_query": "area of triangle using determinants class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot line y = 3x through B(0, 0) and A(1, 3) with BOTH valid triangles △ABD₁ (D₁(2, 0)) and △ABD₂ (D₂(−2, 0)), each shaded with Area = 3 sq units (explaining why ±3 yields two solutions!)."
+            },
+            {
+              "concept_title": "Minors, Cofactors & Zero Sum of Alien-Row Cofactor Products",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "minor and cofactor row column strikeout",
+              "search_video_query": "minors and cofactors of 3x3 determinant",
+              "diagram_type": "shape",
+              "what_to_make": "Visual strikeout of Row 2 and Column 3 on [[1,2,3],[4,5,6],[7,8,9]] revealing 2 × 2 minor M₂₃ = −6 and sign multiplier (−1)⁵ = −1 ⇒ A₂₃ = +6."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-25",
+          "title": "Session 2: Adjoint, Inverse via Adjoint, Determinant Theorems & Polynomial Inverses",
+          "description": "Computing adj(A) and A⁻¹ = (1 ÷ |A|) adj(A) for 2 × 2 and 3 × 3 matrices, verifying A(adj A) = |A|I and (AB)⁻¹ = B⁻¹A⁻¹, applying |adj A| = |A|ⁿ⁻¹, and extracting A⁻¹ directly from matrix polynomial equations.",
+          "subtopics": [
+            "4.5.1 Adjoint Matrix adj(A) = [A_ij]′ & Fundamental Identity A(adj A) = (adj A)A = |A|I (Theorem 1, Example 12)",
+            "Singular (|A| = 0) vs Non-Singular (|A| ≠ 0), |AB| = |A||B|, |adj A| = |A|ⁿ⁻¹ & Invertibility Theorem (Theorems 2–4)",
+            "Computing 3 × 3 Matrix Inverses & Verifying (AB)⁻¹ = B⁻¹A⁻¹ (Examples 13–14, Ex 4.4 Q1–Q12, Misc Q3–Q4)",
+            "Extracting A⁻¹ from Matrix Polynomial Equations A² − 4A + I = O & Cubic Polynomials (Example 15, Ex 4.4 Q13–Q18)"
+          ],
+          "key_concepts": [
+            "Adjoint adj(A), Fundamental Identity A(adj A) = |A|I & |adj A| = |A|ⁿ⁻¹",
+            "Computing A⁻¹ = (1 ÷ |A|) adj(A) for Non-Singular 2 × 2 & 3 × 3 Matrices",
+            "Finding A⁻¹ Directly from Matrix Polynomial Equations (Ex 4.4 Q13–Q16)"
+          ],
+          "success_criteria": "Student computes 3 × 3 adjoints without forgetting the transpose step, derives |adj A| = |A|ⁿ⁻¹ and |A⁻¹| = 1 ÷ |A|, and extracts A⁻¹ cleanly from quadratic/cubic matrix equations.",
+          "common_misconceptions": [
+            "Forgetting to TRANSPOSE the cofactor matrix when writing adj(A) (the #1 reason 3 × 3 inverses fail in board exams!).",
+            "Trying to divide by A instead of multiplying by A⁻¹ in polynomial equations, or failing to check |A| ≠ 0 first."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Adjoint & Inverse Formula",
+              "definition": "The adjoint adj(A) is the transpose of the cofactor matrix [A_ij]; for any non-singular square matrix (|A| ≠ 0), its unique inverse is A⁻¹ = (1 ÷ |A|) adj(A).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 90,
+              "exact_heading": "Example 13 (3 × 3 Adjoint, Verification A(adj A) = |A|I & Inverse)",
+              "problem": "For A = [[1, 3, 3], [1, 4, 3], [1, 3, 4]], verify A(adj A) = |A|I and find A⁻¹.",
+              "given": "A = [[1, 3, 3], [1, 4, 3], [1, 3, 4]].",
+              "formula": "Compute |A|, all 9 cofactors A_ij, transpose to get adj(A), then A⁻¹ = (1 ÷ |A|) adj(A).",
+              "substitution": "|A| = 1(16 − 9) − 3(4 − 3) + 3(3 − 4) = 7 − 3 − 3 = 1 ≠ 0. Cofactors: R₁: (7, −1, −1); R₂: (−3, 1, 0); R₃: (−3, 0, 1).",
+              "calculation": "Transpose cofactor matrix ⇒ adj(A) = [[7, −3, −3], [−1, 1, 0], [−1, 0, 1]]. Product A(adj A) = [[7−3−3, −3+3+0, −3+0+3], [7−4−3, −3+4+0, −3+0+3], [7−3−4, −3+3+0, −3+0+4]] = I₃ = 1 · I₃ = |A|I. Since |A| = 1, A⁻¹ = adj(A) = [[7, −3, −3], [−1, 1, 0], [−1, 0, 1]].",
+              "finalAnswer": "A⁻¹ = [[7, −3, −3], [−1, 1, 0], [−1, 0, 1]]",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 93,
+              "exact_heading": "Exercise 4.4 Q15 (Cubic Polynomial Verification & Extracting A⁻¹)",
+              "problem": "For A = [[1, 1, 1], [1, 2, −3], [2, −1, 3]], verify A³ − 6A² + 5A + 11I = O and hence find A⁻¹.",
+              "given": "A = [[1, 1, 1], [1, 2, −3], [2, −1, 3]].",
+              "formula": "Compute A², A³, verify sum = O, then multiply both sides by A⁻¹ to isolate A⁻¹ = −(1 ÷ 11)(A² − 6A + 5I).",
+              "substitution": "A² = [[4, 2, 1], [−3, 8, −14], [7, −3, 14]]; A³ = [[8, 7, 1], [−23, 27, −69], [32, −13, 58]].",
+              "calculation": "Check entry (1,1): 8 − 6(4) + 5(1) + 11 = 0 (all 9 entries = 0 ⇒ verified!). Rearrange 11I = −A³ + 6A² − 5A ⇒ A⁻¹ = (1 ÷ 11)(−A² + 6A − 5I). Compute −A² + 6A − 5I = [[−4+6−5, −2+6, −1+6], [3+6, −8+12−5, 14−18], [−7+12, 3−6, −14+18−5]] = [[−3, 4, 5], [9, −1, −4], [5, −3, −1]].",
+              "finalAnswer": "A⁻¹ = (1 ÷ 11)[[−3, 4, 5], [9, −1, −4], [5, −3, −1]]",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Adjoint adj(A), Fundamental Identity A(adj A) = |A|I & |adj A| = |A|ⁿ⁻¹",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 93,
+                  "type": "proof",
+                  "question": "Derive |adj A| = |A|ⁿ⁻¹ from (adj A)A = |A|I (p. 89–90), and answer Exercise 4.4 Q17 (|adj A| = |A|² for 3 × 3) and Q18 (det(A⁻¹) = 1 ÷ det(A))."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Computing A⁻¹ = (1 ÷ |A|) adj(A) for Non-Singular 2 × 2 & 3 × 3 Matrices",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 99,
+                  "type": "numerical",
+                  "question": "Given A⁻¹ and B in Misc Ex Q3, find (AB)⁻¹ directly using B⁻¹A⁻¹ without ever computing A, and verify [adj(A)]⁻¹ = adj(A⁻¹) in Misc Ex Q4."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Finding A⁻¹ Directly from Matrix Polynomial Equations (Ex 4.4 Q13–Q16)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 93,
+                  "type": "numerical",
+                  "question": "Find a and b so that A = [[3, 2], [1, 1]] satisfies A² + aA + bI = O (Ex 4.4 Q14: a = −4, b = 1), and solve Ex 4.4 Q16."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Adjoint adj(A), Fundamental Identity A(adj A) = |A|I & |adj A| = |A|ⁿ⁻¹",
+              "preferred_tool": "draw_table",
+              "search_image_query": "determinant adjoint inverse properties formula sheet",
+              "search_video_query": "animated short video adjoint and inverse of matrix",
+              "diagram_type": "table",
+              "what_to_make": "Board exam formula sheet: A(adj A) = |A|I, |kA| = kⁿ|A|, |AB| = |A||B|, |adj A| = |A|ⁿ⁻¹, |A⁻¹| = 1 ÷ |A|, (AB)⁻¹ = B⁻¹A⁻¹, (A′)⁻¹ = (A⁻¹)′."
+            },
+            {
+              "concept_title": "Computing A⁻¹ = (1 ÷ |A|) adj(A) for Non-Singular 2 × 2 & 3 × 3 Matrices",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "step by step 3x3 matrix inverse",
+              "search_video_query": "how to find inverse of 3x3 matrix class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "5-step inverse pipeline: Compute |A| → If |A| = 0 STOP (Singular, no inverse) → Compute all 9 Cofactors A_ij with signs → TRANSPOSE to adj(A) → Divide by |A| & Quick-Check Row1(A)·Col1(A⁻¹) = 1!"
+            },
+            {
+              "concept_title": "Finding A⁻¹ Directly from Matrix Polynomial Equations (Ex 4.4 Q13–Q16)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "matrix polynomial equation to inverse flowchart",
+              "search_video_query": "finding inverse using matrix polynomial equation",
+              "diagram_type": "flowchart",
+              "what_to_make": "3-step shortcut: Start with A³ − 6A² + 5A + 11I = O → Multiply through by A⁻¹ (A² − 6A + 5I + 11A⁻¹ = O) → Isolate A⁻¹ = −(1 ÷ 11)(A² − 6A + 5I)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-26",
+          "title": "Session 3: Matrix Method for Linear Systems (X = A⁻¹B), Consistency & Word Problems",
+          "description": "Diagnosing consistent vs inconsistent systems via |A| and (adj A)B, solving 2- and 3-variable linear equations via X = A⁻¹B, handling reciprocal variables (1÷x, 1÷y, 1÷z) and pre-multiplied products (Misc Example 19), and modelling word problems.",
+          "subtopics": [
+            "4.6 Consistency vs Inconsistency Decision Criteria (|A| ≠ 0 vs |A| = 0 & (adj A)B, Ex 4.5 Q1–Q6)",
+            "4.6.1 Matrix Method X = A⁻¹B for 2×2 & 3×3 Linear Systems (Examples 16–17, Ex 4.5 Q7–Q15)",
+            "Word Problems & Real-Life Pricing Systems (Example 18, Ex 4.5 Q16: Onion-Wheat-Rice Cost)",
+            "Board-Favorite Variants: Product-Given Inverse (Misc Example 19) & Reciprocal-Variable Systems (Misc Ex Q7)"
+          ],
+          "key_concepts": [
+            "Consistency Decision Tree for AX = B (|A| and (adj A)B)",
+            "Solving 3 × 3 Linear Systems via Matrix Method X = A⁻¹B",
+            "Product-Given Shortcut, Transpose-System Trap & Reciprocal-Variable Systems"
+          ],
+          "success_criteria": "Student solves any 3 × 3 linear system cleanly via X = A⁻¹B and verifies answers by plugging into all 3 equations, spots transpose-coefficient systems (A′X = B), and substitutes u = 1 ÷ x for reciprocal systems.",
+          "common_misconceptions": [
+            "Computing X = B A⁻¹ instead of X = A⁻¹ B (pre-multiplication is mandatory — B A⁻¹ isn't even dimensionally valid for 3×1 and 3×3!).",
+            "Missing a zero coefficient when a variable is absent from an equation (e.g., y + 3z = 11 has row [0, 1, 3], NOT [1, 3, 0]!).",
+            "In 'Find A⁻¹ and hence solve...' problems, failing to check whether the system matrix is A itself OR A′ (if it is A′, use (A′)⁻¹ = (A⁻¹)′!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Consistent vs Inconsistent System",
+              "definition": "A linear system AX = B is consistent if it admits at least one solution (unique when |A| ≠ 0) and inconsistent if no solution exists (guaranteed when |A| = 0 and (adj A)B ≠ O).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 95,
+              "exact_heading": "Example 17 (3 × 3 System by Matrix Method X = A⁻¹B)",
+              "problem": "Solve by matrix method: 3x − 2y + 3z = 8, 2x + y − z = 1, 4x − 3y + 2z = 4.",
+              "given": "A = [[3, −2, 3], [2, 1, −1], [4, −3, 2]], X = [[x], [y], [z]], B = [[8], [1], [4]].",
+              "formula": "X = A⁻¹B = (1 ÷ |A|)(adj A)B (valid since |A| ≠ 0).",
+              "substitution": "|A| = 3(2 − 3) − (−2)(4 + 4) + 3(−6 − 4) = −3 + 16 − 30 = −17 ≠ 0. Cofactors: R₁: (−1, −8, −10); R₂: (−5, −6, 1); R₃: (−1, 9, 7).",
+              "calculation": "adj(A) = [[−1, −5, −1], [−8, −6, 9], [−10, 1, 7]]. (adj A)B = [[−8−5−4], [−64−6+36], [−80+1+28]] = [[−17], [−34], [−51]]. Divide by |A| = −17 ⇒ X = [[1], [2], [3]]. Check eq 1: 3(1) − 2(2) + 3(3) = 8 ✓!",
+              "finalAnswer": "x = 1, y = 2, z = 3",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 100,
+              "exact_heading": "Miscellaneous Exercise Q7 (Reciprocal-Variable System via Matrix Method)",
+              "problem": "Solve: 2÷x + 3÷y + 10÷z = 4; 4÷x − 6÷y + 5÷z = 1; 6÷x + 9÷y − 20÷z = 2.",
+              "given": "Let u = 1 ÷ x, v = 1 ÷ y, w = 1 ÷ z (x, y, z ≠ 0). Then A = [[2, 3, 10], [4, −6, 5], [6, 9, −20]], B = [[4], [1], [2]].",
+              "formula": "Solve AU = B for U = [[u], [v], [w]] = A⁻¹B, then invert x = 1 ÷ u, y = 1 ÷ v, z = 1 ÷ w.",
+              "substitution": "|A| = 2(120 − 45) − 3(−80 − 30) + 10(36 + 36) = 150 + 330 + 720 = 1200 ≠ 0. Cofactors: R₁: (75, 110, 72); R₂: (150, −100, 0); R₃: (75, 30, −24).",
+              "calculation": "adj(A) = [[75, 150, 75], [110, −100, 30], [72, 0, −24]]. (adj A)B = [[300+150+150], [440−100+60], [288+0−48]] = [[600], [400], [240]]. Divide by 1200 ⇒ u = 1 ÷ 2, v = 1 ÷ 3, w = 1 ÷ 5 ⇒ x = 2, y = 3, z = 5.",
+              "finalAnswer": "x = 2, y = 3, z = 5",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Consistency Decision Tree for AX = B (|A| and (adj A)B)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 97,
+                  "type": "numerical",
+                  "question": "Examine consistency of the 3 × 3 systems in Ex 4.5 Q4 (consistent, |A| = a ≠ 0), Q5 (inconsistent, |A| = 0, (adj A)B ≠ O), and Q6 (consistent)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Solving 3 × 3 Linear Systems via Matrix Method X = A⁻¹B",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 98,
+                  "type": "competency",
+                  "question": "Model and solve Ex 4.5 Q16 (onion ₹5/kg, wheat ₹8/kg, rice ₹8/kg) and Example 18 (three numbers sum to 6 → 1, 2, 3) using the Matrix Method."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Product-Given Shortcut, Transpose-System Trap & Reciprocal-Variable Systems",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 98,
+                  "type": "numerical",
+                  "question": "Use the product AB = I in Misc Example 19 to solve the 3-variable system immediately (x = 0, y = 5, z = 3), and solve Ex 4.5 Q15 (note: check signs carefully!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Consistency Decision Tree for AX = B (|A| and (adj A)B)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "consistency of linear system determinant flowchart",
+              "search_video_query": "animated short video matrix method consistency determinants",
+              "diagram_type": "flowchart",
+              "what_to_make": "Decision tree for AX = B: Compute |A| → If |A| ≠ 0: Consistent, Unique X = A⁻¹B | If |A| = 0: Compute (adj A)B → If ≠ O: Inconsistent (No solution); If = O: Infinitely many or No solution."
+            },
+            {
+              "concept_title": "Solving 3 × 3 Linear Systems via Matrix Method X = A⁻¹B",
+              "preferred_tool": "draw_table",
+              "search_image_query": "matrix method solving linear equations checklist",
+              "search_video_query": "solving 3 variable equations matrix method class 12",
+              "diagram_type": "table",
+              "what_to_make": "5-checkpoint board-exam rubric for 5-mark Matrix Method questions: (1) Write AX = B with 0s for missing variables, (2) |A| ≠ 0, (3) All 9 cofactors + transpose to adj A, (4) X = (1÷|A|)(adj A)B, (5) Substitute x, y, z back into eq 1–3 to verify 100% accuracy."
+            },
+            {
+              "concept_title": "Product-Given Shortcut, Transpose-System Trap & Reciprocal-Variable Systems",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "product given matrix inverse transpose system",
+              "search_video_query": "using product of two matrices to solve equations",
+              "diagram_type": "flowchart",
+              "what_to_make": "Branching trick card: Given AB = kI ⇒ A⁻¹ = (1 ÷ k)B; Check system matrix M: If M = A ⇒ X = (1 ÷ k)BC; If M = A′ ⇒ X = (1 ÷ k)B′C; If 1÷x, 1÷y, 1÷z ⇒ solve for u, v, w then reciprocate."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

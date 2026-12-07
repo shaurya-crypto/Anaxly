@@ -18,6 +18,7 @@ import {
   Square,
   Check,
   Sparkles,
+  Lock,
 } from 'lucide-react'
 
 // Sparkle Icon matching Aristotle's selection option styling
@@ -167,6 +168,7 @@ export default function OnboardingPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isMuted, setIsMuted] = useState(false)
   const [ingestedClasses, setIngestedClasses] = useState<string[]>(['Class 9', 'Class 10', 'Class 11'])
+  const [lockedClassLevel, setLockedClassLevel] = useState<string | null>(null)
   const [classWarningMessage, setClassWarningMessage] = useState<string | null>(null)
   const textInputRef = useRef<HTMLInputElement | null>(null)
 
@@ -185,8 +187,23 @@ export default function OnboardingPage() {
   const currentQ = QUESTIONS[currentStep]
   const progressPercent = Math.round(((currentStep + 1) / QUESTIONS.length) * 100)
 
-  // Query database for authentic ingested classes
+  // Query database for authentic ingested classes & waitlist entitlement lock
   useEffect(() => {
+    let lockedFromWaitlist: string | null = null
+    async function loadWaitlistEntitlement() {
+      try {
+        const res = await fetch('/api/waitlist/entitlement')
+        if (!res.ok) return
+        const data = await res.json()
+        const locked = data?.entitlement?.lockedClassLevel
+        if (locked) {
+          lockedFromWaitlist = locked
+          setLockedClassLevel(locked)
+          setAnswers((prev) => ({ ...prev, classLevel: locked }))
+        }
+      } catch {}
+    }
+
     async function loadIngestedClasses() {
       try {
         const { data, error } = await supabase
@@ -208,6 +225,9 @@ export default function OnboardingPage() {
           if (unique.length > 0) {
             setIngestedClasses(unique)
             setAnswers((prev) => {
+              if (lockedFromWaitlist) {
+                return { ...prev, classLevel: lockedFromWaitlist }
+              }
               if (!unique.includes(prev.classLevel)) {
                 return { ...prev, classLevel: unique[0] }
               }
@@ -219,7 +239,7 @@ export default function OnboardingPage() {
         console.warn('Could not load ingested classes:', err)
       }
     }
-    loadIngestedClasses()
+    loadWaitlistEntitlement().then(loadIngestedClasses)
   }, [supabase])
 
   // Pre-populate name if user metadata exists
@@ -329,9 +349,12 @@ export default function OnboardingPage() {
 
   // Advance to next question or submit
   const handleNext = async (customValue?: any) => {
-    const valueToSave = customValue !== undefined ? customValue : textInputValue
+    let valueToSave = customValue !== undefined ? customValue : textInputValue
 
-    if (currentQ.id === 'classLevel' && typeof valueToSave === 'string') {
+    if (currentQ.id === 'classLevel' && lockedClassLevel) {
+      valueToSave = lockedClassLevel
+      setClassWarningMessage(null)
+    } else if (currentQ.id === 'classLevel' && typeof valueToSave === 'string') {
       const isIngested = ingestedClasses.includes(valueToSave)
       if (!isIngested) {
         const formattedClasses = ingestedClasses.join(', ')
@@ -380,27 +403,29 @@ export default function OnboardingPage() {
     if (currentStep < QUESTIONS.length - 1) {
       setCurrentStep((prev) => prev + 1)
     } else {
-      // Default to Charon on skip
-      const finalAnswers = { ...answers, preferredVoice: 'Charon' }
+      const langVoice = getLanguageVoiceConfig(answers.preferredLanguage).defaultVoice || 'Charon'
+      const finalAnswers = { ...answers, preferredVoice: answers.preferredVoice || langVoice }
       submitOnboarding(finalAnswers)
     }
   }
 
   const handleSkipToDefaultMaleVoice = async () => {
-    const finalAnswers = { ...answers, preferredVoice: 'Charon', customVoiceKey: null }
+    const langVoice = getLanguageVoiceConfig(answers.preferredLanguage).defaultVoice || 'Charon'
+    const finalAnswers = { ...answers, preferredVoice: langVoice, customVoiceKey: null }
     setAnswers(finalAnswers)
     await submitOnboarding(finalAnswers)
   }
 
   const submitOnboarding = async (dataToSubmit: Record<string, any>) => {
     setIsSubmitting(true)
+    const langVoice = getLanguageVoiceConfig(dataToSubmit.preferredLanguage).defaultVoice || 'Charon'
     const payload: Phase4OnboardingData = {
       fullName: dataToSubmit.fullName || 'Student',
       classLevel: dataToSubmit.classLevel || 'Class 10',
       targetBoard: dataToSubmit.targetBoard || 'CBSE',
       preferredLanguage: dataToSubmit.preferredLanguage || 'English',
       learningPace: dataToSubmit.learningPace || 'steady_and_balanced',
-      preferredVoice: dataToSubmit.preferredVoice || 'Charon',
+      preferredVoice: dataToSubmit.preferredVoice || langVoice,
       customVoiceKey: dataToSubmit.customVoiceKey || clonedVoiceKey || undefined,
     }
 
@@ -545,6 +570,15 @@ export default function OnboardingPage() {
               </div>
 
               <div className="w-full rounded-2xl border border-[var(--border-subtle)] bg-white/95 p-3.5 shadow-xs backdrop-blur-sm max-h-[58vh] overflow-y-auto">
+                {currentQ.id === 'classLevel' && lockedClassLevel && (
+                  <div className="mb-3.5 flex items-center gap-2.5 rounded-xl border border-secondary/30 bg-secondary/10 px-3.5 py-3 text-xs text-ink-primary">
+                    <Lock className="h-4 w-4 shrink-0 text-secondary" />
+                    <span className="font-medium leading-relaxed">
+                      <strong>{lockedClassLevel}</strong> is locked to your Crash Course enrollment and cannot be changed.
+                    </span>
+                  </div>
+                )}
+
                 {classWarningMessage && currentQ.id === 'classLevel' && (
                   <motion.div
                     initial={{ opacity: 0, y: -6 }}
@@ -558,13 +592,17 @@ export default function OnboardingPage() {
 
                 <div className="flex flex-col gap-2.5">
                   {currentQ.options?.map((opt) => {
-                    const isSelected = answers[currentQ.id] === opt.value
-                    const isDisabled = !!opt.disabled
                     const isClassQuestion = currentQ.id === 'classLevel'
+                    const isLockedOut = isClassQuestion && Boolean(lockedClassLevel) && opt.value !== lockedClassLevel
+                    const isLockedSelected = isClassQuestion && Boolean(lockedClassLevel) && opt.value === lockedClassLevel
+                    const isSelected = answers[currentQ.id] === opt.value || isLockedSelected
+                    const isDisabled = !!opt.disabled || isLockedOut
                     const isClassIngested = isClassQuestion ? ingestedClasses.includes(opt.value) : true
                     const displayBadge =
-                      opt.badge ||
-                      (isClassQuestion ? (isClassIngested ? 'Ready' : 'Prototype') : undefined)
+                      isLockedSelected
+                        ? 'Enrolled · Fixed'
+                        : opt.badge ||
+                          (isClassQuestion ? (isClassIngested ? 'Ready' : 'Prototype') : undefined)
 
                     return (
                       <button

@@ -1,0 +1,413 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Trigonometric Functions",
+      "session_count": 4,
+      "ncert_pdf_filename": "kemh103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "board_weightage_marks": 9,
+        "high_yield_tags": [
+          "Degree ↔ Radian Conversion (1° = 60′, 1′ = 60″) & Arc Formula l = rθ",
+          "Unit Circle, ASTC Quadrant Signs, Domains, Ranges & Graphs",
+          "Allied Angles (nπ ± x, (2n+1)π/2 ± x) & Large-Angle Reduction",
+          "Compound Angles: sin(x ± y), cos(x ± y), tan(x ± y), cot(x ± y)",
+          "Multiple & Sub-Multiple Angles (2x, 3x, x/2 Quadrant Sign Trap!)",
+          "Sum ↔ Product Transformation Identities (C–D Formulae)"
+        ],
+        "summary_60s": [
+          "Angles: anticlockwise = positive, clockwise = negative; π rad = 180°, 1° = 60′, 1′ = 60″; Radian = (π/180) × Degree; Arc length l = rθ (θ MUST be in RADIANS!).",
+          "Unit circle (cos x, sin x): cos²x + sin²x = 1; ASTC signs (Q1 All+, Q2 sin/cosec+, Q3 tan/cot+, Q4 cos/sec+); sin(−x) = −sin x, cos(−x) = +cos x; period of sin/cos/sec/cosec = 2π, tan/cot = π.",
+          "Allied angles rule: For π ± x and 2π ± x, trig function STAYS SAME; for π/2 ± x and 3π/2 ± x, function FLIPS (sin ↔ cos, tan ↔ cot, sec ↔ cosec); ALWAYS assign sign from the ORIGINAL function's quadrant!",
+          "Compound angles: cos(x ± y) = cos x cos y ∓ sin x sin y; sin(x ± y) = sin x cos y ± cos x sin y; tan(x ± y) = (tan x ± tan y)/(1 ∓ tan x tan y); cot(x ± y) = (cot x cot y ∓ 1)/(cot y ± cot x).",
+          "Double & Triple angles: cos 2x = cos²x − sin²x = 2cos²x − 1 = 1 − 2sin²x = (1 − tan²x)/(1 + tan²x); sin 2x = 2sin x cos x = 2tan x/(1 + tan²x); tan 2x = 2tan x/(1 − tan²x); sin 3x = 3sin x − 4sin³x; cos 3x = 4cos³x − 3cos x; tan 3x = (3tan x − tan³x)/(1 − 3tan²x).",
+          "Sum-to-Product (C–D): sin x + sin y = 2 sin[(x+y)/2] cos[(x−y)/2]; sin x − sin y = 2 cos[(x+y)/2] sin[(x−y)/2]; cos x + cos y = 2 cos[(x+y)/2] cos[(x−y)/2]; cos x − cos y = −2 sin[(x+y)/2] sin[(x−y)/2] (WATCH THAT MINUS SIGN!)."
+        ],
+        "flashcards": [
+          {
+            "front": "In l = rθ, what happens if you plug θ in degrees instead of radians?",
+            "back": "WRONG ANSWER! l = rθ ONLY works when θ is in RADIANS. Always convert θ° × (π/180) first (e.g., 60° = π/3 rad).",
+            "tag": "Arc-Length Trap"
+          },
+          {
+            "front": "Why is cos(−x) = +cos x while sin(−x) = −sin x?",
+            "back": "On the unit circle (Fig. 3.7), rotating clockwise by −x reflects P(a, b) across the x-axis to Q(a, −b): the x-coordinate (cos) stays +a, while the y-coordinate (sin) flips to −b.",
+            "tag": "Unit Circle Symmetry"
+          },
+          {
+            "front": "State the Domain and Range of ALL SIX trigonometric functions.",
+            "back": "sin, cos: D = R, R = [−1, 1]; tan: D = R − {(2n+1)π/2}, R = R; cot: D = R − {nπ}, R = R; sec: D = R − {(2n+1)π/2}, R = R − (−1, 1); cosec: D = R − {nπ}, R = R − (−1, 1).",
+            "tag": "Domain-Range Core"
+          },
+          {
+            "front": "What is the #1 sign trap in cos x − cos y?",
+            "back": "cos x − cos y = −2 sin[(x + y)/2] sin[(x − y)/2] — notice the leading MINUS sign! (Or write +2 sin[(x + y)/2] sin[(y − x)/2]).",
+            "tag": "C–D Sign Trap"
+          },
+          {
+            "front": "If x lies in Quadrant III (π < x < 3π/2), which quadrant does x/2 lie in, and what are the signs of sin(x/2), cos(x/2), tan(x/2) (Example 21)?",
+            "back": "Divide the inequality by 2: π/2 < x/2 < 3π/4 → x/2 lies in QUADRANT II! Hence sin(x/2) > 0, cos(x/2) < 0, and tan(x/2) < 0!",
+            "tag": "#1 Half-Angle Trap"
+          },
+          {
+            "front": "Write the rapid two-line proof of tan 3x tan 2x tan x = tan 3x − tan 2x − tan x (Example 14).",
+            "back": "Write 3x = 2x + x ⇒ tan 3x = tan(2x + x) = (tan 2x + tan x)/(1 − tan 2x tan x). Cross-multiply: tan 3x − tan 3x tan 2x tan x = tan 2x + tan x ⇒ rearrange!",
+            "tag": "Guaranteed Board Proof"
+          },
+          {
+            "front": "What are the exact values of sin 15°, sin 75°, tan 15°, and tan(π/8)?",
+            "back": "sin 15° = (√3 − 1)/(2√2); sin 75° = (√3 + 1)/(2√2); tan 15° = 2 − √3; tan(π/8) = tan 22.5° = √2 − 1.",
+            "tag": "Standard Derived Values"
+          },
+          {
+            "front": "How do you convert cos²A into a linear cos(2A) expression (used in Example 22)?",
+            "back": "From cos 2A = 2cos²A − 1, we get cos²A = (1 + cos 2A)/2; similarly sin²A = (1 − cos 2A)/2 (power-reduction identities!).",
+            "tag": "Power-Reduction Hack"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Convert 40° 20′ into radian measure.",
+            "answer": "20′ = 20/60° = 1/3° ⇒ 40° 20′ = 121/3°. Multiply by π/180 ⇒ 121π/540 radians.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "40° 20′ = 121/3°",
+              "121π/540 rad"
+            ]
+          },
+          {
+            "question": "A wheel makes 360 revolutions in 1 minute. Through how many radians does it turn in 1 second (Ex. 3.1 Q3)?",
+            "answer": "Revolutions/sec = 360 ÷ 60 = 6 rev/s. Each rev = 2π rad ⇒ 6 × 2π = 12π radians.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "6 rev/s",
+              "6 × 2π = 12π rad"
+            ]
+          },
+          {
+            "question": "Find the exact values of sin(31π/3) and cos(−1710°).",
+            "answer": "sin(31π/3) = sin(10π + π/3) = sin(π/3) = √3/2. cos(−1710°) = cos(−1710° + 5×360°) = cos(90°) = 0.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "sin(31π/3) = √3/2",
+              "cos(−1710°) = 0"
+            ]
+          },
+          {
+            "question": "If cos x = −3/5 and x is in Quadrant III, find sin x and tan x.",
+            "answer": "sin²x = 1 − 9/25 = 16/25; in Q3 sin x < 0 ⇒ sin x = −4/5; tan x = (−4/5)/(−3/5) = +4/3.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "sin x = −4/5 (Q3 sign)",
+              "tan x = 4/3"
+            ]
+          },
+          {
+            "question": "Prove that (cos 7x + cos 5x)/(sin 7x − sin 5x) = cot x (Example 16).",
+            "answer": "Num = 2 cos 6x cos x; Den = 2 cos 6x sin x. Cancel 2 cos 6x ⇒ cos x / sin x = cot x.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Apply cos C + cos D and sin C − sin D",
+              "Cancel 2 cos 6x → cot x"
+            ]
+          },
+          {
+            "question": "Find the exact value of tan(13π/12) (Example 12).",
+            "answer": "tan(π + π/12) = tan(π/12) = tan(π/4 − π/6) = (1 − 1/√3)/(1 + 1/√3) = (√3 − 1)/(√3 + 1) = 2 − √3.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Reduce to tan(π/4 − π/6)",
+              "Rationalise to 2 − √3"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "scheduled_date": "2026-12-20",
+          "title": "Session 1: Angle Measurement (Degrees, Minutes, Seconds, Radians) & Arc Length",
+          "description": "Define positive/negative directed angles, convert seamlessly between DMS degrees and radians (Examples 1–2), and solve circular arc, pendulum, clock-hand, and equal-arc ratio problems using l = rθ (Examples 3–5, Ex. 3.1).",
+          "subtopics": [
+            "Directed angles (anticlockwise +ve, clockwise −ve, Fig. 3.1)",
+            "Degree–minute–second system (1° = 60′, 1′ = 60″) & radian definition (1 rad ≈ 57° 16′)",
+            "Conversion formulae: Radian = (π/180) × Degree and Degree = (180/π) × Radian (Examples 1–2)",
+            "Arc-length relation θ = l/r ⇔ l = rθ (Examples 3–5, Ex. 3.1 Q3–Q7)"
+          ],
+          "key_concepts": [
+            "DMS ↔ Radian Exact & Approximate Conversions (π = 22/7)",
+            "Arc-Length Equation l = rθ (Strict Radian Requirement)",
+            "Clock-Hand, Pendulum & Chord-Arc Geometry Problems"
+          ],
+          "success_criteria": "Can convert negative DMS angles like −47° 30′ to radians and raw radians like 6 or 11/16 to exact degrees-minutes-seconds without arithmetic slips, and solve every Ex. 3.1 word problem.",
+          "common_misconceptions": [
+            "Converting −47° 30′ as −47 + 1/2 = −46.5° instead of −(47 + 1/2) = −95/2°!",
+            "Forgetting to multiply the fractional remainder of degrees by 60 to get minutes (and remainder of minutes by 60 to get seconds)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "1 Radian & Arc Formula",
+              "definition": "Angle subtended at the centre of a circle of radius r by an arc of length r is 1 radian; generally an arc of length l subtends θ = l/r radians (l = rθ).",
+              "si_units": "rad"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "Example 2 (Raw Radians to Degrees, Minutes, Seconds) & Ex. 3.1 Q5 (Chord–Arc)",
+              "problem": "(a) Convert 6 radians into degree measure (π = 22/7). (b) In a circle of diameter 40 cm, a chord has length 20 cm. Find the length of its minor arc.",
+              "given": "(a) θ = 6 rad, π = 22/7; (b) diameter = 40 cm ⇒ radius r = 20 cm, chord AB = 20 cm.",
+              "formula": "(a) Degree = (180/π) × Radian; (b) l = rθ (θ in radians).",
+              "substitution": "(a) 6 × (180 × 7)/22; (b) △OAB has OA = OB = AB = 20 cm (equilateral!).",
+              "calculation": "Part (a):\nStep 1: 6 × (180/π) = 6 × 180 × (7/22) = 3780/11 degrees.\nStep 2: Divide 3780 ÷ 11 = 343 remainder 7 ⇒ 343° + (7/11)°.\nStep 3: Convert fraction to minutes: (7/11) × 60′ = 420/11′ = 38′ remainder 2/11′.\nStep 4: Convert fraction to seconds: (2/11) × 60″ = 120/11″ ≈ 10.9″ ≈ 11″.\nStep 5: Result = 343° 38′ 11″ (approx.).\nPart (b):\nStep 1: Since OA = OB = AB = 20 cm, △OAB is equilateral ⇒ central angle θ = 60° = π/3 rad.\nStep 2: Minor arc length l = rθ = 20 × (π/3) = 20π/3 cm.",
+              "finalAnswer": "(a) 343° 38′ 11″; (b) 20π/3 cm.",
+              "unit": "°, cm"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "DMS ↔ Radian Exact & Approximate Conversions (π = 22/7)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "numerical",
+                  "question": "Convert −47° 30′ to radians, and convert 11/16 radians and −4 radians to degrees-minutes-seconds (use π = 22/7)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Arc-Length Equation l = rθ (Strict Radian Requirement)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "unit circle radian measure arc length l = r theta NCERT fig 3.4",
+              "search_video_query": "radian measure and degree conversion class 11",
+              "diagram_type": "shape",
+              "what_to_make": "Unit circle and general circle of radius r showing initial side OA, terminal side OB, anticlockwise positive angle +θ = l/r, clockwise negative angle −θ, and real-number tangent line wrapping (Fig. 3.5)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "scheduled_date": "2026-12-21",
+          "title": "Session 2: Unit Circle, Quadrant Signs, Domains, Ranges, Graphs & Large-Angle Reduction",
+          "description": "Generalise trig ratios to functions on the unit circle (Figs. 3.6–3.7), master ASTC quadrant signs, domains, ranges, periodicity, and all 6 trig graphs (Figs. 3.8–3.13), and evaluate functions from one given ratio or huge/negative angles (Examples 6–9, Ex. 3.2).",
+          "subtopics": [
+            "Unit circle definition (cos x, sin x), quadrantal angles, zeros of sin x (nπ) & cos x ((2n+1)π/2)",
+            "Even/odd parity: cos(−x) = cos x, sin(−x) = −sin x; ASTC quadrant sign table",
+            "Domains, ranges, monotonicity per quadrant & graphs of all 6 trig functions (Figs. 3.8–3.13)",
+            "Finding remaining 5 trig functions given one ratio + quadrant (Examples 6–7, Ex. 3.2 Q1–Q5)",
+            "Reducing large/negative angles using 2nπ or n × 360° periodicity (Examples 8–9, Ex. 3.2 Q6–Q10)"
+          ],
+          "key_concepts": [
+            "Unit Circle Definition, Parity & ASTC Quadrant Signs",
+            "Domain, Range, Period & Graphs of All Six Trig Functions",
+            "Pythagorean Evaluation in Any Quadrant & Large-Angle Reduction"
+          ],
+          "success_criteria": "Can determine all 5 remaining trig values with 100% accurate quadrant signs, sketch y = sin x, cos x, tan x with asymptotes and periods, and evaluate any angle like cosec(−1410°) or cot(−15π/4) in seconds.",
+          "common_misconceptions": [
+            "Forgetting to check the quadrant before choosing '+' or '−' after taking √ in sin²x + cos²x = 1!",
+            "Forgetting sin(−x) = −sin x when reducing negative angles like sin(−11π/3) or cosec(−1410°)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Trigonometric Functions on Unit Circle",
+              "definition": "For point P(a, b) on x² + y² = 1 at directed arc length x from (1, 0), cos x = a and sin x = b; hence cos²x + sin²x = 1 for all x ∈ R.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Example 7 & Exercise 3.2 Q7/Q10 (Quadrant Evaluation & Large Angles)",
+              "problem": "(a) If cot x = −5/12 and x lies in Quadrant II, find the other five trigonometric functions. (b) Evaluate cosec(−1410°) and cot(−15π/4).",
+              "given": "(a) cot x = −5/12, x ∈ Q2 (sin+, cosec+; others −); (b) angles −1410° and −15π/4.",
+              "formula": "1 + tan²x = sec²x; periodicity 2π (360°) for cosec and π for cot.",
+              "substitution": "(a) tan x = −12/5 ⇒ sec²x = 1 + 144/25; (b) add multiples of 360° or 4π.",
+              "calculation": "Part (a):\nStep 1: tan x = 1/cot x = −12/5.\nStep 2: sec²x = 1 + (−12/5)² = 1 + 144/25 = 169/25 ⇒ sec x = ±13/5.\nStep 3: In Q2, sec x < 0 ⇒ sec x = −13/5 ⇒ cos x = −5/13.\nStep 4: sin x = tan x × cos x = (−12/5)(−5/13) = +12/13 (matches Q2 +ve!) ⇒ cosec x = 13/12.\nPart (b):\nStep 1: cosec(−1410°) = cosec(−1410° + 4 × 360°) = cosec(−1410° + 1440°) = cosec(30°) = 2.\nStep 2: cot(−15π/4) = cot(−15π/4 + 4π) = cot(π/4) = 1.",
+              "finalAnswer": "(a) tan = −12/5, sec = −13/5, cos = −5/13, sin = 12/13, cosec = 13/12; (b) 2 and 1.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Pythagorean Evaluation in Any Quadrant & Large-Angle Reduction",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 15,
+                  "type": "numerical",
+                  "question": "Evaluate sin 765°, tan(19π/3), and sin(−11π/3), showing the exact 2nπ reduction step."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Domain, Range, Period & Graphs of All Six Trig Functions",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "graphs of sin x cos x tan x NCERT fig 3.8 3.9 3.10",
+              "search_video_query": "graphs domain and range of trigonometric functions class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Stacked plots on [−2π, 2π] of y = sin x (zeros at nπ, amplitude ±1), y = cos x (zeros at (2n+1)π/2, amplitude ±1), and y = tan x (dashed vertical asymptotes at ±π/2, ±3π/2, period π)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "scheduled_date": "2026-12-22",
+          "title": "Session 3: Compound Angles, Allied Angles & Sum/Difference Identities",
+          "description": "Derive the foundational cos(x + y) identity geometrically on the unit circle (Fig. 3.14), deduce all allied-angle reductions and sin(x ± y), tan(x ± y), cot(x ± y) identities, and solve NCERT evaluation & proof problems (Examples 10–14, 18, Ex. 3.3 Q1–Q11, Q22).",
+          "subtopics": [
+            "Geometric proof of cos(x + y) = cos x cos y − sin x sin y via congruent triangles (Fig. 3.14)",
+            "Deduction of cos(x − y), sin(x ± y), and all allied angles (π/2 ± x, π ± x, 3π/2 ± x, 2π ± x)",
+            "tan(x ± y) and cot(x ± y) identities & exact values of 15°, 75°, 13π/12 (Examples 11–12)",
+            "Quadrant compound evaluation (Example 18) & chain-tangent/cotangent proofs (Example 14, Ex. 3.3 Q22)"
+          ],
+          "key_concepts": [
+            "Geometric Derivation of cos(x + y) & Allied-Angle Reduction",
+            "Compound Angle Formulae for sin, cos, tan & cot",
+            "Quadrant Compound Calculations & tan 3x / cot 3x Identity Proofs"
+          ],
+          "success_criteria": "Can reproduce the Fig. 3.14 proof of cos(x + y), reduce any allied angle instantly, evaluate sin(x ± y)/cos(x ± y) given two quadrant ratios, and prove Ex. 3.3 Q6–Q11 and Q22 cleanly.",
+          "common_misconceptions": [
+            "Writing cos(x + y) = cos x + cos y (NEVER distribute trig functions linearly!).",
+            "Forgetting the sign reversal in cos(x + y) (PLUS inside ⇒ MINUS outside!) and in cot(x − y) denominator (cot y − cot x, NOT cot x − cot y!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Compound Angle Identities",
+              "definition": "cos(x ± y) = cos x cos y ∓ sin x sin y; sin(x ± y) = sin x cos y ± cos x sin y; tan(x ± y) = (tan x ± tan y)/(1 ∓ tan x tan y).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 26,
+              "exact_heading": "Example 18 (Quadrant Compound Angle) & Ex. 3.3 Q9 (Allied Angles)",
+              "problem": "(a) If sin x = 3/5 and cos y = −12/13 where both x and y lie in Quadrant II, find sin(x + y). (b) Prove cos(3π/2 + x) cos(2π + x)[cot(3π/2 − x) + cot(2π + x)] = 1.",
+              "given": "(a) sin x = 3/5, cos y = −12/13, x, y ∈ Q2; (b) allied-angle expression.",
+              "formula": "sin(x + y) = sin x cos y + cos x sin y; allied-angle flip/sign rules.",
+              "substitution": "(a) Find cos x < 0 and sin y > 0 in Q2; (b) reduce each allied angle.",
+              "calculation": "Part (a):\nStep 1: cos²x = 1 − 9/25 = 16/25; since x ∈ Q2, cos x = −4/5.\nStep 2: sin²y = 1 − 144/169 = 25/169; since y ∈ Q2, sin y = +5/13.\nStep 3: sin(x + y) = (3/5)(−12/13) + (−4/5)(5/13) = −36/65 − 20/65 = −56/65.\nPart (b):\nStep 1: cos(3π/2 + x) = +sin x (Q4 cos+); cos(2π + x) = cos x (Q1).\nStep 2: cot(3π/2 − x) = +tan x (Q3 cot+); cot(2π + x) = cot x (Q1).\nStep 3: LHS = sin x cos x (tan x + cot x) = sin x cos x (sin x/cos x + cos x/sin x) = sin²x + cos²x = 1 = RHS.",
+              "finalAnswer": "(a) −56/65; (b) LHS = 1 = RHS proved.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Quadrant Compound Calculations & tan 3x / cot 3x Identity Proofs",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 26,
+                  "type": "proof",
+                  "question": "Prove that cot x cot 2x − cot 2x cot 3x − cot 3x cot x = 1 (Hint: start with cot 3x = cot(2x + x))."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Geometric Derivation of cos(x + y) & Allied-Angle Reduction",
+              "preferred_tool": "draw_table",
+              "search_image_query": "allied angles trigonometry chart ASTC table class 11",
+              "search_video_query": "allied angles and compound angle formulas class 11",
+              "diagram_type": "table",
+              "what_to_make": "8-row Allied-Angle Lookup Table for (−x), (π/2 − x), (π/2 + x), (π − x), (π + x), (3π/2 − x), (3π/2 + x), (2π − x) across sin, cos, tan, clearly flagging which rows FLIP function vs KEEP function."
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "scheduled_date": "2026-12-23",
+          "title": "Session 4: Multiple/Sub-Multiple Angles (2x, 3x, x/2) & Sum ↔ Product Identities",
+          "description": "Master all double-angle (2x), triple-angle (3x), half-angle (x/2 with quadrant halving!), and C–D sum↔product transformation identities, conquering the hardest board proofs in Ex. 3.3 Q12–Q25 and Miscellaneous Exercise 3.",
+          "subtopics": [
+            "Double-angle identities: cos 2x (4 forms), sin 2x (2 forms), tan 2x, plus cos 4x & cos 6x chains (Ex. 3.3 Q23–Q25)",
+            "Triple-angle identities: sin 3x, cos 3x, tan 3x",
+            "Half-angle evaluations: tan(π/8) (Example 20) & sin(x/2), cos(x/2), tan(x/2) with quadrant halving (Example 21, Misc. Ex. Q8–Q10)",
+            "Sum-to-product (C–D) & product-to-sum identities (Identities 20–21, Examples 15–17, 19, 22, Ex. 3.3 Q12–Q21, Misc. Ex. Q1–Q7)"
+          ],
+          "key_concepts": [
+            "Double (2x) & Triple (3x) Angle Formula Chains",
+            "Half-Angle Quadrant Division & Sign Selection (x → x/2)",
+            "Sum ↔ Product (C–D) Grouping Tricks for Multi-Term Proofs"
+          ],
+          "success_criteria": "Can pair terms strategically by equal mean angle (e.g., 5x + x with 3x; 7x + x with 5x + 3x) in C–D proofs, solve every half-angle quadrant problem with zero sign errors, and prove cos 6x and Example 22 smoothly.",
+          "common_misconceptions": [
+            "Using the quadrant of x instead of the quadrant of x/2 to pick signs of sin(x/2) and cos(x/2)!",
+            "Grouping consecutive terms blindly in sin x + sin 3x + sin 5x + sin 7x instead of pairing (7x + x) and (5x + 3x) so both yield common factor sin 4x!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Sum-to-Product (C–D) Identities",
+              "definition": "sin x ± sin y = 2 sin[(x±y)/2] cos[(x∓y)/2]; cos x + cos y = 2 cos[(x+y)/2] cos[(x−y)/2]; cos x − cos y = −2 sin[(x+y)/2] sin[(x−y)/2].",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 28,
+              "exact_heading": "Example 21 (Half-Angle Quadrant Trap) & Example 22 (Power Reduction)",
+              "problem": "(a) If tan x = 3/4 and π < x < 3π/2, find sin(x/2), cos(x/2), and tan(x/2). (b) Prove cos²x + cos²(x + π/3) + cos²(x − π/3) = 3/2.",
+              "given": "(a) tan x = 3/4, x ∈ (π, 3π/2); (b) sum of 3 squared cosines.",
+              "formula": "(a) 2sin²(x/2) = 1 − cos x, 2cos²(x/2) = 1 + cos x; (b) cos²A = (1 + cos 2A)/2 and cos C + cos D.",
+              "substitution": "(a) Halve interval: π/2 < x/2 < 3π/4 (Q2 ⇒ sin > 0, cos < 0).",
+              "calculation": "Part (a):\nStep 1: sec²x = 1 + 9/16 = 25/16 ⇒ cos²x = 16/25. Since x ∈ Q3, cos x = −4/5.\nStep 2: 2sin²(x/2) = 1 − (−4/5) = 9/5 ⇒ sin²(x/2) = 9/10. Since x/2 ∈ Q2, sin(x/2) = +3/√10 = 3√10/10.\nStep 3: 2cos²(x/2) = 1 + (−4/5) = 1/5 ⇒ cos²(x/2) = 1/10. Since x/2 ∈ Q2, cos(x/2) = −1/√10 = −√10/10.\nStep 4: tan(x/2) = (3/√10) ÷ (−1/√10) = −3.\nPart (b):\nStep 1: Replace each cos²A by (1 + cos 2A)/2: LHS = (1/2)[3 + cos 2x + cos(2x + 2π/3) + cos(2x − 2π/3)].\nStep 2: Apply cos C + cos D to last two terms: 2 cos 2x cos(2π/3) = 2 cos 2x (−1/2) = −cos 2x.\nStep 3: LHS = (1/2)[3 + cos 2x − cos 2x] = 3/2 = RHS.",
+              "finalAnswer": "(a) sin(x/2) = 3/√10, cos(x/2) = −1/√10, tan(x/2) = −3; (b) 3/2 proved.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Sum ↔ Product (C–D) Grouping Tricks for Multi-Term Proofs",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 30,
+                  "type": "proof",
+                  "question": "Prove: (i) sin x + sin 3x + sin 5x + sin 7x = 4 cos x cos 2x sin 4x; (ii) cos 6x = 32 cos⁶x − 48 cos⁴x + 18 cos²x − 1."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Double (2x) & Triple (3x) Angle Formula Chains",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "trigonometric identities formula map 2x 3x C D class 11",
+              "search_video_query": "multiple submultiple and C D trigonometric identities class 11",
+              "diagram_type": "flowchart",
+              "what_to_make": "Identity derivation tree rooted at cos(x ± y) and sin(x ± y) branching right into: (1) Set y = x → 2x & half-angle x/2; (2) Set y = 2x → 3x; (3) Add/Subtract → Product-to-Sum → Substitute C, D → Sum-to-Product."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

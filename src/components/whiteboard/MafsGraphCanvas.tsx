@@ -124,10 +124,25 @@ function solveLinearEquationForY(eqStr: string): string | null {
 }
 
 /**
- * Normalizes user / LLM mathematical formula string into a mathjs-evaluable expression.
- * Handles implicit multiplication (2x -> 2*x), trigonometric notation, powers (^ -> **), and constants.
+ * Computes span-scaled axis tick intervals so wide physics/statistics ranges
+ * don't clutter the board with 100+ overlapping labels.
  */
-function normalizeMathFormula(raw: string): string {
+export function computeNiceTickStep(span: number): number {
+  const absSpan = Math.abs(span)
+  if (!Number.isFinite(absSpan) || absSpan <= 0) return 1
+  if (absSpan <= 16) return 1
+  const rawStep = absSpan / 8
+  const mag = Math.pow(10, Math.floor(Math.log10(rawStep)))
+  const norm = rawStep / mag
+  const nice = norm <= 1.5 ? 1 : norm <= 3.5 ? 2 : norm <= 7.5 ? 5 : 10
+  return nice * mag
+}
+
+/**
+ * Normalizes user / LLM mathematical formula string into a mathjs-evaluable expression.
+ * Handles implicit multiplication (2x -> 2*x) while preserving scientific notation (2e-5).
+ */
+export function normalizeMathFormula(raw: string): string {
   if (!raw) return ''
   let clean = raw.trim()
   // Check if it's an implicit linear equation like 2x + 3y = 6
@@ -135,10 +150,10 @@ function normalizeMathFormula(raw: string): string {
     const solved = solveLinearEquationForY(clean)
     if (solved) return solved
   }
-  // Strip "y =" or "f(x) =" prefix
-  clean = clean.replace(/^(?:y|f\(x\))\s*=\s*/i, '')
-  // Replace implicit multiplication like 2x with 2*x
-  clean = clean.replace(/(\d+)([a-zA-Z])/g, '$1 * $2')
+  // Strip "y =", "f(x) =", "v(t) =", "s(t) =", "a(t) =" prefix
+  clean = clean.replace(/^(?:y|f\([a-z]+\)|[vsai]\(t\))\s*=\s*/i, '')
+  // Replace implicit multiplication like 2x or 3t with 2 * x / 3 * t without splitting 2e-5
+  clean = clean.replace(/(\d)(?![eE][+-]?\d)([a-zA-Z])/g, '$1 * $2')
   // Replace brackets if any
   clean = clean.replace(/\[/g, '(').replace(/\]/g, ')')
   return clean
@@ -164,7 +179,30 @@ function compileFormulaFn(rawFormula: string): ((x: number) => number) | null {
     const expr = compile(normalized)
     return (x: number): number => {
       try {
-        const res = expr.evaluate({ x, e: Math.E, pi: Math.PI })
+        const res = expr.evaluate({ x, t: x, theta: x, e: Math.E, pi: Math.PI })
+        return typeof res === 'number' && isFinite(res) ? res : NaN
+      } catch {
+        return NaN
+      }
+    }
+  } catch {
+    return null
+  }
+}
+
+function compileFormulaOfYFn(rawFormula: string): ((y: number) => number) | null {
+  if (!/^\s*x\s*=\s*/i.test(rawFormula || '')) return null
+  const rhs = rawFormula.replace(/^\s*x\s*=\s*/i, '').trim()
+  if (!rhs || rhs.includes('x')) return null
+  const normalized = rhs
+    .replace(/(\d)(?![eE][+-]?\d)([a-zA-Z])/g, '$1 * $2')
+    .replace(/\[/g, '(')
+    .replace(/\]/g, ')')
+  try {
+    const expr = compile(normalized)
+    return (y: number): number => {
+      try {
+        const res = expr.evaluate({ y, e: Math.E, pi: Math.PI })
         return typeof res === 'number' && isFinite(res) ? res : NaN
       } catch {
         return NaN
@@ -479,11 +517,19 @@ export function MafsGraphCanvas({
     }
     setAnimT(0)
     let rafId = 0
-    const durationMs = 950
-    const startTime = performance.now()
+    const delayMs = 260
+    const durationMs = 2400
+    const createdAt = performance.now()
     const tick = (now: number) => {
-      const raw = Math.min(1, (now - startTime) / durationMs)
-      const eased = 1 - Math.pow(1 - raw, 3)
+      const elapsed = now - createdAt
+      if (elapsed < delayMs) {
+        rafId = requestAnimationFrame(tick)
+        return
+      }
+      const raw = Math.min(1, (elapsed - delayMs) / durationMs)
+      const easeOutCubic = 1 - Math.pow(1 - raw, 3)
+      const easeInOutSine = 0.5 - 0.5 * Math.cos(Math.PI * raw)
+      const eased = easeInOutSine * 0.65 + easeOutCubic * 0.35
       setAnimT(eased)
       if (raw < 1) {
         rafId = requestAnimationFrame(tick)
@@ -510,13 +556,17 @@ export function MafsGraphCanvas({
   const compiledCurves = useMemo(() => {
     return rawFormulasList
       .map((item, idx) => {
-        const fn = compileFormulaFn(item.formula)
-        if (!fn) return null
-        const rawClean = item.formula.replace(/^(?:y|f\(x\))\s*=\s*/i, '').trim()
+        const ofYFn = compileFormulaOfYFn(item.formula)
+        const fn = ofYFn ? null : compileFormulaFn(item.formula)
+        if (!fn && !ofYFn) return null
+        const rawClean = item.formula.replace(/^(?:y|f\([a-z]+\)|[vsai]\(t\))\s*=\s*/i, '').trim()
         return {
           raw: rawClean,
-          label: item.label || (rawFormulasList.length > 1 ? `y${idx + 1} = ${rawClean}` : `y = ${rawClean}`),
-          fn,
+          label:
+            item.label ||
+            (ofYFn ? item.formula.trim() : rawFormulasList.length > 1 ? `y${idx + 1} = ${rawClean}` : `y = ${rawClean}`),
+          fn: fn || (() => NaN),
+          ofYFn,
           color: item.color || CURVE_COLORS[idx % CURVE_COLORS.length],
           fillColor: item.fillColor,
           fillOpacity: item.fillOpacity,
@@ -558,7 +608,7 @@ export function MafsGraphCanvas({
     compiledShadedRegions.length === 0 &&
     parsedVectors.length === 0
 
-  const primaryFn = compiledCurves[0]?.fn || null
+  const primaryFn = compiledCurves[0]?.ofYFn ? null : compiledCurves[0]?.fn || null
 
   // Numerical derivative function: f'(x) ≈ (f(x+h) - f(x-h)) / 2h
   const derivativeFn = useMemo(() => {
@@ -964,84 +1014,7 @@ export function MafsGraphCanvas({
         </div>
       </div>
 
-      {/* 2. Formula Badges Strip: High-Taste Color Badges for Functions, Line Series & Segments */}
-      {(compiledCurves.length > 0 || parsedLineSeries.length > 0 || compiledShadedRegions.length > 0 || parsedSegments.length > 0 || parsedPoints.length > 0 || isPieOnlyChart) && (
-        <div className="px-3 py-1.5 bg-[#FFFFFF] border-b border-[#F1F5F9] flex flex-wrap items-center gap-2 text-xs font-mono shrink-0">
-          {/* Function Badges */}
-          {compiledCurves.map((curve, idx) => (
-            <div
-              key={`badge-curve-${idx}`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-semibold border shadow-2xs transition-all"
-              style={{
-                backgroundColor: `${curve.color}0D`,
-                borderColor: `${curve.color}33`,
-                color: curve.color,
-              }}
-            >
-              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: curve.color }} />
-              <span>{curve.label}</span>
-              {curve.domain && (
-                <span className="text-[10px] opacity-75 font-normal">
-                  [{curve.domain[0]}, {curve.domain[1]}]
-                </span>
-              )}
-            </div>
-          ))}
-
-          {/* Discrete Line Series Badges */}
-          {parsedLineSeries.map((series, idx) => (
-            <div
-              key={`badge-series-${idx}`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-semibold border shadow-2xs"
-              style={{
-                backgroundColor: `${series.fillColor || series.color || CURVE_COLORS[idx % CURVE_COLORS.length]}14`,
-                borderColor: `${series.color || CURVE_COLORS[idx % CURVE_COLORS.length]}40`,
-                color: series.color || CURVE_COLORS[idx % CURVE_COLORS.length],
-              }}
-            >
-              <span className="w-2.5 h-0.5 rounded" style={{ backgroundColor: series.color || CURVE_COLORS[idx % CURVE_COLORS.length] }} />
-              <span>{series.label || `Series ${idx + 1}`}</span>
-            </div>
-          ))}
-
-          {/* Segment Badges */}
-          {parsedSegments.map((seg, idx) => (
-            <div
-              key={`badge-seg-${idx}`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-semibold border shadow-2xs"
-              style={{
-                backgroundColor: `${seg.color}0D`,
-                borderColor: `${seg.color}33`,
-                color: seg.color,
-              }}
-            >
-              <span className="w-3 h-0.5 rounded" style={{ backgroundColor: seg.color }} />
-              <span>{seg.label || `Segment ${idx + 1}`}</span>
-              <span className="text-[10px] opacity-75 font-normal">
-                ({seg.start[0]}, {seg.start[1]}) → ({seg.end[0]}, {seg.end[1]})
-              </span>
-            </div>
-          ))}
-
-          {/* Key Points Badge Count */}
-          {parsedPoints.length > 0 && (
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
-              <span>{parsedPoints.length} Critical Points</span>
-            </div>
-          )}
-
-          {/* Pie Chart Summary Pill */}
-          {isPieOnlyChart && (
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
-              <BarChart2 className="w-3 h-3" />
-              <span>Total: {pieTotal} ({parsedPies.length} categories)</span>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* 3. High-Precision Interactive Vector Graph / Pie Chart Viewport (Pure White Chalkboard Theme) */}
+      {/* 2. High-Precision Interactive Vector Graph / Pie Chart Viewport (Pure White Chalkboard Theme) */}
       <div className="flex-1 w-full bg-[#FFFFFF] relative flex justify-center items-center overflow-hidden mafs-white-viewport">
         {isPieOnlyChart ? (
           <div className="w-full h-full flex flex-col sm:flex-row items-center justify-center gap-6 p-5 overflow-y-auto bg-white">
@@ -1171,16 +1144,22 @@ export function MafsGraphCanvas({
         
         <Mafs
           viewBox={{ x: viewDomain, y: viewRange }}
-          preserveAspectRatio={false}
+          preserveAspectRatio={parsedCircles.length > 0 || parsedPolygons.length > 0 ? 'contain' : false}
           height={resolvedHeight}
           pan={true}
           zoom={{ min: 0.1, max: 10 }}
         >
-          {/* High-Resolution Cartesian Grid with Visible Tick Labels */}
+          {/* High-Resolution Cartesian Grid with Span-Scaled Tick Labels */}
           <Coordinates.Cartesian
             subdivisions={2}
-            xAxis={{ lines: 1, labels: (x) => (x !== 0 ? `${x}` : '') }}
-            yAxis={{ lines: 1, labels: (y) => (y !== 0 ? `${y}` : '') }}
+            xAxis={{
+              lines: computeNiceTickStep(viewDomain[1] - viewDomain[0]),
+              labels: (x) => (x !== 0 ? `${x}` : ''),
+            }}
+            yAxis={{
+              lines: computeNiceTickStep(viewRange[1] - viewRange[0]),
+              labels: (y) => (y !== 0 ? `${y}` : ''),
+            }}
           />
 
           {/* Shaded Area Under / Between Curves (Smooth Sweep Fill) */}
@@ -1235,12 +1214,21 @@ export function MafsGraphCanvas({
                     weight={0}
                   />
                 )}
-                <Plot.OfX
-                  y={curve.fn}
-                  color={curve.color}
-                  weight={3}
-                  domain={activeDomain}
-                />
+                {curve.ofYFn ? (
+                  <Plot.OfY
+                    x={curve.ofYFn}
+                    color={curve.color}
+                    weight={3}
+                    domain={viewRange}
+                  />
+                ) : (
+                  <Plot.OfX
+                    y={curve.fn}
+                    color={curve.color}
+                    weight={3}
+                    domain={activeDomain}
+                  />
+                )}
               </React.Fragment>
             )
           })}
@@ -1821,84 +1809,6 @@ export function MafsGraphCanvas({
         </Mafs>
         </>
         )}
-      </div>
-
-      {/* 4. Coordinate Status Footer Bar with Legend & Viewport Details */}
-      <div className="px-3.5 py-2 bg-[#F8FAFC] border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569] font-mono shrink-0">
-        <div className="flex items-center flex-wrap gap-3">
-          {compiledCurves.map((curve, idx) => (
-            <span key={idx} className="flex items-center gap-1.5 font-bold text-[#0F172A]">
-              <span className="w-2.5 h-2.5 rounded-full ring-2 ring-slate-200" style={{ backgroundColor: curve.fillColor || curve.color }} />
-              <span>{curve.label}</span>
-            </span>
-          ))}
-          {parsedLineSeries.map((series, idx) => (
-            <span key={`footer-series-${idx}`} className="flex items-center gap-1.5 text-[#334155]">
-              <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: series.fillColor || series.color || CURVE_COLORS[idx % CURVE_COLORS.length] }} />
-              <span>{series.label || `Series ${idx + 1}`}</span>
-            </span>
-          ))}
-          {compiledShadedRegions.map((reg, idx) => (
-            <span key={`footer-shade-${idx}`} className="flex items-center gap-1.5 text-[#334155]">
-              <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: reg.fillColor }} />
-              <span>{reg.label || `Shaded Region ${idx + 1}`}</span>
-            </span>
-          ))}
-          {parsedSegments.map((seg, idx) => (
-            <span key={`footer-seg-${idx}`} className="flex items-center gap-1.5 text-[#334155]">
-              <span className="w-2.5 h-1 rounded" style={{ backgroundColor: seg.color }} />
-              <span>{seg.label || `Seg ${idx + 1}`}</span>
-            </span>
-          ))}
-          {parsedBars.map((bar, idx) => (
-            <span key={`footer-bar-${idx}`} className="flex items-center gap-1.5 text-[#334155]">
-              <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: bar.fillColor || bar.color || CURVE_COLORS[idx % CURVE_COLORS.length] }} />
-              <span>{bar.label ? `${bar.label}: ${bar.height}` : `Bar ${idx + 1}: ${bar.height}`}</span>
-            </span>
-          ))}
-          {parsedVectors.map((vec, idx) => (
-            <span key={`footer-vec-${idx}`} className="flex items-center gap-1.5 text-[#334155]">
-              <span className="w-3 h-0.5" style={{ backgroundColor: vec.color || CURVE_COLORS[idx % CURVE_COLORS.length] }} />
-              <span>{vec.label || `Vector ${idx + 1}`}</span>
-            </span>
-          ))}
-          {parsedPolygons.map((poly, idx) => (
-            <span key={`footer-poly-${idx}`} className="flex items-center gap-1.5 text-[#334155]">
-              <span className="w-2.5 h-2.5 rounded-xs" style={{ backgroundColor: poly.fillColor || poly.color || '#7C3AED' }} />
-              <span>{poly.label || `Polygon (${poly.points.length}v)`}</span>
-            </span>
-          ))}
-          {parsedCircles.map((c, idx) => (
-            <span key={`footer-circle-${idx}`} className="flex items-center gap-1.5 text-[#334155]">
-              <span className="w-2.5 h-2.5 rounded-full border" style={{ backgroundColor: `${c.fillColor || c.color || '#2563EB'}33`, borderColor: c.color || '#2563EB' }} />
-              <span>{c.label || `Circle (r=${c.radius})`}</span>
-            </span>
-          ))}
-          {isPieOnlyChart && parsedPies.map((slice, idx) => (
-            <span key={`footer-pie-${idx}`} className="flex items-center gap-1.5 text-[#334155]">
-              <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: slice.color || CURVE_COLORS[idx % CURVE_COLORS.length] }} />
-              <span>{slice.label}: {slice.value}</span>
-            </span>
-          ))}
-          {parsedTexts.length > 0 && (
-            <span className="text-[#64748B] text-[10px] hidden sm:inline">
-              ({parsedTexts.length} annotations)
-            </span>
-          )}
-          {showDerivative && !isPieOnlyChart && (
-            <span className="text-[#16A34A] text-[10px] font-semibold hidden sm:inline">(dashed: dy/dx)</span>
-          )}
-          {autoIntersections.length > 0 && parsedPoints.length === 0 && !isPieOnlyChart && (
-            <span className="text-[#DC2626] text-[10px] font-semibold hidden sm:inline">
-              (Auto Intersections: {autoIntersections.length})
-            </span>
-          )}
-        </div>
-        <div className="text-[10px] text-[#64748B]">
-          {isPieOnlyChart
-            ? `Slices: ${parsedPies.length} | Total: ${pieTotal}`
-            : `x: [${viewDomain[0].toFixed(1)}, ${viewDomain[1].toFixed(1)}] | y: [${viewRange[0].toFixed(1)}, ${viewRange[1].toFixed(1)}]`}
-        </div>
       </div>
     </div>
   )

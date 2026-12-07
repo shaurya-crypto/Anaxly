@@ -1,0 +1,469 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 5,
+      "chapter_title": "Arithmetic Progressions",
+      "session_count": 3,
+      "ncert_pdf_filename": "jemh105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Common Difference Sign & AP Verification",
+          "nth Term Formula aₙ = a + (n − 1)d",
+          "nth Term from the End",
+          "Sum of First n Terms Sₙ",
+          "Recovering aₙ from Sₙ (aₙ = Sₙ − Sₙ₋₁)",
+          "Two-Value n Sums & Stacking Word Problems"
+        ],
+        "summary_60s": [
+          "General form of an AP: a, a + d, a + 2d, ..., where a is the first term and d = aₖ₊₁ − aₖ is the common difference (can be positive, negative, or zero).",
+          "nth term (general term): aₙ = a + (n − 1)d. A candidate value belongs to the AP iff solving for n yields a positive integer (n ∈ ℕ).",
+          "kth term from the end of a finite AP with last term l and common difference d: reverse the AP (first term = l, new difference = −d), giving l − (k − 1)d.",
+          "Sum of first n terms: Sₙ = (n/2)[2a + (n − 1)d], or Sₙ = (n/2)(a + l) when first term a and last term l are known.",
+          "Sum of first n positive integers: 1 + 2 + ... + n = n(n + 1) ÷ 2.",
+          "Critical board identity: aₙ = Sₙ − Sₙ₋₁ (for n ≥ 2), with a₁ = S₁ and d = S₂ − 2S₁. Also, if a, b, c are in AP then 2b = a + c."
+        ],
+        "flashcards": [
+          {
+            "front": "How do you compute common difference d for a decreasing AP like 6, 3, 0, −3, ...?",
+            "back": "ALWAYS subtract preceding term from succeeding term: d = a₂ − a₁ = 3 − 6 = −3 (NEVER 6 − 3!).",
+            "tag": "Sign Trap"
+          },
+          {
+            "front": "How do you check whether −150 is a term of the AP 11, 8, 5, 2, ...?",
+            "back": "Set aₙ = −150 in a + (n − 1)d and solve for n. Here n = 164/3, which is NOT a positive integer → −150 is NOT a term of this AP.",
+            "tag": "Integer-n Rule"
+          },
+          {
+            "front": "What is the fastest way to find the 11th term from the LAST term of 10, 7, 4, ..., −62?",
+            "back": "Reverse the AP: new first term a' = −62 and new common difference d' = −(−3) = +3. Then a'₁₁ = −62 + 10(3) = −32 (no need to find total terms n!).",
+            "tag": "Time-Saver"
+          },
+          {
+            "front": "Why can Sₙ = 78 for AP 24, 21, 18, ... give TWO valid answers n = 4 and n = 13?",
+            "back": "Because a > 0 and d < 0: the terms eventually become negative, so terms a₅ through a₁₃ sum to 0 and cancel out! Both n = 4 and n = 13 are valid.",
+            "tag": "Double-Answer Insight"
+          },
+          {
+            "front": "Given Sₙ = 4n − n², how do you find a₁, d, and aₙ without guessing?",
+            "back": "a₁ = S₁ = 4(1) − 1 = 3; S₂ = 4(2) − 4 = 4 → a₂ = S₂ − S₁ = 1; d = 1 − 3 = −2; and aₙ = Sₙ − Sₙ₋₁ = (4n − n²) − [4(n − 1) − (n − 1)²] = 5 − 2n.",
+            "tag": "High-Yield Formula"
+          },
+          {
+            "front": "Does √2, √8, √18, √32, ... form an AP?",
+            "back": "YES! Simplify each radical first: √2, 2√2, 3√2, 4√2, ... → constant common difference d = √2. (Whereas √3, √6, √9, √12 is NOT an AP!)",
+            "tag": "Radical Trap"
+          },
+          {
+            "front": "In the 200-log stacking problem (20, 19, 18, ...), solving Sₙ = 200 gives n = 16 or n = 25. Why is n = 25 rejected?",
+            "back": "Check the top row count aₙ = 20 + (n − 1)(−1): for n = 25, a₂₅ = 20 − 24 = −4 logs (impossible!). For n = 16, a₁₆ = 5 logs (valid).",
+            "tag": "Physical Check"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the 30th term of the AP: 10, 7, 4, ...",
+            "answer": "a = 10, d = −3 → a₃₀ = 10 + 29(−3) = 10 − 87 = −77.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identify a = 10, d = −3",
+              "Compute 10 + 29(−3) = −77"
+            ]
+          },
+          {
+            "question": "How many two-digit numbers are divisible by 3?",
+            "answer": "AP: 12, 15, ..., 99 (a = 12, d = 3, aₙ = 99) → 99 = 12 + (n − 1)(3) → 87 = 3(n − 1) → n − 1 = 29 → n = 30.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Form AP 12, 15, ..., 99",
+              "Solve 12 + 3(n − 1) = 99 → n = 30"
+            ]
+          },
+          {
+            "question": "The 17th term of an AP exceeds its 10th term by 7. Find the common difference d.",
+            "answer": "a₁₇ − a₁₀ = 7 → (a + 16d) − (a + 9d) = 7 → 7d = 7 → d = 1.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Write (a + 16d) − (a + 9d) = 7",
+              "Solve 7d = 7 → d = 1"
+            ]
+          },
+          {
+            "question": "Find the sum of the first 15 multiples of 8.",
+            "answer": "AP: 8, 16, ..., 120 (a = 8, l = 120, n = 15) → S₁₅ = (15/2)(8 + 120) = 15 × 64 = 960.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identify a = 8, d = 8, n = 15 (or l = 120)",
+              "Compute (15/2)(128) = 960"
+            ]
+          },
+          {
+            "question": "Find the 20th term from the last term of the AP: 3, 8, 13, ..., 253.",
+            "answer": "Reverse AP: a' = 253, d' = −5 → a'₂₀ = 253 + 19(−5) = 253 − 95 = 158.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Reverse AP with a' = 253, d' = −5",
+              "Compute 253 − 95 = 158"
+            ]
+          },
+          {
+            "question": "If the nth term of an AP is aₙ = 3 + 2n, find the sum of its first 24 terms.",
+            "answer": "a₁ = 5, a₂₄ = 3 + 48 = 51 → S₂₄ = (24/2)(5 + 51) = 12 × 56 = 672.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Find a₁ = 5 and a₂₄ = 51 (or d = 2)",
+              "Compute S₂₄ = 12 × 56 = 672"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-25",
+          "title": "Session 1: Recognising APs, Common Difference & General Form",
+          "description": "Distinguish arithmetic progressions from geometric/quadratic/compound-interest sequences by checking constant consecutive differences d = aₖ₊₁ − aₖ, and construct APs from (a, d).",
+          "subtopics": [
+            "Definition of AP, finite vs infinite AP",
+            "General form a, a + d, a + 2d, a + 3d, ...",
+            "Testing lists (including radicals, decimals, squares, compound interest)",
+            "Finding a and d with strict sign convention"
+          ],
+          "key_concepts": [
+            "Constant Common Difference Test (aₖ₊₁ − aₖ = d)",
+            "Positive, Negative & Zero Common Differences",
+            "Linear Growth (AP) vs Exponential Growth (Non-AP)"
+          ],
+          "success_criteria": "Can test any numerical or contextual sequence for AP structure (checking ALL given consecutive pairs) and simplify radical terms before testing.",
+          "common_misconceptions": [
+            "Checking only a₂ − a₁ = a₃ − a₂ and stopping before checking a₄ − a₃ (e.g., 1, 1, 1, 2 fails at step 3!).",
+            "Assuming compound interest forms an AP (simple interest forms an AP; compound interest grows multiplicatively).",
+            "Computing d = a₁ − a₂ instead of a₂ − a₁."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Arithmetic Progression (AP)",
+              "definition": "A list of numbers in which each term (except the first) is obtained by adding a fixed number d, called the common difference, to the preceding term.",
+              "si_units": ""
+            },
+            {
+              "concept": "Common Difference (d)",
+              "definition": "The constant difference d = aₖ₊₁ − aₖ between any two consecutive terms of an AP; it can be positive, negative, or zero.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 1 & Example 2 (i)–(iv)",
+              "problem": "Check which of the following form an AP; if so, find d and the next two terms: (i) 4, 10, 16, 22, ...; (ii) 1, −1, −3, −5, ...; (iii) −2, 2, −2, 2, ...; (iv) 1, 1, 1, 2, 2, 2, ...",
+              "given": "Four number lists.",
+              "formula": "Check whether d = aₖ₊₁ − aₖ is constant for all consecutive pairs.",
+              "substitution": "Compute a₂ − a₁, a₃ − a₂, a₄ − a₃ for each list.",
+              "calculation": "Step 1 (i): 10 − 4 = 6, 16 − 10 = 6, 22 − 16 = 6 → AP with d = 6; next two terms: 22 + 6 = 28, 28 + 6 = 34.\nStep 2 (ii): −1 − 1 = −2, −3 − (−1) = −2, −5 − (−3) = −2 → AP with d = −2; next two terms: −5 − 2 = −7, −7 − 2 = −9.\nStep 3 (iii): 2 − (−2) = 4, −2 − 2 = −4 → 4 ≠ −4 → Not an AP.\nStep 4 (iv): 1 − 1 = 0, 1 − 1 = 0, 2 − 1 = 1 → 0 ≠ 1 → Not an AP.",
+              "finalAnswer": "(i) AP (d = 6; 28, 34); (ii) AP (d = −2; −7, −9); (iii) Not AP; (iv) Not AP.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Constant Common Difference Test (aₖ₊₁ − aₖ = d)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 8,
+                  "type": "numerical",
+                  "question": "Check which form an AP; if so, find d and 3 more terms: (i) √2, √8, √18, √32, ...; (ii) √3, √6, √9, √12, ...; (iii) 1², 5², 7², 73, ...; (iv) 3, 3 + √2, 3 + 2√2, 3 + 3√2, ..."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Linear Growth (AP) vs Exponential Growth (Non-AP)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 7,
+                  "type": "conceptual",
+                  "question": "State whether each situation forms an AP and why: (i) Taxi fare ₹15 for first km and ₹8 for each extra km; (ii) Amount of air left when a vacuum pump removes 1/4 of remaining air each stroke; (iii) ₹10000 deposited at 8% compound interest per annum."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Linear Growth (AP) vs Exponential Growth (Non-AP)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "arithmetic progression linear graph vs compound interest",
+              "search_video_query": "arithmetic progressions introduction class 10",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot discrete points of an AP (n, 15 + 8(n − 1)) for n = 1..6 lying strictly on a straight line (slope d = 8) alongside non-AP (n, 100(3/4)ⁿ⁻¹) curving nonlinearly."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-26",
+          "title": "Session 2: The nth Term Formula & Reverse-Order Problems",
+          "description": "Derive and apply aₙ = a + (n − 1)d to find specific terms, count multiples in a range, solve two-equation AP determination problems, verify term membership via positive-integer n, and find terms from the end.",
+          "subtopics": [
+            "Derivation of aₙ = a + (n − 1)d",
+            "Finding n when aₙ is given (including membership test n ∈ ℕ)",
+            "Determining an AP from two given terms via linear equations",
+            "Counting k-digit numbers divisible by m",
+            "Finding the kth term from the end of a finite AP"
+          ],
+          "key_concepts": [
+            "General Term Formula aₙ = a + (n − 1)d",
+            "Simultaneous Equations from Two AP Terms",
+            "Divisibility Counting & Term-from-End Reversal Shortcut"
+          ],
+          "success_criteria": "Can solve any 1-unknown or 2-unknown problem involving a, d, n, aₙ, count multiples between bounds accurately, and use AP reversal to compute terms from the end in 2 lines.",
+          "common_misconceptions": [
+            "Writing aₙ = a + nd instead of a + (n − 1)d.",
+            "Computing the 11th term from the last of a 25-term AP as 25 − 11 = 14th term instead of (25 − 11 + 1) = 15th term.",
+            "Including boundary values like 10 or 250 when a problem asks for multiples strictly 'between 10 and 250'."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "General (nth) Term of an AP",
+              "definition": "For an AP with first term a and common difference d, the nth term is aₙ = a + (n − 1)d, where n is a positive integer.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 4",
+              "problem": "Which term of the AP: 21, 18, 15, ... is −81? Also, is any term 0?",
+              "given": "a = 21, d = 18 − 21 = −3.",
+              "formula": "aₙ = a + (n − 1)d",
+              "substitution": "Part 1: −81 = 21 + (n − 1)(−3); Part 2: 0 = 21 + (n − 1)(−3).",
+              "calculation": "Step 1: −81 − 21 = −3(n − 1) → −102 = −3(n − 1) → n − 1 = 34 → n = 35.\nStep 2: For aₙ = 0: −21 = −3(n − 1) → n − 1 = 7 → n = 8 (positive integer, so 8th term is 0).",
+              "finalAnswer": "35th term is −81; 8th term is 0.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Example 6 & Example 7",
+              "problem": "(a) Check whether 301 is a term of 5, 11, 17, 23, ... (b) How many two-digit numbers are divisible by 3?",
+              "given": "(a) a = 5, d = 6, test aₙ = 301; (b) Two-digit multiples of 3: 12, 15, ..., 99.",
+              "formula": "aₙ = a + (n − 1)d; n must be a positive integer.",
+              "substitution": "(a) 301 = 5 + (n − 1)(6); (b) 99 = 12 + (n − 1)(3).",
+              "calculation": "Step 1 (a): 301 − 5 = 6(n − 1) → 296 = 6(n − 1) → n − 1 = 296/6 = 148/3 → n = 151/3 ∉ ℕ → 301 is NOT a term.\nStep 2 (b): 99 − 12 = 3(n − 1) → 87 = 3(n − 1) → n − 1 = 29 → n = 30.",
+              "finalAnswer": "(a) 301 is not a term; (b) 30 two-digit numbers.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Example 8",
+              "problem": "Find the 11th term from the last term of the AP: 10, 7, 4, ..., −62.",
+              "given": "a = 10, d = 7 − 10 = −3, l = −62.",
+              "formula": "Reverse AP: a' = l = −62, d' = −d = +3; required term = a'₁₁ = a' + (11 − 1)d'.",
+              "substitution": "a'₁₁ = −62 + 10(3).",
+              "calculation": "Step 1: Reversing the AP gives −62, −59, −56, ..., 10 with first term −62 and common difference +3.\nStep 2: 11th term from start of reversed AP = −62 + (11 − 1) × 3 = −62 + 30 = −32.\nStep 3: Verification via total terms: −62 = 10 + (n − 1)(−3) → n = 25; 11th from end is (25 − 11 + 1) = 15th term = 10 + 14(−3) = −32.",
+              "finalAnswer": "−32",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Simultaneous Equations from Two AP Terms",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 14,
+                  "type": "numerical",
+                  "question": "Find the 31st term of an AP whose 11th term is 38 and 16th term is 73."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 15,
+                  "type": "numerical",
+                  "question": "The sum of the 4th and 8th terms of an AP is 24 and the sum of the 6th and 10th terms is 44. Find the first three terms."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Divisibility Counting & Term-from-End Reversal Shortcut",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 14,
+                  "type": "numerical",
+                  "question": "How many three-digit numbers are divisible by 7? Also find how many multiples of 4 lie between 10 and 250."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 14,
+                  "type": "competency",
+                  "question": "For what value of n are the nth terms of the two APs 63, 65, 67, ... and 3, 10, 17, ... equal?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "General Term Formula aₙ = a + (n − 1)d",
+              "preferred_tool": "draw_table",
+              "search_image_query": "nth term of AP pattern table derivation",
+              "search_video_query": "nth term of arithmetic progression class 10",
+              "diagram_type": "table",
+              "what_to_make": "Pattern buildup table showing Term Index (1, 2, 3, ..., n), Value (a, a+d, a+2d, ..., a+(n−1)d), and Number of d-jumps (0, 1, 2, ..., n−1) highlighting why multiplier is (n−1) not n."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-27",
+          "title": "Session 3: Sum of First n Terms (Sₙ), Recovery Identity & Word Problems",
+          "description": "Derive Gauss's sum formula Sₙ = (n/2)[2a + (n − 1)d] and (n/2)(a + l), extract aₙ = Sₙ − Sₙ₋₁, interpret quadratic two-value solutions for n, and solve board-level stacking, spiral, and potato-race word problems.",
+          "subtopics": [
+            "Gauss's pairing derivation of Sₙ",
+            "Choosing between (n/2)[2a + (n − 1)d] and (n/2)(a + l)",
+            "Finding n from Sₙ (solving quadratic equations and interpreting two positive roots)",
+            "Identity aₙ = Sₙ − Sₙ₋₁",
+            "Applied word problems: penalty, cash prizes, spiral semicircles, log stack, potato race"
+          ],
+          "key_concepts": [
+            "Sum Formulae Sₙ = (n/2)[2a + (n − 1)d] and (n/2)(a + l)",
+            "Extracting General Term from Sum Formula (aₙ = Sₙ − Sₙ₋₁)",
+            "Quadratic Solutions for n & Applied AP Modelling"
+          ],
+          "success_criteria": "Can compute sums cleanly, solve reverse Sₙ problems yielding quadratics in n, derive aₙ from any quadratic expression Sₙ, and model geometry/distance AP word problems.",
+          "common_misconceptions": [
+            "Forgetting to multiply by 2 in round-trip problems like the potato race (run out AND back to bucket).",
+            "Assuming Sₙ = 4n − n² means aₙ = 4n − n² (confusing sum with individual term!).",
+            "Automatically rejecting the larger root of n without checking whether both sums genuinely equal the target (as in Example 13 vs Ex 5.3 Q19)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Sum of First n Terms of an AP",
+              "definition": "Sₙ = (n/2)[2a + (n − 1)d] = (n/2)(a + l), where a is the first term, d is the common difference, and l = aₙ is the nth (last) term.",
+              "si_units": ""
+            },
+            {
+              "concept": "Term-Sum Difference Identity",
+              "definition": "For any AP, the nth term equals aₙ = Sₙ − Sₙ₋₁ for n ≥ 2, and a₁ = S₁.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Example 12",
+              "problem": "If the sum of the first 14 terms of an AP is 1050 and its first term is 10, find the 20th term.",
+              "given": "S₁₄ = 1050, n = 14, a = 10.",
+              "formula": "Sₙ = (n/2)[2a + (n − 1)d]; aₙ = a + (n − 1)d.",
+              "substitution": "1050 = (14/2)[2(10) + 13d].",
+              "calculation": "Step 1: 1050 = 7(20 + 13d) → divide both sides by 7: 150 = 20 + 13d.\nStep 2: 13d = 130 → d = 10.\nStep 3: a₂₀ = 10 + (20 − 1) × 10 = 10 + 190 = 200.",
+              "finalAnswer": "a₂₀ = 200",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Example 13",
+              "problem": "How many terms of the AP: 24, 21, 18, ... must be taken so that their sum is 78?",
+              "given": "a = 24, d = 21 − 24 = −3, Sₙ = 78.",
+              "formula": "Sₙ = (n/2)[2a + (n − 1)d].",
+              "substitution": "78 = (n/2)[2(24) + (n − 1)(−3)].",
+              "calculation": "Step 1: Multiply by 2: 156 = n(48 − 3n + 3) = n(51 − 3n) = 51n − 3n².\nStep 2: Standard form: 3n² − 51n + 156 = 0 → divide by 3: n² − 17n + 52 = 0.\nStep 3: Factorise: (n − 4)(n − 13) = 0 → n = 4 or n = 13.\nStep 4: Both are positive integers and valid: sum of terms 5 to 13 is 12 + 9 + 6 + 3 + 0 + (−3) + (−6) + (−9) + (−12) = 0.",
+              "finalAnswer": "n = 4 or n = 13 (both admissible).",
+              "unit": "terms"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 19,
+              "exact_heading": "Example 16",
+              "problem": "A TV manufacturer produced 600 sets in the 3rd year and 700 sets in the 7th year. Assuming uniform annual increase, find: (i) 1st year production, (ii) 10th year production, (iii) total production in first 7 years.",
+              "given": "a₃ = 600, a₇ = 700.",
+              "formula": "aₙ = a + (n − 1)d; Sₙ = (n/2)[2a + (n − 1)d].",
+              "substitution": "a + 2d = 600; a + 6d = 700.",
+              "calculation": "Step 1: Subtract equations: 4d = 100 → d = 25.\nStep 2: a = 600 − 2(25) = 550 (1st year production).\nStep 3: a₁₀ = 550 + 9(25) = 550 + 225 = 775 (10th year).\nStep 4: S₇ = (7/2)(a₁ + a₇) = (7/2)(550 + 700) = (7/2)(1250) = 7 × 625 = 4375.",
+              "finalAnswer": "(i) 550, (ii) 775, (iii) 4375 TV sets",
+              "unit": "sets"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Extracting General Term from Sum Formula (aₙ = Sₙ − Sₙ₋₁)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "competency",
+                  "question": "If the sum of the first n terms of an AP is 4n − n², find the first term S₁, sum of first two terms, second term, 3rd term, 10th term, and the nth term."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "numerical",
+                  "question": "If the sum of first 7 terms of an AP is 49 and that of 17 terms is 289, find the sum of first n terms."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Quadratic Solutions for n & Applied AP Modelling",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 22,
+                  "type": "competency",
+                  "question": "200 logs are stacked with 20 logs in the bottom row, 19 in the next, 18 in the next, and so on. In how many rows are the 200 logs placed and how many logs are in the top row?"
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "competency",
+                  "question": "A spiral is made of 13 successive semicircles of radii 0.5 cm, 1.0 cm, 1.5 cm, ... Find the total length of the spiral (π = 22/7)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Sum Formulae Sₙ = (n/2)[2a + (n − 1)d] and (n/2)(a + l)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "AP sum formula selection decision flowchart",
+              "search_video_query": "sum of n terms of AP class 10",
+              "diagram_type": "flowchart",
+              "what_to_make": "Decision flowchart: Given last term l and n? YES → Use Sₙ = (n/2)(a + l); NO, given a, d, n? → Use Sₙ = (n/2)[2a + (n − 1)d]; Given Sₙ as a function of n? → Use a₁ = S₁, aₙ = Sₙ − Sₙ₋₁."
+            },
+            {
+              "concept_title": "Quadratic Solutions for n & Applied AP Modelling",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "semicircle spiral AP length diagram",
+              "search_video_query": "exercise 5.3 question 18 spiral AP",
+              "diagram_type": "shape",
+              "what_to_make": "Draw the spiral Fig. 5.4 with alternating centres A and B, semicircles l₁ = π(0.5), l₂ = π(1.0), l₃ = π(1.5), l₄ = π(2.0), showing AP with a = 0.5π and d = 0.5π."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

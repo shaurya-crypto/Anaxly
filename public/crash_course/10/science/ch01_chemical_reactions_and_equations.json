@@ -1,0 +1,415 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Science",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Chemical Reactions and Equations",
+      "session_count": 2,
+      "ncert_pdf_filename": "jesc101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Balancing Chemical Equations & State Symbols",
+          "Combination & Exothermic Reactions (Quicklime, Respiration)",
+          "Thermal, Electrolytic & Photolytic Decomposition",
+          "Displacement & Double Displacement (Precipitation)",
+          "Redox Identification (Oxidised, Reduced, Agents)",
+          "Corrosion & Rancidity"
+        ],
+        "summary_60s": [
+          "Evidence of a chemical reaction: change in state, change in colour, evolution of a gas, or change in temperature (Activities 1.1–1.3).",
+          "Law of Conservation of Mass mandates balanced chemical equations (never alter chemical subscripts—adjust only stoichiometric coefficients) with state symbols (s), (l), (g), (aq).",
+          "Combination (A + B → AB, e.g., CaO + H₂O → Ca(OH)₂ + Heat) is generally exothermic; Decomposition (AB → A + B) absorbs energy via heat (thermal), electricity (electrolytic), or sunlight (photolytic) and is endothermic.",
+          "Three board-favourite decomposition colours/gases: FeSO₄·7H₂O (pale green → reddish-brown Fe₂O₃ + burning-sulphur SO₂/SO₃); Pb(NO₃)₂ (white → yellow PbO + brown NO₂ fumes + O₂); AgCl/AgBr (white/pale yellow → grey Ag in sunlight).",
+          "Displacement (Fe + CuSO₄ → FeSO₄ + Cu: blue fades to pale green, brown Cu coats nail); Double displacement / Precipitation (Na₂SO₄ + BaCl₂ → BaSO₄(s) white ppt + 2NaCl; Pb(NO₃)₂ + 2KI → PbI₂(s) yellow ppt + 2KNO₃).",
+          "Redox rule: Oxidation = gain of O or loss of H; Reduction = loss of O or gain of H. Substance oxidised acts as Reducing Agent; substance reduced acts as Oxidising Agent (always pick from REACTANTS!)."
+        ],
+        "flashcards": [
+          {
+            "front": "Why must magnesium ribbon be rubbed with sandpaper before burning in air (Activity 1.1)?",
+            "back": "To remove the protective layer of basic magnesium oxide (or carbonate) formed on its surface by reaction with atmospheric oxygen/moisture, allowing smooth burning with a dazzling white flame.",
+            "tag": "Activity 1.1 Board Q"
+          },
+          {
+            "front": "Why is respiration classified as an exothermic reaction?",
+            "back": "During digestion carbohydrates break down into glucose, which combines with oxygen in body cells to release energy: C₆H₁₂O₆(aq) + 6O₂(aq) → 6CO₂(aq) + 6H₂O(l) + Energy.",
+            "tag": "Exothermic Reasoning"
+          },
+          {
+            "front": "In electrolysis of water (Activity 1.7), which gas is double in volume and at which electrode?",
+            "back": "Hydrogen (H₂) collected at the CATHODE (−) is DOUBLE the volume of Oxygen (O₂) collected at the ANODE (+), because 2H₂O(l) → 2H₂(g) + O₂(g) releases H₂ and O₂ in a 2 : 1 molar/volume ratio.",
+            "tag": "Activity 1.7 Trap"
+          },
+          {
+            "front": "Why do freshly whitewashed walls turn shiny only after 2–3 days?",
+            "back": "Slaked lime Ca(OH)₂(aq) reacts slowly with atmospheric CO₂(g) to form a thin hard shiny layer of calcium carbonate (marble formula): Ca(OH)₂(aq) + CO₂(g) → CaCO₃(s) + H₂O(l).",
+            "tag": "Real-Life Chemistry"
+          },
+          {
+            "front": "What are the observations and balanced equation when lead(II) nitrate is heated (Activity 1.6)?",
+            "back": "Crackling sound, brown fumes of NO₂(g), and yellow residue of PbO(s): 2Pb(NO₃)₂(s) → 2PbO(s) + 4NO₂(g) + O₂(g).",
+            "tag": "Colour & Gas Cue"
+          },
+          {
+            "front": "In 2PbO(s) + C(s) → 2Pb(s) + CO₂(g), why is 'Lead is getting reduced' INCORRECT (Exercise Q1)?",
+            "back": "Only REACTANTS undergo oxidation or reduction! Lead(II) oxide (PbO) is reduced to Pb (NOT lead itself), and carbon (C) is oxidised to CO₂ (NOT CO₂ itself).",
+            "tag": "Classic CBSE MCQ Trap"
+          },
+          {
+            "front": "In MnO₂ + 4HCl → MnCl₂ + 2H₂O + Cl₂, identify the oxidising agent and reducing agent.",
+            "back": "HCl loses H to become Cl₂ → HCl is oxidised (Reducing Agent). MnO₂ loses O to become MnCl₂ → MnO₂ is reduced (Oxidising Agent).",
+            "tag": "Redox Identification"
+          },
+          {
+            "front": "Why are potato chip bags flushed with nitrogen gas?",
+            "back": "Nitrogen is an unreactive (inert) gas that displaces oxygen inside the packet, preventing the oxidation of oils/fats and thus preventing rancidity.",
+            "tag": "Everyday Chemistry"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Balance the chemical equation with state symbols: Fe + H₂O → Fe₃O₄ + H₂ (iron with steam).",
+            "answer": "3Fe(s) + 4H₂O(g) → Fe₃O₄(s) + 4H₂(g).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Correct coefficients 3, 4, 1, 4",
+              "State symbol H₂O(g) for steam"
+            ]
+          },
+          {
+            "question": "A solution of substance 'X' is used for whitewashing. Name 'X', write its formula, and write its reaction with water.",
+            "answer": "X is Calcium oxide (Quick lime), formula CaO. CaO(s) + H₂O(l) → Ca(OH)₂(aq) + Heat.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identify CaO (Calcium oxide / Quick lime)",
+              "Balanced exothermic equation forming Ca(OH)₂(aq)"
+            ]
+          },
+          {
+            "question": "What happens when potassium iodide solution is added to lead(II) nitrate solution? Write the balanced equation and type of reaction.",
+            "answer": "A yellow precipitate of lead(II) iodide forms: Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s)↓ + 2KNO₃(aq). Double displacement (precipitation) reaction.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "State yellow precipitate of PbI₂",
+              "Balanced equation + Double displacement / Precipitation"
+            ]
+          },
+          {
+            "question": "A shiny brown element 'X' on heating in air becomes black. Name 'X' and the black compound formed, and write the reaction when H₂ is passed over it.",
+            "answer": "X = Copper (Cu); Black compound = Copper(II) oxide (CuO). 2Cu(s) + O₂(g) → 2CuO(s); CuO(s) + H₂(g) → Cu(s) + H₂O(l).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identify Cu and CuO",
+              "Both balanced equations with Heat"
+            ]
+          },
+          {
+            "question": "Why are silver chloride and silver bromide stored in dark-coloured bottles? Write one equation.",
+            "answer": "They undergo photolytic decomposition in sunlight to grey silver and halogen gas: 2AgCl(s) → 2Ag(s) + Cl₂(g) (in sunlight).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Mention photolytic decomposition in sunlight",
+              "Balanced equation for AgCl or AgBr"
+            ]
+          },
+          {
+            "question": "Identify the oxidised substance, reduced substance, oxidising agent, and reducing agent in CuO(s) + H₂(g) → Cu(s) + H₂O(l).",
+            "answer": "Oxidised: H₂ (Reducing agent); Reduced: CuO (Oxidising agent).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "H₂ oxidised / reducing agent",
+              "CuO reduced / oxidising agent"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-15",
+          "title": "Session 1: Chemical Equations, Hit-and-Trial Balancing, Combination & Decomposition",
+          "description": "Recognise chemical changes from NCERT Activities 1.1–1.8, master systematic hit-and-trial balancing with physical state symbols, and contrast exothermic combination reactions against thermal, electrolytic, and photolytic decomposition.",
+          "subtopics": [
+            "Indicators of chemical reactions (Activities 1.1, 1.2, 1.3)",
+            "Skeletal vs balanced equations & Law of Conservation of Mass",
+            "7-step hit-and-trial balancing + state symbols (s), (l), (g), (aq) and arrow conditions",
+            "Combination & exothermic reactions (Activity 1.4 quicklime, whitewashing, respiration, methane)",
+            "Decomposition & endothermic reactions: thermal (Activities 1.5–1.6), electrolytic (Activity 1.7), photolytic (Activity 1.8)"
+          ],
+          "key_concepts": [
+            "Hit-and-Trial Balancing Without Altering Subscripts",
+            "Combination vs Decomposition & Exothermic vs Endothermic Energy Flow",
+            "Three Modes of Decomposition (Heat, Electricity, Sunlight) & Diagnostic Observations"
+          ],
+          "success_criteria": "Can balance any NCERT skeletal equation rapidly with accurate state symbols, and recall reactants, conditions, colour/gas observations, and balanced equations for Activities 1.1 through 1.8.",
+          "common_misconceptions": [
+            "Changing subscripts (e.g., turning H₂O into H₂O₄) instead of adding prefix coefficients during balancing.",
+            "Writing Ca(OH)₂ as substance 'X' used for whitewashing instead of CaO (quicklime) whose solution in water is used for whitewashing.",
+            "Assuming all decomposition reactions only require heat (forgetting electrolysis of water and photolysis of AgCl/AgBr).",
+            "Mixing up gases at electrodes in Activity 1.7 (H₂ is at Cathode with 2× volume; O₂ is at Anode)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Balanced Chemical Equation",
+              "definition": "A chemical equation in which the number of atoms of each element is equal on both the reactant (LHS) and product (RHS) sides, obeying the Law of Conservation of Mass.",
+              "si_units": ""
+            },
+            {
+              "concept": "Combination Reaction",
+              "definition": "A reaction in which two or more reactants combine to form a single product.",
+              "si_units": ""
+            },
+            {
+              "concept": "Decomposition Reaction",
+              "definition": "A reaction in which a single reactant breaks down to give two or more simpler products upon absorbing heat, light, or electrical energy.",
+              "si_units": ""
+            },
+            {
+              "concept": "Exothermic & Endothermic Reactions",
+              "definition": "Reactions releasing heat along with products are exothermic; reactions absorbing energy (heat, light, or electricity) are endothermic.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Section 1.1.2: Step-by-Step Balancing (Eq. 1.4–1.10)",
+              "problem": "Balance the skeletal equation Fe + H₂O → Fe₃O₄ + H₂ and write it with physical state symbols for iron reacting with steam.",
+              "given": "Skeletal equation: Fe + H₂O → Fe₃O₄ + H₂; water is in steam form (g).",
+              "formula": "Hit-and-trial conservation of atoms: start with the compound having the maximum number of atoms (Fe₃O₄), balance O → H → Fe.",
+              "substitution": "Initial counts: Fe (1 vs 3), H (2 vs 2), O (1 vs 4).",
+              "calculation": "Step 1: Protect formulae in boxes: [Fe] + [H₂O] → [Fe₃O₄] + [H₂].\nStep 2: Balance O (4 on RHS, 1 on LHS) by putting coefficient 4 before H₂O: Fe + 4H₂O → Fe₃O₄ + H₂.\nStep 3: Now H has 4 × 2 = 8 atoms on LHS and 2 on RHS → put coefficient 4 before H₂: Fe + 4H₂O → Fe₃O₄ + 4H₂.\nStep 4: Balance Fe (3 on RHS, 1 on LHS) → put coefficient 3 before Fe: 3Fe + 4H₂O → Fe₃O₄ + 4H₂.\nStep 5: Verify counts: Fe (3 = 3), H (8 = 8), O (4 = 4).\nStep 6: Add physical states (steam is gaseous water): 3Fe(s) + 4H₂O(g) → Fe₃O₄(s) + 4H₂(g).",
+              "finalAnswer": "3Fe(s) + 4H₂O(g) → Fe₃O₄(s) + 4H₂(g)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Activity 1.5 & Activity 1.6 (Thermal Decomposition)",
+              "problem": "Trace Apparatus → Observation → Inference and write balanced equations for heating (a) ferrous sulphate crystals and (b) lead(II) nitrate powder.",
+              "given": "(a) 2 g green FeSO₄·7H₂O crystals in dry boiling tube; (b) 2 g white Pb(NO₃)₂ powder in boiling tube heated over burner.",
+              "formula": "Thermal decomposition: single salt + Heat → metal oxide + acidic gases.",
+              "substitution": "(a) FeSO₄·7H₂O loses 7H₂O (green → dirty white anhydrous FeSO₄), then decomposes; (b) Pb(NO₃)₂ decomposes on strong heating.",
+              "calculation": "Part (a) Activity 1.5:\nStep 1 (Apparatus): Dry boiling tube, tongs, burner, 2 g green FeSO₄·7H₂O (mouth pointed away from face, wafting gas gently).\nStep 2 (Observation): Green crystals lose water, turn reddish-brown solid (Fe₂O₃), and emit pungent smell of burning sulphur.\nStep 3 (Inference & Balanced Eq): 2FeSO₄(s) → Fe₂O₃(s) + SO₂(g) + SO₃(g) (Heat). Atom check: Fe (2 = 2), S (2 = 2), O (8 = 3 + 2 + 3).\nPart (b) Activity 1.6:\nStep 1 (Apparatus): Boiling tube held with tongs over flame containing 2 g Pb(NO₃)₂.\nStep 2 (Observation): Reddish-brown fumes (NO₂) evolve; yellow solid residue (PbO) remains.\nStep 3 (Inference & Balanced Eq): 2Pb(NO₃)₂(s) → 2PbO(s) + 4NO₂(g) + O₂(g) (Heat). Atom check: Pb (2 = 2), N (4 = 4), O (12 = 2 + 8 + 2).",
+              "finalAnswer": "(a) 2FeSO₄(s) → Fe₂O₃(s) + SO₂(g) + SO₃(g); (b) 2Pb(NO₃)₂(s) → 2PbO(s) + 4NO₂(g) + O₂(g)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Activity 1.7 (Electrolysis of Water) & Activity 1.8 (Photolysis)",
+              "problem": "Explain the setup, observations, gas tests, and balanced equations for Activity 1.7 (electrolysis of water) and Activity 1.8 (sunlight on silver chloride).",
+              "given": "Activity 1.7: Plastic mug, 2 graphite electrodes, 6 V battery, water + few drops dil. H₂SO₄, 2 inverted water-filled test tubes. Activity 1.8: 2 g white AgCl in china dish placed in sunlight.",
+              "formula": "Electrolytic & photolytic decomposition: 2H₂O(l) → 2H₂(g) + O₂(g); 2AgCl(s) → 2Ag(s) + Cl₂(g).",
+              "substitution": "Dilute H₂SO₄ adds ions to make pure water conductive; sunlight supplies photonic energy to AgCl.",
+              "calculation": "Step 1 (Activity 1.7): Switching on 6 V current produces gas bubbles at both electrodes; cathode tube collects DOUBLE the gas volume of anode tube.\nStep 2 (Gas test): Bringing a burning candle near cathode gas produces a 'pop' sound (H₂); near anode gas the flame burns more brightly (O₂).\nStep 3 (Balanced Eq): 2H₂O(l) → 2H₂(g) + O₂(g) (Electricity).\nStep 4 (Activity 1.8): White AgCl turns grey in sunlight due to formation of metallic silver: 2AgCl(s) → 2Ag(s) + Cl₂(g) (Sunlight); similarly 2AgBr(s) → 2Ag(s) + Br₂(g) used in black-and-white photography.",
+              "finalAnswer": "2H₂O(l) → 2H₂(g) + O₂(g) (2:1 H₂:O₂); 2AgCl(s) → 2Ag(s) + Cl₂(g) (white → grey)",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Hit-and-Trial Balancing Without Altering Subscripts",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 15,
+                  "type": "numerical",
+                  "question": "Translate and balance: (a) Hydrogen gas combines with nitrogen to form ammonia; (b) Hydrogen sulphide burns in air to give water and sulphur dioxide; (c) Barium chloride reacts with aluminium sulphate to give aluminium chloride and barium sulphate precipitate."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Combination vs Decomposition & Exothermic vs Endothermic Energy Flow",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 15,
+                  "type": "conceptual",
+                  "question": "Why are decomposition reactions called the opposite of combination reactions? Write one balanced equation for each."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "competency",
+                  "question": "When 2 g barium hydroxide is mixed with 1 g ammonium chloride in a test tube, the bottom of the tube turns cold. Classify the reaction as exothermic or endothermic and justify."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Three Modes of Decomposition (Heat, Electricity, Sunlight) & Diagnostic Observations",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 16,
+                  "type": "conceptual",
+                  "question": "Write one balanced equation each for decomposition reactions where energy is supplied in the form of heat, light, and electricity."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Three Modes of Decomposition (Heat, Electricity, Sunlight) & Diagnostic Observations",
+              "preferred_tool": "draw_table",
+              "search_image_query": "types of decomposition reactions class 10 table",
+              "search_video_query": "thermal electrolytic photolytic decomposition class 10",
+              "diagram_type": "table",
+              "what_to_make": "4-row master comparison table: Mode (Thermal / Thermal / Electrolytic / Photolytic), Reactant, Balanced Equation, Colour & Gas Observation, Industrial/Daily Use (FeSO₄, Pb(NO₃)₂, CaCO₃, H₂O, AgCl/AgBr)."
+            },
+            {
+              "concept_title": "Combination vs Decomposition & Exothermic vs Endothermic Energy Flow",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "electrolysis of water apparatus NCERT figure 1.6",
+              "search_video_query": "electrolysis of water activity 1.7 class 10",
+              "diagram_type": "image",
+              "what_to_make": "Labeled diagram of Activity 1.7 plastic mug setup showing 6 V battery, switch, graphite anode (O₂, 1 volume) and cathode (H₂, 2 volumes) inside inverted test tubes over acidified water."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2026-12-16",
+          "title": "Session 2: Displacement, Precipitation, Redox Reactions, Corrosion & Rancidity",
+          "description": "Compare single displacement against ion-exchange double displacement/precipitation (Activities 1.9, 1.10, 1.2), master redox agent identification (Activity 1.11), and apply oxidation concepts to everyday corrosion and rancidity prevention.",
+          "subtopics": [
+            "Single displacement reactions: Fe + CuSO₄ (Activity 1.9), Zn + CuSO₄, Pb + CuCl₂, Cu + AgNO₃",
+            "Double displacement & precipitation: Na₂SO₄ + BaCl₂ (Activity 1.10) and Pb(NO₃)₂ + 2KI (Activity 1.2)",
+            "Oxidation, reduction, and redox reactions (Activity 1.11: Cu → CuO → Cu; ZnO + C; MnO₂ + 4HCl)",
+            "Corrosion (iron rust, black Ag₂S on silver, green basic copper carbonate on copper) & prevention",
+            "Rancidity of fats/oils & prevention (antioxidants, airtight containers, nitrogen flushing)"
+          ],
+          "key_concepts": [
+            "Single Displacement vs Double Displacement (Ion Exchange & Precipitation)",
+            "Redox Reactions & Identifying Oxidising vs Reducing Agents",
+            "Everyday Oxidation: Corrosion of Metals & Rancidity of Food"
+          ],
+          "success_criteria": "Can predict displacement/precipitation products with precipitate colours, accurately label all four redox roles (oxidised, reduced, OA, RA) from reactants only, and explain corrosion/rancidity prevention.",
+          "common_misconceptions": [
+            "Naming a PRODUCT instead of a REACTANT as the substance oxidised or reduced.",
+            "Confusing Oxidising Agent with the substance that gets oxidised (remember: the Oxidising Agent CAUSES oxidation in the other species and therefore gets REDUCED itself!).",
+            "Thinking rusting is the only form of corrosion (silver turning black and copper turning green are also corrosion)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Displacement Reaction",
+              "definition": "A reaction in which a more reactive element displaces a less reactive element from its compound in solution.",
+              "si_units": ""
+            },
+            {
+              "concept": "Double Displacement & Precipitation Reaction",
+              "definition": "A reaction involving mutual exchange of ions between two reactants; if an insoluble solid (precipitate) is formed, it is called a precipitation reaction.",
+              "si_units": ""
+            },
+            {
+              "concept": "Redox Reaction",
+              "definition": "A chemical reaction in which one reactant gets oxidised (gains O or loses H) while the other gets reduced (loses O or gains H) simultaneously.",
+              "si_units": ""
+            },
+            {
+              "concept": "Corrosion & Rancidity",
+              "definition": "Corrosion is the slow eating up of metals when attacked by moisture, acids, or atmospheric gases; rancidity is the oxidation of fats and oils in food causing unpleasant smell and taste.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Activity 1.9 (Displacement) & Activity 1.10 (Double Displacement)",
+              "problem": "Detail Apparatus → Observation → Inference and balanced equations for (a) iron nails dipped in copper sulphate solution and (b) mixing sodium sulphate and barium chloride solutions.",
+              "given": "(a) Cleaned Fe nails + 10 mL blue CuSO₄(aq) for 20 min; (b) 3 mL Na₂SO₄(aq) + 3 mL BaCl₂(aq).",
+              "formula": "More reactive Fe displaces Cu; mutual exchange of Ba²⁺ and SO₄²⁻ forms insoluble white BaSO₄(s).",
+              "substitution": "(a) Fe(s) + CuSO₄(aq); (b) Na₂SO₄(aq) + BaCl₂(aq).",
+              "calculation": "Part (a) Activity 1.9:\nStep 1 (Apparatus): Two test tubes A (control) and B with 10 mL CuSO₄(aq); cleaned iron nails tied by thread immersed in B for 20 min.\nStep 2 (Observation): Blue CuSO₄ solution fades to pale green (FeSO₄); grey iron nails get a reddish-brown coating of Cu.\nStep 3 (Balanced Eq): Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s).\nPart (b) Activity 1.10:\nStep 1 (Apparatus): Two test tubes containing 3 mL Na₂SO₄(aq) and 3 mL BaCl₂(aq) poured together.\nStep 2 (Observation): Immediate formation of a white insoluble solid (precipitate) of BaSO₄.\nStep 3 (Balanced Eq): Na₂SO₄(aq) + BaCl₂(aq) → BaSO₄(s)↓ + 2NaCl(aq) (ion exchange between Ba²⁺ and SO₄²⁻).",
+              "finalAnswer": "(a) Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s); (b) Na₂SO₄(aq) + BaCl₂(aq) → BaSO₄(s) + 2NaCl(aq)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Activity 1.11 & Eq. 1.28–1.32 (Redox Analysis)",
+              "problem": "Heating 1 g brown copper powder in a china dish forms a black coating, which turns brown again on passing H₂ gas. Analyse both steps and identify all redox roles in CuO + H₂ → Cu + H₂O and MnO₂ + 4HCl → MnCl₂ + 2H₂O + Cl₂.",
+              "given": "1 g Cu powder heated over burner on wire gauze/tripod, then exposed to H₂(g).",
+              "formula": "Oxidation = +O / −H; Reduction = −O / +H; Oxidised = Reducing Agent; Reduced = Oxidising Agent.",
+              "substitution": "Step A: 2Cu(s) + O₂(g) → 2CuO(s); Step B: CuO(s) + H₂(g) → Cu(s) + H₂O(l).",
+              "calculation": "Step 1 (Heating Cu): Brown Cu gains oxygen to form black copper(II) oxide: 2Cu(s) + O₂(g) → 2CuO(s) (Heat). Here Cu is oxidised.\nStep 2 (Passing H₂ over hot CuO): CuO(s) + H₂(g) → Cu(s) + H₂O(l) (Heat). Black CuO turns back to reddish-brown Cu.\nStep 3 (Redox roles in CuO + H₂): H₂ gains O → H₂ is oxidised (Reducing Agent); CuO loses O → CuO is reduced (Oxidising Agent).\nStep 4 (Redox roles in MnO₂ + 4HCl → MnCl₂ + 2H₂O + Cl₂): HCl loses H to form Cl₂ → HCl is oxidised (Reducing Agent); MnO₂ loses O to form MnCl₂ → MnO₂ is reduced (Oxidising Agent).",
+              "finalAnswer": "CuO + H₂: H₂ oxidised (RA), CuO reduced (OA); MnO₂ + 4HCl: HCl oxidised (RA), MnO₂ reduced (OA).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Single Displacement vs Double Displacement (Ion Exchange & Precipitation)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 16,
+                  "type": "numerical",
+                  "question": "In the refining of silver, recovery of silver from silver nitrate solution involves displacement by copper metal. Write the balanced chemical equation with state symbols."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Redox Reactions & Identifying Oxidising vs Reducing Agents",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "conceptual",
+                  "question": "Identify the substances oxidised and reduced in: (i) 4Na(s) + O₂(g) → 2Na₂O(s); (ii) CuO(s) + H₂(g) → Cu(s) + H₂O(l)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Everyday Oxidation: Corrosion of Metals & Rancidity of Food",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 16,
+                  "type": "conceptual",
+                  "question": "Explain corrosion and rancidity with one example each, and state why iron articles are painted and oil/fat food packets are flushed with nitrogen."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Redox Reactions & Identifying Oxidising vs Reducing Agents",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "CuO plus H2 redox arrows oxidation reduction",
+              "search_video_query": "oxidation and reduction redox reactions class 10",
+              "diagram_type": "flowchart",
+              "what_to_make": "Dual-arrow redox diagram for CuO + H₂ → Cu + H₂O: top arc from H₂ → H₂O labeled '+O: Oxidation (H₂ = Reducing Agent)'; bottom arc from CuO → Cu labeled '−O: Reduction (CuO = Oxidising Agent)'."
+            },
+            {
+              "concept_title": "Single Displacement vs Double Displacement (Ion Exchange & Precipitation)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "displacement vs double displacement precipitate colours table",
+              "search_video_query": "displacement and double displacement reactions class 10",
+              "diagram_type": "table",
+              "what_to_make": "Side-by-side comparison table contrasting Single Displacement (Fe + CuSO₄, Zn + CuSO₄, Cu + 2AgNO₃) vs Double Displacement/Precipitation (Na₂SO₄ + BaCl₂ white BaSO₄; Pb(NO₃)₂ + 2KI yellow PbI₂) with mechanism, observations, and balanced equations."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

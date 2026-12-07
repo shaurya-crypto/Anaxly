@@ -1,0 +1,377 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Science",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Exploration: Entering the World of Secondary Science",
+      "session_count": 2,
+      "ncert_pdf_filename": "iesc101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "board_weightage_marks": 2,
+        "high_yield_tags": [
+          "Scientific Models & Assumptions",
+          "SI Units & Shared Scientific Language",
+          "Law vs Theory vs Principle",
+          "Testable Predictions & Evidence",
+          "Order-of-Magnitude Estimation",
+          "Interdisciplinary Nature of Science"
+        ],
+        "summary_60s": [
+          "Scientific models simplify complex reality intentionally by keeping essential variables (mass, speed, direction in a cricket six) and ignoring minor details (bat brand, ball colour) — exemplified by Meghnad Saha modelling stars as hot ionised gas.",
+          "Shared symbols (m, v, F, I, c = 299,792,458 m s⁻¹ from Latin celeritas) and agreed SI units prevent catastrophic conversion errors like the 22,300 kg aircraft fuel mix-up (lb/L vs kg/L).",
+          "Law describes an observed pattern (Newton's laws), Theory explains WHY patterns occur using tested evidence (Atomic theory — NEVER a mere guess), and Principle is a broad guiding idea (Conservation of energy).",
+          "Scientific predictions rely on measurable evidence and past patterns (humidity, wind speed, temperature drop) rather than vague opinions; failed predictions drive model refinement.",
+          "Estimation checks whether answers are physically reasonable before exact calculation (e.g., ~20,000 breaths/day × 0.5 L/breath ≈ 10,000 L air/day), and real-world problems like masks unite physics, chemistry, biology, and maths."
+        ],
+        "flashcards": [
+          {
+            "front": "Why do scientists deliberately ignore details when building a model (e.g., Meghnad Saha's star model)?",
+            "back": "Real systems are too complex to model completely; ignoring negligible factors (like bat brand or minor reactions) isolates the dominant variables needed to answer the target question.",
+            "tag": "Scientific Modelling"
+          },
+          {
+            "front": "How is a scientific 'Theory' different from an everyday 'guess'?",
+            "back": "In science, a theory is a deeply tested, evidence-based explanation of WHY observed natural patterns occur (like Atomic Theory), always open to revision when new evidence arrives.",
+            "tag": "Exam Trap"
+          },
+          {
+            "front": "Differentiate between a Scientific Law, a Theory, and a Principle.",
+            "back": "Law = regular pattern observed in nature (often mathematical); Theory = evidence-based explanation of why that pattern occurs; Principle = broad overarching rule applied to situations (e.g., conservation of energy).",
+            "tag": "Core Distinction"
+          },
+          {
+            "front": "Why is the speed of light represented by the symbol 'c'?",
+            "back": "From the Latin word 'celeritas' meaning speed; defined internationally as exactly 299,792,458 m s⁻¹.",
+            "tag": "SI Conventions"
+          },
+          {
+            "front": "How does scientific questioning disprove the viral claim that food turns harmful during a solar eclipse?",
+            "back": "An eclipse is only a play of shadows; no physical, chemical, or biological mechanism alters food merely because it sits in a shadow.",
+            "tag": "Scientific Temper"
+          },
+          {
+            "front": "What four disciplines explain how a surgical mask works against viruses?",
+            "back": "Physics (particle motion & electrostatic attraction), Chemistry (polymer fibre properties), Biology (virus size & behaviour), and Mathematics (airflow & filtration efficiency models).",
+            "tag": "Interdisciplinary"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "In modelling whether a cricket ball clears the boundary for a six, name two variables to keep and two to ignore.",
+            "answer": "Keep: speed and launch direction (plus mass). Ignore: bat brand, ball colour, grass length.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Lists 2 physical motion variables (0.5m)",
+              "Lists 2 irrelevant details (0.5m)"
+            ]
+          },
+          {
+            "question": "Why did the passenger aircraft in Ch 1 run 15,000 litres short of fuel mid-flight?",
+            "answer": "The ground crew mixed up non-SI pound/litre (lb/L) density with SI kilogram/litre (kg/L) while loading 22,300 kg of fuel.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identifies unit mix-up lb vs kg (0.5m)",
+              "States importance of uniform SI units (0.5m)"
+            ]
+          },
+          {
+            "question": "Convert 'It will rain because clouds look dark' into two scientifically testable questions.",
+            "answer": "What is today's relative humidity (is it > 80% as during past rains)? Is the temperature dropping and wind speed/direction matching previous rain events?",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Measurable quantity like humidity/temperature/wind (0.5m)",
+              "Comparison with past recorded patterns (0.5m)"
+            ]
+          },
+          {
+            "question": "Why are weather forecasts reliable for a few hours/days but uncertain weeks ahead?",
+            "answer": "Weather depends on interacting factors (temperature, pressure, humidity, wind) where tiny initial measurement differences amplify rapidly over time.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Names changing atmospheric variables (0.5m)",
+              "Explains growth of tiny initial differences over time (0.5m)"
+            ]
+          },
+          {
+            "question": "Estimate the volume of air a resting human breathes in 1 day (14 breaths/min, 0.5 L/breath).",
+            "answer": "14 × 60 × 24 = 20,160 breaths/day; 20,160 × 0.5 L ≈ 10,080 L ≈ 10,000 L/day.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Minutes/day = 1440 → ~20,000 breaths (0.5m)",
+              "Multiplies by 0.5 L → ~10,000 L (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-15",
+          "title": "Session 1: Scientific Models, Precision Language, SI Units & Maths in Science",
+          "description": "Understanding how scientists simplify complex systems into models (Meghnad Saha, cricket shot, bicycle commute) and why universal symbols, SI units, and mathematical equations make science unambiguous.",
+          "subtopics": [
+            "Magnifying Glass (Observation) & Compass (Direction/Limits) of Secondary Science",
+            "Building Scientific Models & Choosing Assumptions (Meghnad Saha, Example 1.1, Activity 1.1)",
+            "Precise Scientific Vocabulary vs Everyday Words (Force, Work, Cell, Reaction)",
+            "Universal SI Units, Symbols (c = 299,792,458 m s⁻¹) & Airplane Fuel Miscalculation"
+          ],
+          "key_concepts": [
+            "Scientific Models & Deliberate Simplification (Meghnad Saha)",
+            "Mathematics as a Language of Relationships in Science",
+            "Importance of Standard SI Units & International Symbols"
+          ],
+          "success_criteria": "Student identifies essential vs negligible variables for a simple physical model, explains why equations express relationships rather than rote calculations, and justifies SI unit standardisation.",
+          "common_misconceptions": [
+            "Thinking ignoring air resistance in a basic model is a 'mistake' rather than an intentional first-order simplification.",
+            "Assuming everyday meanings of 'work' or 'theory' match their strict scientific definitions."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Scientific Model",
+              "definition": "A simplified representation of a complex real-world system that retains essential variables and deliberately omits minor details to answer a specific scientific question.",
+              "si_units": ""
+            },
+            {
+              "concept": "Speed of Light (c)",
+              "definition": "A universal physical constant (from Latin celeritas) defined as exactly 299,792,458 m s⁻¹.",
+              "si_units": "m s⁻¹"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 2,
+              "exact_heading": "Example 1.1 (Modelling a Cricket Six) & Activity 1.1 (Bicycle Commute)",
+              "problem": "Build a simplified model to predict (a) whether a hit cricket ball clears the boundary for a six, and (b) time taken to cycle from school to home.",
+              "given": "Complex real-world motion involving many physical and non-physical attributes.",
+              "formula": "Identify target question → keep primary governing variables → omit zero-effect and small-effect details.",
+              "substitution": "Cricket six: keep launch speed, launch angle/direction, ball mass; ignore bat brand, ball colour, grass length (and initially air drag/spin). Bicycle commute: keep route distance and average cycling speed; ignore bicycle colour, bell brand, clothes worn.",
+              "calculation": "Simplified model predicts approximate flight range or travel time t = distance ÷ speed; extra factors (traffic signals, wind, seam spin) can be layered in later for higher accuracy.",
+              "finalAnswer": "Keep governing physical quantities (speed, direction, distance); ignore non-physical/minor variables first.",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Classify variables into Independent (manipulated), Dependent (measured), and Controlled groups for a fair scientific test.",
+                "diagram_prompt": "Three-column scientific inquiry diagram separating Independent Variable (speed), Controlled Constants (surface, mass), and Dependent Outcome (stopping distance)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Scientific Models & Deliberate Simplification (Meghnad Saha)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 2,
+                  "type": "conceptual",
+                  "question": "How did physicist Meghnad Saha simplify the study of stars to connect star colour to star temperature?"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Mathematics as a Language of Relationships in Science",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 3,
+                  "type": "conceptual",
+                  "question": "Why does the textbook describe mathematics in science as a language for thinking rather than just a calculation hurdle?"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Importance of Standard SI Units & International Symbols",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 3,
+                  "type": "competency",
+                  "question": "Explain using the aircraft fuel incident (22,300 kg required, lb/L vs kg/L error) why agreed SI units are critical in science, trade, and aviation."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Scientific Models & Deliberate Simplification (Meghnad Saha)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "scientific model assumptions variables cricket table",
+              "search_video_query": "animated short video scientific models simplifications class 9",
+              "diagram_type": "table",
+              "what_to_make": "Two-column modelling table for Cricket Six, Star Light (Meghnad Saha), and Bicycle Commute showing 'Variables Kept' vs 'Details Deliberately Ignored'."
+            },
+            {
+              "concept_title": "Mathematics as a Language of Relationships in Science",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "situation quantities mathematical equation prediction flowchart",
+              "search_video_query": "role of mathematics in science class 9",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-step reasoning pipeline: Observe Situation → Identify Relevant Quantities & Units → Express Relationship as Equation → Test Predictions Against Nature."
+            },
+            {
+              "concept_title": "Importance of Standard SI Units & International Symbols",
+              "preferred_tool": "draw_table",
+              "search_image_query": "standard si units symbols science table",
+              "search_video_query": "importance of si units aircraft fuel error",
+              "diagram_type": "table",
+              "what_to_make": "Reference table of core symbols & SI units (mass m in kg, velocity v in m s⁻¹, force F in N, current I in A, speed of light c = 299,792,458 m s⁻¹) with warning box on lb vs kg conversion failure."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2026-12-16",
+          "title": "Session 2: Laws, Theories, Testable Predictions, Estimation & Interdisciplinary Science",
+          "description": "Distinguishing laws, theories, and principles, crafting testable predictions, verifying claims scientifically (eclipse myth), executing Fermi-style estimations, and connecting science disciplines.",
+          "subtopics": [
+            "Laws vs Theories vs Principles & Self-Correcting Nature of Science",
+            "Making & Testing Scientific Predictions (Example 1.2 Rain Prediction, Weather Limits)",
+            "Checking Viral Claims Scientifically (Solar Eclipse Shadow Mechanism)",
+            "Order-of-Magnitude Estimation (Example 1.3 Daily Air Breathed, Family Rice) & Interdisciplinary Links (Surgical Masks)"
+          ],
+          "key_concepts": [
+            "Laws, Theories, Principles & Self-Correction by Evidence",
+            "Testable Predictions & Debunking Non-Scientific Claims",
+            "Scientific Estimation & Interdisciplinary Connections (Masks)"
+          ],
+          "success_criteria": "Student classifies laws vs theories accurately, converts vague claims into measurable questions, performs sanity-check estimations with clear assumptions, and maps interdisciplinary links in everyday tech.",
+          "common_misconceptions": [
+            "Believing that a revised scientific theory means science is 'unreliable' (openness to correction by evidence is precisely what makes science reliable).",
+            "Thinking estimation is sloppy maths rather than a vital sanity-check skill to catch impossible answers."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Scientific Law vs Theory",
+              "definition": "A law describes a consistent observed pattern in nature (often mathematically), whereas a theory provides an evidence-backed explanation of WHY those patterns occur.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 1.3 (Estimating Daily Volume of Air Breathed)",
+              "problem": "Estimate how many litres of air a person breathes in one day, and cross-check the estimate using a second independent method.",
+              "given": "Resting rate ≈ 12–15 breaths/min (avg ≈ 14); 1 day = 24 h × 60 min/h = 1440 min; 1 party balloon (≈ 2 L) takes 4–5 breaths → 1 breath ≈ 0.5 L.",
+              "formula": "Daily volume = (breaths per minute × minutes per day) × volume per breath.",
+              "substitution": "Method 1: Breaths/day ≈ 14 × 1440 ≈ 20,000 breaths; Volume = 20,000 × 0.5 L. Method 2 (cross-check): 3 balloons/min × 2 L/balloon × 1440 min/day.",
+              "calculation": "Method 1: 20,000 × 0.5 L = 10,000 L/day. Method 2 cross-check: 3 × 2 × 1440 = 8,640 L/day (same order of magnitude ~10⁴ L, confirming the estimate is reasonable).",
+              "finalAnswer": "≈ 10,000",
+              "unit": "L/day",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Compare two independent Fermi estimation methods (Method 1: 10,000 L/day vs Method 2 cross-check: 8,640 L/day) confirming order of magnitude ~10⁴ L/day.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Method 1 (Breaths × 0.5 L)", "value": 10000, "color": "#38bdf8" },
+                    { "label": "Method 2 (Balloons/min)", "value": 8640, "color": "#22c55e" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "Ready to Go Beyond (Monthly Rice Estimate for a Family of Four)",
+              "problem": "Estimate the mass of uncooked rice needed to supply all calories for a family of 4 for 30 days (adult need ≈ 2200 kcal/day; 100 g uncooked rice ≈ 350 kcal).",
+              "given": "4 people × 2200 kcal/day × 30 days; energy density ≈ 350 kcal per 100 g (3500 kcal/kg).",
+              "formula": "Total rice mass (kg) = Total monthly kcal ÷ kcal per kg of rice.",
+              "substitution": "Monthly energy = 4 × 2200 × 30 = 264,000 kcal. Mass = 264,000 ÷ 3500 kg.",
+              "calculation": "264,000 ÷ 3500 ≈ 75.4 kg ≈ 75 kg (sanity check: far above impossible 100 g and far below impossible tonnes).",
+              "finalAnswer": "≈ 75",
+              "unit": "kg/month",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Show sanity-check magnitude comparison placing 75 kg/month realistically between 0.1 kg and 1000 kg.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Too Low (1 kg)", "value": 1, "color": "#94a3b8" },
+                    { "label": "Realistic Rice Need (75 kg)", "value": 75, "color": "#22c55e" },
+                    { "label": "Too High (200 kg)", "value": 200, "color": "#ef4444" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Laws, Theories, Principles & Self-Correction by Evidence",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 4,
+                  "type": "conceptual",
+                  "question": "Distinguish between a scientific law, a theory, and a principle with one example of each from the textbook."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Testable Predictions & Debunking Non-Scientific Claims",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "competency",
+                  "question": "How would you scientifically evaluate the claim 'Food becomes harmful during a solar eclipse' using physical, chemical, and biological reasoning?"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Scientific Estimation & Interdisciplinary Connections (Masks)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "competency",
+                  "question": "Pick a pressure cooker or a smartphone and map how at least two branches of science (physics, chemistry, biology, mathematics) work together in it. (Pause and Ponder Q3)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Laws, Theories, Principles & Self-Correction by Evidence",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "scientific method cycle prediction evidence revision",
+              "search_video_query": "law vs theory vs principle science class 9",
+              "diagram_type": "flowchart",
+              "what_to_make": "Self-correcting science cycle: Observation → Model/Theory → Testable Prediction → Experiment → Match? (Yes: Confidence Grows; No: Revise Model/Assumptions, never ignore evidence)."
+            },
+            {
+              "concept_title": "Testable Predictions & Debunking Non-Scientific Claims",
+              "preferred_tool": "draw_table",
+              "search_image_query": "scientific prediction versus guesswork comparison table",
+              "search_video_query": "how to check viral claims scientifically",
+              "diagram_type": "table",
+              "what_to_make": "Comparison table contrasting Guesswork ('clouds look dark', 'eclipse spoils food') vs Evidence-Based Inquiry (humidity > 80%, temperature trend, shadow physics)."
+            },
+            {
+              "concept_title": "Scientific Estimation & Interdisciplinary Connections (Masks)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "surgical mask physics chemistry biology mindmap",
+              "search_video_query": "how surgical masks filter viruses physics chemistry",
+              "diagram_type": "shape",
+              "what_to_make": "Four-branch concept web centred on a Surgical Mask: Physics (electrostatic attraction & particle motion), Chemistry (polymer fibres), Biology (virus size/behaviour), Maths (airflow & filtration efficiency)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

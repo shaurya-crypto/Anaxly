@@ -1,0 +1,274 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Science",
+      "term": "Mid-Term",
+      "chapter_number": 13,
+      "chapter_title": "Our Environment",
+      "session_count": 2,
+      "ncert_pdf_filename": "jesc113.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-15",
+          "2027-01-16"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Ecosystem Components (Biotic/Abiotic, Natural vs Artificial, Decomposers)",
+          "Food Chains, Food Webs & Trophic Levels",
+          "1% Solar Capture & 10% Law of Energy Flow (Numerical Calculations)",
+          "Biological Magnification (Pesticides at Top Trophic Level)",
+          "Ozone Layer Formation (O₂ → O + O → O₃) & CFC Depletion (1987 UNEP)",
+          "Biodegradable vs Non-Biodegradable Waste & Enzyme Specificity"
+        ],
+        "summary_60s": [
+          "Ecosystem = Biotic components (producers, consumers, decomposers) + Abiotic components (temperature, rainfall, wind, soil, minerals). Natural ecosystems (forest, pond, lake) vs Artificial/human-made ecosystems (garden, crop-field, aquarium — needs regular cleaning because it lacks a full decomposer community!).",
+          "Decomposers (bacteria & fungi) break down complex organic dead remains into simple inorganic nutrients that replenish soil for plants — essential natural recyclers.",
+          "Energy Flow (Fig. 13.4): Strictly UNIDIRECTIONAL (Sunlight → Producers → Herbivores → Carnivores → Top Carnivores). Terrestrial plants capture ~1% of incident sunlight; only ~10% of energy passes from one trophic level to the next (90% lost as heat/metabolism) → limits food chains to 3–4 trophic levels!",
+          "Biological Magnification: Non-biodegradable pesticides/chemicals enter water/soil → absorbed by plants → accumulate progressively at HIGHER concentrations at every trophic level → humans (top level) suffer MAXIMUM concentration.",
+          "Ozone (O₃): Deadly poison at ground level, but shields Earth from cancer-causing UV radiation in upper stratosphere. Formed by UV splitting O₂ → O + O, then O + O₂ → O₃. Depleted since 1980s by CFCs (refrigerators, fire extinguishers) → 1987 UNEP agreement froze CFCs at 1986 levels.",
+          "Waste specificity: Enzymes are substrate-specific, so bacteria/saprophytes decompose biodegradable organic waste (peels, paper, wood) but CANNOT break down non-biodegradable plastics, which persist and pollute ecosystems."
+        ],
+        "flashcards": [
+          {
+            "front": "Why does an aquarium need periodic cleaning whereas a natural pond or lake does not (Activity 13.1)?",
+            "back": "An aquarium is a small artificial ecosystem lacking sufficient natural decomposers (bacteria & fungi) to recycle fish wastes and dead organic matter, so toxic waste builds up unless cleaned manually. Ponds have a complete self-sustaining decomposer community.",
+            "tag": "Activity 13.1 Staple"
+          },
+          {
+            "front": "Watch the 1% vs 10% TRAP: If 10,000 J of SUNLIGHT falls on green plants, how much energy reaches a Deer (T₂) and a Tiger (T₃)?",
+            "back": "Plants capture ONLY 1% of SUNLIGHT: 1% of 10,000 J = 100 J in Plants (T₁)! Then apply 10% law: Deer (T₂) gets 10% of 100 J = 10 J; Tiger (T₃) gets 10% of 10 J = 1 J! (If 10,000 J is ALREADY IN plants, then T₂ = 1000 J, T₃ = 100 J!)",
+            "tag": "#1 Board Numerical Trap"
+          },
+          {
+            "front": "Why do food chains rarely exceed 3 or 4 trophic levels?",
+            "back": "Because ~90% of energy is lost as heat/respiration/life processes at each transfer (only ~10% reaches the next level), leaving too little usable energy after the 4th trophic level to sustain another level.",
+            "tag": "Energy Pyramid Core"
+          },
+          {
+            "front": "What is Biological Magnification, and why do humans have the highest concentration of pesticides?",
+            "back": "Progressive increase in concentration of non-biodegradable toxic chemicals (like pesticides) at each higher trophic level along a food chain. Because humans occupy the top trophic level, chemicals accumulate maximally in human tissues.",
+            "tag": "High-Yield Concept"
+          },
+          {
+            "front": "Write the two-step photochemical equation for Ozone formation in the upper atmosphere.",
+            "back": "Step 1: O₂ → O + O (in presence of high-energy UV radiation). Step 2: O + O₂ → O₃ (Ozone).",
+            "tag": "Exact Equation"
+          },
+          {
+            "front": "Why are some substances biodegradable while plastics are non-biodegradable?",
+            "back": "Decomposer enzymes are SPECIFIC in action — microbes possess enzymes to break down natural organic bonds (peels, paper) but lack enzymes capable of breaking synthetic polymer bonds in plastics.",
+            "tag": "Enzyme-Specificity Link"
+          },
+          {
+            "front": "Why were clay kulhads discontinued on Indian trains in favour of disposable paper cups?",
+            "back": "Mass-producing millions of clay kulhads daily caused huge loss of fertile top-soil! Disposable paper cups are biodegradable and avoid both plastic pollution and top-soil depletion.",
+            "tag": "Real-World Case Q"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "In the food chain Grass → Goat → Tiger, if 5000 J of energy is available to Grass (T₁), how much energy reaches the Tiger (T₃)?",
+            "answer": "Goat (T₂) gets 10% of 5000 J = 500 J; Tiger (T₃) gets 10% of 500 J = 50 J.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "T₂ = 500 J",
+              "T₃ = 50 J via 10% law"
+            ]
+          },
+          {
+            "question": "In the food chain Grass → Deer → Lion, if 20,000 J of SUNLIGHT falls on grass, how much energy reaches the Lion?",
+            "answer": "Grass captures 1% of sunlight = 200 J; Deer gets 10% = 20 J; Lion gets 10% = 2 J.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1% solar capture → 200 J in grass",
+              "10% transfers → 20 J deer → 2 J lion"
+            ]
+          },
+          {
+            "question": "What happens if all organisms of one trophic level (say deer in Grass → Deer → Tiger) are killed?",
+            "answer": "Energy transfer to the next level stops (tigers starve/die) while the lower level overpopulates (grass grows unchecked), disrupting ecological balance.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Higher level starves/declines",
+              "Lower level overpopulates → imbalance"
+            ]
+          },
+          {
+            "question": "What is ozone, how is it formed, what depletes it, and what global step was taken in 1987?",
+            "answer": "O₃ molecule shielding Earth from skin-cancer-causing UV rays. Formed via O₂ → O + O (UV), O + O₂ → O₃. Depleted by CFCs. In 1987, UNEP forged an agreement freezing CFC production at 1986 levels.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "O₃ UV shield + equations",
+              "CFCs + 1987 UNEP freeze at 1986 levels"
+            ]
+          },
+          {
+            "question": "If all waste we generate were biodegradable, would it have zero impact on the environment (Exercise Q8)?",
+            "answer": "No! Excessive heaps of biodegradable waste decompose slowly, emitting foul odours and greenhouse gases, breeding disease-carrying flies/mosquitoes, and polluting soil/water.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "No — foul smell / breeding ground for pathogens / pollution if excess accumulates"
+            ]
+          },
+          {
+            "question": "State two key features of energy flow in an ecosystem (Fig. 13.4).",
+            "answer": "(1) Energy flow is strictly UNIDIRECTIONAL (never reverts back to previous trophic level or Sun); (2) Available energy decreases progressively at each trophic level (10% law).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Unidirectional flow",
+              "Progressive decrease (~10% transfer)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-15",
+          "title": "Session 1: Ecosystem Structure, Food Webs, 10% Energy Law & Biomagnification",
+          "description": "Classify ecosystem components (Activity 13.1), map trophic pyramids and food webs (Figs. 13.1–13.4), solve 1% solar-capture and 10% energy-transfer numericals cleanly, and explain biological magnification of pesticides.",
+          "subtopics": [
+            "Biotic & abiotic components; natural vs artificial ecosystems (Activity 13.1 aquarium); role of decomposers",
+            "Producers, primary/secondary/tertiary consumers, trophic levels (Fig. 13.2) & food webs (Fig. 13.3)",
+            "1% sunlight capture by terrestrial producers & 10% law of unidirectional energy flow (Fig. 13.4)",
+            "Why food chains have only 3–4 steps & impact of removing a trophic level",
+            "Biological magnification of non-biodegradable pesticides up the food chain (Activity 13.3)"
+          ],
+          "key_concepts": [
+            "Ecosystem Components, Decomposers & Artificial vs Natural Systems",
+            "1% Solar Capture vs 10% Trophic Transfer Numericals",
+            "Unidirectional Energy Flow & Biological Magnification"
+          ],
+          "success_criteria": "Can solve forward and backward 10%-law energy numericals (spotting the 1% sunlight trap!), distinguish food chains from food webs, and explain biomagnification clearly.",
+          "common_misconceptions": [
+            "Applying 10% instead of 1% to incident SUNLIGHT falling on green plants!",
+            "Thinking energy is recycled back to plants like nutrients (nutrients cycle via decomposers, whereas ENERGY flow is strictly UNIDIRECTIONAL!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Ecosystem & Trophic Levels",
+              "definition": "An ecosystem is a functional unit of interacting biotic (living) and abiotic (non-living) components; each feeding step in a food chain represents a trophic level.",
+              "si_units": ""
+            },
+            {
+              "concept": "Biological Magnification",
+              "definition": "The progressive accumulation and increase in concentration of non-biodegradable harmful chemicals (like pesticides) at each successive trophic level of a food chain.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Section 13.1.1 & Figure 13.4 (1% Sunlight + 10% Law Numerical)",
+              "problem": "In a 4-step grassland food chain (Plants → Grasshopper → Frog → Snake), (a) if 50,000 J of solar energy falls on plants, calculate the energy available to the Snake; (b) if instead 50 J is available at the Snake level, find the energy stored in Plants.",
+              "given": "(a) Incident solar energy = 50,000 J; (b) E_Snake (T₄) = 50 J.",
+              "formula": "Plants capture 1% of sunlight; each upward trophic transfer passes 10% (× 0.1 going up; × 10 going down).",
+              "substitution": "(a) E_T1 = 1% of 50,000 J; (b) work backwards multiplying by 10 three times.",
+              "calculation": "Part (a):\nStep 1 (T₁ Plants): 1% of 50,000 J = (1/100) × 50,000 = 500 J.\nStep 2 (T₂ Grasshopper): 10% of 500 J = 50 J.\nStep 3 (T₃ Frog): 10% of 50 J = 5 J.\nStep 4 (T₄ Snake): 10% of 5 J = 0.5 J.\nPart (b) Reverse calculation from Snake = 50 J:\nStep 1 (T₃ Frog): 50 × 10 = 500 J.\nStep 2 (T₂ Grasshopper): 500 × 10 = 5,000 J.\nStep 3 (T₁ Plants): 5,000 × 10 = 50,000 J.",
+              "finalAnswer": "(a) 0.5 J reaches Snake; (b) 50,000 J stored in Plants.",
+              "unit": "J"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "1% Solar Capture vs 10% Trophic Transfer Numericals",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "conceptual",
+                  "question": "What will happen if we kill all the organisms in one trophic level? Can organisms of any trophic level be removed without damaging the ecosystem?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "1% Solar Capture vs 10% Trophic Transfer Numericals",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "unidirectional energy flow trophic levels pyramid NCERT figure 13.2 13.4",
+              "search_video_query": "10 percent law energy flow food chain class 10",
+              "diagram_type": "flowchart",
+              "what_to_make": "Upward unidirectional energy pyramid (Figs. 13.2 & 13.4): [Sunlight: 100,000 J] → (1% capture) → [T₁ Producers: 1,000 J] → (10%) → [T₂ Herbivores: 100 J] → (10%) → [T₃ Small Carnivores: 10 J] → (10%) → [T₄ Top Carnivores: 1 J], paired with inverted Pesticide Biomagnification arrow growing widest at T₄."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-16",
+          "title": "Session 2: Ozone Layer Depletion & Managing Waste (Biodegradable vs Non-Biodegradable)",
+          "description": "Explain stratospheric ozone synthesis and UV protection, CFC-induced depletion and the 1987 UNEP freeze, and compare biodegradable vs non-biodegradable wastes through enzyme specificity and sustainable disposal strategies (Activities 13.4–13.9).",
+          "subtopics": [
+            "Ozone (O₃) dual nature: ground-level poison vs stratospheric UV shield (prevents skin cancer)",
+            "UV photochemical formation of O₃ (O₂ → O + O; O + O₂ → O₃) & CFC depletion + 1987 UNEP agreement (Activity 13.4)",
+            "Soil-burial experiment (Activity 13.5) & enzyme specificity explaining biodegradable vs non-biodegradable waste",
+            "Environmental impacts of both waste types & practical waste management (segregation, composting, recycling, paper cups vs kulhads/plastic)"
+          ],
+          "key_concepts": [
+            "Stratospheric Ozone Formation, UV Protection & CFC Regulation",
+            "Enzyme Specificity & Biodegradable vs Non-Biodegradable Waste",
+            "Sustainable Waste Management & Real-Life Case Choices"
+          ],
+          "success_criteria": "Can write the 2-step ozone equation cleanly, cite CFCs and the 1987 UNEP agreement, explain waste persistence via enzyme specificity, and list actionable waste-reduction steps.",
+          "common_misconceptions": [
+            "Confusing Ozone Layer Depletion (caused by CFCs, lets harmful UV rays through → skin cancer) with Global Warming/Greenhouse Effect (caused by CO₂/CH₄ trapping heat).",
+            "Assuming biodegradable wastes can never harm the environment (excess dumps cause foul smell, pathogen breeding, and leachate pollution)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Biodegradable & Non-Biodegradable Substances",
+              "definition": "Substances broken down by biological processes (decomposer enzymes) are biodegradable; synthetic substances like plastics that cannot be broken down biologically and persist in the environment are non-biodegradable.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "Section 13.2.1–13.2.2 & Activity 13.5 (Ozone Depletion & Waste Classification)",
+              "problem": "(a) Write the chemical equations for ozone formation in the stratosphere, state what causes its depletion, and name the international agreement taken to control it. (b) Explain what happens when kitchen peels, paper, and plastic wrappers are buried under 15 cm moist soil (Activity 13.5).",
+              "given": "Stratospheric O₂ + high-energy UV; CFCs; buried household waste.",
+              "formula": "O₂ → O + O (UV); O + O₂ → O₃.",
+              "substitution": "Compare microbial enzyme action on organic matter vs plastics.",
+              "calculation": "Step 1 (Ozone formation): High-energy UV splits O₂ into free oxygen atoms: O₂ → O + O; each O combines with O₂: O + O₂ → O₃ (Ozone). Ozone absorbs harmful UV rays that cause skin cancer.\nStep 2 (Depletion & UNEP): Synthetic CFCs (refrigerants/fire extinguishers) sharply depleted ozone in the 1980s. In 1987, UNEP forged an agreement freezing CFC production at 1986 levels; CFC-free refrigerators are now mandatory.\nStep 3 (Activity 13.5 waste burial): After 15–30 days, vegetable peels, spoilt food, tea leaves, and waste paper decompose (biodegradable — microbes have specific enzymes to digest them), whereas milk packets, medicine bubble packs, and plastics remain unchanged (non-biodegradable — no microbial enzyme breaks them down).",
+              "finalAnswer": "O₃ shields UV (depleted by CFCs, frozen by 1987 UNEP); enzyme specificity separates biodegradable from persistent plastic waste.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Enzyme Specificity & Biodegradable vs Non-Biodegradable Waste",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 7,
+                  "type": "conceptual",
+                  "question": "Why are some substances biodegradable and some non-biodegradable? Give two ways each can affect the environment."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Enzyme Specificity & Biodegradable vs Non-Biodegradable Waste",
+              "preferred_tool": "draw_table",
+              "search_image_query": "biodegradable vs non biodegradable waste comparison table class 10",
+              "search_video_query": "ozone layer depletion and waste management class 10",
+              "diagram_type": "table",
+              "what_to_make": "Comparison table contrasting Biodegradable vs Non-Biodegradable wastes across Definition, Enzyme Action, Persistence Time, NCERT Examples (Activity 13.5), Environmental Harm, and Disposal Strategy (composting vs reduce/reuse/recycle)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

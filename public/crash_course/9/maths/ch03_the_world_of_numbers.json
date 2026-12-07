@@ -1,0 +1,636 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "The World of Numbers",
+      "session_count": 3,
+      "ncert_pdf_filename": "iemh103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Brahmagupta's Laws (Zero & Integers)",
+          "Rational Numbers & Density",
+          "Irrationality Proof of √2, √3, √5",
+          "Square Root Spiral (√n)",
+          "Terminating vs Repeating Decimals",
+          "Converting Repeating Decimals to p ÷ q",
+          "CG-1 / C-1.1 / CG-9"
+        ],
+        "summary_60s": [
+          "Number hierarchy: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ; Irrationals (I) are disjoint from ℚ, and ℚ ∪ I = ℝ fills the unbroken real number line.",
+          "Brahmagupta (628 CE) formalised zero (a − a = 0, a ± 0 = a, a × 0 = 0) and signed integer rules (debt × debt = fortune: (−) × (−) = +).",
+          "Rational numbers (p ÷ q, q ≠ 0, p & q co-prime) are dense: (a + b) ÷ 2 always lies strictly between any two rationals a and b.",
+          "Irrationality of √2, √3, or √5 is proved by contradiction: assuming √p = a ÷ b in lowest terms forces both a and b to share prime factor p.",
+          "A reduced rational p ÷ q has a terminating decimal if and only if the prime factors of q are only 2, only 5, or both 2 and 5; otherwise it is non-terminating repeating.",
+          "Convert pure repeating decimals (n repeating digits) using 10ⁿx − x, and general repeating decimals (m non-repeating, n repeating) using 10ᵐ⁺ⁿx − 10ᵐx."
+        ],
+        "flashcards": [
+          {
+            "front": "What are Brahmagupta's terms for positive numbers, negative numbers, and zero?",
+            "back": "Positive = Fortunes (Dhana), Negative = Debts (Riṇa), Zero = Śhūnya (with dot symbol bindu in the Bakhshālī Manuscript).",
+            "tag": "IKS Heritage"
+          },
+          {
+            "front": "Why are rational numbers called 'dense' on the number line?",
+            "back": "Between any two distinct rational numbers a and b, their average (a + b) ÷ 2 is another rational number, yielding infinitely many rationals between them.",
+            "tag": "Density Property"
+          },
+          {
+            "front": "What is the key contradiction in Hippasus's proof that √2 is irrational?",
+            "back": "Assuming √2 = p ÷ q in lowest terms (co-prime) leads to p² = 2q² (p even) and q² = 2k² (q even), contradicting that p and q share no common factor > 1.",
+            "tag": "Proof by Contradiction"
+          },
+          {
+            "front": "Without long division, how do you know if p ÷ q (in lowest terms) terminates?",
+            "back": "It terminates if and only if the prime factorisation of q contains no prime other than 2 and 5 (i.e., q = 2ᵐ × 5ⁿ). Number of decimal places = max(m, n).",
+            "tag": "Terminating Test"
+          },
+          {
+            "front": "Is 0.99999... (0.9̄) less than 1 or equal to 1?",
+            "back": "Exactly equal to 1! Let x = 0.9̄ → 10x = 9.9̄ → 9x = 9 → x = 1 (non-uniqueness of decimal representation).",
+            "tag": "Decimal Trap"
+          },
+          {
+            "front": "Why is 1.01001000100001... irrational even though it has a clear pattern?",
+            "back": "Because the number of zeros increases each time, so no fixed block of digits repeats periodically; it is non-terminating and non-repeating.",
+            "tag": "Irrational Trap"
+          },
+          {
+            "front": "What is Mādhava's exact infinite series formula for π?",
+            "back": "π = 4 × (1 − 1 ÷ 3 + 1 ÷ 5 − 1 ÷ 7 + ...), discovered in 14th-century Kerala.",
+            "tag": "IKS & Pi"
+          },
+          {
+            "front": "What makes 142857 (the repeating block of 1 ÷ 7) a cyclic number?",
+            "back": "Multiplying 142857 by 1, 2, 3, 4, 5, or 6 produces the exact same six digits shifted in cyclic order (e.g., ×2 = 285714, ×3 = 428571).",
+            "tag": "Cyclic Numbers"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the distance between −4 and 3 on the number line using absolute value.",
+            "answer": "7 units",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Distance = |a − b| = |−4 − 3| (0.5m)",
+              "|−7| = 7 units (0.5m)"
+            ]
+          },
+          {
+            "question": "Without dividing, state whether 18 ÷ 125 terminates and after how many decimal places.",
+            "answer": "Terminates after 3 decimal places",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "125 = 5³ (prime factor is only 5, co-prime to 18) → terminating (0.5m)",
+              "Highest power of 2 or 5 is 3 → 3 decimal places (0.144) (0.5m)"
+            ]
+          },
+          {
+            "question": "Convert 0.45̄ (both digits 45 repeating) into lowest p ÷ q form.",
+            "answer": "5 ÷ 11",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Let x = 0.4545... → 100x = 45.4545... (0.5m)",
+              "99x = 45 → x = 45 ÷ 99 = 5 ÷ 11 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find a rational number strictly between 1 and 3 ÷ 2 using the average method.",
+            "answer": "5 ÷ 4",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Average = (1 + 3 ÷ 2) ÷ 2 = (5 ÷ 2) ÷ 2 (0.5m)",
+              "= 5 ÷ 4 (0.5m)"
+            ]
+          },
+          {
+            "question": "A rational number in lowest form has denominator 2³ × 5. How many decimal places will its decimal expansion have?",
+            "answer": "3 decimal places",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Multiply numerator and denominator by 5² to make denominator 2³ × 5³ = 10³ (0.5m)",
+              "Denominator 10³ = 1000 gives exactly 3 decimal places (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-21",
+          "title": "Session 1: Number Evolution, Brahmagupta's Laws, Rational Arithmetic & Density",
+          "description": "Historical journey from tally bones and Vedic powers of 10 to Brahmagupta's zero and integers, rational arithmetic laws, number line plotting, absolute value, and density of rationals.",
+          "subtopics": [
+            "3.1–3.3 Natural Numbers, Śhūnya, Integers & Brahmagupta's Laws",
+            "3.4 Rational Numbers: Lowest Form & Arithmetic Laws",
+            "3.4.1–3.4.2 Number Line Representation, Absolute Value & Density"
+          ],
+          "key_concepts": [
+            "Brahmagupta's Rules for Zero & Signed Integers (Dhana & Riṇa)",
+            "Rational Number Laws, Co-Prime Form & Number Line Plotting",
+            "Absolute Value & Density of Rational Numbers"
+          ],
+          "success_criteria": "Student applies Brahmagupta's signed arithmetic and rational distributive laws, locates positive/negative fractions on the number line, and finds n rationals between any two given rationals (CG-1, C-1.1).",
+          "common_misconceptions": [
+            "Thinking natural numbers are closed under subtraction or that division by zero yields a rational number.",
+            "Forgetting that −(a ÷ b) = (−a) ÷ b = a ÷ (−b) and applying the minus sign to both numerator and denominator.",
+            "Writing a negative fraction like −7 ÷ 4 between −1 and 0 instead of between −2 and −1."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Rational Number (ℚ)",
+              "definition": "Any number expressible as p ÷ q where p, q ∈ ℤ and q ≠ 0; in standard lowest form, p and q are co-prime.",
+              "si_units": ""
+            },
+            {
+              "concept": "Absolute Value & Distance on Number Line",
+              "definition": "|x| ≥ 0 is the distance of x from 0; distance between two rationals a and b is |a − b|.",
+              "si_units": "units"
+            },
+            {
+              "concept": "Density Property of ℚ",
+              "definition": "Between any two distinct rational numbers a and b, (a + b) ÷ 2 is a rational number strictly between them, so infinitely many rationals lie between any two points.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 50,
+              "exact_heading": "Exercise Set 3.3 (Q7)",
+              "problem": "Simplify (7 ÷ 9) × (6 ÷ 7 − 3 ÷ 4) using the distributive property of rational numbers.",
+              "given": "Expression (7 ÷ 9)(6 ÷ 7 − 3 ÷ 4).",
+              "formula": "Distributive law: p(q − r) = pq − pr.",
+              "substitution": "(7 ÷ 9) × (6 ÷ 7) − (7 ÷ 9) × (3 ÷ 4)",
+              "calculation": "First product: (7 × 6) ÷ (9 × 7) = 6 ÷ 9 = 2 ÷ 3. Second product: (7 × 3) ÷ (9 × 4) = 7 ÷ 12. Subtract using common denominator 12: (2 ÷ 3) − (7 ÷ 12) = (8 ÷ 12) − (7 ÷ 12) = 1 ÷ 12.",
+              "finalAnswer": "1 ÷ 12",
+              "unit": "",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Distributive Law Area Split (7÷9)(6÷7 − 3÷4)",
+                "what": "Draw distributive fraction rectangle comparing (7÷9) × (6÷7) = 2÷3 minus (7÷9) × (3÷4) = 7÷12 over common denominator 12ths leaving 1÷12."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 52,
+              "exact_heading": "Exercise Set 3.4 (Q2) & End-of-Chapter (Q13)",
+              "problem": "Express a = 7 ÷ 12 and b = 5 ÷ 6 with a common denominator m such that k₂ − k₁ > 6, and list five distinct rational numbers strictly between a and b.",
+              "given": "a = 7 ÷ 12, b = 5 ÷ 6; need n = 5 rationals between them.",
+              "formula": "Convert to k₁ ÷ m and k₂ ÷ m with k₂ − k₁ ≥ n + 1 = 6.",
+              "substitution": "With denominator 12: a = 7 ÷ 12, b = 10 ÷ 12 (gap = 3, too small). Multiply numerator and denominator by 3 (so m = 36): a = 21 ÷ 36, b = 30 ÷ 36.",
+              "calculation": "Here k₁ = 21, k₂ = 30, so k₂ − k₁ = 9 > 6. Five distinct rationals between 21 ÷ 36 and 30 ÷ 36 are 22 ÷ 36, 23 ÷ 36, 24 ÷ 36, 25 ÷ 36, 26 ÷ 36 (simplifying where desired: 11 ÷ 18, 23 ÷ 36, 2 ÷ 3, 25 ÷ 36, 13 ÷ 18).",
+              "finalAnswer": "22 ÷ 36, 23 ÷ 36, 24 ÷ 36, 25 ÷ 36, 26 ÷ 36",
+              "unit": "",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Density of Rationals Between 7÷12 and 5÷6 (m = 36)",
+                "points": "a(0.583, 0), r1(0.611, 0), r2(0.639, 0), r3(0.667, 0), r4(0.694, 0), r5(0.722, 0), b(0.833, 0)",
+                "segments": [
+                  "{\"start\":[0.583,0],\"end\":[0.833,0],\"label\":\"21/36 to 30/36\"}"
+                ],
+                "what": "Plot zoomed number line segment [21÷36, 30÷36] showing 5 evenly spaced rationals 22÷36 through 26÷36 strictly between 7÷12 and 5÷6."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Brahmagupta's Rules for Zero & Signed Integers (Dhana & Riṇa)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 46,
+                  "type": "application",
+                  "question": "A spice trader takes a loan of ₹850, makes a profit of ₹1,200 next day, and incurs a loss of ₹450 the following week. Model this with integers and compute his final standing."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Rational Number Laws, Co-Prime Form & Number Line Plotting",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 53,
+                  "type": "numerical",
+                  "question": "A tailor has 15¾ m of silk. If one kurta needs 2¼ m, how many kurtas can he make?"
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 65,
+                  "type": "reasoning",
+                  "question": "Let a and b be non-zero rationals with a + (1 ÷ b) = 0. Without assigning values, prove whether ab is positive or negative."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Absolute Value & Density of Rational Numbers",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 66,
+                  "type": "proof",
+                  "question": "Prove algebraically that for any two rational numbers a < b, their average (a + b) ÷ 2 satisfies a < (a + b) ÷ 2 < b."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Brahmagupta's Rules for Zero & Signed Integers (Dhana & Riṇa)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "brahmagupta integer rules zero fortune debt",
+              "search_video_query": "brahmagupta rules of zero and negative numbers",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Draw 3-column table [Brahmagupta's Law, Symbolic Form, Example] covering Dhana + Dhana, Riṇa + Riṇa, Subtracting Zero, Riṇa × Dhana, and Riṇa × Riṇa = Dhana ((−3) × (−4) = +12)."
+            },
+            {
+              "concept_title": "Rational Number Laws, Co-Prime Form & Number Line Plotting",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "rational numbers plotted on number line fractions",
+              "search_video_query": "representing rational numbers on number line class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Draw horizontal number line from −2 to 3 divided into quarters; mark and label −5 ÷ 4, −3 ÷ 4, 0, 1 ÷ 4, 1 ÷ 2, 3 ÷ 4, 1, 3 ÷ 2, and 9 ÷ 4 = 2¼ matching Fig. 3.6."
+            },
+            {
+              "concept_title": "Absolute Value & Density of Rational Numbers",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "density of rational numbers average midpoint number line",
+              "search_video_query": "finding rational numbers between two rational numbers class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Draw zoomed number line from 1 to 2 showing midpoint 3 ÷ 2 = (1 + 2) ÷ 2, then midpoint 5 ÷ 4 = (1 + 3 ÷ 2) ÷ 2, plus a separate distance bracket from −4 to 3 labeled |−4 − 3| = 7 (Figs. 3.8 & 3.9)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-22",
+          "title": "Session 2: Irrational Numbers, Proof by Contradiction & Square Root Spiral",
+          "description": "Discovering irrational lengths from Baudhāyana's unit square, proving irrationality of √2, √3, and √5 by contradiction, constructing √n geometrically and building the Square Root Spiral, and exploring π and Mādhava's series.",
+          "subtopics": [
+            "3.5 Irrational Numbers & Baudhāyana's Unit Square Diagonal",
+            "3.5.1 Proof of Irrationality of √2, √3 & √5 by Contradiction",
+            "3.5.2–3.5.3 Constructing √n, Square Root Spiral & Story of π (Mādhava)"
+          ],
+          "key_concepts": [
+            "Existence of Irrational Numbers on the Number Line",
+            "Proof by Contradiction for √2, √3, and √5",
+            "Compass Construction of √n & The Square Root Spiral",
+            "Irrationality of π & Mādhava's Infinite Series"
+          ],
+          "success_criteria": "Student writes a rigorous 8-step proof by contradiction for √2, √3, and √5, constructs √2, √3, √5 on the number line using right triangles, and explains why π cannot be written as an exact fraction (CG-1, CG-2, CG-9).",
+          "common_misconceptions": [
+            "Forgetting to state in Step 1 that p and q are co-prime (in lowest terms), which invalidates the final contradiction.",
+            "Thinking √4 or √9 are irrational simply because they are written with a square-root sign.",
+            "Believing π = 22 ÷ 7 or π = 3.1416 exactly rather than being rational approximations."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Irrational Number",
+              "definition": "A real number on the number line that cannot be expressed as a ratio p ÷ q of two integers (q ≠ 0).",
+              "si_units": ""
+            },
+            {
+              "concept": "Square Root Spiral Construction Rule",
+              "definition": "Starting with a right triangle of legs 1 and 1 (hypotenuse √2), erect a perpendicular of length 1 at each successive hypotenuse end to generate √3, √4, ..., √n.",
+              "si_units": "units"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 54,
+              "exact_heading": "Section 3.5.1 Proof of Irrationality of √2",
+              "problem": "Prove that √2 is an irrational number using proof by contradiction.",
+              "given": "Assume for contradiction that √2 is rational.",
+              "formula": "√2 = p ÷ q where p, q ∈ ℤ, q ≠ 0, and HCF(p, q) = 1 (co-prime).",
+              "substitution": "Square both sides: 2 = p² ÷ q² → p² = 2q².",
+              "calculation": "Since p² = 2q², p² is even, so p is even. Write p = 2k (k ∈ ℤ). Substitute into p² = 2q²: (2k)² = 2q² → 4k² = 2q² → q² = 2k². Hence q² is even, so q is also even. Thus both p and q share factor 2, contradicting that p and q are co-prime.",
+              "finalAnswer": "√2 is irrational (proved by contradiction)",
+              "unit": "",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Contradiction Flow & Unit Square Diagonal √2",
+                "what": "Left: 1×1 unit square with diagonal √2; Right: contradiction loop [√2 = p÷q coprime] → [p even] → [q even] → [HCF ≥ 2 contradiction]."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 64,
+              "exact_heading": "End-of-Chapter Exercises (Q2)",
+              "problem": "Prove that √5 is an irrational number.",
+              "given": "Assume for contradiction that √5 is rational.",
+              "formula": "√5 = p ÷ q where p, q ∈ ℤ, q ≠ 0, and p, q are co-prime.",
+              "substitution": "Square both sides: 5 = p² ÷ q² → p² = 5q².",
+              "calculation": "Since 5 divides p² and 5 is prime, 5 divides p. Let p = 5k (k ∈ ℤ). Substitute: (5k)² = 5q² → 25k² = 5q² → q² = 5k². Hence 5 divides q², so 5 divides q. Thus p and q share common factor 5, contradicting that p and q are co-prime.",
+              "finalAnswer": "√5 is irrational (proved by contradiction)",
+              "unit": "",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Contradiction Flow for √5 Irrationality (1×2 Rectangle)",
+                "what": "Draw 2×1 right triangle with hypotenuse √5 beside contradiction chain [p² = 5q²] → [5 divides p] → [5 divides q] → [Contradicts coprime assumption]."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 56,
+              "exact_heading": "Section 3.5.2 Construction of √2 & √5",
+              "problem": "Locate √2 and √5 geometrically on the number line using right triangles.",
+              "given": "Number line with origin O(0) and unit scale 1.",
+              "formula": "Baudhāyana-Pythagoras Theorem: hypotenuse = √(base² + height²).",
+              "substitution": "For √2: base OA = 1, perpendicular AB = 1 → OB = √(1² + 1²). For √5: base OC = 2, perpendicular CD = 1 → OD = √(2² + 1²).",
+              "calculation": "OB = √(1 + 1) = √2; draw arc with centre O and radius OB cutting positive number line at P(√2). OD = √(4 + 1) = √5; draw arc with centre O and radius OD cutting positive number line at Q(√5).",
+              "finalAnswer": "P represents √2 and Q represents √5 on the number line",
+              "unit": "units",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Constructing √2 and √5 on the Number Line",
+                "points": "O(0, 0), B(1, 1), P(1.414, 0), D(2, 1), Q(2.236, 0)",
+                "segments": [
+                  "{\"start\":[0,0],\"end\":[1,0],\"label\":\"OA = 1\"}",
+                  "{\"start\":[1,0],\"end\":[1,1],\"label\":\"AB = 1\"}",
+                  "{\"start\":[0,0],\"end\":[1,1],\"label\":\"OB = √2\"}",
+                  "{\"start\":[0,0],\"end\":[2,1],\"label\":\"OD = √5\"}"
+                ],
+                "what": "Plot right triangles △OAB (legs 1, 1; hypotenuse √2) and △OCD (legs 2, 1; hypotenuse √5) and projection points P(1.414, 0) and Q(2.236, 0) on the x-axis."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Existence of Irrational Numbers on the Number Line",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 53,
+                  "type": "conceptual",
+                  "question": "How did Baudhāyana's Śhulbasūtra encounter the irrational length √2 while working with a unit square?"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Proof by Contradiction for √2, √3, and √5",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 55,
+                  "type": "proof",
+                  "question": "Prove that √3 is irrational by contradiction. Explain why the same prime-factor argument works for √7 and √10, but fails if attempted on √4."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Compass Construction of √n & The Square Root Spiral",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 66,
+                  "type": "numerical",
+                  "question": "In the Square Root Spiral (Fig. 3.14), write the hypotenuse lengths of the first 10 right triangles starting from legs 1 and 1."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Irrationality of π & Mādhava's Infinite Series",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 56,
+                  "type": "conceptual",
+                  "question": "Why did Āryabhaṭa call 3927 ÷ 1250 = 3.1416 an 'āsanna' value for π, and how did Mādhava express π exactly?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Existence of Irrational Numbers on the Number Line",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "unit square diagonal root 2 pythagoras",
+              "search_video_query": "irrational numbers unit square diagonal class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw unit square of side 1 × 1 (Fig. 3.10) with diagonal labeled d = √(1² + 1²) = √2, right-angle mark at bottom-right corner."
+            },
+            {
+              "concept_title": "Proof by Contradiction for √2, √3, and √5",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "proof by contradiction root 2 flowchart",
+              "search_video_query": "proof that root 2 is irrational class 9",
+              "diagram_type": "chalkboard_flowchart",
+              "what_to_make": "Draw 6-step vertical flowchart matching p. 55 chalkboard: [Assume √2 is rational] → [√2 = p ÷ q, co-prime] → [p² = 2q²] → [p is even, p = 2k] → [q² = 2k², q is even] → [Common factor 2: Contradiction!]."
+            },
+            {
+              "concept_title": "Compass Construction of √n & The Square Root Spiral",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "square root spiral construction number line",
+              "search_video_query": "constructing square root spiral and root 2 class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot number line construction (Fig. 3.11) with O(0, 0), A(1, 0), B(1, 1), segment OB = √2, and circular arc from B(1, 1) to P(1.414, 0), plus next perpendicular leg of length 1 at B to show √3."
+            },
+            {
+              "concept_title": "Irrationality of π & Mādhava's Infinite Series",
+              "preferred_tool": "draw_table",
+              "search_image_query": "real number line rational irrational pi",
+              "search_video_query": "madhava infinite series for pi history",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Create 3-column table [Partial Sum of Mādhava Series 4(1 − 1÷3 + ...), Exact Fraction, Decimal Approximation] for 1, 2, 3, 4 terms comparing convergence toward π ≈ 3.14159."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-23",
+          "title": "Session 3: Real Numbers, Decimal Expansions, p ÷ q Conversion & Cyclic Numbers",
+          "description": "Classifying real numbers by decimal expansions, predicting terminating vs repeating decimals via denominator prime factors, converting pure and mixed repeating decimals to p ÷ q, and exploring cyclic numbers and ℝ.",
+          "subtopics": [
+            "3.6.1 Terminating & Repeating Decimals + Prime-Factor Test",
+            "Converting Pure & General Repeating Decimals to p ÷ q Form",
+            "3.6.2–3.7 Cyclic Numbers, Irrational Decimals & Real Number Hierarchy (ℝ)"
+          ],
+          "key_concepts": [
+            "Predicting Terminating vs Repeating Decimals (2ᵐ × 5ⁿ Test)",
+            "Converting Pure & General Repeating Decimals to p ÷ q",
+            "Cyclic Numbers (1 ÷ 7) & Non-Uniqueness (0.9̄ = 1)",
+            "Real Numbers Hierarchy (ℕ, ℤ, ℚ, I, ℝ) & Classifying Decimals"
+          ],
+          "success_criteria": "Student predicts decimal type and exact terminating decimal places without long division, converts any repeating decimal to lowest p ÷ q form, and classifies real numbers accurately (CG-1, C-1.1, CG-9).",
+          "common_misconceptions": [
+            "Applying the 2ᵐ × 5ⁿ denominator test before reducing p ÷ q to lowest terms (e.g., calling 6 ÷ 15 non-terminating when 6 ÷ 15 = 2 ÷ 5 = 0.4).",
+            "Forgetting to shift non-repeating digits first in general repeating decimals like 2.357̄ (subtracting x instead of 100x).",
+            "Assuming every decimal with a pattern (like 1.010010001...) is rational."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Terminating Decimal Criterion",
+              "definition": "A rational number p ÷ q in lowest terms has a terminating decimal if and only if q = 2ᵐ × 5ⁿ (m, n ≥ 0); it terminates after max(m, n) decimal places.",
+              "si_units": ""
+            },
+            {
+              "concept": "Real Numbers (ℝ)",
+              "definition": "The union of all rational numbers (terminating or repeating decimals) and all irrational numbers (non-terminating, non-repeating decimals).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 60,
+              "exact_heading": "Example 8",
+              "problem": "Convert the general repeating decimal 2.357̄ (only 7 repeats) into the form p ÷ q.",
+              "given": "x = 2.35777... (m = 2 non-repeating digits '35'; n = 1 repeating digit '7').",
+              "formula": "Multiply by 10ᵐ = 100, then by 10ⁿ = 10; subtract shifted equations.",
+              "substitution": "100x = 235.7̄ (Eq. 1); 1000x = 2357.7̄ (Eq. 2).",
+              "calculation": "Subtract Eq. 1 from Eq. 2: 1000x − 100x = 2357.7̄ − 235.7̄ → 900x = 2122 → x = 2122 ÷ 900. Divide numerator and denominator by 2: x = 1061 ÷ 450.",
+              "finalAnswer": "1061 ÷ 450",
+              "unit": "",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Decimal Alignment Shift for x = 2.357̄",
+                "what": "Visual place-value alignment of 1000x = 2357.777... minus 100x = 235.777... showing repeating tails cancelling cleanly to 900x = 2122."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 60,
+              "exact_heading": "Example 9",
+              "problem": "Convert 2.4537̄ (block '37' repeats) into the form p ÷ q.",
+              "given": "x = 2.453737... (m = 2 non-repeating digits '45'; n = 2 repeating digits '37').",
+              "formula": "Multiply by 10² = 100, then by 10² = 100 again; subtract.",
+              "substitution": "100x = 245.37̄ (Eq. 1); 10000x = 24537.37̄ (Eq. 2).",
+              "calculation": "10000x − 100x = 24537.37̄ − 245.37̄ → 9900x = 24292 → x = 24292 ÷ 9900. Divide numerator and denominator by 4: x = 6073 ÷ 2475.",
+              "finalAnswer": "6073 ÷ 2475",
+              "unit": "",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "2-Digit Repeating Block Shift for x = 2.4537̄",
+                "what": "Place-value alignment of 10000x = 24537.3737... minus 100x = 245.3737... cancelling .3737... to 9900x = 24292 → 6073 ÷ 2475."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 65,
+              "exact_heading": "End-of-Chapter Exercises (Q11 & Q14)",
+              "problem": "(a) Without dividing, determine whether 18 ÷ 125 terminates and state its number of decimal places. (b) If rationals x, y, z satisfy x + y + z = 0 and xy + yz + zx = 0, show that x = y = z = 0.",
+              "given": "(a) Fraction 18 ÷ 125 in lowest terms; (b) x + y + z = 0 and xy + yz + zx = 0.",
+              "formula": "(a) Denominator 2ᵐ × 5ⁿ test; (b) (x + y + z)² = x² + y² + z² + 2(xy + yz + zx).",
+              "substitution": "(a) 125 = 5³; multiply top and bottom by 2³ = 8. (b) 0² = x² + y² + z² + 2(0).",
+              "calculation": "(a) 18 ÷ 125 = (18 × 8) ÷ (125 × 8) = 144 ÷ 1000 = 0.144 → terminates after 3 decimal places. (b) x² + y² + z² = 0. Since squares of real/rational numbers are ≥ 0, their sum is 0 only if x² = 0, y² = 0, z² = 0 → x = y = z = 0.",
+              "finalAnswer": "(a) Terminating, 3 decimal places; (b) x = y = z = 0",
+              "unit": "",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Prime-Factor Scaling (18÷125 = 144÷1000) & Sum of Squares x² + y² + z² = 0",
+                "formula": "x^2",
+                "points": "Origin(0, 0)",
+                "what": "Plot y = x² ≥ 0 highlighting minimum (0, 0) showing why x² + y² + z² = 0 forces x = y = z = 0."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Predicting Terminating vs Repeating Decimals (2ᵐ × 5ⁿ Test)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 61,
+                  "type": "numerical",
+                  "question": "Without long division, determine which of 7 ÷ 20, 4 ÷ 15, and 13 ÷ 250 have terminating decimals and which repeat; then verify by long division."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Converting Pure & General Repeating Decimals to p ÷ q",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 64,
+                  "type": "numerical",
+                  "question": "Convert into lowest p ÷ q form: (i) 0.23̄ (23 repeating), (ii) 2.05̄ (5 repeating), (iii) 3.052̄ (52 repeating), (iv) 3.125̄ (5 repeating)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Cyclic Numbers (1 ÷ 7) & Non-Uniqueness (0.9̄ = 1)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 62,
+                  "type": "proof",
+                  "question": "Using x = 0.9̄, prove algebraically why 0.99999... is exactly equal to 1."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Real Numbers Hierarchy (ℕ, ℤ, ℚ, I, ℝ) & Classifying Decimals",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 62,
+                  "type": "conceptual",
+                  "question": "Classify as rational or irrational: √81, √12, 0.33333..., 0.1234512345..., and 1.01001000100001...."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Predicting Terminating vs Repeating Decimals (2ᵐ × 5ⁿ Test)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "terminating repeating decimal decision flowchart",
+              "search_video_query": "predicting terminating and repeating decimals class 9",
+              "diagram_type": "chalkboard_flowchart",
+              "what_to_make": "Draw decision flowchart: [Reduce p ÷ q to lowest terms] → [Prime factorise q] → [Only 2s and/or 5s?] → Yes: [Terminating, max(m,n) decimal places] | No: [Non-terminating Repeating]."
+            },
+            {
+              "concept_title": "Converting Pure & General Repeating Decimals to p ÷ q",
+              "preferred_tool": "draw_table",
+              "search_image_query": "converting repeating decimals to fractions table",
+              "search_video_query": "convert repeating decimals to p by q form class 9",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Create Summary Conversion Table from pp. 60–61 with columns [Decimal Type, Multiplier Strategy, Subtraction Step, Worked Example] covering Pure Repeating (0.45̄ → 5÷11) and General Repeating (2.357̄ → 1061÷450)."
+            },
+            {
+              "concept_title": "Cyclic Numbers (1 ÷ 7) & Non-Uniqueness (0.9̄ = 1)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "cyclic number 142857 multiples pattern chart",
+              "search_video_query": "magic of cyclic number 142857 fraction one seventh",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Draw 2-column table showing 142857 × 1 = 142857 through 142857 × 6 = 857142, highlighting the circular digit shift (1 → 4 → 2 → 8 → 5 → 7)."
+            },
+            {
+              "concept_title": "Real Numbers Hierarchy (ℕ, ℤ, ℚ, I, ℝ) & Classifying Decimals",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "real numbers nested diagram rational irrational",
+              "search_video_query": "classification of real numbers venn diagram class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw nested box diagram matching Fig. 3.13: Outer box Real Numbers (ℝ) split into left box Irrationals (−√17, √2, √3, π, e) and right box Rationals (ℚ: −5÷6, 2÷3, 7.92) containing Integers (ℤ: −15, 0, −99) containing Natural Numbers (ℕ: 1, 2, 4, 5)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

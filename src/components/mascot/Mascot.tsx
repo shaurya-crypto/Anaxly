@@ -85,6 +85,7 @@ export function Mascot() {
   const tourRef = useRef(tour)
   tourRef.current = tour
   const highlightedRef = useRef<HTMLElement | null>(null)
+  const [highlightRect, setHighlightRect] = useState<{ top: number; left: number; width: number; height: number } | null>(null)
 
   // Floating coordinates when anchored next to a field or button
   const [anchorCoords, setAnchorCoords] = useState<{ x: number; y: number; side: 'right' | 'left' | 'top' } | null>(null)
@@ -309,16 +310,10 @@ export function Mascot() {
     return () => window.removeEventListener('mascot-react', handleGlobalReaction)
   }, [safePlay, safeExpression, resetToIdle, pathname])
 
-  // 7. Guided tour engine
+  // 7. Guided tour engine (renders a non-invasive fixed overlay ring so React-hydrated targets are never mutated)
   const clearHighlight = useCallback(() => {
-    const el = highlightedRef.current
-    if (el) {
-      el.style.outline = el.dataset.tourPrevOutline || ''
-      el.style.outlineOffset = el.dataset.tourPrevOffset || ''
-      delete el.dataset.tourPrevOutline
-      delete el.dataset.tourPrevOffset
-    }
     highlightedRef.current = null
+    setHighlightRect(null)
   }, [])
 
   const endTour = useCallback((markDone = true) => {
@@ -352,10 +347,6 @@ export function Mascot() {
       return
     }
     target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' })
-    target.dataset.tourPrevOutline = target.style.outline
-    target.dataset.tourPrevOffset = target.style.outlineOffset
-    target.style.outline = '3px solid var(--accent-warm, #E07A5F)'
-    target.style.outlineOffset = '4px'
     highlightedRef.current = target
 
     setIsSleeping(false)
@@ -365,9 +356,19 @@ export function Mascot() {
     safePlay(step.animation === 'celebrate' ? 'excited' : step.animation || 'listening')
     if (step.expression) safeExpression(step.expression)
 
-    // Anchor after the smooth scroll settles
+    // Anchor and position highlight ring after the smooth scroll settles
     const place = () => {
       const rect = target.getBoundingClientRect()
+      if (rect.width > 0 && rect.height > 0) {
+        setHighlightRect({
+          top: rect.top - 4,
+          left: rect.left - 4,
+          width: rect.width + 8,
+          height: rect.height + 8,
+        })
+      } else {
+        setHighlightRect(null)
+      }
       const vw = window.innerWidth
       const vh = window.innerHeight
       const boxW = vw >= 640 ? 300 : 250
@@ -411,10 +412,12 @@ export function Mascot() {
       settleTimer = setTimeout(place, 150)
     }
     window.addEventListener('scroll', onScroll, { passive: true, capture: true })
+    window.addEventListener('resize', place, { passive: true })
     onScroll()
     const hardStop = setTimeout(place, 1500)
     return () => {
       window.removeEventListener('scroll', onScroll, { capture: true } as any)
+      window.removeEventListener('resize', place)
       if (settleTimer) clearTimeout(settleTimer)
       clearTimeout(hardStop)
     }
@@ -523,7 +526,25 @@ export function Mascot() {
   }
 
   return (
-    <aside
+    <>
+      {tour && highlightRect && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'fixed',
+            top: `${highlightRect.top}px`,
+            left: `${highlightRect.left}px`,
+            width: `${highlightRect.width}px`,
+            height: `${highlightRect.height}px`,
+            borderRadius: '12px',
+            border: '3px solid var(--accent-warm, #E07A5F)',
+            pointerEvents: 'none',
+            zIndex: 49,
+            transition: 'all 0.25s cubic-bezier(0.32, 0.72, 0, 1)',
+          }}
+        />
+      )}
+      <aside
       ref={containerRef}
       style={containerStyle}
       aria-label="Anaxly Intelligent Companion"
@@ -675,5 +696,6 @@ export function Mascot() {
         )}
       </div>
     </aside>
+    </>
   )
 }

@@ -1,0 +1,372 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Relations and Functions",
+      "session_count": 3,
+      "ncert_pdf_filename": "kemh102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Cartesian Product A × B, Ordered Triplets & Counting (n(A × B) = pq)",
+          "Relations: Domain, Codomain, Range & Total Relations = 2ᵖᵠ",
+          "Function Test (Every Input → Unique Output) & Piecewise Continuity Check",
+          "Seven Standard Real Functions & Their Graphs (Modulus, Signum, Greatest Integer [x])",
+          "Domain & Range of Rational, Square-Root & Modulus Functions",
+          "Algebra of Real Functions (f + g, f − g, fg, f/g with g(x) ≠ 0)"
+        ],
+        "summary_60s": [
+          "Cartesian product A × B = {(a, b) : a ∈ A, b ∈ B}; order matters (A × B ≠ B × A in general), equality of pairs means component-wise equality, and n(A × B) = n(A) × n(B) = pq (R × R = 2D plane, R × R × R = 3D space).",
+          "A relation R from A to B is ANY subset of A × B; total number of relations from A (size p) to B (size q) is 2ᵖᵠ. Domain = set of first elements of R; Range = set of second elements of R (Range ⊂ Codomain B).",
+          "A relation f : A → B is a FUNCTION iff (1) EVERY element of A has an image (domain = A), and (2) NO element of A has TWO different images (unique output; vertical-line test).",
+          "Key standard functions & ranges: Identity f(x) = x (R → R); Constant f(x) = c (R → {c}); Reciprocal 1/x (R − {0} → R − {0}); Modulus |x| (R → [0, ∞)); Signum sgn(x) (R → {−1, 0, 1}); Greatest Integer [x] (R → Z; step graph with solid left & hollow right dots!).",
+          "Domain traps: (1) Denominator ≠ 0 (factor quadratic denominator!); (2) Inside √(expression) ≥ 0 (e.g., √(9 − x²) ⇒ 9 − x² ≥ 0 ⇒ x ∈ [−3, 3], range [0, 3]).",
+          "Algebra of functions on common domain X: (f ± g)(x) = f(x) ± g(x), (fg)(x) = f(x)g(x), (f/g)(x) = f(x)/g(x) excluding points where g(x) = 0."
+        ],
+        "flashcards": [
+          {
+            "front": "If n(A) = p and n(B) = q, how many elements are in A × B and how many RELATIONS exist from A to B?",
+            "back": "n(A × B) = pq ordered pairs; total number of subsets of A × B = total number of relations from A to B = 2ᵖᵠ.",
+            "tag": "Counting Formula"
+          },
+          {
+            "front": "Why is f(x) = {x² for 0 ≤ x ≤ 3; 3x for 3 ≤ x ≤ 10} a function, whereas g(x) = {x² for 0 ≤ x ≤ 2; 3x for 2 ≤ x ≤ 10} is NOT (Misc. Ex. Q1)?",
+            "back": "Check the overlapping boundary point! For f at x = 3: 3² = 9 and 3(3) = 9 (SAME unique image → function!). For g at x = 2: 2² = 4 ≠ 3(2) = 6 (TWO different images for x = 2 → NOT a function!).",
+            "tag": "Classic CBSE 3-Marker"
+          },
+          {
+            "front": "What is [−1.2] and [−0.01] for the Greatest Integer Function [x]?",
+            "back": "[−1.2] = −2 and [−0.01] = −1! Always move LEFT on the number line to the greatest integer ≤ x (NEVER just chop off the decimal for negative numbers!).",
+            "tag": "#1 GIF Sign Trap"
+          },
+          {
+            "front": "Find the Domain and Range of f(x) = −|x| and f(x) = √(9 − x²) (Ex. 2.3 Q2).",
+            "back": "For f(x) = −|x|: Domain = R, Range = (−∞, 0] (since |x| ≥ 0 ⇒ −|x| ≤ 0). For f(x) = √(9 − x²): 9 − x² ≥ 0 ⇒ Domain = [−3, 3]; 0 ≤ 9 − x² ≤ 9 ⇒ Range = [0, 3].",
+            "tag": "High-Yield Domain/Range"
+          },
+          {
+            "front": "Find the Range of f(x) = x²/(1 + x²) for x ∈ R (Misc. Ex. Q6).",
+            "back": "Let y = x²/(1 + x²) = 1 − 1/(1 + x²). Since x² ≥ 0 ⇒ 1 + x² ≥ 1 ⇒ 0 < 1/(1 + x²) ≤ 1 ⇒ 0 ≤ y < 1. Range = [0, 1) (note 1 is NEVER reached!).",
+            "tag": "Must-Know Misc Q6"
+          },
+          {
+            "front": "Is f = {(ab, a + b) : a, b ∈ Z} a function from Z to Z (Misc. Ex. Q11)?",
+            "back": "NO! Counterexample: take a = 1, b = 4 ⇒ (4, 5) ∈ f, and take a = 2, b = 2 ⇒ (4, 4) ∈ f. The same input 4 maps to two different outputs 5 and 4!",
+            "tag": "Counterexample Staple"
+          },
+          {
+            "front": "State the Domain and Range of the Signum function f(x) = |x|/x (x ≠ 0), 0 (x = 0).",
+            "back": "Domain = R; Range = {−1, 0, 1} (ONLY three discrete output values!).",
+            "tag": "Standard Function"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If A × A has 9 elements among which (−1, 0) and (0, 1) appear, find set A and the number of remaining elements.",
+            "answer": "n(A)² = 9 ⇒ n(A) = 3. Distinct coordinates seen are −1, 0, 1 ⇒ A = {−1, 0, 1}. Remaining 7 pairs: (−1,−1), (−1,1), (0,−1), (0,0), (1,−1), (1,0), (1,1).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Deduce A = {−1, 0, 1}",
+              "List remaining 7 ordered pairs"
+            ]
+          },
+          {
+            "question": "Find the domain of f(x) = (x² + 2x + 1)/(x² − 8x + 12).",
+            "answer": "Denominator x² − 8x + 12 = (x − 2)(x − 6) = 0 at x = 2, 6. Domain = R − {2, 6}.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Factor (x − 2)(x − 6)",
+              "Domain = R − {2, 6}"
+            ]
+          },
+          {
+            "question": "Find the domain and range of f(x) = √(x − 1) and g(x) = |x − 1|.",
+            "answer": "f(x) = √(x − 1): Domain [1, ∞), Range [0, ∞). g(x) = |x − 1|: Domain R, Range [0, ∞).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "√(x−1): D = [1,∞), R = [0,∞)",
+              "|x−1|: D = R, R = [0,∞)"
+            ]
+          },
+          {
+            "question": "If f = {(1, 1), (2, 3), (0, −1), (−1, −3)} is a linear function f(x) = ax + b from Z to Z, find a and b.",
+            "answer": "f(0) = b = −1; f(1) = a + b = 1 ⇒ a − 1 = 1 ⇒ a = 2. Thus f(x) = 2x − 1 (verify f(2) = 3, f(−1) = −3).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "b = −1 from (0, −1)",
+              "a = 2 from (1, 1)"
+            ]
+          },
+          {
+            "question": "If f(x) = x², evaluate [f(1.1) − f(1)] ÷ (1.1 − 1) (Misc. Ex. Q2).",
+            "answer": "(1.21 − 1) ÷ 0.1 = 0.21 ÷ 0.1 = 2.1.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1.1² = 1.21",
+              "0.21 ÷ 0.1 = 2.1"
+            ]
+          },
+          {
+            "question": "Let A = {9, 10, 11, 12, 13} and f(n) = highest prime factor of n. Find the range of f (Misc. Ex. Q12).",
+            "answer": "f(9) = 3, f(10) = 5, f(11) = 11, f(12) = 3, f(13) = 13 ⇒ Range = {3, 5, 11, 13}.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Prime factorise 9–13",
+              "Range = {3, 5, 11, 13}"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-17",
+          "title": "Session 1: Cartesian Products & Relations (Domain, Codomain, Range)",
+          "description": "Construct ordered pairs, Cartesian products A × B and triplets A × A × A (Examples 1–6), represent relations via roster, set-builder, and arrow diagrams (Examples 7–9), and extract domain, codomain, range, and total relation counts.",
+          "subtopics": [
+            "Equality of ordered pairs & Cartesian product A × B, R × R, R × R × R (Examples 1–6, Ex. 2.1)",
+            "Distributive identities: A × (B ∩ C) = (A × B) ∩ (A × C) and A × (B ∪ C) = (A × B) ∪ (A × C)",
+            "Relations as subsets of A × B, arrow diagrams (Figs. 2.4–2.7), domain, codomain, range (Examples 7–9, Ex. 2.2)",
+            "Counting relations: 2ᵖᵠ subsets of A × B"
+          ],
+          "key_concepts": [
+            "Ordered Pairs, Cartesian Products & Cardinality Rules",
+            "Relations: Roster, Set-Builder & Arrow Diagrams",
+            "Domain, Codomain, Range & 2ᵖᵠ Relation Counting"
+          ],
+          "success_criteria": "Can solve ordered-pair equations, reconstruct sets A and B from partial elements of A × B, distinguish codomain from range accurately, and compute relation counts cleanly.",
+          "common_misconceptions": [
+            "Equating Range with Codomain (Range is only the set of elements ACTUALLY hit by arrows; Codomain is the ENTIRE target set B!).",
+            "Assuming A × B = B × A (false unless A = B or one set is empty)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Cartesian Product (A × B)",
+              "definition": "The set of all ordered pairs (a, b) such that a ∈ A and b ∈ B; if n(A) = p and n(B) = q, then n(A × B) = pq.",
+              "si_units": ""
+            },
+            {
+              "concept": "Relation, Domain & Range",
+              "definition": "A relation R from A to B is a subset of A × B; Domain = set of all first coordinates in R, Range = set of all second coordinates in R, Codomain = B.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 8 & Exercise 2.2 Q1 (Domain, Codomain & Range of a Relation)",
+              "problem": "Let A = {1, 2, 3, ..., 14}. Define a relation R from A to A by R = {(x, y) : 3x − y = 0, x, y ∈ A}. Write R in roster form and state its domain, codomain, and range.",
+              "given": "A = {1, 2, ..., 14}; condition 3x − y = 0 ⇔ y = 3x with both x, y ∈ A.",
+              "formula": "Test each x ∈ A and keep only pairs where y = 3x ≤ 14.",
+              "substitution": "Substitute x = 1, 2, 3, 4, 5 into y = 3x.",
+              "calculation": "Step 1: x = 1 ⇒ y = 3 ∈ A → (1, 3).\nStep 2: x = 2 ⇒ y = 6 ∈ A → (2, 6).\nStep 3: x = 3 ⇒ y = 9 ∈ A → (3, 9).\nStep 4: x = 4 ⇒ y = 12 ∈ A → (4, 12).\nStep 5: x = 5 ⇒ y = 15 ∉ A → stop!\nStep 6: Roster form: R = {(1, 3), (2, 6), (3, 9), (4, 12)}.\nStep 7: Domain = {1, 2, 3, 4}; Range = {3, 6, 9, 12}; Codomain = A = {1, 2, 3, ..., 14}.",
+              "finalAnswer": "Domain = {1, 2, 3, 4}; Range = {3, 6, 9, 12}; Codomain = {1, 2, ..., 14}.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Ordered Pairs, Cartesian Products & Cardinality Rules",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 4,
+                  "type": "numerical",
+                  "question": "If (x/3 + 1, y − 2/3) = (5/3, 1/3), find x and y. Also if n(A) = 3, n(B) = 2, and (x, 1), (y, 2), (z, 1) ∈ A × B with distinct x, y, z, find A and B."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Domain, Codomain, Range & 2ᵖᵠ Relation Counting",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 7,
+                  "type": "conceptual",
+                  "question": "Let A = {1, 2, 3, 4, 6} and R = {(a, b) : a, b ∈ A, b is exactly divisible by a}. Write R in roster form and find its domain and range."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Relations: Roster, Set-Builder & Arrow Diagrams",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "arrow diagram relation domain codomain range NCERT fig 2.6",
+              "search_video_query": "relations domain codomain range class 11",
+              "diagram_type": "flowchart",
+              "what_to_make": "Two-oval arrow diagram of Fig. 2.6 showing P = {9, 4, 25} mapping to Q = {5, 3, 2, 1, −2, −3, −5} via 'x is square of y', highlighting 1 ∈ Q left unmapped (so Range ⊂ Codomain) and each P-element having 2 arrows (so NOT a function!)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-18",
+          "title": "Session 2: Functions, Standard Real Functions & Their Graphs",
+          "description": "Distinguish functions from general relations (Examples 10–12), and master the algebraic definitions, domains, ranges, and exact graphs of all standard real functions: identity, constant, polynomial, rational (1/x), modulus |x|, signum, and greatest integer [x] (Figs. 2.8–2.17).",
+          "subtopics": [
+            "Function definition: unique image for every domain element (Examples 10–11, Misc. Ex. Q1)",
+            "Identity f(x) = x, Constant f(x) = c, Polynomial f(x) = x², x³ (Figs. 2.8–2.11)",
+            "Rational function f(x) = 1/x (Fig. 2.12) & exponential/logarithmic awareness per syllabus",
+            "Modulus f(x) = |x| (V-shape, Fig. 2.13) & piecewise graph f(x) = 1 − x, 1, x + 1 (Example 22, Fig. 2.17)",
+            "Signum function (Fig. 2.14) & Greatest Integer Function [x] step graph (Fig. 2.15)"
+          ],
+          "key_concepts": [
+            "Function Qualification Criteria (Unique Image & Boundary Agreement)",
+            "Core Graphs: x², x³, 1/x, and V-Shaped Modulus |x|",
+            "Piecewise Jumps: Signum Function & Greatest Integer Function [x]"
+          ],
+          "success_criteria": "Can instantly verify whether a set of pairs or piecewise rule is a function, sketch all 7 NCERT standard graphs with exact hollow/solid boundary markers, and state each function's exact domain and range.",
+          "common_misconceptions": [
+            "Thinking a many-to-one mapping like {(2, 1), (5, 1), (8, 1)} is not a function (different inputs CAN share the same output; it only fails when ONE input maps to TWO outputs!).",
+            "Drawing Greatest Integer [x] with hollow left endpoint and solid right endpoint (for n ≤ x < n + 1, left dot at (n, n) is SOLID and right dot at (n + 1, n) is HOLLOW!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Function (f : A → B)",
+              "definition": "A relation from A to B in which every element of A has one and only one image in B (no two distinct ordered pairs share the same first element).",
+              "si_units": ""
+            },
+            {
+              "concept": "Greatest Integer Function [x]",
+              "definition": "f : R → R returning the greatest integer less than or equal to x (i.e., [x] = n for n ≤ x < n + 1, n ∈ Z); Domain = R, Range = Z.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Example 22 (Piecewise Function Graph, Fig. 2.17) & Misc. Ex. Q1",
+              "problem": "(a) Sketch and find the domain & range of f(x) = {1 − x for x < 0; 1 for x = 0; x + 1 for x > 0}. (b) Prove f(x) = {x², 0 ≤ x ≤ 3; 3x, 3 ≤ x ≤ 10} is a function while g(x) = {x², 0 ≤ x ≤ 2; 3x, 2 ≤ x ≤ 10} is not.",
+              "given": "Piecewise rules for f and g with boundary overlaps at x = 3 and x = 2.",
+              "formula": "Evaluate both branches at the shared boundary point to test uniqueness of image.",
+              "substitution": "In (a), note 1 − x (x < 0) and x + 1 (x > 0) combine to f(x) = |x| + 1!",
+              "calculation": "Part (a):\nStep 1: For x < 0: f(−1) = 2, f(−2) = 3, f(−3) = 4 (ray with slope −1 going up-left from (0, 1)).\nStep 2: At x = 0: f(0) = 1 (vertex at (0, 1)).\nStep 3: For x > 0: f(1) = 2, f(2) = 3, f(3) = 4 (ray with slope +1 going up-right from (0, 1)).\nStep 4: Domain = R, Range = [1, ∞) — upward-shifted V-graph f(x) = |x| + 1.\nPart (b):\nStep 1: For f at shared point x = 3: first branch gives 3² = 9; second branch gives 3(3) = 9 → unique image f(3) = 9 → f IS a function.\nStep 2: For g at shared point x = 2: first branch gives 2² = 4; second branch gives 3(2) = 6 → 4 ≠ 6, so x = 2 has TWO images → g is NOT a function.",
+              "finalAnswer": "(a) V-graph vertex (0, 1), Range [1, ∞); (b) f is a function (f(3) = 9 unique), g is not (g(2) = 4 and 6).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Piecewise Jumps: Signum Function & Greatest Integer Function [x]",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "conceptual",
+                  "question": "Evaluate [2.99], [−2.01], [0], sgn(−5), and sgn(0), and explain why the range of [x] is Z while the range of sgn(x) is {−1, 0, 1}."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Piecewise Jumps: Signum Function & Greatest Integer Function [x]",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "modulus signum greatest integer function graphs NCERT",
+              "search_video_query": "standard functions and their graphs class 11 maths",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "3-panel coordinate plot showing: (1) y = |x| V-graph through (−3, 3), (0, 0), (3, 3); (2) Signum rays y = 1 (x > 0, hollow at (0, 1)), solid dot (0, 0), y = −1 (x < 0, hollow at (0, −1)); (3) Greatest Integer steps y = n on [n, n + 1) for n = −2, −1, 0, 1, 2 with solid left and hollow right circles."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-19",
+          "title": "Session 3: Finding Domain & Range + Algebra of Real Functions",
+          "description": "Master systematic algebraic methods to determine domains and ranges of rational, square-root, quadratic, and modulus real functions (Ex. 2.3 & Misc. Ex. Q3–Q6), and compute sum, difference, product, and quotient functions cleanly (Examples 16–17).",
+          "subtopics": [
+            "Domain extraction: denominator ≠ 0 (Example 21, Misc. Ex. Q3) & radicand ≥ 0 (Ex. 2.3 Q2, Misc. Ex. Q4)",
+            "Range extraction via inequality bounding (Ex. 2.3 Q5) & solving x in terms of y (Misc. Ex. Q6)",
+            "Algebra of real functions: f + g, f − g, αf, fg, and f/g with g(x) ≠ 0 (Examples 16–17, Misc. Ex. Q7)"
+          ],
+          "key_concepts": [
+            "Two Golden Rules for Domain (Denominator ≠ 0 & Inside √ ≥ 0)",
+            "Range Techniques: Bounding Inequalities & Inversion (x in terms of y)",
+            "Pointwise Algebra of Real Functions (f ± g, fg, f/g)"
+          ],
+          "success_criteria": "Can accurately find the domain and range of every function in Exercise 2.3 and Miscellaneous Exercise 2 (especially √(9 − x²) and x²/(1 + x²)), and state exact domain exclusions for f/g.",
+          "common_misconceptions": [
+            "Stating Range of f(x) = √(9 − x²) as [−3, 3] instead of [0, 3] (the principal square root √ is ALWAYS non-negative ≥ 0!).",
+            "Forgetting to exclude x = 0 in (f/g)(x) = √x / x = x⁻¹/² or x = 3/2 in (x + 1)/(2x − 3)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Quotient of Two Real Functions (f/g)",
+              "definition": "Defined by (f/g)(x) = f(x)/g(x) for all x in the common domain of f and g such that g(x) ≠ 0.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 2.3 Q2(ii) & Miscellaneous Exercise Q6 (Domain & Range Mastery)",
+              "problem": "Find the domain and range of (a) f(x) = √(9 − x²) and (b) g(x) = x²/(1 + x²), x ∈ R.",
+              "given": "Real-valued functions f(x) = √(9 − x²) and g(x) = x²/(1 + x²).",
+              "formula": "Radicand ≥ 0 for real √; invert y = g(x) to require x² ≥ 0.",
+              "substitution": "(a) 9 − x² ≥ 0; (b) y = x²/(1 + x²) ⇒ solve for x².",
+              "calculation": "Part (a) f(x) = √(9 − x²):\nStep 1 (Domain): 9 − x² ≥ 0 ⇒ x² ≤ 9 ⇒ −3 ≤ x ≤ 3 → Domain = [−3, 3].\nStep 2 (Range): Since x ∈ [−3, 3], 0 ≤ x² ≤ 9 ⇒ 0 ≤ 9 − x² ≤ 9.\nStep 3: Take non-negative square root: 0 ≤ √(9 − x²) ≤ 3 → Range = [0, 3].\nPart (b) g(x) = x²/(1 + x²):\nStep 1 (Domain): 1 + x² ≥ 1 ≠ 0 for all x ∈ R → Domain = R.\nStep 2 (Range via inversion): y(1 + x²) = x² ⇒ y + yx² = x² ⇒ x²(1 − y) = y ⇒ x² = y/(1 − y).\nStep 3: Since x² ≥ 0, we need y/(1 − y) ≥ 0 and 1 − y ≠ 0 ⇒ 0 ≤ y < 1 → Range = [0, 1).",
+              "finalAnswer": "(a) D = [−3, 3], R = [0, 3]; (b) D = R, R = [0, 1).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Range Techniques: Bounding Inequalities & Inversion (x in terms of y)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 15,
+                  "type": "numerical",
+                  "question": "Find the range of: (i) f(x) = 2 − 3x, x ∈ R, x > 0; (ii) f(x) = x² + 2, x ∈ R; (iii) f(x) = −|x|, x ∈ R."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Pointwise Algebra of Real Functions (f ± g, fg, f/g)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 17,
+                  "type": "numerical",
+                  "question": "Let f(x) = x + 1 and g(x) = 2x − 3 on R. Find f + g, f − g, fg, and f/g (stating the exact domain of f/g)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Range Techniques: Bounding Inequalities & Inversion (x in terms of y)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "graph of sqrt 9 minus x squared semicircle",
+              "search_video_query": "domain and range of real functions class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Two plots: (1) Upper semicircle y = √(9 − x²) spanning x ∈ [−3, 3] and y ∈ [0, 3] with endpoints (−3, 0), (0, 3), (3, 0); (2) Bell-inverted curve y = x²/(1 + x²) touching (0, 0) and approaching horizontal asymptote y = 1 (dashed line) without crossing it."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

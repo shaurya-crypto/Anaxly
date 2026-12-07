@@ -1,0 +1,511 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Orienting Yourself: The Use of Coordinates",
+      "session_count": 2,
+      "ncert_pdf_filename": "iemh101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "2-D Cartesian Plane",
+          "Quadrant Signs & Axes",
+          "Distance Formula (Baudhāyana-Pythagoras)",
+          "Midpoint Formula",
+          "Collinearity & Reflections",
+          "CG-4 / C-4.5 / CG-9"
+        ],
+        "summary_60s": [
+          "A point P(x, y) is uniquely located by its perpendicular distance x from the y-axis (x-coordinate) and y from the x-axis (y-coordinate); origin is O(0, 0).",
+          "Quadrant signs: Q1 (+, +), Q2 (−, +), Q3 (−, −), Q4 (+, −). Points on the x-axis have form (x, 0) and on the y-axis have form (0, y).",
+          "Ordered pair rule: (x, y) = (y, x) if and only if x = y; otherwise (x, y) ≠ (y, x).",
+          "Horizontal distance between (x₁, y) and (x₂, y) is |x₂ − x₁|; vertical distance between (x, y₁) and (x, y₂) is |y₂ − y₁|.",
+          "Distance between any two points (x₁, y₁) and (x₂, y₂) via Baudhāyana-Pythagoras Theorem is √[(x₂ − x₁)² + (y₂ − y₁)²]; reflection in either axis preserves all side lengths.",
+          "Midpoint M of segment joining S(x₁, y₁) and T(x₂, y₂) is ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2); three points A, B, C are collinear if AB + BC = AC."
+        ],
+        "flashcards": [
+          {
+            "front": "What is the sign pair of coordinates in Quadrant II and Quadrant IV?",
+            "back": "Quadrant II is (−, +) and Quadrant IV is (+, −).",
+            "tag": "Quadrant Signs"
+          },
+          {
+            "front": "Where do the points (−2.9, 0) and (0, −4.5) lie?",
+            "back": "(−2.9, 0) lies on the negative x-axis (y = 0); (0, −4.5) lies on the negative y-axis (x = 0).",
+            "tag": "Axes Trap"
+          },
+          {
+            "front": "What happens to P(x, y) when reflected across the y-axis vs across the x-axis?",
+            "back": "Across the y-axis: (x, y) → (−x, y). Across the x-axis: (x, y) → (x, −y). Side lengths are preserved under reflection.",
+            "tag": "Reflections"
+          },
+          {
+            "front": "State the Distance Formula between A(x₁, y₁) and D(x₂, y₂) and the theorem behind it.",
+            "back": "AD = √[(x₂ − x₁)² + (y₂ − y₁)²], derived directly from the Baudhāyana-Pythagoras Theorem on right triangle AFD.",
+            "tag": "Distance Formula"
+          },
+          {
+            "front": "How do you prove three points M, A, G are collinear without plotting?",
+            "back": "Compute distances MA, AG, and MG. If the sum of the two smaller distances equals the largest distance (e.g., MA + AG = MG), they lie on one straight line.",
+            "tag": "Collinearity"
+          },
+          {
+            "front": "How are the coordinates of midpoint M related to endpoints S(x₁, y₁) and T(x₂, y₂)?",
+            "back": "M = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2), the average of the respective x-coordinates and y-coordinates.",
+            "tag": "Midpoint Rule"
+          },
+          {
+            "front": "Which Indian mathematician formalised zero and negative numbers, making the 4-quadrant plane possible?",
+            "back": "Brahmagupta (c. 628 CE), while Baudhāyana (c. 800 BCE) laid the geometric foundation with the Baudhāyana-Pythagoras Theorem.",
+            "tag": "IKS Heritage"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the distance between A(3, 4) and D(7, 1).",
+            "answer": "5 units",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "AD = √[(7 − 3)² + (1 − 4)²] (0.5m)",
+              "AD = √[4² + (−3)²] = √(16 + 9) = √25 = 5 units (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the reflection of M(9, 6) in the y-axis and its distance from the origin O(0, 0).",
+            "answer": "M′(−9, 6); distance = √117 units",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Reflection in y-axis changes x-sign: M′(−9, 6) (0.5m)",
+              "OM′ = √[(−9)² + 6²] = √(81 + 36) = √117 units (0.5m)"
+            ]
+          },
+          {
+            "question": "Point M(−7, 1) is the midpoint of A(3, −4) and B(x, y). Find B.",
+            "answer": "(−17, 6)",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "(3 + x) ÷ 2 = −7 → x = −17 (0.5m)",
+              "(−4 + y) ÷ 2 = 1 → y = 6; hence B(−17, 6) (0.5m)"
+            ]
+          },
+          {
+            "question": "A circle with centre O(0, 0) passes through A(1, −8). Does E(0, 9) lie inside, on, or outside the circle?",
+            "answer": "Outside the circle",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Radius r = OA = √[1² + (−8)²] = √65 units (0.5m)",
+              "OE = √[0² + 9²] = 9 = √81 > √65, so E lies outside (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the fourth vertex of a rectangular table whose three feet lie at (8, 9), (11, 9), and (11, 7).",
+            "answer": "(8, 7)",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Horizontal side from x = 8 to x = 11; vertical side from y = 7 to y = 9 (0.5m)",
+              "Missing corner pairs x = 8 with y = 7 → (8, 7) (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-15",
+          "title": "Session 1: 2-D Cartesian Plane, Grid Floor Plans & Quadrant Reflections",
+          "description": "Evolution of grid-based coordinates (IKS to Descartes), 2-D axes, plotting points on axes and in all four quadrants, and modelling real floor plans on a coordinate grid.",
+          "subtopics": [
+            "1.1 Introduction & Historical Roots of Coordinate Grids (IKS to Descartes)",
+            "1.2 Settling In: Modelling Floor Plans on a Grid",
+            "1.3 The 2-D Cartesian Coordinate System, Axes & Four Quadrants"
+          ],
+          "key_concepts": [
+            "Cartesian Axes, Origin & Points Lying on Axes",
+            "Four Quadrants, Ordered Pairs & Axis Reflections",
+            "Modelling Floor Plans & Axis-Parallel Distances on a Grid"
+          ],
+          "success_criteria": "Student accurately specifies locations on a 2-D grid, distinguishes (x, y) from (y, x), identifies quadrants or axes for any point, and computes axis-parallel widths on a floor plan (CG-4, C-4.5).",
+          "common_misconceptions": [
+            "Confusing x-coordinate (distance from y-axis) with distance from x-axis, leading to swapped coordinates.",
+            "Thinking (0, 4) lies on the x-axis because the non-zero value is misread as x.",
+            "Assuming (x, y) and (y, x) represent the same point even when x ≠ y."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Coordinates of a Point P(x, y)",
+              "definition": "x is the perpendicular distance of P from the y-axis measured along the x-axis, and y is the perpendicular distance of P from the x-axis measured along the y-axis; origin O is (0, 0).",
+              "si_units": "units"
+            },
+            {
+              "concept": "Ordered Pair Uniqueness",
+              "definition": "If x ≠ y then (x, y) ≠ (y, x); (x, y) = (y, x) if and only if x = y.",
+              "si_units": ""
+            },
+            {
+              "concept": "Axis-Parallel Distance Property",
+              "definition": "Distance between (x₁, y) and (x₂, y) is |x₂ − x₁|; distance between (x, y₁) and (x, y₂) is |y₂ − y₁|.",
+              "si_units": "units"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "Exercise Set 1.1 (Q1 i–iv, Fig. 1.3)",
+              "problem": "In Reiaan's room plan (Fig. 1.3), the room door extends from D₁(8, 0) to R₁(11.5, 0) along the x-axis, and the bathroom door extends from B₁(0, 1.5) to B₂(0, 4) along the y-axis. Find the width of each door and compare them.",
+              "given": "Room door endpoints D₁(8, 0) and R₁(11.5, 0); Bathroom door endpoints B₁(0, 1.5) and B₂(0, 4); Scale: 1 unit = 1 ft.",
+              "formula": "Horizontal distance = |x₂ − x₁|; Vertical distance = |y₂ − y₁|",
+              "substitution": "Room door width D₁R₁ = |11.5 − 8|; Bathroom door width B₁B₂ = |4 − 1.5|",
+              "calculation": "D₁R₁ = 3.5 ft; B₁B₂ = 2.5 ft. Comparing widths: 2.5 ft < 3.5 ft, so the bathroom door is narrower by 3.5 − 2.5 = 1 ft.",
+              "finalAnswer": "Room door = 3.5 ft, Bathroom door = 2.5 ft (bathroom door is narrower)",
+              "unit": "ft",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Reiaan's Room & Bathroom Doors on Axes",
+                "points": "(8, 0), (11.5, 0), (0, 1.5), (0, 4)",
+                "segments": [
+                  "{\"start\":[8,0],\"end\":[11.5,0],\"label\":\"D₁R₁ = 3.5 ft\"}",
+                  "{\"start\":[0,1.5],\"end\":[0,4],\"label\":\"B₁B₂ = 2.5 ft\"}"
+                ],
+                "what": "Plot axis-aligned door segments D₁(8, 0) to R₁(11.5, 0) on x-axis and B₁(0, 1.5) to B₂(0, 4) on y-axis with exact length annotations."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise Set 1.2 (Q1, Fig. 1.5)",
+              "problem": "Reiaan's rectangular study table has three feet at (8, 9), (11, 9), and (11, 7). Find the coordinates of the fourth foot, the length, and the width of the table.",
+              "given": "Three corners of an axis-aligned rectangle: A(8, 9), B(11, 9), C(11, 7).",
+              "formula": "Opposite sides of an axis-aligned rectangle share x- or y-coordinates; length = |x₂ − x₁|, width = |y₂ − y₁|.",
+              "substitution": "Fourth vertex D must have x = 8 (same as A) and y = 7 (same as C). Length = |11 − 8|; Width = |9 − 7|.",
+              "calculation": "D = (8, 7). Length = 11 − 8 = 3 ft. Width = 9 − 7 = 2 ft. Height cannot be determined from a 2-D floor map.",
+              "finalAnswer": "Fourth foot at (8, 7); length = 3 ft, width = 2 ft",
+              "unit": "ft",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Rectangular Study Table Feet on Floor Grid",
+                "points": "A(8, 9), B(11, 9), C(11, 7), D(8, 7)",
+                "polygons": [
+                  "{\"points\":[[8,9],[11,9],[11,7],[8,7]],\"label\":\"Table 3 ft × 2 ft\",\"fillColor\":\"#10B981\",\"fillOpacity\":0.22}"
+                ],
+                "what": "Plot A(8, 9), B(11, 9), C(11, 7), and deduced D(8, 7) joined as rectangle ABCD with side lengths 3 ft and 2 ft."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Cartesian Axes, Origin & Points Lying on Axes",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 7,
+                  "type": "conceptual",
+                  "question": "What is the x-coordinate of any point on the y-axis, and what is the y-coordinate of any point on the x-axis?"
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 12,
+                  "type": "conceptual",
+                  "question": "Point W has x-coordinate 5. Predict the general coordinates of any point H on the line through W parallel to the y-axis. Which quadrants can H lie in?"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Four Quadrants, Ordered Pairs & Axis Reflections",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 7,
+                  "type": "reasoning",
+                  "question": "Does point Q(y, x) ever coincide with point P(x, y)? Justify when (x, y) = (y, x)."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 12,
+                  "type": "application",
+                  "question": "Given R(3, 0), A(0, −2), M(−5, −2), and P(−5, 2), identify two points that are mirror images of each other in an axis and name that axis."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Modelling Floor Plans & Axis-Parallel Distances on a Grid",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 8,
+                  "type": "application",
+                  "question": "In Fig. 1.5, the dining room extends horizontally from P(−6, 0) to A(12, 0) with width 15 ft below the x-axis. Find the coordinates of the four corners of the dining room and the feet of a 5 ft × 3 ft table placed precisely at its centre."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Cartesian Axes, Origin & Points Lying on Axes",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "cartesian plane axes origin points labeled",
+              "search_video_query": "cartesian coordinate plane axes origin class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Draw x-axis from −7 to 7 and y-axis from −5 to 5 with origin O(0, 0). Plot and label E(−2.9, 0), B(4.5, 0), H(0, 4), and G(0, −4.5) reproducing Fig. 1.2."
+            },
+            {
+              "concept_title": "Four Quadrants, Ordered Pairs & Axis Reflections",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "four quadrants cartesian coordinate signs diagram",
+              "search_video_query": "four quadrants coordinates plotting class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Draw 4-quadrant coordinate plane (x: −8 to 7, y: −5 to 5), label Quadrants I (+,+), II (−,+), III (−,−), IV (+,−), plot Q(−5, 3) and S(3, −5) from Fig. 1.4, and show dashed perpendicular drops to both axes."
+            },
+            {
+              "concept_title": "Modelling Floor Plans & Axis-Parallel Distances on a Grid",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "room floor plan coordinate grid layout",
+              "search_video_query": "floor plan coordinate geometry application class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Reiaan's room rectangle O(0, 0), A(12, 0), B(12, 10), C(0, 10) and bathroom O(0, 0), F(0, 9), R(−6, 9), P(−6, 0); mark study table rectangle with vertices (8, 9), (11, 9), (11, 7), (8, 7) and door segment D₁(8, 0) to R₁(11.5, 0)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2026-12-16",
+          "title": "Session 2: Distance Formula, Midpoint, Collinearity & Geometric Proofs",
+          "description": "Deriving the 2-D distance formula via Baudhāyana-Pythagoras Theorem, verifying length preservation under reflections, applying midpoint and trisection relations, and testing collinearity, circles, and squares.",
+          "subtopics": [
+            "1.4 Distance Between Two Points in the 2-D Plane",
+            "Reflection in Axes & Preservation of Side Lengths",
+            "Midpoint Formula, Collinearity & Coordinate Geometry Applications"
+          ],
+          "key_concepts": [
+            "Distance Formula Derivation via Baudhāyana-Pythagoras Theorem",
+            "Reflections & Distance Preservation Across Quadrants",
+            "Collinearity Test & Shape Verification (Triangles, Squares, Circles)",
+            "Midpoint Formula & Reverse Endpoint Problems"
+          ],
+          "success_criteria": "Student computes distances across all four quadrants, checks collinearity and polygon types algebraically, tests whether points lie inside/on/outside a circle, and finds midpoints or missing endpoints (C-4.5, CG-9).",
+          "common_misconceptions": [
+            "Forgetting to handle double negatives in (x₂ − x₁) when x₁ is negative (e.g., computing −3 − (−7) as −10 instead of +4).",
+            "Forgetting the square root at the final step of the distance formula or writing √(a² + b²) = a + b.",
+            "Subtracting coordinates instead of adding them when computing the midpoint."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "2-D Distance Formula",
+              "definition": "For any two points A(x₁, y₁) and D(x₂, y₂), AD = √[(x₂ − x₁)² + (y₂ − y₁)²], independent of sign of shifts.",
+              "si_units": "units"
+            },
+            {
+              "concept": "Midpoint Relation",
+              "definition": "The midpoint M of segment ST with S(x₁, y₁) and T(x₂, y₂) has coordinates ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2).",
+              "si_units": ""
+            },
+            {
+              "concept": "Distance-Based Collinearity Condition",
+              "definition": "Three points P, Q, R are collinear if and only if the sum of the two shorter pairwise distances equals the longest distance.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Section 1.4 Worked Derivation (Fig. 1.6 & 1.7)",
+              "problem": "Find the lengths of all three sides AD, DM, and MA of acute-angled △ADM with vertices A(3, 4), D(7, 1), and M(9, 6).",
+              "given": "Vertices A(3, 4), D(7, 1), M(9, 6) in Quadrant I.",
+              "formula": "Distance d = √[(x₂ − x₁)² + (y₂ − y₁)²]",
+              "substitution": "AD = √[(7 − 3)² + (1 − 4)²]; DM = √[(9 − 7)² + (6 − 1)²]; MA = √[(9 − 3)² + (6 − 4)²]",
+              "calculation": "AD = √[4² + (−3)²] = √(16 + 9) = √25 = 5; DM = √[2² + 5²] = √(4 + 25) = √29; MA = √[6² + 2²] = √(36 + 4) = √40.",
+              "finalAnswer": "AD = 5 units, DM = √29 units, MA = √40 units",
+              "unit": "units",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "△ADM and Right-Triangle Distance Legs",
+                "points": "A(3, 4), D(7, 1), M(9, 6), C(3, 1)",
+                "polygons": [
+                  "{\"points\":[[3,4],[7,1],[9,6]],\"label\":\"△ADM\",\"fillColor\":\"#3B82F6\",\"fillOpacity\":0.18}"
+                ],
+                "segments": [
+                  "{\"start\":[3,4],\"end\":[3,1],\"label\":\"AC = 3\"}",
+                  "{\"start\":[3,1],\"end\":[7,1],\"label\":\"CD = 4\"}"
+                ],
+                "what": "Plot △ADM with vertices A(3, 4), D(7, 1), M(9, 6) and auxiliary right triangle legs AC = 3 and CD = 4 at C(3, 1)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "End-of-Chapter Exercises (Q6)",
+              "problem": "Check without plotting whether the points M(−3, −4), A(0, 0), and G(6, 8) lie on the same straight line.",
+              "given": "Points M(−3, −4), A(0, 0), G(6, 8).",
+              "formula": "d = √[(x₂ − x₁)² + (y₂ − y₁)²]; collinear if MA + AG = MG.",
+              "substitution": "MA = √[(0 − (−3))² + (0 − (−4))²]; AG = √[(6 − 0)² + (8 − 0)²]; MG = √[(6 − (−3))² + (8 − (−4))²]",
+              "calculation": "MA = √(3² + 4²) = √(9 + 16) = √25 = 5; AG = √(6² + 8²) = √(36 + 64) = √100 = 10; MG = √(9² + 12²) = √(81 + 144) = √225 = 15. Since MA + AG = 5 + 10 = 15 = MG, the points are collinear.",
+              "finalAnswer": "Yes, M, A, and G lie on the same straight line",
+              "unit": "",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Collinearity Verification: M(−3, −4), A(0, 0), G(6, 8)",
+                "points": "M(-3, -4), A(0, 0), G(6, 8)",
+                "segments": [
+                  "{\"start\":[-3,-4],\"end\":[0,0],\"label\":\"MA = 5\"}",
+                  "{\"start\":[0,0],\"end\":[6,8],\"label\":\"AG = 10\"}"
+                ],
+                "what": "Plot M(−3, −4), A(0, 0), and G(6, 8) joined by segments MA = 5 and AG = 10 along a single line (total MG = 15)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "End-of-Chapter Exercises (Q10 & Q12)",
+              "problem": "(a) M(−7, 1) is the midpoint of A(3, −4) and B(x, y). Find B. (b) Show that A(1, −8), B(−4, 7), and C(−7, −4) lie on a circle K centred at O(0, 0), and check where D(−5, 6) lies relative to K.",
+              "given": "(a) M(−7, 1), A(3, −4); (b) O(0, 0), A(1, −8), B(−4, 7), C(−7, −4), D(−5, 6).",
+              "formula": "Midpoint: (xₘ, yₘ) = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2); Distance from origin: OP = √(x² + y²).",
+              "substitution": "(a) −7 = (3 + x) ÷ 2 and 1 = (−4 + y) ÷ 2; (b) OA = √[1² + (−8)²], OB = √[(−4)² + 7²], OC = √[(−7)² + (−4)²], OD = √[(−5)² + 6²].",
+              "calculation": "(a) 3 + x = −14 → x = −17; −4 + y = 2 → y = 6 → B(−17, 6). (b) OA = √(1 + 64) = √65, OB = √(16 + 49) = √65, OC = √(49 + 16) = √65, so radius r = √65. OD = √(25 + 36) = √61 < √65, hence D lies inside circle K.",
+              "finalAnswer": "(a) B(−17, 6); (b) Radius = √65 units, D lies inside circle K",
+              "unit": "units",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Circle K (r = √65) and Interior Point D(−5, 6)",
+                "points": "O(0, 0), A(1, -8), B(-4, 7), C(-7, -4), D(-5, 6)",
+                "circles": [
+                  "{\"center\":[0,0],\"radius\":8.062,\"label\":\"r = √65\",\"fillColor\":\"#3B82F6\",\"fillOpacity\":0.12}"
+                ],
+                "what": "Plot circle centred at O(0, 0) with radius √65 ≈ 8.06 passing through A(1, −8), B(−4, 7), C(−7, −4), and point D(−5, 6) strictly inside (OD = √61 < √65)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "End-of-Chapter Exercises (Q16)",
+              "problem": "Show whether A(2, 1), B(−1, 2), C(−2, −1), and D(1, −2) form a square, and find its area.",
+              "given": "Four vertices A(2, 1), B(−1, 2), C(−2, −1), D(1, −2).",
+              "formula": "Square requires 4 equal sides (AB = BC = CD = DA) and equal diagonals (AC = BD); Area = side².",
+              "substitution": "AB = √[(−1 − 2)² + (2 − 1)²]; BC = √[(−2 − (−1))² + (−1 − 2)²]; CD = √[(1 − (−2))² + (−2 − (−1))²]; DA = √[(2 − 1)² + (1 − (−2))²]; AC = √[(−2 − 2)² + (−1 − 1)²]; BD = √[(1 − (−1))² + (−2 − 2)²].",
+              "calculation": "AB = √(9 + 1) = √10; BC = √(1 + 9) = √10; CD = √(9 + 1) = √10; DA = √(1 + 9) = √10. Diagonals: AC = √(16 + 4) = √20; BD = √(4 + 16) = √20. Since all sides equal √10 and both diagonals equal √20, ABCD is a square. Area = (√10)² = 10 sq. units.",
+              "finalAnswer": "Yes, ABCD is a square with area 10 sq. units",
+              "unit": "sq. units",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Square ABCD Verification & Equal Diagonals",
+                "points": "A(2, 1), B(-1, 2), C(-2, -1), D(1, -2)",
+                "polygons": [
+                  "{\"points\":[[2,1],[-1,2],[-2,-1],[1,-2]],\"label\":\"Square ABCD (Area = 10)\",\"fillColor\":\"#10B981\",\"fillOpacity\":0.2}"
+                ],
+                "segments": [
+                  "{\"start\":[2,1],\"end\":[-2,-1],\"label\":\"AC = √20\"}",
+                  "{\"start\":[-1,2],\"end\":[1,-2],\"label\":\"BD = √20\"}"
+                ],
+                "what": "Plot vertices A(2, 1), B(−1, 2), C(−2, −1), D(1, −2) joined into square ABCD with diagonals AC and BD of length √20."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Distance Formula Derivation via Baudhāyana-Pythagoras Theorem",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 14,
+                  "type": "application",
+                  "question": "On an 800 × 600 pixel screen, circle 1 has centre A(100, 150) and radius 80 px, while circle 2 has centre B(250, 230) and radius 100 px. Determine whether the two circles intersect."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Reflections & Distance Preservation Across Quadrants",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 11,
+                  "type": "conceptual",
+                  "question": "When △ADM in Quadrant I is reflected in the y-axis to △A′D′M′ in Quadrant II, what remains unchanged and what changes? Does the same hold for reflection in the x-axis?"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Collinearity Test & Shape Verification (Triangles, Squares, Circles)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 12,
+                  "type": "numerical",
+                  "question": "Use the distance method to check whether R(−5, −1), B(−2, −5), and C(4, −12) lie on the same straight line."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Midpoint Formula & Reverse Endpoint Problems",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "numerical",
+                  "question": "Find the points of trisection P and Q of segment AB joining A(4, 7) and B(16, −2)."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "numerical",
+                  "question": "The midpoints of the sides of △ABC are D(5, 1), E(6, 5), and F(0, 3). Find the coordinates of vertices A, B, and C."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Distance Formula Derivation via Baudhāyana-Pythagoras Theorem",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "distance formula right triangle coordinate plane",
+              "search_video_query": "distance formula derivation pythagoras theorem class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot △ADM with A(3, 4), D(7, 1), M(9, 6); add dashed legs AC from (3, 4) to C(3, 1) (length 3) and CD from (3, 1) to (7, 1) (length 4) showing right angle at C and hypotenuse AD = 5."
+            },
+            {
+              "concept_title": "Reflections & Distance Preservation Across Quadrants",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "triangle reflection across y axis coordinates",
+              "search_video_query": "reflection of triangle across axes coordinate geometry",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot △ADM at A(3, 4), D(7, 1), M(9, 6) in Q1 and its y-axis mirror image △A′D′M′ at A′(−3, 4), D′(−7, 1), M′(−9, 6) in Q2 with dashed right-triangle legs C(3, 1) and C′(−3, 1), matching Fig. 1.9."
+            },
+            {
+              "concept_title": "Collinearity Test & Shape Verification (Triangles, Squares, Circles)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "square vertices coordinate plane diagonals equal",
+              "search_video_query": "proving square using distance formula class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot polygon ABCD with vertices A(2, 1), B(−1, 2), C(−2, −1), D(1, −2), label each side √10, and draw dashed diagonals AC and BD intersecting at origin O(0, 0)."
+            },
+            {
+              "concept_title": "Midpoint Formula & Reverse Endpoint Problems",
+              "preferred_tool": "draw_table",
+              "search_image_query": "midpoint formula coordinate geometry table examples",
+              "search_video_query": "midpoint formula coordinate geometry class 9",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Create 5-column verification table from p. 13 with columns [Point S, Point M, Point T, Is M Midpoint?, Check ((x₁+x₂)÷2, (y₁+y₂)÷2)] for rows (−3,0)|(0,0)|(3,0), (2,3)|(3,4)|(4,5), (0,0)|(0,5)|(0,−10), (−8,7)|(0,−2)|(6,−3)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

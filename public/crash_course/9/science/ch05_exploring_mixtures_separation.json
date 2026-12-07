@@ -1,0 +1,396 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Science",
+      "term": "Mid-Term",
+      "chapter_number": 5,
+      "chapter_title": "Exploring Mixtures and their Separation",
+      "session_count": 2,
+      "ncert_pdf_filename": "iesc105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-29",
+          "2026-12-30"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Solutions, Suspensions & Colloids (Particle Size & Tyndall Effect)",
+          "Concentration (% m/m, % m/v, % v/v)",
+          "Solubility Curves & Crystallization",
+          "Distillation vs Fractional Distillation (25°C Rule)",
+          "Paper Chromatography, Separating Funnel & Sublimation",
+          "Centrifugation (Paperfuge) & Coagulation (Alum)"
+        ],
+        "summary_60s": [
+          "Particle diameter separates the 3 mixture classes: True Solution (< 1 nm, homogeneous, transparent, passes filter, NO Tyndall effect), Colloid (1–1000 nm, heterogeneous, does NOT settle, passes ordinary filter, SHOWS Tyndall effect — e.g., milk, blood, fog, smoke), Suspension (> 1000 nm, heterogeneous, visible, settles, separated by filtration, shows Tyndall effect when stirred).",
+          "Three percentage concentration formulas: % m/m = (mass solute ÷ mass solution) × 100; % m/v = (mass solute in g ÷ volume solution in mL) × 100 (e.g., 0.9% m/v hospital saline); % v/v = (volume solute ÷ volume solution) × 100 (e.g., 5% v/v vinegar). Always use TOTAL solution mass/volume in the denominator!",
+          "Solid solubility generally INCREASES with temperature (enabling Crystallization upon slow cooling of a hot saturated solution — purer than evaporation); gas solubility in liquids DECREASES as temperature rises.",
+          "Homogeneous separation: Crystallization (pure solid crystals, e.g., blue CuSO₄), Simple Distillation (miscible liquids with BP difference ≥ 25°C, e.g., acetone 56°C & water 100°C; Kannauj Deg-Bhapka ittar), Fractional Distillation (BP difference < 25°C, e.g., crude petroleum), Paper Chromatography (different affinity/mobility with solvent & paper — water level MUST stay BELOW ink spot!).",
+          "Heterogeneous separation: Separating Funnel (immiscible liquids of different densities, e.g., oil on top of water), Sublimation/Deposition (camphor/naphthalene/NH₄Cl/dry ice from sand/salt), Centrifugation (high-speed spinning separates blood plasma/RBCs — low-cost Paperfuge), Coagulation (alum/fitkari clumps fine mud; acid coagulates milk proteins into paneer).",
+          "Alloys (brass ~80% Cu + 20% Zn; bronze ~80% Cu + 20% Sn; stainless steel) are homogeneous solid solutions whose components cannot be separated by physical methods."
+        ],
+        "flashcards": [
+          {
+            "front": "Why does milk show the Tyndall effect while salt water does not?",
+            "back": "Salt water is a true solution (particles < 1 nm, too small to scatter light). Milk is a colloid (particles 1–1000 nm, large enough to scatter a laser beam).",
+            "tag": "Activity 5.1"
+          },
+          {
+            "front": "What is the #1 calculation trap in % m/m concentration problems?",
+            "back": "Forgetting to ADD solute + solvent for the denominator! Example: 20 g sugar in 80 g water → total mass = 100 g → (20 ÷ 100) × 100 = 20% m/m (NOT 20 ÷ 80 = 25%!).",
+            "tag": "Exam Trap"
+          },
+          {
+            "front": "Why is Crystallization better than simple Evaporation for purifying copper sulfate or sugar?",
+            "back": "Evaporation can char/decompose heat-sensitive solids and traps soluble impurities in the residue; slow cooling in crystallization leaves soluble impurities behind in the solution and yields pure, well-shaped crystals.",
+            "tag": "Board Favorite"
+          },
+          {
+            "front": "When do you use Simple Distillation vs Fractional Distillation for two miscible liquids?",
+            "back": "Simple Distillation: boiling point difference ≥ 25°C (e.g., acetone 56°C & water 100°C, ΔT = 44°C). Fractional Distillation: BP difference < 25°C (e.g., alcohol 78°C & benzene 80°C, or crude oil).",
+            "tag": "25°C Rule"
+          },
+          {
+            "front": "In Paper Chromatography (Activity 5.5), why must the pencil baseline & ink spot stay ABOVE the solvent level?",
+            "back": "If the spot dips below the water/solvent, the ink dissolves directly into the liquid pool instead of rising up the paper by capillary action. (And pencil graphite doesn't dissolve/smudge unlike ink!)",
+            "tag": "Lab Trap"
+          },
+          {
+            "front": "Give the exact 3-step sequence to separate a mixture of Sand, Common Salt, and Naphthalene (Exercise Q11).",
+            "back": "1) Sublimation → separates naphthalene onto funnel walls; 2) Dissolve residue in water & Filtration → separates insoluble sand; 3) Evaporation/Crystallization → recovers common salt.",
+            "tag": "Multi-Step Separation"
+          },
+          {
+            "front": "What are the dispersed phase and dispersion medium of blood, and what happens if blood acted like a true suspension?",
+            "back": "Dispersed phase = blood cells (RBC, WBC, platelets); Dispersion medium = liquid plasma. If it were a suspension, cells would settle in blood vessels and block circulation!",
+            "tag": "Exercise Q10"
+          },
+          {
+            "front": "Differentiate Oil-in-Water vs Water-in-Oil emulsions with examples.",
+            "back": "Oil-in-water (oil dispersed in water): milk, vanishing cream. Water-in-oil (water dispersed in oil): butter, cold cream, body lotions.",
+            "tag": "Colloid Special"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Student A dissolves 20 g sugar in 80 g water; Student C dissolves 30 g sugar in 80 g water. Find % m/m of both.",
+            "answer": "A: (20 ÷ 100) × 100 = 20% m/m. C: (30 ÷ 110) × 100 = 27.27% m/m (most concentrated).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "A = 20 ÷ (20 + 80) = 20% (0.5m)",
+              "C = 30 ÷ (30 + 80) = 27.27% (0.5m)"
+            ]
+          },
+          {
+            "question": "A 120 g brass alloy contains 70% copper by mass (rest zinc). Find the masses of copper and zinc.",
+            "answer": "Copper = 70% of 120 g = 84 g; Zinc = 120 − 84 = 36 g.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Cu = 0.70 × 120 = 84 g (0.5m)",
+              "Zn = 36 g (0.5m)"
+            ]
+          },
+          {
+            "question": "From Table 5.4, potassium nitrate solubility at 40°C is 62 g per 100 g water. How much KNO₃ saturates 50 g of water at 40°C?",
+            "answer": "62 × (50 ÷ 100) = 31 g.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Scales 62 g per 100 g to 50 g water (0.5m)",
+              "31 g (0.5m)"
+            ]
+          },
+          {
+            "question": "Can simple distillation separate alcohol (78°C) and chloroform (61°C)? Why or why not?",
+            "answer": "No — boiling point difference is 78 − 61 = 17°C (< 25°C), so fractional distillation is needed instead.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Computes ΔBP = 17°C < 25°C (0.5m)",
+              "States fractional distillation required (0.5m)"
+            ]
+          },
+          {
+            "question": "Cooking oil (1 L = 910 g) is mixed with water (1 L = 1000 g). Which layer floats on top and which apparatus separates them?",
+            "answer": "Oil floats on top (lower density 0.91 g mL⁻¹ < 1.0 g mL⁻¹); separated using a Separating Funnel.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Oil on top due to lower density (0.5m)",
+              "Separating funnel (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-29",
+          "title": "Session 1: Solutions, Colloids, Suspensions, Concentration & Solubility Curves",
+          "description": "Classifying homogeneous vs heterogeneous mixtures via particle size and Tyndall effect (Activity 5.1), calculating % m/m, % m/v, and % v/v concentrations (ORS, saline, vinegar), and interpreting temperature-solubility curves.",
+          "subtopics": [
+            "5.1–5.2 Homogeneous vs Heterogeneous Mixtures & Activity 5.1 (Salt, Chalk, Milk + Laser)",
+            "5.2.1–5.2.2 Solution Concentration (% m/m, % m/v, % v/v; ORS by Dilip Mahalanabis, 0.9% Saline)",
+            "5.2.3 Solubility of Solids vs Gases & Solubility Curves (Activity 5.2, Table 5.4)",
+            "5.4.3–5.5 Suspensions, Colloids (Emulsions, Dispersed Phase/Medium) & Tyndall Effect"
+          ],
+          "key_concepts": [
+            "Solutions, Colloids & Suspensions: Particle Size & Tyndall Effect (Table 5.1)",
+            "Concentration Formulas (% m/m, % m/v, % v/v) & Calculations",
+            "Temperature-Solubility Curves & Saturated Solutions (Activity 5.2)"
+          ],
+          "success_criteria": "Student classifies any everyday mixture accurately, computes all three concentration percentages without denominator traps, and predicts crystal precipitation mass from solubility curves.",
+          "common_misconceptions": [
+            "Assuming milk or blood is homogeneous because it looks uniform to the naked eye (both are HETEROGENEOUS colloids!).",
+            "Dividing solute mass by SOLVENT mass instead of TOTAL SOLUTION mass in % m/m.",
+            "Assuming gas solubility in water increases with temperature like solids (gases become LESS soluble when heated)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Tyndall Effect",
+              "definition": "The scattering of a beam of light by colloidal particles (1–1000 nm) or suspended particles (> 1000 nm), making the path of light visible; not shown by true solutions (< 1 nm).",
+              "si_units": ""
+            },
+            {
+              "concept": "Solubility",
+              "definition": "The maximum mass of a solute that can dissolve in a fixed quantity (100 g or 100 mL) of solvent at a specified temperature to form a saturated solution.",
+              "si_units": "g per 100 g solvent"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 75,
+              "exact_heading": "Examples 5.1–5.3 & Exercise Q4(i) (Concentration Percentages)",
+              "problem": "A cake dry mix has 75 g sugar, 420 g flour, and 5 g baking soda. Find the % m/m concentration of each component.",
+              "given": "m_sugar = 75 g, m_flour = 420 g, m_soda = 5 g.",
+              "formula": "% m/m = (mass of component ÷ total mass of mixture) × 100.",
+              "substitution": "Total mass = 75 + 420 + 5 = 500 g. Sugar = (75 ÷ 500) × 100; Flour = (420 ÷ 500) × 100; Baking soda = (5 ÷ 500) × 100.",
+              "calculation": "Sugar = 15% m/m; Flour = 84% m/m; Baking soda = 1% m/m. Check sum: 15% + 84% + 1% = 100%.",
+              "finalAnswer": "Sugar = 15% m/m, Flour = 84% m/m, Baking soda = 1% m/m",
+              "unit": "% m/m",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot mass-by-mass composition bar chart of the baking mixture (Flour 84%, Sugar 15%, Baking Soda 1%).",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Flour (84%)", "value": 84, "color": "#f59e0b" },
+                    { "label": "Sugar (15%)", "value": 15, "color": "#38bdf8" },
+                    { "label": "Baking Soda (1%)", "value": 1, "color": "#22c55e" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 77,
+              "exact_heading": "Section 5.3.1 & Fig. 5.6 (Cooling a Saturated Solution of Compound B)",
+              "problem": "A saturated solution of Compound B in 100 g water at 60°C (solubility 287 g/100 g) is slowly cooled to 40°C (solubility 241 g/100 g). How much pure solid crystallises out?",
+              "given": "Solvent = 100 g water; Solubility at 60°C = 287 g; Solubility at 40°C = 241 g.",
+              "formula": "Crystallised mass = Solubility(T_high) − Solubility(T_low).",
+              "substitution": "Mass deposited = 287 g − 241 g.",
+              "calculation": "287 − 241 = 46 g of pure Compound B separates out as crystals.",
+              "finalAnswer": "46",
+              "unit": "g",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Compare solubility at 60°C (287 g/100 g) vs 40°C (241 g/100 g) showing the 46 g crystallised solute precipitate.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "At 60°C (287 g)", "value": 287, "color": "#ef4444" },
+                    { "label": "At 40°C (241 g)", "value": 241, "color": "#38bdf8" },
+                    { "label": "Crystals Formed (46 g)", "value": 46, "color": "#22c55e" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Solutions, Colloids & Suspensions: Particle Size & Tyndall Effect (Table 5.1)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 90,
+                  "type": "conceptual",
+                  "question": "Complete Table 5.2 comparing Solution, Suspension, and Colloid across particle size, settling, filtration, Tyndall effect, and examples, and evaluate Assertion/Reason Q6."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Concentration Formulas (% m/m, % m/v, % v/v) & Calculations",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 76,
+                  "type": "numerical",
+                  "question": "Two tablespoons (15 mL each) of orange concentrate are mixed with water to make 150 mL juice. Find % v/v (Pause and Ponder Q2). Also find zinc oxide mass in 300 g of 4% m/m talcum powder (Q1)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Temperature-Solubility Curves & Saturated Solutions (Activity 5.2)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 92,
+                  "type": "competency",
+                  "question": "Using Table 5.4, compare how strongly temperature (10°C → 80°C) affects KNO₃ (21→167 g) vs NaCl (36→37 g), and predict what happens when saturated KCl at 80°C cools to 25°C. (Exercise Q13)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Solutions, Colloids & Suspensions: Particle Size & Tyndall Effect (Table 5.1)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "solution colloid suspension tyndall effect table",
+              "search_video_query": "animated short video tyndall effect colloids solutions",
+              "diagram_type": "table",
+              "what_to_make": "Complete NCERT Table 5.1: Solution (< 1 nm, homogeneous, no Tyndall), Colloid (1–1000 nm, heterogeneous, stable, Tyndall YES), Suspension (> 1000 nm, settles, filterable, Tyndall YES when stirred)."
+            },
+            {
+              "concept_title": "Concentration Formulas (% m/m, % m/v, % v/v) & Calculations",
+              "preferred_tool": "draw_table",
+              "search_image_query": "mass volume percentage solution concentration formulas",
+              "search_video_query": "animated short video concentration percentage calculations",
+              "diagram_type": "table",
+              "what_to_make": "3-row formula card: % m/m (milk powder, brass), % m/v (0.9% hospital saline, 5% glucose drip), % v/v (5% vinegar, 1% pesticide spray), flagging 'Total Solution' in every denominator."
+            },
+            {
+              "concept_title": "Temperature-Solubility Curves & Saturated Solutions (Activity 5.2)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "solubility curve temperature potassium nitrate salt",
+              "search_video_query": "animated short video solubility curves temperature class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Table 5.4 solubility curves on T ∈ [10, 80]°C: steep KNO₃ (21 → 167 g), moderate NH₄Cl (24 → 66 g) & KCl (35 → 54 g), and nearly flat NaCl (36 → 37 g)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2026-12-30",
+          "title": "Session 2: Separation Techniques for Homogeneous & Heterogeneous Mixtures",
+          "description": "Mastering physical-property principles and apparatus setups for Crystallization, Distillation/Fractional Distillation, Paper Chromatography, Separating Funnel, Sublimation, Centrifugation, and Coagulation.",
+          "subtopics": [
+            "5.3.1–5.3.3 Homogeneous Separation: Crystallization (CuSO₄, Activity 5.3), Distillation (Acetone-Water, Deg-Bhapka, Crude Oil), Paper Chromatography (Activity 5.5)",
+            "5.4.1–5.4.2 Immiscible Liquids (Separating Funnel, Activity 5.6), Sublimation & Deposition (Camphor-Sand, Activity 5.7) & Alloys",
+            "5.4.3 Centrifugation (Blood Bank & Paperfuge, Activity 5.8) & Coagulation (Alum in Muddy Water, Paneer)",
+            "Multi-Step Separation Schemes & Exercise Table 5.3 / Q11 / Q15 Mastery"
+          ],
+          "key_concepts": [
+            "Homogeneous Separation: Crystallization, Distillation & Chromatography",
+            "Heterogeneous Separation: Separating Funnel & Sublimation",
+            "Centrifugation (Paperfuge), Coagulation (Alum) & Multi-Step Separation"
+          ],
+          "success_criteria": "Student selects the exact separation method based on underlying physical property (solubility vs T, BP difference ≥ 25°C, paper/solvent mobility, density, sublimability, centrifugal density, coagulation) and chains methods for 3-component mixtures.",
+          "common_misconceptions": [
+            "Attempting simple distillation on miscible liquids with BP difference < 25°C (such as acetone 56°C & alcohol 78°C, ΔT = 22°C; requires fractional distillation!).",
+            "Thinking cooling a hot saturated solution rapidly in ice gives BETTER crystals (rapid cooling yields small, poorly formed crystals; slow undisturbed cooling produces large, well-shaped crystals!).",
+            "Assuming alloys like brass can be separated by physical separation methods."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Sublimation & Deposition",
+              "definition": "Sublimation is the direct transition of a solid into vapour below its melting point without becoming liquid (e.g., camphor, naphthalene, dry ice); deposition is the reverse direct change from vapour back to solid on cooling.",
+              "si_units": ""
+            },
+            {
+              "concept": "Coagulation",
+              "definition": "The process in which an added coagulant (such as powdered alum/fitkari in muddy water or lemon juice/vinegar in milk) causes fine suspended/colloidal particles to clump together and settle out.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 93,
+              "exact_heading": "Exercise Q15 & Table 5.5 (Simple Distillation Eligibility Check)",
+              "problem": "Using Table 5.5 boiling points (Water 100°C, Acetone 56°C, Alcohol 78°C, Chloroform 61°C, Benzene 80°C), decide which mixtures can be separated by simple distillation (Fig. 5.26).",
+              "given": "Simple distillation works for: (1) miscible liquids with ΔBP ≥ 25°C, or (2) soluble non-volatile solid + liquid solvent.",
+              "formula": "Compute ΔBP = |BP₁ − BP₂| and check ΔBP ≥ 25°C.",
+              "substitution": "(a) Water–Acetone: 100 − 56 = 44°C; (b) Water–Salt: liquid + non-volatile solid; (c) Acetone–Alcohol: 78 − 56 = 22°C; (d) Sand–Salt: two solids; (e) Alcohol–Chloroform: 78 − 61 = 17°C; (f) Alcohol–Benzene: 80 − 78 = 2°C.",
+              "calculation": "Eligible for simple distillation: (a) Water–Acetone (ΔBP = 44°C ≥ 25°C) and (b) Water–Salt (recovers pure water distillate). NOT eligible: (c), (e), (f) have ΔBP < 25°C (need fractional distillation); (d) Sand–Salt is a solid-solid mixture (dissolve + filter + evaporate).",
+              "finalAnswer": "Only (a) Water–Acetone and (b) Water–Salt can be separated by simple distillation.",
+              "unit": "°C",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Draw simple distillation setup separating miscible liquids/solutions with boiling-point gap ≥ 25°C (Water–Acetone ΔBP = 44°C, Water–Salt vs Alcohol pairs).",
+                "diagram_prompt": "Labeled simple distillation apparatus diagram: Distillation flask with thermometer at side-arm, water-cooled Liebig condenser, receiver collecting lower-BP acetone first (56°C vs Water 100°C)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Homogeneous Separation: Crystallization, Distillation & Chromatography",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 91,
+                  "type": "conceptual",
+                  "question": "Compare evaporation, crystallization, and distillation, and specify one situation where each is preferred over the other two (Exercise Q9)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Heterogeneous Separation: Separating Funnel & Sublimation",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 84,
+                  "type": "diagram",
+                  "question": "Draw and label the apparatus for (a) separating mustard oil and water (Fig. 5.16) and (b) separating camphor from sand (Fig. 5.17), noting why the funnel stem has a cotton plug."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Centrifugation (Paperfuge), Coagulation (Alum) & Multi-Step Separation",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 91,
+                  "type": "competency",
+                  "question": "Complete Table 5.3 (method + principle) for Muddy water, Blood plasma, Naphthalene+sand, Chalk+salt, Salt+water, Oil+water, and Flower pigments, plus the 3-step sequence for Sand+Salt+Naphthalene (Exercise Q7 & Q11)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Homogeneous Separation: Crystallization, Distillation & Chromatography",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "simple distillation apparatus condenser paper chromatography",
+              "search_video_query": "animated short video distillation chromatography crystallization",
+              "diagram_type": "image",
+              "what_to_make": "Labeled distillation apparatus (Fig. 5.12: distillation flask with thermometer, water condenser with bottom cold-water inlet & top outlet, conical flask collecting acetone at 56°C) + paper chromatography strip (Fig. 5.15, spot above water)."
+            },
+            {
+              "concept_title": "Heterogeneous Separation: Separating Funnel & Sublimation",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "separating funnel immiscible liquids sublimation apparatus",
+              "search_video_query": "animated short video separating funnel sublimation camphor",
+              "diagram_type": "image",
+              "what_to_make": "Side-by-side lab setups: Separating funnel (Fig. 5.16: upper oil layer, lower water layer, stopcock) and Sublimation setup (Fig. 5.17: china dish on wire gauze, inverted funnel with cotton plug, white camphor sublimate on cool walls)."
+            },
+            {
+              "concept_title": "Centrifugation (Paperfuge), Coagulation (Alum) & Multi-Step Separation",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "mixture separation decision tree flowchart chemistry",
+              "search_video_query": "animated short video centrifugation paperfuge coagulation alum",
+              "diagram_type": "flowchart",
+              "what_to_make": "Master Separation Decision Tree: Homogeneous (Solid-in-liquid → Crystallization/Distillation; Miscible liquids → ΔBP ≥ 25°C Simple vs < 25°C Fractional; Pigments → Paper Chromatography) vs Heterogeneous (Immiscible → Separating Funnel; Sublimable solid → Sublimation; Fine mud/blood → Coagulation/Centrifugation)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

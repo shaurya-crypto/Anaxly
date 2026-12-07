@@ -89,45 +89,10 @@ async function searchLiveImage(query: string): Promise<string | null> {
       .replace(/\s+/g, ' ')
       .trim()
 
-    // 1. Tier 1A: Search broad web images via Bing Images Async (strict SafeSearch + watermark/relevance filter)
+    // 1. Wikipedia PageImages API (/wikipedia/commons/ only to exclude Fair-Use local uploads)
     try {
       const controller = new AbortController()
       const timer = setTimeout(() => controller.abort(), 2200)
-      const bUrl = `https://www.bing.com/images/async?q=${encodeURIComponent(cleanQ)}&first=1&count=12&mmasync=1&adlt=strict`
-      const bRes = await fetch(bUrl, {
-        signal: controller.signal,
-        headers: {
-          'User-Agent': BROWSER_USER_AGENT,
-          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        },
-      })
-      clearTimeout(timer)
-
-      if (bRes.ok) {
-        const html = await bRes.text()
-        const matches = [...html.matchAll(/&quot;murl&quot;:&quot;(https?:\/\/[^&"]+)&quot;[\s\S]*?&quot;t&quot;:&quot;([^&"]*)&quot;/g)]
-        const altMatches = [...html.matchAll(/&quot;t&quot;:&quot;([^&"]*)&quot;[\s\S]*?&quot;murl&quot;:&quot;(https?:\/\/[^&"]+)&quot;/g)]
-        const candidates = [
-          ...matches.map((m) => ({ url: m[1], title: m[2] || cleanQ })),
-          ...altMatches.map((m) => ({ url: m[2], title: m[1] || cleanQ })),
-        ]
-        for (const cand of candidates.slice(0, 8)) {
-          const imgUrl = cand.url
-          if (!imgUrl || imgUrl.toLowerCase().endsWith('.tif') || imgUrl.toLowerCase().endsWith('.tiff')) continue
-          if (!isSafeEducationalImage(cand.title, imgUrl)) continue
-          if (!isImageRelevantToQuery(cleanQ, cand.title, imgUrl)) continue
-          const ok = await verifyUrl(imgUrl, false)
-          if (ok) return imgUrl
-        }
-      }
-    } catch {
-      // Fall through to Wikipedia / Wikimedia
-    }
-
-    // 2. Tier 1B: Search Wikipedia PageImages API
-    try {
-      const controller = new AbortController()
-      const timer = setTimeout(() => controller.abort(), 1800)
       const wikiPageUrl = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
         cleanQ
       )}&gsrlimit=5&prop=pageimages&pithumbsize=1200&format=json`
@@ -145,6 +110,7 @@ async function searchLiveImage(query: string): Promise<string | null> {
           const title = String(page.title || cleanQ)
           if (
             thumbUrl &&
+            !thumbUrl.includes('/wikipedia/en/') &&
             isSafeEducationalImage(title, thumbUrl) &&
             isImageRelevantToQuery(cleanQ, title, thumbUrl) &&
             (await verifyUrl(thumbUrl, false))
@@ -157,29 +123,55 @@ async function searchLiveImage(query: string): Promise<string | null> {
       // Fall through to Wikimedia Commons
     }
 
-    // 3. Tier 2: Search Wikimedia Commons
-    const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
-      cleanQ.includes('filetype:') ? cleanQ : `${cleanQ} filetype:bitmap|drawing`
-    )}&gsrnamespace=6&prop=imageinfo&iiprop=url|size|mime&format=json&gsrlimit=6`
+    // 2. Wikimedia Commons (CC / Public Domain)
+    try {
+      const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
+        cleanQ.includes('filetype:') ? cleanQ : `${cleanQ} filetype:bitmap|drawing`
+      )}&gsrnamespace=6&prop=imageinfo&iiprop=url|size|mime&format=json&gsrlimit=6`
 
-    const res = await fetch(url, {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': WIKIMEDIA_USER_AGENT, Accept: 'application/json' },
+      })
+      if (res.ok) {
+        const data = await res.json().catch(() => ({}))
+        const pages = Object.values<any>(data.query?.pages || {})
+
+        for (const page of pages) {
+          const info = page.imageinfo?.[0]
+          if (!info?.url) continue
+          const mime = (info.mime || '').toLowerCase()
+          if (!mime.startsWith('image/') || mime.includes('tiff') || mime.includes('djvu')) continue
+          const title = String(page.title || cleanQ)
+          if (!isSafeEducationalImage(title, info.url)) continue
+          if (!isImageRelevantToQuery(cleanQ, title, info.url)) continue
+
+          const isOk = await verifyUrl(info.url, false)
+          if (isOk) return info.url
+        }
+      }
+    } catch {
+      // Fall through to Openverse CC
+    }
+
+    // 3. Openverse Creative Commons API (commercial + modification allowed)
+    const ovUrl = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(cleanQ)}&license_type=commercial,modification&page_size=8`
+    const ovRes = await fetch(ovUrl, {
       headers: { 'User-Agent': WIKIMEDIA_USER_AGENT, Accept: 'application/json' },
+      signal: AbortSignal.timeout(2500),
     })
-    if (!res.ok) return null
-    const data = await res.json().catch(() => ({}))
-    const pages = Object.values<any>(data.query?.pages || {})
-
-    for (const page of pages) {
-      const info = page.imageinfo?.[0]
-      if (!info?.url) continue
-      const mime = (info.mime || '').toLowerCase()
-      if (!mime.startsWith('image/') || mime.includes('tiff') || mime.includes('djvu')) continue
-      const title = String(page.title || cleanQ)
-      if (!isSafeEducationalImage(title, info.url)) continue
-      if (!isImageRelevantToQuery(cleanQ, title, info.url)) continue
-
-      const isOk = await verifyUrl(info.url, false)
-      if (isOk) return info.url
+    if (ovRes.ok) {
+      const ovData = await ovRes.json().catch(() => ({}))
+      for (const item of ovData.results || []) {
+        const candidateUrl = item?.url || item?.thumbnail
+        if (!candidateUrl) continue
+        const title = String(item?.title || cleanQ)
+        if (!isSafeEducationalImage(title, candidateUrl, item?.foreign_landing_url, item?.attribution)) continue
+        if (!isImageRelevantToQuery(cleanQ, title, candidateUrl)) continue
+        if (await verifyUrl(candidateUrl, false)) return candidateUrl
+        if (item?.thumbnail && item.thumbnail !== candidateUrl && (await verifyUrl(item.thumbnail, false))) {
+          return item.thumbnail
+        }
+      }
     }
     return null
   } catch {

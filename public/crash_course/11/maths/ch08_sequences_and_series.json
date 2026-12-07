@@ -1,0 +1,338 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 8,
+      "chapter_title": "Sequences and Series",
+      "session_count": 3,
+      "ncert_pdf_filename": "kemh108.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-02",
+          "2027-01-03",
+          "2027-01-04"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Sequences, Recurrence Relations (Fibonacci) & Sigma Notation",
+          "Geometric Progression (G.P.): General Term aₙ = arⁿ⁻¹ & Term Ratios",
+          "Sum of n Terms of G.P. Sₙ = a(rⁿ − 1)/(r − 1) & Infinite G.P. S_∞ = a/(1 − r)",
+          "Special Repdigit Series (7 + 77 + 777 + ..., 0.6 + 0.66 + 0.666 + ...)",
+          "Symmetric 3-Term G.P. Selection (a/r, a, ar) & Inserting n Geometric Means",
+          "A.M.–G.M. Inequality (A ≥ G) & Finding Numbers from A.M. & G.M."
+        ],
+        "summary_60s": [
+          "A sequence is an ordered list a₁, a₂, ..., aₙ (function on N); its indicated sum a₁ + a₂ + ... + aₙ = ∑ₖ₌₁ⁿ aₖ is a series. Recurrence relations (like Fibonacci a₁ = a₂ = 1, aₙ = aₙ₋₁ + aₙ₋₂) build terms iteratively.",
+          "Geometric Progression (G.P.): constant non-zero ratio r = aₖ₊₁/aₖ; general term aₙ = arⁿ⁻¹. When product of 3 G.P. terms is given, ALWAYS pick symmetric terms a/r, a, ar so r cancels immediately!",
+          "Sum of first n terms of a G.P.: Sₙ = na (if r = 1); Sₙ = a(1 − rⁿ)/(1 − r) (convenient for |r| < 1) or a(rⁿ − 1)/(r − 1) (for r > 1). For an infinite G.P. with |r| < 1, S_∞ = a/(1 − r).",
+          "Repdigit series trick (d + dd + ddd + ... to n terms): factor d/9 to get (9 + 99 + 999 + ...) = (10 − 1) + (10² − 1) + ... + (10ⁿ − 1) = (d/9)[10(10ⁿ − 1)/9 − n]!",
+          "Geometric Mean (G.M.) of two positive numbers a, b is G = √(ab). Inserting n G.M.s G₁, ..., Gₙ between a and b makes b the (n + 2)ᵗʰ term ⇒ r = (b/a)¹⁄⁽ⁿ⁺¹⁾ and Gₖ = arᵏ.",
+          "A.M.–G.M. Theorem: For positive real numbers a, b, A − G = (a + b)/2 − √(ab) = (√a − √b)²/2 ≥ 0 ⇒ A ≥ G (equality iff a = b). Given A and G, the two numbers are roots of x² − 2Ax + G² = 0, i.e., A ± √(A² − G²)!"
+        ],
+        "flashcards": [
+          {
+            "front": "Why do we choose a/r, a, ar (instead of a, ar, ar²) when the PRODUCT of three terms in G.P. is given (Example 9, Ex. 8.2 Q12)?",
+            "back": "Because (a/r)(a)(ar) = a³ cancels r immediately, giving a in one step, and the sum equation reduces cleanly to a quadratic in r!",
+            "tag": "G.P. Setup Hack"
+          },
+          {
+            "front": "Write the 3-step formula for the sum of n terms of 8 + 88 + 888 + ... (Ex. 8.2 Q18) and 0.6 + 0.66 + 0.666 + ... (Misc. Ex. Q11).",
+            "back": "For 8 + 88 + ...: (8/9)[(10 − 1) + (10² − 1) + ...] = (8/9)[10(10ⁿ − 1)/9 − n]. For 0.6 + 0.66 + ...: (6/9)[(1 − 0.1) + (1 − 0.1²) + ...] = (2/3)[n − (1/9)(1 − 10⁻ⁿ)]!",
+            "tag": "Guaranteed 4-Marker"
+          },
+          {
+            "front": "If the pᵗʰ, qᵗʰ, and rᵗʰ terms of a G.P. are a, b, c, how do you prove aᑫ⁻ʳ · bʳ⁻ᵖ · cᵖ⁻ᑫ = 1 (Ex. 8.2 Q22)?",
+            "back": "Use capital A (first term) and R (common ratio) to avoid symbol clash! Substitute a = ARᵖ⁻¹, b = ARᑫ⁻¹, c = ARʳ⁻¹; both exponents of A and R telescope cleanly to 0 → A⁰R⁰ = 1!",
+            "tag": "Symbol-Clash Warning"
+          },
+          {
+            "front": "What value of n makes (aⁿ⁺¹ + bⁿ⁺¹)/(aⁿ + bⁿ) the Geometric Mean between distinct positive a and b (Ex. 8.2 Q27)?",
+            "back": "Equate to a¹/²b¹/², cross-multiply, and factor: (aⁿ⁺¹⁄² − bⁿ⁺¹⁄²)(a¹⁄² − b¹⁄²) = 0 ⇒ (a/b)ⁿ⁺¹⁄² = 1 = (a/b)⁰ ⇒ n + 1/2 = 0 ⇒ n = −1/2!",
+            "tag": "Classic CBSE 4-Marker"
+          },
+          {
+            "front": "If the A.M. and G.M. of two positive numbers are A and G, write the quadratic equation whose roots are those two numbers (Ex. 8.2 Q29, Q32).",
+            "back": "Sum of roots a + b = 2A; Product of roots ab = G² ⇒ x² − 2Ax + G² = 0 ⇒ roots are A ± √(A² − G²) = A ± √[(A + G)(A − G)]!",
+            "tag": "A.M.–G.M. Formula"
+          },
+          {
+            "front": "If the sum of two numbers is 6 times their G.M., what is the ratio of the numbers (Ex. 8.2 Q28)?",
+            "back": "a + b = 6√(ab) ⇒ (a + b)/(2√(ab)) = 3/1. Apply componendo & dividendo: (√a + √b)²/(√a − √b)² = (3 + 1)/(3 − 1) = 2 ⇒ (√a + √b)/(√a − √b) = √2/1 ⇒ apply C&D again ⇒ √a/√b = (√2 + 1)/(√2 − 1) ⇒ square ⇒ a : b = (3 + 2√2) : (3 − 2√2)!",
+            "tag": "Componendo-Dividendo Gem"
+          },
+          {
+            "front": "State the condition for an infinite G.P. a + ar + ar² + ... to have a finite sum, and write the formula.",
+            "back": "Converges iff |r| < 1 (i.e., −1 < r < 1), with sum S_∞ = a ÷ (1 − r).",
+            "tag": "Infinite G.P."
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "For the Fibonacci sequence a₁ = a₂ = 1, aₙ = aₙ₋₁ + aₙ₋₂ (n > 2), find aₙ₊₁/aₙ for n = 1, 2, 3, 4, 5 (Ex. 8.1 Q14).",
+            "answer": "Terms: 1, 1, 2, 3, 5, 8. Ratios: a₂/a₁ = 1, a₃/a₂ = 2, a₄/a₃ = 3/2, a₅/a₄ = 5/3, a₆/a₅ = 8/5.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "List terms 1, 1, 2, 3, 5, 8",
+              "All 5 ratios correct"
+            ]
+          },
+          {
+            "question": "For what values of x are −2/7, x, −7/2 in G.P. (Ex. 8.2 Q6)?",
+            "answer": "x² = (−2/7)(−7/2) = 1 ⇒ x = ±1 (don't forget BOTH +1 and −1!).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "x² = 1",
+              "x = ±1"
+            ]
+          },
+          {
+            "question": "Evaluate ∑ₖ₌₁¹¹ (2 + 3ᵏ) (Ex. 8.2 Q11).",
+            "answer": "∑ₖ₌₁¹¹ 2 + ∑ₖ₌₁¹¹ 3ᵏ = 2(11) + 3(3¹¹ − 1)/(3 − 1) = 22 + (3/2)(3¹¹ − 1).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Split into 22 + G.P. sum",
+              "22 + (3/2)(3¹¹ − 1)"
+            ]
+          },
+          {
+            "question": "Insert three numbers between 1 and 256 so the resulting sequence is a G.P. (Example 12).",
+            "answer": "5th term = 1·r⁴ = 256 ⇒ r = ±4. For r = 4: 4, 16, 64; for r = −4: −4, 16, −64.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "r⁴ = 256 ⇒ r = ±4",
+              "Both sets: (4, 16, 64) and (−4, 16, −64)"
+            ]
+          },
+          {
+            "question": "If A.M. and G.M. of roots of a quadratic equation are 8 and 5, obtain the quadratic equation (Ex. 8.2 Q32).",
+            "answer": "a + b = 2(8) = 16; ab = 5² = 25 ⇒ x² − 16x + 25 = 0.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sum = 16, Product = 25",
+              "x² − 16x + 25 = 0"
+            ]
+          },
+          {
+            "question": "If f(x + y) = f(x)f(y) for x, y ∈ N with f(1) = 3 and ∑ₓ₌₁ⁿ f(x) = 120, find n (Misc. Ex. Q1).",
+            "answer": "f(2) = 3², f(3) = 3³, ..., f(x) = 3ˣ (G.P. with a = 3, r = 3). Sₙ = 3(3ⁿ − 1)/2 = 120 ⇒ 3ⁿ − 1 = 80 ⇒ 3ⁿ = 81 ⇒ n = 4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Deduce f(x) = 3ˣ",
+              "Solve 3ⁿ = 81 → n = 4"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-02",
+          "title": "Session 1: Sequences, Series, Recurrence Relations & G.P. General Term",
+          "description": "Generate sequences from explicit and recursive formulae including Fibonacci (Examples 1–3, Ex. 8.1), and master Geometric Progression structure, general term aₙ = arⁿ⁻¹, and term-ratio identities (Examples 4–6, Ex. 8.2 Q1–Q6, Q17, Q21–Q22).",
+          "subtopics": [
+            "Finite/infinite sequences, series & sigma notation ∑ aₖ (Examples 1–3, Ex. 8.1)",
+            "Geometric Progression definition (r = aₖ₊₁/aₖ) & general term aₙ = arⁿ⁻¹ (Examples 4–6)",
+            "Finding term position n via prime-power matching (Example 5, Ex. 8.2 Q5)",
+            "Symmetric & algebraic G.P. proofs (Ex. 8.2 Q3, Q17, Q21–Q22)"
+          ],
+          "key_concepts": [
+            "Explicit vs Recursive Sequences (Fibonacci) & Sigma Notation",
+            "G.P. General Term aₙ = arⁿ⁻¹ & Ratio Elimination",
+            "Equally Spaced G.P. Terms & Power-Matching Equations"
+          ],
+          "success_criteria": "Can find a and r from any two G.P. terms by dividing (never subtracting!), match exponential bases cleanly to find n, and prove term-index identities like Ex. 8.2 Q22 without symbol confusion.",
+          "common_misconceptions": [
+            "Subtracting G.P. equations (ar⁵ − ar² = 192 − 24) instead of DIVIDING them (ar⁵/ar² = r³ = 8 ⇒ r = 2!).",
+            "Reusing 'a' and 'r' when the problem already names the pᵗʰ, qᵗʰ, rᵗʰ terms as a, b, c (always switch to A and R!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Geometric Progression (G.P.)",
+              "definition": "A non-zero sequence a₁, a₂, a₃, ... where aₖ₊₁/aₖ = r (constant common ratio) for all k ≥ 1, with nᵗʰ term aₙ = arⁿ⁻¹.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Example 6 & Exercise 8.2 Q21 (G.P. Term Equations)",
+              "problem": "Find four numbers forming a G.P. in which the 3rd term is greater than the 1st term by 9, and the 2nd term is greater than the 4th term by 18.",
+              "given": "a₃ − a₁ = 9 and a₂ − a₄ = 18.",
+              "formula": "aₙ = arⁿ⁻¹; factor both equations and divide to eliminate a.",
+              "substitution": "ar² − a = 9 and ar − ar³ = 18.",
+              "calculation": "Step 1: Factor equation (1): a(r² − 1) = 9.\nStep 2: Factor equation (2): ar(1 − r²) = 18 ⇒ −ar(r² − 1) = 18.\nStep 3: Divide (2) by (1): [−ar(r² − 1)] ÷ [a(r² − 1)] = 18/9 ⇒ −r = 2 ⇒ r = −2.\nStep 4: Substitute r = −2 into (1): a(4 − 1) = 9 ⇒ 3a = 9 ⇒ a = 3.\nStep 5: Four terms: a = 3, ar = −6, ar² = 12, ar³ = −24.",
+              "finalAnswer": "3, −6, 12, −24",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Equally Spaced G.P. Terms & Power-Matching Equations",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 11,
+                  "type": "numerical",
+                  "question": "Which term of the G.P. 2, 2√2, 4, ... is 128? And which term of √3, 3, 3√3, ... is 729?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "G.P. General Term aₙ = arⁿ⁻¹ & Ratio Elimination",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "exponential growth and decay geometric progression graph",
+              "search_video_query": "geometric progression general term and sum class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Discrete point plot contrasting exponential growth G.P. (aₙ = 2·2ⁿ⁻¹, r > 1) vs converging decay G.P. (aₙ = 8·(1/2)ⁿ⁻¹, 0 < r < 1) vs oscillating G.P. (aₙ = 3·(−2)ⁿ⁻¹, r < 0) for n = 1..5."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-03",
+          "title": "Session 2: Sum of n Terms of G.P., Infinite G.P. & Repdigit Series",
+          "description": "Derive Sₙ = a(rⁿ − 1)/(r − 1) and S_∞ = a/(1 − r) (|r| < 1), master symmetric 3-term G.P. systems (Example 9), repdigit series 7 + 77 + 777 + ... (Example 10, Misc. Ex. Q11), and compound-interest / depreciation / population applications (Examples 7–11, Ex. 8.2 Q7–Q24, Q30–Q31).",
+          "subtopics": [
+            "Derivation of Sₙ = a(1 − rⁿ)/(1 − r) = a(rⁿ − 1)/(r − 1) (r ≠ 1) and Sₙ = na (r = 1); infinite G.P. S_∞ = a/(1 − r)",
+            "Solving for n given Sₙ (Example 8, Ex. 8.2 Q13) & block-sum ratios (Ex. 8.2 Q14, Q24)",
+            "Symmetric 3-term G.P. (a/r, a, ar) (Example 9, Ex. 8.2 Q12)",
+            "Repdigit series: 7 + 77 + 777 + ..., 8 + 88 + ..., 0.6 + 0.66 + ... (Example 10, Ex. 8.2 Q18, Misc. Ex. Q11)",
+            "Real-world G.P. growth/depreciation/chain-letter problems (Example 11, Ex. 8.2 Q30–Q31, Misc. Ex. Q15, Q17)"
+          ],
+          "key_concepts": [
+            "G.P. Sum Formula Sₙ, Block-Ratio Trick & Infinite G.P. S_∞",
+            "Symmetric 3-Term Selection (a/r, a, ar)",
+            "Repdigit Series Conversion to (10ᵏ − 1) / (1 − 10⁻ᵏ) G.P."
+          ],
+          "success_criteria": "Can solve every G.P. sum and repdigit series problem cleanly, handle r = 1 edge cases when asked, and spot block-sum shortcuts like (S₆ − S₃)/S₃ = r³ in Ex. 8.2 Q14!",
+          "common_misconceptions": [
+            "Writing Sₙ = 1 + a + a² + ... = (aⁿ − 1)/(a − 1) without remembering the special case a = 1 (gives n) or forgetting that Ex. 8.2 Q14's 'next three terms' means a₄ + a₅ + a₆ = r³(a₁ + a₂ + a₃)!",
+            "Forgetting to subtract n (from −1 added n times) inside the repdigit formula!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Sum of n Terms & Infinite Sum of G.P.",
+              "definition": "Sₙ = a(rⁿ − 1)/(r − 1) for r ≠ 1 (Sₙ = na if r = 1); for |r| < 1, infinite sum S_∞ = a/(1 − r).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 9 (Symmetric 3 Terms) & Example 10 (7 + 77 + 777 + ... to n Terms)",
+              "problem": "(a) The sum of first 3 terms of a G.P. is 13/12 and their product is −1. Find r and the terms. (b) Find the sum of n terms of 7 + 77 + 777 + 7777 + ...",
+              "given": "(a) Sum = 13/12, Product = −1; (b) repdigit series with digit d = 7.",
+              "formula": "(a) Terms a/r, a, ar; (b) d/9 × ∑(10ᵏ − 1).",
+              "substitution": "(a) (a/r)(a)(ar) = a³ = −1 ⇒ a = −1; (b) factor 7/9.",
+              "calculation": "Part (a):\nStep 1: Product a³ = −1 ⇒ a = −1 (real root).\nStep 2: Sum: −1/r − 1 − r = 13/12 ⇒ −(1/r + r) = 25/12 ⇒ 12r² + 25r + 12 = 0.\nStep 3: Factor: (4r + 3)(3r + 4) = 0 ⇒ r = −3/4 or r = −4/3.\nStep 4: Terms are (4/3, −1, 3/4) for r = −3/4, or (3/4, −1, 4/3) for r = −4/3.\nPart (b):\nStep 1: Sₙ = 7(1 + 11 + 111 + ... n terms) = (7/9)(9 + 99 + 999 + ... n terms).\nStep 2: Rewrite each term as 10ᵏ − 1: (7/9)[(10 + 10² + ... + 10ⁿ) − (1 + 1 + ... + 1)].\nStep 3: Apply G.P. sum (a = 10, r = 10): Sₙ = (7/9)[10(10ⁿ − 1)/9 − n].",
+              "finalAnswer": "(a) r = −3/4 or −4/3; terms 4/3, −1, 3/4 (or reverse); (b) (7/9)[10(10ⁿ − 1)/9 − n].",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "G.P. Sum Formula Sₙ, Block-Ratio Trick & Infinite G.P. S_∞",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 11,
+                  "type": "numerical",
+                  "question": "The sum of the first three terms of a G.P. is 16 and the sum of the next three terms is 128. Find the first term, common ratio, and Sₙ."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Repdigit Series Conversion to (10ᵏ − 1) / (1 − 10⁻ᵏ) G.P.",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "sum of series 7 77 777 GP trick flowchart",
+              "search_video_query": "sum of n terms of 7 77 777 GP series class 11",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-step transformation pipeline: [d + dd + ddd + ...] → [Factor d/9 → 9 + 99 + 999 + ...] → [Split (10 − 1) + (10² − 1) + ...] → [G.P. sum 10(10ⁿ − 1)/9 minus n]."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-04",
+          "title": "Session 3: Geometric Mean (G.M.), A.M.–G.M. Inequality & Advanced G.P. Proofs",
+          "description": "Insert n geometric means between two positive numbers (Example 12), prove and apply A ≥ G (Example 13, Ex. 8.2 Q26–Q29, Q32), and tackle high-level Miscellaneous Exercise proofs (Example 14 sum-of-squares, Misc. Ex. Q4, Q7, Q9, Q10).",
+          "subtopics": [
+            "Geometric Mean G = √(ab) & inserting n G.M.s with r = (b/a)¹⁄⁽ⁿ⁺¹⁾ (Example 12, Ex. 8.2 Q26–Q27)",
+            "Proof of A.M. ≥ G.M. via (√a − √b)²/2 ≥ 0 & reconstructing numbers from A and G (Example 13, Ex. 8.2 Q28–Q29, Q32)",
+            "Sum-of-squares G.P. proof (Example 14) & Misc. Ex. Q4, Q7 (P²Rⁿ = Sⁿ), Q9, Q10 (m : n ratio)"
+          ],
+          "key_concepts": [
+            "Inserting n Geometric Means Between a and b",
+            "A.M. ≥ G.M. Inequality & Quadratic Reconstruction (x² − 2Ax + G² = 0)",
+            "Componendo–Dividendo & Sum-of-Squares Proofs (Example 14, Misc. Q10)"
+          ],
+          "success_criteria": "Can insert n G.M.s cleanly, prove A ≥ G, solve A.M. : G.M. = m : n using componendo and dividendo (Misc. Ex. Q10), and crack Example 14's non-negative sum-of-squares argument.",
+          "common_misconceptions": [
+            "Forgetting both positive and negative real roots when r⁴ = 256 (r = +4 AND r = −4 both give valid real G.P.s!).",
+            "Applying A ≥ G to negative numbers (G = √(ab) and A ≥ G hold for POSITIVE real numbers a, b > 0!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "A.M.–G.M. Relationship",
+              "definition": "For positive real numbers a and b, Arithmetic Mean A = (a + b)/2 and Geometric Mean G = √(ab) always satisfy A ≥ G, since A − G = (√a − √b)²/2 ≥ 0.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Example 14 (Sum of Squares ⇒ G.P.) & Misc. Ex. Q10 (A.M. : G.M. = m : n)",
+              "problem": "(a) If (a² + b² + c²)p² − 2(ab + bc + cd)p + (b² + c² + d²) ≤ 0 for real numbers a, b, c, d, p, prove a, b, c, d are in G.P. (b) If A.M. : G.M. of two positive numbers a, b is m : n, prove a : b = (m + √(m² − n²)) : (m − √(m² − n²)).",
+              "given": "(a) Quadratic inequality in p; (b) (a + b)/(2√(ab)) = m/n.",
+              "formula": "(a) Regroup into sum of three squares ≥ 0; (b) Componendo and dividendo twice.",
+              "substitution": "(a) Split terms into (ap − b)² + (bp − c)² + (cp − d)²; (b) apply (N + D)/(N − D).",
+              "calculation": "Part (a):\nStep 1: Regroup LHS: (a²p² − 2abp + b²) + (b²p² − 2bcp + c²) + (c²p² − 2cdp + d²) = (ap − b)² + (bp − c)² + (cp − d)².\nStep 2: A sum of real squares is ALWAYS ≥ 0, yet the given inequality says it is ≤ 0.\nStep 3: Therefore the sum MUST equal 0, forcing each square to be 0: ap = b, bp = c, cp = d ⇒ b/a = c/b = d/c = p → a, b, c, d are in G.P.!\nPart (b):\nStep 1: (a + b)/(2√(ab)) = m/n. Apply C&D: (a + b + 2√(ab))/(a + b − 2√(ab)) = (m + n)/(m − n) ⇒ (√a + √b)²/(√a − √b)² = (m + n)/(m − n).\nStep 2: Take square root (for a > b > 0): (√a + √b)/(√a − √b) = √(m + n)/√(m − n).\nStep 3: Apply C&D again: √a/√b = [√(m + n) + √(m − n)] ÷ [√(m + n) − √(m − n)].\nStep 4: Square both sides: a/b = [2m + 2√(m² − n²)] ÷ [2m − 2√(m² − n²)] = [m + √(m² − n²)] ÷ [m − √(m² − n²)].",
+              "finalAnswer": "(a) b/a = c/b = d/c = p ⇒ G.P.; (b) a : b = (m + √(m² − n²)) : (m − √(m² − n²)).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "A.M. ≥ G.M. Inequality & Quadratic Reconstruction (x² − 2Ax + G² = 0)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "proof",
+                  "question": "If S is the sum, P the product, and R the sum of reciprocals of n terms in a G.P., prove that P²Rⁿ = Sⁿ."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "A.M. ≥ G.M. Inequality & Quadratic Reconstruction (x² − 2Ax + G² = 0)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "AM GM inequality semicircle geometric proof",
+              "search_video_query": "AM GM inequality relation and problems class 11",
+              "diagram_type": "shape",
+              "what_to_make": "Semicircle of diameter (a + b) showing vertical radius A = (a + b)/2 at centre vs perpendicular altitude G = √(ab) at the join of segments a and b, visually proving A ≥ G with equality only at the midpoint a = b."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 14,
+      "chapter_title": "Probability",
+      "session_count": 2,
+      "ncert_pdf_filename": "kemh114.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-21",
+          "2027-01-22"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Set-Theoretic Events: Impossible (∅), Sure (S), Simple, Compound, Complement, A or B, A and B, A − B",
+          "Mutually Exclusive (A ∩ B = ∅) vs Exhaustive (⋃ Eᵢ = S) Events",
+          "Kolmogorov's Axiomatic Probability & Valid Assignment Checks (0 ≤ P(ωᵢ) ≤ 1, ∑P(ωᵢ) = 1)",
+          "Addition Theorem P(A ∪ B) = P(A) + P(B) − P(A ∩ B) & 3-Event Extension (Example 11)",
+          "De Morgan's Probability Laws: P(A′ ∩ B′) = 1 − P(A ∪ B) & P(A′ ∪ B′) = 1 − P(A ∩ B)",
+          "Combinatorial Probability (ⁿCᵣ / ⁿPᵣ): Cards, Marbles, Committees, Lock Codes, Derangements & Digits"
+        ],
+        "summary_60s": [
+          "Events are subsets of sample space S: 'not A' = A′ = S − A; 'A or B' = A ∪ B; 'A and B' = A ∩ B; 'A but not B' = A − B = A ∩ B′. Mutually exclusive ⇔ A ∩ B = ∅; Exhaustive ⇔ E₁ ∪ ... ∪ Eₙ = S.",
+          "Kolmogorov Axioms: (1) P(E) ≥ 0, (2) P(S) = 1, (3) If E ∩ F = ∅ then P(E ∪ F) = P(E) + P(F). Valid assignment on S = {ω₁, ..., ωₙ} requires EVERY 0 ≤ P(ωᵢ) ≤ 1 AND ∑P(ωᵢ) = 1 (Example 4, Ex. 14.2 Q1)!",
+          "Equally likely outcomes: P(A) = n(A)/n(S). Consistency check (Ex. 14.2 Q12): MUST satisfy P(A ∩ B) ≤ min(P(A), P(B)) AND max(P(A), P(B)) ≤ P(A ∪ B) ≤ 1!",
+          "Addition Theorem: P(A ∪ B) = P(A) + P(B) − P(A ∩ B) (reduces to P(A) + P(B) if mutually exclusive). For 3 events (Example 11): P(A ∪ B ∪ C) = P(A)+P(B)+P(C) − P(A∩B)−P(A∩C)−P(B∩C) + P(A∩B∩C).",
+          "De Morgan & 'Exactly One' Shortcuts (Example 7): Neither A nor B = P(A′ ∩ B′) = 1 − P(A ∪ B); At least one does NOT occur = P(A′ ∪ B′) = 1 − P(A ∩ B); Exactly one = P(A) + P(B) − 2P(A ∩ B)!",
+          "Combinatorial Probability (Examples 8–10, 12 & Misc. Ex. 14): For unordered draws (cards, marbles, sections, lottery), use ⁿCᵣ ÷ ᴺCᵣ; for ordered sequences (relay race, 4-wheel lock, 4-digit numbers > 5000), use ⁿPᵣ or slot-counting!"
+        ],
+        "flashcards": [
+          {
+            "front": "If P(not E or not F) = 0.25, are E and F mutually exclusive (Ex. 14.2 Q16)?",
+            "back": "NO! By De Morgan's Law, P(E′ ∪ F′) = P((E ∩ F)′) = 1 − P(E ∩ F) = 0.25 ⇒ P(E ∩ F) = 0.75 ≠ 0! Since P(E ∩ F) ≠ 0, E and F are NOT mutually exclusive!",
+            "tag": "Classic 2-Mark Trap"
+          },
+          {
+            "front": "Why is P(A) = 0.5, P(B) = 0.7, P(A ∩ B) = 0.6 INCONSISTENT (Ex. 14.2 Q12)?",
+            "back": "Because A ∩ B ⊂ A ALWAYS implies P(A ∩ B) ≤ P(A)! Here 0.6 > 0.5, which is mathematically impossible!",
+            "tag": "Consistency Trap"
+          },
+          {
+            "front": "State the formulas for (1) Neither A nor B, (2) Only A, (3) Only one of A or B, (4) Not both A and B.",
+            "back": "(1) P(A′ ∩ B′) = 1 − P(A ∪ B); (2) P(A ∩ B′) = P(A) − P(A ∩ B); (3) P(A) + P(B) − 2P(A ∩ B); (4) P(A′ ∪ B′) = 1 − P(A ∩ B).",
+            "tag": "Venn-Probability Core"
+          },
+          {
+            "front": "Three letters are randomly placed into 3 addressed envelopes. What is the probability that AT LEAST ONE letter is in its proper envelope (Misc. Ex. Q6)?",
+            "back": "Total permutations = 3! = 6. Derangements (NO letter in proper envelope): ONLY 2 (2-3-1 and 3-1-2). Thus P(at least one right) = 1 − 2/6 = 4/6 = 2/3!",
+            "tag": "Classic Envelope Puzzle"
+          },
+          {
+            "front": "100 students are split into sections of 40 and 60. Find P(you and your friend enter the SAME section) (Misc. Ex. Q5).",
+            "back": "Total ways to pick section of 40: ¹⁰⁰C₄₀. Both in 40-section: ⁹⁸C₃₈; Both in 60-section: ⁹⁸C₄₀. Sum ÷ ¹⁰⁰C₄₀ = (40×39 + 60×59)/(100×99) = 5100/9900 = 17/33! (Different sections = 1 − 17/33 = 16/33).",
+            "tag": "Guaranteed 4-Marker"
+          },
+          {
+            "front": "In Misc. Ex. Q9 (4-digit numbers > 5000 from {0, 1, 3, 5, 7}, digits REPEATED), why is total count 2 × 5³ − 1 = 249 and NOT 250?",
+            "back": "WATCH THE STRICT '> 5000' TRAP! Putting 5 or 7 in the thousands place and any of 5 digits in the remaining 3 slots gives 2 × 5 × 5 × 5 = 250 numbers — which INCLUDES 5000 itself! Subtract 1 → 249 total (and 2×5×5×2 − 1 = 99 divisible by 5) ⇒ P = 99/249 = 33/83!",
+            "tag": "#1 Misc Ex Q9 Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A card is drawn from 52 cards; find P(not an ace) and P(black card or ace).",
+            "answer": "P(not ace) = 1 − 4/52 = 12/13. P(black ∪ ace) = 26/52 + 4/52 − 2/52 = 28/52 = 7/13.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "12/13",
+              "Subtract 2 black aces → 7/13"
+            ]
+          },
+          {
+            "question": "If P(E) = 0.05, P(F) = 0.10, and P(E ∩ F) = 0.02, find P(neither E nor F) and P(only one of E or F) (Example 7).",
+            "answer": "P(E ∪ F) = 0.13 ⇒ P(neither) = 1 − 0.13 = 0.87. P(only one) = 0.05 + 0.10 − 2(0.02) = 0.11.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "P(E′ ∩ F′) = 0.87",
+              "P(only one) = 0.11"
+            ]
+          },
+          {
+            "question": "In a class of 60 students, 30 opted for NCC, 32 for NSS, and 24 for both. Find P(NCC or NSS), P(neither), and P(NSS but not NCC) (Ex. 14.2 Q21).",
+            "answer": "P(NCC ∪ NSS) = (30 + 32 − 24)/60 = 38/60 = 19/30; P(neither) = 1 − 19/30 = 11/30; P(NSS − NCC) = (32 − 24)/60 = 8/60 = 2/15.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "19/30",
+              "11/30 and 2/15"
+            ]
+          },
+          {
+            "question": "A letter is chosen at random from ASSASSINATION. Find P(vowel) and P(consonant) (Ex. 14.2 Q10).",
+            "answer": "13 letters total: 6 vowels (A, A, A, I, I, O) and 7 consonants ⇒ P(vowel) = 6/13, P(consonant) = 7/13.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Total 13, vowels 6",
+              "6/13 and 7/13"
+            ]
+          },
+          {
+            "question": "In a 5-team relay race (A, B, C, D, E), find P(A, B, C finish 1st, 2nd, 3rd in order) and P(A, B, C are top 3 in ANY order) (Example 12).",
+            "answer": "Total top-3 orders = ⁵P₃ = 60. (a) Exact order ABC: 1/60; (b) Any order of A, B, C: 3!/60 = 6/60 = 1/10.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "n(S) = ⁵P₃ = 60",
+              "1/60 and 1/10"
+            ]
+          },
+          {
+            "question": "A 4-wheel suitcase lock uses digits 0–9 with no repeats. What is the probability of guessing the exact opening code (Misc. Ex. Q10)?",
+            "answer": "Total 4-digit no-repeat codes = ¹⁰P₄ = 10 × 9 × 8 × 7 = 5040 ⇒ P(correct) = 1/5040.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "¹⁰P₄ = 5040",
+              "1/5040"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-21",
+          "title": "Session 1: Algebra of Events, Axiomatic Probability & Addition Theorem",
+          "description": "Translate English event descriptions ('not', 'and', 'or', 'A but not B') into set notation, test mutually exclusive and exhaustive partitions (Examples 1–3, Ex. 14.1), verify Kolmogorov's probability axioms (Example 4), and master Addition & De Morgan probability identities (Examples 5–7, 11, Ex. 14.2).",
+          "subtopics": [
+            "Events as subsets: impossible ∅, sure S, simple, compound, A′, A ∪ B, A ∩ B, A − B (Example 1)",
+            "Mutually exclusive (A ∩ B = ∅) vs exhaustive (⋃ Eᵢ = S) events (Examples 2–3, Ex. 14.1)",
+            "Axiomatic probability (0 ≤ P(ωᵢ) ≤ 1, ∑P(ωᵢ) = 1) & consistency checks (Example 4, Ex. 14.2 Q1, Q12)",
+            "Addition Theorem P(A ∪ B) = P(A) + P(B) − P(A ∩ B), 3-event proof (Example 11) & De Morgan applications (Example 7, Ex. 14.2 Q13–Q21)"
+          ],
+          "key_concepts": [
+            "Mutually Exclusive vs Exhaustive Set-Theoretic Tests",
+            "Kolmogorov Axioms & Probability Consistency Conditions",
+            "Addition Theorem, De Morgan's Laws & 'Exactly One' Formulae"
+          ],
+          "success_criteria": "Can test validity of any probability assignment instantly, solve every set-algebra probability problem in Ex. 14.2 Q12–Q21 and Misc. Ex. Q7, and prove the 3-event addition theorem cleanly.",
+          "common_misconceptions": [
+            "Confusing 'mutually exclusive' (disjoint: A ∩ B = ∅) with 'exhaustive' (union covers all of S: A ∪ B = S)!",
+            "Forgetting to subtract P(A ∩ B) when events are NOT mutually exclusive (e.g., passing Math OR Biology in Ex. 14.2 Q18!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Axiomatic Probability & Addition Theorem",
+              "definition": "P : P(S) → [0, 1] with P(E) ≥ 0, P(S) = 1, and P(E ∪ F) = P(E) + P(F) for disjoint E, F; generally P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Example 7 (De Morgan & Exactly One) & Exercise 14.2 Q20 (English/Hindi Pass)",
+              "problem": "The probability that a student passes both English and Hindi is 0.5, and the probability of passing neither is 0.1. If the probability of passing English is 0.75, find the probability of passing Hindi.",
+              "given": "P(E ∩ H) = 0.5, P(E′ ∩ H′) = 0.1, P(E) = 0.75.",
+              "formula": "De Morgan: P(E′ ∩ H′) = 1 − P(E ∪ H); Addition Theorem: P(E ∪ H) = P(E) + P(H) − P(E ∩ H).",
+              "substitution": "P(E ∪ H) = 1 − 0.1 = 0.9; plug into Addition Theorem.",
+              "calculation": "Step 1: Use De Morgan's Law: P(E′ ∩ H′) = P((E ∪ H)′) = 1 − P(E ∪ H) = 0.1 ⇒ P(E ∪ H) = 0.9.\nStep 2: Apply Addition Theorem: 0.9 = 0.75 + P(H) − 0.5.\nStep 3: Solve: 0.9 = 0.25 + P(H) ⇒ P(H) = 0.9 − 0.25 = 0.65.",
+              "finalAnswer": "0.65",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Addition Theorem, De Morgan's Laws & 'Exactly One' Formulae",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 23,
+                  "type": "numerical",
+                  "question": "If P(A) = 0.54, P(B) = 0.69, and P(A ∩ B) = 0.35, find P(A ∪ B), P(A′ ∩ B′), P(A ∩ B′), and P(B ∩ A′)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Addition Theorem, De Morgan's Laws & 'Exactly One' Formulae",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "Venn diagram probability addition theorem A-B A intersect B B-A NCERT fig 14.1",
+              "search_video_query": "axiomatic probability addition theorem De Morgan class 11",
+              "diagram_type": "shape",
+              "what_to_make": "Venn diagram (Fig. 14.1) inside S partitioning A ∪ B into 3 disjoint regions (A − B, A ∩ B, B − A) plus outside region (A′ ∩ B′), labeled with their exact probability formulas."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-22",
+          "title": "Session 2: Combinatorial Probability (ⁿCᵣ / ⁿPᵣ Applications & Misc. Mastery)",
+          "description": "Combine Chapter 6 counting mastery with equally-likely probability P(E) = n(E)/n(S) to conquer all high-weightage Miscellaneous Exercise 14 problems: card hands, marble draws, lottery tickets, student sections, envelope derangements, and 4-digit divisibility (Examples 8–10, 12, Misc. Ex. 14).",
+          "subtopics": [
+            "Unordered combinatorial draws using ⁿCᵣ: committees, 7-card hands, marbles, lottery & sections (Examples 8, 10, Misc. Ex. Q1–Q2, Q4–Q5)",
+            "Complement shortcut '1 − P(none)' for 'at least one' problems (Misc. Ex. Q1(ii), Q6)",
+            "Ordered combinatorial outcomes using ⁿPᵣ & slot counting: city vacations, relay races, suitcase lock & 4-digit numbers > 5000 (Examples 9, 12, Misc. Ex. Q9–Q10)"
+          ],
+          "key_concepts": [
+            "Unordered Selection Probability via ⁿCᵣ ÷ ᴺCᵣ",
+            "Complement Shortcut 1 − P(None) for 'At Least One'",
+            "Ordered Counting Probability & Strict Boundary Traps (> 5000)"
+          ],
+          "success_criteria": "Can solve every single Miscellaneous Exercise 14 problem (Q1–Q10) cleanly, choosing ⁿCᵣ vs ⁿPᵣ correctly and catching boundary traps like excluding 5000 in Q9(i).",
+          "common_misconceptions": [
+            "In Misc. Ex. Q9(i) (digits repeated, > 5000), forgetting to subtract 1 for the number 5000 itself from BOTH the favourable count (100 → 99) AND the total count (250 → 249)!",
+            "Computing 'at least one green marble' out of 5 drawn by summing 1G + 2G + 3G + 4G + 5G instead of using 1 − (³⁰C₅ / ⁶⁰C₅) in 2 lines!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Equally Likely Combinatorial Probability",
+              "definition": "When all n(S) outcomes are equally likely, P(E) = n(E)/n(S), computed via ⁿCᵣ for unordered selections or ⁿPᵣ / slot-counting for ordered arrangements.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 23,
+              "exact_heading": "Miscellaneous Exercise Q9 (4-Digit Numbers > 5000 Divisible by 5: Repeat vs No Repeat)",
+              "problem": "4-digit numbers greater than 5000 are randomly formed from digits 0, 1, 3, 5, 7. Find the probability of forming a number divisible by 5 when (i) repetition is allowed, (ii) repetition is NOT allowed.",
+              "given": "Digit pool = {0, 1, 3, 5, 7} (5 digits); > 5000 ⇒ thousands digit ∈ {5, 7}; divisible by 5 ⇒ units digit ∈ {0, 5}.",
+              "formula": "P(div by 5) = n(favourable) ÷ n(total); exclude 5000 in part (i); split thousands digit = 5 vs 7 in part (ii)!",
+              "substitution": "(i) Total = 2 × 5³ − 1; (ii) Total = 2 × 4 × 3 × 2.",
+              "calculation": "Part (i) Repetition Allowed:\nStep 1 (Total > 5000): Thousands digit has 2 choices (5, 7); remaining 3 digits each have 5 choices ⇒ 2 × 5 × 5 × 5 = 250, MINUS 1 (exclude 5000 itself!) = 249.\nStep 2 (Divisible by 5 & > 5000): Thousands (5 or 7 → 2), hundreds (5), tens (5), units (0 or 5 → 2) ⇒ 2 × 5 × 5 × 2 = 100, MINUS 1 (exclude 5000!) = 99.\nStep 3: P = 99/249 = 33/83.\nPart (ii) No Repetition:\nStep 1 (Total > 5000): Thousands digit has 2 choices (5, 7); remaining 3 slots fill in 4 × 3 × 2 = 24 ways ⇒ Total = 2 × 24 = 48 (5000 cannot occur anyway!).\nStep 2 (Favourable — split by thousands digit!):\n- Starts with 5: units MUST be 0 (1 choice, since 5 is used!); middle 2 slots = 3 × 2 = 6 numbers.\n- Starts with 7: units can be 0 or 5 (2 choices); middle 2 slots = 3 × 2 = 6 ⇒ 2 × 6 = 12 numbers.\nTotal favourable = 6 + 12 = 18.\nStep 3: P = 18/48 = 3/8.",
+              "finalAnswer": "(i) 33/83; (ii) 3/8.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Unordered Selection Probability via ⁿCᵣ ÷ ᴺCᵣ",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 22,
+                  "type": "numerical",
+                  "question": "A box contains 10 red, 20 blue, and 30 green marbles; 5 are drawn at random. Find P(all blue) and P(at least one green). Also find P(3 diamonds and 1 spade) in a 4-card draw from 52 cards."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Ordered Counting Probability & Strict Boundary Traps (> 5000)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "combinatorial probability slot counting case split flowchart",
+              "search_video_query": "miscellaneous exercise probability class 11 NCERT",
+              "diagram_type": "flowchart",
+              "what_to_make": "2-branch Case-Split Diagram for Misc. Ex. Q9: Left (Repetition Allowed → Subtract 5000 from both 250 and 100 → 99/249 = 33/83); Right (No Repetition → Split Thousands = 5 [units = 0 only → 6] + Thousands = 7 [units = 0,5 → 12] → 18/48 = 3/8)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

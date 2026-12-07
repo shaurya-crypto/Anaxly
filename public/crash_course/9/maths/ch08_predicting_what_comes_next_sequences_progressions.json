@@ -1,0 +1,690 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 8,
+      "chapter_title": "Predicting What Comes Next: Exploring Sequences and Progressions",
+      "session_count": 3,
+      "ncert_pdf_filename": "iemh108.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Explicit vs Recursive Rules",
+          "Virahāṅka-Fibonacci Sequence",
+          "Arithmetic Progressions (AP) & Linear Graph",
+          "Sum of First n Natural Numbers (Āryabhaṭa)",
+          "Geometric Progressions (GP) & Non-Linear Graph",
+          "Sierpiński Fractals & Tower of Hanoi",
+          "CG-11 / C-8.1 / CG-9"
+        ],
+        "summary_60s": [
+          "A sequence is an ordered list t₁, t₂, t₃, ... (finite or infinite); explicit rules compute tₙ directly from position n, while recursive rules compute tₙ from previous terms.",
+          "Virahāṅka-Fibonacci sequence (7th c. CE, Virahāṅka; later Gopāla, Hemachandra, Fibonacci): V₁ = 1, V₂ = 2, Vₙ = Vₙ₋₁ + Vₙ₋₂ → 1, 2, 3, 5, 8, 13, 21, 34, ...",
+          "Arithmetic Progression (AP): constant common difference d; explicit tₙ = a + (n − 1)d; recursive tₙ = tₙ₋₁ + d; plotting (n, tₙ) produces points on a STRAIGHT LINE.",
+          "Sum of first n natural numbers (Āryabhaṭīya Ch. 2, Verse 19) = nth triangular number: Sₙ = n(n + 1) ÷ 2; range sum from m to n is Sₙ − Sₘ₋₁.",
+          "Geometric Progression (GP): constant common ratio r = tₙ ÷ tₙ₋₁; explicit tₙ = arⁿ⁻¹; recursive tₙ = r × tₙ₋₁; plotting (n, tₙ) yields a CURVED exponential growth (r > 1) or decay (0 < r < 1).",
+          "Fractals & puzzles follow GPs: Sierpiński Triangle has 3ⁿ black triangles and area (3 ÷ 4)ⁿ; Sierpiński Carpet has 8ⁿ squares and area (8 ÷ 9)ⁿ; Tower of Hanoi takes 2ⁿ − 1 moves (recursive Tₙ = 2Tₙ₋₁ + 1)."
+        ],
+        "flashcards": [
+          {
+            "front": "What is the key advantage of an explicit rule over a recursive rule?",
+            "back": "An explicit rule calculates any distant term (like t₁₀₀₀) directly from n without having to compute all 999 preceding terms.",
+            "tag": "Explicit vs Recursive"
+          },
+          {
+            "front": "How do you test whether a given number (say 471) belongs to a sequence tₙ = 5n − 2?",
+            "back": "Solve 5n − 2 = 471 → n = 94.6. Because position n must be a natural number (positive integer), 471 is NOT a term of the sequence.",
+            "tag": "Membership Test"
+          },
+          {
+            "front": "Who first explicitly studied the sequence 1, 2, 3, 5, 8, 13, ... and in what context?",
+            "back": "Virahāṅka (7th century CE, Vṛttajātisamuchaya) in Prakrit poetic meter, followed by Gopāla (1135 CE), Hemachandra (1150 CE), and Fibonacci (1200 CE).",
+            "tag": "IKS Heritage"
+          },
+          {
+            "front": "How do the graphs of (n, tₙ) visually distinguish an AP from a GP?",
+            "back": "An AP plots as collinear points along a straight line (linear growth/decay); a GP plots along a curved trajectory (accelerating growth or rapid decay toward 0).",
+            "tag": "AP vs GP Graph"
+          },
+          {
+            "front": "What is the connection between triangular numbers and the sum of the first n natural numbers?",
+            "back": "The nth triangular number equals 1 + 2 + ... + n = n(n + 1) ÷ 2, proved visually by pairing two staircases into an n × (n + 1) rectangle.",
+            "tag": "Triangular Sum"
+          },
+          {
+            "front": "In the Sierpiński Triangle (Stage 0 area = 1), what happens to triangle count and total shaded area as n grows?",
+            "back": "Count tₙ = 3ⁿ grows rapidly without bound (GP, r = 3), while shaded area Sₙ = (3 ÷ 4)ⁿ decays toward 0 (GP, r = 3 ÷ 4).",
+            "tag": "Fractals & GP"
+          },
+          {
+            "front": "What are the recursive and explicit move counts for the Tower of Hanoi puzzle with n discs?",
+            "back": "Recursive: T₁ = 1, Tₙ = 2Tₙ₋₁ + 1. Explicit: Tₙ = 2ⁿ − 1 moves (1, 3, 7, 15, 31, ...).",
+            "tag": "Tower of Hanoi"
+          },
+          {
+            "front": "Why is the common trap writing tₙ = a + nd instead of a + (n − 1)d for an AP (or arⁿ instead of arⁿ⁻¹ for a GP)?",
+            "back": "Because the first term t₁ is at n = 1, so reaching the nth term requires only (n − 1) steps of +d or ×r from t₁.",
+            "tag": "Index Off-by-One Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the 10th term of the AP 3, 8, 13, 18, ....",
+            "answer": "48",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "a = 3, d = 5; t₁₀ = a + 9d (0.5m)",
+              "t₁₀ = 3 + 9(5) = 3 + 45 = 48 (0.5m)"
+            ]
+          },
+          {
+            "question": "Calculate the sum 25 + 26 + 27 + ... + 58 using Sₙ = n(n + 1) ÷ 2.",
+            "answer": "1411",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "S₅₈ − S₂₄ = (58 × 59) ÷ 2 − (24 × 25) ÷ 2 (0.5m)",
+              "= 1711 − 300 = 1411 (0.5m)"
+            ]
+          },
+          {
+            "question": "Which term of the AP 21, 18, 15, ... is −81?",
+            "answer": "35th term",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "a = 21, d = −3; 21 + (n − 1)(−3) = −81 (0.5m)",
+              "−3(n − 1) = −102 → n − 1 = 34 → n = 35 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the 12th term of a GP with common ratio 2 whose 8th term is 192.",
+            "answer": "3072",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "t₁₂ = t₈ × r⁴ = 192 × 2⁴ (0.5m)",
+              "= 192 × 16 = 3072 (0.5m)"
+            ]
+          },
+          {
+            "question": "How many minimum moves are required to solve a 5-disc Tower of Hanoi puzzle?",
+            "answer": "31 moves",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Formula Tₙ = 2ⁿ − 1 (0.5m)",
+              "T₅ = 2⁵ − 1 = 32 − 1 = 31 moves (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-06",
+          "title": "Session 1: Sequences, Subscript Notation, Explicit Rules & Recursive Rules",
+          "description": "Exploring classic number sequences (natural, odd, triangular, square), finite vs infinite sequences, subscript notation tₙ, explicit rules and term-membership tests, recursive rules, and the Virahāṅka-Fibonacci sequence.",
+          "subtopics": [
+            "8.1 Introduction to Sequences, Triangular & Square Number Patterns",
+            "8.2 Explicit (General) Rule for a Sequence & Term Membership Check",
+            "8.3 Recursive Rules & The Virahāṅka-Fibonacci Sequence"
+          ],
+          "key_concepts": [
+            "Sequences, Subscript Notation (tₙ) & Visual Dot Patterns (Triangular/Square)",
+            "Explicit Rules & Natural-Number Position Verification",
+            "Recursive Rules & Virahāṅka-Fibonacci Sequence"
+          ],
+          "success_criteria": "Student generates terms from explicit or recursive formulas, tests whether a number belongs to a sequence, and traces multi-term recursions like Virahāṅka-Fibonacci (CG-11, C-8.1, CG-9).",
+          "common_misconceptions": [
+            "Allowing fractional or negative n when checking if a number is a term of a sequence (index n must be a positive integer).",
+            "Forgetting to specify the initial starting term(s) (like t₁ or V₁, V₂) when writing a recursive rule.",
+            "Assuming every sequence (like prime numbers 2, 3, 5, 7, 11, ...) has a simple algebraic nth-term formula."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Explicit vs Recursive Rule",
+              "definition": "An explicit rule computes tₙ directly from position n; a recursive rule computes tₙ using one or more preceding terms plus initial condition(s).",
+              "si_units": ""
+            },
+            {
+              "concept": "Virahāṅka-Fibonacci Sequence",
+              "definition": "Defined recursively by V₁ = 1, V₂ = 2, and Vₙ = Vₙ₋₁ + Vₙ₋₂ for n ≥ 3, yielding 1, 2, 3, 5, 8, 13, 21, 34, ....",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 177,
+              "exact_heading": "Example 2",
+              "problem": "For the sequence sₙ = 5n − 2, check whether 308 and 471 are terms of the sequence.",
+              "given": "Explicit rule sₙ = 5n − 2 (n ∈ ℕ).",
+              "formula": "Set sₙ = target value and check whether solution n is a positive integer.",
+              "substitution": "Case 1: 5n − 2 = 308. Case 2: 5n − 2 = 471.",
+              "calculation": "Case 1: 5n = 310 → n = 310 ÷ 5 = 62 (a natural number) → 308 is the 62nd term. Case 2: 5n = 473 → n = 473 ÷ 5 = 94.6 (not a natural number) → 471 is NOT a term.",
+              "finalAnswer": "308 is the 62nd term; 471 is not a term",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot AP term-index pairs (n, sₙ) along y = 5x − 2 showing integer term step Δy = 5 where 308 aligns with n = 62 while 471 gives n = 94.6.",
+                "mafs_graph_config": {
+                  "formula": "5*x - 2",
+                  "points": [
+                    { "x": 1, "y": 3, "label": "s₁ = 3" },
+                    { "x": 2, "y": 8, "label": "s₂ = 8" },
+                    { "x": 3, "y": 13, "label": "s₃ = 13" },
+                    { "x": 4, "y": 18, "label": "s₄ = 18" }
+                  ],
+                  "texts": [
+                    { "x": 2.5, "y": 23, "text": "sₙ = 5n − 2 → n = 62 gives 308" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 178,
+              "exact_heading": "Example 3 & Example 4",
+              "problem": "(a) Generate the first 6 terms of u₁ = 1, uₙ = 2uₙ₋₁ + 3 (n ≥ 2) and check if 133 is a term. (b) Find the first 4 terms of s₁ = 3, sₙ = sₙ₋₁(sₙ₋₁ − 1).",
+              "given": "Two recursive rules with initial terms u₁ = 1 and s₁ = 3.",
+              "formula": "Substitute n = 2, 3, 4, ... sequentially.",
+              "substitution": "(a) u₂ = 2(1) + 3, u₃ = 2u₂ + 3, ...; (b) s₂ = 3(3 − 1), s₃ = s₂(s₂ − 1), s₄ = s₃(s₃ − 1).",
+              "calculation": "(a) u₁ = 1, u₂ = 5, u₃ = 13, u₄ = 29, u₅ = 2(29) + 3 = 61, u₆ = 2(61) + 3 = 125, u₇ = 2(125) + 3 = 253. Since u₆ = 125 < 133 < 253 = u₇ and terms strictly increase, 133 is NOT a term. (b) s₁ = 3, s₂ = 3 × 2 = 6, s₃ = 6 × 5 = 30, s₄ = 30 × 29 = 870.",
+              "finalAnswer": "(a) 1, 5, 13, 29, 61, 125 (133 is not a term); (b) 3, 6, 30, 870",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot recursive sequence u₁ = 1, uₙ = 2uₙ₋₁ + 3 for n = 1..6 (1, 5, 13, 29, 61, 125) showing it jumps past 133 straight to 253.",
+                "mafs_graph_config": {
+                  "points": [
+                    { "x": 1, "y": 1, "label": "u₁=1" },
+                    { "x": 2, "y": 5, "label": "u₂=5" },
+                    { "x": 3, "y": 13, "label": "u₃=13" },
+                    { "x": 4, "y": 29, "label": "u₄=29" },
+                    { "x": 5, "y": 61, "label": "u₅=61" },
+                    { "x": 6, "y": 125, "label": "u₆=125" }
+                  ],
+                  "segments": [
+                    { "from": [1, 1], "to": [2, 5], "color": "#38bdf8" },
+                    { "from": [2, 5], "to": [3, 13], "color": "#38bdf8" },
+                    { "from": [3, 13], "to": [4, 29], "color": "#38bdf8" },
+                    { "from": [4, 29], "to": [5, 61], "color": "#38bdf8" },
+                    { "from": [5, 61], "to": [6, 125], "color": "#38bdf8" }
+                  ],
+                  "texts": [
+                    { "x": 4, "y": 133, "text": "133 falls between u₆=125 and u₇=253" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Sequences, Subscript Notation (tₙ) & Visual Dot Patterns (Triangular/Square)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 175,
+                  "type": "conceptual",
+                  "question": "Explain using Fig. 8.2 why the sum of the first n odd numbers always equals the nth square number n²."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Explicit Rules & Natural-Number Position Verification",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 179,
+                  "type": "numerical",
+                  "question": "For tₙ = 5n − 3, find t₁₀ and t₁₅, check whether 97 and 172 are terms, and find which term equals 607."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Recursive Rules & Virahāṅka-Fibonacci Sequence",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 180,
+                  "type": "numerical",
+                  "question": "Given T₁ = 1, T₂ = 2, T₃ = 4, and Tₙ = Tₙ₋₁ + Tₙ₋₂ + Tₙ₋₃ for n ≥ 4, compute T₄ through T₈."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Sequences, Subscript Notation (tₙ) & Visual Dot Patterns (Triangular/Square)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "triangular numbers and square numbers odd sums dots",
+              "search_video_query": "triangular and square number patterns class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw Fig. 8.1 triangular dot arrays for 1, 3, 6, 10, 15 next to Fig. 8.2 nested L-shaped odd layers (1 + 3 + 5 + 7 = 16) building a 4 × 4 square."
+            },
+            {
+              "concept_title": "Explicit Rules & Natural-Number Position Verification",
+              "preferred_tool": "draw_table",
+              "search_image_query": "explicit rule nth term sequence table",
+              "search_video_query": "explicit formula for nth term of sequence class 9",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Draw comparison table [Sequence, First 5 Terms, Explicit Rule tₙ, Recursive Rule] for Odd numbers (2n − 1), Square numbers (n²), Triangular numbers (n(n+1)÷2), and 5n − 2."
+            },
+            {
+              "concept_title": "Recursive Rules & Virahāṅka-Fibonacci Sequence",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "virahanka fibonacci sequence addition arrows diagram",
+              "search_video_query": "virahanka fibonacci sequence history and recursive rule",
+              "diagram_type": "chalkboard_flowchart",
+              "what_to_make": "Draw chain of boxes 1, 2, 3, 5, 8, 13, 21, 34 with curved '+' arrows combining each adjacent pair to produce the next term, labeled Vₙ = Vₙ₋₁ + Vₙ₋₂ (Virahāṅka, 7th c. CE)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-07",
+          "title": "Session 2: Arithmetic Progressions (AP), Linear Visualisation & Natural Number Sums",
+          "description": "Identifying APs and common difference d, deriving explicit tₙ = a + (n − 1)d and recursive tₙ = tₙ₋₁ + d, plotting APs as straight lines, and deriving Āryabhaṭa's formula Sₙ = n(n + 1) ÷ 2 for natural-number sums.",
+          "subtopics": [
+            "8.4 Arithmetic Progressions (AP): First Term a, Common Difference d & nth Term",
+            "8.4.1 Visualising an AP on a Graph & Practical Contexts (Taxi Fare)",
+            "8.5 Sum of First n Natural Numbers (Sₙ = n(n + 1) ÷ 2) & Consecutive Range Sums"
+          ],
+          "key_concepts": [
+            "Arithmetic Progression (AP): Explicit tₙ = a + (n − 1)d & Recursive Rule",
+            "Graphical Visualisation of an AP as a Linear Pattern",
+            "Derivation & Applications of Sₙ = n(n + 1) ÷ 2 (Āryabhaṭīya)"
+          ],
+          "success_criteria": "Student identifies APs (positive, negative, fractional d), solves two-term AP systems for a and d, plots (n, tₙ) linearly, and computes natural-number and multiple sums using Sₙ = n(n + 1) ÷ 2 (C-8.1, CG-9).",
+          "common_misconceptions": [
+            "Calculating common difference as t₁ − t₂ instead of t₂ − t₁ (reversing the sign of d for decreasing APs like 21, 18, 15, ...).",
+            "Using Sₙ = n(n + 1) ÷ 2 directly on a partial range like 25 + 26 + ... + 58 without subtracting S₂₄.",
+            "Forgetting that 2-digit numbers divisible by 3 start at 12 (not 3) and end at 99."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Arithmetic Progression (AP)",
+              "definition": "A sequence a, a + d, a + 2d, ... with constant common difference d = tₙ − tₙ₋₁; nth term tₙ = a + (n − 1)d.",
+              "si_units": ""
+            },
+            {
+              "concept": "Sum of First n Natural Numbers",
+              "definition": "Sₙ = 1 + 2 + 3 + ... + n = n(n + 1) ÷ 2 (first documented in Āryabhaṭa's Āryabhaṭīya, Ch. 2, Verse 19).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 185,
+              "exact_heading": "Exercise Set 8.2 (Q4)",
+              "problem": "An AP consists of 50 terms whose 3rd term is 12 and last term is 106. Find its 29th term.",
+              "given": "n = 50, t₃ = 12, t₅₀ = 106.",
+              "formula": "tₙ = a + (n − 1)d.",
+              "substitution": "a + 2d = 12 (Eq. 1) and a + 49d = 106 (Eq. 2).",
+              "calculation": "Subtract Eq. 1 from Eq. 2: 47d = 106 − 12 = 94 → d = 94 ÷ 47 = 2. Substitute into Eq. 1: a + 2(2) = 12 → a = 8. Now t₂₉ = a + 28d = 8 + 28(2) = 8 + 56 = 64.",
+              "finalAnswer": "64",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot arithmetic progression term points highlighting the solved target term 64.",
+                "mafs_graph_config": {
+                  "points": [
+                    { "x": 1, "y": 4, "label": "t₁" },
+                    { "x": 2, "y": 16, "label": "t₂" },
+                    { "x": 3, "y": 28, "label": "t₃" },
+                    { "x": 6, "y": 64, "label": "Target = 64" }
+                  ],
+                  "texts": [
+                    { "x": 3.5, "y": 70, "text": "Term progression reaching 64" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 186,
+              "exact_heading": "Exercise Set 8.2 (Q5)",
+              "problem": "How many 2-digit numbers are divisible by 3, and what is the sum of all these numbers?",
+              "given": "2-digit multiples of 3 form the AP: 12, 15, 18, ..., 99 (a = 12, d = 3, last term = 99).",
+              "formula": "tₙ = a + (n − 1)d; Sₙ = n(n + 1) ÷ 2.",
+              "substitution": "12 + (n − 1)(3) = 99; Sum = 3 × (4 + 5 + ... + 33) = 3 × (S₃₃ − S₃).",
+              "calculation": "3(n − 1) = 87 → n − 1 = 29 → n = 30 numbers. Sum = 3 × [(33 × 34) ÷ 2 − (3 × 4) ÷ 2] = 3 × (561 − 6) = 3 × 555 = 1665.",
+              "finalAnswer": "30 numbers; sum = 1665",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Illustrate AP sum S₃₀ = (30 ÷ 2)(a + l) = 1665 using sample staircase bars.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "First (a₁)", "value": 12, "color": "#38bdf8" },
+                    { "label": "10th", "value": 39, "color": "#38bdf8" },
+                    { "label": "20th", "value": 69, "color": "#38bdf8" },
+                    { "label": "30th (l)", "value": 99, "color": "#22c55e" }
+                  ],
+                  "texts": [
+                    { "x": 2.5, "y": 110, "text": "n = 30, S₃₀ = 15 × (a₁ + a₃₀) = 1665" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 195,
+              "exact_heading": "End-of-Chapter Exercises (Q8)",
+              "problem": "The sum of the 4th and 8th terms of an AP is 24, and the sum of the 6th and 10th terms is 44. Find the first three terms of the AP.",
+              "given": "t₄ + t₈ = 24; t₆ + t₁₀ = 44.",
+              "formula": "tₙ = a + (n − 1)d.",
+              "substitution": "(a + 3d) + (a + 7d) = 24 → 2a + 10d = 24 (Eq. 1); (a + 5d) + (a + 9d) = 44 → 2a + 14d = 44 (Eq. 2).",
+              "calculation": "Subtract Eq. 1 from Eq. 2: 4d = 20 → d = 5. Substitute into Eq. 1: 2a + 50 = 24 → 2a = −26 → a = −13. First three terms: −13, −13 + 5 = −8, −8 + 5 = −3.",
+              "finalAnswer": "−13, −8, −3",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot first three AP terms (−13, −8, −3) showing constant step d = +5 on the linear progression line.",
+                "mafs_graph_config": {
+                  "formula": "5*x - 18",
+                  "points": [
+                    { "x": 1, "y": -13, "label": "a₁ = −13" },
+                    { "x": 2, "y": -8, "label": "a₂ = −8" },
+                    { "x": 3, "y": -3, "label": "a₃ = −3" }
+                  ],
+                  "texts": [
+                    { "x": 2, "y": 2, "text": "Common difference d = +5" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Arithmetic Progression (AP): Explicit tₙ = a + (n − 1)d & Recursive Rule",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 195,
+                  "type": "numerical",
+                  "question": "How many 3-digit numbers are divisible by 7, and how many multiples of 4 lie between 10 and 250?"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Graphical Visualisation of an AP as a Linear Pattern",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 182,
+                  "type": "application",
+                  "question": "Plot ordered pairs (n, tₙ) for the AP −5, −1, 3, 7, ... and relate its slope to the common difference d."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Derivation & Applications of Sₙ = n(n + 1) ÷ 2 (Āryabhaṭīya)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 195,
+                  "type": "numerical",
+                  "question": "Find the smallest natural number n such that the sum of the first n natural numbers exceeds 1,000."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Arithmetic Progression (AP): Explicit tₙ = a + (n − 1)d & Recursive Rule",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "growing X square pattern arithmetic progression stages",
+              "search_video_query": "arithmetic progression nth term formula class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw Fig. 8.3 growing square cross pattern: Stage 1 (1 red square), Stage 2 (1 + 4 = 5), Stage 3 (9), Stage 4 (13), showing +4 green corner squares added at each stage → tₙ = 4n − 3."
+            },
+            {
+              "concept_title": "Graphical Visualisation of an AP as a Linear Pattern",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "arithmetic progression points on straight line graph",
+              "search_video_query": "visualising arithmetic progression on graph class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 8.4 points (1, 1), (2, 5), (3, 9), (4, 13), (5, 17) lying cleanly along the straight line y = 4x − 3 (x: 0 to 6, y: 0 to 20)."
+            },
+            {
+              "concept_title": "Derivation & Applications of Sₙ = n(n + 1) ÷ 2 (Āryabhaṭīya)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "sum of first n natural numbers dot rectangle proof",
+              "search_video_query": "sum of first n natural numbers visual proof",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw Fig. 8.5 7 × 6 dot rectangle split by a zigzag staircase into pink (1 + 2 + 3 + 4 + 5 + 6) and green (6 + 5 + 4 + 3 + 2 + 1) halves showing 2S₆ = 6 × 7 → S₆ = 21."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-08",
+          "title": "Session 3: Geometric Progressions (GP), Fractals, Curved Graphs & Tower of Hanoi",
+          "description": "Identifying GPs and common ratio r, explicit tₙ = arⁿ⁻¹ and recursive rules, Sierpiński Triangle and Square Carpet fractals, curved growth/decay graphs, bouncing-ball decay, and the Tower of Hanoi puzzle.",
+          "subtopics": [
+            "8.6 Geometric Progressions (GP): First Term a, Common Ratio r & nth Term",
+            "8.6.1 Fractals Leading to GPs: Sierpiński Triangle & Sierpiński Square Carpet",
+            "8.6.2 Visualising GPs (Curved Growth/Decay), Bouncing Ball & Tower of Hanoi Puzzle"
+          ],
+          "key_concepts": [
+            "Geometric Progression (GP): Common Ratio r, Explicit tₙ = arⁿ⁻¹ & Recursive Rule",
+            "Fractals & GPs: Sierpiński Triangle & Sierpiński Square Carpet",
+            "Graphical Visualisation of GP Growth (r > 1) vs Decay (0 < r < 1)",
+            "Real-World GP Models (Bouncing Ball, Bacteria) & Tower of Hanoi Puzzle"
+          ],
+          "success_criteria": "Student checks constant consecutive ratios, finds nth terms and indices of GPs, models fractal counts/areas and bouncing-ball heights, contrasts curved GP graphs with linear APs, and solves Tower of Hanoi via 2ⁿ − 1 (CG-11, C-8.1, CG-9).",
+          "common_misconceptions": [
+            "Writing the nth term of a GP as arⁿ instead of arⁿ⁻¹ (note: Stage 0 fractals start at n = 0 so tₙ = 3ⁿ, whereas 1-indexed sequences start at n = 1 so tₙ = arⁿ⁻¹).",
+            "Connecting GP points with a straight ruler line instead of recognising their curved exponential trajectory.",
+            "Forgetting alternating signs when the common ratio r is negative (e.g., r = −1 ÷ 2 produces +, −, +, −)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Geometric Progression (GP)",
+              "definition": "A sequence a, ar, ar², ... where each term is multiplied by a constant common ratio r = tₙ ÷ tₙ₋₁; nth term tₙ = arⁿ⁻¹.",
+              "si_units": ""
+            },
+            {
+              "concept": "Fractal Self-Similarity & Tower of Hanoi",
+              "definition": "Fractals repeat their structure at smaller scales (Sierpiński triangle: count 3ⁿ, area (3 ÷ 4)ⁿ); Tower of Hanoi moves follow T₁ = 1, Tₙ = 2Tₙ₋₁ + 1 = 2ⁿ − 1.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 187,
+              "exact_heading": "Example 9",
+              "problem": "Check whether 5, 15 ÷ 4, 45 ÷ 16, 135 ÷ 64, ... is a GP and write its explicit nth term.",
+              "given": "t₁ = 5, t₂ = 15 ÷ 4, t₃ = 45 ÷ 16, t₄ = 135 ÷ 64.",
+              "formula": "Check consecutive ratios t₂ ÷ t₁ = t₃ ÷ t₂ = t₄ ÷ t₃ = r; then tₙ = a × rⁿ⁻¹.",
+              "substitution": "t₂ ÷ t₁ = (15 ÷ 4) ÷ 5; t₃ ÷ t₂ = (45 ÷ 16) ÷ (15 ÷ 4); t₄ ÷ t₃ = (135 ÷ 64) ÷ (45 ÷ 16).",
+              "calculation": "t₂ ÷ t₁ = 3 ÷ 4; t₃ ÷ t₂ = (45 ÷ 16) × (4 ÷ 15) = 3 ÷ 4; t₄ ÷ t₃ = (135 ÷ 64) × (16 ÷ 45) = 3 ÷ 4. Since ratio r = 3 ÷ 4 is constant, it is a GP with a = 5, r = 3 ÷ 4, and tₙ = 5 × (3 ÷ 4)ⁿ⁻¹.",
+              "finalAnswer": "Yes, GP with r = 3 ÷ 4 and tₙ = 5 × (3 ÷ 4)ⁿ⁻¹",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot decaying geometric progression tₙ = 5 × (3 ÷ 4)ⁿ⁻¹ showing constant ratio r = 0.75.",
+                "mafs_graph_config": {
+                  "formula": "5 * (0.75)^(x - 1)",
+                  "points": [
+                    { "x": 1, "y": 5, "label": "t₁ = 5" },
+                    { "x": 2, "y": 3.75, "label": "t₂ = 3.75" },
+                    { "x": 3, "y": 2.8125, "label": "t₃ = 2.81" },
+                    { "x": 4, "y": 2.11, "label": "t₄ = 2.11" }
+                  ],
+                  "texts": [
+                    { "x": 3, "y": 5.5, "text": "Geometric Decay r = 3 ÷ 4" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 193,
+              "exact_heading": "Exercise Set 8.3 (Q4 & Q6)",
+              "problem": "(a) Which term of the GP 2, 6, 18, ... is 4374? Write both explicit and recursive rules. (b) Which term of the GP 2, 2√2, 4, ... is 128?",
+              "given": "(a) a = 2, r = 6 ÷ 2 = 3, target = 4374; (b) a = 2, r = 2√2 ÷ 2 = √2, target = 128.",
+              "formula": "tₙ = a × rⁿ⁻¹.",
+              "substitution": "(a) 2 × 3ⁿ⁻¹ = 4374; (b) 2 × (√2)ⁿ⁻¹ = 128.",
+              "calculation": "(a) 3ⁿ⁻¹ = 4374 ÷ 2 = 2187 = 3⁷ → n − 1 = 7 → n = 8th term. Explicit: tₙ = 2 × 3ⁿ⁻¹; Recursive: t₁ = 2, tₙ = 3tₙ₋₁ (n ≥ 2). (b) (√2)ⁿ⁻¹ = 64 = 2⁶ = (√2)¹² → n − 1 = 12 → n = 13th term.",
+              "finalAnswer": "(a) 8th term; tₙ = 2 × 3ⁿ⁻¹; t₁ = 2, tₙ = 3tₙ₋₁. (b) 13th term",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot rapidly growing GP tₙ = 2 × 3ⁿ⁻¹ over n = 1..4 to highlight exponential tripling.",
+                "mafs_graph_config": {
+                  "points": [
+                    { "x": 1, "y": 2, "label": "t₁ = 2" },
+                    { "x": 2, "y": 6, "label": "t₂ = 6" },
+                    { "x": 3, "y": 18, "label": "t₃ = 18" },
+                    { "x": 4, "y": 54, "label": "t₄ = 54" }
+                  ],
+                  "segments": [
+                    { "from": [1, 2], "to": [2, 6], "color": "#38bdf8" },
+                    { "from": [2, 6], "to": [3, 18], "color": "#38bdf8" },
+                    { "from": [3, 18], "to": [4, 54], "color": "#22c55e", "label": "× 3 each step" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 195,
+              "exact_heading": "End-of-Chapter Exercises (Q11 & Q14 / Tower of Hanoi)",
+              "problem": "(a) The sum of the first three terms of a GP is 13 ÷ 12 and their product is −1. Find the common ratio and the three terms. (b) In the Tower of Hanoi puzzle (transferring n discs across 3 pegs without placing a larger disc on a smaller one), derive the recursive and explicit rule for minimum moves Tₙ and find T₆.",
+              "given": "(a) Three GP terms a ÷ r, a, ar with product = −1 and sum = 13 ÷ 12; (b) Moving n discs requires moving (n − 1) discs to auxiliary peg, moving largest disc (1 move), then moving (n − 1) discs onto it.",
+              "formula": "(a) (a ÷ r) × a × (ar) = a³ = −1; (b) Recursive T₁ = 1, Tₙ = 2Tₙ₋₁ + 1; Explicit Tₙ = 2ⁿ − 1.",
+              "substitution": "(a) a = −1 → −1 ÷ r − 1 − r = 13 ÷ 12. (b) Compute T₁ = 1, T₂ = 2(1) + 1 = 3, T₃ = 2(3) + 1 = 7, T₄ = 15, T₅ = 31, T₆ = 2⁶ − 1.",
+              "calculation": "(a) Multiply by −12r: 12 + 12r + 12r² = −13r → 12r² + 25r + 12 = 0 → (3r + 4)(4r + 3) = 0 → r = −4 ÷ 3 or r = −3 ÷ 4. Terms: 3 ÷ 4, −1, 4 ÷ 3 (or reversed). (b) Notice Tₙ + 1 = 2(Tₙ₋₁ + 1) forms a GP with first term 2 and ratio 2, so Tₙ + 1 = 2ⁿ → Tₙ = 2ⁿ − 1; thus T₆ = 64 − 1 = 63 moves.",
+              "finalAnswer": "(a) r = −4 ÷ 3 or −3 ÷ 4; terms 3 ÷ 4, −1, 4 ÷ 3. (b) Tₙ = 2Tₙ₋₁ + 1 = 2ⁿ − 1; T₆ = 63 moves",
+              "unit": "moves",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot Tower of Hanoi recurrence Tₙ = 2ⁿ − 1 for n = 1..6 reaching T₆ = 63 moves.",
+                "mafs_graph_config": {
+                  "points": [
+                    { "x": 1, "y": 1, "label": "T₁ = 1" },
+                    { "x": 2, "y": 3, "label": "T₂ = 3" },
+                    { "x": 3, "y": 7, "label": "T₃ = 7" },
+                    { "x": 4, "y": 15, "label": "T₄ = 15" },
+                    { "x": 5, "y": 31, "label": "T₅ = 31" },
+                    { "x": 6, "y": 63, "label": "T₆ = 63" }
+                  ],
+                  "segments": [
+                    { "from": [1, 1], "to": [2, 3], "color": "#38bdf8" },
+                    { "from": [2, 3], "to": [3, 7], "color": "#38bdf8" },
+                    { "from": [3, 7], "to": [4, 15], "color": "#38bdf8" },
+                    { "from": [4, 15], "to": [5, 31], "color": "#38bdf8" },
+                    { "from": [5, 31], "to": [6, 63], "color": "#f59e0b", "label": "Tₙ = 2ⁿ − 1" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Geometric Progression (GP): Common Ratio r, Explicit tₙ = arⁿ⁻¹ & Recursive Rule",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 195,
+                  "type": "proof",
+                  "question": "If the 4th, 10th, and 16th terms of a GP are x, y, and z respectively, prove that x, y, z also form a GP."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Fractals & GPs: Sierpiński Triangle & Sierpiński Square Carpet",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 194,
+                  "type": "application",
+                  "question": "In the Sierpiński Square Carpet (Fig. 8.12, removing the central 1÷9 square at each step), write explicit and recursive formulas for the number of red squares and the remaining red area at Stage n."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Graphical Visualisation of GP Growth (r > 1) vs Decay (0 < r < 1)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 192,
+                  "type": "conceptual",
+                  "question": "Contrast the shapes of Fig. 8.10A (Sierpiński triangle count 3ⁿ) and Fig. 8.10B (shaded area (3 ÷ 4)ⁿ) as stage number n increases."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Real-World GP Models (Bouncing Ball, Bacteria) & Tower of Hanoi Puzzle",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 193,
+                  "type": "numerical",
+                  "question": "A ball dropped from 80 m rebounds to 60% of its previous height on each bounce. Find its height after the 5th bounce and total vertical distance travelled until it hits the ground the 6th time."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Geometric Progression (GP): Common Ratio r, Explicit tₙ = arⁿ⁻¹ & Recursive Rule",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "doubling square tile pattern geometric progression",
+              "search_video_query": "geometric progression nth term formula class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw Fig. 8.6 growing green square grid: Stage 1 (3 squares), Stage 2 (6), Stage 3 (12), Stage 4 (24) with ×2 arrows between stages → tₙ = 3 × 2ⁿ⁻¹."
+            },
+            {
+              "concept_title": "Fractals & GPs: Sierpiński Triangle & Sierpiński Square Carpet",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "sierpinski triangle fractal stages 0 to 3",
+              "search_video_query": "sierpinski triangle geometric progression fractal",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw Fig. 8.7 Stages 0, 1, 2, 3 of Sierpiński Triangle with annotations: Count = 1, 3, 9, 27 (3ⁿ) and Shaded Area = 1, 3÷4, 9÷16, 27÷64 ((3÷4)ⁿ)."
+            },
+            {
+              "concept_title": "Graphical Visualisation of GP Growth (r > 1) vs Decay (0 < r < 1)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "geometric progression exponential growth decay curve graph",
+              "search_video_query": "graph of geometric progression vs arithmetic progression",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot two curves matching Fig. 8.10: (A) GP Growth points (0, 1), (1, 3), (2, 9), (3, 27), (4, 81) along y = 3ˣ, and (B) GP Decay points (0, 1), (1, 0.75), (2, 0.56), (3, 0.42), (4, 0.32) along y = (0.75)ˣ approaching 0."
+            },
+            {
+              "concept_title": "Real-World GP Models (Bouncing Ball, Bacteria) & Tower of Hanoi Puzzle",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "bouncing ball heights geometric decay graph",
+              "search_video_query": "tower of hanoi recursive formula 2 power n minus 1",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 8.11 bouncing ball stem graph: (0, 24), (1, 18), (2, 13.5), (3, 10.125), (4, 7.59), (5, 5.70), (6, 4.27), (7, 3.20) with dashed horizontal threshold line at y = 4 ft (1 ÷ 6 of 24 ft)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

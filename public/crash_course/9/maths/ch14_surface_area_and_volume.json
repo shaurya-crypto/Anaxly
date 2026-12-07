@@ -1,0 +1,675 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 14,
+      "chapter_title": "Math of Space: Surface Area and Volume",
+      "session_count": 3,
+      "ncert_pdf_filename": "iemh206.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-25",
+          "2027-01-27",
+          "2027-01-28"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Cuboid & Cube (TSA, Volume, Stacking)",
+          "Right Circular Cylinder (CSA, TSA, Volume)",
+          "Right Circular Cone (Slant Height l, Sector CSA, 1/3 Volume)",
+          "Pyramidal Shapes Volume",
+          "Sphere & Hemisphere (Archimedes' Derivations)",
+          "Guesstimates, Packing Efficiency & Displacement"
+        ],
+        "summary_60s": [
+          "Cuboid (l, w, h): TSA = 2(wl + hl + hw), V = lwh. Cube (side a): TSA = 6a², V = a³. For equal volume, a cube has smaller surface area than a non-cubic cuboid.",
+          "Right Circular Cylinder (r, h): CSA = 2πrh, Open one-end SA = πr(2h + r), Closed TSA = 2πr(h + r), V = πr²h (cross-sectional area × height).",
+          "Right Circular Cone (r, h, slant height l = √(h² + r²)): CSA = πrl (unrolled circular sector with θ÷360° = r÷l), TSA = πr(l + r), V = (1 ÷ 3)πr²h (exactly 1/3 of same-base same-height cylinder).",
+          "Pyramidal Shapes (triangular, square, or any polygon base): V = (1 ÷ 3) × Area of base × height; SA = sum of areas of all polygonal faces.",
+          "Sphere (r): SA = 4πr² (equals CSA of circumscribing cylinder of height 2r, Archimedes), V = (4 ÷ 3)πr³. Hemisphere (r): CSA = 2πr², TSA = 3πr² (don't forget the flat circular base!), V = (2 ÷ 3)πr³.",
+          "Key Conversions & Scaling: 1000 cm³ = 1 litre; 1 m³ = 1000 litres; scaling linear dimensions by k scales SA by k² and Volume by k³ (e.g., +10% radius → volume × 1.1³ = +33.1%)."
+        ],
+        "flashcards": [
+          {
+            "front": "What is the Total Surface Area (TSA) of a SOLID hemisphere vs an OPEN hemispherical bowl?",
+            "back": "Solid hemisphere TSA = 2πr² + πr² = 3πr² (curved + flat base). Open thin bowl outer SA = 2πr² (no flat top).",
+            "tag": "Exam Trap"
+          },
+          {
+            "front": "How are slant height l, vertical height h, and base radius r related in a right circular cone?",
+            "back": "l² = h² + r² → l = √(h² + r²) (Baudhāyana-Pythagoras theorem). Remember CSA = πrl uses slant height l, while V = (1 ÷ 3)πr²h uses vertical height h!",
+            "tag": "Core Formula"
+          },
+          {
+            "front": "A right triangle with sides 5 cm, 12 cm, 13 cm is rotated 360° about the 12 cm side. Identify r, h, l of the cone formed.",
+            "back": "Axis of rotation = height h = 12 cm; other perpendicular leg = radius r = 5 cm; hypotenuse = slant height l = 13 cm. Volume = (1 ÷ 3)π(5²)(12) = 100π cm³.",
+            "tag": "Rotation Trick"
+          },
+          {
+            "front": "What fraction of a conical cup's volume is filled when water reaches HALF its depth?",
+            "back": "1 ÷ 8 (not 1 ÷ 2!). Both radius and height of the water cone are halved: V_water = (1 ÷ 3)π(r÷2)²(h÷2) = (1 ÷ 8)V_cone.",
+            "tag": "High-Yield Trap"
+          },
+          {
+            "front": "Why does Archimedes' sphere volume formula equal (1 ÷ 3) × SA × r?",
+            "back": "Dividing the sphere's surface into tiny patches connected to the centre forms thin cones of height r: V = (r ÷ 3) × (sum of base areas) = (r ÷ 3) × 4πr² = (4 ÷ 3)πr³.",
+            "tag": "Visual Derivation"
+          },
+          {
+            "front": "If the three faces meeting at one corner of a cuboid have areas A₁ = lw, A₂ = wh, A₃ = lh, how do you find its volume V?",
+            "back": "Multiply all three areas: (lw)(wh)(lh) = (lwh)² = V², so V = √(A₁ × A₂ × A₃). Example: √(6 × 15 × 10) = √900 = 30 cm³.",
+            "tag": "Smart Shortcut"
+          },
+          {
+            "front": "If a string wrapped tightly around Earth's equator is lengthened by 1 m and lifted uniformly, how high does it rise? Does it change for a volleyball?",
+            "back": "Height h = 1 ÷ (2π) ≈ 0.159 m ≈ 15.9 cm — completely INDEPENDENT of the sphere's radius! Identical for Earth, Moon, Jupiter, and a volleyball.",
+            "tag": "Surprise Puzzle"
+          },
+          {
+            "front": "What is the ratio of the volume of a sphere to the smallest right circular cylinder enclosing it?",
+            "back": "Cylinder has radius r and height h = 2r → V_cyl = 2πr³. Ratio V_sphere ÷ V_cyl = ((4 ÷ 3)πr³) ÷ (2πr³) = 2 ÷ 3 (Archimedes' tombstone theorem!).",
+            "tag": "Archimedes Ratio"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Two cubes each of volume 125 cm³ are joined end to end. Find the total surface area of the resulting cuboid.",
+            "answer": "Cube side a = ∛125 = 5 cm. Cuboid dimensions: 10 cm × 5 cm × 5 cm. TSA = 2(10×5 + 5×5 + 10×5) = 2(50 + 25 + 50) = 250 cm².",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Finds side a = 5 cm and cuboid 10 × 5 × 5 (0.5m)",
+              "TSA = 250 cm² (0.5m)"
+            ]
+          },
+          {
+            "question": "A cone has height 16 cm and base radius 12 cm. Find its slant height l and curved surface area (use π = 3.14).",
+            "answer": "l = √(16² + 12²) = √(256 + 144) = √400 = 20 cm. CSA = πrl = 3.14 × 12 × 20 = 753.6 cm².",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "l = 20 cm (0.5m)",
+              "CSA = 753.6 cm² (0.5m)"
+            ]
+          },
+          {
+            "question": "The radius of a sphere increases by x% so its volume increases by 72.8%. Find x.",
+            "answer": "(1 + x ÷ 100)³ = 1.728 = 1.2³ → 1 + x ÷ 100 = 1.2 → x = 20%.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets (1 + x÷100)³ = 1.728 (0.5m)",
+              "Takes cube root ∛1.728 = 1.2 → x = 20 (0.5m)"
+            ]
+          },
+          {
+            "question": "Moon's diameter is approximately 1 ÷ 4 of Earth's diameter. Find the ratio of Moon's surface area to Earth's surface area.",
+            "answer": "Ratio of radii = 1 : 4 → Ratio of SA = (1 ÷ 4)² = 1 : 16.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Uses SA ∝ r² (0.5m)",
+              "(1 ÷ 4)² = 1 : 16 (0.5m)"
+            ]
+          },
+          {
+            "question": "If the radius of a cylinder is increased by 1 unit (height h unchanged), by how much does its volume increase?",
+            "answer": "π(r + 1)²h − πr²h = π(r² + 2r + 1 − r²)h = 2πrh + πh cubic units.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Expands π(r + 1)²h − πr²h (0.5m)",
+              "Simplifies to 2πrh + πh (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the number of marbles of radius 1 cm needed to raise water in a cylindrical glass (r = 4 cm) by 4 cm (from 16 cm to 20 cm).",
+            "answer": "Volume rise = π(4²)(4) = 64π cm³. One marble = (4 ÷ 3)π(1³) = (4 ÷ 3)π cm³. Marbles = 64π ÷ ((4 ÷ 3)π) = 48 marbles.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Displaced volume = 64π cm³ (0.5m)",
+              "Divides by (4 ÷ 3)π → 48 marbles (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-25",
+          "title": "Session 1: Cuboids, Cubes & Right Circular Cylinders",
+          "description": "Deriving cuboid, cube, and cylinder surface areas and volumes from 2D nets and thin-slice stacking intuition, comparing packaging efficiency, and solving Exercise Sets 14.1 and 14.2.",
+          "subtopics": [
+            "14.1 Cuboids and Cubes (Nets, TSA, Volume via Stacked Cards, Cube Roots)",
+            "Same Volume, Different Surface Area (Packaging & Heat Transfer)",
+            "14.2 Right Circular vs Oblique Cylinders & Cross-Sections",
+            "Cylinder CSA (2πrh), Open/Closed TSA & Volume (πr²h via Stacked Khakhras)"
+          ],
+          "key_concepts": [
+            "Cuboid & Cube Nets, TSA, and Volume (Stacking Model)",
+            "Painted-Cube Slicing & Equal-Volume Surface Area Comparison",
+            "Right Circular Cylinder Cross-Sections, CSA & Open/Closed TSA",
+            "Cylinder Volume Ratios, Recasting & Percentage Changes"
+          ],
+          "success_criteria": "Student computes cuboid, cube, and cylinder surface areas and volumes accurately, selects the right open vs closed cylinder TSA formula, and solves ratio and recasting problems.",
+          "common_misconceptions": [
+            "Forgetting to convert mixed units (e.g., 20 cm small cubes inside a 2 m cubical box → 2 m = 200 cm, giving 10³ = 1000 cubes).",
+            "Using closed TSA 2πr(h + r) for a hollow pipe or kaleidoscope that only needs CSA = 2πrh.",
+            "Thinking cutting a 4 cm cube into 64 unit cubes leaves surface area unchanged (volume stays 64 cm³, but SA jumps 4× from 96 cm² to 384 cm²!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Right Circular Cylinder",
+              "definition": "A 3D solid with congruent parallel circular bases whose axis is perpendicular to the base, giving circular horizontal cross-sections and rectangular axial cross-sections.",
+              "si_units": "m² (SA), m³ (V)"
+            },
+            {
+              "concept": "Cross-Section",
+              "definition": "The two-dimensional shape formed by taking an extremely thin planar slice through a three-dimensional solid.",
+              "si_units": "m²"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 125,
+              "exact_heading": "Example 1 (Cube A vs Cuboid B — Equal Volume, Different SA)",
+              "problem": "Cube A has side 6 cm and Cuboid B has dimensions 9 cm × 6 cm × 4 cm. Compare their volumes and surface areas.",
+              "given": "Cube A: a = 6 cm. Cuboid B: l = 9 cm, w = 6 cm, h = 4 cm.",
+              "formula": "Cube: V = a³, SA = 6a². Cuboid: V = lwh, SA = 2(lw + wh + lh).",
+              "substitution": "Cube A: V = 6³, SA = 6 × 6². Cuboid B: V = 9 × 6 × 4, SA = 2(9×6 + 6×4 + 4×9).",
+              "calculation": "Cube A: V = 216 cm³, SA = 6 × 36 = 216 cm². Cuboid B: V = 216 cm³, SA = 2(54 + 24 + 36) = 2(114) = 228 cm². Both hold identical volume (216 cm³), but Cuboid B has 12 cm² greater surface area.",
+              "finalAnswer": "Equal Volume = 216 cm³; Cuboid B has greater SA (228 cm² > 216 cm²)",
+              "unit": "cm³ / cm²",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Show isometric 6×6×6 cube vs 4×6×9 cuboid having equal volume 216 cm³ but different surface areas (216 vs 228 cm²).",
+                "diagram_prompt": "Side-by-side isometric 3D solids diagram: Left = 6×6×6 cm Cube (Vol = 216 cm³, SA = 216 cm²); Right = 4×6×9 cm Cuboid (Vol = 216 cm³, SA = 228 cm²)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 129,
+              "exact_heading": "Example 2 (Savitri's Cylindrical Kaleidoscope)",
+              "problem": "Find the area of chart paper required to cover the curved surface of a cylindrical kaleidoscope of length 25 cm and radius 3.5 cm (π = 22 ÷ 7).",
+              "given": "r = 3.5 cm (= 7 ÷ 2 cm), h = 25 cm, π = 22 ÷ 7.",
+              "formula": "CSA of right circular cylinder = 2πrh",
+              "substitution": "CSA = 2 × (22 ÷ 7) × 3.5 × 25",
+              "calculation": "3.5 ÷ 7 = 0.5; 2 × 0.5 = 1; 1 × 22 × 25 = 550 cm².",
+              "finalAnswer": "550",
+              "unit": "cm²",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Draw labeled right circular cone with radius r, vertical height h, and slant height l = √(r² + h²) used in CSA = πrl = 550 cm².",
+                "diagram_prompt": "Labeled 3D right circular cone showing radius r, height h, right triangle with slant height l = √(r² + h²), and curved surface net sector formula πrl = 550 cm²."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 129,
+              "exact_heading": "Exercise Set 14.2 — Q5 (Melting Cube into Cylindrical Rods)",
+              "problem": "A solid metallic cube of side 12 cm is melted and recast into solid cylindrical rods of radius 2 cm and height 12 cm. Find (i) cube volume, (ii) one rod volume, (iii) number of complete rods (π ≈ 22 ÷ 7).",
+              "given": "Cube side a = 12 cm; Rod radius r = 2 cm, height h = 12 cm.",
+              "formula": "V_cube = a³; V_rod = πr²h; Number of rods = ⌊V_cube ÷ V_rod⌋.",
+              "substitution": "V_cube = 12³; V_rod = (22 ÷ 7) × 2² × 12.",
+              "calculation": "(i) V_cube = 1728 cm³. (ii) V_rod = (22 ÷ 7) × 4 × 12 = 1056 ÷ 7 ≈ 150.86 cm³. (iii) Count = 1728 ÷ (1056 ÷ 7) = (1728 × 7) ÷ 1056 = (18 × 7) ÷ 11 = 126 ÷ 11 = 11.45... → 11 complete rods.",
+              "finalAnswer": "(i) 1728 cm³; (ii) 150.86 cm³; (iii) 11 complete rods",
+              "unit": "cm³ / rods",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Show cube-to-cylinder volume conservation diagram casting a 12 cm cube (1728 cm³) into cylindrical rods (150.86 cm³ each).",
+                "diagram_prompt": "Conservation of volume diagram: 12 cm cube (V = 1728 cm³) melted and recast into cylindrical rods of 150.86 cm³ each, yielding 11 complete rods."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Cuboid & Cube Nets, TSA, and Volume (Stacking Model)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 126,
+                  "type": "numerical",
+                  "question": "The areas of three faces meeting at one corner of a cuboid are 6 cm², 15 cm², and 10 cm². Find the volume of the cuboid. (Exercise Set 14.1, Q6)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Painted-Cube Slicing & Equal-Volume Surface Area Comparison",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 126,
+                  "type": "numerical",
+                  "question": "A 5 cm cube is painted on all faces and sliced into 1 cm³ cubes. How many have (i) 3 faces, (ii) 2 faces, (iii) 1 face, and (iv) 0 faces painted? (Exercise Set 14.1, Q7 Challenge)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Right Circular Cylinder Cross-Sections, CSA & Open/Closed TSA",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 129,
+                  "type": "numerical",
+                  "question": "Cylinder B has twice the radius and half the height of Cylinder A. Find the ratios of (a) CSA(A) : CSA(B) and (b) Volume(A) : Volume(B). (Exercise Set 14.2, Q1)"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Cylinder Volume Ratios, Recasting & Percentage Changes",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 129,
+                  "type": "numerical",
+                  "question": "The radius of a cylinder is increased by 10% and height decreased by x% so its volume stays unchanged. Find x. (Exercise Set 14.2, Q4 Challenge)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Cuboid & Cube Nets, TSA, and Volume (Stacking Model)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "cuboid 3d net faces dimensions diagram",
+              "search_video_query": "surface area and volume of cuboid net class 9",
+              "diagram_type": "3d_net_diagram",
+              "what_to_make": "Draw Fig. 14.1C–14.2: 3D cuboid labeled l, w, h next to its unfolded 6-rectangle net (two lw, two lh, two wh faces) and stacked-cards illustration showing V = (l × w) × h."
+            },
+            {
+              "concept_title": "Painted-Cube Slicing & Equal-Volume Surface Area Comparison",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "5x5x5 painted cube sliced corners edges",
+              "search_video_query": "painted cube problem corners edges faces class 9",
+              "diagram_type": "3d_solid_diagram",
+              "what_to_make": "Draw 5×5×5 red cube grid highlighting 8 corners (3 faces painted), 12 × 3 = 36 edge-middle cubes (2 faces), 6 × 9 = 54 face-centre cubes (1 face), and inner 3³ = 27 unpainted core cubes (total 125)."
+            },
+            {
+              "concept_title": "Right Circular Cylinder Cross-Sections, CSA & Open/Closed TSA",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "unrolled cylinder curved surface rectangle diagram",
+              "search_video_query": "curved surface area of cylinder derivation class 9",
+              "diagram_type": "3d_unroll_diagram",
+              "what_to_make": "Draw Fig. 14.5A: Right circular cylinder (radius r, height h) cut vertically and unrolled into a rectangle of width 2πr and height h (CSA = 2πrh) alongside 2 circular end caps (area πr² each)."
+            },
+            {
+              "concept_title": "Cylinder Volume Ratios, Recasting & Percentage Changes",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "largest cylinder cut from cube diagram",
+              "search_video_query": "melting recasting cube into cylinder volume class 9",
+              "diagram_type": "3d_comparison_diagram",
+              "what_to_make": "Show cube of edge r enclosing largest right circular cylinder (diameter = r → radius = r ÷ 2, height = r, volume = πr³ ÷ 4) and conservation-of-volume arrow from 12 cm cube to 11 rods."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-27",
+          "title": "Session 2: Cones, Pyramidal Shapes, Spheres & Hemispheres",
+          "description": "Deriving cone CSA via sector unrolling and 1/3 volume relation, unifying pyramids with cones, and mastering Archimedes' sphere and hemisphere formulas with Exercise Sets 14.3 and 14.4.",
+          "subtopics": [
+            "14.3 Right Circular Cones (Slant Height l, Sector Derivation of πrl, 1/3 Volume Experiment)",
+            "14.4 Pyramidal Shapes (Triangular & Square Pyramids, General V = (1÷3) × Base Area × h)",
+            "14.5 Spheres (Archimedes' Circumscribing Cylinder 4πr², Cone-Decomposition Volume (4÷3)πr³, String Activity)",
+            "14.5.2 Hemispheres (CSA = 2πr², TSA = 3πr², V = (2÷3)πr³)"
+          ],
+          "key_concepts": [
+            "Right Circular Cone: Slant Height l, Sector CSA = πrl & Volume = (1÷3)πr²h",
+            "Pyramidal Shapes: General 1/3 Volume Formula & Face-Sum SA",
+            "Sphere Surface Area (4πr²) & Volume ((4÷3)πr³) — Archimedes' Intuition",
+            "Hemisphere CSA (2πr²), TSA (3πr²), Volume ((2÷3)πr³) & Dome/Packing Problems"
+          ],
+          "success_criteria": "Student derives cone CSA from circular sectors, computes slant height via Baudhāyana-Pythagoras, applies the unified 1/3 pyramid/cone volume formula, and distinguishes hemisphere CSA vs TSA.",
+          "common_misconceptions": [
+            "Substituting vertical height h instead of slant height l into cone CSA = πrl (or l instead of h into cone volume).",
+            "Using 2πr² instead of 3πr² for the Total Surface Area of a solid hemisphere.",
+            "Forgetting to halve diameter into radius (e.g., diameter 24 m → r = 12 m) before squaring or cubing."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Right Circular Cone",
+              "definition": "A 3D solid generated by rotating a right-angled triangle about one of its perpendicular legs, with base radius r, vertical height h, and slant height l = √(h² + r²).",
+              "si_units": "m² (SA), m³ (V)"
+            },
+            {
+              "concept": "Sphere & Hemisphere",
+              "definition": "A sphere is the set of all points in 3D space at fixed distance r from centre O; cutting it along a plane through O forms two equal hemispheres, each having one curved surface and one flat circular base.",
+              "si_units": "m² (SA), m³ (V)"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 133,
+              "exact_heading": "Example 3 (Rotating Right Triangle into a Cone)",
+              "problem": "A right triangle ABC with sides 5 cm, 12 cm, and 13 cm is rotated 360° about the 12 cm side. Find the volume of the cone formed.",
+              "given": "Right triangle sides 5 cm, 12 cm, 13 cm (5² + 12² = 169 = 13²). Rotated about side 12 cm.",
+              "formula": "Height h = axis of rotation = 12 cm; radius r = 5 cm. V = (1 ÷ 3)πr²h.",
+              "substitution": "V = (1 ÷ 3) × π × 5² × 12",
+              "calculation": "12 ÷ 3 = 4; 5² = 25; 25 × 4 = 100 → V = 100π cm³ (≈ 314.16 cm³).",
+              "finalAnswer": "100π (≈ 314.16)",
+              "unit": "cm³",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot generating right triangle legs (5 cm, 12 cm, 13 cm) rotated around the 12 cm axis to sweep out a cone of r = 5 cm, h = 12 cm.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [5, 0], [0, 12]], "color": "#38bdf8", "label": "Rotated Right Triangle (r=5, h=12)" },
+                    { "points": [[0, 0], [-5, 0], [0, 12]], "color": "#22c55e", "label": "Symmetric Cone Cross-section" }
+                  ],
+                  "texts": [
+                    { "x": 3, "y": 6, "text": "Volume = (1÷3)π(5²)(12) = 100π cm³" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 134,
+              "exact_heading": "Exercise Set 14.3 — Q7 (Conical Tent Tarpaulin Length)",
+              "problem": "What length of tarpaulin 3 m wide is needed to make a conical tent of height 8 m and base radius 6 m, adding 20 cm extra for stitching and wastage? (π = 3.14)",
+              "given": "Cone h = 8 m, r = 6 m; tarpaulin width w = 3 m; wastage = 20 cm = 0.20 m.",
+              "formula": "l = √(h² + r²); CSA = πrl; Tarpaulin length = (CSA ÷ w) + wastage.",
+              "substitution": "l = √(8² + 6²) = √(64 + 36) = √100 = 10 m. CSA = 3.14 × 6 × 10.",
+              "calculation": "CSA = 188.4 m². Base length of tarpaulin = 188.4 ÷ 3 = 62.8 m. Adding 0.2 m wastage: Total length = 62.8 + 0.2 = 63 m.",
+              "finalAnswer": "63",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Show conical tent slant height, radius, and cloth rectangle unrolling (Area = πrl = width × length → length = 63 m).",
+                "diagram_prompt": "Conical tent dimensions alongside rectangular canvas roll showing Surface Area πrl = width × length leading to canvas length = 63 m."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 140,
+              "exact_heading": "Example 4 (Hemispherical Bowl Volume) & Exercise Set 14.4 — Q8 (Dome Painting Cost)",
+              "problem": "(a) Find the volume of water in a hemispherical bowl of radius 3.5 cm. (b) A hemispherical dome has base circumference 35.2 m; find the cost of painting its outer curved surface at ₹10 per 100 cm² (π = 22 ÷ 7).",
+              "given": "(a) r = 3.5 cm. (b) 2πr = 35.2 m, rate = ₹10 per 100 cm² (= ₹1000 per m²).",
+              "formula": "(a) V = (2 ÷ 3)πr³. (b) r = C ÷ (2π); CSA = 2πr²; Cost = CSA(in cm²) ÷ 100 × ₹10.",
+              "substitution": "(a) V = (2 ÷ 3) × (22 ÷ 7) × 3.5 × 3.5 × 3.5. (b) r = 35.2 ÷ (2 × 22 ÷ 7) = (35.2 × 7) ÷ 44.",
+              "calculation": "(a) 3.5 ÷ 7 = 0.5; (2 × 22 × 0.5 × 12.25) ÷ 3 = 269.5 ÷ 3 = 89.83 ≈ 89.8 cm³. (b) r = 0.8 × 7 = 5.6 m. CSA = 2 × (22 ÷ 7) × 5.6 × 5.6 = 2 × 22 × 0.8 × 5.6 = 197.12 m² = 19,71,200 cm². Cost = (19,71,200 ÷ 100) × ₹10 = ₹1,97,120.",
+              "finalAnswer": "(a) 89.8 cm³; (b) ₹1,97,120",
+              "unit": "cm³ / ₹",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Draw labeled hemispherical dome / bowl showing radius r, inner/outer volumes, and curved surface painting area.",
+                "diagram_prompt": "3D cross-section of hemispherical dome/bowl labeled with radius r, curved surface area 2πr², and volume (2÷3)πr³ = 89.8 cm³."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Right Circular Cone: Slant Height l, Sector CSA = πrl & Volume = (1÷3)πr²h",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 134,
+                  "type": "numerical",
+                  "question": "A joker's cap is a right circular cone of base radius 7 cm and height 24 cm. Find the sheet area needed for 10 caps (Q6). Also solve the half-depth conical cup problem (Q9 Challenge). (Exercise Set 14.3)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Pyramidal Shapes: General 1/3 Volume Formula & Face-Sum SA",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 145,
+                  "type": "numerical",
+                  "question": "A square pyramid is fitted tightly inside a cylinder of base radius r and height h (square base corners on circular rim, apex at top). Find the ratio V_pyramid : V_cylinder. (End-of-Chapter Q11 Challenge)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Sphere Surface Area (4πr²) & Volume ((4÷3)πr³) — Archimedes' Intuition",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 140,
+                  "type": "numerical",
+                  "question": "Two solid spheres of the same metal weigh 5920 g and 740 g. If the smaller sphere has diameter 5 cm, find the radius of the larger sphere. (Exercise Set 14.4, Q2 Challenge)"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Hemisphere CSA (2πr²), TSA (3πr²), Volume ((2÷3)πr³) & Dome/Packing Problems",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 140,
+                  "type": "numerical",
+                  "question": "16 metal spheres of radius 2 cm are packed into a box of internal dimensions 16 cm × 8 cm × 8 cm, and the remaining space is filled with preservative liquid. Find the liquid volume to the nearest integer. (Exercise Set 14.4, Q5)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Right Circular Cone: Slant Height l, Sector CSA = πrl & Volume = (1÷3)πr²h",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "right circular cone unrolled sector diagram",
+              "search_video_query": "curved surface area of cone sector derivation",
+              "diagram_type": "3d_unroll_diagram",
+              "what_to_make": "Draw Fig. 14.8–14.9: 3D cone showing right triangle (h, r, l) next to unrolled circular sector of radius l, arc length s = 2πr, central angle θ, sliced into narrow triangles giving CSA = (1÷2)(2πr)l = πrl."
+            },
+            {
+              "concept_title": "Pyramidal Shapes: General 1/3 Volume Formula & Face-Sum SA",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "square pyramid inside cylinder base diagram",
+              "search_video_query": "volume of pyramid formula relation to cone",
+              "diagram_type": "3d_solid_diagram",
+              "what_to_make": "Draw triangular pyramid, square pyramid, and circular cone side-by-side sharing identical height h, unified under V = (1÷3) × Base Area × h, plus top-down view of square inscribed in circle (diagonal = 2r → side = r√2 → base area = 2r²)."
+            },
+            {
+              "concept_title": "Sphere Surface Area (4πr²) & Volume ((4÷3)πr³) — Archimedes' Intuition",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "sphere inscribed in cylinder archimedes diagram",
+              "search_video_query": "archimedes sphere surface area volume derivation",
+              "diagram_type": "3d_derivation_diagram",
+              "what_to_make": "Two-panel visual: Left shows Fig. 14.12 (sphere of radius r tightly inside cylinder of radius r, height 2r → SA = 2πr(2r) = 4πr²); Right shows sphere surface partitioned into tiny patches forming thin centre-apex cones of height r → V = (r÷3)(4πr²) = (4÷3)πr³."
+            },
+            {
+              "concept_title": "Hemisphere CSA (2πr²), TSA (3πr²), Volume ((2÷3)πr³) & Dome/Packing Problems",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "hemisphere curved surface flat base diagram",
+              "search_video_query": "surface area volume hemisphere class 9 ncert",
+              "diagram_type": "3d_solid_diagram",
+              "what_to_make": "Draw solid hemisphere of radius r clearly shading curved dome (2πr²) in blue and flat circular base (πr²) in amber so TSA = 3πr² stands out visually, alongside 4×2×2 packing grid of 16 spheres inside 16×8×8 cm box."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-28",
+          "title": "Session 3: Guesstimates, Packing Gaps & High-Yield End-of-Chapter Exam Numericals",
+          "description": "Applying 3D mensuration to real-world guesstimate modelling, sphere-packing bounds, unit conversions, and mastering high-yield End-of-Chapter board problems.",
+          "subtopics": [
+            "14.6 Real-World Volume Conversions (1000 cm³ = 1 L, 1 ft³ ≈ 28,000 cm³)",
+            "14.6.1 Guesstimate Modelling (Lallan's Golgappa Stall & Anirban's Tennis Balls)",
+            "Sphere Packing Gaps vs Volume-Division Upper Bound (Fig. 14.17)",
+            "High-Yield End-of-Chapter Problems (Milk Glasses, Sphere-Cone SA, Crow & Marbles, Equator String)"
+          ],
+          "key_concepts": [
+            "Structured Guesstimate Modelling & Explicit Assumptions",
+            "Sphere-Packing Gaps vs Naive Volume Division",
+            "Multi-Solid Equations & Liquid Displacement Problems",
+            "Algebraic Scaling & High-Yield End-of-Chapter Challenges"
+          ],
+          "success_criteria": "Student builds transparent guesstimate models stating assumptions clearly, accounts for packing voids when fitting spheres in cuboids, and solves displacement and multi-solid algebraic equations cleanly.",
+          "common_misconceptions": [
+            "Dividing room volume directly by sphere volume to count packed balls without accounting for empty voids between spheres (gives only an unachievable upper bound).",
+            "Forgetting 1000 cm³ = 1 litre when converting liquid volumes to litres.",
+            "Assuming Earth's huge radius changes the gap height in the 1 m longer equator-string puzzle (R cancels completely!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Guesstimate Problem",
+              "definition": "A mathematical modelling problem solved when exact measurements are unavailable by combining reasonable everyday assumptions, geometric volume/area formulas, and structured approximations.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 142,
+              "exact_heading": "Example 6 (Anirban's Tennis Balls in a Classroom — Packing vs Upper Bound)",
+              "problem": "Estimate how many tennis balls of radius 3 cm fit in an empty 30 ft × 30 ft × 15 ft classroom, comparing naive volume division with grid packing.",
+              "given": "Classroom: 30 ft × 30 ft × 15 ft (1 ft ≈ 30 cm → 900 cm × 900 cm × 450 cm); Ball radius r = 3 cm (diameter = 6 cm).",
+              "formula": "Upper bound = V_room ÷ V_ball. Grid-packing count = (L ÷ d) × (W ÷ d) × (H ÷ d).",
+              "substitution": "V_room ≈ 13,500 × 28,000 = 37,80,00,000 cm³; V_ball = (4 ÷ 3)π(3³) ≈ 113 cm³. Along edges: 900 ÷ 6 = 150, 900 ÷ 6 = 150, 450 ÷ 6 = 75.",
+              "calculation": "Naive upper bound = 37,80,00,000 ÷ 113 ≈ 33,45,132 balls (impossible due to air gaps). Simple cubic grid count = 150 × 150 × 75 = 16,87,500 balls (realistic estimate; tighter hexagonal packing fits slightly more).",
+              "finalAnswer": "≈ 16,87,500 tennis balls (simple grid; upper bound ≈ 33.45 lakh)",
+              "unit": "balls",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Illustrate spherical tennis balls packed inside a cuboid hall comparing simple cubic grid packing vs sphere-to-hall volume bound.",
+                "diagram_prompt": "3D packing diagram showing tennis balls arranged inside rectangular room grid (16,87,500 simple grid balls vs raw volume bound)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 144,
+              "exact_heading": "End-of-Chapter Exercise — Q7 (Sphere SA = 5 × Cone CSA)",
+              "problem": "The surface area of a sphere of radius 5 cm is five times the curved surface area of a cone of radius 4 cm. Find the height and volume of the cone (π = 22 ÷ 7).",
+              "given": "Sphere radius R = 5 cm; Cone radius r = 4 cm; SA_sphere = 5 × CSA_cone.",
+              "formula": "4πR² = 5(πrl); h = √(l² − r²); V_cone = (1 ÷ 3)πr²h.",
+              "substitution": "4π(5²) = 5 × π × 4 × l → 100π = 20πl.",
+              "calculation": "Dividing both sides by 20π gives l = 5 cm. Vertical height h = √(5² − 4²) = √(25 − 16) = √9 = 3 cm. Volume = (1 ÷ 3) × (22 ÷ 7) × 4² × 3 = (22 ÷ 7) × 16 = 352 ÷ 7 ≈ 50.29 cm³.",
+              "finalAnswer": "Height h = 3 cm; Volume = 50.29 cm³ (or 16π cm³)",
+              "unit": "cm / cm³",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot axial cross-section of cone inside sphere/cylinder showing radius r = 4 cm, height h = 3 cm, slant l = 5 cm (3-4-5 right triangle).",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[-4, 0], [4, 0], [0, 3]], "color": "#38bdf8", "label": "Cone Cross-Section (r = 4, h = 3, l = 5)" }
+                  ],
+                  "segments": [
+                    { "from": [0, 0], "to": [0, 3], "color": "#f59e0b", "label": "h = 3 cm" },
+                    { "from": [0, 0], "to": [4, 0], "color": "#22c55e", "label": "r = 4 cm" }
+                  ],
+                  "texts": [
+                    { "x": 2.4, "y": 2, "text": "l = 5 cm" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 144,
+              "exact_heading": "End-of-Chapter Exercise — Q6 (Milk for 1600 Students)",
+              "problem": "A school serves milk in cylindrical glasses of diameter 7 cm filled to height 12 cm. How many litres of milk are needed for 1600 students? (1000 cm³ = 1 L, π = 22 ÷ 7)",
+              "given": "Diameter = 7 cm → r = 3.5 cm = 7 ÷ 2 cm; h = 12 cm; n = 1600 students.",
+              "formula": "V_one = πr²h; Total litres = (n × V_one) ÷ 1000.",
+              "substitution": "V_one = (22 ÷ 7) × (7 ÷ 2) × (7 ÷ 2) × 12.",
+              "calculation": "Cancel 7 with 7, and 2×2 = 4 with 12 → 3: V_one = 22 × 7 × 3 = 462 cm³. Total volume = 1600 × 462 = 7,39,200 cm³. Convert to litres: 7,39,200 ÷ 1000 = 739.2 litres.",
+              "finalAnswer": "739.2",
+              "unit": "litres",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Show composite cylinder + hemisphere water tank with internal dimensions converting cm³ to 739.2 litres.",
+                "diagram_prompt": "3D cross-section of cylindrical + hemispherical storage tank with height and radius labels, converting total cm³ volume (÷ 1000) into 739.2 litres."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Structured Guesstimate Modelling & Explicit Assumptions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 141,
+                  "type": "modelling",
+                  "question": "Lallan's cylindrical pani vessel has r = 10 cm, h = 50 cm (Example 5). Compare the two students' assumptions (r = 1.5 cm at 60% fill vs r = 1.75 cm at 80% fill) to explain why estimates range from ~870 to ~1850 golgappas."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Sphere-Packing Gaps vs Naive Volume Division",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 144,
+                  "type": "numerical",
+                  "question": "Compare Option A (one chocolate cube of side 50 mm) vs Option B (100 chocolate cubes of side 10 mm) — which gives more chocolate? (End-of-Chapter Q4)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Multi-Solid Equations & Liquid Displacement Problems",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 146,
+                  "type": "numerical",
+                  "question": "A cylindrical glass (r = 4 cm, height 25 cm) has water up to 16 cm. How many marbles of radius 1 cm must a crow drop to raise water to 20 cm? (End-of-Chapter Q15)"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Algebraic Scaling & High-Yield End-of-Chapter Challenges",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 145,
+                  "type": "derivation",
+                  "question": "Solve the 1 m longer equator-string height puzzle for Earth, Moon, Jupiter, and a volleyball (Q10 Challenge). Also express a cube's TSA S in terms of its volume V (Q13 Challenge), and V in terms of S (Q14 Challenge)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Structured Guesstimate Modelling & Explicit Assumptions",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "guesstimate problem solving assumptions model flowchart",
+              "search_video_query": "how to solve volume guesstimate problems class 9",
+              "diagram_type": "modelling_flowchart",
+              "what_to_make": "5-step guesstimate workflow for Example 5: Intuitive Guess → Cylindrical Pani Volume (5000π cm³) → Assume Golgappa Radius & Fill % → Compute Single Serving Volume → Divide & Compare to Guess."
+            },
+            {
+              "concept_title": "Sphere-Packing Gaps vs Naive Volume Division",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "sphere packing grid voids cube diagram",
+              "search_video_query": "why spheres leave gaps when packed volume",
+              "diagram_type": "3d_packing_diagram",
+              "what_to_make": "Draw Fig. 14.17 showing Configuration A (cubic grid packing of blue spheres with visible air voids) vs tightly packed Configurations B and C, annotated with packing fraction ≈ 52.4% (π ÷ 6) for simple cubic."
+            },
+            {
+              "concept_title": "Multi-Solid Equations & Liquid Displacement Problems",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "water displacement marbles cylindrical glass diagram",
+              "search_video_query": "archimedes water displacement cylinder marbles numerical",
+              "diagram_type": "3d_displacement_diagram",
+              "what_to_make": "Side-by-side cylindrical glass (r = 4 cm, H = 25 cm): Left with water level at 16 cm; Right with 48 marbles (r = 1 cm) submerged raising water by Δh = 4 cm to 20 cm, showing π(4²)(4) = 48 × (4÷3)π(1³)."
+            },
+            {
+              "concept_title": "Algebraic Scaling & High-Yield End-of-Chapter Challenges",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "concentric circles earth equator string gap",
+              "search_video_query": "string around earth 1 meter longer puzzle",
+              "diagram_type": "geometry_puzzle_diagram",
+              "what_to_make": "Concentric circles of radius R (Earth) and R + h (string) illustrating 2π(R + h) − 2πR = 1 m → 2πh = 1 m → h = 1 ÷ (2π) ≈ 15.9 cm, highlighting that R cancels completely."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

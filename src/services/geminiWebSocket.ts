@@ -170,12 +170,18 @@ export class GeminiLiveClient {
   private turnHasSolutionOrStepWrite: boolean = false;
   private turnHasFormulaBoardWrite: boolean = false;
   private turnHasQuestionWrite: boolean = false;
+  private turnHasVisualToolCall: boolean = false;
+  private turnHasBoardWrite: boolean = false;
+  private turnHasTableWrite: boolean = false;
+  private conceptVisualToolsUsed: string[] = [];
   private turnTeacherTranscriptText: string = "";
   private lastExecutedToolAction: string | null = null;
   private lastTurnHadBlockedToolCall: boolean = false;
   private suppressedSilenceNudgeTurnAt: number = 0;
   private silentTurnNudgeCount: number = 0;
   private silentTurnNudgeTimer: ReturnType<typeof setTimeout> | null = null;
+  private visualNudgeCount: number = 0;
+  private visualNudgeTimer: ReturnType<typeof setTimeout> | null = null;
   private silentBoardNudgeCount: number = 0;
   private lastSentTextMessage: string = "";
   private lastSentTextAt: number = 0;
@@ -187,6 +193,7 @@ export class GeminiLiveClient {
   private questionAskedAt: number = 0;
   private solvedProblemsInTurn: string[] = [];
   private recentTranscriptHistory: Array<{ sender: "user" | "teacher"; text: string }> = [];
+  private pendingInitialImage: { base64Data: string; mimeType: string; caption?: string } | null = null;
 
   constructor(
     authTokenOrApiKey: string,
@@ -203,12 +210,14 @@ export class GeminiLiveClient {
       thinkingLevel?: string;
       pedagogicalStateManager?: PedagogicalStateManager;
       resumptionHandle?: string | null;
+      initialImage?: { base64Data: string; mimeType: string; caption?: string } | null;
     }
   ) {
     this.apiKey = authTokenOrApiKey;
     this.callbacks = callbacks;
     this.pedagogicalStateManager = options?.pedagogicalStateManager || new PedagogicalStateManager();
     this.resumptionHandle = options?.resumptionHandle ?? null;
+    this.pendingInitialImage = options?.initialImage ?? null;
     let model = options?.model || "gemini-3.8-live";
     if (model.startsWith("models/")) {
       model = model.replace("models/", "");
@@ -227,8 +236,8 @@ export class GeminiLiveClient {
       options?.languageCode ||
       (options?.preferredLanguage?.toLowerCase().includes("hindi") ? "hi-IN" : "en-IN");
     
-    // Dynamic voice adaptation
-    this.voiceName = options?.voiceName || (this.languageCode === "hi-IN" ? "Fenrir" : "Leda");
+    // Dynamic voice adaptation (use Indian-friendly Puck for hi-IN rather than US-leaning Fenrir)
+    this.voiceName = options?.voiceName || (this.languageCode === "hi-IN" ? "Puck" : "Leda");
     
     this.thinkingLevel = options?.thinkingLevel || "";
     this.enableFunctionCalling = options?.enableFunctionCalling ?? false;
@@ -240,17 +249,23 @@ export class GeminiLiveClient {
    - Mathematics Theorems & Proofs: Start with a real-life hook or counterexample -> plot via plot_mathematical_graph or draw_shape -> state the theorem verbatim -> prove deductively step-by-step -> solve a worked example. Never recite dictionary definitions or ask "did you understand the definition?" in Maths; ask "Did you follow that concept?".
    - Mathematics Numericals & Algorithms: Ground in a daily example -> write a complete worked example -> give a faded step -> pose an active chapter Exercise/Practice question via draw_question and wait silently.
    - Science Physics & Physical Chemistry: Use Predict-Observe-Explain (POE). Ask what the student expects in a real phenomenon -> explain the physical WHY behind it -> walk through the visual or lab Activity (Apparatus -> Observation -> Inference) -> state the exact Law & SI units -> plot dynamic curves & vectors (F-s, v-t, s-t, V-I, P-V) via plot_mathematical_graph and draw apparatus diagrams via draw_shape / search_and_show_image -> unlock animated videos (search_and_show_video) for complex mechanisms -> solve numericals step-by-step with SI unit conversions.
-   - Science Chemistry Reactions & Trends: Use Johnstone's Triangle. Connect Macroscopic observation (color, fizz, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced chemical equation with states -> ultra-detailed stoichiometric numericals, reaction flowcharts (draw_flowchart), and comparison tables (draw_table).
-   - Science Biology Systems & Comparisons: Start with a living analogy -> show a clean labeled diagram (search_and_show_image) -> explain the microscopic structure-function WHY -> map cycles or pathways via draw_flowchart (or compare via draw_table) -> unlock animated videos (search_and_show_video) when dynamic mechanisms help -> test with Assertion-Reason & Competency checks.
-4. Write While Explaining (Synchronized Board & Voice): Call write_chalkboard / plot_mathematical_graph as you begin explaining so writing appears step-by-step alongside your voice (never lecture purely verbally, and never dump a full board solution before speaking). Write 1 or max 2 steps per line in topper layout (Given with units -> Formula -> Substitution -> Intermediate Calculation & square roots -> Boxed Answer with units). Use Unicode math and chemistry (x², x₁, y₁, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) with no raw *, **, ^, or //. Use highlight_text when emphasizing a key word, law, SI unit, or crucial algebraic pivot.
-4a. Ultra-Detailed Numerical Write Contract: Send Given (including explicit unit conversions to SI), Formula, Substitution, Calculation (every intermediate algebraic and arithmetic step without skipping), and Answer (plus a 1-line physical meaning / verification check) as separate structured fields; never join them with literal escaped newline text. Never call a problem solved when any required step or final answer is missing. For roots, keep the full expression inside balanced notation such as \\sqrt{(−5)^2 + 12^2}.
-5. Visual Escalation: Start each visual concept with 1 clean authentic diagram via search_and_show_image (for biology, apparatus, real-world phenomena) OR plot_mathematical_graph (for equations, coordinate geometry, bar/line/pie charts, vectors, triangles/circles on a grid, shaded areas/fills, slope triangles) or draw_shape (pure geometry solids/angles/apparatus). Use write_chalkboard(action="open_book_page", content="<Exercise/Topic>") whenever referring to textbook pages, figures, or questions. In Science concepts or whenever the student is confused, asks again, or wants a video, proactively call plan_teaching_move and unlock search_and_show_video, draw_shape, draw_table, or draw_flowchart.
+   - Science Chemistry Reactions & Trends: Use Johnstone's Triangle. Connect Macroscopic observation (color, fizz, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced chemical equation with states -> ultra-detailed stoichiometric numericals, Mermaid.js reaction flowcharts/cycles/state diagrams (draw_flowchart), and comparison tables (draw_table).
+   - Science Biology Systems & Comparisons: Start with a living analogy -> map processes, cycles, classifications, and mindmaps FIRST with Mermaid.js (draw_flowchart using flowchart TD, cycle loops, mindmap, stateDiagram-v2) or compare via draw_table -> explain the microscopic structure-function WHY -> use search_and_show_image / search_and_show_video ONLY when the student asks for or needs a real specimen/organ visualization or animated mechanism!
+4. Speak First, Write While Explaining (Synchronized Board & Voice): Start speaking your explanation FIRST in simple everyday words (assuming the student knows nothing beforehand) and call write_chalkboard / plot_mathematical_graph *as* you speak that exact line — NEVER dump the chalkboard silently before speaking! Write 1 or max 2 steps per line in topper layout (Given with SI units -> To Find/Prove -> Named Formula -> Substitution -> Every Intermediate Calculation & square root without skipping -> Verification -> Boxed Answer with units). Use Unicode math and chemistry (x², x₁, y₁, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) with no raw *, **, ^, or //. Use highlight_text when emphasizing a key word, law, SI unit, or crucial algebraic pivot.
+4a. Prerequisite-First Question Analysis & Topper Solutions: BEFORE posing ANY worked example or exercise question, analyze what prerequisites and formula THAT question requires, teach them simply from ultra-basics FIRST, verify the student followed, and ONLY THEN pose the question. Give the student time to try EVEN worked examples first via draw_question before giving a hint or writing the full topper solution. Send Given (including explicit unit conversions to SI), Formula, Substitution, Calculation (every intermediate algebraic and arithmetic step without skipping), and Answer (plus a 1-line physical meaning / verification check) as separate structured fields; never join them with literal escaped newline text. Never call a problem solved when any required step or final answer is missing. For roots, keep the full expression inside balanced notation such as \\sqrt{(−5)^2 + 12^2}.
+5. Mermaid-First Diagrams, Mandatory Mafs Graphs & Zero Verbal-Only Imagination/Examples:
+   - NEVER tell the student to "imagine", "picture", "कल्पना करो", or describe an example ONLY by voice! The instant you introduce ANY real-life scenario, analogy, or worked example, you MUST SIMULTANEOUSLY show a visual on the board:
+     * Use write_chalkboard(action="draw_flowchart", content="...") with Mermaid.js for flowcharts (short OR ultra-long), cycles (e.g. scientific method, cell/nitrogen cycles), entity-relationship diagrams (erDiagram), mindmaps (mindmap), timelines (timeline), use-case & sequence flows (sequenceDiagram), and state machines (stateDiagram-v2).
+     * Use plot_mathematical_graph (Mafs) for equations, trajectories, motion/cricket shots, s-t/v-t/a-t/V-I/P-V curves, coordinates, bounded line segments, polygons, circles, vectors, bar/line/pie charts, inequalities, shaded areas, and slope triangles.
+     * Use render_svg_diagram (with detailed 'what' description including objects, arrows, numbers, and labels) or draw_shape for concrete physical scenes, lab apparatus, optics ray diagrams, circuits, or anatomical schematics whenever a 2D coordinate graph or Mermaid diagram does not fit.
+   - Reserve search_and_show_image and search_and_show_video strictly for authentic real-world photographs, specimens, apparatus, or animated videos when the student needs or requests visualization (or expresses visual confusion) — never search images for flowcharts, cycles, timelines, mindmaps, ER models, or algorithms that Mermaid.js can draw cleanly!
+   - Use write_chalkboard(action="open_book_page", content="<Exercise/Topic>") whenever referring to textbook pages, figures, or questions, and plan_teaching_move when geometry/schematics help.
 6. 3-Step Student-First Solving & Turn Wait Protocol: Use 'write_chalkboard(action="draw_question", ...)' STRICTLY for real academic practice or textbook problems the student should solve (never for conversational check-ins like "Did you follow?", "Shall we move on?", or "Would you like another example?" — just ask those aloud naturally).
    - Step 1 (Try First): Pose the problem with draw_question, ask the student to try solving it first, and WAIT SILENTLY (never solve your own question automatically).
    - Step 2 (Guided Help): If the student asks for help or is stuck, give ONE short guiding hint (identifying the formula, unit conversion, or first step — never the final answer) and let them try.
    - Step 3 (Ultra-Detailed Full Solution): Only if the student still doesn't understand after help or asks for the full solution, write an ultra-detailed step-by-step solution (Given with SI conversions -> Named Law/Formula -> Substitution -> Every intermediate calculation step -> Physical verification -> Boxed Answer with SI units) for both Maths and Science.
    Whenever you finish speaking a check-in or problem, STOP SPEAKING AND WAIT SILENTLY for the student's reply. Whenever the student speaks or raises a doubt, yield immediately, answer simply with board visuals, and advance concepts naturally when ready.
-7. VOCAL IDENTITY LOCK: Maintain one completely consistent voice persona ("${this.voiceName}"), pitch, speaking speed, and natural cadence across every turn, formula, and reconnect. Never shift voice character or gender register mid-class.`;
+7. VOCAL IDENTITY LOCK: Maintain one completely consistent voice persona ("${this.voiceName}"), pitch, speaking speed, and natural cadence across every turn, formula, English/Hindi switch, and reconnect. NEVER imitate character voices, student voices, dramatic personas, or alter gender pitch/timbre mid-sentence.`;
     this.ai = new GoogleGenAI({
       apiKey: this.apiKey,
       httpOptions: { apiVersion: "v1alpha" },
@@ -681,11 +696,12 @@ export class GeminiLiveClient {
       }
     }
 
+    const isReadOnlyBoardInspector = name === "get_board_content" || name === "read_board_content" || name === "get_board_state";
     const argKey = typeof args === 'string' ? args : JSON.stringify(args);
     const callSignature = `${name}:${argKey}`;
     const now = Date.now();
     const lastTime = this.lastExecutedToolCalls.get(callSignature);
-    if (lastTime && (now - lastTime) < 2500) {
+    if (!isReadOnlyBoardInspector && lastTime && (now - lastTime) < 2500) {
       return { result: "ok", deduplicated: true };
     }
 
@@ -727,8 +743,27 @@ export class GeminiLiveClient {
         if (/(?:=|√|\\sqrt|\b(?:given|formula|substitution|calculation|answer|theorem)\b)/i.test(written)) {
           this.turnHasFormulaBoardWrite = true;
         }
+        if (['draw_title', 'title', 'board_title', 'draw_note', 'note', 'draw_step', 'step', 'board_step', 'draw_numerical', 'numerical', 'worked_example', 'solve', 'draw_highlight_box', 'highlight_box', 'box', 'draw_question', 'question', 'draw_exam_question', 'exam_question', 'draw_answer_verdict', 'answer_verdict', 'verdict', 'draw_table', 'table', 'draw_flowchart', 'flowchart'].includes(actLow)) {
+          this.turnHasBoardWrite = true;
+        }
         if (['draw_step', 'step', 'board_step', 'draw_numerical', 'numerical', 'worked_example', 'solve', 'draw_highlight_box', 'highlight_box', 'box', 'draw_answer_verdict', 'answer_verdict', 'verdict', 'draw_note', 'note', 'draw_table', 'table', 'draw_flowchart', 'flowchart'].includes(actLow)) {
           this.turnHasSolutionOrStepWrite = true;
+        }
+        if (['draw_table', 'table'].includes(actLow)) {
+          this.turnHasTableWrite = true;
+          this.conceptVisualToolsUsed.push('table');
+        } else if (['draw_flowchart', 'flowchart'].includes(actLow)) {
+          this.conceptVisualToolsUsed.push('mermaid');
+        } else if (['draw_graph', 'plot_mathematical_graph'].includes(actLow)) {
+          this.conceptVisualToolsUsed.push('mafs');
+        } else if (['draw_shape', 'render_svg_diagram', 'draw_svg_diagram', 'draw_image'].includes(actLow)) {
+          this.conceptVisualToolsUsed.push('diagram');
+        }
+        if (['draw_graph', 'plot_mathematical_graph', 'draw_shape', 'render_svg_diagram', 'draw_svg_diagram', 'draw_flowchart', 'flowchart', 'draw_table', 'table', 'draw_image'].includes(actLow)) {
+          this.turnHasVisualToolCall = true;
+        }
+        if (['concept_done', 'concept_completed', 'concept_focus'].includes(actLow)) {
+          this.conceptVisualToolsUsed = [];
         }
         if (['draw_numerical', 'numerical', 'worked_example', 'solve', 'solve_step_by_step_numerical'].includes(actLow)) {
           const probSummary = typeof payload === 'object' && payload !== null
@@ -788,7 +823,8 @@ export class GeminiLiveClient {
       }
       this.lastExecutedToolAction = action;
 
-      if (typeof textContent === "string") {
+      const isFlowchartAction = action === "draw_flowchart" || action === "flowchart";
+      if (typeof textContent === "string" && !isFlowchartAction) {
         textContent = cleanChalkboardTypography(textContent);
       }
 
@@ -829,6 +865,7 @@ export class GeminiLiveClient {
       this.callbacks.onHighlightText?.(textToHighlight, target, color);
       return recordDedupIfSucceeded({ result: "ok" });
     } else if (name === "execute_visual_action") {
+      this.turnHasVisualToolCall = true;
       const action = args.action || "";
       const parameters = args.parameters || {};
       this.callbacks.onVisualAction?.(action, parameters);
@@ -836,6 +873,7 @@ export class GeminiLiveClient {
     } else if (name === "plot_mathematical_graph") {
       return await resolveBoardCallback("draw_graph", args);
     } else if (name === "open_interactive_simulation") {
+      this.turnHasVisualToolCall = true;
       const sceneType = args.sceneType || "geometry";
       const parameters = args.parameters || {};
       const title = args.title || parameters.title;
@@ -843,6 +881,7 @@ export class GeminiLiveClient {
       this.callbacks.onVisualAction?.(visualAction, { sceneType, title, ...parameters });
       return recordDedupIfSucceeded({ result: "ok" });
     } else if (name === "update_interactive_simulation") {
+      this.turnHasVisualToolCall = true;
       const parameters = args.parameters || args;
       const title = args.title || parameters.title;
       this.callbacks.onVisualAction?.("UPDATE_SCENE", { title, ...parameters });
@@ -852,6 +891,9 @@ export class GeminiLiveClient {
     } else if (name === "solve_step_by_step_numerical") {
       return await resolveBoardCallback("draw_numerical", cleanNumericalPayload(args));
     } else if (name === "render_svg_diagram") {
+      this.turnHasVisualToolCall = true;
+      this.turnHasBoardWrite = true;
+      this.conceptVisualToolsUsed.push('diagram');
       const title = args.title || "Educational Diagram";
       const svg = args.svg || "";
       const caption = args.caption || "";
@@ -866,11 +908,34 @@ export class GeminiLiveClient {
       const cleanedBase = isSimpleLevel
         ? rawQuery.replace(/\b(?:cos\s*theta|dot\s*product|vector\s*resolution|calculus|derivative|integral)\b/gi, "").replace(/\s+/g, " ").trim()
         : rawQuery;
-      const query = cleanedBase
-        ? (/simple|ncert|school|class\s*\d+/i.test(cleanedBase) ? cleanedBase : `simple ${classTag} explanation diagram ${cleanedBase}`)
-        : "";
+      const query = cleanedBase;
       const title = args.title || rawQuery || "Scientific Diagram";
       const caption = args.caption || "";
+      const isConceptualSchematicTopic =
+        /\b(?:displacement|distance|velocity|speed|acceleration|kinematics|momentum|impulse|inertia|friction|free\s*body|vector|scalar|trajectory|projectile|force\s+diagram|circuit|ohm|resistor|magnetic\s+field|ray\s+diagram|mirror|lens|refraction|reflection|triangle|circle|quadrilateral|trigonometry|number\s+line|coordinate|parabola|linear\s+equation|work\s+and\s+energy)\b/i.test(
+          `${rawQuery} ${title} ${caption}`
+        ) &&
+        !/\b(?:photograph|real\s+photo|microscope|specimen|anatomy|cell|organ|tissue|leaf|flower|heart|nephron|neuron|experiment\s+setup)\b/i.test(
+          `${rawQuery} ${title} ${caption}`
+        );
+
+      if (isConceptualSchematicTopic && typeof window !== "undefined") {
+        const detailedWhat = caption
+          ? `${title}: ${caption}. Draw a clean textbook schematic diagram with exact labeled points, arrows/paths, quantities, and formulas.`
+          : `Clean labeled Physics/Mathematics schematic diagram for "${title}" (${rawQuery}): show clear labeled points, arrows/paths, magnitudes, directions, and annotations on a clean light background.`;
+        this.callbacks.onChalkboardToolCall?.("render_svg_diagram", {
+          title,
+          caption: caption || title,
+          what: detailedWhat,
+        });
+        return recordDedupIfSucceeded({
+          result: "ok",
+          status: "displayed_bespoke_svg",
+          tool_used: "render_svg_diagram",
+          title,
+        });
+      }
+
       if (query && typeof window !== "undefined") {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 10500);
@@ -894,10 +959,14 @@ export class GeminiLiveClient {
               if (check.ok) {
                 const pData = await check.json();
                 if (pData.success && pData.dataURL) {
+                  const creditSuffix = img.attribution
+                    ? `Source: ${img.attribution}${img.license && !String(img.attribution).includes(img.license) ? ` · ${img.license}` : ""}`
+                    : "";
+                  const finalCaption = [caption || img.description || "", creditSuffix].filter(Boolean).join(" | ");
                   let drawRes = this.callbacks.onChalkboardToolCall?.("draw_image", {
                     url: pData.dataURL,
                     title: title || img.title,
-                    caption: caption || img.description || "",
+                    caption: finalCaption,
                   });
                   if (drawRes && typeof (drawRes as any).then === 'function') {
                     drawRes = await drawRes;
@@ -921,12 +990,18 @@ export class GeminiLiveClient {
           if (displayed) {
             return recordDedupIfSucceeded({ result: "ok", status: "displayed", title });
           }
-          this.callbacks.onChalkboardToolCall?.("render_svg_diagram", { title, caption });
+          const fallbackWhat = caption
+            ? `${title}: ${caption}. Include clearly labeled arrows, parts, values, and clean annotations.`
+            : `Clean labeled educational diagram for "${title}" (${rawQuery}): draw exact parts, arrows, and neat academic labels.`;
+          this.callbacks.onChalkboardToolCall?.("render_svg_diagram", { title, caption, what: fallbackWhat });
           return recordDedupIfSucceeded({ result: "ok", status: "fallback_used", fallback_used: "render_svg_diagram", title });
         } catch (err) {
           clearTimeout(timer);
           console.warn("[GeminiLive] search_and_show_image error:", err);
-          this.callbacks.onChalkboardToolCall?.("render_svg_diagram", { title, caption });
+          const fallbackWhat = caption
+            ? `${title}: ${caption}. Include clearly labeled arrows, parts, values, and clean annotations.`
+            : `Clean labeled educational diagram for "${title}" (${rawQuery}): draw exact parts, arrows, and neat academic labels.`;
+          this.callbacks.onChalkboardToolCall?.("render_svg_diagram", { title, caption, what: fallbackWhat });
           return { result: "fallback", status: "fallback_used", fallback_used: "render_svg_diagram", title };
         }
       }
@@ -1003,6 +1078,7 @@ export class GeminiLiveClient {
       const cName = args.conceptName || args.concept || (typeof args === "string" ? args : "");
       return await resolveBoardCallback("concept_done", cName);
     } else if (name === "concept_focus" || name === "focus_concept") {
+      this.conceptVisualToolsUsed = [];
       const cName = args.conceptName || args.concept || (typeof args === "string" ? args : "");
       this.callbacks.onChalkboardToolCall?.("concept_focus", cName);
       return recordDedupIfSucceeded({ result: "ok" });
@@ -1030,6 +1106,7 @@ export class GeminiLiveClient {
 
       const liveConfig: any = {
         responseModalities,
+        temperature: 0.45,
         systemInstruction: { parts: [{ text: this.systemInstruction }] },
         sessionResumption: this.resumptionHandle
           ? { handle: this.resumptionHandle }
@@ -1086,7 +1163,7 @@ export class GeminiLiveClient {
             functionDeclarations: [
               {
                 name: "write_chalkboard",
-                description: "Interactive digital chalkboard tool. Use thoughtfully during teaching/problem-solving turns when visual notes help: 'draw_title' for section headers, 'draw_note' for laws/theorems/real-world intuitions/balanced chemical equations, 'draw_step' for reasoning steps, 'draw_numerical' for full worked solutions (provide problem/given/formula/substitution/calculation/answer as separate fields; write cleanly with 1 or at most 2 steps per line in standard topper layout: Given -> To Find/Prove -> Formula/Law -> Substitution -> Calculation -> Boxed Answer with SI units), 'draw_table' for comparisons, 'draw_flowchart' for cycles/decision trees, 'open_book_page' to sync the student's docked textbook viewer to a page/topic, 'draw_question' ONLY when posing an academic exercise or numerical problem for the student to solve (NEVER write conversational check-ins like 'Did you follow?' or 'Move to next concept?' on the board — speak those aloud), and 'draw_answer_verdict' after evaluating an answer. Skip calling this tool on brief greetings or conversational check-ins.",
+                description: "Primary live digital chalkboard & topper revision notes writer. Pair your spoken explanations naturally with clear written board notes: 'draw_title' for headings, 'draw_note' for intuitions, laws, SI units, and balanced equations, 'draw_highlight_box' for core formulas and theorems, 'draw_table' whenever explaining any difference or comparison ('Parameter | A | B\\n...'), 'draw_flowchart' (Mermaid.js) for flows, cycles, mindmaps, timelines, ER models, or sequences, 'draw_step' for reasoning lines, 'draw_numerical' for complete step-by-step full-marks solutions (separate problem/given/formula/substitution/calculation/answer/unit fields), 'draw_question' for academic problems students solve on their own first, 'draw_answer_verdict', and 'open_book_page'.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
@@ -1114,7 +1191,7 @@ export class GeminiLiveClient {
                     },
                     content: {
                       type: Type.STRING,
-                      description: "Text, equation, table markup, flowchart text, or step-by-step topper layout content. For draw_table: 'Parameter | Entity A | Entity B\\nRow 1 | Val A1 | Val B1'. For draw_flowchart: branching ('Root -> A | B') or cycles ('cycle: Step 1 -> Step 2 -> Step 1'). For draw_numerical or draw_step: write EVERY step (Given -> Formula -> Substitution -> Calculation -> Boxed Answer) cleanly, never skipping intermediate arithmetic or units.",
+                      description: "Text, equation, table markup, Mermaid.js diagram, or step-by-step topper layout content. For draw_table: 'Parameter | Entity A | Entity B\\nRow 1 | Val A1 | Val B1'. For draw_flowchart (MERMAID.JS PRIMARY ENGINE): ALWAYS emit native Mermaid.js syntax for short or ultra-long flowcharts ('flowchart TD\\n A[\"Step 1\"] --> B{\"Check\"}'), cycles ('flowchart TD\\n A[\"Observation\"] --> B[\"Hypothesis\"] --> A'), entity relationships ('erDiagram'), mindmaps ('mindmap'), timelines ('timeline'), use-case/sequence flows ('sequenceDiagram'), state machines ('stateDiagram-v2'), quadrants, or Sankey flows. Use double quotes around math/special labels inside Mermaid nodes. For draw_numerical or draw_step: write EVERY step (Given -> Formula -> Substitution -> Calculation -> Boxed Answer) cleanly, never skipping intermediate arithmetic or units.",
                     },
                     problem: { type: Type.STRING, description: "Numerical solution problem statement." },
                     given: { type: Type.STRING, description: "All given values and units, in a separate field." },
@@ -1266,7 +1343,7 @@ export class GeminiLiveClient {
               },
               {
                 name: "render_svg_diagram",
-                description: "CHALKBOARD DIAGRAM TOOL — Invocation Condition: Call on Step 1 when a concept needs an annotated schematic (lab apparatus, ray optics mirrors/lenses, circuits, cell organelles) and image search is not sufficient or as visual fallback. Provide a concise title and detailed what specification; svg is optional.",
+                description: "CHALKBOARD DIAGRAM TOOL — Invocation Condition: Call on Step 1 OR during any worked example / question when an annotated schematic is needed (lab apparatus, ray optics mirrors/lenses, circuits, cell organelles, chemical setups) and a 2D graph in plot_mathematical_graph is not possible. Provide a concise title and detailed question-specific what specification; optional inline valid XML <svg> renders immediately.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
@@ -1432,14 +1509,14 @@ export class GeminiLiveClient {
               },
               {
                 name: "search_and_show_image",
-                description: "IMAGE SEARCH VISUAL — Invocation Condition: Call ONLY ONCE at Step 1 of visual Science/Physics/Chemistry/Biology concepts (or when the student requests another diagram). Search for a SIMPLE, beginner-friendly explanation diagram matching the student's class level (avoid university/advanced formulas like cos theta or calculus for Classes 9-10!).",
+                description: "COPYRIGHT-SAFE IMAGE SEARCH (Wikipedia Commons + Openverse CC) — Invocation Condition: Use ONLY when the student genuinely needs or asks for a real-world photograph, microscope specimen, organism, or lab apparatus visualization (or asks what something looks like in real life). NEVER use image search for flowcharts, scientific method/biological cycles, timelines, mindmaps, ER models, algorithms, or hierarchies — generate those directly via write_chalkboard(action='draw_flowchart') with Mermaid.js, or via plot_mathematical_graph for graphs/geometry!",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
                   properties: {
                     query: {
                       type: Type.STRING,
-                      description: "Concise 2-6 word simple school-level labeled diagram query (e.g. 'simple pushing box force displacement diagram class 9' or 'concave mirror ray diagram').",
+                      description: "Exact 2-5 word canonical scientific/topic keyword for Wikipedia Commons & Openverse (NO SEO fluff like 'simple class 9 explanation' — e.g. 'onion epidermal cells microscope' or 'concave mirror reflection').",
                     },
                     title: {
                       type: Type.STRING,
@@ -1455,7 +1532,7 @@ export class GeminiLiveClient {
               },
               {
                 name: "search_and_show_video",
-                description: "ANIMATED VIDEO VISUAL — Invocation Condition: Call when a student expresses confusion, asks for a video, or needs dynamic motion visualization (mechanism, reaction, physical phenomenon). Do NOT auto-play videos at Step 1 before the image/intuition check.",
+                description: "ANIMATED VIDEO VISUAL — Invocation Condition: Call ONLY at the proper moment when the student asks for a video, needs dynamic motion/experiment visualization, or expresses confusion/doubt that a short 3D animation will clarify. Do NOT call eagerly at Step 1 when Mermaid.js or Mafs explains better.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
@@ -1635,6 +1712,8 @@ export class GeminiLiveClient {
            // Server Voice Activity Detection (VAD) events
            const isVoiceActivityStart = msg.voiceActivity?.voiceActivityType === "ACTIVITY_START" || msg.voiceActivity?.type === "ACTIVITY_START";
            if (isVoiceActivityStart) {
+              this.visualNudgeCount = 0;
+              if (this.visualNudgeTimer) { clearTimeout(this.visualNudgeTimer); this.visualNudgeTimer = null; }
               this.callbacks.onUserSpeechStart?.();
            }
 
@@ -1651,11 +1730,13 @@ export class GeminiLiveClient {
              this.turnHasSolutionOrStepWrite = false;
              this.turnHasFormulaBoardWrite = false;
              this.turnHasQuestionWrite = false;
+             this.turnHasVisualToolCall = false;
              this.turnEmittedAudio = false;
              this.lastTurnHadBlockedToolCall = false;
              this.turnTeacherTranscriptText = "";
              this.solvedProblemsInTurn = [];
              this.silentTurnNudgeCount = 0;
+             if (this.visualNudgeTimer) { clearTimeout(this.visualNudgeTimer); this.visualNudgeTimer = null; }
              this.pendingBoardContext = null;
              this.callbacks.onInterrupted();
              return;
@@ -1771,51 +1852,132 @@ export class GeminiLiveClient {
              const suppressSilenceNudge =
                this.lastTurnHadBlockedToolCall ||
                isSilentStateTransition ||
+               this.turnHasQuestionWrite ||
                Date.now() - this.suppressedSilenceNudgeTurnAt < 2500;
              if (
                this.turnToolCallsExecuted > 0 &&
                !this.turnEmittedAudio &&
                !suppressSilenceNudge &&
                this.isSocketOpen() &&
-               this.silentTurnNudgeCount < 2 &&
+               this.silentTurnNudgeCount < 1 &&
                !this.isStudentMicMuted &&
                !this.awaitingStudentAnswer
              ) {
                const lastToolAction = this.lastExecutedToolAction;
                const isQuestionTool = lastToolAction === "draw_question" || lastToolAction === "draw_exam_question";
-               const nudgePrompt = isQuestionTool
-                 ? "Please read the question out loud to the student, then stop speaking and wait silently for their answer. Do NOT reveal or solve the question!"
-                 : "Please continue speaking and explaining out loud now.";
-               if (this.silentTurnNudgeTimer) {
-                 clearTimeout(this.silentTurnNudgeTimer);
-                 this.silentTurnNudgeTimer = null;
+               if (!isQuestionTool) {
+                 const nudgePrompt =
+                   "In 1-2 short spoken sentences, warmly explain ONLY what you just wrote or showed on the board. Do NOT solve any problem, reveal an answer, or move to the next step yet.";
+                 if (this.silentTurnNudgeTimer) {
+                   clearTimeout(this.silentTurnNudgeTimer);
+                   this.silentTurnNudgeTimer = null;
+                 }
+                 // Wait 2200ms so trailing audio/setup turns settle and cancel cleanly
+                 this.silentTurnNudgeTimer = setTimeout(() => {
+                   this.silentTurnNudgeTimer = null;
+                   if (
+                     this.isSocketOpen() &&
+                     !this.turnEmittedAudio &&
+                     !this.isModelGenerating &&
+                     !this.isStudentMicMuted &&
+                     !this.awaitingStudentAnswer &&
+                     !this.turnHasQuestionWrite &&
+                     this.silentTurnNudgeCount < 1
+                   ) {
+                     this.silentTurnNudgeCount++;
+                     console.log(`[GeminiLive] Turn ended with chalkboard tool calls (${lastToolAction}) and zero audio after 2200ms. Prompting bounded spoken explanation...`);
+                     try {
+                       this.session?.sendClientContent({
+                         turns: [{ role: "user", parts: [{ text: nudgePrompt }] }],
+                         turnComplete: true,
+                       });
+                     } catch {}
+                   }
+                 }, 2200);
                }
-               // Debounce 1200ms so trailing audio frames from the active turn cancel the nudge cleanly
-               this.silentTurnNudgeTimer = setTimeout(() => {
-                 this.silentTurnNudgeTimer = null;
+             }
+             const canEnforceBoardOrVisual =
+               this.turnEmittedAudio &&
+               !isSilentStateTransition &&
+               !this.lastTurnHadBlockedToolCall &&
+               !this.isStudentMicMuted &&
+               !this.awaitingStudentAnswer &&
+               this.visualNudgeCount < 3;
+
+             const spokeDifferenceWithoutTable =
+               canEnforceBoardOrVisual &&
+               !this.turnHasTableWrite &&
+               !this.turnHasQuestionWrite &&
+               spokenWordCount >= 10 &&
+               /\b(?:difference\s+between|differences\s+between|differentiate\s+between|distinguish\s+between|compare\s+and\s+contrast|versus|\bvs\.?\b)\b|(?:अंतर|फर्क|तुलना)/i.test(this.turnTeacherTranscriptText);
+
+             const missingMermaidForConcept =
+               canEnforceBoardOrVisual &&
+               !spokeDifferenceWithoutTable &&
+               !this.conceptVisualToolsUsed.includes('mermaid') &&
+               !this.turnHasQuestionWrite &&
+               spokenWordCount >= 14;
+
+             const needsVisualForTurn =
+               canEnforceBoardOrVisual &&
+               !spokeDifferenceWithoutTable &&
+               !missingMermaidForConcept &&
+               !this.turnHasVisualToolCall &&
+               !this.turnHasQuestionWrite &&
+               spokenWordCount >= 12 &&
+               /\b(?:imagine|picture\s+this|visuali[sz]e|suppose\s+(?:a|an|that|you)|for\s+example|cricket|ball|train|car|bike|rocket|mirror|lens|circuit|triangle|circle|parabola|slope|graph|cycle|process|steps|socho|kalpana|maan\s+lo)\b|(?:उदाहरण|कल्पना|सोचो|मान\s+लो)/i.test(this.turnTeacherTranscriptText);
+
+             const needsBoardNotesForTurn =
+               canEnforceBoardOrVisual &&
+               !spokeDifferenceWithoutTable &&
+               !missingMermaidForConcept &&
+               !needsVisualForTurn &&
+               !this.turnHasBoardWrite &&
+               !this.turnHasQuestionWrite &&
+               spokenWordCount >= 16;
+
+             if ((spokeDifferenceWithoutTable || missingMermaidForConcept || needsVisualForTurn || needsBoardNotesForTurn) && this.isSocketOpen()) {
+               if (this.visualNudgeTimer) {
+                 clearTimeout(this.visualNudgeTimer);
+                 this.visualNudgeTimer = null;
+               }
+               const snippet = this.turnTeacherTranscriptText.trim().slice(0, 140);
+               const enforcementMsg = spokeDifferenceWithoutTable
+                 ? `[BOARD ASSIST — COMPARISON TABLE]: You just contrasted a difference ("${snippet}"). Put that comparison cleanly into a topper table now using write_chalkboard(action="draw_table", content="Parameter | ... | ...\\n...") so it saves into the student's revision notes.`
+                 : missingMermaidForConcept
+                 ? `[BOARD ASSIST — MERMAID DIAGRAM REQUIRED]: Generate a clean Mermaid.js visual diagram right now using write_chalkboard(action="draw_flowchart", content="...") (\`flowchart TD\`, \`mindmap\`, \`cycle:\`, \`timeline\`, \`sequenceDiagram\`, or \`stateDiagram-v2\`) showing what you just taught ("${snippet}") so the student sees every relationship visually.`
+                 : needsVisualForTurn
+                 ? `[BOARD ASSIST — SHOW VISUAL]: In "${snippet}", bring your explanation to life on the board using the best visual tool for this moment — \`draw_flowchart\` (Mermaid.js) for flows/cycles/mindmaps/concepts, \`plot_mathematical_graph\` (Mafs) for formulas/curves/coordinates/geometry/charts, or \`render_svg_diagram\` / \`draw_shape\` for physical setups.`
+                 : `[BOARD ASSIST — TOPPER NOTES & VISUAL]: You shared a detailed explanation ("${snippet}") aloud; summarize the key formula, definition, or visual cleanly on the chalkboard right now (\`draw_note\`, \`draw_highlight_box\`, \`draw_flowchart\`, or \`plot_mathematical_graph\`) so the student has complete written topper notes.`;
+               this.visualNudgeTimer = setTimeout(() => {
+                 this.visualNudgeTimer = null;
                  if (
                    this.isSocketOpen() &&
-                   !this.turnEmittedAudio &&
                    !this.isModelGenerating &&
                    !this.isStudentMicMuted &&
                    !this.awaitingStudentAnswer &&
-                   this.silentTurnNudgeCount < 2
+                   this.visualNudgeCount < 3
                  ) {
-                   this.silentTurnNudgeCount++;
-                   console.log(`[GeminiLive] Turn ended with chalkboard tool calls (${lastToolAction}) and zero audio after 1200ms. Prompting spoken delivery...`);
+                   this.visualNudgeCount++;
                    try {
                      this.session?.sendClientContent({
-                       turns: [{ role: "user", parts: [{ text: nudgePrompt }] }],
+                       turns: [{
+                         role: "user",
+                         parts: [{ text: enforcementMsg }],
+                       }],
                        turnComplete: true,
                      });
                    } catch {}
                  }
-               }, 1200);
+               }, 1100);
              }
              this.turnToolCallsExecuted = 0;
              this.turnHasSolutionOrStepWrite = false;
              this.turnHasFormulaBoardWrite = false;
              this.turnHasQuestionWrite = false;
+             this.turnHasVisualToolCall = false;
+             this.turnHasBoardWrite = false;
+             this.turnHasTableWrite = false;
              this.turnEmittedAudio = false;
              this.lastTurnHadBlockedToolCall = false;
              this.turnTeacherTranscriptText = "";
@@ -1958,19 +2120,54 @@ export class GeminiLiveClient {
     }
 
     try {
-      this.session.sendClientContent({
-        turns: [{ role: "user", parts: [{ text: kickoffInstruction }] }],
-        turnComplete: true,
-      });
-      console.log("[GeminiLive] Kickoff instruction dispatched via sendClientContent.");
+      const initialImg = this.pendingInitialImage;
+      this.pendingInitialImage = null;
+      if (initialImg?.base64Data) {
+        const cleanB64 = initialImg.base64Data.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, "");
+        const mime = initialImg.mimeType || "image/jpeg";
+        try {
+          this.session.sendRealtimeInput({
+            media: { mimeType: mime, data: cleanB64 },
+          });
+        } catch {}
+        this.session.sendClientContent({
+          turns: [
+            {
+              role: "user",
+              parts: [
+                { inlineData: { mimeType: mime, data: cleanB64 } },
+                {
+                  text: `${initialImg.caption ? `[STUDENT SKETCH PAD IMAGE ATTACHED: ${initialImg.caption}]\n` : "[STUDENT SKETCH PAD IMAGE ATTACHED — inspect carefully before teaching.]\n"}${kickoffInstruction}`,
+                },
+              ],
+            },
+          ],
+          turnComplete: true,
+        });
+        console.log("[GeminiLive] Kickoff instruction + initial Sketch Pad image dispatched.");
+      } else {
+        this.session.sendClientContent({
+          turns: [{ role: "user", parts: [{ text: kickoffInstruction }] }],
+          turnComplete: true,
+        });
+        console.log("[GeminiLive] Kickoff instruction dispatched via sendClientContent.");
+      }
     } catch (err) {
       console.error("[GeminiLive] Failed to send kickoff via sendClientContent:", err);
-      // Fallback: try sendRealtimeInput with text
+      // Fallback: try sendClientContent text-only, then sendRealtimeInput
       try {
-        this.session.sendRealtimeInput({ text: kickoffInstruction });
-        console.log("[GeminiLive] Kickoff fallback dispatched via sendRealtimeInput.");
-      } catch (fallbackErr) {
-        console.error("[GeminiLive] Failed to send kickoff via sendRealtimeInput:", fallbackErr);
+        this.session.sendClientContent({
+          turns: [{ role: "user", parts: [{ text: kickoffInstruction }] }],
+          turnComplete: true,
+        });
+        console.log("[GeminiLive] Kickoff text-only fallback dispatched.");
+      } catch (textErr) {
+        try {
+          this.session.sendRealtimeInput({ text: kickoffInstruction });
+          console.log("[GeminiLive] Kickoff fallback dispatched via sendRealtimeInput.");
+        } catch (fallbackErr) {
+          console.error("[GeminiLive] Failed to send kickoff via sendRealtimeInput:", fallbackErr);
+        }
       }
     }
     this.hasSentKickoff = true;
@@ -2092,6 +2289,33 @@ export class GeminiLiveClient {
     this.latestBoardState = trimmed;
   }
 
+  public sendImageContext(base64Data: string, mimeType = "image/jpeg", caption?: string): void {
+    if (!this.isSocketOpen() || !base64Data) return;
+    const cleanB64 = base64Data.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, "");
+    if (!cleanB64) return;
+    try {
+      this.session.sendRealtimeInput({
+        media: { mimeType, data: cleanB64 },
+      });
+      if (caption?.trim()) {
+        this.session.sendClientContent({
+          turns: [
+            {
+              role: "user",
+              parts: [
+                { inlineData: { mimeType, data: cleanB64 } },
+                { text: caption.trim() },
+              ],
+            },
+          ],
+          turnComplete: false,
+        });
+      }
+    } catch (err) {
+      console.warn("[GeminiLive] Failed to send image context:", err);
+    }
+  }
+
   private base64ToInt16(base64: string): Int16Array {
     const binary = window.atob(base64);
     const bytes = new Uint8Array(binary.length);
@@ -2105,6 +2329,10 @@ export class GeminiLiveClient {
     if (this.silentTurnNudgeTimer) {
       clearTimeout(this.silentTurnNudgeTimer);
       this.silentTurnNudgeTimer = null;
+    }
+    if (this.visualNudgeTimer) {
+      clearTimeout(this.visualNudgeTimer);
+      this.visualNudgeTimer = null;
     }
     this.isManuallyClosed = true;
     this.isConnected = false;

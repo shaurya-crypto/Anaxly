@@ -1,0 +1,449 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Science",
+      "term": "Final-Term",
+      "chapter_number": 4,
+      "chapter_title": "Carbon and its Compounds",
+      "session_count": 3,
+      "ncert_pdf_filename": "jesc104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-23",
+          "2026-12-24",
+          "2026-12-25"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Covalent Bonding, Catenation & Tetravalency",
+          "Allotropes (Diamond, Graphite, C-60) & Electron-Dot Structures",
+          "Hydrocarbons, Structural Isomers, Functional Groups & IUPAC Naming",
+          "Homologous Series (–CH₂– / 14 u Difference)",
+          "Combustion, Oxidation, Addition (Hydrogenation) & Substitution",
+          "Ethanol, Ethanoic Acid (Esterification & Saponification) & Micelle Cleansing"
+        ],
+        "summary_60s": [
+          "Carbon (Z = 6: 2, 4) forms covalent bonds by sharing electrons because gaining 4e⁻ (C⁴⁻: 6 protons can't hold 10e⁻) or losing 4e⁻ (C⁴⁺: huge energy needed) is energetically unfavourable. Covalent compounds have low MP/BP (weak intermolecular forces) and don't conduct electricity.",
+          "Versatile nature of carbon: (1) Catenation (self-linking into long chains, branches, rings with strong C–C bonds due to small atomic size) and (2) Tetravalency (valency 4).",
+          "Homologous series: same functional group, general formula (Alkanes CₙH₂ₙ₊₂, Alkenes CₙH₂ₙ, Alkynes CₙH₂ₙ₋₂), successive members differ by –CH₂– (14 u); similar chemical properties, graded physical properties.",
+          "Four key reaction types: Combustion (saturated → clean blue flame; unsaturated/limited O₂ → yellow sooty flame); Oxidation (C₂H₅OH → CH₃COOH with alk. KMnO₄ or acid. K₂Cr₂O₇); Addition (alkene/alkyne + H₂ over Ni/Pd catalyst → alkane; vegetable oil hydrogenation); Substitution (CH₄ + Cl₂ → CH₃Cl + HCl in sunlight).",
+          "Ethanol & Ethanoic acid: 2Na + 2C₂H₅OH → 2C₂H₅ONa + H₂; Dehydration at 443 K with hot conc. H₂SO₄ → C₂H₄ + H₂O; Esterification (CH₃COOH + C₂H₅OH → CH₃COOC₂H₅ sweet ester + H₂O with acid catalyst); Saponification (ester + NaOH → C₂H₅OH + CH₃COONa); CH₃COOH + Na₂CO₃/NaHCO₃ → brisk CO₂ effervescence (ethanol gives none!).",
+          "Soaps (Na⁺/K⁺ salts of long-chain carboxylic acids) form micelles (hydrophobic tail traps oil inside, hydrophilic ionic head faces water). In hard water (Ca²⁺/Mg²⁺), soaps form insoluble scum, whereas detergents (sulphonic acid/ammonium salts) lather effectively."
+        ],
+        "flashcards": [
+          {
+            "front": "Why does carbon form covalent bonds instead of C⁴⁺ or C⁴⁻ ions?",
+            "back": "Gaining 4e⁻ (C⁴⁻) is unstable because 6 protons cannot hold 10 electrons; losing 4e⁻ (C⁴⁺) requires enormous energy to pull 4 electrons away from 6 protons. Sharing 4 valence electrons solves both.",
+            "tag": "2-Mark Board Staple"
+          },
+          {
+            "front": "How many covalent bonds are in Ethane (C₂H₆) and how many structural isomers do Butane (C₄H₁₀) and Pentane (C₅H₁₂) have?",
+            "back": "Ethane has 7 covalent bonds (1 C–C + 6 C–H; Exercise Q1!). Butane has 2 structural isomers (n-butane, isobutane); Pentane has 3 structural isomers (n-pentane, isopentane, neopentane).",
+            "tag": "Counting Staple"
+          },
+          {
+            "front": "Why does graphite conduct electricity while diamond does not, even though both are pure carbon?",
+            "back": "In diamond, each C bonds tetrahedrally to 4 other C atoms (no free electrons, rigid 3D). In graphite, each C bonds to only 3 C atoms in hexagonal layers (with one double bond / delocalised electron free to conduct).",
+            "tag": "Allotrope Reasoning"
+          },
+          {
+            "front": "Why is a mixture of ethyne and pure OXYGEN (not air) used for welding?",
+            "back": "Air contains only ~21% O₂, causing incomplete combustion of unsaturated ethyne with a yellow sooty flame and low temperature. Pure O₂ ensures complete combustion, producing an intensely hot clean blue oxy-acetylene flame.",
+            "tag": "Intext Reasoning Q"
+          },
+          {
+            "front": "How do you distinguish Ethanol from Ethanoic acid experimentally (2 quick tests)?",
+            "back": "Test 1 (NaHCO₃ / Na₂CO₃): Ethanoic acid gives brisk effervescence of CO₂ turning limewater milky; ethanol shows no reaction. Test 2 (Litmus): Ethanoic acid turns blue litmus red; ethanol is neutral (no change).",
+            "tag": "Distinction Classic"
+          },
+          {
+            "front": "What is the role of concentrated H₂SO₄ in (a) ethanol → ethene at 443 K and (b) esterification?",
+            "back": "In ethanol → ethene (443 K), hot conc. H₂SO₄ acts as a DEHYDRATING AGENT (removes H₂O). In esterification (CH₃COOH + C₂H₅OH), conc. H₂SO₄ acts as an ACID CATALYST (and removes water to aid ester formation).",
+            "tag": "Reagent Role Trap"
+          },
+          {
+            "front": "Will soap form micelles in ethanol instead of water (Exercise Q8)?",
+            "back": "NO! The hydrophobic hydrocarbon tail of soap is soluble in ethanol, so soap dissolves cleanly without needing to cluster tails inward into micelles.",
+            "tag": "Conceptual Trap"
+          },
+          {
+            "front": "Can you test whether water is hard using a detergent (Intext Q1 p.76)? Why or why not?",
+            "back": "NO! Detergents produce rich lather in BOTH soft and hard water without forming scum, so they cannot distinguish hard water from soft water—only SOAP can (scum + less lather in hard water).",
+            "tag": "Hard-Water Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Draw/describe the electron-dot structures of CO₂ and cyclopentane (C₅H₁₀).",
+            "answer": "CO₂: O=C=O (carbon shares 2 electron pairs with each O → two double bonds). Cyclopentane (C₅H₁₀): 5-carbon closed ring of single C–C bonds, each C bonded to 2 H atoms.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "CO₂: double bonds :O::C::O:",
+              "Cyclopentane C₅H₁₀: 5-membered saturated ring"
+            ]
+          },
+          {
+            "question": "Which of C₂H₆, C₃H₈, C₃H₆, C₂H₂, and CH₄ undergo addition reactions and why?",
+            "answer": "C₃H₆ (propene, alkene) and C₂H₂ (ethyne, alkyne), because they are unsaturated hydrocarbons containing double/triple bonds.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Select C₃H₆ and C₂H₂ only",
+              "Reason: unsaturated hydrocarbons"
+            ]
+          },
+          {
+            "question": "Name the IUPAC compounds: (i) CH₃–CH₂–Br, (ii) H–CHO, (iii) CH₃–CH₂–CH₂–CH₂–C≡CH.",
+            "answer": "(i) Bromoethane, (ii) Methanal, (iii) Hexyne (Hex-1-yne).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "(i) Bromoethane",
+              "(ii) Methanal",
+              "(iii) Hexyne"
+            ]
+          },
+          {
+            "question": "Write the balanced chemical equation for dehydration of ethanol and name the reagent and temperature.",
+            "answer": "CH₃CH₂OH → CH₂=CH₂ + H₂O in presence of hot conc. H₂SO₄ at 443 K (dehydrating agent).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Balanced equation forming ethene + H₂O",
+              "Reagent: hot conc. H₂SO₄ at 443 K"
+            ]
+          },
+          {
+            "question": "Write both the esterification equation and its reverse saponification equation for ethyl ethanoate.",
+            "answer": "Esterification: CH₃COOH + C₂H₅OH → CH₃COOC₂H₅ + H₂O (conc. H₂SO₄). Saponification: CH₃COOC₂H₅ + NaOH → C₂H₅OH + CH₃COONa.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Correct ester formula CH₃COOC₂H₅",
+              "Correct saponification products C₂H₅OH + CH₃COONa"
+            ]
+          },
+          {
+            "question": "If the bottom of a cooking vessel gets blackened from outside, what does it indicate?",
+            "answer": "The air holes of the stove are blocked, causing incomplete combustion of fuel and deposition of unburnt carbon (soot).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Blocked air holes / insufficient oxygen",
+              "Incomplete combustion producing soot"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-23",
+          "title": "Session 1: Covalent Bonding, Allotropes, Versatile Carbon, Homologous Series & IUPAC Naming",
+          "description": "Understand why carbon shares electrons (Figs. 4.1–4.5), compare diamond, graphite, and C-60 fullerene, construct saturated/unsaturated chains, rings, and structural isomers, and master homologous series and IUPAC nomenclature (Tables 4.2–4.4).",
+          "subtopics": [
+            "Why carbon forms covalent bonds (not C⁴⁺/C⁴⁻) & properties of covalent compounds (Table 4.1)",
+            "Electron-dot structures: H₂, Cl₂, O₂, N₂, CH₄, H₂O, NH₃, CO₂, S₈, C₂H₆, C₂H₄, C₂H₂",
+            "Allotropes of carbon: diamond, graphite, C-60 Buckminsterfullerene",
+            "Catenation, tetravalency, structural isomers (butane, pentane), rings (cyclohexane C₆H₁₂, benzene C₆H₆)",
+            "Functional groups (Table 4.3), homologous series (Activity 4.2), and IUPAC naming (Table 4.4)"
+          ],
+          "key_concepts": [
+            "Covalent Bonding & Electron-Dot Structures (Single, Double, Triple)",
+            "Catenation, Tetravalency, Isomers & Cyclic Hydrocarbons",
+            "Functional Groups, Homologous Series & IUPAC Nomenclature"
+          ],
+          "success_criteria": "Can draw valid electron-dot structures for any Class 10 molecule, verify carbon's 4 bonds in every structure, identify homologous series differences (–CH₂–, 14 u), and name/draw haloalkanes, alcohols, aldehydes, ketones, and carboxylic acids up to 6 carbons.",
+          "common_misconceptions": [
+            "Forgetting to drop the final 'e' when adding vowel suffixes (writing 'propaneone' instead of 'propanone').",
+            "Forgetting to include the carbon atom of –CHO or –COOH in the parent chain count (e.g., CH₃–COOH has TWO carbons → Ethanoic acid, NOT methanoic acid!).",
+            "Confusing cyclohexane (C₆H₁₂, saturated single-bond ring) with benzene (C₆H₆, alternating double bonds)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Covalent Bond",
+              "definition": "A chemical bond formed by the sharing of an electron pair (or pairs) between two atoms so that both achieve a filled valence shell.",
+              "si_units": ""
+            },
+            {
+              "concept": "Catenation & Structural Isomers",
+              "definition": "Catenation is carbon's unique ability to form strong covalent bonds with other carbon atoms to give chains, branches, or rings. Structural isomers are compounds with the same molecular formula but different structural arrangements.",
+              "si_units": ""
+            },
+            {
+              "concept": "Homologous Series",
+              "definition": "A series of carbon compounds having the same functional group and general formula, where successive members differ by a –CH₂– unit (14 u molecular mass).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Sections 4.2.1–4.2.2 (Ethene, Ethyne & Structural Isomers of Butane/Pentane)",
+              "problem": "Derive the structural formulae of (a) ethene (C₂H₄) and ethyne (C₂H₂), and (b) draw all structural isomers of butane (C₄H₁₀) and pentane (C₅H₁₂).",
+              "given": "Carbon valency = 4, hydrogen valency = 1.",
+              "formula": "Alkanes CₙH₂ₙ₊₂ (single), Alkenes CₙH₂ₙ (double), Alkynes CₙH₂ₙ₋₂ (triple).",
+              "substitution": "Link carbons first, place H atoms, add multiple bonds if valencies remain unsatisfied.",
+              "calculation": "Step 1 (Ethene C₂H₄): Link C–C, attach 2 H to each C → 1 valency left per C → insert double bond: H₂C=CH₂.\nStep 2 (Ethyne C₂H₂): Link C–C, attach 1 H to each C → 2 valencies left per C → insert triple bond: HC≡CH.\nStep 3 (Butane C₄H₁₀ — 2 isomers): (i) Straight chain CH₃–CH₂–CH₂–CH₃; (ii) Branched chain CH₃–CH(CH₃)–CH₃.\nStep 4 (Pentane C₅H₁₂ — 3 isomers): (i) Straight chain CH₃–CH₂–CH₂–CH₂–CH₃ (n-pentane); (ii) 1 branch CH₃–CH(CH₃)–CH₂–CH₃ (isopentane); (iii) 2 branches C(CH₃)₄ (neopentane).",
+              "finalAnswer": "Ethene H₂C=CH₂; Ethyne HC≡CH; Butane: 2 isomers; Pentane: 3 isomers.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Activity 4.2 & Table 4.4 (Homologous Series & IUPAC Naming)",
+              "problem": "Verify the homologous series difference for alcohols CH₃OH, C₂H₅OH, C₃H₇OH, C₄H₉OH (C = 12 u, H = 1 u, O = 16 u) and write IUPAC names & structures for ethanoic acid, butanone, and hexanal.",
+              "given": "Alcohol formulae; atomic masses C = 12 u, H = 1 u, O = 16 u.",
+              "formula": "Difference between consecutive homologues = –CH₂– = 12 + 2(1) = 14 u.",
+              "substitution": "Compute molecular masses: CH₃OH = 32 u, C₂H₅OH = 46 u, C₃H₇OH = 60 u, C₄H₉OH = 74 u.",
+              "calculation": "Step 1: Formula differences: C₂H₅OH − CH₃OH = CH₂; C₃H₇OH − C₂H₅OH = CH₂; C₄H₉OH − C₃H₇OH = CH₂.\nStep 2: Mass differences: 46 − 32 = 14 u; 60 − 46 = 14 u; 74 − 60 = 14 u → confirmed homologous series (CₙH₂ₙ₊₁OH).\nStep 3 (Structures): Ethanoic acid (2 C, –oic acid): CH₃–COOH; Butanone (4 C, –one): CH₃–CO–CH₂–CH₃; Hexanal (6 C, –al): CH₃–CH₂–CH₂–CH₂–CH₂–CHO.",
+              "finalAnswer": "Constant difference –CH₂– (14 u); CH₃COOH, CH₃COCH₂CH₃, CH₃(CH₂)₄CHO.",
+              "unit": "u"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Covalent Bonding & Electron-Dot Structures (Single, Double, Triple)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "diagram",
+                  "question": "Draw the electron-dot structures for (a) ethanoic acid, (b) H₂S, (c) propanone, and (d) F₂."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Functional Groups, Homologous Series & IUPAC Nomenclature",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 11,
+                  "type": "conceptual",
+                  "question": "Draw structures for bromopentane, ethanoic acid, butanone, and hexanal. Are structural isomers possible for bromopentane?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Functional Groups, Homologous Series & IUPAC Nomenclature",
+              "preferred_tool": "draw_table",
+              "search_image_query": "functional groups IUPAC nomenclature table 4.3 4.4 class 10",
+              "search_video_query": "IUPAC nomenclature carbon compounds class 10",
+              "diagram_type": "table",
+              "what_to_make": "Master Table combining Tables 4.3 & 4.4: Class (Haloalkane, Alcohol, Aldehyde, Ketone, Carboxylic Acid, Alkene, Alkyne), Functional Group Formula, Prefix/Suffix, 3-Carbon Example Name & Structure."
+            },
+            {
+              "concept_title": "Covalent Bonding & Electron-Dot Structures (Single, Double, Triple)",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "allotropes of carbon diamond graphite fullerene NCERT",
+              "search_video_query": "covalent bonding and allotropes of carbon class 10",
+              "diagram_type": "image",
+              "what_to_make": "3-panel structural comparison of Diamond (3D tetrahedral), Graphite (stacked 2D hexagonal sheets), and C-60 Fullerene (football geodesic cage)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-24",
+          "title": "Session 2: Chemical Properties of Carbon Compounds (Combustion, Oxidation, Addition, Substitution)",
+          "description": "Master the four hallmark organic reactions—balancing combustion equations and diagnosing flame colours (Activities 4.3–4.4), controlled alcohol oxidation (Activity 4.5), catalytic hydrogenation of oils, and photochemical chlorination of alkanes.",
+          "subtopics": [
+            "Combustion of C, CH₄, and C₂H₅OH; saturated clean blue flame vs unsaturated yellow sooty flame (Activities 4.3–4.4)",
+            "Complete oxidation vs controlled oxidation of ethanol to ethanoic acid using alkaline KMnO₄ / acidified K₂Cr₂O₇ (Activity 4.5)",
+            "Addition reaction: catalytic hydrogenation (Ni/Pd) of alkenes and vegetable oils (healthy unsaturated oils vs saturated animal fats)",
+            "Substitution reaction of saturated alkanes with Cl₂ in sunlight (CH₄ + Cl₂ → CH₃Cl + HCl)"
+          ],
+          "key_concepts": [
+            "Combustion Flames & Complete vs Incomplete Burning",
+            "Oxidising Agents & Controlled Oxidation of Alcohols",
+            "Addition (Hydrogenation) vs Photochemical Substitution"
+          ],
+          "success_criteria": "Can balance organic combustion equations, explain why pink KMnO₄ decolourises initially then persists in excess (Activity 4.5), and distinguish saturated vs unsaturated hydrocarbons via flame/addition tests.",
+          "common_misconceptions": [
+            "Thinking alkanes undergo addition reactions (alkanes are saturated and undergo SUBSTITUTION; only alkenes/alkynes undergo ADDITION!).",
+            "Calling KMnO₄ a catalyst in Activity 4.5 (it is an OXIDISING AGENT that gets consumed until all ethanol is oxidised; Ni/Pd in hydrogenation is the CATALYST!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Oxidising Agent",
+              "definition": "A substance (such as alkaline KMnO₄ or acidified K₂Cr₂O₇) capable of adding oxygen to another substance.",
+              "si_units": ""
+            },
+            {
+              "concept": "Catalyst",
+              "definition": "A substance (such as nickel or palladium in hydrogenation) that alters the rate of a reaction without itself being consumed.",
+              "si_units": ""
+            },
+            {
+              "concept": "Substitution Reaction",
+              "definition": "A reaction in which one atom or group of atoms in a saturated hydrocarbon is replaced by another atom/group (e.g., Cl replacing H in CH₄ in sunlight).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Section 4.3.1–4.3.4 & Activity 4.5 (Four Core Reactions)",
+              "problem": "Write balanced equations and conditions for: (i) complete combustion of CH₄ and C₂H₅OH, (ii) oxidation of ethanol (Activity 4.5), (iii) hydrogenation of ethene, and (iv) chlorination of methane.",
+              "given": "Reactants: CH₄, C₂H₅OH, C₂H₄, Cl₂; reagents: O₂, alkaline KMnO₄/acidified K₂Cr₂O₇, H₂/Ni, sunlight.",
+              "formula": "Balance C → H → O for combustion; apply specific organic reagents over arrow.",
+              "substitution": "Write complete balanced equations with exact reaction conditions.",
+              "calculation": "Step 1 (Combustion): CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g) + Heat & light; C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(l) + Heat & light.\nStep 2 (Controlled Oxidation — Activity 4.5): CH₃CH₂OH + 2[O] → CH₃COOH + H₂O (Alkaline KMnO₄ + Heat or Acidified K₂Cr₂O₇ + Heat). Purple KMnO₄ disappears initially while oxidising ethanol and persists once all ethanol is converted.\nStep 3 (Addition / Hydrogenation): CH₂=CH₂ + H₂ → CH₃–CH₃ (Ni or Pd catalyst). Used industrially to convert liquid unsaturated vegetable oils into solid saturated fats.\nStep 4 (Substitution): CH₄ + Cl₂ → CH₃Cl + HCl (Sunlight).",
+              "finalAnswer": "All four reaction classes balanced with exact reagents and observations.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Oxidising Agents & Controlled Oxidation of Alcohols",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 14,
+                  "type": "conceptual",
+                  "question": "Why is the conversion of ethanol (C₂H₅OH) to ethanoic acid (CH₃COOH) called an oxidation reaction?"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Addition (Hydrogenation) vs Photochemical Substitution",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "conceptual",
+                  "question": "What is hydrogenation? State its industrial application and give a test to differentiate between saturated and unsaturated hydrocarbons."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Addition (Hydrogenation) vs Photochemical Substitution",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "carbon compounds four chemical reactions summary flowchart",
+              "search_video_query": "chemical properties of carbon compounds class 10",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-pathway reaction chart: Saturated Alkane → [O₂: blue flame combustion] + [Cl₂/sunlight: substitution]; Unsaturated Alkene → [H₂/Ni: addition to alkane] + [O₂: yellow sooty flame]; Ethanol → [alk. KMnO₄: ethanoic acid]."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-25",
+          "title": "Session 3: Ethanol, Ethanoic Acid, Esterification, Saponification & Soaps/Detergents",
+          "description": "Master the properties and key reactions of ethanol and ethanoic acid (Activities 4.6–4.9), and explain micelle cleansing action, hard-water scum formation, and why detergents outperform soaps in hard water (Activities 4.10–4.12).",
+          "subtopics": [
+            "Ethanol properties, denatured alcohol, reaction with Na (Activity 4.6), dehydration at 443 K with hot conc. H₂SO₄",
+            "Ethanoic acid (vinegar 5–8%, glacial acetic acid 290 K, weak acid Activity 4.7)",
+            "Esterification (Activity 4.8, Fig. 4.11) & Saponification (alkaline hydrolysis of ester)",
+            "Ethanoic acid + NaOH, Na₂CO₃, NaHCO₃ (Activity 4.9)",
+            "Soap micelle mechanism (Figs. 4.12–4.13, Activity 4.10), scum in hard water vs detergents (Activities 4.11–4.12)"
+          ],
+          "key_concepts": [
+            "Ethanol Reactions (Sodium & 443 K Dehydration) vs Ethanoic Acid Reactions",
+            "Esterification vs Saponification Pathways",
+            "Micelle Emulsification & Soap Scum vs Detergents in Hard Water"
+          ],
+          "success_criteria": "Can solve any multi-step 'compound A + B → sweet-smelling C' identification board problem, differentiate ethanol and ethanoic acid experimentally, and draw/explain a soap micelle and scum formation.",
+          "common_misconceptions": [
+            "Drawing the micelle inside-out in water (ionic hydrophilic heads Na⁺/–COO⁻ MUST face OUTWARD toward water; hydrophobic hydrocarbon tails face INWARD into the oil droplet!).",
+            "Confusing soap (sodium/potassium salt of long-chain carboxylic acid) with detergent (sodium salt of sulphonic acid / ammonium salt).",
+            "Assuming ethanoic acid is as strong as HCl (Activity 4.7 shows CH₃COOH is a WEAK acid with higher pH than equimolar HCl)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Esterification & Saponification",
+              "definition": "Esterification is the acid-catalysed reaction of a carboxylic acid with an alcohol to form a sweet-smelling ester and water; saponification is treating an ester with NaOH to regenerate alcohol and the sodium salt of the carboxylic acid.",
+              "si_units": ""
+            },
+            {
+              "concept": "Micelle",
+              "definition": "A spherical cluster of soap molecules in water in which hydrophobic hydrocarbon tails point inward trapping oily dirt while hydrophilic ionic heads face outward into water, forming a washable emulsion.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Activities 4.6, 4.8 & 4.9 (Ethanol & Ethanoic Acid Reactions)",
+              "problem": "An organic compound A (C₂H₆O) reacts with Na to evolve H₂ and dehydrates at 443 K with conc. H₂SO₄ to alkene B. Warming A with acid C (C₂H₄O₂) and conc. H₂SO₄ produces sweet-smelling D. Identify A, B, C, D and write all reactions including saponification of D.",
+              "given": "A = C₂H₆O (ethanol), C = C₂H₄O₂ (ethanoic acid).",
+              "formula": "Standard Class 10 conversions for ethanol and ethanoic acid.",
+              "substitution": "A = CH₃CH₂OH, B = CH₂=CH₂, C = CH₃COOH, D = CH₃COOC₂H₅.",
+              "calculation": "Step 1 (A + Na, Activity 4.6): 2CH₃CH₂OH + 2Na → 2CH₃CH₂ONa (sodium ethoxide) + H₂(g).\nStep 2 (Dehydration of A): CH₃CH₂OH → CH₂=CH₂ (B: ethene) + H₂O (hot conc. H₂SO₄, 443 K).\nStep 3 (Esterification, Activity 4.8): CH₃COOH (C) + CH₃CH₂OH (A) → CH₃COOCH₂CH₃ (D: ethyl ethanoate, sweet smell) + H₂O (conc. H₂SO₄, water bath).\nStep 4 (Saponification of D): CH₃COOC₂H₅ + NaOH → C₂H₅OH + CH₃COONa (sodium ethanoate).\nStep 5 (Confirming C with NaHCO₃, Activity 4.9): CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂(g) (brisk effervescence).",
+              "finalAnswer": "A = Ethanol, B = Ethene, C = Ethanoic acid, D = Ethyl ethanoate (ester).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Activities 4.10–4.12 (Micelle Cleaning & Hard Water Scum)",
+              "problem": "Explain the cleaning action of soap via micelles (Figs. 4.12–4.13) and why mechanical agitation is needed, plus why detergents clean better than soaps in hard water.",
+              "given": "Oily dirt on cloth, soap solution (R–COO⁻Na⁺), hard water containing dissolved Ca²⁺ and Mg²⁺ salts, detergent solution.",
+              "formula": "Amphiphilic orientation (hydrophobic tail in oil, hydrophilic head in water) + ion-ion repulsion prevents coagulation.",
+              "substitution": "Soap + Ca²⁺/Mg²⁺ → insoluble curdy white precipitate (scum); Detergent + Ca²⁺/Mg²⁺ → remains soluble, rich lather.",
+              "calculation": "Step 1 (Micelle formation): Soap has a water-hating hydrocarbon tail and water-loving ionic head (–COO⁻Na⁺). In water, tails bury into the oily dirt droplet while ionic heads face outward into water.\nStep 2 (Suspension & agitation): Like-charged outer heads repel each other so micelles remain suspended as a cloudy colloid (emulsion). Mechanical agitation (scrubbing/beating/washing machine) dislodges loosened dirt micelles from cloth fibres to rinse away.\nStep 3 (Hard water): Dissolved Ca²⁺/Mg²⁺ ions react with soap to form insoluble curdy scum, wasting soap. Detergents (sodium sulphonates/ammonium salts) do NOT precipitate with Ca²⁺/Mg²⁺, maintaining strong cleansing in hard water.",
+              "finalAnswer": "Micelles emulsify oil for rinsing; agitation detaches micelles; detergents avoid Ca²⁺/Mg²⁺ scum.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Ethanol Reactions (Sodium & 443 K Dehydration) vs Ethanoic Acid Reactions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "conceptual",
+                  "question": "How can ethanol and ethanoic acid be differentiated on the basis of their physical and chemical properties?"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Micelle Emulsification & Soap Scum vs Detergents in Hard Water",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "diagram",
+                  "question": "Explain the mechanism of the cleaning action of soaps with a labelled micelle diagram, and explain how scum forms in hard water."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Micelle Emulsification & Soap Scum vs Detergents in Hard Water",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "soap micelle formation oil droplet NCERT figure 4.12",
+              "search_video_query": "cleansing action of soap micelle formation class 10",
+              "diagram_type": "image",
+              "what_to_make": "Labeled diagram of Figs. 4.12 & 4.13 showing central yellow oil droplet surrounded radially by wavy hydrophobic hydrocarbon tails pointing inward and circular Na⁺/ionic hydrophilic heads facing outward into water."
+            },
+            {
+              "concept_title": "Ethanol Reactions (Sodium & 443 K Dehydration) vs Ethanoic Acid Reactions",
+              "preferred_tool": "draw_table",
+              "search_image_query": "ethanol vs ethanoic acid tests comparison table",
+              "search_video_query": "esterification and saponification class 10",
+              "diagram_type": "table",
+              "what_to_make": "Comparison table of Ethanol vs Ethanoic Acid across Physical State/MP/Odour, Litmus Test, NaHCO₃ Test, Na Metal Test, Conc. H₂SO₄ Reaction, and Industrial Uses."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

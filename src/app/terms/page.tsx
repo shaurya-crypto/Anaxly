@@ -137,7 +137,7 @@ export default function TermsOfServicePage() {
               5. AI Voice &amp; Video Avatar Technology
             </h2>
             <p>
-              Anaxly leverages Google Gemini bidirectional streaming audio and Simli WebRTC facial rendering.
+              Anaxly leverages Google Gemini bidirectional streaming audio and local 3D TalkingHead WebGL facial &amp; gesture rendering.
               When entering the digital classroom, you may interact using your microphone or text chat.
             </p>
             <p>

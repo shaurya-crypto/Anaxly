@@ -1,0 +1,595 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Science",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Describing Motion Around Us",
+      "session_count": 3,
+      "ncert_pdf_filename": "iesc104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-24",
+          "2026-12-26",
+          "2026-12-28"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Distance vs Displacement",
+          "Average Speed vs Average Velocity",
+          "Average Acceleration & g = 9.8 m s⁻²",
+          "Position-Time & Velocity-Time Graphs (Slope & Area)",
+          "Three Kinematic Equations (Graphical Derivation)",
+          "Uniform Circular Motion (v = 2πR ÷ T)"
+        ],
+        "summary_60s": [
+          "Distance (scalar, path length ≥ 0) vs Displacement (net change in position with direction, |displacement| ≤ distance; equal ONLY for straight-line motion without turning back).",
+          "Average speed = total distance ÷ time interval; Average velocity v_av = displacement ÷ time interval (SI unit: m s⁻¹; convert km h⁻¹ → m s⁻¹ by multiplying by 5 ÷ 18).",
+          "Average acceleration a = (v − u) ÷ (t₂ − t₁) (SI unit: m s⁻²): positive when speeding up in motion direction, negative when slowing down; free fall near Earth has constant g = 9.8 m s⁻².",
+          "Graphs: Slope of Position-Time (x-t) graph = Velocity (horizontal = rest, straight inclined = constant velocity, curved = accelerated). Slope of Velocity-Time (v-t) graph = Acceleration; Area under v-t graph = Displacement.",
+          "Three Kinematic Equations (valid ONLY for constant acceleration in a straight line): v = u + at, s = ut + (1 ÷ 2)at², and v² = u² + 2as. Stopping distance scales as u² (doubling speed quadruples braking distance!).",
+          "Uniform Circular Motion: constant speed v = 2πR ÷ T along a circle of radius R, yet ALWAYS ACCELERATED because velocity direction changes continuously along the tangent!"
+        ],
+        "flashcards": [
+          {
+            "front": "How do you convert speed from km h⁻¹ to m s⁻¹ quickly?",
+            "back": "Multiply by 5 ÷ 18 (since 1000 m ÷ 3600 s = 5 ÷ 18). Examples: 36 km h⁻¹ = 10 m s⁻¹; 54 km h⁻¹ = 15 m s⁻¹; 72 km h⁻¹ = 20 m s⁻¹; 108 km h⁻¹ = 30 m s⁻¹.",
+            "tag": "Unit Shortcut"
+          },
+          {
+            "front": "Can an object have non-zero average speed while its average velocity is zero?",
+            "back": "Yes! Whenever it returns to its starting point (displacement = 0), e.g., Sarang swimming 25 m and back in 50 s has avg speed = 1 m s⁻¹ but avg velocity = 0 m s⁻¹.",
+            "tag": "Core Concept"
+          },
+          {
+            "front": "What do the SLOPE and AREA of a Velocity-Time (v-t) graph give?",
+            "back": "SLOPE = Acceleration a = (v − u) ÷ (t₂ − t₁). AREA enclosed with the time axis = Displacement s.",
+            "tag": "Graph Rule"
+          },
+          {
+            "front": "Why does doubling a car's speed QUADRUPLE its braking distance (Example 4.8)?",
+            "back": "From 0² = u² + 2as (with constant deceleration a < 0), stopping distance s = −u² ÷ (2a) ∝ u². Doubling u (15 → 30 m s⁻¹) increases s by 2² = 4× (28.1 m → 112.5 m).",
+            "tag": "Safety Physics"
+          },
+          {
+            "front": "Can a scooter with a CONSTANT speedometer reading still be accelerating?",
+            "back": "YES! If it turns along a curved or circular road, its velocity DIRECTION changes continuously, producing acceleration even at constant speed.",
+            "tag": "Exam Trap"
+          },
+          {
+            "front": "If a marble spinning inside a tape ring is suddenly released by lifting the ring (Activity 4.5), which way does it move?",
+            "back": "In a straight line along the TANGENT to the circle at the exact point where it was released.",
+            "tag": "Circular Motion"
+          },
+          {
+            "front": "What happens in a stopping-distance problem when the driver has a reaction time t_r before pressing the brake?",
+            "back": "Total stopping distance = (reaction distance at constant speed u × t_r) + (braking distance u² ÷ (2|a|)). Never forget the reaction distance!",
+            "tag": "Ex Q10 Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Father walks 250 m to a shop, returns home for a bag, goes back to the shop, and returns home. Find total distance and displacement.",
+            "answer": "Total distance = 4 × 250 m = 1000 m (1 km); Displacement = 0 m (returned to start).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Distance = 1000 m (0.5m)",
+              "Displacement = 0 m (0.5m)"
+            ]
+          },
+          {
+            "question": "A car starts from rest and reaches 24 m s⁻¹ in 6 s with constant acceleration. Find acceleration and distance travelled.",
+            "answer": "a = (24 − 0) ÷ 6 = 4 m s⁻²; s = 0 + (1 ÷ 2)(4)(6²) = 72 m.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "a = 4 m s⁻² (0.5m)",
+              "s = 72 m (0.5m)"
+            ]
+          },
+          {
+            "question": "A motorbike at 28 m s⁻¹ stops in 98 m under constant deceleration. Find its acceleration and stopping time.",
+            "answer": "0 = 28² + 2a(98) → 196a = −784 → a = −4 m s⁻²; t = (0 − 28) ÷ (−4) = 7 s.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "a = −4 m s⁻² (0.5m)",
+              "t = 7 s (0.5m)"
+            ]
+          },
+          {
+            "question": "From 6:00 PM to 7:30 PM, find distance and displacement of the tip of a 7 cm minute hand (π = 22 ÷ 7).",
+            "answer": "1.5 revolutions: Distance = 1.5 × 2 × (22 ÷ 7) × 7 = 66 cm; Displacement = diameter = 14 cm (12 to 6).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Distance = 1.5 × 44 = 66 cm (0.5m)",
+              "Displacement = 2R = 14 cm (0.5m)"
+            ]
+          },
+          {
+            "question": "A bus at 36 km h⁻¹ (10 m s⁻¹) sees an obstacle 30 m ahead. Driver reaction time = 0.5 s; braking deceleration = 2.5 m s⁻². Will it stop in time?",
+            "answer": "Reaction dist = 10 × 0.5 = 5 m; Braking dist = 10² ÷ (2 × 2.5) = 20 m; Total = 25 m < 30 m → YES, stops 5 m before obstacle!",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Reaction (5 m) + Braking (20 m) = 25 m (0.5m)",
+              "25 m < 30 m → Yes, stops safely (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-24",
+          "title": "Session 1: Position, Distance vs Displacement, Speed, Velocity & Acceleration",
+          "description": "Establishing reference frames and signed 1D coordinates, distinguishing scalars from directional quantities (distance vs displacement, speed vs velocity), and calculating average acceleration including free-fall g = 9.8 m s⁻².",
+          "subtopics": [
+            "4.1.1 Reference Point, Rest vs Motion, Instant vs Time Interval",
+            "4.1.2 Distance Travelled vs Displacement (Athlete Track & Activity 4.1 Vertical Ball)",
+            "4.1.3 Uniform vs Non-Uniform Motion, Average Speed vs Average Velocity (Ganitakaumudi & Sarang Pool)",
+            "4.1.4 Average Acceleration a = (v − u) ÷ (t₂ − t₁), Sign Conventions & Free Fall (g = 9.8 m s⁻²)"
+          ],
+          "key_concepts": [
+            "Reference Point, Distance Travelled & Signed Displacement",
+            "Average Speed vs Average Velocity & Unit Conversions",
+            "Average Acceleration, Deceleration & Free Fall (g = 9.8 m s⁻²)"
+          ],
+          "success_criteria": "Student computes distance and displacement accurately for round-trips, converts km h⁻¹ ↔ m s⁻¹ fluently, and interprets positive/negative acceleration signs in straight-line motion.",
+          "common_misconceptions": [
+            "Thinking a fast-moving vehicle must have a large acceleration (constant high velocity has ZERO acceleration!).",
+            "Assuming fuel consumption depends on displacement (fuel depends on total distance travelled; a round trip has 0 displacement yet burns fuel!).",
+            "Changing the chosen positive direction mid-problem."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Displacement",
+              "definition": "The net change in the position of an object between two instants of time, specified by both magnitude (straight-line distance between initial and final positions) and direction.",
+              "si_units": "m"
+            },
+            {
+              "concept": "Average Acceleration",
+              "definition": "The change in velocity divided by the time interval over which the change occurs: a = (v − u) ÷ (t₂ − t₁).",
+              "si_units": "m s⁻²"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 53,
+              "exact_heading": "Example 4.2 (Sarang's Swimming Pool — Average Speed vs Average Velocity)",
+              "problem": "Sarang swims from one end of a 25 m pool to the other and back in 50 s. Calculate his average speed and average velocity.",
+              "given": "Pool length = 25 m; round trip distance = 25 + 25 = 50 m; net displacement = 0 m; t = 50 s.",
+              "formula": "Average speed = total distance ÷ t; Average velocity = displacement ÷ t.",
+              "substitution": "v_speed = 50 m ÷ 50 s; v_av = 0 m ÷ 50 s.",
+              "calculation": "Average speed = 1 m s⁻¹; Average velocity = 0 m s⁻¹.",
+              "finalAnswer": "Average speed = 1 m s⁻¹; Average velocity = 0 m s⁻¹",
+              "unit": "m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot round-trip position-time triangle showing total path 20 m (speed = 1 m s⁻¹) versus zero net displacement (velocity = 0).",
+                "mafs_graph_config": {
+                  "segments": [
+                    { "from": [0, 0], "to": [10, 10], "color": "#38bdf8", "label": "Outward +10 m" },
+                    { "from": [10, 10], "to": [20, 0], "color": "#f59e0b", "label": "Return −10 m" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "Start (0,0)" },
+                    { "x": 10, "y": 10, "label": "Turn (10s, 10m)" },
+                    { "x": 20, "y": 0, "label": "Back (20s, 0m)" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 55,
+              "exact_heading": "Example 4.3 (Bus Accelerating & Braking on Highway)",
+              "problem": "A bus at 36 km h⁻¹ accelerates to 54 km h⁻¹ in 10 s, cruises steadily, then brakes to rest in 5 s. Find average acceleration during (i) acceleration and (ii) braking.",
+              "given": "(i) u = 36 km h⁻¹ = 36 × (5 ÷ 18) = 10 m s⁻¹, v = 54 km h⁻¹ = 15 m s⁻¹, t = 10 s. (ii) u = 15 m s⁻¹, v = 0 m s⁻¹, t = 5 s.",
+              "formula": "a = (v − u) ÷ t.",
+              "substitution": "(i) a₁ = (15 − 10) ÷ 10; (ii) a₂ = (0 − 15) ÷ 5.",
+              "calculation": "(i) a₁ = 5 ÷ 10 = +0.5 m s⁻² (in direction of velocity). (ii) a₂ = −15 ÷ 5 = −3 m s⁻² (opposite to velocity).",
+              "finalAnswer": "(i) +0.5 m s⁻²; (ii) −3 m s⁻²",
+              "unit": "m s⁻²",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot velocity-time slopes showing (i) positive acceleration +0.5 m s⁻² and (ii) braking deceleration −3 m s⁻².",
+                "mafs_graph_config": {
+                  "segments": [
+                    { "from": [0, 0], "to": [10, 5], "color": "#22c55e", "label": "Slope = +0.5 m s⁻²" },
+                    { "from": [10, 6], "to": [12, 0], "color": "#ef4444", "label": "Braking Slope = −3 m s⁻²" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Reference Point, Distance Travelled & Signed Displacement",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 68,
+                  "type": "numerical",
+                  "question": "A student runs from the ground floor to the 4th floor and comes down to the 2nd floor (each floor height = 3 m). Find (i) total vertical distance and (ii) displacement from start. (Exercise Q2)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Average Speed vs Average Velocity & Unit Conversions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 53,
+                  "type": "numerical",
+                  "question": "You drive 200 km north in 3 h, then 200 km south in 2 h. Calculate average speed and average velocity for the entire trip. (Pause and Ponder Q4)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Average Acceleration, Deceleration & Free Fall (g = 9.8 m s⁻²)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 56,
+                  "type": "numerical",
+                  "question": "Verify from Fig. 4.10 (u = 0 at 0 s; v = 9.8, 19.6, 29.4, 39.2 m s⁻¹ at 1, 2, 3, 4 s) that a freely falling body has constant acceleration g = 9.8 m s⁻². (Example 4.4)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Reference Point, Distance Travelled & Signed Displacement",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "distance versus displacement number line track",
+              "search_video_query": "animated short video distance vs displacement class 9",
+              "diagram_type": "shape",
+              "what_to_make": "1D track (Fig. 4.4): Origin O (0 m) → B (40 m) → A (100 m) and back to B (40 m), showing upper curved path arrow Total Distance = 160 m vs lower straight arrow Net Displacement = +40 m."
+            },
+            {
+              "concept_title": "Average Speed vs Average Velocity & Unit Conversions",
+              "preferred_tool": "draw_table",
+              "search_image_query": "speed versus velocity scalar vector comparison",
+              "search_video_query": "animated short video average speed vs average velocity",
+              "diagram_type": "table",
+              "what_to_make": "Comparison table of Distance/Displacement and Average Speed/Average Velocity (Formula, Direction Needed?, Can be Zero/Negative?, SI Unit, When Magnitudes Are Equal)."
+            },
+            {
+              "concept_title": "Average Acceleration, Deceleration & Free Fall (g = 9.8 m s⁻²)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "acceleration direction speeding up slowing down",
+              "search_video_query": "animated short video positive negative acceleration free fall",
+              "diagram_type": "shape",
+              "what_to_make": "Two-panel car diagram (Fig. 4.8): Left shows Velocity → and Acceleration → (same direction, speeding up); Right shows Velocity → and Acceleration ← (opposite direction, slowing down)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-26",
+          "title": "Session 2: Position-Time & Velocity-Time Graphs (Slope & Area Analysis)",
+          "description": "Plotting motion graphs with clean scales (Activity 4.3), extracting velocity from x-t slope (Activity 4.4), extracting acceleration from v-t slope, and computing displacement from area under v-t graphs.",
+          "subtopics": [
+            "4.2.1–4.2.2 Plotting & Interpreting Position-Time Graphs (Rest, Constant Velocity, Curved Acceleration)",
+            "Comparing Velocities via Slope Steepness (Example 4.7, Activity 4.4)",
+            "4.2.3 Velocity-Time Graphs: Constant Velocity, Increasing & Decreasing Velocity",
+            "Extracting Acceleration (Slope) & Displacement (Shaded Area) from v-t Graphs (Fig. 4.18)"
+          ],
+          "key_concepts": [
+            "Position-Time Graphs: Rest, Uniform Motion & Slope = Velocity",
+            "Velocity-Time Graphs: Shape Interpretation & Slope = Acceleration",
+            "Area Under Velocity-Time Graph = Displacement (Rectangles & Trapezia)"
+          ],
+          "success_criteria": "Student reads x-t and v-t graphs without confusing them as route maps, computes slope with units, and calculates exact multi-segment displacements by summing rectangle and triangle areas.",
+          "common_misconceptions": [
+            "Treating an x-t graph as a physical hill or road map rather than position plotted against time.",
+            "Confusing a horizontal line on an x-t graph (object AT REST) with a horizontal line on a v-t graph (object moving at CONSTANT NON-ZERO VELOCITY!).",
+            "Forgetting to include the rectangular base area below a triangle when computing displacement between non-zero velocities u and v."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Slope of a Motion Graph",
+              "definition": "The steepness (rise ÷ run) of a line segment representing the rate of change of the Y-axis quantity with respect to time: velocity on an x-t graph and acceleration on a v-t graph.",
+              "si_units": "m s⁻¹ (x-t) or m s⁻² (v-t)"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 63,
+              "exact_heading": "Section 4.2.3 & Fig. 4.18(b) (Displacement from v-t Graph Area)",
+              "problem": "From the linearly increasing v-t graph in Fig. 4.18(b) (v = 5.0 m s⁻¹ at t = 10 s; v = 10.0 m s⁻¹ at t = 20 s), find (a) acceleration and (b) displacement between t = 10 s and t = 20 s.",
+              "given": "Point A(10 s, 5.0 m s⁻¹), Point B(20 s, 10.0 m s⁻¹); Δt = 10 s.",
+              "formula": "a = slope = (v − u) ÷ (t₂ − t₁); s = Area of rectangle ACDE + Area of triangle ABC.",
+              "substitution": "a = (10.0 − 5.0) ÷ (20 − 10); s = (5.0 × 10) + (1 ÷ 2) × 10 × (10.0 − 5.0).",
+              "calculation": "a = 5.0 ÷ 10 = 0.5 m s⁻². Rectangle area = 50 m; Triangle area = (1 ÷ 2) × 10 × 5 = 25 m. Total displacement s = 50 + 25 = 75 m.",
+              "finalAnswer": "a = 0.5 m s⁻²; displacement = 75 m",
+              "unit": "m s⁻² / m",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot v–t graph where slope = 0.5 m s⁻² and shaded area under curve equals 75 m displacement.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [10, 0], [10, 10], [0, 5]], "color": "#38bdf8", "label": "Area = Displacement = 75 m" }
+                  ],
+                  "texts": [
+                    { "x": 5, "y": 9, "text": "Slope a = (10 − 5) ÷ 10 = 0.5 m s⁻²" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 70,
+              "exact_heading": "Exercise Q12 & Fig. 4.30 (Multi-Stage Cyclist v-t Graph)",
+              "problem": "A cyclist's v-t graph (Fig. 4.30) rises from 0 to 3 m s⁻¹ (0–20 s), stays constant at 3 m s⁻¹ (20–100 s), then drops to 2 m s⁻¹ (100–120 s). Find total displacement and average acceleration over 0–120 s.",
+              "given": "Stage 1: triangle (b = 20 s, h = 3 m s⁻¹); Stage 2: rectangle (b = 80 s, h = 3 m s⁻¹); Stage 3: trapezium (b = 20 s, parallel sides 3 and 2 m s⁻¹). v(0) = 0, v(120) = 2 m s⁻¹.",
+              "formula": "Total s = Area₁ + Area₂ + Area₃; a_av = (v_final − v_initial) ÷ Δt.",
+              "substitution": "Area₁ = (1 ÷ 2)(20)(3); Area₂ = 80 × 3; Area₃ = (1 ÷ 2)(3 + 2)(20). a_av = (2 − 0) ÷ 120.",
+              "calculation": "Area₁ = 30 m; Area₂ = 240 m; Area₃ = 50 m → Total displacement = 30 + 240 + 50 = 320 m. Average acceleration = 2 ÷ 120 = 1 ÷ 60 ≈ 0.017 m s⁻².",
+              "finalAnswer": "Displacement = 320 m; Average acceleration = 0.017 m s⁻²",
+              "unit": "m / m s⁻²",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot area under piecewise velocity-time graph yielding 320 m displacement.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [20, 0], [20, 16]], "color": "#22c55e", "label": "Area under v–t curve" }
+                  ],
+                  "texts": [
+                    { "x": 10, "y": 10, "text": "Total Area = 320 m" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Position-Time Graphs: Rest, Uniform Motion & Slope = Velocity",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 69,
+                  "type": "competency",
+                  "question": "From Fig. 4.27 (two straight x-t lines A and B intersecting at t = 5 s), explain why A and B NEVER have equal velocity even though they share the same position at 5 s (Exercise Q6). Also analyse Fig. 4.28 (Exercise Q7)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Velocity-Time Graphs: Shape Interpretation & Slope = Acceleration",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 70,
+                  "type": "numerical",
+                  "question": "Cars A (0→5 m s⁻¹ in 5 s) and B (0→3 m s⁻¹ in 10 s) start from rest. Plot both on the same v-t graph and find each car's acceleration and displacement. (Exercise Q15)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Area Under Velocity-Time Graph = Displacement (Rectangles & Trapezia)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 70,
+                  "type": "numerical",
+                  "question": "A car moves at 6 m s⁻¹ for 2 min (120 s) and then accelerates at 1 m s⁻² for 6 s. Draw its v-t graph and compute total displacement from the area. (Exercise Q14)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Position-Time Graphs: Rest, Uniform Motion & Slope = Velocity",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "position time graph rest constant velocity",
+              "search_video_query": "animated short video position time graph slope",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot three x-t curves (Figs. 4.13 & 4.15): horizontal line x = 40 m (rest), straight line x = 20t (constant v = 20 m s⁻¹ with slope triangle A(2, 40) to B(4, 80)), and parabola x = 0.25t² (accelerated motion, Table 4.4)."
+            },
+            {
+              "concept_title": "Velocity-Time Graphs: Shape Interpretation & Slope = Acceleration",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "velocity time graph constant positive negative",
+              "search_video_query": "animated short video velocity time graph acceleration",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 4.17(a–c): horizontal v = 20 m s⁻¹ (a = 0), rising v = 0.5t (a = +0.5 m s⁻²), and falling v = 15 − 0.5t (a = −0.5 m s⁻²) on t ∈ [0, 30] s."
+            },
+            {
+              "concept_title": "Area Under Velocity-Time Graph = Displacement (Rectangles & Trapezia)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "area under velocity time graph shaded",
+              "search_video_query": "animated short video area under velocity time graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 4.30 (cyclist v-t graph: (0,0)→(20,3)→(100,3)→(120,2)) with 3 colour-coded shaded regions showing 30 m (triangle) + 240 m (rectangle) + 50 m (trapezium) = 320 m."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-28",
+          "title": "Session 3: Graphical Derivation of Kinematic Equations & Uniform Circular Motion",
+          "description": "Deriving v = u + at, s = ut + (1÷2)at², and v² = u² + 2as graphically from Fig. 4.19, solving multi-stage and stopping-distance numericals, and exploring Uniform Circular Motion (Activity 4.5).",
+          "subtopics": [
+            "4.3 Graphical Derivation of Kinematic Equations (v = u + at, s = ut + ½at², v² = u² + 2as)",
+            "Stopping Distance, Reaction Time & Multi-Stage Numericals (Example 4.8, Ex Q8–Q10)",
+            "4.4 Uniform Circular Motion: Speed v = 2πR ÷ T, Tangential Velocity (Activity 4.5) & Continuous Acceleration"
+          ],
+          "key_concepts": [
+            "Graphical Derivation of the Three Kinematic Equations",
+            "Braking Distance, Reaction Time & Multi-Stage Kinematics Numericals",
+            "Uniform Circular Motion (v = 2πR ÷ T & Tangential Direction)"
+          ],
+          "success_criteria": "Student derives all three kinematic equations cleanly from the trapezium v-t graph, chooses the right equation based on missing variable, solves reaction+braking numericals, and explains why uniform circular motion is accelerated.",
+          "common_misconceptions": [
+            "Using kinematic equations when acceleration is NOT constant (valid strictly for constant acceleration!).",
+            "Claiming uniform circular motion has zero acceleration because speed is constant (velocity direction changes continuously → always accelerated!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Uniform Circular Motion",
+              "definition": "Motion of an object along a circular path of radius R at constant speed v = 2πR ÷ T; it is an accelerated motion because the direction of velocity changes continuously along the tangent.",
+              "si_units": "m s⁻¹"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 65,
+              "exact_heading": "Example 4.8 (Stopping Distance at 54 km h⁻¹ vs 108 km h⁻¹)",
+              "problem": "Brakes cause a constant acceleration of −4 m s⁻². Find the stopping distance when initial velocity is (i) 54 km h⁻¹ and (ii) 108 km h⁻¹.",
+              "given": "a = −4 m s⁻², v = 0 m s⁻¹; (i) u₁ = 54 × (5 ÷ 18) = 15 m s⁻¹; (ii) u₂ = 108 × (5 ÷ 18) = 30 m s⁻¹.",
+              "formula": "v² = u² + 2as → s = −u² ÷ (2a).",
+              "substitution": "(i) s₁ = 15² ÷ (2 × 4); (ii) s₂ = 30² ÷ (2 × 4).",
+              "calculation": "(i) s₁ = 225 ÷ 8 = 28.125 ≈ 28.1 m. (ii) s₂ = 900 ÷ 8 = 112.5 m (exactly 4× larger when speed doubles!).",
+              "finalAnswer": "(i) 28.1 m; (ii) 112.5 m",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Compare stopping distance bars at speed v (28.1 m) versus 2v (112.5 m = 4× braking distance).",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Speed v (1×)", "value": 28.1, "color": "#38bdf8" },
+                    { "label": "Speed 2v (4× distance!)", "value": 112.5, "color": "#ef4444" }
+                  ],
+                  "texts": [
+                    { "x": 1.5, "y": 122, "text": "s ∝ u² → Doubling speed quadruples stopping distance" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 69,
+              "exact_heading": "Exercise Q9 (Three-Stage Car Motion: Accelerate → Cruise → Brake)",
+              "problem": "A car accelerates from rest to 20 m s⁻¹ in 5 s, cruises at 20 m s⁻¹ for 10 s, then brakes uniformly to rest in 6 s. Find total distance travelled.",
+              "given": "Stage 1: u = 0, v = 20 m s⁻¹, t₁ = 5 s; Stage 2: v = 20 m s⁻¹, t₂ = 10 s; Stage 3: u = 20 m s⁻¹, v = 0, t₃ = 6 s.",
+              "formula": "Stage 1: s₁ = (1 ÷ 2)(u + v)t₁; Stage 2: s₂ = vt₂; Stage 3: s₃ = (1 ÷ 2)(u + v)t₃.",
+              "substitution": "s₁ = (1 ÷ 2)(0 + 20)(5); s₂ = 20 × 10; s₃ = (1 ÷ 2)(20 + 0)(6).",
+              "calculation": "s₁ = 50 m; s₂ = 200 m; s₃ = 60 m. Total distance = 50 + 200 + 60 = 310 m.",
+              "finalAnswer": "310",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot the 3-stage velocity-time trapezoid (0→20 m s⁻¹ in 5 s, steady 20 m s⁻¹ for 10 s, 20→0 in 6 s) whose total shaded area equals 50 + 200 + 60 = 310 m.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [5, 20], [15, 20], [21, 0]], "color": "#38bdf8", "label": "3-Stage v–t Area = 310 m" }
+                  ],
+                  "texts": [
+                    { "x": 2.5, "y": 6, "text": "s₁ = 50 m" },
+                    { "x": 10, "y": 10, "text": "s₂ = 200 m" },
+                    { "x": 17.5, "y": 6, "text": "s₃ = 60 m" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 70,
+              "exact_heading": "Exercise Q16 (Wall Clock Minute Hand — Uniform Circular Motion)",
+              "problem": "Rohan studies from 6:00 PM to 7:30 PM. For the tip of a 7 cm minute hand, find (i) distance, (ii) displacement, (iii) average speed, and (iv) average velocity (π = 22 ÷ 7).",
+              "given": "R = 7 cm = 0.07 m; Duration t = 1.5 h = 90 min = 5400 s → 1.5 full revolutions (starts at 12, ends at 6).",
+              "formula": "Distance = 1.5 × 2πR; Displacement = 2R (straight across from 12 to 6); Speed = dist ÷ t; Velocity = disp ÷ t.",
+              "substitution": "Distance = 1.5 × 2 × (22 ÷ 7) × 7 cm; Displacement = 2 × 7 cm.",
+              "calculation": "(i) Distance = 3 × 22 = 66 cm (0.66 m). (ii) Displacement = 14 cm (0.14 m, vertically downward from 12 to 6). (iii) Speed = 0.66 m ÷ 5400 s ≈ 1.22 × 10⁻⁴ m s⁻¹ (or 0.73 cm min⁻¹). (iv) Velocity = 0.14 m ÷ 5400 s ≈ 2.59 × 10⁻⁵ m s⁻¹ downward.",
+              "finalAnswer": "Distance = 66 cm; Displacement = 14 cm; Speed ≈ 0.000122 m s⁻¹; Velocity ≈ 0.0000259 m s⁻¹ downward",
+              "unit": "cm / m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot circular clock path (r = 7 cm) comparing curved arc distance 66 cm against straight vertical diameter displacement vector −14 cm.",
+                "mafs_graph_config": {
+                  "circles": [
+                    { "center": [0, 0], "radius": 7, "color": "#38bdf8", "label": "Clock Tip Path (r = 7 cm)" }
+                  ],
+                  "vectors": [
+                    { "from": [0, 7], "to": [0, -7], "color": "#ef4444", "label": "Displacement = 14 cm downward" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 7, "label": "Start (12)" },
+                    { "x": 0, "y": -7, "label": "End (6)" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Graphical Derivation of the Three Kinematic Equations",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 71,
+                  "type": "competency",
+                  "question": "Using the area of trapezium OABD in Fig. 4.19, derive s = (1 ÷ 2)(u + v)t and combine with v = u + at to derive s = vt − (1 ÷ 2)at². (The Journey Beyond)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Braking Distance, Reaction Time & Multi-Stage Kinematics Numericals",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 69,
+                  "type": "numerical",
+                  "question": "A truck slows from 54 km h⁻¹ to 36 km h⁻¹ in 36 s under constant deceleration. Find the distance travelled (Exercise Q8). Also solve the bus reaction-time problem (Exercise Q10)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Uniform Circular Motion (v = 2πR ÷ T & Tangential Direction)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 71,
+                  "type": "competency",
+                  "question": "On a spinning disc (Fig. 4.33), numbers 1–12 sit at r = 7 cm and letters A–F sit at r = 4 cm. Compare their linear speeds v = 2πr ÷ T and explain why outer numbers blur first."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Graphical Derivation of the Three Kinematic Equations",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "velocity time graph kinematic equations derivation",
+              "search_video_query": "animated short video graphical derivation equations motion",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Draw Fig. 4.19: Line from A(0, u) to B(t, v) showing rectangle OACD (area = ut) + triangle ABC (base t, height v − u = at, area = ½at²), deriving all three kinematic equations."
+            },
+            {
+              "concept_title": "Braking Distance, Reaction Time & Multi-Stage Kinematics Numericals",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "stopping distance versus initial speed parabola",
+              "search_video_query": "animated short video braking distance reaction time",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot stopping distance s = u² ÷ 8 vs initial speed u on [0, 35] m s⁻¹, marking Example 4.8 points (15, 28.1) and (30, 112.5) showing quadratic growth."
+            },
+            {
+              "concept_title": "Uniform Circular Motion (v = 2πR ÷ T & Tangential Direction)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "uniform circular motion tangential velocity vectors",
+              "search_video_query": "animated short video uniform circular motion tangent",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Figs. 4.23 & 4.25: Square track (4 turns) → Hexagon track (6 turns) → Circle of radius R with equal-length tangential velocity arrows at 6 points showing continuous direction change."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
