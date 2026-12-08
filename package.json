@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:classroom": "npx -y tsx src/tests/doubtGuardAndExactVisualsVerification.ts && npx -y tsx src/tests/chalkboardNumericalStepLayoutVerification.ts"
   },
   "dependencies": {
     "@bible-strong/avatar-react": "^0.1.0",
