@@ -2086,13 +2086,23 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
   const [revealed, setRevealed] = useState(false)
   const [timeLeft, setTimeLeft] = useState(45)
   const [streak, setStreak] = useState(0)
+  const [timedOut, setTimedOut] = useState(false)
+  const [results, setResults] = useState<Record<number, boolean>>({})
 
   const current = cards[idx]
 
-  useEffect(() => {
-    setIdx(0)
+  const startCard = (i: number) => {
+    setIdx(i)
     setRevealed(false)
-    setTimeLeft(cards[0]?.timeLimitSec || 45)
+    setTimedOut(false)
+    setTimeLeft(cards[i]?.timeLimitSec || 45)
+  }
+
+  useEffect(() => {
+    setResults({})
+    setStreak(0)
+    startCard(0)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data?.chapterTitle, cards])
 
   useEffect(() => {
@@ -2101,6 +2111,7 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
       setTimeLeft((t) => {
         if (t <= 1) {
           setRevealed(true)
+          setTimedOut(true)
           return 0
         }
         return t - 1
@@ -2119,12 +2130,68 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
 
   if (!current) return null
 
+  const solvedCount = Object.values(results).filter(Boolean).length
+  const missedIdx = cards.map((_, i) => i).filter((i) => results[i] === false)
+  const sprintDone = Object.keys(results).length >= cards.length
+  const clock = `${String(Math.floor(timeLeft / 60)).padStart(2, '0')}:${String(timeLeft % 60).padStart(2, '0')}`
+
   const goNext = (gotIt: boolean) => {
     setStreak((s) => (gotIt ? s + 1 : 0))
-    const next = (idx + 1) % cards.length
-    setIdx(next)
-    setRevealed(false)
-    setTimeLeft(cards[next]?.timeLimitSec || 45)
+    const nextResults = { ...results, [idx]: gotIt }
+    setResults(nextResults)
+    // Next unanswered card; when none are left the summary takes over.
+    for (let step = 1; step <= cards.length; step++) {
+      const i = (idx + step) % cards.length
+      if (nextResults[i] === undefined) return startCard(i)
+    }
+  }
+
+  if (sprintDone) {
+    return (
+      <div className="mx-auto max-w-2xl">
+        <DashCard size="lg" className="space-y-4 text-center" role="status">
+          <p className="text-xs font-medium text-ink-secondary">Sprint complete</p>
+          <p className="font-editorial text-3xl tabular-nums text-ink-primary">
+            {solvedCount} / {cards.length} solved in time
+          </p>
+          <p className="text-sm text-ink-secondary">
+            {missedIdx.length === 0
+              ? 'Every card inside the clock. You are exam-ready on this chapter.'
+              : `${missedIdx.length} ${missedIdx.length === 1 ? 'card needs' : 'cards need'} another go.`}
+          </p>
+          <div className="flex flex-wrap justify-center gap-2 pt-2">
+            {missedIdx.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setResults((prev) => {
+                    const next = { ...prev }
+                    for (const i of missedIdx) delete next[i]
+                    return next
+                  })
+                  setStreak(0)
+                  startCard(missedIdx[0])
+                }}
+                className={btnPrimary}
+              >
+                Retry missed cards
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setResults({})
+                setStreak(0)
+                startCard(0)
+              }}
+              className={btnGhost}
+            >
+              Restart sprint
+            </button>
+          </div>
+        </DashCard>
+      </div>
+    )
   }
 
   return (
@@ -2132,14 +2199,14 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
       <DashCard size="lg" className="space-y-6">
         <div className="flex items-center justify-between gap-3">
           <span className="text-xs font-medium tabular-nums text-ink-secondary">
-            Sprint card {idx + 1} of {cards.length} · Streak: {streak}
+            Card {idx + 1} of {cards.length} · Solved {solvedCount} · Streak {streak}
           </span>
           <span
             className={`rounded-lg px-3 py-1 font-mono text-sm font-semibold tabular-nums ${
               timeLeft <= 10 ? 'bg-destructive/10 text-destructive' : 'bg-primary/10 text-primary'
             }`}
           >
-            00:{String(timeLeft).padStart(2, '0')}
+            {clock}
           </span>
         </div>
 
@@ -2151,6 +2218,11 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
           </button>
         ) : (
           <div className="space-y-4 rounded-xl border border-accent-sage/40 bg-accent-sage-soft/50 p-5">
+            {timedOut && (
+              <p role="status" className="text-xs font-semibold text-destructive">
+                Time&apos;s up. Here is the answer.
+              </p>
+            )}
             <div>
               <span className="text-xs font-semibold text-accent-sage">Answer</span>
               <p className="mt-0.5 text-lg font-semibold text-ink-primary">{current.answer}</p>
@@ -2163,11 +2235,13 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
               </ul>
             )}
             <div className="flex flex-wrap gap-2 pt-2">
-              <button type="button" onClick={() => goNext(true)} className={btnPrimary}>
-                Solved in time — Next card
-              </button>
-              <button type="button" onClick={() => goNext(false)} className={btnGhost}>
-                Missed — Next card
+              {!timedOut && (
+                <button type="button" onClick={() => goNext(true)} className={btnPrimary}>
+                  Solved in time — Next card
+                </button>
+              )}
+              <button type="button" onClick={() => goNext(false)} className={timedOut ? btnPrimary : btnGhost}>
+                {timedOut ? 'Next card' : 'Missed — Next card'}
               </button>
             </div>
           </div>
