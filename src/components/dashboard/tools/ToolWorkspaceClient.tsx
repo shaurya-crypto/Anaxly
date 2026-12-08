@@ -1379,7 +1379,7 @@ function QuestionGeneratorStudio({
                 <span aria-hidden="true" className="material-symbols-outlined text-lg">
                   {isOpen ? 'visibility_off' : 'visibility'}
                 </span>
-                <span>{isOpen ? 'Hide topper solution' : 'Show step-by-step solution'}</span>
+                <span>{isOpen ? 'Hide solution' : 'Show step-by-step solution'}</span>
               </button>
 
               <Link
