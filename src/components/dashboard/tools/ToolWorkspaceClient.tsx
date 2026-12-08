@@ -19,6 +19,7 @@ import {
   savePersistedToolArtifact,
 } from '@/lib/tools/toolsCatalog'
 import { getCrashCourseDays } from '@/lib/schedule/crashCourseSchedule'
+import { formatShortISTDate } from '@/lib/programAccess'
 import {
   dispatchTokenBalanceSync,
   getToolTokenPricing,
@@ -143,6 +144,14 @@ export function ToolWorkspaceClient({
   const prefersReducedMotion = useReducedMotion()
   const tool = getToolDefinition(toolSlug)!
   const toolPricing = getToolTokenPricing(toolSlug)
+  const mockScopeOptions = useMemo(() => buildMockScopeOptions(classLevel), [classLevel])
+  const [mockScope, setMockScope] = useState<string>(() => {
+    const day = initialQuery.day
+      ? getCrashCourseDays(classLevel).find((d) => String(d.dayNumber) === initialQuery.day)
+      : null
+    const match = day ? mockScopeOptions.find((o) => o.dayNumber === day.dayNumber) : null
+    return (match || mockScopeOptions[0]).scope
+  })
 
   const chapters = useMemo(
     () => buildCrashCourseChapterCatalog(classLevel || 'Class 9', rawChapterOptions),
@@ -261,18 +270,27 @@ export function ToolWorkspaceClient({
         }
         if (toolSlug === 'practice-paper') setPipelineStage(5)
 
+        // Anything not produced by the AI model is a built-in sample; flag it so the UI says so.
+        const payload =
+          json.source === 'gemini' || !json.data || typeof json.data !== 'object'
+            ? json.data
+            : { ...json.data, _sampleMode: true }
         const newId = createToolArtifactId(toolSlug.slice(0, 4))
         const artifact: PersistedToolArtifact = {
           id: newId,
           toolSlug,
-          title: `${selectedSubject}: ${(opts?.customScope || activeChapter?.title || tool.shortLabel).slice(0, 48)}`,
+          // Mock tests span Maths & Science, so a single-subject prefix would be misleading.
+          title:
+            toolSlug === 'mock-test'
+              ? (opts?.customScope || tool.shortLabel).slice(0, 56)
+              : `${selectedSubject}: ${(opts?.customScope || activeChapter?.title || tool.shortLabel).slice(0, 48)}`,
           chapterTitle: activeChapter?.title,
           subject: selectedSubject,
           createdAt: new Date().toISOString(),
-          payload: json.data,
+          payload,
         }
         savePersistedToolArtifact(userId, artifact)
-        setData(json.data)
+        setData(payload)
         setActiveArtifactId(newId)
         refreshSavedList()
         if (typeof window !== 'undefined' && window.location.pathname.includes('/dashboard/')) {
@@ -599,17 +617,6 @@ export function ToolWorkspaceClient({
           </DashCard>
         )}
 
-        {toolSlug === 'mock-test' && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-2.5 text-xs text-ink-secondary">
-            <span>
-              <strong className="text-ink-primary">{toolPricing.tierLabel}:</strong> {toolPricing.costReason}
-            </span>
-            <Link href={`/dashboard/${userId}/tokens`} className="font-semibold text-primary hover:underline">
-              Token pricing &amp; packs
-            </Link>
-          </div>
-        )}
-
         {/* Saved Artifacts Strip */}
         {savedList.length > 1 && (
           <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
@@ -672,15 +679,8 @@ export function ToolWorkspaceClient({
         {!loading && !data && toolSlug !== '3d-models' && toolSlug !== 'sketch-pad' && (
           <DashCard size="lg" className="flex flex-wrap items-center justify-between gap-6">
             <div className="max-w-xl space-y-2">
-              <div className="inline-flex items-center gap-2 rounded-md border border-border-subtle bg-canvas px-2.5 py-1 text-xs font-medium text-ink-secondary">
-                <span>{toolPricing.tierLabel}</span>
-                <span>·</span>
-                <span className="tabular-nums">
-                  {toolPricing.generateTokens} {toolPricing.generateTokens === 1 ? 'token' : 'tokens'} per run
-                </span>
-              </div>
               <h2 className="font-editorial text-2xl text-ink-primary">
-                Ready to build your {tool.shortLabel.toLowerCase()}
+                Ready to build your {tool.shortLabel.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())}
               </h2>
               <p className="text-sm leading-relaxed text-ink-secondary">
                 {tool.description}{' '}
@@ -688,19 +688,53 @@ export function ToolWorkspaceClient({
                   ? `Selected: ${selectedSubject} — ${activeChapter.title}.`
                   : ''}
               </p>
+              <p className="text-xs text-ink-muted">
+                Costs {toolPricing.generateTokens} {toolPricing.generateTokens === 1 ? 'token' : 'tokens'} per run ·{' '}
+                <Link href={`/dashboard/${userId}/tokens`} className="font-medium text-primary hover:underline">
+                  Token pricing
+                </Link>
+              </p>
             </div>
+            {toolSlug === 'mock-test' && (
+              <fieldset className="w-full space-y-2">
+                <legend className="mb-2 text-xs font-medium text-ink-secondary">Choose the paper</legend>
+                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  {mockScopeOptions.map((o) => {
+                    const active = o.scope === mockScope
+                    return (
+                      <label
+                        key={o.scope}
+                        className={`flex cursor-pointer flex-col gap-0.5 rounded-xl border px-3.5 py-2.5 text-sm transition-colors focus-within:ring-2 focus-within:ring-accent-warm ${
+                          active
+                            ? 'border-primary bg-accent-primary-soft text-ink-primary'
+                            : 'border-border-subtle bg-canvas text-ink-secondary hover:border-border-strong'
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="mock-scope"
+                          value={o.scope}
+                          checked={active}
+                          onChange={() => setMockScope(o.scope)}
+                          className="sr-only"
+                        />
+                        <span className="font-medium text-ink-primary">{o.label}</span>
+                        <span className="line-clamp-2 text-xs text-ink-muted">{o.detail}</span>
+                      </label>
+                    )
+                  })}
+                </div>
+              </fieldset>
+            )}
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={() => {
-                  const mockDay = initialQuery.day
-                    ? getCrashCourseDays(classLevel).find((d) => String(d.dayNumber) === initialQuery.day)
-                    : null
+                onClick={() =>
                   void generateContent({
                     forceNew: true,
-                    customScope: mockDay?.mockScope ? `Weekly Mock (${mockDay.mockScope})` : undefined,
+                    customScope: toolSlug === 'mock-test' ? mockScope : undefined,
                   })
-                }}
+                }
                 className={btnPrimary}
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-lg">auto_awesome</span>
@@ -713,6 +747,28 @@ export function ToolWorkspaceClient({
           </DashCard>
         )}
 
+        {!loading && data?._sampleMode && (
+          <DashCard tone="soft" size="sm" role="status" className="flex flex-wrap items-center justify-between gap-3 border-accent-warm-border bg-accent-warm-soft">
+            <div className="space-y-0.5 text-sm">
+              <p className="font-semibold text-ink-primary">This is a built-in sample, not your generated {tool.shortLabel.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())}</p>
+              <p className="text-xs text-ink-secondary">The AI generator couldn&apos;t run just now, so no tokens were charged.</p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                void generateContent({
+                  forceNew: true,
+                  customScope: toolSlug === 'mock-test' ? mockScope : undefined,
+                })
+              }
+              className={btnPrimary}
+            >
+              <span aria-hidden="true" className="material-symbols-outlined text-lg">refresh</span>
+              <span>Try again</span>
+            </button>
+          </DashCard>
+        )}
+
         {/* Render Active Tool Body */}
         {toolSlug === 'mock-test' && (data || loading) && (
           <MockTestArena
@@ -720,7 +776,12 @@ export function ToolWorkspaceClient({
             classLevel={classLevel || 'Class 9'}
             data={data}
             loading={loading}
-            onSelectScope={(scope) => void generateContent({ forceNew: true, customScope: scope })}
+            scopeOptions={mockScopeOptions}
+            generateCost={toolPricing.generateTokens}
+            onSelectScope={(scope) => {
+              setMockScope(scope)
+              void generateContent({ forceNew: true, customScope: scope })
+            }}
           />
         )}
 
@@ -823,16 +884,39 @@ export function ToolWorkspaceClient({
 /* ============================================================================
  * 1. 3-HOUR MOCK TEST ARENA
  * ============================================================================ */
+type MockScopeOption = { scope: string; label: string; detail: string; dayNumber?: number }
+
+function buildMockScopeOptions(classLevel?: string | null): MockScopeOption[] {
+  const mocks = getCrashCourseDays(classLevel || 'Class 9').filter((d) => d.type === 'mock')
+  return [
+    {
+      scope: 'Full 45-Day Crash Course Syllabus',
+      label: 'Full syllabus',
+      detail: 'All crash course chapters · 80 marks',
+    },
+    ...mocks.map((m, idx) => ({
+      scope: `Sunday Mock ${idx + 1}: ${m.mockScope}`,
+      label: `Week ${idx + 1} mock · ${formatShortISTDate(m.date)}`,
+      detail: m.mockScope || 'Chapters covered that week',
+      dayNumber: m.dayNumber,
+    })),
+  ]
+}
+
 function MockTestArena({
   classLevel,
   data,
   loading,
+  scopeOptions,
+  generateCost,
   onSelectScope,
 }: {
   userId: string
   classLevel: string
   data: any
   loading: boolean
+  scopeOptions: MockScopeOption[]
+  generateCost: number
   onSelectScope: (scope: string) => void
 }) {
   const [secondsLeft, setSecondsLeft] = useState(180 * 60)
@@ -841,10 +925,6 @@ function MockTestArena({
   const [selfScores, setSelfScores] = useState<Record<string, number>>({})
   const [submitted, setSubmitted] = useState(false)
 
-  const sundayMocks = useMemo(
-    () => getCrashCourseDays(classLevel).filter((d) => d.type === 'mock'),
-    [classLevel]
-  )
 
   useEffect(() => {
     if (!timerRunning || submitted) return
@@ -920,26 +1000,31 @@ function MockTestArena({
         </div>
       </DashCard>
 
-      {/* Weekly Sunday Mock Selector */}
+      {/* New paper selector: every click generates a fresh paper and spends tokens */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-ink-secondary">Select mock paper:</span>
-        <button
-          type="button"
-          onClick={() => onSelectScope('Full 45-Day Crash Course Syllabus')}
-          className="cursor-pointer rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-ink-primary hover:bg-canvas-soft"
-        >
-          Full syllabus (80m)
-        </button>
-        {sundayMocks.map((m, idx) => (
-          <button
-            key={m.dayNumber}
-            type="button"
-            onClick={() => onSelectScope(`Sunday Mock ${idx + 1}: ${m.mockScope}`)}
-            className="cursor-pointer rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-ink-secondary hover:bg-canvas-soft hover:text-ink-primary"
-          >
-            Week {idx + 1} ({m.date.slice(5)})
-          </button>
-        ))}
+        <span className="text-xs font-medium text-ink-secondary">
+          New paper · {generateCost} {generateCost === 1 ? 'token' : 'tokens'}:
+        </span>
+        {scopeOptions.map((o) => {
+          const current = data?.scope === o.scope
+          return (
+            <button
+              key={o.scope}
+              type="button"
+              disabled={loading}
+              title={o.detail}
+              aria-current={current ? 'true' : undefined}
+              onClick={() => onSelectScope(o.scope)}
+              className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
+                current
+                  ? 'border-primary bg-accent-primary-soft text-ink-primary'
+                  : 'border-border-subtle bg-surface text-ink-secondary hover:bg-canvas-soft hover:text-ink-primary'
+              }`}
+            >
+              {o.label}
+            </button>
+          )
+        })}
       </div>
 
       {submitted && (
