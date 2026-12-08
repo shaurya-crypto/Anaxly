@@ -457,17 +457,8 @@ export function ToolWorkspaceClient({
 
           <div className="flex flex-wrap items-center gap-2.5">
             <TokenBalancePill userId={userId} initialBalance={initialTokenBalance} />
-            {toolSlug === 'sketch-pad' ? (
-              <button
-                type="button"
-                onClick={() => void sketchLaunchHandlerRef.current?.()}
-                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3.5 text-sm font-medium text-ink-primary transition-[background-color,border-color,transform] hover:border-border-strong hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-              >
-                <span aria-hidden="true" className="material-symbols-outlined text-lg text-primary">record_voice_over</span>
-                <span className="hidden sm:inline">Teach sketch live</span>
-                <span className="text-xs text-ink-muted tabular-nums">1 tok/min</span>
-              </button>
-            ) : (
+            {/* Sketch pad has its own "Teach this sketch live" button (with a loading state) in its toolbar. */}
+            {toolSlug === 'sketch-pad' ? null : (
               <Link
                 href={buildLiveTutorHref()}
                 className="inline-flex h-10 items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3.5 text-sm font-medium text-ink-primary transition-[background-color,border-color,transform] hover:border-border-strong hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
