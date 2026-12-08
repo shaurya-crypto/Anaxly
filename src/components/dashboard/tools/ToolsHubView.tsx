@@ -181,14 +181,15 @@ export function ToolsHubView({
 
       {/* Structured Studio Grid */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {gridTools.map((tool) => (
-          <ToolCard
-            key={tool.slug}
-            userId={userId}
-            tool={tool}
-            saved={savedMap[tool.slug] || []}
-          />
-        ))}
+        {gridTools.map((tool, i) => {
+          // A lone card on the last 3-column row stretches into a wide horizontal card.
+          const wide = !compact && gridTools.length % 3 === 1 && i === gridTools.length - 1
+          return (
+            <div key={tool.slug} className={wide ? 'sm:col-span-2 lg:col-span-3' : undefined}>
+              <ToolCard userId={userId} tool={tool} saved={savedMap[tool.slug] || []} wide={wide} />
+            </div>
+          )
+        })}
       </div>
     </section>
   )
@@ -199,32 +200,41 @@ function ToolCard({
   tool,
   saved,
   featured = false,
+  wide = false,
 }: {
   userId: string
   tool: StudyToolDefinition
   saved: PersistedToolArtifact[]
   featured?: boolean
+  wide?: boolean
 }) {
   const href = getToolHref(userId, tool.slug)
   const latestSaved = saved[0] || null
   const pricing = getToolTokenPricing(tool.slug)
+  const plural = (n: number) => `${n} ${n === 1 ? 'token' : 'tokens'}`
   const tokenLabel =
     tool.slug === 'sketch-pad'
-      ? 'Free canvas · 1 tok scan'
+      ? 'Free · scan 1 token'
       : tool.slug === '3d-models'
-      ? '0 tok · 1 tok/min live'
-      : `${pricing.generateTokens} ${pricing.generateTokens === 1 ? 'tok' : 'toks'} · ${pricing.liveTokensPerMin} tok/min live`
+      ? `Free · live ${pricing.liveTokensPerMin}/min`
+      : `${plural(pricing.generateTokens)} · live ${pricing.liveTokensPerMin}/min`
+  // Sentence case without breaking acronyms like "3D".
+  const openLabel = `Open ${tool.shortLabel.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())}`
 
   return (
     <div className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_2px_rgba(31,56,82,0.04)] transition-[border-color,box-shadow] duration-150 hover:border-border-strong hover:shadow-soft">
       <Link
         href={href}
-        className="flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-warm active:scale-[0.995] transition-transform duration-100"
+        className={`flex flex-1 flex-col ${wide ? 'lg:flex-row' : ''} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-warm active:scale-[0.995] transition-transform duration-100`}
       >
         {/* Artwork Frame */}
         <div
-          className={`relative w-full overflow-hidden border-b border-border-subtle bg-canvas-soft ${
-            featured ? 'aspect-[16/8.5]' : 'aspect-[16/9]'
+          className={`relative w-full shrink-0 overflow-hidden border-b border-border-subtle bg-canvas-soft ${
+            featured
+              ? 'aspect-[16/8.5] lg:aspect-auto lg:min-h-[240px] lg:flex-1'
+              : wide
+              ? 'aspect-[16/9] lg:aspect-[16/10] lg:w-[38%] lg:border-b-0 lg:border-r'
+              : 'aspect-[16/9]'
           }`}
         >
           <img
@@ -233,20 +243,21 @@ function ToolCard({
             loading={featured ? 'eager' : 'lazy'}
             className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.025]"
           />
-          <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-lg border border-border-subtle/80 bg-surface/92 px-2.5 py-1 text-xs font-medium text-ink-primary backdrop-blur-xs">
-            <span aria-hidden="true" className="material-symbols-outlined text-sm text-primary">
-              {tool.icon}
-            </span>
-            <span className="tabular-nums">{tool.metaLabel}</span>
-          </div>
-          <div className="absolute bottom-3 right-3 rounded-lg border border-border-subtle/80 bg-surface/92 px-2.5 py-1 text-xs font-medium tabular-nums text-ink-secondary backdrop-blur-xs">
-            {tokenLabel}
-          </div>
         </div>
 
         {/* Copy Body */}
-        <div className="flex flex-1 flex-col justify-between gap-4 p-5">
-          <div className="space-y-1.5">
+        <div className={`flex flex-col justify-between gap-4 p-5 ${featured ? '' : 'flex-1'} ${wide ? 'lg:justify-center lg:p-8' : ''}`}>
+          <div className={`space-y-2 ${wide ? 'max-w-2xl' : ''}`}>
+            {/* Meta row sits under the artwork so labels never fight busy illustrations */}
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium text-ink-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="material-symbols-outlined text-sm text-primary">
+                  {tool.icon}
+                </span>
+                <span className="tabular-nums">{tool.metaLabel}</span>
+              </span>
+              <span className="rounded-md bg-canvas-soft px-2 py-0.5 tabular-nums text-ink-secondary">{tokenLabel}</span>
+            </div>
             <h3 className={`font-editorial leading-snug text-ink-primary group-hover:text-primary transition-colors ${featured ? 'text-xl md:text-2xl' : 'text-lg'}`}>
               {tool.title}
             </h3>
@@ -254,7 +265,7 @@ function ToolCard({
           </div>
 
           <div className="flex items-center justify-between pt-1 text-sm font-medium text-primary">
-            <span>Open {tool.shortLabel.toLowerCase()}</span>
+            <span>{openLabel}</span>
             <span
               aria-hidden="true"
               className="material-symbols-outlined text-lg transition-transform duration-200 group-hover:translate-x-0.5"
