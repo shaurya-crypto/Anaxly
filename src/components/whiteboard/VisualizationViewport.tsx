@@ -30,6 +30,8 @@ interface VisualizationViewportProps {
   initialParams?: Record<string, any>
   title?: string
   onClose?: () => void
+  /** Called whenever the student moves a control, with the full parameter set. */
+  onParamsChange?: (params: Record<string, any>) => void
 }
 
 export function VisualizationViewport({
@@ -37,6 +39,7 @@ export function VisualizationViewport({
   initialParams = {},
   title,
   onClose,
+  onParamsChange,
 }: VisualizationViewportProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const sceneInstanceRef = useRef<IInteractiveScene | null>(null)
@@ -145,6 +148,7 @@ export function VisualizationViewport({
   const handleParamChange = (name: string, value: any) => {
     const next = { ...params, [name]: value }
     setParams(next)
+    onParamsChange?.(next)
     if (sceneInstanceRef.current) {
       sceneInstanceRef.current.updateParameters(next)
     }

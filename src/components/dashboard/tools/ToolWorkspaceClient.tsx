@@ -639,7 +639,7 @@ export function ToolWorkspaceClient({
         )}
 
         {/* Saved Artifacts Strip */}
-        {savedList.length > 1 && (
+        {savedList.length > 1 && toolSlug !== '3d-models' && (
           <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
             <span className="shrink-0 font-medium text-ink-muted">Saved runs:</span>
             {savedList.slice(0, 6).map((item) => {
@@ -842,7 +842,12 @@ export function ToolWorkspaceClient({
             initialPresetLabel={data?.label || active3DPresetLabel}
             onSelectPreset={(preset) => {
               setActive3DPresetLabel(preset.label)
-              const id = activeArtifactId || createToolArtifactId('3dmo')
+              // One rolling 3D run per student (the live class reads it to know the shape);
+              // a fresh id per page visit piled up identical "saved runs".
+              const id =
+                activeArtifactId ||
+                listPersistedToolArtifacts(userId, '3d-models')[0]?.id ||
+                createToolArtifactId('3dmo')
               savePersistedToolArtifact(userId, {
                 id,
                 toolSlug: '3d-models',
@@ -1673,6 +1678,72 @@ const SOLID_PRESETS: Array<{
   },
 ]
 
+/** Surface area / volume for the solid exactly as Geometry3DScene draws it (radius = dimension1 / 2). */
+function solidMeasurements(params: Record<string, any>): {
+  given: string
+  rows: Array<{ label: string; formula: string; value: string }>
+} | null {
+  const shape = String(params.shape || '').toLowerCase()
+  const d1 = Number(params.dimension1) || 3
+  const d2 = Number(params.dimension2) || 3
+  const d3 = Number(params.dimension3) || 3
+  const n = (x: number) => (Math.round(x * 100) / 100).toLocaleString('en-IN')
+  const sq = (x: number) => `${n(x)} cm²`
+  const cu = (x: number) => `${n(x)} cm³`
+  const PI = Math.PI
+  const r = d1 / 2
+  switch (shape) {
+    case 'cylinder':
+      return {
+        given: `r = ${n(r)} cm, h = ${n(d2)} cm`,
+        rows: [
+          { label: 'CSA', formula: '2πrh', value: sq(2 * PI * r * d2) },
+          { label: 'TSA', formula: '2πr(r + h)', value: sq(2 * PI * r * (r + d2)) },
+          { label: 'Volume', formula: 'πr²h', value: cu(PI * r * r * d2) },
+        ],
+      }
+    case 'cone': {
+      const l = Math.sqrt(r * r + d2 * d2)
+      return {
+        given: `r = ${n(r)} cm, h = ${n(d2)} cm`,
+        rows: [
+          { label: 'Slant height l', formula: '√(r² + h²)', value: `${n(l)} cm` },
+          { label: 'CSA', formula: 'πrl', value: sq(PI * r * l) },
+          { label: 'TSA', formula: 'πr(l + r)', value: sq(PI * r * (l + r)) },
+          { label: 'Volume', formula: '⅓πr²h', value: cu((PI * r * r * d2) / 3) },
+        ],
+      }
+    }
+    case 'sphere':
+      return {
+        given: `r = ${n(r)} cm`,
+        rows: [
+          { label: 'Surface area', formula: '4πr²', value: sq(4 * PI * r * r) },
+          { label: 'Volume', formula: '(4/3)πr³', value: cu((4 / 3) * PI * r ** 3) },
+        ],
+      }
+    case 'cuboid':
+    case 'box':
+      return {
+        given: `l = ${n(d1)} cm, b = ${n(d2)} cm, h = ${n(d3)} cm`,
+        rows: [
+          { label: 'TSA', formula: '2(lb + bh + hl)', value: sq(2 * (d1 * d2 + d2 * d3 + d3 * d1)) },
+          { label: 'Volume', formula: 'l × b × h', value: cu(d1 * d2 * d3) },
+        ],
+      }
+    case 'cube':
+      return {
+        given: `a = ${n(d1)} cm`,
+        rows: [
+          { label: 'TSA', formula: '6a²', value: sq(6 * d1 * d1) },
+          { label: 'Volume', formula: 'a³', value: cu(d1 ** 3) },
+        ],
+      }
+    default:
+      return null
+  }
+}
+
 function Interactive3DModelsStudio({
   userId: _userId,
   generatedId,
@@ -1692,6 +1763,9 @@ function Interactive3DModelsStudio({
     return idx >= 0 ? idx : 0
   })
   const active = SOLID_PRESETS[presetIdx]
+  const [liveParams, setLiveParams] = useState<Record<string, any>>(active.params)
+  useEffect(() => setLiveParams(active.params), [active])
+  const measurements = active.sceneType === 'geometry_3d' ? solidMeasurements(liveParams) : null
 
   useEffect(() => {
     if (!initialPresetLabel) return
@@ -1737,6 +1811,24 @@ function Interactive3DModelsStudio({
             )
           })}
         </div>
+
+        {measurements && (
+          <DashCard size="sm" className="space-y-2" aria-live="polite">
+            <h3 className="text-sm font-semibold text-ink-primary">Live measurements</h3>
+            <p className="text-xs text-ink-muted">{measurements.given}</p>
+            <dl className="space-y-1.5 text-sm">
+              {measurements.rows.map((row) => (
+                <div key={row.label} className="flex items-baseline justify-between gap-3">
+                  <dt className="text-ink-secondary">
+                    {row.label} <span className="text-xs text-ink-muted">= {row.formula}</span>
+                  </dt>
+                  <dd className="shrink-0 font-semibold tabular-nums text-ink-primary">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="text-xs text-ink-muted">Move the sliders to see the values change. π ≈ 3.14</p>
+          </DashCard>
+        )}
       </div>
 
       <div className="h-[560px] lg:col-span-8">
@@ -1744,6 +1836,7 @@ function Interactive3DModelsStudio({
           sceneType={active.sceneType}
           initialParams={active.params}
           title={active.label}
+          onParamsChange={setLiveParams}
         />
       </div>
     </div>
