@@ -1232,7 +1232,14 @@ function ChapterFlowchartStudio({
       return
     }
     setMermaidError(null)
-    renderMermaidToSvg(mermaidSource)
+    // Per-diagram config: wider text wrapping so long concept names do not become thin, tall
+    // columns with split words (AGENTS.md invariant 8). Scoped to this chart, not the global init.
+    const source =
+      mermaidSource.trimStart().startsWith('%%{') || !isMermaidSyntax(mermaidSource)
+        ? mermaidSource
+      : `%%{init: {"flowchart": {"wrappingWidth": 280, "nodeSpacing": 48, "rankSpacing": 52}}}%%
+${mermaidSource}`
+    renderMermaidToSvg(source)
       .then((res) => {
         if (active) setMermaidSvg(res.svg)
       })
@@ -1259,6 +1266,9 @@ function ChapterFlowchartStudio({
       </DashCard>
     )
   }
+
+  // Nothing generated yet: the start card above owns this state (no empty map or Teach button).
+  if (!data) return null
 
   return (
     <div className="space-y-5">

@@ -189,10 +189,18 @@ export function nodesEdgesToMermaid(
     '  classDef standard fill:#FFFFFF,color:#0F172A,stroke:#CBD5E1,stroke-width:1.5px;',
   ]
 
+  // A detail shared by several nodes (e.g. the same textbook section ref) is noise, not information.
+  const detailCounts = new Map<string, number>()
+  for (const n of nodes) {
+    const d = n.detail?.trim()
+    if (d) detailCounts.set(d, (detailCounts.get(d) || 0) + 1)
+  }
+
   activeNodes.forEach((n, idx) => {
     const safeId = sanitizeId(n.id, idx)
     idMap.set(n.id, safeId)
-    const fullText = n.detail ? `${n.label} — ${n.detail}` : n.label
+    const detail = n.detail?.trim()
+    const fullText = detail && (detailCounts.get(detail) || 0) < 2 ? `${n.label} — ${detail}` : n.label
     const cls = n.role === 'focal' ? 'focal' : n.role === 'outcome' ? 'outcome' : 'standard'
     lines.push(`  ${safeId}[${quoteMermaidLabel(fullText)}]:::${cls}`)
   })
