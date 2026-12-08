@@ -1457,6 +1457,17 @@ function PracticePaperPipelineStudio({
 }) {
   const [showKey, setShowKey] = useState(false)
 
+  // Nothing generated yet: no pipeline that claims "All 5 stages complete".
+  if (!data && !loading) return null
+
+  const sum = (xs: number[]) => xs.reduce((a, b) => a + (Number.isFinite(b) ? b : 0), 0)
+  // Marks shown must match what is actually on the paper, not a target the generator may have missed.
+  const paperMarks = sum(
+    (data?.sections || []).flatMap((sec: any) => (sec.questions || []).map((q: any) => Number(q.marks) || 0))
+  )
+  const blueprintRows: any[] = data?.stages?.patternBlueprint || []
+  const blueprintMarks = sum(blueprintRows.map((r) => Number(r.totalMarks) || 0))
+
   return (
     <div className="space-y-6">
       {/* 5-Stage Pipeline Progress Bar */}
@@ -1520,7 +1531,7 @@ function PracticePaperPipelineStudio({
               <DashCard size="md" className="overflow-x-auto lg:col-span-7">
                 <table className="w-full text-left text-xs">
                   <caption className="mb-2 text-left font-editorial text-lg text-ink-primary">
-                    Paper pattern blueprint ({data.totalMarks || 40} marks · {data.durationMinutes || 90} min)
+                    Paper pattern blueprint ({blueprintMarks || data.totalMarks || 40} marks · {data.durationMinutes || 90} min)
                   </caption>
                   <thead>
                     <tr className="border-b border-border-subtle text-ink-muted">
@@ -1531,7 +1542,7 @@ function PracticePaperPipelineStudio({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border-subtle/60">
-                    {(data.stages?.patternBlueprint || []).map((row: any, i: number) => (
+                    {blueprintRows.map((row: any, i: number) => (
                       <tr key={i}>
                         <td className="py-2 pr-3 font-medium text-ink-primary">{row.section}</td>
                         <td className="py-2 pr-3 text-ink-secondary">{row.itemType}</td>
@@ -1543,21 +1554,26 @@ function PracticePaperPipelineStudio({
                     ))}
                   </tbody>
                 </table>
+                {paperMarks > 0 && blueprintMarks > 0 && paperMarks !== blueprintMarks && (
+                  <p className="mt-3 text-xs text-ink-muted">
+                    This paper covers {paperMarks} of the {blueprintMarks} blueprint marks.
+                  </p>
+                )}
               </DashCard>
             </div>
 
-            {/* Stage 5: Full Printable Question Paper */}
-            <DashCard size="lg" className="space-y-6">
+            {/* Stage 5: Full Printable Question Paper (the only thing printed, see globals.css) */}
+            <DashCard size="lg" className="space-y-6" data-print-root="">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-4">
                 <div>
                   <h2 className="font-editorial text-2xl text-ink-primary">
                     {data.subject}: {data.chapterTitle} — Practice Paper
                   </h2>
                   <p className="text-sm text-ink-secondary tabular-nums">
-                    Maximum Marks: {data.totalMarks || 40} · Time Allowed: {data.durationMinutes || 90} Minutes
+                    Maximum Marks: {paperMarks || data.totalMarks || 40} · Time Allowed: {data.durationMinutes || 90} Minutes
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 print:hidden">
                   <button type="button" onClick={() => setShowKey((v) => !v)} className={btnGhost}>
                     <span>{showKey ? 'Hide marking key' : 'Show marking key'}</span>
                   </button>

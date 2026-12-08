@@ -620,3 +620,20 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 }
 html.high-contrast { --ink-muted: #3f4540; --ink-secondary: #1f2421; --border-subtle: #b9b5aa; }
 html.dyslexia-font body { letter-spacing: 0.04em; word-spacing: 0.12em; line-height: 1.7; }
+
+/* Printing a tool artifact (e.g. practice paper): print only the element marked data-print-root. */
+@media print {
+  body:has([data-print-root]) * {
+    visibility: hidden;
+  }
+  [data-print-root],
+  [data-print-root] * {
+    visibility: visible;
+  }
+  [data-print-root] {
+    position: absolute;
+    inset: 0 0 auto 0;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
