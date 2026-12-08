@@ -465,7 +465,7 @@ export function ToolWorkspaceClient({
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-lg text-primary">record_voice_over</span>
                 <span className="hidden sm:inline">Explain live</span>
-                <span className="text-xs text-ink-muted tabular-nums">{toolPricing.liveTokensPerMin} tok/min</span>
+                <span className="text-xs text-ink-muted tabular-nums">{toolPricing.liveTokensPerMin} token/min</span>
               </Link>
             )}
             <label htmlFor="tool-quick-switcher" className="sr-only">

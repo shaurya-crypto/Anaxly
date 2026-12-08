@@ -467,7 +467,7 @@ export function TokenStoreView({
               {
                 id: 'est-decks',
                 label: 'Flashcards / Revision decks',
-                rate: '1 tok each',
+                rate: '1 token each',
                 value: estDecks,
                 min: 0,
                 max: 30,
@@ -476,7 +476,7 @@ export function TokenStoreView({
               {
                 id: 'est-papers',
                 label: 'Chapter practice papers',
-                rate: '3 tok each',
+                rate: '3 tokens each',
                 value: estPapers,
                 min: 0,
                 max: 15,
@@ -485,7 +485,7 @@ export function TokenStoreView({
               {
                 id: 'est-mocks',
                 label: '3-hour full mock tests',
-                rate: '5 tok each',
+                rate: '5 tokens each',
                 value: estMocks,
                 min: 0,
                 max: 8,
@@ -494,7 +494,7 @@ export function TokenStoreView({
               {
                 id: 'est-live',
                 label: 'Live tool explanation minutes',
-                rate: '1 tok / min',
+                rate: '1 token / min',
                 value: estLiveMins,
                 min: 0,
                 max: 120,
@@ -534,7 +534,7 @@ export function TokenStoreView({
           <SectionHeader
             as="h3"
             title="Transparent token rates by tool level"
-            description="Every study tool is priced proportionally to the underlying Gemini model & pipeline cost."
+            description="What each tool costs to create, plus 1 token per minute when the AI tutor explains it live."
           />
 
           <div className="divide-y divide-border-subtle">
@@ -557,16 +557,18 @@ export function TokenStoreView({
                 >
                   <div className="min-w-0">
                     <p className="font-medium text-ink-primary">{tool.title}</p>
-                    <p className="text-xs text-ink-muted">{rate.tierLabel} · {rate.costReason}</p>
+                    <p className="text-xs text-ink-muted">{tool.metaLabel}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2 text-xs tabular-nums">
                     <span className="rounded-md border border-border-subtle bg-canvas px-2 py-1 font-semibold text-ink-primary">
                       {rate.slug === 'sketch-pad'
-                        ? '0 canvas · 1 scan'
+                        ? 'Free · scan 1 token'
+                        : rate.generateTokens === 0
+                        ? 'Free'
                         : `${rate.generateTokens} ${rate.generateTokens === 1 ? 'token' : 'tokens'}`}
                     </span>
                     <span className="rounded-md bg-canvas-soft px-2 py-1 text-ink-secondary">
-                      +{rate.liveTokensPerMin} tok/min live
+                      Live +{rate.liveTokensPerMin}/min
                     </span>
                   </div>
                 </div>

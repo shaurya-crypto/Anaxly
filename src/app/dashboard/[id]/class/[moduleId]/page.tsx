@@ -7546,7 +7546,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             className="hidden sm:inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium text-[#E8EAED] tabular-nums hover:bg-white/20"
             title="Live tool explanation metering (1 token/min)"
           >
-            <span>Tool · {LIVE_TOOL_EXPLANATION_TOKENS_PER_MIN} tok/min</span>
+            <span>Tool · {LIVE_TOOL_EXPLANATION_TOKENS_PER_MIN} token/min</span>
             {liveTokenBalance !== null && (
               <span className="text-[#9AA0A6]">· {liveTokenBalance} left</span>
             )}
