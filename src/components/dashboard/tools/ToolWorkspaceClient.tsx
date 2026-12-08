@@ -322,6 +322,21 @@ export function ToolWorkspaceClient({
     ]
   )
 
+  // Show a saved run and point the subject/chapter pickers at the chapter it was made for,
+  // so the controls never disagree with the content on screen.
+  const openSavedArtifact = useCallback(
+    (item: PersistedToolArtifact) => {
+      setData(item.payload)
+      setActiveArtifactId(item.id)
+      const ch = item.chapterTitle ? chapters.find((c) => c.title === item.chapterTitle) : null
+      if (ch) {
+        setSelectedSubject(ch.subject)
+        setSelectedChapterId(ch.id)
+      }
+    },
+    [chapters]
+  )
+
   // Hydrate persisted artifact if `generatedId` is in URL or latest saved run exists — never auto-spend tokens on mount
   const didInitRef = useRef(false)
   useEffect(() => {
@@ -331,20 +346,23 @@ export function ToolWorkspaceClient({
     if (generatedId) {
       const existing = getPersistedToolArtifact(userId, toolSlug, generatedId)
       if (existing) {
-        setData(existing.payload)
-        setActiveArtifactId(existing.id)
+        openSavedArtifact(existing)
         if (toolSlug === 'practice-paper') setPipelineStage(5)
         return
       }
     }
     if (toolSlug !== '3d-models' && toolSlug !== 'sketch-pad') {
       const existingList = listPersistedToolArtifacts(userId, toolSlug)
-      if (existingList.length > 0 && existingList[0]) {
-        setData(existingList[0].payload)
-        setActiveArtifactId(existingList[0].id)
+      // When opened for a specific chapter (e.g. from the schedule), only resume a run for that chapter.
+      const wanted = initialQuery.topic ? activeChapter?.title : null
+      const resume = wanted ? existingList.find((a) => a.chapterTitle === wanted) : existingList[0]
+      if (resume) {
+        openSavedArtifact(resume)
         if (toolSlug === 'practice-paper') setPipelineStage(5)
       }
     }
+    // Runs once on mount (guarded by didInitRef); chapter/query values are read at that moment.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [generatedId, userId, toolSlug, refreshSavedList])
 
   const buildLiveTutorHref = useCallback(
@@ -597,23 +615,26 @@ export function ToolWorkspaceClient({
               )}
             </div>
 
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => void generateContent({ forceNew: true })}
-              className={btnPrimary}
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-lg">
-                {loading ? 'progress_activity' : 'refresh'}
-              </span>
-              <span>
-                {loading
-                  ? 'Generating…'
-                  : toolPricing.generateTokens > 0
-                  ? `Generate · ${toolPricing.generateTokens} ${toolPricing.generateTokens === 1 ? 'token' : 'tokens'}`
-                  : 'Generate for chapter'}
-              </span>
-            </button>
+            {/* Before the first run the start card owns the Generate action; this one makes a new run. */}
+            {(data || loading) && (
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => void generateContent({ forceNew: true })}
+                className={btnPrimary}
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">
+                  {loading ? 'progress_activity' : 'refresh'}
+                </span>
+                <span>
+                  {loading
+                    ? 'Generating…'
+                    : toolPricing.generateTokens > 0
+                    ? `New · ${toolPricing.generateTokens} ${toolPricing.generateTokens === 1 ? 'token' : 'tokens'}`
+                    : 'New for chapter'}
+                </span>
+              </button>
+            )}
           </DashCard>
         )}
 
@@ -628,8 +649,7 @@ export function ToolWorkspaceClient({
                   key={item.id}
                   type="button"
                   onClick={() => {
-                    setData(item.payload)
-                    setActiveArtifactId(item.id)
+                    openSavedArtifact(item)
                     if (typeof window !== 'undefined' && window.location.pathname.includes('/dashboard/')) {
                       window.history.replaceState(
                         null,
@@ -2538,9 +2558,10 @@ function LastMinuteRevisionStudio({
         </Link>
       </DashCard>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left: 60-Second Core Summary */}
-        <DashCard size="md" className="space-y-4 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        {/* Left: 60-Second Core Summary + board traps */}
+        <div className="space-y-6 lg:col-span-7">
+        <DashCard size="md" className="space-y-4">
           <SectionHeader
             as="h3"
             title="60-second chapter core"
@@ -2558,8 +2579,18 @@ function LastMinuteRevisionStudio({
           </ul>
         </DashCard>
 
-        {/* Right: Must-Know Formulas & Board Traps */}
-        <div className="space-y-6 lg:col-span-5">
+          <DashCard size="md" className="space-y-3">
+            <h3 className="font-editorial text-xl text-ink-primary">Board exam pitfalls to avoid</h3>
+            <ul className="list-disc space-y-2 pl-5 text-xs leading-relaxed text-ink-secondary">
+              {(data.commonTraps || []).map((trap: string, i: number) => (
+                <li key={i}>{trap}</li>
+              ))}
+            </ul>
+          </DashCard>
+        </div>
+
+        {/* Right: Must-Know Formulas */}
+        <div className="space-y-6 lg:col-span-5 lg:sticky lg:top-24">
           <DashCard size="md" className="space-y-3">
             <h3 className="font-editorial text-xl text-ink-primary">Formulas &amp; theorems</h3>
             <div className="space-y-2.5">
@@ -2572,14 +2603,6 @@ function LastMinuteRevisionStudio({
             </div>
           </DashCard>
 
-          <DashCard size="md" className="space-y-3">
-            <h3 className="font-editorial text-xl text-ink-primary">Board exam pitfalls to avoid</h3>
-            <ul className="list-disc space-y-2 pl-5 text-xs leading-relaxed text-ink-secondary">
-              {(data.commonTraps || []).map((trap: string, i: number) => (
-                <li key={i}>{trap}</li>
-              ))}
-            </ul>
-          </DashCard>
         </div>
       </div>
 
@@ -2589,25 +2612,67 @@ function LastMinuteRevisionStudio({
           {data.fromYourNotes && (
             <DashCard size="md" className="space-y-2">
               <h3 className="font-editorial text-lg text-ink-primary">From your chalkboard notes</h3>
-              <pre className="max-h-56 overflow-y-auto whitespace-pre-wrap rounded-xl bg-[#0E2016] p-4 font-mono text-xs leading-relaxed text-[#D8EADB]">
-                {data.fromYourNotes}
-              </pre>
+              <div className="max-h-72 overflow-y-auto rounded-xl border border-border-subtle bg-canvas p-4">
+                <NotesPreview text={data.fromYourNotes} />
+              </div>
             </DashCard>
           )}
           {Array.isArray(data.textbookReferences) && data.textbookReferences.length > 0 && (
             <DashCard size="md" className="space-y-2">
               <h3 className="font-editorial text-lg text-ink-primary">Matched NCERT book sections</h3>
               <ul className="space-y-2 text-xs text-ink-secondary">
-                {data.textbookReferences.map((ref: string, idx: number) => (
-                  <li key={idx} className="rounded-lg border border-border-subtle bg-canvas p-2.5">
-                    {ref}
-                  </li>
-                ))}
+                {data.textbookReferences.map((ref: string, idx: number) => {
+                  const m = /^(.*?)\s*\(p\.\s*(\d+)\)/.exec(ref)
+                  return (
+                    <li key={idx} className="flex items-center justify-between gap-3 rounded-lg border border-border-subtle bg-canvas px-3 py-2.5">
+                      <span className="text-sm text-ink-primary">{m ? m[1] : ref}</span>
+                      {m && <span className="shrink-0 rounded bg-canvas-soft px-1.5 py-0.5 tabular-nums text-ink-muted">p. {m[2]}</span>}
+                    </li>
+                  )
+                })}
               </ul>
             </DashCard>
           )}
         </div>
       )}
+    </div>
+  )
+}
+
+/** Renders saved chalkboard notes (light markdown) as readable text: no raw #, ** or - markers. */
+function NotesPreview({ text }: { text: string }) {
+  const inline = (line: string) =>
+    line.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+      part.startsWith('**') && part.endsWith('**') ? (
+        <strong key={i} className="font-semibold text-ink-primary">{part.slice(2, -2)}</strong>
+      ) : (
+        <React.Fragment key={i}>{part.replace(/\*\*/g, '')}</React.Fragment>
+      )
+    )
+  return (
+    <div className="space-y-1.5 text-sm leading-relaxed text-ink-secondary">
+      {text.split(/\r?\n/).map((raw, i) => {
+        const line = raw.trim()
+        if (!line) return null
+        const h = /^(#{1,6})\s+(.*)$/.exec(line)
+        if (h) {
+          return (
+            <p key={i} className={`${h[1].length === 1 ? 'text-base' : 'pt-2 text-sm'} font-semibold text-ink-primary`}>
+              {inline(h[2])}
+            </p>
+          )
+        }
+        const b = /^[-*•]\s+(.*)$/.exec(line)
+        if (b) {
+          return (
+            <p key={i} className="flex gap-2 pl-1">
+              <span aria-hidden="true" className="text-ink-muted">•</span>
+              <span>{inline(b[1])}</span>
+            </p>
+          )
+        }
+        return <p key={i}>{inline(line)}</p>
+      })}
     </div>
   )
 }
