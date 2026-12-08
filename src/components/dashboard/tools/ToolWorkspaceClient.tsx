@@ -1897,12 +1897,23 @@ function FlashcardsDeckStudio({
   const current = cards[index]
   if (!current) return null
 
-  const masteredCount = Object.values(ratings).filter((r) => r === 'good' || r === 'easy').length
+  const ratingValues = Object.values(ratings)
+  const knownCount = ratingValues.filter((r) => r === 'good' || r === 'easy').length
+  const reviewIdx = cards.map((_, i) => i).filter((i) => ratings[i] === 'again')
+  const deckDone = ratingValues.length >= cards.length
 
   const rateAndAdvance = (rating: 'again' | 'good' | 'easy') => {
-    setRatings((prev) => ({ ...prev, [index]: rating }))
+    const nextRatings = { ...ratings, [index]: rating }
+    setRatings(nextRatings)
     setFlipped(false)
-    setIndex((i) => (i + 1) % cards.length)
+    // Move to the next card that has not been rated yet; stay put once the deck is done.
+    for (let step = 1; step <= cards.length; step++) {
+      const i = (index + step) % cards.length
+      if (!nextRatings[i]) {
+        setIndex(i)
+        return
+      }
+    }
   }
 
   return (
@@ -1911,10 +1922,51 @@ function FlashcardsDeckStudio({
         <span className="font-medium tabular-nums">
           Card {index + 1} of {cards.length}
         </span>
-        <span className="tabular-nums text-accent-sage font-medium">
-          Mastered: {masteredCount} / {cards.length}
+        <span className="font-medium tabular-nums text-accent-sage">
+          Known {knownCount} / {cards.length}
+          {reviewIdx.length > 0 && <span className="text-ink-secondary"> · {reviewIdx.length} to review</span>}
         </span>
       </div>
+
+      {deckDone && (
+        <DashCard tone="soft" size="sm" role="status" className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-ink-primary">
+            <span className="font-semibold">Deck done.</span> You knew {knownCount} of {cards.length}
+            {reviewIdx.length > 0 ? `; ${reviewIdx.length} need another look.` : '. Great recall!'}
+          </p>
+          <div className="flex gap-2">
+            {reviewIdx.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  // Clear only the missed cards and jump to the first one.
+                  setRatings((prev) => {
+                    const next = { ...prev }
+                    for (const i of reviewIdx) delete next[i]
+                    return next
+                  })
+                  setFlipped(false)
+                  setIndex(reviewIdx[0])
+                }}
+                className={btnPrimary}
+              >
+                Review missed cards
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setRatings({})
+                setFlipped(false)
+                setIndex(0)
+              }}
+              className={btnGhost}
+            >
+              Restart deck
+            </button>
+          </div>
+        </DashCard>
+      )}
 
       {/* Interactive 3D Flip Card */}
       <div style={{ perspective: 1200 }}>
@@ -2011,7 +2063,7 @@ function FlashcardsDeckStudio({
             onClick={() => rateAndAdvance('easy')}
             className="cursor-pointer rounded-lg bg-accent-sage px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
           >
-            Mastered
+            Easy
           </button>
         </div>
       </div>

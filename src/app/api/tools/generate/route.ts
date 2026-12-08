@@ -75,7 +75,7 @@ function buildFallbackPayload(
     const defCards =
       ccDoc?.modules?.flatMap((m) =>
         (m.textbook_definitions || []).map((d) => ({
-          front: `Define / State: ${d.concept} (${m.title})`,
+          front: `Define / State: ${d.concept}`,
           back: `${d.definition}${d.si_units ? ` (Units: ${d.si_units})` : ''}`,
           tag: m.title || 'Core Concept',
         }))
@@ -547,6 +547,11 @@ export async function POST(req: Request) {
       studentNotes,
       ragExcerpts
     )
+
+    // The built-in deck must honour the deck size the student picked, like the AI deck does.
+    if (tool === 'flashcards' && Array.isArray((fallback as any)?.cards)) {
+      ;(fallback as any).cards = (fallback as any).cards.slice(0, cardCount)
+    }
 
     const apiKey = process.env.GEMINI_API_KEY
     if (!apiKey) {
