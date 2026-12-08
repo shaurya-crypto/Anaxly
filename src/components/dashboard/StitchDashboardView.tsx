@@ -561,7 +561,7 @@ export function StitchDashboardView({
           targetElementId: 'browse-curriculums-btn',
           expression: 'curious-left',
           animation: 'listening',
-          message: `Welcome, ${studentName}! Choose a chapter from your class syllabus to start learning.`,
+          message: `Welcome, ${studentName}! Tap here to start or resume your class with your AI tutor.`,
         })
       }
     }, 1000)

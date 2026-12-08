@@ -265,6 +265,18 @@ export function ScheduleView({
   const isDayCompletelyDone = dayTasks.length > 0 && dayDoneCount === dayTasks.length
 
   const hasCrashCourseAccess = Boolean(entitlement?.hasCrashCourse)
+  // Crash course items on a day that has not unlocked yet cannot be ticked off: the class
+  // has not happened. Same rule the "Start class" button uses.
+  const selectedDayLocked =
+    Boolean(selectedCrashDay) &&
+    !evaluateCrashDayUnlock({
+      dayNumber: selectedCrashDay?.dayNumber ?? 1,
+      date: selected,
+      hasCrashCourse: hasCrashCourseAccess,
+      purchasedClassLevel: entitlement?.lockedClassLevel,
+      targetClassLevel: classLevel,
+      todayIso: today,
+    }).unlocked
 
   return (
     <div className="space-y-8">
@@ -648,7 +660,7 @@ export function ScheduleView({
                   Coming soon
                 </span>
               </button>
-              {dayTasks.length > 0 && (
+              {dayTasks.length > 0 && !selectedDayLocked && (
                 <button
                   type="button"
                   onClick={() => setAllDayDone(selected, !isDayCompletelyDone)}
@@ -745,9 +757,10 @@ export function ScheduleView({
                                 <button
                                   type="button"
                                   onClick={() => toggleDone(t.id)}
+                                  disabled={selectedDayLocked}
                                   aria-pressed={t.done}
                                   aria-label={t.done ? `Mark "${t.title}" incomplete` : `Mark "${t.title}" done`}
-                                  className={`mt-0.5 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                                  className={`mt-0.5 flex h-6 w-6 shrink-0 cursor-pointer items-center disabled:cursor-not-allowed disabled:opacity-40 justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
                                     t.done
                                       ? 'border-accent-sage bg-accent-sage text-white'
                                       : 'border-border-strong bg-surface hover:border-accent-sage'
@@ -845,9 +858,10 @@ export function ScheduleView({
                                 <button
                                   type="button"
                                   onClick={() => toggleDone(t.id)}
+                                  disabled={selectedDayLocked}
                                   aria-pressed={t.done}
                                   aria-label={t.done ? `Mark "${t.title}" incomplete` : `Mark "${t.title}" done`}
-                                  className={`mt-0.5 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                                  className={`mt-0.5 flex h-6 w-6 shrink-0 cursor-pointer items-center disabled:cursor-not-allowed disabled:opacity-40 justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
                                     t.done
                                       ? 'border-accent-sage bg-accent-sage text-white'
                                       : 'border-border-strong bg-surface hover:border-accent-sage'
@@ -923,7 +937,7 @@ export function ScheduleView({
                               onClick={() => toggleDone(t.id)}
                               aria-pressed={t.done}
                               aria-label={t.done ? `Mark "${t.title}" incomplete` : `Mark "${t.title}" done`}
-                              className={`mt-0.5 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors ${
+                              className={`mt-0.5 flex h-6 w-6 shrink-0 cursor-pointer items-center disabled:cursor-not-allowed disabled:opacity-40 justify-center rounded-md border transition-colors ${
                                 t.done ? 'border-accent-sage bg-accent-sage text-white' : 'border-border-strong bg-surface hover:border-accent-sage'
                               }`}
                             >
