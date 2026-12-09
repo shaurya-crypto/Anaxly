@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { findCitedFigures } from '@/lib/textbookFigures'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { motion, useReducedMotion } from 'motion/react'
@@ -133,6 +134,30 @@ function buildCrashCourseChapterCatalog(
     }
   }
   return list
+}
+
+/** Class + subject of the open tool, so question views can show the textbook figures they cite. */
+const FigureScopeContext = createContext<{ classLevel?: string | null; subject?: string | null }>({})
+
+/** Authentic textbook figure(s) for a question that cites one ("In Fig. 6.3 …"); renders nothing otherwise. */
+function QuestionFigures({ text, subject }: { text?: string | null; subject?: string | null }) {
+  const scope = useContext(FigureScopeContext)
+  const figures = useMemo(
+    () => findCitedFigures(text, scope.classLevel, subject === undefined ? scope.subject : subject),
+    [text, scope.classLevel, scope.subject, subject]
+  )
+  if (figures.length === 0) return null
+  return (
+    <div className="mt-3 flex flex-wrap gap-3">
+      {figures.map((fig) => (
+        <figure key={fig.src} className="max-w-sm rounded-lg border border-border-subtle bg-white p-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={fig.src} alt={fig.caption || fig.id} loading="lazy" className="max-h-64 w-full object-contain" />
+          <figcaption className="mt-1 text-xs text-ink-secondary">{fig.id} · from your textbook</figcaption>
+        </figure>
+      ))}
+    </div>
+  )
 }
 
 export function ToolWorkspaceClient({
@@ -437,6 +462,7 @@ export function ToolWorkspaceClient({
   )
 
   return (
+    <FigureScopeContext.Provider value={{ classLevel: classLevel || 'Class 9', subject: selectedSubject }}>
     <div className="min-h-screen bg-canvas botanical-pattern text-ink-primary">
       {/* Top Tool Bar */}
       <header className="sticky top-0 z-30 border-b border-border-subtle bg-canvas/92 backdrop-blur-md">
@@ -898,6 +924,7 @@ export function ToolWorkspaceClient({
         )}
       </main>
     </div>
+    </FigureScopeContext.Provider>
   )
 }
 
@@ -1094,6 +1121,7 @@ function MockTestArena({
                         {q.marks} {q.marks === 1 ? 'mark' : 'marks'}
                       </span>
                     </div>
+                    <QuestionFigures text={q.question} subject={q.subject || sec.subject || null} />
 
                     {q.kind === 'mcq' && Array.isArray(q.options) ? (
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -1368,6 +1396,7 @@ function QuestionGeneratorStudio({
             <p className="text-base font-semibold leading-relaxed text-ink-primary">
               Q{idx + 1}. {q.question}
             </p>
+            <QuestionFigures text={q.question} />
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-3">
               <button
@@ -2206,6 +2235,7 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
         </div>
 
         <p className="font-editorial text-2xl leading-snug text-ink-primary">{current.question}</p>
+        <QuestionFigures text={current.question} />
 
         {!revealed ? (
           <button type="button" onClick={() => setRevealed(true)} className={btnPrimary}>
