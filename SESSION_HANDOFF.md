@@ -1,6 +1,6 @@
 # Session Handoff — Frontend improvements on `release/final-v1`
 
-_Last updated: 2026-12-08_
+_Last updated: 2026-12-09_
 
 ## Where things stand
 
@@ -13,7 +13,7 @@ _Last updated: 2026-12-08_
 
 `.env.local` has **no `GEMINI_API_KEY`**. Without it `/api/tools/generate` returns the built-in sample (`source: crash-course-local`) and charges no tokens. Every tool was reviewed on sample content only. Add the key and restart to review real AI output.
 
-## What this branch changed (13 commits)
+## What this branch changed (17 commits)
 
 | Area | Change |
 |---|---|
@@ -33,12 +33,19 @@ _Last updated: 2026-12-08_
 | Mascot | Welcome copy no longer points at "Coming soon" syllabus |
 | Tests | Restored `src/tests/*Verification.ts` (deleted by release); stale exact-string asserts changed to rule-level regexes; `npm run test:classroom` |
 
+## Done on 2026-12-09
+
+- **Billing hole closed** (`0fae7c3`): `/api/tools/generate` trusted a client `requestId`, so resending one hit the "already processed" path and returned a fresh generation for 0 tokens. It is now server-minted. `/api/tools/sketch-analyze` keys on a hash of the image. Both routes return 402/503 with no content if the charge fails.
+- **Textbook figures on questions** (`f47fbc0`): `src/lib/textbookFigureIndex.json` + `findCitedFigures()`. Questions citing "Fig. N.M" in the mock test, question generator and quick practice show the book figure. Coverage: Class 9 Science ch2–13, Class 9 Maths ch3,5,6,8,9,10,12,13,14, Class 10 Maths ch6,8,9,10,11,12,14. No Class 10 Science or Class 11/12 figures extracted yet. To add more, put `public/extracted_diagrams/<folder>/manifest.json` there and rebuild the index (same naming: `math10_chN`, …; a new naming scheme is needed for Class 10 Science).
+- **Distance formula** (`6a7a8c6`): Class 9 Maths Ch 1 now starts from the full √ formula (#23).
+- **Naming** (`78fe442`): the UI shows "Mathematics" everywhere; catalog keys stay `Maths`.
+- **Reviewed, OK**: `middleware.ts` change only skips `.glb/.bin/.mjs` static files. The token-wallet migration uses `security definer`, `search_path=''` and service-role-only grants, plus an advisory lock per email.
+
 ## Open items / next steps
 
 1. **Add `GEMINI_API_KEY` locally** and re-review each tool's real output (mock test 80-mark structure, flashcards, question sets).
-2. **Textbook figures for questions** (AGENTS.md #12): questions citing "Fig. 1.3" show no figure. `public/extracted_diagrams/` folder names (`ch10`, `math9_ch10`, …) don't encode class/subject reliably — needs a chapter→figure index before binding.
-3. **Content invariant #23:** crash-course content (Class 9 Maths Ch 1 revision sample) uses the |x₂ − x₁| distance shortcut. Fix in `public/crash_course/...` JSON.
-4. **Naming:** "Maths" vs "Mathematics" mixed in saved-run titles and subjects.
-5. **Product call:** three disabled "Coming soon" buttons on the Schedule toolbar (Exam dates, Add task, Timetable maker).
-6. **Not yet checked:** classroom page on mobile widths and during a live session (TalkingHead avatar is already lazy-loaded via dynamic `import()`).
-7. **Review before deploy:** `supabase/migrations/20261205120000_dashboard_token_wallet.sql` (588 lines) and the `middleware.ts` change that came with "remove bypasses" in the release commit.
+2. **Figures still missing** for Class 10 Science and Classes 11–12 (need extraction from the PDFs).
+3. **Wallet edge cases (minor)**: `spend_user_tokens` matches `idempotency_key like key || ':%'`, so `_` in a key acts as a wildcard (only within one user's keys). The lock is per email, so two emails sharing one `user_id` could race. `/api/tokens/consume` takes `sessionRunId` from the client, so resending the same minute isn't charged twice (fine) but a client could under-report minutes.
+4. **Product call:** three disabled "Coming soon" buttons on the Schedule toolbar (Exam dates, Add task, Timetable maker).
+5. **Not yet checked:** classroom page on mobile widths and during a live session (TalkingHead avatar is already lazy-loaded via dynamic `import()`).
+6. **Before deploy:** confirm the token-wallet migration is applied on the production Supabase project.
