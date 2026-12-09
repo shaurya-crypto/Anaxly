@@ -441,10 +441,9 @@ export async function POST(req: Request) {
     }
 
     const tokenCost = getToolGenerationCost(tool)
-    const requestId =
-      typeof body.requestId === 'string' && body.requestId.trim()
-        ? body.requestId.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64)
-        : crypto.randomUUID()
+    // Always minted server-side: a client-chosen id could be replayed to hit the
+    // "already processed" path and receive a fresh generation without being charged.
+    const requestId = crypto.randomUUID()
 
     let currentTokenBalance: number | undefined
     if (user && tokenCost > 0) {
@@ -850,6 +849,19 @@ Include 6 MCQs (including 1 Assertion-Reason) in Section A, 3 questions in Secti
         })
         currentTokenBalance = charge.balance
         charged = charge.charged
+        if (!charge.ok) {
+          return NextResponse.json(
+            {
+              success: false,
+              error: charge.insufficient ? 'Not enough tokens for this tool.' : 'Could not charge tokens. Please try again.',
+              insufficientTokens: Boolean(charge.insufficient),
+              code: charge.insufficient ? 'INSUFFICIENT_TOKENS' : 'TOKEN_CHARGE_FAILED',
+              requiredTokens: tokenCost,
+              tokenBalance: charge.balance,
+            },
+            { status: charge.insufficient ? 402 : 503 }
+          )
+        }
       }
 
       return NextResponse.json({

@@ -1,3 +1,4 @@
+import { createHash } from 'crypto'
 import { NextResponse } from 'next/server'
 import { GoogleGenAI } from '@google/genai'
 import { createClient } from '@/utils/supabase/server'
@@ -139,7 +140,8 @@ Return ONLY valid JSON:
     const charge = await chargeUserTokens({
       user,
       amount: visionCost,
-      idempotencyKey: `sketch_vision:${user.id}:${artifactId}:${strokeCount}`,
+      // Keyed on the image itself: same sketch re-analysed is free, any change is charged.
+      idempotencyKey: `sketch_vision:${user.id}:${artifactId}:${strokeCount}:${createHash('sha256').update(imageDataUrl || problemText).digest('hex').slice(0, 32)}`,
       metadata: {
         reason: 'sketch_vision',
         toolSlug: 'sketch-pad',
@@ -147,6 +149,18 @@ Return ONLY valid JSON:
         strokeCount,
       },
     })
+
+    if (!charge.ok) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: charge.insufficient ? 'Not enough tokens to analyse this sketch.' : 'Could not charge tokens. Please try again.',
+          insufficientTokens: Boolean(charge.insufficient),
+          tokenBalance: charge.balance,
+        },
+        { status: charge.insufficient ? 402 : 503 }
+      )
+    }
 
     return NextResponse.json({
       ok: true,
