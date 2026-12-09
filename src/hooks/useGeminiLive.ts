@@ -42,6 +42,7 @@ export function useGeminiLive() {
     consumed: boolean;
   } | null>(null);
   const isManualEndRef = useRef<boolean>(false);
+  const sessionGenerationRef = useRef<number>(0);
   const endCallRef = useRef<() => void>(() => {});
   const transparentReconnectAttemptsRef = useRef<number>(0);
   const transparentReconnectTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -68,6 +69,7 @@ export function useGeminiLive() {
       struggleCount?: number;
     }) => Promise<any>;
     onUserTranscript?: (text: string) => void;
+    initialImage?: { base64Data: string; mimeType: string; caption?: string } | null;
   } | null>(null);
 
   useEffect(() => {
@@ -165,7 +167,14 @@ export function useGeminiLive() {
     ) {
       return cached.config;
     }
-    const res = await fetch("/api/session");
+    const routeModuleId =
+      typeof window !== "undefined"
+        ? window.location.pathname.match(/\/class\/([^/?#]+)/)?.[1] || ""
+        : "";
+    const sessionUrl = routeModuleId
+      ? `/api/session?moduleId=${encodeURIComponent(routeModuleId)}`
+      : "/api/session";
+    const res = await fetch(sessionUrl);
     if (!res.ok) {
       const errJson = await res.json().catch(() => ({}));
       throw new Error(errJson.error || "Failed to initialize live session configuration");
@@ -184,14 +193,28 @@ export function useGeminiLive() {
     async (
       config: any,
       opts: NonNullable<typeof activeSessionOptionsRef.current>,
-      isResuming: boolean
+      isResuming: boolean,
+      generation?: number
     ) => {
+      const targetGeneration = generation ?? sessionGenerationRef.current;
+      if (isManualEndRef.current || targetGeneration !== sessionGenerationRef.current) {
+        return;
+      }
+
+      if (geminiClientRef.current) {
+        try {
+          sessionController.current.terminateSession();
+          geminiClientRef.current.disconnect({ preserveResumption: isResuming });
+        } catch {}
+        geminiClientRef.current = null;
+      }
+
       if (config.studentProfile) {
         setStudentProfile(config.studentProfile);
       }
 
-      const activeVoice = (lockedVoiceRef.current ||
-        opts.voiceOverride ||
+      const activeVoice = (opts.voiceOverride ||
+        lockedVoiceRef.current ||
         selectedVoice ||
         config.voiceName ||
         "Charon") as GeminiVoice;
@@ -237,7 +260,7 @@ export function useGeminiLive() {
             }
             // Clear reconnecting lock before connect so onError/onClose from this attempt can schedule the next retry instead of deadlocking
             isTransparentReconnectingRef.current = false;
-            await connectClientInstance(freshConfig, savedOpts, true);
+            await connectClientInstance(freshConfig, savedOpts, true, targetGeneration);
           } catch (reconnErr) {
             console.warn("[useGeminiLive] Transparent reconnect attempt failed:", reconnErr);
             isTransparentReconnectingRef.current = false;
@@ -259,6 +282,10 @@ export function useGeminiLive() {
         config.token || config.apiKey,
         {
           onSetupComplete: () => {
+            if (targetGeneration !== sessionGenerationRef.current || geminiClientRef.current !== client) {
+              try { client.disconnect(); } catch {}
+              return;
+            }
             isTransparentReconnectingRef.current = false;
             transparentReconnectAttemptsRef.current = 0;
             setConnectionState("CONNECTED");
@@ -293,6 +320,7 @@ export function useGeminiLive() {
             triggerTransparentReconnect("goAway");
           },
           onAudioData: (pcm16, sampleRate) => {
+            if (targetGeneration !== sessionGenerationRef.current || geminiClientRef.current !== client) return;
             if (audioPlayerRef.current) {
               audioPlayerRef.current.playChunk(pcm16, sampleRate);
             }
@@ -358,6 +386,7 @@ export function useGeminiLive() {
             return { result: "skipped", reason: "no_think_handler" };
           },
           onError: (err) => {
+            if (targetGeneration !== sessionGenerationRef.current || geminiClientRef.current !== client) return;
             console.error("[useGeminiLive] Connection error:", err);
             if (!isManualEndRef.current && transparentReconnectAttemptsRef.current < 3 && audioStreamerRef.current) {
               triggerTransparentReconnect("error");
@@ -368,6 +397,7 @@ export function useGeminiLive() {
             endCallRef.current();
           },
           onClose: (event) => {
+            if (targetGeneration !== sessionGenerationRef.current || geminiClientRef.current !== client) return;
             console.log("[useGeminiLive] onClose callback triggered, event:", event);
             if (!isManualEndRef.current && audioStreamerRef.current && transparentReconnectAttemptsRef.current < 3) {
               triggerTransparentReconnect(`close_${event?.code || "unknown"}`);
@@ -389,14 +419,22 @@ export function useGeminiLive() {
           languageCode: opts.languageOptions?.languageCode || config.languageCode || "en-IN",
           thinkingLevel: config.thinkingLevel,
           resumptionHandle: resumptionHandleRef.current,
+          initialImage: isResuming ? null : opts.initialImage ?? null,
         }
       );
 
+      const isStaleGeneration = () => targetGeneration !== sessionGenerationRef.current || geminiClientRef.current !== client;
+      if (targetGeneration !== sessionGenerationRef.current) {
+        return;
+      }
       geminiClientRef.current = client;
       client.setStudentMicMuted(isMutedRef.current);
       client.setRecentTranscriptHistory(transcriptsRef.current.slice(-6));
       sessionController.current.initSession(client);
       await client.connect(isResuming ? undefined : opts.kickoffPrompt);
+      if (isStaleGeneration()) {
+        try { client.disconnect(); } catch {}
+      }
     },
     [addTranscript, fetchSessionConfig, selectedVoice]
   );
@@ -423,8 +461,26 @@ export function useGeminiLive() {
       studentMessage: string;
       struggleCount?: number;
     }) => Promise<any>,
-    onUserTranscript?: (text: string) => void
+    onUserTranscript?: (text: string) => void,
+    initialImage?: { base64Data: string; mimeType: string; caption?: string } | null
   ) => {
+    const generation = ++sessionGenerationRef.current;
+    // Close any prior WebSocket / audio stream synchronously so two live sessions can NEVER overlap
+    if (transparentReconnectTimerRef.current) {
+      clearTimeout(transparentReconnectTimerRef.current);
+      transparentReconnectTimerRef.current = null;
+    }
+    if (geminiClientRef.current) {
+      try {
+        sessionController.current.terminateSession();
+        geminiClientRef.current.disconnect({ preserveResumption: true });
+      } catch {}
+      geminiClientRef.current = null;
+    }
+    if (audioPlayerRef.current) {
+      audioPlayerRef.current.stopAndClear();
+    }
+
     setErrorMessage(null);
     setConnectionState("CONNECTING");
     isManualEndRef.current = false;
@@ -445,12 +501,16 @@ export function useGeminiLive() {
       onHighlightText,
       onPlanTeachingMove,
       onUserTranscript,
+      initialImage: initialImage ?? null,
     };
     activeSessionOptionsRef.current = opts;
 
     try {
       // 1. Fetch live session config from backend
       const config = await fetchSessionConfig(true);
+      if (generation !== sessionGenerationRef.current || isManualEndRef.current) {
+        return;
+      }
 
       // 2. Initialize AudioPlayer with Web Audio API (reuse if already alive)
       let player = audioPlayerRef.current;
@@ -510,11 +570,18 @@ export function useGeminiLive() {
             // Server VAD continuously monitors incoming audio stream and detects turn completion.
           }
         );
-        await streamer.start(audioCtx);
-        audioStreamerRef.current = streamer;
+      await streamer.start(audioCtx);
+      if (generation !== sessionGenerationRef.current || isManualEndRef.current) {
+        try { streamer.stop(); } catch {}
+        return;
+      }
+      audioStreamerRef.current = streamer;
       }
 
-      await connectClientInstance(config, opts, false);
+      await connectClientInstance(config, opts, false, generation);
+      if (generation !== sessionGenerationRef.current || isManualEndRef.current) {
+        return;
+      }
 
       // 5. Start Volume Visualizer loop
       startVolumeLoop();
@@ -548,6 +615,7 @@ export function useGeminiLive() {
 
   // End Live Call
   const endCall = useCallback(() => {
+    sessionGenerationRef.current += 1;
     isManualEndRef.current = true;
     isTransparentReconnectingRef.current = false;
     transparentReconnectAttemptsRef.current = 0;
@@ -556,6 +624,7 @@ export function useGeminiLive() {
       transparentReconnectTimerRef.current = null;
     }
     resumptionHandleRef.current = null;
+    lockedVoiceRef.current = null;
     tokenCacheRef.current = null;
     activeSessionOptionsRef.current = null;
 

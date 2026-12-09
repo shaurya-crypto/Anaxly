@@ -1306,7 +1306,7 @@ export function buildGraphPayloadFromMafsConfig(
       ? [Number(cfg.range[0]), Number(cfg.range[1])]
       : undefined
 
-  const segments: GraphSegmentItem[] = Array.isArray(cfg.lines)
+  const rawSegments: GraphSegmentItem[] = Array.isArray(cfg.lines)
     ? cfg.lines
         .filter((l: any) => l && l.x1 !== undefined && l.y1 !== undefined && l.x2 !== undefined && l.y2 !== undefined)
         .map((l: any) => ({
@@ -1318,7 +1318,51 @@ export function buildGraphPayloadFromMafsConfig(
         }))
     : Array.isArray(cfg.segments)
     ? cfg.segments
+        .map((s: any) => {
+          const st = Array.isArray(s?.start) ? s.start : Array.isArray(s?.from) ? s.from : null
+          const en = Array.isArray(s?.end) ? s.end : Array.isArray(s?.to) ? s.to : null
+          if (!st || !en || st.length < 2 || en.length < 2) return null
+          return {
+            start: [Number(st[0]), Number(st[1])] as [number, number],
+            end: [Number(en[0]), Number(en[1])] as [number, number],
+            label: typeof s.label === 'string' ? s.label : undefined,
+            color: typeof s.color === 'string' ? s.color : undefined,
+            dashed: Boolean(s.dashed),
+          }
+        })
+        .filter((x: GraphSegmentItem | null): x is GraphSegmentItem => x !== null)
     : []
+
+  const normalizedVectors: GraphVectorItem[] | undefined = Array.isArray(cfg.vectors)
+    ? cfg.vectors
+        .map((v: any) => {
+          const tail = Array.isArray(v?.tail) ? v.tail : Array.isArray(v?.from) ? v.from : [0, 0]
+          const tip = Array.isArray(v?.tip) ? v.tip : Array.isArray(v?.to) ? v.to : null
+          if (!tip || tip.length < 2) return null
+          return {
+            tail: [Number(tail[0]), Number(tail[1])] as [number, number],
+            tip: [Number(tip[0]), Number(tip[1])] as [number, number],
+            label: typeof v.label === 'string' ? v.label : undefined,
+            color: typeof v.color === 'string' ? v.color : undefined,
+            weight: typeof v.weight === 'number' ? v.weight : undefined,
+          }
+        })
+        .filter((x: GraphVectorItem | null): x is GraphVectorItem => x !== null)
+    : undefined
+
+  const normalizedBars: GraphBarItem[] | undefined = Array.isArray(cfg.bars)
+    ? cfg.bars
+        .map((b: any, idx: number) => {
+          const h = typeof b?.height === 'number' ? b.height : typeof b?.value === 'number' ? b.value : null
+          if (h === null || !Number.isFinite(h)) return null
+          return {
+            ...b,
+            x: typeof b?.x === 'number' ? b.x : idx + 1,
+            height: h,
+          }
+        })
+        .filter((x: GraphBarItem | null): x is GraphBarItem => x !== null)
+    : undefined
 
   const formulas: GraphFormulaItem[] = Array.isArray(cfg.curves)
     ? cfg.curves
@@ -1339,12 +1383,12 @@ export function buildGraphPayloadFromMafsConfig(
   const payload: GraphPayload = {
     ...(typeof cfg.formula === 'string' ? { formula: cfg.formula } : {}),
     ...(formulas.length > 0 ? { formulas } : {}),
-    ...(segments.length > 0 ? { segments } : {}),
+    ...(rawSegments.length > 0 ? { segments: rawSegments } : {}),
     ...(cfg.points ? { points: cfg.points } : {}),
     ...(cfg.circles ? { circles: cfg.circles } : {}),
     ...(cfg.polygons ? { polygons: cfg.polygons } : {}),
-    ...(cfg.vectors ? { vectors: cfg.vectors } : {}),
-    ...(cfg.bars ? { bars: cfg.bars } : {}),
+    ...(normalizedVectors && normalizedVectors.length > 0 ? { vectors: normalizedVectors } : {}),
+    ...(normalizedBars && normalizedBars.length > 0 ? { bars: normalizedBars } : {}),
     ...(cfg.texts ? { texts: cfg.texts } : {}),
     ...(cfg.pies ? { pies: cfg.pies } : {}),
     ...(cfg.lineSeries ? { lineSeries: cfg.lineSeries } : {}),

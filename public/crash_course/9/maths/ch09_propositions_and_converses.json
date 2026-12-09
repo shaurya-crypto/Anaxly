@@ -1,0 +1,516 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 9,
+      "chapter_title": "Propositions and their Converses",
+      "session_count": 2,
+      "ncert_pdf_filename": "iemh201.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-09",
+          "2027-01-11"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Propositions and Implications",
+          "Framing Converses",
+          "Counterexamples",
+          "Factor-Partner Pairs",
+          "Converse of Baudhāyana-Pythagoras Theorem"
+        ],
+        "summary_60s": [
+          "A proposition is a mathematical statement that is strictly either true or false, often written as 'If X then Y', 'X → Y' (X implies Y), or 'Y when X'.",
+          "The converse of 'If P then Q' is 'If Q then P'; keep setup sentences unchanged and swap only the hypothesis (P) and conclusion (Q).",
+          "A single valid counterexample completely disproves a false proposition or converse (e.g., Euler disproved Fermat's prime claim for n = 5 since 2³² + 1 is composite).",
+          "Truth of a proposition and its converse are independent: both can be true (perfect square ↔ odd number of factors), one true and one false (multiple of 6 → multiple of 3), or both false.",
+          "Converse of Baudhāyana-Pythagoras Theorem: If a² + b² = c² for sides a, b, c of △ABC, then △ABC is right-angled opposite side c (proved via constructing right △XYZ with legs a, b and SSS congruence)."
+        ],
+        "flashcards": [
+          {
+            "front": "How do you form the converse of 'Let a, b, c be sides of a triangle. If it is right-angled, then a² + b² = c²'?",
+            "back": "Keep the setup sentence unchanged and swap the if-then clauses: 'Let a, b, c be sides of a triangle. If a² + b² = c², then the triangle is right-angled.'",
+            "tag": "Core Rule"
+          },
+          {
+            "front": "Does 'Y when X' mean 'If Y then X' or 'If X then Y'?",
+            "back": "'Y when X' means 'If X then Y' (X → Y). Example: 'A number has an odd number of factors when it is a perfect square' means 'If perfect square → odd number of factors'.",
+            "tag": "Exam Trap"
+          },
+          {
+            "front": "Give a counterexample to disprove: 'If x² = y², then x = y' (for real numbers x, y).",
+            "back": "Take x = 3 and y = −3. Here x² = 9 and y² = 9, so x² = y² holds, yet x ≠ y.",
+            "tag": "Counterexample"
+          },
+          {
+            "front": "Is the converse of 'If x = y, then x³ = y³' true for all real numbers?",
+            "back": "Yes. Unlike squaring, cubing preserves sign (positive cubes are positive, negative cubes are negative), so x³ = y³ → x = y is true.",
+            "tag": "Algebra Logic"
+          },
+          {
+            "front": "Why is checking divisibility by 2 and 4 NOT enough to prove divisibility by 8?",
+            "back": "Because 2 and 4 are not coprime (LCM of 2 and 4 is 4, not 8). Counterexample: n = 12 is divisible by both 2 and 4, but not by 8.",
+            "tag": "Number Theory Trap"
+          },
+          {
+            "front": "Why does every perfect square n have an odd number of factors?",
+            "back": "All factors pair up as (d, n ÷ d) except the unique repeating pair (√n, √n), which contributes 1 unpaired factor, making the total count odd.",
+            "tag": "Proof Idea"
+          },
+          {
+            "front": "Give a counterexample to: 'All numbers of the form n² + n + 11 are prime'.",
+            "back": "Take n = 10: 10² + 10 + 11 = 121 = 11 × 11, which is composite (also n = 11 gives 143 = 11 × 13).",
+            "tag": "Prime Counterexample"
+          },
+          {
+            "front": "Which triangle congruence criterion proves the Converse of the Baudhāyana-Pythagoras Theorem?",
+            "back": "SSS congruence between △ABC (sides a, b, c) and constructed right △XYZ (legs a, b and hypotenuse XY = √(a² + b²) = c).",
+            "tag": "Geometry Proof"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Write the converse of 'If two triangles are congruent, then they have the same area' and state whether it is true with a counterexample if false.",
+            "answer": "Converse: 'If two triangles have the same area, then they are congruent.' False. Counterexample: Right triangle with base 6 cm, height 4 cm (area 12 cm²) and right triangle with base 12 cm, height 2 cm (area 12 cm²) are not congruent.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Correct converse framed (0.5m)",
+              "Identified as False with valid non-congruent equal-area counterexample (0.5m)"
+            ]
+          },
+          {
+            "question": "Find a counterexample to disprove: 'If n is divisible by both 4 and 6, then n is divisible by 24'.",
+            "answer": "n = 12 (divisible by 4 and 6, but 12 is not divisible by 24).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Valid integer such as n = 12 or 36 stated (0.5m)",
+              "Verified divisible by 4 and 6 but not 24 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the smallest positive integer counterexample to 'All numbers of the form 4n² + 1 are prime'.",
+            "answer": "n = 2 gives 4(2²) + 1 = 17 (prime), n = 3 gives 37 (prime), n = 4 gives 65 = 5 × 13 (composite). Counterexample: n = 4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Substitute n = 4 → 4(16) + 1 = 65 (0.5m)",
+              "Factor 65 = 5 × 13 proving composite (0.5m)"
+            ]
+          },
+          {
+            "question": "Express the divisibility rule of 3 as a proposition and its converse using 'If-then' sentences.",
+            "answer": "Proposition: If a number is divisible by 3, then the sum of its digits is a multiple of 3. Converse: If the sum of the digits of a number is a multiple of 3, then the number is divisible by 3.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Correct forward 'If-then' statement (0.5m)",
+              "Correct converse 'If-then' statement (0.5m)"
+            ]
+          },
+          {
+            "question": "Is the converse of 'If n is divisible by 60, then n is divisible by both 5 and 12' true? Justify.",
+            "answer": "Yes, true. Since gcd(5, 12) = 1 (5 and 12 are coprime), any number divisible by both 5 and 12 must be divisible by 5 × 12 = 60.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "States converse is True (0.5m)",
+              "Cites coprimality of 5 and 12 (LCM = 60) (0.5m)"
+            ]
+          },
+          {
+            "question": "Give a counterexample to: 'If n is a prime number, then 2ⁿ − 1 is a prime number'.",
+            "answer": "Take prime n = 11: 2¹¹ − 1 = 2048 − 1 = 2047 = 23 × 89, which is composite.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Chooses prime n = 11 and computes 2047 (0.5m)",
+              "Shows 2047 = 23 × 89 is composite (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-09",
+          "title": "Session 1: Propositions, Converses & Disproving with Counterexamples",
+          "description": "Structuring mathematical statements in If-then form, constructing exact converses, analysing bidirectional factor-pair proofs, and disproving false claims via counterexamples.",
+          "subtopics": [
+            "Propositions and 'If X then Y' / 'X implies Y' / 'Y when X' formulations",
+            "Constructing the Converse of a Proposition",
+            "Role of Counterexamples (Real-life, Divisibility & Fermat-Euler)",
+            "Bidirectional Proofs: Perfect Squares and Odd Number of Factors"
+          ],
+          "key_concepts": [
+            "Propositions and Equivalent Implication Phrasings",
+            "Constructing Converses and Testing Truth Values",
+            "Disproving False Claims with Counterexamples",
+            "Factor-Partner Pairs Proof (Perfect Square ↔ Odd Factors)"
+          ],
+          "success_criteria": "Student accurately rewrites statements in 'If P then Q' form, frames their exact converses, proves bidirectional claims using factor pairs, and supplies sharp counterexamples for false statements.",
+          "common_misconceptions": [
+            "Assuming that if a proposition is true, its converse must automatically be true.",
+            "Reversing 'Y when X' into 'If Y then X' instead of recognizing it means 'If X then Y'.",
+            "Confusing a single confirming example with a mathematical proof, or thinking multiple counterexamples are needed to disprove a claim (only one counterexample suffices)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Proposition",
+              "definition": "A statement that is strictly either true or false, often expressed in conditional form 'If X then Y' (or 'X implies Y', 'Y when X').",
+              "si_units": ""
+            },
+            {
+              "concept": "Converse",
+              "definition": "The statement 'If Y then X' obtained by interchanging the hypothesis X and conclusion Y of the proposition 'If X then Y'.",
+              "si_units": ""
+            },
+            {
+              "concept": "Counterexample",
+              "definition": "A specific instance or situation that satisfies the hypothesis of a proposition while contradicting its conclusion, proving the proposition false.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 2,
+              "exact_heading": "Example 2",
+              "problem": "Proposition P: If a number is a multiple of 6, then it is a multiple of 3. Frame its converse Q, justify P, and determine whether Q is true or false.",
+              "given": "Proposition P: Multiple of 6 → Multiple of 3.",
+              "formula": "Converse Q swaps hypothesis and conclusion: Multiple of 3 → Multiple of 6. Write multiple of 6 as n = 6k = 3(2k).",
+              "substitution": "For P: Let n = 6k (k integer) → n = 3 × (2k). For Q: Test counterexample n = 9.",
+              "calculation": "Since 2k is an integer, 3 divides n, so P is always TRUE. For Q, n = 9 = 3 × 3 is a multiple of 3, but 9 ÷ 6 leaves remainder 3, so 9 is NOT a multiple of 6.",
+              "finalAnswer": "P is True; Converse Q ('If a number is a multiple of 3, then it is a multiple of 6') is False (Counterexample: 9).",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Show Euler/Venn subset relationship where Multiples of 6 lie strictly inside Multiples of 3, leaving counterexample 9 outside the inner circle.",
+                "diagram_prompt": "Clean Venn diagram with large circle 'Multiples of 3' containing inner circle 'Multiples of 6' (6, 12, 18), and elements 3, 9, 15 highlighted in the outer ring with callout 'Counterexample: 9 disproves Converse Q'."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 2,
+              "exact_heading": "Example 3 (Discussion & Bidirectional Proof)",
+              "problem": "For any positive integer n, examine Proposition P ('If n is a perfect square, then it has an odd number of factors') and Converse Q ('If n has an odd number of factors, then it is a perfect square').",
+              "given": "Positive integer n; factors occur in partner pairs (d, n ÷ d) whose product is n.",
+              "formula": "Total factors = 2 × (number of distinct non-repeating pairs) + (number of repeating pairs (f, f)).",
+              "substitution": "Case Q (odd factors → square): Pairing all distinct factors yields an even count, so at least one repeating pair (f, f) must exist → n = f × f. Case P (square → odd factors): If n = f², (f, f) is a repeating pair, and a positive integer has only one positive square root f.",
+              "calculation": "Since every non-repeating pair contributes 2 factors and there is exactly 1 repeating pair (f, f) contributing 1 unique factor f, total factors = 2k + 1 (odd). Thus P → Q and Q → P both hold.",
+              "finalAnswer": "Both Proposition P and Converse Q are True; the two conditions imply each other.",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Illustrate factor-pairing symmetry for n = f² yielding odd factor count 2k + 1 and bidirectional equivalence P ⟺ Q.",
+                "diagram_prompt": "Two-way logical equivalence card showing factor partner pairs (d, n/d) plus singleton (f, f) when n = f², proving P ⇒ Q and Q ⇒ P (P ⟺ Q)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Example 4",
+              "problem": "Determine whether Proposition P ('If two triangles have the same area, then they are congruent') and Converse Q ('If two triangles are congruent, then they have the same area') are true or false.",
+              "given": "Two triangles △₁ and △₂.",
+              "formula": "Area of triangle = (1 ÷ 2) × base × height. Congruent triangles have identical corresponding sides and angles.",
+              "substitution": "For P counterexample: Take right △₁ with legs 4 cm, 6 cm and right △₂ with legs 3 cm, 8 cm.",
+              "calculation": "Area(△₁) = (1 ÷ 2) × 4 × 6 = 12 cm²; Area(△₂) = (1 ÷ 2) × 3 × 8 = 12 cm². Hypotenuse of △₁ = √(16 + 36) = √52 cm ≠ √(9 + 64) = √73 cm, so △₁ ≇ △₂ (P is False). For Q: Congruent triangles superimpose exactly, so their enclosed regions are identical in area (Q is True).",
+              "finalAnswer": "Proposition P is False (counterexample: 4×6 and 3×8 right triangles); Converse Q is True.",
+              "unit": "cm²",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot two non-congruent right triangles (legs 4×6 and 3×8) sharing equal area 12 cm² to provide a visual geometric counterexample.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [4, 0], [0, 6]], "color": "#38bdf8", "label": "△₁ (4 × 6, Area = 12)" },
+                    { "points": [[6, 0], [9, 0], [6, 8]], "color": "#f59e0b", "label": "△₂ (3 × 8, Area = 12)" }
+                  ],
+                  "texts": [
+                    { "x": 2, "y": -0.8, "text": "Equal Area = 12 cm²" },
+                    { "x": 7.5, "y": -0.8, "text": "Not Congruent!" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Propositions and Equivalent Implication Phrasings",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "conceptual",
+                  "question": "Express the relationship between 'a number is divisible by 3' and 'sum of the digits is a multiple of 3' using 'If-then' sentences. (Exercise Set 9.1, Q16)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Constructing Converses and Testing Truth Values",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "proof_and_converse",
+                  "question": "Frame the converse and test truth values: If a quadrilateral is a square, then all its angles are equal. (Exercise Set 9.1, Q2)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Disproving False Claims with Counterexamples",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "numerical",
+                  "question": "Find counterexamples to the claims: (i) All numbers of the form 4n² + 1 are prime; (ii) All numbers of the form n² + n + 11 are prime; (iii) All numbers of the form 4ⁿ + 3 are prime. (Exercise Set 9.1, Q13)"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Factor-Partner Pairs Proof (Perfect Square ↔ Odd Factors)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "proof_and_converse",
+                  "question": "Frame the converse and test both: If n is the square of a prime number, then it has exactly 3 factors. (Exercise Set 9.1, Q10)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Propositions and Equivalent Implication Phrasings",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "if then mathematical proposition converse flowchart",
+              "search_video_query": "class 9 propositions and converses logic explained",
+              "diagram_type": "logic_flowchart",
+              "what_to_make": "Two-lane implication arrow diagram showing Proposition (X → Y: 'If X then Y', 'Y when X') on top and Converse (Y → X: 'If Y then X') below, with a 2×2 truth-outcome matrix (T/T, T/F, F/T, F/F)."
+            },
+            {
+              "concept_title": "Constructing Converses and Testing Truth Values",
+              "preferred_tool": "draw_table",
+              "search_image_query": "proposition converse truth table math examples",
+              "search_video_query": "how to write converse of statement geometry",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Comparison table with columns: Proposition P, Converse Q, P Truth, Q Truth, and Counterexample covering Rain/Wet Road, Multiples of 6 & 3, Equal-Area/Congruent Triangles, and Square/Equal Angles."
+            },
+            {
+              "concept_title": "Disproving False Claims with Counterexamples",
+              "preferred_tool": "draw_table",
+              "search_image_query": "counterexample disproving prime number formula table",
+              "search_video_query": "counterexamples in mathematics class 9",
+              "diagram_type": "verification_table",
+              "what_to_make": "Value table testing n = 1, 2, 3, 4 for 4n² + 1 (5, 17, 37, 65 = 5 × 13 highlighted red) and Fermat numbers for n = 0..3 (3, 5, 17, 257) vs Euler's n = 5 composite counterexample 2³² + 1."
+            },
+            {
+              "concept_title": "Factor-Partner Pairs Proof (Perfect Square ↔ Odd Factors)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "factor partner pairs perfect square diagram",
+              "search_video_query": "why perfect squares have odd number of factors",
+              "diagram_type": "pairing_arc_diagram",
+              "what_to_make": "Side-by-side rainbow factor-arc diagrams: n = 12 showing 3 complete pairs (1,12), (2,6), (3,4) → 6 (even) factors vs n = 25 showing pair (1,25) and solo self-partner 5 → 3 (odd) factors."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-11",
+          "title": "Session 2: Proving Geometric Converses & Exercise Set 9.1 Mastery",
+          "description": "Proving the Converse of the Baudhāyana-Pythagoras Theorem via auxiliary construction and SSS congruence, plus mastering Exercise Set 9.1 proofs across geometry, algebra, and divisibility.",
+          "subtopics": [
+            "Converse of Baudhāyana-Pythagoras Theorem & SSS Proof",
+            "Algebraic Converses: x = y → x² = y² vs x³ = y³",
+            "Coprime vs Non-Coprime Divisibility Converses (24 vs 60 vs 8)",
+            "Geometric Converses: Parallel Lines, Incentre Segments & Stick-Diagonal Quadrilaterals"
+          ],
+          "key_concepts": [
+            "Proof of Converse of Baudhāyana-Pythagoras Theorem",
+            "Algebraic & Equation-Solving Converses (Squares vs Cubes)",
+            "Divisibility Converses and Coprime Factors",
+            "Geometric Converses in Triangles & Quadrilaterals (Ex 9.1)"
+          ],
+          "success_criteria": "Student proves the converse of the Baudhāyana-Pythagoras theorem cleanly using an auxiliary right triangle, distinguishes coprime vs non-coprime divisibility converses, and solves all high-yield Exercise Set 9.1 problems.",
+          "common_misconceptions": [
+            "Assuming △ABC is already right-angled while trying to prove the converse of the Baudhāyana-Pythagoras theorem (circular reasoning).",
+            "Thinking divisibility by 4 and 6 guarantees divisibility by 24, or divisibility by 2 and 4 guarantees divisibility by 8.",
+            "Mixing up the logical direction in Q17 (necessary condition vs sufficient condition for quadrilateral type Q with equal-length sticks)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Converse of Baudhāyana-Pythagoras Theorem",
+              "definition": "Let a, b, c be the sidelengths of a triangle. If a² + b² = c², then the triangle is right-angled (with the right angle opposite the side of length c).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Example 5 (Proof of Converse of Baudhāyana-Pythagoras Theorem)",
+              "problem": "Prove that if △ABC has side lengths BC = a, AC = b, AB = c satisfying a² + b² = c², then ∠C = 90°.",
+              "given": "△ABC with BC = a, AC = b, AB = c such that a² + b² = c².",
+              "formula": "Construct right △XYZ with ∠Z = 90°, YZ = a, XZ = b. Apply Baudhāyana-Pythagoras Theorem to △XYZ, then SSS congruence.",
+              "substitution": "In right △XYZ: XY² = YZ² + XZ² = a² + b².",
+              "calculation": "Since a² + b² = c² is given, XY² = c² → XY = c (lengths are positive). Comparing △ABC and △XYZ: BC = YZ = a, AC = XZ = b, AB = XY = c. Hence △ABC ≅ △XYZ by SSS congruence. By CPCT, ∠C = ∠Z = 90°.",
+              "finalAnswer": "∠C = 90°, so △ABC is a right-angled triangle (Converse is True).",
+              "unit": "degrees",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot right triangle ABC at (0,0), (4,0), (0,3) demonstrating the Converse of Pythagoras Theorem at ∠C = 90°.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [4, 0], [0, 3]], "color": "#22c55e", "label": "△ABC (∠C = 90°)" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "C (90°)" },
+                    { "x": 4, "y": 0, "label": "B" },
+                    { "x": 0, "y": 3, "label": "A" }
+                  ],
+                  "texts": [
+                    { "x": 2.3, "y": 2, "text": "AC² + BC² = AB²" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Exercise Set 9.1 — Q8 & Q9 Comparison",
+              "problem": "Compare the converses of: (Q8) If n is divisible by 24, then it is divisible by both 4 and 6; (Q9) If n is divisible by 60, then it is divisible by both 5 and 12.",
+              "given": "Positive integer n. Pairs of divisors: (4, 6) for 24 and (5, 12) for 60.",
+              "formula": "If n is divisible by both p and q, then n is divisible by LCM(p, q). Equality LCM(p, q) = p × q holds if and only if gcd(p, q) = 1.",
+              "substitution": "For Q8: gcd(4, 6) = 2 → LCM(4, 6) = 12 ≠ 24. Test n = 12. For Q9: gcd(5, 12) = 1 → LCM(5, 12) = 60.",
+              "calculation": "Q8 Converse ('If divisible by 4 and 6 → divisible by 24'): 12 ÷ 4 = 3 and 12 ÷ 6 = 2, but 12 ÷ 24 is not an integer → FALSE (counterexample n = 12). Q9 Converse ('If divisible by 5 and 12 → divisible by 60'): Since 5 and 12 share no common factor other than 1, 5 × 12 = 60 must divide n → TRUE.",
+              "finalAnswer": "Q8 converse is False (counterexample: n = 12); Q9 converse is True (5 and 12 are coprime).",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Compare divisibility rule counterexample n = 12 against coprime divisor pair 5 and 12 (gcd(5, 12) = 1).",
+                "diagram_prompt": "Two-panel logic card: Left panel tests n = 12 (divisible by 4 and 6, NOT by 24 → False); Right panel tests gcd(5,12) = 1 (divisible by 5 and 12 ⇒ divisible by 60 → True)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Exercise Set 9.1 — Q17 (Stick-Diagonal Quadrilateral Logic)",
+              "problem": "We construct a quadrilateral of type Q by joining endpoints of two thin sticks as diagonals. Compare: (i) If quad is type Q → equal diagonals; (ii) If equal diagonals → quad is type Q. Answer (a) Should sticks be equal? (b) Does how they are placed matter?",
+              "given": "Two diagonal sticks placed to form a quadrilateral by joining endpoints (Fig. 9.2).",
+              "formula": "In 'If A → B', B is necessary for A (not sufficient). In 'If B → A', B is sufficient for A (not necessary).",
+              "substitution": "Case (i): Type Q → Equal diagonals (like rectangles/squares). Case (ii): Equal diagonals → Type Q (any equidiagonal quadrilateral).",
+              "calculation": "For (i): (a) Yes, sticks MUST be equal because every type Q quad requires equal diagonals; (b) Yes, placement matters (e.g., if Q is rectangle, sticks must also bisect each other; equal length alone does not guarantee type Q). For (ii): (a) Using equal sticks guarantees type Q, though unequal sticks might or might not be type Q unless stated otherwise; (b) No, once sticks are equal in length, ANY valid crossing placement gives a quadrilateral with equal diagonals, which is guaranteed to be type Q!",
+              "finalAnswer": "(i) (a) Yes, (b) Yes, placement matters; (ii) (a) Making sticks equal guarantees type Q (though unequal isn't ruled out), (b) No, placement does not matter once sticks are equal.",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot intersecting diagonal sticks showing when equal bisecting sticks force rectangle symmetry regardless of orientation.",
+                "mafs_graph_config": {
+                  "segments": [
+                    { "from": [-3, -2], "to": [3, 2], "color": "#38bdf8", "label": "Stick 1" },
+                    { "from": [-3, 2], "to": [3, -2], "color": "#f59e0b", "label": "Stick 2" }
+                  ],
+                  "polygons": [
+                    { "points": [[-3, -2], [3, -2], [3, 2], [-3, 2]], "color": "#22c55e", "label": "Induced Quadrilateral" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "Midpoint O" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Proof of Converse of Baudhāyana-Pythagoras Theorem",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 1,
+                  "type": "proof",
+                  "question": "Prove Statement 2: If two angles of a triangle are equal, then the sides opposite the equal angles have equal lengths. (Hint: Draw the altitude from the vertex containing the third angle.)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Algebraic & Equation-Solving Converses (Squares vs Cubes)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "proof_and_converse",
+                  "question": "For real numbers x and y, write the converse and check truth values for: (Q6) If x = y, then x² = y²; (Q7) If x = y, then x³ = y³. (Exercise Set 9.1, Q6–Q7)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Divisibility Converses and Coprime Factors",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "reasoning",
+                  "question": "Consider: 'If a number is divisible by 8, then it is divisible by both 2 and 4'. (i) Justify it. (ii) Is checking divisibility by 2 and 4 enough to check divisibility by 8? Why or why not? (Exercise Set 9.1, Q15)"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Geometric Converses in Triangles & Quadrilaterals (Ex 9.1)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "proof_and_converse",
+                  "question": "In △ABC, angle bisectors of ∠B and ∠C meet at incentre I and extend to meet AC at E and AB at F (Fig. 9.1). Frame the converse of 'If AB = AC, then IE = IF' and determine truth values. (Exercise Set 9.1, Q3 Challenge)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Proof of Converse of Baudhāyana-Pythagoras Theorem",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "converse pythagoras theorem triangle sss proof",
+              "search_video_query": "proof of converse of pythagoras theorem class 9",
+              "diagram_type": "geometry_proof_diagram",
+              "what_to_make": "Side-by-side triangles: △ABC with sides a, b, c (unmarked ∠C = ?) and constructed △XYZ with right-angle box at Z, legs YZ = a, XZ = b, and hypotenuse XY = √(a² + b²) = c, connected by an SSS congruence arrow showing ∠C = ∠Z = 90°."
+            },
+            {
+              "concept_title": "Algebraic & Equation-Solving Converses (Squares vs Cubes)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "parabola versus cubic graph comparison",
+              "search_video_query": "why x squared equal does not imply x equal",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = x² with horizontal line y = 9 intersecting at (−3, 9) and (3, 9) (two x-values → converse fails) beside y = x³ with y = 8 intersecting uniquely at (2, 8) (one-to-one → converse holds)."
+            },
+            {
+              "concept_title": "Divisibility Converses and Coprime Factors",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "venn diagram multiples 4 6 12",
+              "search_video_query": "divisibility rules coprime factors class 9",
+              "diagram_type": "venn_diagram",
+              "what_to_make": "Two Venn diagrams: Left shows Multiples of 4 ∩ Multiples of 6 = Multiples of 12, with Multiples of 24 strictly inside and counterexample 12 in the gap; Right shows Multiples of 5 ∩ Multiples of 12 = Multiples of 60 exactly."
+            },
+            {
+              "concept_title": "Geometric Converses in Triangles & Quadrilaterals (Ex 9.1)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "quadrilateral equal length sticks diagonals diagram",
+              "search_video_query": "diagonals of quadrilaterals properties class 9",
+              "diagram_type": "geometry_diagram",
+              "what_to_make": "Draw Fig. 9.2 showing two equal-length wooden diagonal sticks crossing off-centre to form a general equidiagonal quadrilateral vs crossing at midpoints at 90° (square) or non-90° (rectangle)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

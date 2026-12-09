@@ -13,6 +13,7 @@ import {
   invalidateStudyPlanCache,
 } from '@/lib/cache/dataCache'
 import { isSchemaError } from '@/lib/utils'
+import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 
 export async function signOutAction() {
   const supabase = await createClient()
@@ -34,6 +35,9 @@ export async function updatePreferencesAction(formData: FormData) {
   const preferred_teacher_voice = formData.get('preferred_teacher_voice') as string
   const class_level = formData.get('class_level') as string
 
+  const waitlistEntitlement = await getWaitlistEntitlementForEmail(user.email)
+  const effectiveClassLevel = waitlistEntitlement.lockedClassLevel || class_level
+
   const updatePayload: Record<string, any> = {
     learning_style,
     preferred_pacing,
@@ -41,8 +45,8 @@ export async function updatePreferencesAction(formData: FormData) {
     updated_at: new Date().toISOString()
   }
 
-  if (class_level) {
-    updatePayload.class_level = class_level
+  if (effectiveClassLevel) {
+    updatePayload.class_level = effectiveClassLevel
   }
 
   const { error } = await supabase
@@ -243,7 +247,7 @@ export async function completeCapsuleAction(payload: {
   invalidateUserProgressCache(user.id)
   invalidateUserProfileCache(user.id)
   revalidatePath(`/dashboard/${user.id}`)
-  revalidatePath(`/dashboard/${user.id}/profile`)
+  revalidatePath(`/dashboard/${user.id}/progress`)
   return { success: true, nextModuleId, completedChaptersCount: totalDoneChapters }
 }
 
@@ -398,13 +402,16 @@ export async function updateAccountAction(payload: {
     return { error: 'Unauthorized' }
   }
 
+  const waitlistEntitlement = await getWaitlistEntitlementForEmail(user.email)
+  const effectiveClassLevel = waitlistEntitlement.lockedClassLevel || payload.classLevel
+
   const updateData: Record<string, any> = {
     full_name: payload.fullName,
     updated_at: new Date().toISOString(),
   }
 
-  if (payload.classLevel) {
-    updateData.class_level = payload.classLevel
+  if (effectiveClassLevel) {
+    updateData.class_level = effectiveClassLevel
   }
 
   if (payload.targetBoard) {

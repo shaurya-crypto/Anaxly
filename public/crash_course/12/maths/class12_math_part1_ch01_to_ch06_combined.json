@@ -1,0 +1,3071 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Relations and Functions",
+      "session_count": 3,
+      "ncert_pdf_filename": "lemh101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Reflexive, Symmetric & Transitive Relations",
+          "Equivalence Relations & Equivalence Classes",
+          "Injective (One-One) vs Many-One Functions",
+          "Surjective (Onto) & Bijective Functions",
+          "Finite Set Bijection Property (n! One-One/Onto Maps)",
+          "Domain-Codomain Sensitivity of Injectivity & Surjectivity"
+        ],
+        "summary_60s": [
+          "On a set A, a relation R ⊂ A × A is Reflexive if (a, a) ∈ R ∀a ∈ A; Symmetric if (a, b) ∈ R ⇒ (b, a) ∈ R; Transitive if (a, b) ∈ R and (b, c) ∈ R ⇒ (a, c) ∈ R. All three together make R an Equivalence Relation.",
+          "Every equivalence relation partitions A into mutually disjoint Equivalence Classes [a] = {x ∈ A : (x, a) ∈ R}; e.g., R = {(a, b) : 2 divides a − b} splits ℤ into Even [0] and Odd [1].",
+          "A function f : X → Y is One-One (Injective) iff f(x₁) = f(x₂) ⇒ x₁ = x₂ (or geometrically passes the Horizontal Line Test); otherwise it is Many-One.",
+          "A function f : X → Y is Onto (Surjective) iff Range(f) = Codomain Y (every y ∈ Y has at least one pre-image x ∈ X with f(x) = y). Both One-One and Onto = Bijective.",
+          "Finite-Set Golden Rule: For a finite set X with |X| = n, a map f : X → X is one-one iff it is onto, and the total number of one-one (or onto) functions from X to X is n! (fails for infinite sets like f : ℕ → ℕ, f(x) = 2x!).",
+          "Intersection of two equivalence relations R₁ ∩ R₂ on A is ALWAYS an equivalence relation; counting equivalence relations containing (1, 2) on {1, 2, 3} gives exactly 2."
+        ],
+        "flashcards": [
+          {
+            "front": "Why is R = {(a, b) : a ≤ b²} on ℝ NOT reflexive, NOT symmetric, and NOT transitive (Ex 1.1 Q2)?",
+            "back": "Counterexamples: Reflexive fails at a = 1 ÷ 2 since 1 ÷ 2 > (1 ÷ 2)² = 1 ÷ 4; Symmetric fails at (1, 2) since 1 ≤ 4 but 2 > 1²; Transitive fails at (3, 2) and (2, 1.5) since 3 ≤ 4 and 2 ≤ 2.25, yet 3 > (1.5)² = 2.25!",
+            "tag": "Classic Counterexample"
+          },
+          {
+            "front": "Is R = {(1, 2), (2, 1)} on {1, 2, 3} transitive? Watch the trap!",
+            "back": "NO! (1, 2) ∈ R and (2, 1) ∈ R require (1, 1) ∈ R for transitivity, which is missing! (Ex 1.1 Q6)",
+            "tag": "Exam Trap"
+          },
+          {
+            "front": "Find the equivalence class of 1 under R = {(a, b) : |a − b| is a multiple of 4} on A = {0, 1, 2, ..., 12} (Ex 1.1 Q9).",
+            "back": "[1] = {x ∈ A : |x − 1| = 0, 4, 8, 12} = {1, 5, 9}.",
+            "tag": "Equivalence Class"
+          },
+          {
+            "front": "How does changing the domain/codomain of f(x) = x² affect injectivity and surjectivity (Ex 1.2 Q2)?",
+            "back": "ℕ → ℕ: One-one, NOT onto (2 has no pre-image). ℤ → ℤ: Neither (f(−1) = f(1) = 1; −1 has no pre-image). ℝ → ℝ: Neither.",
+            "tag": "Domain-Codomain Trap"
+          },
+          {
+            "front": "For A = {1, 2, 3}, how many equivalence relations contain (1, 2) (Misc Ex Q7)?",
+            "back": "Exactly 2: R₁ = {(1,1),(2,2),(3,3),(1,2),(2,1)} (partition {1,2}, {3}) and the Universal relation R₂ = A × A (adding any pair with 3 forces all remaining pairs!).",
+            "tag": "Board MCQ Favorite"
+          },
+          {
+            "front": "Prove why f(x) = x ÷ (1 + |x|) from ℝ to (−1, 1) is onto (Misc Ex Q1).",
+            "back": "For y ∈ [0, 1), choose x = y ÷ (1 − y) ≥ 0 ⇒ f(x) = y. For y ∈ (−1, 0), choose x = y ÷ (1 + y) < 0 ⇒ f(x) = y. Hence every y ∈ (−1, 1) has a unique pre-image!",
+            "tag": "High-Yield Proof"
+          },
+          {
+            "front": "Why is the subset relation R = {(A, B) : A ⊂ B} on P(X) NOT an equivalence relation (Misc Ex Q3)?",
+            "back": "It is reflexive (A ⊂ A) and transitive (A ⊂ B, B ⊂ C ⇒ A ⊂ C), but NOT symmetric: A ⊂ B does NOT imply B ⊂ A unless A = B.",
+            "tag": "Set Relation"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Check if R = {(a, b) : a ≤ b³} on ℝ is reflexive.",
+            "answer": "Not reflexive — counterexample a = 1 ÷ 2 gives 1 ÷ 2 > (1 ÷ 2)³ = 1 ÷ 8.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Picks a ∈ (0, 1), e.g., a = 1 ÷ 2 (0.5m)",
+              "Shows 1 ÷ 2 ≰ 1 ÷ 8 ⇒ Not reflexive (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the set of all lines in the XY-plane related to y = 2x + 4 under the parallel-lines relation R.",
+            "answer": "All lines with slope 2: {y = 2x + c : c ∈ ℝ}.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Parallel lines share slope m = 2 (0.5m)",
+              "y = 2x + c, c ∈ ℝ (0.5m)"
+            ]
+          },
+          {
+            "question": "For f : ℝ − {3} → ℝ − {1}, f(x) = (x − 2) ÷ (x − 3), find the pre-image x for any y ∈ ℝ − {1}.",
+            "answer": "y(x − 3) = x − 2 ⇒ x(y − 1) = 3y − 2 ⇒ x = (3y − 2) ÷ (y − 1) (≠ 3 since 3y − 2 ≠ 3y − 3).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Solves for x = (3y − 2) ÷ (y − 1) (0.5m)",
+              "Verifies x ≠ 3 (0.5m)"
+            ]
+          },
+          {
+            "question": "How many onto functions exist from {1, 2, 3, ..., n} to itself?",
+            "answer": "n! (for a finite set X → X, onto ⇔ one-one ⇔ permutation of n elements).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Onto ⇔ bijection on finite set (0.5m)",
+              "n! (0.5m)"
+            ]
+          },
+          {
+            "question": "Let R on {1, 2, 3} contain (1, 2) and (1, 3). How many relations are reflexive and symmetric but NOT transitive?",
+            "answer": "Exactly 1: R = {(1,1),(2,2),(3,3),(1,2),(2,1),(1,3),(3,1)} — adding (2,3) and (3,2) would make it transitive too! (Misc Ex Q6)",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Lists mandatory reflexive & symmetric pairs (0.5m)",
+              "Notes adding (2,3) & (3,2) forces transitivity ⇒ 1 relation (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-15",
+          "title": "Session 1: Types of Relations, Equivalence Relations & Equivalence Classes",
+          "description": "Analysing empty, universal, reflexive, symmetric, and transitive relations with rigorous proofs and counterexamples, proving equivalence relations on integers, geometry, and ordered pairs, and constructing equivalence classes.",
+          "subtopics": [
+            "1.1–1.2 Empty (∅) & Universal (A × A) Trivial Relations (Example 1)",
+            "Reflexive, Symmetric & Transitive Tests: Proof Structure vs Counterexample Selection (Examples 2–4, Ex 1.1 Q1–Q6)",
+            "Equivalence Relations & Disjoint Partitions / Equivalence Classes [a] (Examples 5–6, Ex 1.1 Q7–Q14)",
+            "Ordered-Pair Equivalence Relations & Intersection Property (Misc Examples 18–21)"
+          ],
+          "key_concepts": [
+            "Testing Reflexivity, Symmetry & Transitivity (Proofs vs Counterexamples)",
+            "Equivalence Relations & Disjoint Equivalence Classes [a]",
+            "Geometric & Ordered-Pair Equivalence Relations (Misc Examples 18–20)"
+          ],
+          "success_criteria": "Student proves equivalence relations systematically in 3 clean steps, selects valid fractional/negative counterexamples to disprove a ≤ b² or a ≤ b³, and computes exact equivalence classes.",
+          "common_misconceptions": [
+            "Testing only integers when checking a ≤ b² or a ≤ b³ on ℝ (all integers satisfy n ≤ n², hiding the failure at fractions like a = 1 ÷ 2!).",
+            "Thinking a relation with NO (a, b), (b, c) pairs fails transitivity (transitivity is vacuously TRUE whenever the 'if' premise never occurs!).",
+            "Proving a relation is reflexive/symmetric using a single numeric example instead of an arbitrary variable a ∈ A."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Equivalence Relation",
+              "definition": "A relation R on a set A that is simultaneously reflexive ((a, a) ∈ R ∀a ∈ A), symmetric ((a, b) ∈ R ⇒ (b, a) ∈ R), and transitive ((a, b), (b, c) ∈ R ⇒ (a, c) ∈ R).",
+              "si_units": ""
+            },
+            {
+              "concept": "Equivalence Class [a]",
+              "definition": "For an equivalence relation R on X and a ∈ X, the subset [a] = {x ∈ X : (x, a) ∈ R} partitioning X into mutually disjoint non-empty subsets whose union is X.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Example 5 & Partitioning of ℤ (Divisibility by 2)",
+              "problem": "Show that R = {(a, b) : 2 divides a − b} on ℤ is an equivalence relation, and identify its equivalence classes [0] and [1].",
+              "given": "Set A = ℤ (all integers); a R b ⇔ a − b = 2k for some k ∈ ℤ.",
+              "formula": "Check: (1) Reflexive: a − a divisible by 2; (2) Symmetric: 2 | (a − b) ⇒ 2 | (b − a); (3) Transitive: 2 | (a − b) and 2 | (b − c) ⇒ 2 | (a − c).",
+              "substitution": "(1) a − a = 0 = 2(0) ⇒ (a, a) ∈ R ∀a ∈ ℤ. (2) a − b = 2k ⇒ b − a = 2(−k) ⇒ (b, a) ∈ R. (3) a − b = 2k, b − c = 2m ⇒ a − c = (a − b) + (b − c) = 2(k + m) ⇒ (a, c) ∈ R.",
+              "calculation": "All three conditions hold, so R is an equivalence relation. Elements related to 0 satisfy a − 0 = 2r ⇒ [0] = {..., −4, −2, 0, 2, 4, ...} (even integers). Elements related to 1 satisfy a − 1 = 2r ⇒ [1] = {..., −3, −1, 1, 3, ...} (odd integers). Clearly [0] ∩ [1] = ∅ and [0] ∪ [1] = ℤ.",
+              "finalAnswer": "R is an equivalence relation; [0] = even integers, [1] = odd integers.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Miscellaneous Example 19 (Equivalence on Ordered Pairs ℕ × ℕ)",
+              "problem": "On A = ℕ × ℕ, define (x, y) R (u, v) iff xv = yu. Prove that R is an equivalence relation.",
+              "given": "x, y, u, v, a, b ∈ ℕ (positive integers, so non-zero and valid for division).",
+              "formula": "Verify reflexive (xy = yx), symmetric (xv = yu ⇒ uy = vx), and transitive (xv = yu and ub = va ⇒ xb = ya).",
+              "substitution": "(1) Reflexive: xy = yx ∀(x, y) ∈ A ⇒ (x, y) R (x, y). (2) Symmetric: (x, y) R (u, v) ⇒ xv = yu ⇒ uy = vx ⇒ (u, v) R (x, y). (3) Transitive: xv = yu ⇒ x ÷ y = u ÷ v; ub = va ⇒ u ÷ v = a ÷ b.",
+              "calculation": "Equating ratios: x ÷ y = a ÷ b ⇒ xb = ya ⇒ (x, y) R (a, b). (Equivalently multiply xv = yu by a ÷ u and substitute va ÷ u = b to get xb = ya.)",
+              "finalAnswer": "R is reflexive, symmetric, and transitive — hence an equivalence relation.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Testing Reflexivity, Symmetry & Transitivity (Proofs vs Counterexamples)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "proof",
+                  "question": "Check whether R = {(a, b) : a ≤ b³} on ℝ is reflexive, symmetric, or transitive by providing explicit numerical counterexamples for each property that fails (Exercise 1.1 Q5)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Equivalence Relations & Disjoint Equivalence Classes [a]",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "proof",
+                  "question": "Prove R = {(P, Q) : OP = OQ} on points in a plane is an equivalence relation, and describe geometrically the equivalence class of P ≠ (0, 0) (circle centred at origin through P — Exercise 1.1 Q11)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Geometric & Ordered-Pair Equivalence Relations (Misc Examples 18–20)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "proof",
+                  "question": "If R₁ and R₂ are equivalence relations on set A, prove R₁ ∩ R₂ is also an equivalence relation (Misc Ex 18). Does R₁ ∪ R₂ always stay transitive? Give a counterexample on {1, 2, 3}."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Testing Reflexivity, Symmetry & Transitivity (Proofs vs Counterexamples)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "reflexive symmetric transitive relation test flowchart",
+              "search_video_query": "animated short video equivalence relation class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "3-gate verification checklist: Gate 1 Self-loops (a, a) ∀a ∈ A → Gate 2 Reverse arrows (a, b) ⇒ (b, a) → Gate 3 Shortcut arrows (a, b)&(b, c) ⇒ (a, c) → All 3 PASS ⇒ Equivalence Relation; Any 1 FAIL ⇒ Give 1 explicit counterexample."
+            },
+            {
+              "concept_title": "Equivalence Relations & Disjoint Equivalence Classes [a]",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "equivalence classes disjoint partition set diagram",
+              "search_video_query": "animated short video equivalence classes partition",
+              "diagram_type": "shape",
+              "what_to_make": "Partition box of A = {0, 1, ..., 12} sliced into 4 disjoint chambers under |a − b| divisible by 4: [0] = {0,4,8,12}, [1] = {1,5,9}, [2] = {2,6,10}, [3] = {3,7,11}."
+            },
+            {
+              "concept_title": "Geometric & Ordered-Pair Equivalence Relations (Misc Examples 18–20)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "concentric circles parallel lines equivalence classes",
+              "search_video_query": "geometric equivalence classes circles parallel lines",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot concentric circles x² + y² = r² (r = 1, 2, 3) representing equivalence classes of OP = OQ alongside parallel lines y = 2x + c (c = −2, 0, 4) representing Exercise 1.1 Q14."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-16",
+          "title": "Session 2: One-One (Injective), Onto (Surjective) & Bijective Functions",
+          "description": "Mastering algebraic and graphical proofs of injectivity and surjectivity across polynomial, piecewise, rational, greatest-integer, modulus, and signum functions, plus the finite-set bijection theorem.",
+          "subtopics": [
+            "1.3 Injective (One-One) vs Many-One & Surjective (Onto) vs Into Arrow Diagrams (Fig. 1.2)",
+            "Algebraic Verification Protocol: f(x₁) = f(x₂) ⇒ x₁ = x₂ & Solving y = f(x) for Pre-image x (Examples 7–11)",
+            "Piecewise & Rational Bijections: Odd/Even Map (Example 12, Ex 1.2 Q9) & f(x) = (x − 2) ÷ (x − 3) (Ex 1.2 Q10)",
+            "Special Non-Bijective Functions ([x], |x|, sgn(x), x⁴) & Finite-Set One-One ⇔ Onto Theorem (Examples 13–14)"
+          ],
+          "key_concepts": [
+            "Algebraic & Graphical Tests for One-One (Injectivity) and Onto (Surjectivity)",
+            "Piecewise & Rational Function Bijectivity Proofs (Ex 1.2 Q9–Q10)",
+            "Special Functions ([x], |x|, sgn(x)) & Finite vs Infinite Set Contrast"
+          ],
+          "success_criteria": "Student proves or disproves injectivity and surjectivity with exact domain/codomain checks, handles piecewise odd/even cases cleanly, and verifies pre-images belong to the given domain.",
+          "common_misconceptions": [
+            "Checking only f(x₁) = f(x₂) without noticing the domain (e.g., f(x) = x² IS one-one on ℕ, NOT on ℤ or ℝ!).",
+            "Solving y = f(x) for x in an onto proof without verifying that the obtained x actually lies inside the stated domain (e.g., x = y ÷ 2 fails to be in ℕ when y = 1!).",
+            "Assuming an onto function from ℕ to ℕ must be one-one (true ONLY for finite sets; Example 10 disproves it on infinite ℕ!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Bijective Function",
+              "definition": "A function f : X → Y that is both one-one (f(x₁) = f(x₂) ⇒ x₁ = x₂) and onto (for every y ∈ Y there exists x ∈ X with f(x) = y, i.e., Range(f) = Y).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercise 1.2 Q10 (Rational Bijection on Punctured Real Lines)",
+              "problem": "Let A = ℝ − {3} and B = ℝ − {1}. Show that f : A → B defined by f(x) = (x − 2) ÷ (x − 3) is bijective (both one-one and onto).",
+              "given": "Domain A = ℝ − {3}, Codomain B = ℝ − {1}, f(x) = (x − 2) ÷ (x − 3).",
+              "formula": "One-one: f(x₁) = f(x₂) ⇒ x₁ = x₂. Onto: Solve y = (x − 2) ÷ (x − 3) for x and confirm x ∈ A.",
+              "substitution": "One-one: (x₁ − 2) ÷ (x₁ − 3) = (x₂ − 2) ÷ (x₂ − 3). Cross-multiply: (x₁ − 2)(x₂ − 3) = (x₂ − 2)(x₁ − 3).",
+              "calculation": "Expand: x₁x₂ − 3x₁ − 2x₂ + 6 = x₁x₂ − 2x₁ − 3x₂ + 6 ⇒ −3x₁ − 2x₂ = −2x₁ − 3x₂ ⇒ x₂ = x₁ (One-One!). Onto: Let y ∈ ℝ − {1}. Then y(x − 3) = x − 2 ⇒ xy − 3y = x − 2 ⇒ x(y − 1) = 3y − 2 ⇒ x = (3y − 2) ÷ (y − 1). Since y ≠ 1, x ∈ ℝ. Could x = 3? If (3y − 2) ÷ (y − 1) = 3 ⇒ 3y − 2 = 3y − 3 ⇒ −2 = −3 (impossible!). Thus x ∈ A and f(x) = y (Onto!).",
+              "finalAnswer": "f is both one-one and onto, hence bijective.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 12 (Odd-Even Piecewise Bijection on ℕ)",
+              "problem": "Show that f : ℕ → ℕ defined by f(x) = x + 1 (if x is odd) and f(x) = x − 1 (if x is even) is bijective.",
+              "given": "Domain = Codomain = ℕ = {1, 2, 3, ...}.",
+              "formula": "Test 4 parity cases for f(x₁) = f(x₂); exhibit explicit pre-image for any odd or even y ∈ ℕ.",
+              "substitution": "If x₁ is odd & x₂ is even: x₁ + 1 = x₂ − 1 ⇒ x₂ − x₁ = 2 (impossible since even − odd is ALWAYS odd, never 2!). Similarly x₁ even, x₂ odd is impossible.",
+              "calculation": "Thus x₁, x₂ share the same parity. Both odd ⇒ x₁ + 1 = x₂ + 1 ⇒ x₁ = x₂. Both even ⇒ x₁ − 1 = x₂ − 1 ⇒ x₁ = x₂ ⇒ One-One! Onto: Any odd y = 2r + 1 (r ≥ 0) has even pre-image x = 2r + 2 ∈ ℕ since f(2r + 2) = 2r + 1; any even y = 2r (r ≥ 1) has odd pre-image x = 2r − 1 ∈ ℕ since f(2r − 1) = 2r ⇒ Onto!",
+              "finalAnswer": "f is bijective (swaps consecutive odd-even pairs: 1↔2, 3↔4, 5↔6, ...).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Algebraic & Graphical Tests for One-One (Injectivity) and Onto (Surjectivity)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "proof",
+                  "question": "Prove f(x) = 1 ÷ x from ℝ − {0} → ℝ − {0} is bijective, and explain why replacing the domain ℝ − {0} with ℕ preserves injectivity while destroying surjectivity (Exercise 1.2 Q1)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Piecewise & Rational Function Bijectivity Proofs (Ex 1.2 Q9–Q10)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 11,
+                  "type": "proof",
+                  "question": "Check whether f : ℕ → ℕ defined by f(n) = (n + 1) ÷ 2 (n odd) and f(n) = n ÷ 2 (n even) is one-one and onto (Exercise 1.2 Q9: onto YES, one-one NO since f(1) = f(2) = 1!)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Special Functions ([x], |x|, sgn(x)) & Finite vs Infinite Set Contrast",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "conceptual",
+                  "question": "Give explicit counterexamples proving Greatest Integer [x], Modulus |x|, and Signum sgn(x) on ℝ → ℝ are neither one-one nor onto (Exercise 1.2 Q3–Q5)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Algebraic & Graphical Tests for One-One (Injectivity) and Onto (Surjectivity)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "horizontal line test injective parabola line",
+              "search_video_query": "animated short video one one onto bijective functions",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Compare Figs. 1.3–1.4: Line y = 2x (every horizontal line hits exactly once → bijective) vs Parabola y = x² (y = 1 hits x = ±1 → fails one-one; y = −2 hits nowhere → fails onto)."
+            },
+            {
+              "concept_title": "Piecewise & Rational Function Bijectivity Proofs (Ex 1.2 Q9–Q10)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "rational function hyperbola asymptotes bijective graph",
+              "search_video_query": "animated short video proving rational function bijective",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = (x − 2) ÷ (x − 3) with dashed vertical asymptote x = 3 (removed from domain) and horizontal asymptote y = 1 (removed from codomain), showing every remaining horizontal line cuts once."
+            },
+            {
+              "concept_title": "Special Functions ([x], |x|, sgn(x)) & Finite vs Infinite Set Contrast",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "mapping arrow diagrams injective surjective bijective",
+              "search_video_query": "animated short video finite set one one onto",
+              "diagram_type": "shape",
+              "what_to_make": "Reproduce Fig. 1.2(i–iv) four oval arrow diagrams showing (i) One-one into, (ii) Many-one into, (iii) Many-one onto, and (iv) Bijective (1-to-1 and onto)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-17",
+          "title": "Session 3: Counting Relations/Functions, Composition Bridge & Miscellaneous Mastery",
+          "description": "Solving high-weightage CBSE board counting problems on finite sets (Misc Examples 22–24, Misc Ex Q4, Q6, Q7), proving f(x) = x ÷ (1 + |x|) bijectivity, and bridging composition/invertibility to Chapter 2.",
+          "subtopics": [
+            "1.4 Brief Bridge for Chapter 2: Composition g ∘ f & Invertibility ⇔ Bijectivity (Examples 15–17)",
+            "Counting One-One, Onto & Equivalence Relations on Finite Sets (Misc Examples 22–24, Misc Ex Q4, Q6, Q7)",
+            "Counterexamples in Function Algebra: Sum of One-One/Onto Maps Need Not Preserve Property (Misc Examples 25–26)",
+            "Miscellaneous Exercise High-Yield Proofs (Misc Ex Q1–Q5)"
+          ],
+          "key_concepts": [
+            "Counting Special Relations & Bijections on Finite Sets (Examples 22–24)",
+            "Bijectivity of Modulus-Rational Map f(x) = x ÷ (1 + |x|) (Misc Ex Q1)",
+            "Composition & Invertibility Bridge to Inverse Trig (Section 1.4)"
+          ],
+          "success_criteria": "Student systematically counts restricted reflexive/symmetric/transitive/equivalence relations on {1, 2, 3}, proves bijectivity of piecewise-modulus rational functions, and knows invertibility requires bijectivity.",
+          "common_misconceptions": [
+            "Assuming if f and g are one-one (or onto), then f + g is also one-one (or onto) — Misc Examples 25 & 26 disprove both!",
+            "Forgetting that when adding one new pair to a partial equivalence relation, BOTH symmetry AND transitivity closures must be checked together."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Invertible Function",
+              "definition": "A function f : X → Y is invertible iff there exists g : Y → X such that g ∘ f = I_X and f ∘ g = I_Y, which holds if and only if f is bijective.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Miscellaneous Exercise Q1 (Bijectivity of f(x) = x ÷ (1 + |x|))",
+              "problem": "Show that f : ℝ → (−1, 1) defined by f(x) = x ÷ (1 + |x|) is one-one and onto.",
+              "given": "Domain = ℝ, Codomain = (−1, 1); f(x) = x ÷ (1 + x) for x ≥ 0, and f(x) = x ÷ (1 − x) for x < 0.",
+              "formula": "Check sign preservation + f(x₁) = f(x₂) ⇒ x₁ = x₂; solve y = f(x) piecewise for y ≥ 0 and y < 0.",
+              "substitution": "Note f(x) ≥ 0 iff x ≥ 0, and f(x) < 0 iff x < 0, so f(x₁) = f(x₂) forces x₁ and x₂ to have the SAME sign.",
+              "calculation": "One-One: Case x₁, x₂ ≥ 0: x₁ ÷ (1 + x₁) = x₂ ÷ (1 + x₂) ⇒ x₁ + x₁x₂ = x₂ + x₁x₂ ⇒ x₁ = x₂. Case x₁, x₂ < 0: x₁ ÷ (1 − x₁) = x₂ ÷ (1 − x₂) ⇒ x₁ − x₁x₂ = x₂ − x₁x₂ ⇒ x₁ = x₂. Onto: If 0 ≤ y < 1, set x = y ÷ (1 − y) ≥ 0 ⇒ f(x) = [y ÷ (1 − y)] ÷ [1 + y ÷ (1 − y)] = y. If −1 < y < 0, set x = y ÷ (1 + y) < 0 ⇒ f(x) = [y ÷ (1 + y)] ÷ [1 − y ÷ (1 + y)] = y.",
+              "finalAnswer": "f is both one-one and onto (bijective).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Miscellaneous Example 23 (Counting Reflexive & Transitive, Non-Symmetric Relations)",
+              "problem": "On A = {1, 2, 3}, find the number of relations containing (1, 2) and (2, 3) that are reflexive and transitive but NOT symmetric.",
+              "given": "Base pairs: (1, 2), (2, 3); must include reflexive (1, 1), (2, 2), (3, 3); transitivity forces (1, 3).",
+              "formula": "Start with minimal closure R₁ and test adding subsets of the 3 remaining pairs {(2, 1), (3, 2), (3, 1)}.",
+              "substitution": "R₁ = {(1,1),(2,2),(3,3),(1,2),(2,3),(1,3)} — valid (not symmetric). Adding only (2, 1) → R₂ (check transitivity: (2,1)&(1,3)⇒(2,3) already in R₂ → valid!). Adding only (3, 2) → R₃ (check: (1,2)&(2,3) OK, (3,2)&(2,3)⇒(3,3) OK → valid!).",
+              "calculation": "Adding (3, 1) alone forces (3,1)&(1,2)⇒(3,2) AND (2,3)&(3,1)⇒(2,1) → becomes universal (symmetric, rejected!). Adding both (2,1) and (3,2) forces (3,2)&(2,1)⇒(3,1) → universal (symmetric, rejected!). Total = 3 relations (R₁, R₂, R₃).",
+              "finalAnswer": "3",
+              "unit": "relations"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Counting Special Relations & Bijections on Finite Sets (Examples 22–24)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 16,
+                  "type": "competency",
+                  "question": "On A = {1, 2, 3}, determine (a) the number of equivalence relations containing (1, 2) (Misc Ex Q7: 2) and (b) the number of reflexive & symmetric but NOT transitive relations containing (1, 2) and (1, 3) (Misc Ex Q6: 1)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Bijectivity of Modulus-Rational Map f(x) = x ÷ (1 + |x|) (Misc Ex Q1)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 15,
+                  "type": "proof",
+                  "question": "Check whether f(x) = x² − x and g(x) = 2|x − 1 ÷ 2| − 1 are equal functions on A = {−1, 0, 1, 2} (Misc Ex Q5), and show f + g need not be one-one using sin x and cos x on [0, π ÷ 2] (Misc Ex 26)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Composition & Invertibility Bridge to Inverse Trig (Section 1.4)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 12,
+                  "type": "numerical",
+                  "question": "For f(x) = cos x and g(x) = 3x², compute (g ∘ f)(x) and (f ∘ g)(x) to show g ∘ f ≠ f ∘ g (Example 16), and find the inverse of f(x) = 4x + 3 on ℕ → Y (Example 17)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Counting Special Relations & Bijections on Finite Sets (Examples 22–24)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "counting equivalence relations decision tree finite",
+              "search_video_query": "counting equivalence relations on set 1 2 3",
+              "diagram_type": "flowchart",
+              "what_to_make": "Branching closure tree starting from R₁ = {(1,1),(2,2),(3,3),(1,2),(2,3),(1,3)} testing additions of (2,1), (3,2), and (3,1), marking the 3 valid non-symmetric outcomes vs forced universal collapse."
+            },
+            {
+              "concept_title": "Bijectivity of Modulus-Rational Map f(x) = x ÷ (1 + |x|) (Misc Ex Q1)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "sigmoid rational function bounded minus one",
+              "search_video_query": "graph of x over 1 plus mod x",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = x ÷ (1 + |x|) for x ∈ [−8, 8] smoothly rising between horizontal asymptotes y = −1 and y = +1 through (0, 0), visually confirming strict injectivity and range (−1, 1)."
+            },
+            {
+              "concept_title": "Composition & Invertibility Bridge to Inverse Trig (Section 1.4)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "function composition chain diagram a b",
+              "search_video_query": "animated short video composition and inverse functions",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 1.5 three-set bridge: A (x) →[f] B (f(x)) →[g] C (g(f(x))) with lower direct arc g ∘ f, paired with inverse return arrow f⁻¹ when f is bijective."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Inverse Trigonometric Functions",
+      "session_count": 2,
+      "ncert_pdf_filename": "lemh102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-18",
+          "2026-12-19"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Domains & Principal Value Branches (All 6 Functions)",
+          "Graphs by Reflection Across y = x",
+          "Negative Argument Evaluation (−θ vs π − θ)",
+          "f⁻¹(f(x)) Folding Back into Principal Branch",
+          "Trigonometric Substitutions for Simplest Form",
+          "Board-Favorite Simplifications & Misc Identities"
+        ],
+        "summary_60s": [
+          "Because trig functions are periodic (many-one), we restrict their domains to make them bijective; the inverse graphs are mirror reflections of the restricted trig graphs across the line y = x (NEVER confuse sin⁻¹x with (sin x)⁻¹ = 1 ÷ sin x!).",
+          "Group 1 (Range centred at 0, odd/symmetric): sin⁻¹x ∈ [−π ÷ 2, π ÷ 2] (domain [−1, 1]); tan⁻¹x ∈ (−π ÷ 2, π ÷ 2) (domain ℝ); cosec⁻¹x ∈ [−π ÷ 2, π ÷ 2] − {0} (domain ℝ − (−1, 1)). Negative input pulls straight out as −θ!",
+          "Group 2 (Range in [0, π]): cos⁻¹x ∈ [0, π] (domain [−1, 1]); cot⁻¹x ∈ (0, π) (domain ℝ); sec⁻¹x ∈ [0, π] − {π ÷ 2} (domain ℝ − (−1, 1)). Negative input maps to π − θ (2nd quadrant)!",
+          "Cancellation Guardrail: sin⁻¹(sin x) = x ONLY when x ∈ [−π ÷ 2, π ÷ 2], and cos⁻¹(cos x) = x ONLY when x ∈ [0, π]. Otherwise fold the angle into the principal branch first (e.g., sin⁻¹(sin 3π ÷ 5) = 2π ÷ 5, NOT 3π ÷ 5!).",
+          "Standard Simplification Substitutions: √(a² − x²) → x = a sin θ or a cos θ; √(a² + x²) → x = a tan θ; √(x² − a²) → x = a sec θ; (1 − cos x) ÷ (1 + cos x) → tan²(x ÷ 2); (cos x ± sin x) → divide by cos x to form tan(π ÷ 4 ± x).",
+          "Key Inverse Identities on valid domains: 3 sin⁻¹x = sin⁻¹(3x − 4x³), 3 cos⁻¹x = cos⁻¹(4x³ − 3x), 2 tan⁻¹x = sin⁻¹(2x ÷ (1 + x²)) = cos⁻¹((1 − x²) ÷ (1 + x²))."
+        ],
+        "flashcards": [
+          {
+            "front": "List the exact Domains and Principal Value Branches (Ranges) of all 6 inverse trig functions.",
+            "back": "sin⁻¹: [−1,1]→[−π÷2, π÷2]; cos⁻¹: [−1,1]→[0, π]; tan⁻¹: ℝ→(−π÷2, π÷2); cot⁻¹: ℝ→(0, π); cosec⁻¹: ℝ−(−1,1)→[−π÷2, π÷2]−{0}; sec⁻¹: ℝ−(−1,1)→[0, π]−{π÷2}.",
+            "tag": "Must-Memorise Table"
+          },
+          {
+            "front": "Evaluate the negative-input pair: sin⁻¹(−1 ÷ 2) vs cos⁻¹(−1 ÷ 2) vs cot⁻¹(−1 ÷ √3).",
+            "back": "sin⁻¹(−1 ÷ 2) = −π ÷ 6 (Group 1: −θ); cos⁻¹(−1 ÷ 2) = π − π ÷ 3 = 2π ÷ 3 (Group 2: π − θ); cot⁻¹(−1 ÷ √3) = π − π ÷ 3 = 2π ÷ 3 (Group 2: π − θ).",
+            "tag": "Negative Input Trap"
+          },
+          {
+            "front": "Evaluate cos⁻¹(cos 7π ÷ 6) and sin⁻¹(sin 2π ÷ 3) — DO NOT cancel blindly!",
+            "back": "cos⁻¹(cos 7π ÷ 6) = cos⁻¹(cos(2π − 5π ÷ 6)) = 5π ÷ 6 ∈ [0, π]. sin⁻¹(sin 2π ÷ 3) = sin⁻¹(sin(π − π ÷ 3)) = π ÷ 3 ∈ [−π ÷ 2, π ÷ 2].",
+            "tag": "Ex 2.2 Q10 & Q13 Trap"
+          },
+          {
+            "front": "Evaluate tan⁻¹(√3) − sec⁻¹(−2) (Ex 2.1 Q14) and tan⁻¹(√3) − cot⁻¹(−√3) (Ex 2.2 Q15).",
+            "back": "Q14: π ÷ 3 − (π − π ÷ 3) = π ÷ 3 − 2π ÷ 3 = −π ÷ 3. Q15: π ÷ 3 − (π − π ÷ 6) = π ÷ 3 − 5π ÷ 6 = −π ÷ 2.",
+            "tag": "Board MCQ"
+          },
+          {
+            "front": "Which substitution simplifies (a) √(a² − x²), (b) √(1 + x²), and (c) √(x² − 1)?",
+            "back": "(a) x = a sin θ (or a cos θ); (b) x = tan θ; (c) x = sec θ (or cosec θ).",
+            "tag": "Substitution Toolkit"
+          },
+          {
+            "front": "How do you simplify cos x ÷ (1 − sin x) inside tan⁻¹ (Example 4)?",
+            "back": "Rewrite cos x = cos²(x ÷ 2) − sin²(x ÷ 2) and 1 − sin x = (cos(x ÷ 2) − sin(x ÷ 2))², cancel one factor, divide by cos(x ÷ 2) → tan(π ÷ 4 + x ÷ 2) ⇒ π ÷ 4 + x ÷ 2.",
+            "tag": "High-Yield Trick"
+          },
+          {
+            "front": "What is sin(tan⁻¹x) for |x| < 1 (Misc Ex Q13)?",
+            "back": "Let tan⁻¹x = θ ⇒ tan θ = x ÷ 1 ⇒ hypotenuse = √(1 + x²) ⇒ sin θ = x ÷ √(1 + x²).",
+            "tag": "Right-Triangle Trick"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the value of tan⁻¹(1) + cos⁻¹(−1 ÷ 2) + sin⁻¹(−1 ÷ 2) (Ex 2.1 Q11).",
+            "answer": "π ÷ 4 + 2π ÷ 3 + (−π ÷ 6) = (3π + 8π − 2π) ÷ 12 = 9π ÷ 12 = 3π ÷ 4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Principal values π ÷ 4, 2π ÷ 3, −π ÷ 6 (0.5m)",
+              "Sum = 3π ÷ 4 (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate tan⁻¹(tan 3π ÷ 4) (Ex 2.2 Q11).",
+            "answer": "3π ÷ 4 ∉ (−π ÷ 2, π ÷ 2); tan(3π ÷ 4) = tan(π − π ÷ 4) = −tan(π ÷ 4) = tan(−π ÷ 4) ⇒ −π ÷ 4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Folds 3π ÷ 4 into (−π ÷ 2, π ÷ 2) (0.5m)",
+              "−π ÷ 4 (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate cos⁻¹(cos 13π ÷ 6) (Misc Ex Q1).",
+            "answer": "13π ÷ 6 = 2π + π ÷ 6 ⇒ cos(13π ÷ 6) = cos(π ÷ 6) ⇒ π ÷ 6 ∈ [0, π].",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Writes 2π + π ÷ 6 (0.5m)",
+              "π ÷ 6 (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate tan⁻¹[2 cos(2 sin⁻¹(1 ÷ 2))] (Ex 2.2 Q8).",
+            "answer": "sin⁻¹(1 ÷ 2) = π ÷ 6 ⇒ 2(π ÷ 6) = π ÷ 3 ⇒ 2 cos(π ÷ 3) = 2(1 ÷ 2) = 1 ⇒ tan⁻¹(1) = π ÷ 4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Innermost sin⁻¹(1 ÷ 2) = π ÷ 6 → 2 cos(π ÷ 3) = 1 (0.5m)",
+              "tan⁻¹(1) = π ÷ 4 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find sin(π ÷ 3 − sin⁻¹(−1 ÷ 2)) (Ex 2.2 Q14).",
+            "answer": "sin⁻¹(−1 ÷ 2) = −π ÷ 6 ⇒ sin(π ÷ 3 + π ÷ 6) = sin(π ÷ 2) = 1.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "sin⁻¹(−1 ÷ 2) = −π ÷ 6 (0.5m)",
+              "sin(π ÷ 2) = 1 (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-18",
+          "title": "Session 1: Principal Value Branches, Graphs & Principal Value Evaluations",
+          "description": "Deriving the restricted bijective branches of all six trigonometric functions, sketching inverse graphs via reflection across y = x, and evaluating principal values for positive, negative, and out-of-branch angles.",
+          "subtopics": [
+            "2.1–2.2 Domain Restrictions Making Trig Functions Bijective & Principal Value Table (p. 25)",
+            "Graphs of sin⁻¹x, cos⁻¹x, tan⁻¹x, cot⁻¹x, sec⁻¹x, cosec⁻¹x via Reflection in y = x (Figs. 2.1–2.6)",
+            "Evaluating Principal Values with Positive & Negative Arguments (Examples 1–2, Ex 2.1 Q1–Q14)",
+            "Folding Out-of-Branch Angles in f⁻¹(f(x)) (Example 6, Ex 2.2 Q10–Q15, Misc Ex Q1–Q2)"
+          ],
+          "key_concepts": [
+            "Domains, Principal Value Branches & Open vs Closed Endpoints",
+            "Graphs of Inverse Trigonometric Functions (Mirror Reflection in y = x)",
+            "Evaluating Principal Values & Folding f⁻¹(f(x)) into Principal Range"
+          ],
+          "success_criteria": "Student recalls all 6 domains/ranges including open vs closed brackets and excluded points ({0}, {π ÷ 2}), sketches all 6 graphs, and evaluates any principal value or f⁻¹(f(θ)) without blind cancellation errors.",
+          "common_misconceptions": [
+            "Writing cos⁻¹(−1 ÷ 2) = −π ÷ 3 instead of 2π ÷ 3 (forgetting cos⁻¹, cot⁻¹, sec⁻¹ live in [0, π], never negative!).",
+            "Confusing closed brackets [−π ÷ 2, π ÷ 2] for sin⁻¹x with open brackets (−π ÷ 2, π ÷ 2) for tan⁻¹x (Ex 2.1 Q13 tests this!).",
+            "Cancelling sin⁻¹(sin 3π ÷ 5) directly to 3π ÷ 5 instead of folding into [−π ÷ 2, π ÷ 2] to get 2π ÷ 5."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Principal Value Branch",
+              "definition": "The standard chosen range interval on which an inverse trigonometric function is single-valued (e.g., [−π ÷ 2, π ÷ 2] for sin⁻¹, [0, π] for cos⁻¹); the output inside this interval is the principal value.",
+              "si_units": "rad"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 26,
+              "exact_heading": "Example 2 & Exercise 2.1 Q14 (Negative Principal Values)",
+              "problem": "Find the principal value of (a) cot⁻¹(−1 ÷ √3) and (b) tan⁻¹(√3) − sec⁻¹(−2).",
+              "given": "Principal ranges: cot⁻¹ ∈ (0, π), tan⁻¹ ∈ (−π ÷ 2, π ÷ 2), sec⁻¹ ∈ [0, π] − {π ÷ 2}.",
+              "formula": "For Group 2 functions (cos⁻¹, cot⁻¹, sec⁻¹) with negative input −k (k > 0): angle = π − θ where θ ∈ (0, π ÷ 2).",
+              "substitution": "(a) cot y = −1 ÷ √3 = −cot(π ÷ 3) = cot(π − π ÷ 3). (b) tan⁻¹(√3) = π ÷ 3; sec y = −2 = −sec(π ÷ 3) = sec(π − π ÷ 3).",
+              "calculation": "(a) y = 2π ÷ 3 ∈ (0, π). (b) sec⁻¹(−2) = 2π ÷ 3 ∈ [0, π] − {π ÷ 2} ⇒ tan⁻¹(√3) − sec⁻¹(−2) = π ÷ 3 − 2π ÷ 3 = −π ÷ 3.",
+              "finalAnswer": "(a) 2π ÷ 3; (b) −π ÷ 3",
+              "unit": "rad"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 30,
+              "exact_heading": "Example 6 & Misc Ex Q2 (Folding Angles into Principal Branch)",
+              "problem": "Evaluate (a) sin⁻¹(sin 3π ÷ 5) and (b) tan⁻¹(tan 7π ÷ 6).",
+              "given": "3π ÷ 5 ∉ [−π ÷ 2, π ÷ 2]; 7π ÷ 6 ∉ (−π ÷ 2, π ÷ 2).",
+              "formula": "Use sin(π − θ) = sin θ and tan(π + θ) = tan θ to move the angle inside the principal range.",
+              "substitution": "(a) sin(3π ÷ 5) = sin(π − 3π ÷ 5) = sin(2π ÷ 5). (b) tan(7π ÷ 6) = tan(π + π ÷ 6) = tan(π ÷ 6).",
+              "calculation": "(a) 2π ÷ 5 ∈ [−π ÷ 2, π ÷ 2] ⇒ sin⁻¹(sin 2π ÷ 5) = 2π ÷ 5. (b) π ÷ 6 ∈ (−π ÷ 2, π ÷ 2) ⇒ tan⁻¹(tan π ÷ 6) = π ÷ 6.",
+              "finalAnswer": "(a) 2π ÷ 5; (b) π ÷ 6",
+              "unit": "rad"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Domains, Principal Value Branches & Open vs Closed Endpoints",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 27,
+                  "type": "conceptual",
+                  "question": "Find the domain and principal range of all 6 inverse trig functions, and explain why y = 0 is excluded from cosec⁻¹x and y = π ÷ 2 is excluded from sec⁻¹x (Exercise 2.1 Q13)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Graphs of Inverse Trigonometric Functions (Mirror Reflection in y = x)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 20,
+                  "type": "conceptual",
+                  "question": "Explain how reflecting y = sin x on [−π ÷ 2, π ÷ 2] and y = tan x on (−π ÷ 2, π ÷ 2) across y = x produces the bounded/asymptotic graphs of y = sin⁻¹x (Fig. 2.1) and y = tan⁻¹x (Fig. 2.5)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Evaluating Principal Values & Folding f⁻¹(f(x)) into Principal Range",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 27,
+                  "type": "numerical",
+                  "question": "Compute cos⁻¹(1 ÷ 2) + 2 sin⁻¹(1 ÷ 2) (Ex 2.1 Q12: 2π ÷ 3) and tan⁻¹(√3) − cot⁻¹(−√3) (Ex 2.2 Q15: −π ÷ 2)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Domains, Principal Value Branches & Open vs Closed Endpoints",
+              "preferred_tool": "draw_table",
+              "search_image_query": "inverse trigonometric functions domain range table",
+              "search_video_query": "animated short video principal value branch inverse trig",
+              "diagram_type": "table",
+              "what_to_make": "Master 6-row NCERT summary table (p. 32) colour-grouped into Group 1 ([−π÷2, π÷2] family: sin⁻¹, tan⁻¹, cosec⁻¹) and Group 2 ([0, π] family: cos⁻¹, cot⁻¹, sec⁻¹) with negative-argument rules."
+            },
+            {
+              "concept_title": "Graphs of Inverse Trigonometric Functions (Mirror Reflection in y = x)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "arcsin arccos arctan graphs reflection line",
+              "search_video_query": "animated short video graphs of inverse trig functions",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 2.1(iii): y = sin x on [−π ÷ 2, π ÷ 2], mirror line y = x (dashed), and reflected y = sin⁻¹x on [−1, 1], plus y = tan⁻¹x bounded between horizontal asymptotes y = ±π ÷ 2."
+            },
+            {
+              "concept_title": "Evaluating Principal Values & Folding f⁻¹(f(x)) into Principal Range",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "unit circle quadrants principal value branches",
+              "search_video_query": "animated short video unit circle inverse trig quadrants",
+              "diagram_type": "shape",
+              "what_to_make": "Unit circle showing Q-I (all 6 positive), Q-IV (negative branch for sin⁻¹, tan⁻¹, cosec⁻¹), and Q-II (negative branch π − θ for cos⁻¹, cot⁻¹, sec⁻¹), leaving Q-III completely unused!"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2026-12-19",
+          "title": "Session 2: Simplifying Inverse Trig Expressions, Substitutions & Miscellaneous Proofs",
+          "description": "Converting complex algebraic/trigonometric expressions inside inverse trig functions to simplest form via targeted substitutions (Examples 3–5, Ex 2.2 Q1–Q9) and conquering Miscellaneous Exercise proofs and equations (Misc Ex Q3–Q14).",
+          "subtopics": [
+            "2.3 Substitutions for Radical Forms: √(a² − x²), √(1 + x²), √(x² − 1) (Examples 3 & 5, Ex 2.2 Q1–Q7)",
+            "Half-Angle & Tangent-Sum Simplifications: (cos x − sin x) ÷ (cos x + sin x) & √[(1 − cos x) ÷ (1 + cos x)] (Example 4, Ex 2.2 Q4–Q5)",
+            "Right-Triangle Conversions & Proving Inverse Trig Identities (Ex 2.2 Q12, Misc Ex Q3–Q10)",
+            "Solving Inverse Trigonometric Equations & Checking Extraneous Roots (Misc Ex Q11–Q14)"
+          ],
+          "key_concepts": [
+            "Algebraic-to-Trigonometric Substitutions & Simplest Form (Ex 2.2 Q1–Q9)",
+            "Half-Angle Simplifications & Composite Inverse Identities (Example 4, Misc Q8–Q10)",
+            "Inverse Trig Equations & Extraneous Root Filtering (Misc Ex Q11–Q14)"
+          ],
+          "success_criteria": "Student chooses the exact trigonometric substitution on sight, applies domain restrictions accurately when taking square roots, and filters out invalid/extraneous solutions in inverse trig equations.",
+          "common_misconceptions": [
+            "Forgetting to verify candidate roots back in the original equation (in Misc Ex Q14: sin⁻¹(1 − x) − 2 sin⁻¹x = π ÷ 2 gives x = 0 and x = 1 ÷ 2 algebraically, yet x = 1 ÷ 2 FAILS upon back-substitution!).",
+            "Writing √(1 − sin²θ) = cos θ without checking whether θ lies in the quadrant where cos θ ≥ 0."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Simplest Form of Inverse Trig Expression",
+              "definition": "Reducing a compound expression f⁻¹(algebraic/trig expression in x) to a linear expression in x or a single standard inverse trig function by valid substitution within the stated domain.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 28,
+              "exact_heading": "Example 4 & Exercise 2.2 Q5 (Simplifying tan⁻¹ with cos x & sin x)",
+              "problem": "Express (a) tan⁻¹[cos x ÷ (1 − sin x)] (−3π ÷ 2 < x < π ÷ 2) and (b) tan⁻¹[(cos x − sin x) ÷ (cos x + sin x)] (−π ÷ 4 < x < 3π ÷ 4) in simplest form.",
+              "given": "(a) −3π ÷ 2 < x < π ÷ 2 ⇒ −π ÷ 2 < π ÷ 4 + x ÷ 2 < π ÷ 2; (b) −π ÷ 4 < x < 3π ÷ 4 ⇒ −π ÷ 2 < π ÷ 4 − x < π ÷ 2.",
+              "formula": "(a) cos x = cos²(x ÷ 2) − sin²(x ÷ 2) and 1 − sin x = (cos(x ÷ 2) − sin(x ÷ 2))²; (b) divide numerator & denominator by cos x.",
+              "substitution": "(a) Fraction = [cos(x ÷ 2) + sin(x ÷ 2)] ÷ [cos(x ÷ 2) − sin(x ÷ 2)] = [1 + tan(x ÷ 2)] ÷ [1 − tan(x ÷ 2)]. (b) Fraction = (1 − tan x) ÷ (1 + tan x).",
+              "calculation": "(a) tan⁻¹[tan(π ÷ 4 + x ÷ 2)] = π ÷ 4 + x ÷ 2. (b) tan⁻¹[tan(π ÷ 4 − x)] = π ÷ 4 − x.",
+              "finalAnswer": "(a) π ÷ 4 + x ÷ 2; (b) π ÷ 4 − x",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 29,
+              "exact_heading": "Exercise 2.2 Q3 & Q7 (Radical & Cubic Tangent Substitutions)",
+              "problem": "Simplify (a) tan⁻¹[(√(1 + x²) − 1) ÷ x] (x ≠ 0) and (b) tan⁻¹[(3a²x − x³) ÷ (a³ − 3ax²)] (|x| < a ÷ √3).",
+              "given": "Substitutions: (a) x = tan θ, θ ∈ (−π ÷ 2, π ÷ 2) − {0}; (b) x = a tan θ, θ ∈ (−π ÷ 6, π ÷ 6).",
+              "formula": "(a) 1 + tan²θ = sec²θ, (1 − cos θ) ÷ sin θ = tan(θ ÷ 2); (b) tan 3θ = (3 tan θ − tan³θ) ÷ (1 − 3 tan²θ).",
+              "substitution": "(a) (sec θ − 1) ÷ tan θ = (1 − cos θ) ÷ sin θ = [2 sin²(θ ÷ 2)] ÷ [2 sin(θ ÷ 2) cos(θ ÷ 2)]. (b) (3a³ tan θ − a³ tan³θ) ÷ (a³ − 3a³ tan²θ).",
+              "calculation": "(a) tan⁻¹[tan(θ ÷ 2)] = θ ÷ 2 = (1 ÷ 2) tan⁻¹x (valid since θ ÷ 2 ∈ (−π ÷ 4, π ÷ 4)). (b) tan⁻¹[tan 3θ] = 3θ = 3 tan⁻¹(x ÷ a) (valid since 3θ ∈ (−π ÷ 2, π ÷ 2)).",
+              "finalAnswer": "(a) (1 ÷ 2) tan⁻¹x; (b) 3 tan⁻¹(x ÷ a)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 31,
+              "exact_heading": "Miscellaneous Exercise Q14 (Extraneous Root Check in Inverse Trig Equation)",
+              "problem": "Solve sin⁻¹(1 − x) − 2 sin⁻¹x = π ÷ 2.",
+              "given": "x ∈ [0, 1] for both terms to be defined.",
+              "formula": "Isolate sin⁻¹(1 − x) = π ÷ 2 + 2 sin⁻¹x and take sin on both sides using sin(π ÷ 2 + θ) = cos θ = 1 − 2 sin²(θ ÷ 2).",
+              "substitution": "Let sin⁻¹x = θ ⇒ sin θ = x. Then 1 − x = sin(π ÷ 2 + 2θ) = cos 2θ = 1 − 2 sin²θ = 1 − 2x².",
+              "calculation": "1 − x = 1 − 2x² ⇒ 2x² − x = 0 ⇒ x(2x − 1) = 0 ⇒ x = 0 or x = 1 ÷ 2. Back-check: At x = 0: sin⁻¹(1) − 0 = π ÷ 2 (VALID!). At x = 1 ÷ 2: sin⁻¹(1 ÷ 2) − 2 sin⁻¹(1 ÷ 2) = −π ÷ 6 ≠ π ÷ 2 (EXTRANEOUS — rejected!).",
+              "finalAnswer": "x = 0 (only)",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Algebraic-to-Trigonometric Substitutions & Simplest Form (Ex 2.2 Q1–Q9)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 29,
+                  "type": "proof",
+                  "question": "Prove 3 sin⁻¹x = sin⁻¹(3x − 4x³) for x ∈ [−1 ÷ 2, 1 ÷ 2] (Ex 2.2 Q1) and evaluate tan[(1 ÷ 2)(sin⁻¹(2x ÷ (1 + x²)) + cos⁻¹((1 − y²) ÷ (1 + y²)))] (Ex 2.2 Q9: (x + y) ÷ (1 − xy))."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Half-Angle Simplifications & Composite Inverse Identities (Example 4, Misc Q8–Q10)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 31,
+                  "type": "proof",
+                  "question": "Prove cot⁻¹[(√(1 + sin x) + √(1 − sin x)) ÷ (√(1 + sin x) − √(1 − sin x))] = x ÷ 2 for x ∈ (0, π ÷ 4) (Misc Ex Q9) and Misc Ex Q10 using x = cos 2θ."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Inverse Trig Equations & Extraneous Root Filtering (Misc Ex Q11–Q14)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 31,
+                  "type": "numerical",
+                  "question": "Solve 2 tan⁻¹(cos x) = tan⁻¹(2 cosec x) (Misc Ex Q11: x = π ÷ 4) and tan⁻¹((1 − x) ÷ (1 + x)) = (1 ÷ 2) tan⁻¹x (x > 0, Misc Ex Q12: x = 1 ÷ √3)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Algebraic-to-Trigonometric Substitutions & Simplest Form (Ex 2.2 Q1–Q9)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "trigonometric substitution patterns radicals inverse trig",
+              "search_video_query": "animated short video trig substitution inverse trigonometry",
+              "diagram_type": "table",
+              "what_to_make": "Substitution lookup table: Expression Pattern (√(a²−x²), √(a²+x²), √(x²−a²), √((a−x)÷(a+x)), 3x−4x³, 4x³−3x) → Exact Substitution → Resulting Identity."
+            },
+            {
+              "concept_title": "Half-Angle Simplifications & Composite Inverse Identities (Example 4, Misc Q8–Q10)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "simplifying inverse trigonometric expressions step flowchart",
+              "search_video_query": "simplifying inverse trig expressions class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Simplification flowchart: Inspect inside expression → (1 ± cos x) use 2 sin²/cos²(x ÷ 2) | (1 ± sin x) use (cos x÷2 ± sin x÷2)² | (cos x ± sin x) divide by cos x → Check domain bounds → Cancel f⁻¹(f(·))."
+            },
+            {
+              "concept_title": "Inverse Trig Equations & Extraneous Root Filtering (Misc Ex Q11–Q14)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "right triangle conversion sin inverse tan",
+              "search_video_query": "solving inverse trig equations extraneous roots",
+              "diagram_type": "shape",
+              "what_to_make": "Right-triangle conversion visual for sin⁻¹(3 ÷ 5) ↔ tan⁻¹(3 ÷ 4) (3–4–5 triangle) and tan⁻¹x → sin θ = x ÷ √(1 + x²) with red 'Always Back-Substitute Roots!' warning box."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Matrices",
+      "session_count": 3,
+      "ncert_pdf_filename": "lemh103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Order, Construction & Types of Matrices",
+          "Matrix Equality, Addition & Scalar Multiplication",
+          "Matrix Multiplication (Non-Commutativity & Zero Divisors)",
+          "Matrix Polynomials & Word Problems",
+          "Transpose Properties & (AB)′ = B′A′",
+          "Symmetric, Skew-Symmetric Decomposition & Invertible Matrices"
+        ],
+        "summary_60s": [
+          "An m × n matrix has m rows, n columns, and mn elements; total matrices of order m × n with k choices per entry = kᵐⁿ (e.g., 3 × 3 with entries 0 or 1 gives 2⁹ = 512 matrices!).",
+          "Key matrix types: Row (1 × n), Column (m × 1), Square (m = n), Diagonal (a_ij = 0 for i ≠ j), Scalar (diagonal with all a_ii = k), Identity I_n (scalar with k = 1), Zero O.",
+          "Addition/Subtraction requires identical order; Product AB of A_(m×n) and B_(n×p) exists ONLY when inner dimensions match (cols of A = rows of B) and has order m × p.",
+          "Matrix Multiplication Pitfalls: (1) Generally NON-COMMUTATIVE (AB ≠ BA, even for same-order square matrices — diagonal matrices of same order DO commute); (2) AB = O does NOT force A = O or B = O (zero divisors exist!).",
+          "Transpose A′ swaps rows & columns: (A′)′ = A, (kA)′ = kA′, (A + B)′ = A′ + B′, and REVERSAL LAW (AB)′ = B′A′.",
+          "Symmetric (A′ = A) vs Skew-Symmetric (A′ = −A ⇒ all diagonal entries a_ii = 0!). Every square matrix decomposes uniquely as A = (1 ÷ 2)(A + A′) [symmetric] + (1 ÷ 2)(A − A′) [skew-symmetric]. Invertible matrices satisfy AB = BA = I, inverse is UNIQUE (Theorem 3), and (AB)⁻¹ = B⁻¹A⁻¹ (Theorem 4)."
+        ],
+        "flashcards": [
+          {
+            "front": "How many 3 × 3 matrices can be formed with each entry either 0 or 1 (Ex 3.1 Q10)?",
+            "back": "There are 3 × 3 = 9 independent positions, each with 2 choices → 2⁹ = 512 matrices.",
+            "tag": "Board MCQ Favorite"
+          },
+          {
+            "front": "Give two non-zero 2 × 2 matrices whose product is the zero matrix O (Example 15).",
+            "back": "A = [[0, −1], [0, 2]] and B = [[3, 5], [0, 0]] ⇒ AB = [[0, 0], [0, 0]] = O, even though A ≠ O and B ≠ O!",
+            "tag": "Zero-Divisor Proof"
+          },
+          {
+            "front": "Why MUST every diagonal element of a skew-symmetric matrix be ZERO?",
+            "back": "Skew-symmetric means a_ji = −a_ij. Setting j = i gives a_ii = −a_ii ⇒ 2a_ii = 0 ⇒ a_ii = 0 for all i!",
+            "tag": "Core 2-Mark Proof"
+          },
+          {
+            "front": "If A and B are symmetric matrices of the same order, classify (a) AB − BA and (b) AB + BA, and state when AB is symmetric.",
+            "back": "(a) AB − BA is SKEW-SYMMETRIC ((AB − BA)′ = B′A′ − A′B′ = BA − AB = −(AB − BA)). (b) AB + BA is SYMMETRIC. AB is symmetric iff AB = BA (A and B commute — Misc Example 24).",
+            "tag": "High-Yield Theorem"
+          },
+          {
+            "front": "What matrix is BOTH symmetric AND skew-symmetric (Misc Ex Q10)?",
+            "back": "Only the square ZERO matrix O! Since A′ = A and A′ = −A ⇒ A = −A ⇒ 2A = O ⇒ A = O.",
+            "tag": "Classic MCQ"
+          },
+          {
+            "front": "State the Reversal Laws for Transpose and Inverse of a product AB.",
+            "back": "(AB)′ = B′A′ and (AB)⁻¹ = B⁻¹A⁻¹ (order ALWAYS reverses — never write A′B′ or A⁻¹B⁻¹!).",
+            "tag": "Reversal Trap"
+          },
+          {
+            "front": "If A² = A (idempotent), simplify (I + A)³ − 7A (Misc Ex Q11).",
+            "back": "(I + A)³ = I³ + 3I²A + 3IA² + A³ = I + 3A + 3A + A = I + 7A ⇒ (I + A)³ − 7A = I.",
+            "tag": "Board MCQ"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If a matrix has 24 elements, list all possible orders (and for 13 elements).",
+            "answer": "For 24: 1×24, 24×1, 2×12, 12×2, 3×8, 8×3, 4×6, 6×4 (8 orders). For 13 (prime): 1×13, 13×1.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "All 8 factor pairs of 24 (0.5m)",
+              "1×13 & 13×1 for 13 (0.5m)"
+            ]
+          },
+          {
+            "question": "X(2×n), Y(3×k), Z(2×p), W(n×3), P(p×k). Find restrictions on n, k, p for PY + WY to be defined (Ex 3.2 Q21).",
+            "answer": "PY needs k = 3 (order p × k); WY is n × k; adding PY + WY requires same order ⇒ p = n. Thus k = 3, p = n.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "PY defined ⇒ k = 3 (0.5m)",
+              "Same order for sum ⇒ p = n (0.5m)"
+            ]
+          },
+          {
+            "question": "If A = [[cos α, −sin α], [sin α, cos α]] and A + A′ = I, find α (Ex 3.3 Q12).",
+            "answer": "A + A′ = [[2 cos α, 0], [0, 2 cos α]] = [[1, 0], [0, 1]] ⇒ cos α = 1 ÷ 2 ⇒ α = π ÷ 3.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Computes 2 cos α = 1 (0.5m)",
+              "α = π ÷ 3 (0.5m)"
+            ]
+          },
+          {
+            "question": "If A = [[α, β], [γ, −α]] satisfies A² = I, find the relation between α, β, γ (Misc Ex Q9).",
+            "answer": "A² = [[α² + βγ, 0], [0, βγ + α²]] = [[1, 0], [0, 1]] ⇒ 1 − α² − βγ = 0.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Computes diagonal entry α² + βγ = 1 (0.5m)",
+              "1 − α² − βγ = 0 (0.5m)"
+            ]
+          },
+          {
+            "question": "Prove that the inverse of a square matrix A, if it exists, is unique (Theorem 3).",
+            "answer": "Let B and C both be inverses of A (AB = BA = I, AC = CA = I). Then B = BI = B(AC) = (BA)C = IC = C.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Assumes two inverses B, C (0.5m)",
+              "Uses associativity B = B(AC) = (BA)C = C (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-21",
+          "title": "Session 1: Matrix Order, Types, Equality, Addition & Scalar Multiplication",
+          "description": "Constructing matrices from element rules a_ij, classifying all 7 matrix types, solving equality equations, and applying matrix addition, subtraction, and scalar multiplication to linear matrix equations and business data.",
+          "subtopics": [
+            "3.1–3.2 Matrix Order m × n, Element Indexing a_ij & Construction (Examples 1–3, Ex 3.1 Q1–Q5)",
+            "3.3 Seven Matrix Types: Row, Column, Square, Diagonal, Scalar, Identity (I_n) & Zero (O)",
+            "3.3.1 Matrix Equality & Consistency Checks (Examples 4–5, Ex 3.1 Q6–Q10)",
+            "3.4.1–3.4.4 Matrix Addition, Subtraction, Scalar Multiplication & Linear Matrix Systems (Examples 6–11, Ex 3.2 Q1–Q12)"
+          ],
+          "key_concepts": [
+            "Matrix Order, Element Construction a_ij & Types Hierarchy",
+            "Matrix Equality & Detecting Inconsistent Matrix Equations (Ex 3.1 Q9)",
+            "Matrix Addition, Scalar Multiplication & Solving Linear Systems in X, Y"
+          ],
+          "success_criteria": "Student builds matrices cleanly from modulus/polynomial formulas, distinguishes diagonal/scalar/identity matrices, and solves coupled 2X + 3Y = P, 3X + 2Y = Q matrix equations without sign errors.",
+          "common_misconceptions": [
+            "Solving only one equation for x in Ex 3.1 Q9 (3x + 7 = 0 gives x = −7 ÷ 3, whereas 2 − 3x = 4 gives x = −2 ÷ 3 — two different values of x ⇒ NOT POSSIBLE to make matrices equal!).",
+            "Thinking every diagonal matrix is a scalar matrix (only when ALL diagonal entries are equal!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Scalar vs Identity Matrix",
+              "definition": "A square diagonal matrix with all principal diagonal entries equal to a constant k is a scalar matrix; when k = 1, it is the identity matrix I_n.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 38,
+              "exact_heading": "Example 3 (Constructing a 3 × 2 Matrix from a_ij = (1 ÷ 2)|i − 3j|)",
+              "problem": "Construct a 3 × 2 matrix A = [a_ij] whose elements are given by a_ij = (1 ÷ 2)|i − 3j|.",
+              "given": "m = 3 (i = 1, 2, 3), n = 2 (j = 1, 2).",
+              "formula": "a_ij = (1 ÷ 2)|i − 3j|.",
+              "substitution": "Row 1: a₁₁ = (1÷2)|1−3|, a₁₂ = (1÷2)|1−6|; Row 2: a₂₁ = (1÷2)|2−3|, a₂₂ = (1÷2)|2−6|; Row 3: a₃₁ = (1÷2)|3−3|, a₃₂ = (1÷2)|3−6|.",
+              "calculation": "a₁₁ = 1, a₁₂ = 5 ÷ 2; a₂₁ = 1 ÷ 2, a₂₂ = 2; a₃₁ = 0, a₃₂ = 3 ÷ 2.",
+              "finalAnswer": "A = [[1, 5 ÷ 2], [1 ÷ 2, 2], [0, 3 ÷ 2]]",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 59,
+              "exact_heading": "Exercise 3.2 Q7(ii) (Simultaneous Linear Matrix Equations)",
+              "problem": "Find 2 × 2 matrices X and Y if 2X + 3Y = [[2, 3], [4, 0]] and 3X + 2Y = [[2, −2], [−1, 5]].",
+              "given": "(1) 2X + 3Y = P = [[2, 3], [4, 0]]; (2) 3X + 2Y = Q = [[2, −2], [−1, 5]].",
+              "formula": "Eliminate Y via 3(2) − 2(1): 5X = 3Q − 2P; then Y = (1 ÷ 3)(P − 2X).",
+              "substitution": "3Q = [[6, −6], [−3, 15]]; 2P = [[4, 6], [8, 0]]; 5X = 3Q − 2P.",
+              "calculation": "5X = [[6−4, −6−6], [−3−8, 15−0]] = [[2, −12], [−11, 15]] ⇒ X = [[2 ÷ 5, −12 ÷ 5], [−11 ÷ 5, 3]]. Similarly 3(1) − 2(2): 5Y = [[6, 9], [12, 0]] − [[4, −4], [−2, 10]] = [[2, 13], [14, −10]] ⇒ Y = [[2 ÷ 5, 13 ÷ 5], [14 ÷ 5, −2]].",
+              "finalAnswer": "X = [[2 ÷ 5, −12 ÷ 5], [−11 ÷ 5, 3]]; Y = [[2 ÷ 5, 13 ÷ 5], [14 ÷ 5, −2]]",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Matrix Order, Element Construction a_ij & Types Hierarchy",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 42,
+                  "type": "numerical",
+                  "question": "Construct a 3 × 4 matrix with a_ij = (1 ÷ 2)|−3i + j| (Ex 3.1 Q5 i) and identify order, element count, and specific entries a₁₃, a₂₁, a₃₃, a₂₄, a₂₃ of the 3 × 4 matrix in Q1."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Matrix Equality & Detecting Inconsistent Matrix Equations (Ex 3.1 Q9)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 42,
+                  "type": "numerical",
+                  "question": "Solve [[x + y, 2], [5 + z, xy]] = [[6, 2], [5, 8]] (Ex 3.1 Q6 ii: z = 0, (x, y) = (2, 4) or (4, 2)) and prove why Q9 has no common x."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Matrix Addition, Scalar Multiplication & Solving Linear Systems in X, Y",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 59,
+                  "type": "numerical",
+                  "question": "Simplify cos θ [[cos θ, sin θ], [−sin θ, cos θ]] + sin θ [[sin θ, −cos θ], [cos θ, sin θ]] (Ex 3.2 Q6: I₂) and solve Ex 3.2 Q12 for x, y, z, w."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Matrix Order, Element Construction a_ij & Types Hierarchy",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "hierarchy of square diagonal scalar identity",
+              "search_video_query": "animated short video types of matrices class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Nested Venn/flowchart hierarchy: Rectangular Matrix (m × n) → Square Matrix (m = n) → Diagonal Matrix (off-diagonals 0) → Scalar Matrix (all diagonals = k) → Identity Matrix I_n (k = 1)."
+            },
+            {
+              "concept_title": "Matrix Equality & Detecting Inconsistent Matrix Equations (Ex 3.1 Q9)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "matrix equality element wise comparison checklist",
+              "search_video_query": "equality of matrices solved examples class 12",
+              "diagram_type": "table",
+              "what_to_make": "Two-step equality checker: (1) Same order? (2) Every a_ij = b_ij consistent? Highlighting Ex 3.1 Q9 conflict (x = −7 ÷ 3 vs x = −2 ÷ 3 → Not Possible)."
+            },
+            {
+              "concept_title": "Matrix Addition, Scalar Multiplication & Solving Linear Systems in X, Y",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "matrix addition scalar multiplication entry wise",
+              "search_video_query": "matrix addition scalar multiplication operations class 12",
+              "diagram_type": "shape",
+              "what_to_make": "Visual grid showing Factory A + Factory B shoes table (p. 43) adding corresponding cells and doubling every cell under scalar 2A."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-22",
+          "title": "Session 2: Matrix Multiplication, Non-Commutativity, Matrix Polynomials & Word Problems",
+          "description": "Mastering row-by-column matrix multiplication, testing dimension compatibility, verifying non-commutativity and zero divisors, computing matrix polynomials (A³ − 23A − 40I = O), and solving rotation/trigonometric and commerce word problems.",
+          "subtopics": [
+            "3.4.5 Row-by-Column Multiplication Rule (A_(m×n) · B_(n×p) = C_(m×p)) (Examples 12–13, Ex 3.2 Q3)",
+            "Non-Commutativity (AB ≠ BA, Example 14) & Zero Product of Non-Zero Matrices (Example 15)",
+            "3.4.6 Associativity, Distributivity, Matrix Polynomials & Rotation Identities (Examples 16–18, Ex 3.2 Q13–Q18)",
+            "Applied Matrix Multiplication Word Problems: Election Costs, Trust Fund Bonds & Bookshop Revenue (Example 19, Ex 3.2 Q19–Q20, Misc Q7)"
+          ],
+          "key_concepts": [
+            "Row-by-Column Multiplication, Compatibility & Non-Commutativity",
+            "Zero Divisors (AB = O with A, B ≠ O) & Matrix Polynomial Identities",
+            "Rotation Matrix F(x)F(y) = F(x + y), Half-Angle Identity (Q18) & Commerce Models"
+          ],
+          "success_criteria": "Student predicts output dimensions instantly, computes 3 × 3 products and A³, proves F(x)F(y) = F(x + y) and Ex 3.2 Q18 cleanly, and formulates row × column revenue/interest word problems.",
+          "common_misconceptions": [
+            "Expanding (A + B)² as A² + 2AB + B² (WRONG unless AB = BA! The true identity is A² + AB + BA + B²!).",
+            "Assuming AB = O implies A = O or B = O, or cancelling A from AB = AC without knowing A⁻¹ exists.",
+            "Adding scalar 6 to matrix A² − 5A instead of writing 6I (a scalar cannot be added to a matrix without multiplying by identity I!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Matrix Product AB",
+              "definition": "For A = [a_ij]_(m×n) and B = [b_jk]_(n×p), the product C = AB is the m × p matrix with entry c_ik = ∑(j=1 to n) a_ij b_jk (dot product of i-th row of A and k-th column of B).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 60,
+              "exact_heading": "Exercise 3.2 Q17 (Finding k from Matrix Equation A² = kA − 2I)",
+              "problem": "If A = [[3, −2], [4, −2]] and I = [[1, 0], [0, 1]], find k so that A² = kA − 2I.",
+              "given": "A = [[3, −2], [4, −2]], I = [[1, 0], [0, 1]].",
+              "formula": "Compute A² = A · A and equate entry-by-entry with kA − 2I.",
+              "substitution": "A² = [[3, −2], [4, −2]] · [[3, −2], [4, −2]] = [[9−8, −6+4], [12−8, −8+4]]. RHS = [[3k−2, −2k], [4k, −2k−2]].",
+              "calculation": "A² = [[1, −2], [4, −4]]. Equating corresponding entries: 3k − 2 = 1 ⇒ 3k = 3 ⇒ k = 1. Check all other entries: −2(1) = −2, 4(1) = 4, −2(1) − 2 = −4 (all match!).",
+              "finalAnswer": "k = 1",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 60,
+              "exact_heading": "Exercise 3.2 Q18 (Board-Favorite Half-Angle Matrix Identity)",
+              "problem": "If A = [[0, −tan(α ÷ 2)], [tan(α ÷ 2), 0]], prove I + A = (I − A)[[cos α, −sin α], [sin α, cos α]].",
+              "given": "Let t = tan(α ÷ 2). Then cos α = (1 − t²) ÷ (1 + t²) and sin α = 2t ÷ (1 + t²).",
+              "formula": "Compute LHS = I + A and RHS = (I − A)R(α) in terms of t and verify equality.",
+              "substitution": "LHS = [[1, −t], [t, 1]]. I − A = [[1, t], [−t, 1]]. RHS = [1 ÷ (1 + t²)] · [[1, t], [−t, 1]] · [[1 − t², −2t], [2t, 1 − t²]].",
+              "calculation": "Multiply entries of RHS numerator: (1,1): (1 − t²) + 2t² = 1 + t²; (1,2): −2t + t(1 − t²) = −t − t³ = −t(1 + t²); (2,1): −t(1 − t²) + 2t = t + t³ = t(1 + t²); (2,2): 2t² + (1 − t²) = 1 + t². Divide every entry by (1 + t²) ⇒ [[1, −t], [t, 1]] = LHS!",
+              "finalAnswer": "I + A = (I − A)[[cos α, −sin α], [sin α, cos α]] proved.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 60,
+              "exact_heading": "Exercise 3.2 Q19 (Trust Fund ₹30,000 Bond Investment via Matrix Multiplication)",
+              "problem": "Divide ₹30,000 between a 5% bond and a 7% bond using matrix multiplication to earn annual interest (a) ₹1800 and (b) ₹2000.",
+              "given": "Investment row matrix [x, 30000 − x]_(1×2); Interest rate column matrix [[5 ÷ 100], [7 ÷ 100]]_(2×1).",
+              "formula": "[x, 30000 − x] · [[0.05], [0.07]] = [Total Interest].",
+              "substitution": "0.05x + 0.07(30000 − x) = 2100 − 0.02x.",
+              "calculation": "(a) 2100 − 0.02x = 1800 ⇒ 0.02x = 300 ⇒ x = ₹15,000 (and ₹15,000 in 2nd bond). (b) 2100 − 0.02x = 2000 ⇒ 0.02x = 100 ⇒ x = ₹5,000 (and ₹25,000 in 2nd bond).",
+              "finalAnswer": "(a) ₹15,000 & ₹15,000; (b) ₹5,000 & ₹25,000",
+              "unit": "₹"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Row-by-Column Multiplication, Compatibility & Non-Commutativity",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 73,
+                  "type": "numerical",
+                  "question": "Find matrix X such that X · [[1, 2, 3], [4, 5, 6]] = [[−7, −8, −9], [2, 4, 6]] (Misc Ex Q8: X must be 2 × 2 ⇒ X = [[1, −2], [2, 0]])."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Zero Divisors (AB = O with A, B ≠ O) & Matrix Polynomial Identities",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 60,
+                  "type": "proof",
+                  "question": "For A = [[1, 0, 2], [0, 2, 1], [2, 0, 3]], prove A³ − 6A² + 7A + 2I = O (Ex 3.2 Q16), and find x if [x, −5, −1] · A · [[x], [4], [1]] = O (Misc Ex Q6: x = ±4√3)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Rotation Matrix F(x)F(y) = F(x + y), Half-Angle Identity (Q18) & Commerce Models",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 60,
+                  "type": "proof",
+                  "question": "Prove F(x)F(y) = F(x + y) for the 3 × 3 rotation matrix F(x) (Ex 3.2 Q13) and compute Market I & II total revenue and gross profit via matrix products (Misc Ex Q7)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Row-by-Column Multiplication, Compatibility & Non-Commutativity",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "matrix multiplication row times column dimension",
+              "search_video_query": "animated short video matrix multiplication row by column",
+              "diagram_type": "shape",
+              "what_to_make": "Dimension handshake graphic: A_(m × n) · B_(n × p) → circle matching inner 'n's (must match!) and outer bracket m × p (result order), with highlighted Row i sweeping across Column k."
+            },
+            {
+              "concept_title": "Zero Divisors (AB = O with A, B ≠ O) & Matrix Polynomial Identities",
+              "preferred_tool": "draw_table",
+              "search_image_query": "real number versus matrix algebra rules",
+              "search_video_query": "non commutativity zero divisors matrix algebra",
+              "diagram_type": "table",
+              "what_to_make": "Side-by-side 'Real Numbers vs Matrices' trap table: ab = ba (FAILS: AB ≠ BA), ab = 0 ⇒ a=0 or b=0 (FAILS: Example 15), (a+b)² = a²+2ab+b² (FAILS: A²+AB+BA+B²), Associative & Distributive (HOLD!)."
+            },
+            {
+              "concept_title": "Rotation Matrix F(x)F(y) = F(x + y), Half-Angle Identity (Q18) & Commerce Models",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "2d rotation matrix angle addition geometric",
+              "search_video_query": "rotation matrix composition geometric interpretation",
+              "diagram_type": "shape",
+              "what_to_make": "Unit-circle rotation diagram showing successive rotations by angle x then angle y equalling a single rotation by (x + y), visually explaining F(x)F(y) = F(x + y) and Example 23 Aⁿ = R(nθ)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-23",
+          "title": "Session 3: Transpose, Symmetric/Skew-Symmetric Decomposition & Invertible Matrices",
+          "description": "Applying transpose laws including (AB)′ = B′A′, proving and executing the unique decomposition of any square matrix into symmetric + skew-symmetric parts, proving B′AB symmetry, and establishing uniqueness & reversal law for matrix inverses.",
+          "subtopics": [
+            "3.5 Transpose A′ & Four Properties including (AB)′ = B′A′ (Examples 20–21, Ex 3.3 Q1–Q6)",
+            "3.6 Symmetric (A′ = A) & Skew-Symmetric (A′ = −A) Matrices + Theorems 1 & 2 Decomposition (Example 22, Ex 3.3 Q7–Q12)",
+            "Proofs with Symmetric/Skew-Symmetric Matrices: AB − BA, B′AB & Orthogonal A′A = I (Misc Example 24, Misc Ex Q1–Q3)",
+            "3.7 Invertible Matrices, Proof of Uniqueness of Inverse (Theorem 3) & (AB)⁻¹ = B⁻¹A⁻¹ (Theorem 4, Ex 3.4)"
+          ],
+          "key_concepts": [
+            "Transpose Laws & Reversal Law (AB)′ = B′A′",
+            "Symmetric + Skew-Symmetric Unique Decomposition (Theorem 2)",
+            "Invertible Matrices, Uniqueness Theorem & Reversal Law (AB)⁻¹ = B⁻¹A⁻¹"
+          ],
+          "success_criteria": "Student decomposes any 2 × 2 or 3 × 3 matrix cleanly into P + Q (and verifies P′ = P, Q′ = −Q, P + Q = A), proves B′AB & AB − BA symmetry properties, and reproduces Theorems 3 & 4 proofs flawlessly.",
+          "common_misconceptions": [
+            "Writing (AB)′ = A′B′ instead of B′A′ (immediately breaks proofs for AB − BA and B′AB!).",
+            "Forgetting the factor (1 ÷ 2) in P = (1 ÷ 2)(A + A′) and Q = (1 ÷ 2)(A − A′), leaving P + Q = 2A instead of A!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Symmetric & Skew-Symmetric Matrix",
+              "definition": "A square matrix A is symmetric if A′ = A (a_ji = a_ij) and skew-symmetric if A′ = −A (a_ji = −a_ij, forcing all main diagonal entries a_ii = 0).",
+              "si_units": ""
+            },
+            {
+              "concept": "Invertible Matrix",
+              "definition": "A square matrix A of order m is invertible if there exists a square matrix B of the same order such that AB = BA = I_m; B is uniquely denoted A⁻¹.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 65,
+              "exact_heading": "Example 22 (Symmetric + Skew-Symmetric Decomposition of a 3 × 3 Matrix)",
+              "problem": "Express B = [[2, −2, −4], [−1, 3, 4], [1, −2, −3]] as the sum of a symmetric matrix P and a skew-symmetric matrix Q.",
+              "given": "B = [[2, −2, −4], [−1, 3, 4], [1, −2, −3]] ⇒ B′ = [[2, −1, 1], [−2, 3, −2], [−4, 4, −3]].",
+              "formula": "B = P + Q where P = (1 ÷ 2)(B + B′) (symmetric) and Q = (1 ÷ 2)(B − B′) (skew-symmetric).",
+              "substitution": "B + B′ = [[4, −3, −3], [−3, 6, 2], [−3, 2, −6]]; B − B′ = [[0, −1, −5], [1, 0, 6], [5, −6, 0]].",
+              "calculation": "P = [[2, −3 ÷ 2, −3 ÷ 2], [−3 ÷ 2, 3, 1], [−3 ÷ 2, 1, −3]] (clearly P′ = P). Q = [[0, −1 ÷ 2, −5 ÷ 2], [1 ÷ 2, 0, 3], [5 ÷ 2, −3, 0]] (clearly Q′ = −Q, diagonal all 0). Verify P + Q = [[2, −2, −4], [−1, 3, 4], [1, −2, −3]] = B.",
+              "finalAnswer": "B = P + Q with P = [[2, −3÷2, −3÷2], [−3÷2, 3, 1], [−3÷2, 1, −3]] and Q = [[0, −1÷2, −5÷2], [1÷2, 0, 3], [5÷2, −3, 0]]",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 72,
+              "exact_heading": "Miscellaneous Exercise Q2 & Q3 (Symmetry of B′AB & Orthogonal Matrix A′A = I)",
+              "problem": "(a) Prove B′AB is symmetric or skew-symmetric according as A is symmetric or skew-symmetric. (b) Find x, y, z if A = [[0, 2y, z], [x, y, −z], [x, −y, z]] satisfies A′A = I.",
+              "given": "(a) A′ = ±A; (b) A′A = I₃.",
+              "formula": "(a) (B′AB)′ = B′A′(B′)′ = B′A′B. (b) Multiply A′A and equate diagonal entries to 1 (off-diagonals to 0).",
+              "substitution": "(a) If A′ = A ⇒ (B′AB)′ = B′AB (symmetric). If A′ = −A ⇒ (B′AB)′ = −B′AB (skew-symmetric). (b) Diagonal entries of A′A: 2x² = 1, 6y² = 1, 3z² = 1.",
+              "calculation": "(b) x² = 1 ÷ 2 ⇒ x = ±1 ÷ √2; y² = 1 ÷ 6 ⇒ y = ±1 ÷ √6; z² = 1 ÷ 3 ⇒ z = ±1 ÷ √3. Off-diagonals: xy − xy = 0, −xz + xz = 0, 2y² − y² − y² = 0, etc. — all vanish!",
+              "finalAnswer": "(a) Proved; (b) x = ±1 ÷ √2, y = ±1 ÷ √6, z = ±1 ÷ √3",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Transpose Laws & Reversal Law (AB)′ = B′A′",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 67,
+                  "type": "numerical",
+                  "question": "If A′ = [[−2, 3], [1, 2]] and B = [[−1, 0], [1, 2]], find (A + 2B)′ using A′ + 2B′ directly (Ex 3.3 Q4: [[−4, 5], [1, 6]]), and verify (AB)′ = B′A′ for Ex 3.3 Q5."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Symmetric + Skew-Symmetric Unique Decomposition (Theorem 2)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 68,
+                  "type": "numerical",
+                  "question": "Express [[3, 3, −1], [−2, −2, 1], [−4, −5, 2]] as the sum of a symmetric and a skew-symmetric matrix (Ex 3.3 Q10 iii), and prove AB − BA is skew-symmetric when A, B are symmetric (Misc Ex Q1)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Invertible Matrices, Uniqueness Theorem & Reversal Law (AB)⁻¹ = B⁻¹A⁻¹",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 69,
+                  "type": "proof",
+                  "question": "Reproduce the step-by-step proofs of Theorem 3 (Uniqueness of inverse) and Theorem 4 ((AB)⁻¹ = B⁻¹A⁻¹), and state why a rectangular m × n (m ≠ n) matrix can never have an inverse."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Transpose Laws & Reversal Law (AB)′ = B′A′",
+              "preferred_tool": "draw_table",
+              "search_image_query": "matrix transpose symmetric skew symmetric properties",
+              "search_video_query": "animated short video transpose symmetric skew symmetric matrices",
+              "diagram_type": "table",
+              "what_to_make": "Quick-reference property card: (A′)′ = A, (kA)′ = kA′, (A±B)′ = A′±B′, (AB)′ = B′A′, Symmetric (A′ = A), Skew-Symmetric (A′ = −A, diagonal = 0)."
+            },
+            {
+              "concept_title": "Symmetric + Skew-Symmetric Unique Decomposition (Theorem 2)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "matrix decomposition symmetric skew symmetric flowchart",
+              "search_video_query": "express matrix as sum symmetric skew symmetric",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-step decomposition workflow: Given A → Compute A′ → P = (1 ÷ 2)(A + A′) & Q = (1 ÷ 2)(A − A′) → Verify P′ = P, Q′ = −Q, and P + Q = A."
+            },
+            {
+              "concept_title": "Invertible Matrices, Uniqueness Theorem & Reversal Law (AB)⁻¹ = B⁻¹A⁻¹",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "uniqueness inverse matrix reversal law proof",
+              "search_video_query": "proof of uniqueness of inverse matrix class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Two-column algebraic proof strip: Left shows B = BI = B(AC) = (BA)C = IC = C; Right shows pre-multiplying (AB)(AB)⁻¹ = I first by A⁻¹ then by B⁻¹ to yield (AB)⁻¹ = B⁻¹A⁻¹."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Determinants",
+      "session_count": 3,
+      "ncert_pdf_filename": "lemh104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Determinants up to Order 3 & |kA| = kⁿ|A|",
+          "Area of Triangle, Collinearity & Line Equation",
+          "Minors (M_ij), Cofactors (A_ij) & Zero Alien-Cofactor Sum",
+          "Adjoint (adj A), |adj A| = |A|ⁿ⁻¹ & Inverse A⁻¹ = (1 ÷ |A|) adj A",
+          "Singular vs Non-Singular & Polynomial Inverse Trick",
+          "Matrix Method (X = A⁻¹B) & Consistency Classification"
+        ],
+        "summary_60s": [
+          "Determinant |A| assigns a unique real number to every SQUARE matrix: 2 × 2 gives a₁₁a₂₂ − a₂₁a₁₂; 3 × 3 expands along whichever row/column has the MOST ZEROS using alternating signs (−1)ⁱ⁺ʲ. Scalar rule: |kA| = kⁿ|A| for an n × n matrix!",
+          "Area of △ with vertices (x₁, y₁), (x₂, y₂), (x₃, y₃) is Δ = (1 ÷ 2)|det[[x₁, y₁, 1], [x₂, y₂, 1], [x₃, y₃, 1]]|. Always take BOTH ±Δ when solving for an unknown vertex k from a given area! Three points are collinear iff Δ = 0.",
+          "Minor M_ij deletes row i and column j; Cofactor A_ij = (−1)ⁱ⁺ʲ M_ij. Expanding a row with its OWN cofactors gives |A|; multiplying a row with ANOTHER row's cofactors ALWAYS gives 0!",
+          "Adjoint adj(A) = transpose of the cofactor matrix (for 2 × 2: swap main diagonal, negate off-diagonal!). Key identities: A(adj A) = (adj A)A = |A|I, |AB| = |A||B|, |adj A| = |A|ⁿ⁻¹, and |A⁻¹| = 1 ÷ |A|.",
+          "Invertibility Theorem: A square matrix A is invertible iff it is NON-SINGULAR (|A| ≠ 0), with A⁻¹ = (1 ÷ |A|) adj(A). If A satisfies a polynomial like A² − 4A + I = O, post-multiply by A⁻¹ to get A⁻¹ = 4I − A instantly!",
+          "Linear System AX = B: If |A| ≠ 0 ⇒ consistent with UNIQUE solution X = A⁻¹B (Matrix Method). If |A| = 0 and (adj A)B ≠ O ⇒ INCONSISTENT (no solution). If |A| = 0 and (adj A)B = O ⇒ either infinitely many solutions or no solution."
+        ],
+        "flashcards": [
+          {
+            "front": "If A is a 3 × 3 non-singular matrix with |A| = 5, find |3A|, |adj A|, |A⁻¹|, and |A · adj A|.",
+            "back": "|3A| = 3³|A| = 27 × 5 = 135; |adj A| = |A|³⁻¹ = 5² = 25; |A⁻¹| = 1 ÷ 5; |A · adj A| = |A|³ = 125.",
+            "tag": "Board MCQ Goldmine"
+          },
+          {
+            "front": "Why do we write ±35 (NOT just +35) when finding k for a triangle of given area 35 sq units (Ex 4.2 Q5)?",
+            "back": "The raw determinant can be either +70 or −70 since Area = |det| ÷ 2 = 35! Using both signs gives k = 12 AND k = −2 (missing −2 loses half marks!).",
+            "tag": "Classic Area Trap"
+          },
+          {
+            "front": "What is the 2-second shortcut to write adj A for any 2 × 2 matrix [[a, b], [c, d]]?",
+            "back": "Swap the main diagonal (a ↔ d) and negate the off-diagonal (b → −b, c → −c): adj A = [[d, −b], [−c, a]].",
+            "tag": "Speed Shortcut"
+          },
+          {
+            "front": "What happens when you sum products of elements of Row 1 with cofactors of Row 3: a₁₁A₃₁ + a₁₂A₃₂ + a₁₃A₃₃?",
+            "back": "Always equals ZERO! (Equivalently a determinant with two identical rows R₁ and R₃ vanishes — Ex 4.3 Q5 & Example 11.)",
+            "tag": "Cofactor Identity"
+          },
+          {
+            "front": "How do you solve a 3-variable system when the question ALREADY gives you the product AB = kI (Misc Example 19)?",
+            "back": "From AB = kI, immediately write A⁻¹ = (1 ÷ k)B without computing ANY cofactors, then compute X = A⁻¹C = (1 ÷ k)BC! Watch out if the system matrix is A′ instead of A — then (A′)⁻¹ = (A⁻¹)′!",
+            "tag": "5-Mark Board Shortcut"
+          },
+          {
+            "front": "For A = [[1, sin θ, 1], [−sin θ, 1, sin θ], [−1, −sin θ, 1]] (0 ≤ θ ≤ 2π), find the range of det(A) (Misc Ex Q9).",
+            "back": "det(A) = 2 + 2 sin²θ. Since 0 ≤ sin²θ ≤ 1, 2 ≤ det(A) ≤ 4 ⇒ det(A) ∈ [2, 4]!",
+            "tag": "Board MCQ Favorite"
+          },
+          {
+            "front": "What is the inverse of the diagonal matrix diag(x, y, z) for non-zero x, y, z (Misc Ex Q8)?",
+            "back": "Simply invert each diagonal entry: diag(x⁻¹, y⁻¹, z⁻¹) = [[1 ÷ x, 0, 0], [0, 1 ÷ y, 0], [0, 0, 1 ÷ z]].",
+            "tag": "Diagonal Shortcut"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If det([[x, 2], [18, x]]) = det([[6, 2], [18, 6]]), find x (Ex 4.1 Q8).",
+            "answer": "x² − 36 = 36 − 36 = 0 ⇒ x² = 36 ⇒ x = ±6.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Expands x² − 36 = 0 (0.5m)",
+              "x = ±6 (both signs!) (0.5m)"
+            ]
+          },
+          {
+            "question": "Find k if the area of △ with vertices (k, 0), (4, 0), (0, 2) is 4 sq units (Ex 4.2 Q3 i).",
+            "answer": "(1 ÷ 2)|k(0 − 2) − 0 + 1(8 − 0)| = 4 ⇒ |8 − 2k| = 8 ⇒ 8 − 2k = ±8 ⇒ k = 0 or k = 8.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets up 8 − 2k = ±8 (0.5m)",
+              "k = 0, 8 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the equation of the line joining (1, 2) and (3, 6) using determinants (Ex 4.2 Q4 i).",
+            "answer": "det([[x, y, 1], [1, 2, 1], [3, 6, 1]]) = 0 ⇒ x(−4) − y(−2) + 0 = 0 ⇒ 2y − 4x = 0 ⇒ y = 2x.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "3 × 3 collinearity determinant = 0 (0.5m)",
+              "y = 2x (0.5m)"
+            ]
+          },
+          {
+            "question": "Using A² − 5A + 7I = O for A = [[3, 1], [−1, 2]], find A⁻¹ without cofactors (Ex 4.4 Q13).",
+            "answer": "Post-multiply by A⁻¹: A − 5I + 7A⁻¹ = O ⇒ A⁻¹ = (1 ÷ 7)(5I − A) = (1 ÷ 7)[[2, −1], [1, 3]].",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Rearranges A⁻¹ = (1 ÷ 7)(5I − A) (0.5m)",
+              "(1 ÷ 7)[[2, −1], [1, 3]] (0.5m)"
+            ]
+          },
+          {
+            "question": "Check consistency of x + 3y = 5 and 2x + 6y = 8 using determinants (Ex 4.5 Q3).",
+            "answer": "|A| = 6 − 6 = 0; (adj A)B = [[6, −3], [−2, 1]] · [[5], [8]] = [[6], [−2]] ≠ O ⇒ Inconsistent (no solution).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "|A| = 0 (0.5m)",
+              "(adj A)B ≠ O ⇒ Inconsistent (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-24",
+          "title": "Session 1: Determinants (Order 1–3), |kA| = kⁿ|A|, Area of Triangle, Minors & Cofactors",
+          "description": "Evaluating 2 × 2 and 3 × 3 determinants efficiently along zero-rich rows/columns, applying |kA| = kⁿ|A|, computing triangle areas and line equations via determinants, and mastering minors & cofactors.",
+          "subtopics": [
+            "4.2 Determinants of Order 1, 2, 3, Strategic Expansion Along Max-Zero Row/Col & |kA| = kⁿ|A| (Examples 1–5, Ex 4.1)",
+            "4.3 Area of Triangle, ±Δ Unknown-Vertex Problems, Collinearity & Line Equations (Examples 6–7, Ex 4.2)",
+            "4.4 Minors M_ij, Cofactors A_ij = (−1)ⁱ⁺ʲM_ij & Own-Row vs Alien-Row Expansion (Examples 8–11, Ex 4.3)"
+          ],
+          "key_concepts": [
+            "Evaluating 2 × 2 & 3 × 3 Determinants & Scalar Scaling |kA| = kⁿ|A|",
+            "Determinant Area of Triangle, Collinearity & Equation of a Line",
+            "Minors, Cofactors & Zero Sum of Alien-Row Cofactor Products"
+          ],
+          "success_criteria": "Student evaluates any 3 × 3 determinant rapidly along its zero-rich row/column, never misses the ± sign in given-area problems, and writes all 9 cofactors of a 3 × 3 determinant with zero sign slips.",
+          "common_misconceptions": [
+            "Confusing |A| (determinant of matrix A, which can be NEGATIVE!) with absolute value/modulus.",
+            "Writing |2A| = 2|A| instead of 2ⁿ|A| (for 3 × 3, every row contributes a factor of 2, so |2A| = 2³|A| = 8|A|!).",
+            "Forgetting the checkerboard sign pattern [[+, −, +], [−, +, −], [+, −, +]] when converting minors M_ij into cofactors A_ij."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Minor & Cofactor",
+              "definition": "The minor M_ij of entry a_ij is the (n − 1)-order determinant remaining after deleting row i and column j; its cofactor is A_ij = (−1)ⁱ⁺ʲ M_ij.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 83,
+              "exact_heading": "Example 7 (Line Equation & Point D(k, 0) for Area 3 sq units)",
+              "problem": "Find the equation of the line joining A(1, 3) and B(0, 0) using determinants, and find k if D(k, 0) makes area of △ABD equal to 3 sq units.",
+              "given": "A(1, 3), B(0, 0), D(k, 0); Area(△ABD) = 3 sq units.",
+              "formula": "Line: det([[0, 0, 1], [1, 3, 1], [x, y, 1]]) = 0; Area: (1 ÷ 2) det([[1, 3, 1], [0, 0, 1], [k, 0, 1]]) = ±3.",
+              "substitution": "Line (expand along R₁): 1 · (1 · y − 3 · x) = 0. Area (expand along C₂): −3 · (0 − k) ÷ 2 = ±3 (or along R₂: −1 · (0 − 3k) ÷ 2 = ±3).",
+              "calculation": "Line: y − 3x = 0 ⇒ y = 3x. Area: (1 ÷ 2)(−3k) = ±3 ⇒ −3k = ±6 ⇒ k = ∓2, i.e., k = 2 or k = −2.",
+              "finalAnswer": "Line: y = 3x; k = ±2",
+              "unit": "sq units"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 87,
+              "exact_heading": "Exercise 4.3 Q4 (Evaluating a Cyclic Determinant via Column-3 Cofactors)",
+              "problem": "Evaluate Δ = det([[1, x, yz], [1, y, zx], [1, z, xy]]) using cofactors of the third column.",
+              "given": "C₃ elements: a₁₃ = yz, a₂₃ = zx, a₃₃ = xy.",
+              "formula": "Δ = a₁₃A₁₃ + a₂₃A₂₃ + a₃₃A₃₃ with signs (+, −, +) along C₃.",
+              "substitution": "A₁₃ = +(z − y), A₂₃ = −(z − x) = (x − z), A₃₃ = +(y − x).",
+              "calculation": "Δ = yz(z − y) + zx(x − z) + xy(y − x) = yz² − y²z + x²z − xz² + xy² − x²y = (x − y)[z² − z(x + y) + xy] = (x − y)(y − z)(z − x).",
+              "finalAnswer": "(x − y)(y − z)(z − x)",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Evaluating 2 × 2 & 3 × 3 Determinants & Scalar Scaling |kA| = kⁿ|A|",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 81,
+                  "type": "numerical",
+                  "question": "Verify |3A| = 27|A| for the upper-triangular matrix A = [[1, 0, 1], [0, 1, 2], [0, 0, 4]] (Ex 4.1 Q4) and prove the skew-symmetric 3 × 3 determinant in Example 4 equals 0."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Determinant Area of Triangle, Collinearity & Equation of a Line",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 83,
+                  "type": "proof",
+                  "question": "Prove points A(a, b + c), B(b, c + a), and C(c, a + b) are collinear using determinants (Ex 4.2 Q2) and solve Ex 4.2 Q5 (k = 12, −2)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Minors, Cofactors & Zero Sum of Alien-Row Cofactor Products",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 87,
+                  "type": "numerical",
+                  "question": "Using cofactors of Row 2, evaluate det([[5, 3, 8], [2, 0, 1], [1, 2, 3]]) (Ex 4.3 Q3: 7) and verify a₁₁A₃₁ + a₁₂A₃₂ + a₁₃A₃₃ = 0."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Evaluating 2 × 2 & 3 × 3 Determinants & Scalar Scaling |kA| = kⁿ|A|",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "determinant checkerboard sign matrix cofactor expansion",
+              "search_video_query": "animated short video 3x3 determinant cofactor expansion",
+              "diagram_type": "shape",
+              "what_to_make": "3 × 3 checkerboard sign pattern [[+, −, +], [−, +, −], [+, −, +]] paired with cross-arrow 2 × 2 rule (a₁₁a₂₂ − a₂₁a₁₂) and scaling badge |kA| = kⁿ|A|."
+            },
+            {
+              "concept_title": "Determinant Area of Triangle, Collinearity & Equation of a Line",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "triangle vertices area determinant coordinate plane",
+              "search_video_query": "area of triangle using determinants class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot line y = 3x through B(0, 0) and A(1, 3) with BOTH valid triangles △ABD₁ (D₁(2, 0)) and △ABD₂ (D₂(−2, 0)), each shaded with Area = 3 sq units (explaining why ±3 yields two solutions!)."
+            },
+            {
+              "concept_title": "Minors, Cofactors & Zero Sum of Alien-Row Cofactor Products",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "minor and cofactor row column strikeout",
+              "search_video_query": "minors and cofactors of 3x3 determinant",
+              "diagram_type": "shape",
+              "what_to_make": "Visual strikeout of Row 2 and Column 3 on [[1,2,3],[4,5,6],[7,8,9]] revealing 2 × 2 minor M₂₃ = −6 and sign multiplier (−1)⁵ = −1 ⇒ A₂₃ = +6."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-25",
+          "title": "Session 2: Adjoint, Inverse via Adjoint, Determinant Theorems & Polynomial Inverses",
+          "description": "Computing adj(A) and A⁻¹ = (1 ÷ |A|) adj(A) for 2 × 2 and 3 × 3 matrices, verifying A(adj A) = |A|I and (AB)⁻¹ = B⁻¹A⁻¹, applying |adj A| = |A|ⁿ⁻¹, and extracting A⁻¹ directly from matrix polynomial equations.",
+          "subtopics": [
+            "4.5.1 Adjoint Matrix adj(A) = [A_ij]′ & Fundamental Identity A(adj A) = (adj A)A = |A|I (Theorem 1, Example 12)",
+            "Singular (|A| = 0) vs Non-Singular (|A| ≠ 0), |AB| = |A||B|, |adj A| = |A|ⁿ⁻¹ & Invertibility Theorem (Theorems 2–4)",
+            "Computing 3 × 3 Matrix Inverses & Verifying (AB)⁻¹ = B⁻¹A⁻¹ (Examples 13–14, Ex 4.4 Q1–Q12, Misc Q3–Q4)",
+            "Extracting A⁻¹ from Matrix Polynomial Equations A² − 4A + I = O & Cubic Polynomials (Example 15, Ex 4.4 Q13–Q18)"
+          ],
+          "key_concepts": [
+            "Adjoint adj(A), Fundamental Identity A(adj A) = |A|I & |adj A| = |A|ⁿ⁻¹",
+            "Computing A⁻¹ = (1 ÷ |A|) adj(A) for Non-Singular 2 × 2 & 3 × 3 Matrices",
+            "Finding A⁻¹ Directly from Matrix Polynomial Equations (Ex 4.4 Q13–Q16)"
+          ],
+          "success_criteria": "Student computes 3 × 3 adjoints without forgetting the transpose step, derives |adj A| = |A|ⁿ⁻¹ and |A⁻¹| = 1 ÷ |A|, and extracts A⁻¹ cleanly from quadratic/cubic matrix equations.",
+          "common_misconceptions": [
+            "Forgetting to TRANSPOSE the cofactor matrix when writing adj(A) (the #1 reason 3 × 3 inverses fail in board exams!).",
+            "Trying to divide by A instead of multiplying by A⁻¹ in polynomial equations, or failing to check |A| ≠ 0 first."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Adjoint & Inverse Formula",
+              "definition": "The adjoint adj(A) is the transpose of the cofactor matrix [A_ij]; for any non-singular square matrix (|A| ≠ 0), its unique inverse is A⁻¹ = (1 ÷ |A|) adj(A).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 90,
+              "exact_heading": "Example 13 (3 × 3 Adjoint, Verification A(adj A) = |A|I & Inverse)",
+              "problem": "For A = [[1, 3, 3], [1, 4, 3], [1, 3, 4]], verify A(adj A) = |A|I and find A⁻¹.",
+              "given": "A = [[1, 3, 3], [1, 4, 3], [1, 3, 4]].",
+              "formula": "Compute |A|, all 9 cofactors A_ij, transpose to get adj(A), then A⁻¹ = (1 ÷ |A|) adj(A).",
+              "substitution": "|A| = 1(16 − 9) − 3(4 − 3) + 3(3 − 4) = 7 − 3 − 3 = 1 ≠ 0. Cofactors: R₁: (7, −1, −1); R₂: (−3, 1, 0); R₃: (−3, 0, 1).",
+              "calculation": "Transpose cofactor matrix ⇒ adj(A) = [[7, −3, −3], [−1, 1, 0], [−1, 0, 1]]. Product A(adj A) = [[7−3−3, −3+3+0, −3+0+3], [7−4−3, −3+4+0, −3+0+3], [7−3−4, −3+3+0, −3+0+4]] = I₃ = 1 · I₃ = |A|I. Since |A| = 1, A⁻¹ = adj(A) = [[7, −3, −3], [−1, 1, 0], [−1, 0, 1]].",
+              "finalAnswer": "A⁻¹ = [[7, −3, −3], [−1, 1, 0], [−1, 0, 1]]",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 93,
+              "exact_heading": "Exercise 4.4 Q15 (Cubic Polynomial Verification & Extracting A⁻¹)",
+              "problem": "For A = [[1, 1, 1], [1, 2, −3], [2, −1, 3]], verify A³ − 6A² + 5A + 11I = O and hence find A⁻¹.",
+              "given": "A = [[1, 1, 1], [1, 2, −3], [2, −1, 3]].",
+              "formula": "Compute A², A³, verify sum = O, then multiply both sides by A⁻¹ to isolate A⁻¹ = −(1 ÷ 11)(A² − 6A + 5I).",
+              "substitution": "A² = [[4, 2, 1], [−3, 8, −14], [7, −3, 14]]; A³ = [[8, 7, 1], [−23, 27, −69], [32, −13, 58]].",
+              "calculation": "Check entry (1,1): 8 − 6(4) + 5(1) + 11 = 0 (all 9 entries = 0 ⇒ verified!). Rearrange 11I = −A³ + 6A² − 5A ⇒ A⁻¹ = (1 ÷ 11)(−A² + 6A − 5I). Compute −A² + 6A − 5I = [[−4+6−5, −2+6, −1+6], [3+6, −8+12−5, 14−18], [−7+12, 3−6, −14+18−5]] = [[−3, 4, 5], [9, −1, −4], [5, −3, −1]].",
+              "finalAnswer": "A⁻¹ = (1 ÷ 11)[[−3, 4, 5], [9, −1, −4], [5, −3, −1]]",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Adjoint adj(A), Fundamental Identity A(adj A) = |A|I & |adj A| = |A|ⁿ⁻¹",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 93,
+                  "type": "proof",
+                  "question": "Derive |adj A| = |A|ⁿ⁻¹ from (adj A)A = |A|I (p. 89–90), and answer Exercise 4.4 Q17 (|adj A| = |A|² for 3 × 3) and Q18 (det(A⁻¹) = 1 ÷ det(A))."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Computing A⁻¹ = (1 ÷ |A|) adj(A) for Non-Singular 2 × 2 & 3 × 3 Matrices",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 99,
+                  "type": "numerical",
+                  "question": "Given A⁻¹ and B in Misc Ex Q3, find (AB)⁻¹ directly using B⁻¹A⁻¹ without ever computing A, and verify [adj(A)]⁻¹ = adj(A⁻¹) in Misc Ex Q4."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Finding A⁻¹ Directly from Matrix Polynomial Equations (Ex 4.4 Q13–Q16)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 93,
+                  "type": "numerical",
+                  "question": "Find a and b so that A = [[3, 2], [1, 1]] satisfies A² + aA + bI = O (Ex 4.4 Q14: a = −4, b = 1), and solve Ex 4.4 Q16."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Adjoint adj(A), Fundamental Identity A(adj A) = |A|I & |adj A| = |A|ⁿ⁻¹",
+              "preferred_tool": "draw_table",
+              "search_image_query": "determinant adjoint inverse properties formula sheet",
+              "search_video_query": "animated short video adjoint and inverse of matrix",
+              "diagram_type": "table",
+              "what_to_make": "Board exam formula sheet: A(adj A) = |A|I, |kA| = kⁿ|A|, |AB| = |A||B|, |adj A| = |A|ⁿ⁻¹, |A⁻¹| = 1 ÷ |A|, (AB)⁻¹ = B⁻¹A⁻¹, (A′)⁻¹ = (A⁻¹)′."
+            },
+            {
+              "concept_title": "Computing A⁻¹ = (1 ÷ |A|) adj(A) for Non-Singular 2 × 2 & 3 × 3 Matrices",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "step by step 3x3 matrix inverse",
+              "search_video_query": "how to find inverse of 3x3 matrix class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "5-step inverse pipeline: Compute |A| → If |A| = 0 STOP (Singular, no inverse) → Compute all 9 Cofactors A_ij with signs → TRANSPOSE to adj(A) → Divide by |A| & Quick-Check Row1(A)·Col1(A⁻¹) = 1!"
+            },
+            {
+              "concept_title": "Finding A⁻¹ Directly from Matrix Polynomial Equations (Ex 4.4 Q13–Q16)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "matrix polynomial equation to inverse flowchart",
+              "search_video_query": "finding inverse using matrix polynomial equation",
+              "diagram_type": "flowchart",
+              "what_to_make": "3-step shortcut: Start with A³ − 6A² + 5A + 11I = O → Multiply through by A⁻¹ (A² − 6A + 5I + 11A⁻¹ = O) → Isolate A⁻¹ = −(1 ÷ 11)(A² − 6A + 5I)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-26",
+          "title": "Session 3: Matrix Method for Linear Systems (X = A⁻¹B), Consistency & Word Problems",
+          "description": "Diagnosing consistent vs inconsistent systems via |A| and (adj A)B, solving 2- and 3-variable linear equations via X = A⁻¹B, handling reciprocal variables (1÷x, 1÷y, 1÷z) and pre-multiplied products (Misc Example 19), and modelling word problems.",
+          "subtopics": [
+            "4.6 Consistency vs Inconsistency Decision Criteria (|A| ≠ 0 vs |A| = 0 & (adj A)B, Ex 4.5 Q1–Q6)",
+            "4.6.1 Matrix Method X = A⁻¹B for 2×2 & 3×3 Linear Systems (Examples 16–17, Ex 4.5 Q7–Q15)",
+            "Word Problems & Real-Life Pricing Systems (Example 18, Ex 4.5 Q16: Onion-Wheat-Rice Cost)",
+            "Board-Favorite Variants: Product-Given Inverse (Misc Example 19) & Reciprocal-Variable Systems (Misc Ex Q7)"
+          ],
+          "key_concepts": [
+            "Consistency Decision Tree for AX = B (|A| and (adj A)B)",
+            "Solving 3 × 3 Linear Systems via Matrix Method X = A⁻¹B",
+            "Product-Given Shortcut, Transpose-System Trap & Reciprocal-Variable Systems"
+          ],
+          "success_criteria": "Student solves any 3 × 3 linear system cleanly via X = A⁻¹B and verifies answers by plugging into all 3 equations, spots transpose-coefficient systems (A′X = B), and substitutes u = 1 ÷ x for reciprocal systems.",
+          "common_misconceptions": [
+            "Computing X = B A⁻¹ instead of X = A⁻¹ B (pre-multiplication is mandatory — B A⁻¹ isn't even dimensionally valid for 3×1 and 3×3!).",
+            "Missing a zero coefficient when a variable is absent from an equation (e.g., y + 3z = 11 has row [0, 1, 3], NOT [1, 3, 0]!).",
+            "In 'Find A⁻¹ and hence solve...' problems, failing to check whether the system matrix is A itself OR A′ (if it is A′, use (A′)⁻¹ = (A⁻¹)′!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Consistent vs Inconsistent System",
+              "definition": "A linear system AX = B is consistent if it admits at least one solution (unique when |A| ≠ 0) and inconsistent if no solution exists (guaranteed when |A| = 0 and (adj A)B ≠ O).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 95,
+              "exact_heading": "Example 17 (3 × 3 System by Matrix Method X = A⁻¹B)",
+              "problem": "Solve by matrix method: 3x − 2y + 3z = 8, 2x + y − z = 1, 4x − 3y + 2z = 4.",
+              "given": "A = [[3, −2, 3], [2, 1, −1], [4, −3, 2]], X = [[x], [y], [z]], B = [[8], [1], [4]].",
+              "formula": "X = A⁻¹B = (1 ÷ |A|)(adj A)B (valid since |A| ≠ 0).",
+              "substitution": "|A| = 3(2 − 3) − (−2)(4 + 4) + 3(−6 − 4) = −3 + 16 − 30 = −17 ≠ 0. Cofactors: R₁: (−1, −8, −10); R₂: (−5, −6, 1); R₃: (−1, 9, 7).",
+              "calculation": "adj(A) = [[−1, −5, −1], [−8, −6, 9], [−10, 1, 7]]. (adj A)B = [[−8−5−4], [−64−6+36], [−80+1+28]] = [[−17], [−34], [−51]]. Divide by |A| = −17 ⇒ X = [[1], [2], [3]]. Check eq 1: 3(1) − 2(2) + 3(3) = 8 ✓!",
+              "finalAnswer": "x = 1, y = 2, z = 3",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 100,
+              "exact_heading": "Miscellaneous Exercise Q7 (Reciprocal-Variable System via Matrix Method)",
+              "problem": "Solve: 2÷x + 3÷y + 10÷z = 4; 4÷x − 6÷y + 5÷z = 1; 6÷x + 9÷y − 20÷z = 2.",
+              "given": "Let u = 1 ÷ x, v = 1 ÷ y, w = 1 ÷ z (x, y, z ≠ 0). Then A = [[2, 3, 10], [4, −6, 5], [6, 9, −20]], B = [[4], [1], [2]].",
+              "formula": "Solve AU = B for U = [[u], [v], [w]] = A⁻¹B, then invert x = 1 ÷ u, y = 1 ÷ v, z = 1 ÷ w.",
+              "substitution": "|A| = 2(120 − 45) − 3(−80 − 30) + 10(36 + 36) = 150 + 330 + 720 = 1200 ≠ 0. Cofactors: R₁: (75, 110, 72); R₂: (150, −100, 0); R₃: (75, 30, −24).",
+              "calculation": "adj(A) = [[75, 150, 75], [110, −100, 30], [72, 0, −24]]. (adj A)B = [[300+150+150], [440−100+60], [288+0−48]] = [[600], [400], [240]]. Divide by 1200 ⇒ u = 1 ÷ 2, v = 1 ÷ 3, w = 1 ÷ 5 ⇒ x = 2, y = 3, z = 5.",
+              "finalAnswer": "x = 2, y = 3, z = 5",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Consistency Decision Tree for AX = B (|A| and (adj A)B)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 97,
+                  "type": "numerical",
+                  "question": "Examine consistency of the 3 × 3 systems in Ex 4.5 Q4 (consistent, |A| = a ≠ 0), Q5 (inconsistent, |A| = 0, (adj A)B ≠ O), and Q6 (consistent)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Solving 3 × 3 Linear Systems via Matrix Method X = A⁻¹B",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 98,
+                  "type": "competency",
+                  "question": "Model and solve Ex 4.5 Q16 (onion ₹5/kg, wheat ₹8/kg, rice ₹8/kg) and Example 18 (three numbers sum to 6 → 1, 2, 3) using the Matrix Method."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Product-Given Shortcut, Transpose-System Trap & Reciprocal-Variable Systems",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 98,
+                  "type": "numerical",
+                  "question": "Use the product AB = I in Misc Example 19 to solve the 3-variable system immediately (x = 0, y = 5, z = 3), and solve Ex 4.5 Q15 (note: check signs carefully!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Consistency Decision Tree for AX = B (|A| and (adj A)B)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "consistency of linear system determinant flowchart",
+              "search_video_query": "animated short video matrix method consistency determinants",
+              "diagram_type": "flowchart",
+              "what_to_make": "Decision tree for AX = B: Compute |A| → If |A| ≠ 0: Consistent, Unique X = A⁻¹B | If |A| = 0: Compute (adj A)B → If ≠ O: Inconsistent (No solution); If = O: Infinitely many or No solution."
+            },
+            {
+              "concept_title": "Solving 3 × 3 Linear Systems via Matrix Method X = A⁻¹B",
+              "preferred_tool": "draw_table",
+              "search_image_query": "matrix method solving linear equations checklist",
+              "search_video_query": "solving 3 variable equations matrix method class 12",
+              "diagram_type": "table",
+              "what_to_make": "5-checkpoint board-exam rubric for 5-mark Matrix Method questions: (1) Write AX = B with 0s for missing variables, (2) |A| ≠ 0, (3) All 9 cofactors + transpose to adj A, (4) X = (1÷|A|)(adj A)B, (5) Substitute x, y, z back into eq 1–3 to verify 100% accuracy."
+            },
+            {
+              "concept_title": "Product-Given Shortcut, Transpose-System Trap & Reciprocal-Variable Systems",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "product given matrix inverse transpose system",
+              "search_video_query": "using product of two matrices to solve equations",
+              "diagram_type": "flowchart",
+              "what_to_make": "Branching trick card: Given AB = kI ⇒ A⁻¹ = (1 ÷ k)B; Check system matrix M: If M = A ⇒ X = (1 ÷ k)BC; If M = A′ ⇒ X = (1 ÷ k)B′C; If 1÷x, 1÷y, 1÷z ⇒ solve for u, v, w then reciprocate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 5,
+      "chapter_title": "Continuity and Differentiability",
+      "session_count": 4,
+      "ncert_pdf_filename": "lemh105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "board_weightage_marks": 9,
+        "high_yield_tags": [
+          "Continuity (LHL = RHL = f(c)) & Finding Constants k, a, b",
+          "Differentiability (LHD = RHD), Theorem 3 & Sharp Corners",
+          "Chain Rule, Implicit & Inverse Trig Derivatives",
+          "Exponential (eˣ, aˣ) & Logarithmic (log x) Differentiation",
+          "Logarithmic Differentiation for [u(x)]ᵛ⁽ˣ⁾ & Sums u + v",
+          "Parametric Differentiation & Second-Order Differential Identities"
+        ],
+        "summary_60s": [
+          "Continuity at x = c: LHL = RHL = f(c) (finite!). Polynomials, sin x, cos x, |x|, eˣ, and log x (x > 0) are continuous everywhere on their domains; [x] jumps at every integer; rational functions are continuous wherever denominator ≠ 0.",
+          "Differentiability at x = c: LHD = lim(h→0⁻) [f(c+h)−f(c)]÷h equals RHD = lim(h→0⁺) [f(c+h)−f(c)]÷h. Every differentiable function is CONTINUOUS (Theorem 3), but the converse is FALSE (e.g., |x| at x = 0 is continuous yet LHD = −1 ≠ RHD = +1!).",
+          "Core Derivatives: d/dx(sin⁻¹x) = 1 ÷ √(1 − x²), d/dx(cos⁻¹x) = −1 ÷ √(1 − x²), d/dx(tan⁻¹x) = 1 ÷ (1 + x²), d/dx(eˣ) = eˣ, d/dx(aˣ) = aˣ log a, d/dx(log x) = 1 ÷ x.",
+          "Implicit & Inverse-Trig Strategy: Differentiate term-by-term remembering d/dx(f(y)) = f′(y)·(dy/dx); simplify inverse trig expressions FIRST via substitution (e.g., x = tan θ in sin⁻¹(2x ÷ (1 + x²)) = 2 tan⁻¹x) before differentiating!",
+          "Logarithmic Differentiation: For y = [u(x)]ᵛ⁽ˣ⁾ or bulky products/quotients, take log both sides. CRITICAL TRAP: For a SUM y = u + v (like xˢⁱⁿ ˣ + (sin x)ᶜᵒˢ ˣ), NEVER write log y = log u + log v — differentiate du/dx and dv/dx SEPARATELY!",
+          "Parametric & Second-Order Derivatives: dy/dx = (dy/dt) ÷ (dx/dt), and d²y/dx² = [d/dt(dy/dx)] ÷ (dx/dt) (NEVER forget dividing by dx/dt the second time!). For y₂ identities, clear square roots/denominators after finding y₁ before differentiating again."
+        ],
+        "flashcards": [
+          {
+            "front": "Is every continuous function differentiable? Give the standard counterexample and proof.",
+            "back": "NO! f(x) = |x| is continuous at x = 0 (LHL = RHL = f(0) = 0), yet LHD = −1 and RHD = +1 (sharp corner) ⇒ NOT differentiable at x = 0. (Converse: Differentiable ⇒ Continuous is ALWAYS true!)",
+            "tag": "Theorem 3 Classic"
+          },
+          {
+            "front": "Find k so that f(x) = (k cos x) ÷ (π − 2x) for x ≠ π ÷ 2, and 3 at x = π ÷ 2, is continuous (Ex 5.1 Q26).",
+            "back": "Put x = π ÷ 2 + h (h → 0): cos(π ÷ 2 + h) = −sin h, π − 2x = −2h ⇒ lim (k(−sin h)) ÷ (−2h) = k ÷ 2 = 3 ⇒ k = 6.",
+            "tag": "5-Star Board Favorite"
+          },
+          {
+            "front": "Why is taking log directly on y = xˣ + (sin x)ᶜᵒˢ ˣ a FATAL error?",
+            "back": "Because log(u + v) ≠ log u + log v! Always set y = u + v, compute du/dx and dv/dx separately by logarithmic differentiation, then add dy/dx = du/dx + dv/dx.",
+            "tag": "Mega Exam Trap"
+          },
+          {
+            "front": "What is the #1 mistake when finding d²y/dx² for parametric curves x = f(t), y = g(t)?",
+            "back": "Stopping at d/dt(dy/dx) and forgetting to divide by dx/dt! True formula: d²y/dx² = [d/dt(dy/dx)] ÷ (dx/dt).",
+            "tag": "Parametric Trap"
+          },
+          {
+            "front": "List the derivatives of all 3 syllabus inverse trig functions plus eˣ, aˣ, and log_b(x).",
+            "back": "(sin⁻¹x)′ = 1÷√(1−x²); (cos⁻¹x)′ = −1÷√(1−x²); (tan⁻¹x)′ = 1÷(1+x²); (eˣ)′ = eˣ; (aˣ)′ = aˣ log a; (log_b x)′ = 1 ÷ (x log b).",
+            "tag": "Formula Drill"
+          },
+          {
+            "front": "Find d/dx(xˣ) and remember the trick for xˣ + xᵃ + aˣ + aᵃ (Misc Ex Q10).",
+            "back": "d/dx(xˣ) = xˣ(1 + log x); d/dx(xᵃ) = a xᵃ⁻¹; d/dx(aˣ) = aˣ log a; d/dx(aᵃ) = 0 (constant!). All 4 terms use 4 DIFFERENT rules!",
+            "tag": "4-Rule Classic"
+          },
+          {
+            "front": "If x√(1 + y) + y√(1 + x) = 0 (−1 < x < 1, x ≠ y), how do you prove dy/dx = −1 ÷ (1 + x)² cleanly (Misc Ex Q14)?",
+            "back": "Square x√(1 + y) = −y√(1 + x) ⇒ x²(1 + y) = y²(1 + x) ⇒ (x − y)(x + y + xy) = 0; since x ≠ y, y = −x ÷ (1 + x), whose derivative is immediately −1 ÷ (1 + x)²!",
+            "tag": "Board 5-Marker"
+          },
+          {
+            "front": "If y = (tan⁻¹x)², show (x² + 1)²y₂ + 2x(x² + 1)y₁ = 2 (Ex 5.7 Q17).",
+            "back": "y₁ = 2 tan⁻¹x ÷ (1 + x²) ⇒ clear denominator: (1 + x²)y₁ = 2 tan⁻¹x ⇒ differentiate again: (1 + x²)y₂ + 2xy₁ = 2 ÷ (1 + x²) ⇒ multiply by (1 + x²)!",
+            "tag": "Clear-Denominator Trick"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find a and b so f(x) = 5 (x ≤ 2), ax + b (2 < x < 10), 21 (x ≥ 10) is continuous everywhere (Ex 5.1 Q30).",
+            "answer": "At x = 2: 2a + b = 5; At x = 10: 10a + b = 21 ⇒ 8a = 16 ⇒ a = 2, b = 1.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets up 2a + b = 5 and 10a + b = 21 (0.5m)",
+              "a = 2, b = 1 (0.5m)"
+            ]
+          },
+          {
+            "question": "Differentiate y = cos(log x + eˣ) for x > 0 (Ex 5.4 Q10).",
+            "answer": "dy/dx = −sin(log x + eˣ) · (1 ÷ x + eˣ).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Outer derivative −sin(log x + eˣ) (0.5m)",
+              "Inner chain factor (1 ÷ x + eˣ) (0.5m)"
+            ]
+          },
+          {
+            "question": "Find dy/dx for x = a(θ + sin θ), y = a(1 − cos θ) (Example 33).",
+            "answer": "dy/dθ = a sin θ, dx/dθ = a(1 + cos θ) ⇒ dy/dx = [2 sin(θ÷2) cos(θ÷2)] ÷ [2 cos²(θ÷2)] = tan(θ ÷ 2).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "dy/dx = sin θ ÷ (1 + cos θ) (0.5m)",
+              "Simplifies to tan(θ ÷ 2) (0.5m)"
+            ]
+          },
+          {
+            "question": "Differentiate sin²x with respect to eᶜᵒˢ ˣ (Misc Example 43).",
+            "answer": "du/dx = 2 sin x cos x; dv/dx = −sin x · eᶜᵒˢ ˣ ⇒ du/dv = −2 cos x ÷ eᶜᵒˢ ˣ.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Computes du/dx and dv/dx (0.5m)",
+              "Divides → −2 cos x ÷ eᶜᵒˢ ˣ (0.5m)"
+            ]
+          },
+          {
+            "question": "If eʸ(x + 1) = 1, show d²y/dx² = (dy/dx)² (Ex 5.7 Q16).",
+            "answer": "eʸ = (x + 1)⁻¹ ⇒ y = −log(x + 1) ⇒ dy/dx = −1 ÷ (x + 1) ⇒ d²y/dx² = +1 ÷ (x + 1)² = (dy/dx)².",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "dy/dx = −1 ÷ (x + 1) (0.5m)",
+              "d²y/dx² = 1 ÷ (x + 1)² = (dy/dx)² (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "scheduled_date": "2026-12-28",
+          "title": "Session 1: Continuity at a Point & on Domains, Algebra/Composition & Discontinuity Analysis",
+          "description": "Evaluating left- and right-hand limits for piecewise, modulus, greatest-integer, and trigonometric functions, solving unknown-parameter continuity problems (k, a, b, λ), and proving continuity via Algebra & Composition Theorems.",
+          "subtopics": [
+            "5.2 Definition of Continuity at c (LHL = RHL = f(c)) & Endpoint Continuity on [a, b] (Examples 1–13)",
+            "Greatest Integer [x], Fractional Part x − [x] & Infinite Discontinuity of 1 ÷ x (Examples 9, 14–15)",
+            "5.2.1 Algebra & Composition of Continuous Functions (Theorems 1–2, Examples 16–20)",
+            "Finding Unknown Constants k, a, b for Continuity (Ex 5.1 Q17–Q18, Q23–Q34)"
+          ],
+          "key_concepts": [
+            "Three-Part Continuity Test (LHL = RHL = f(c)) on Piecewise Functions",
+            "Solving Unknown-Parameter Continuity Problems (Ex 5.1 Q26–Q30)",
+            "Continuity of Composite & Modulus Functions (Theorems 1–2, sin(x²), |cos x|)"
+          ],
+          "success_criteria": "Student checks all boundary points of piecewise functions cleanly, evaluates trigonometric limits via h-substitution (x = c ± h), and proves continuity of composite functions concisely using Theorems 1 & 2.",
+          "common_misconceptions": [
+            "Checking continuity ONLY at the split point x = c and forgetting to state continuity on the open sub-intervals x < c and x > c.",
+            "Claiming f(x) = 1 ÷ x is 'discontinuous at x = 0' without noting 0 is NOT in its domain (it IS a continuous function on its domain ℝ − {0} — Example 9!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Continuity at x = c",
+              "definition": "A real function f is continuous at c in its domain if lim(x→c⁻) f(x) = lim(x→c⁺) f(x) = f(c) (all finite and equal).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 118,
+              "exact_heading": "Exercise 5.1 Q26 (Trigonometric Continuity Parameter k at x = π ÷ 2)",
+              "problem": "Find k so that f(x) = (k cos x) ÷ (π − 2x) for x ≠ π ÷ 2, and f(π ÷ 2) = 3, is continuous at x = π ÷ 2.",
+              "given": "f(π ÷ 2) = 3; lim(x→π÷2) f(x) must equal 3.",
+              "formula": "Substitute x = π ÷ 2 + h (h → 0) and apply lim(h→0) (sin h ÷ h) = 1.",
+              "substitution": "cos(π ÷ 2 + h) = −sin h; π − 2(π ÷ 2 + h) = −2h.",
+              "calculation": "lim(h→0) [k(−sin h) ÷ (−2h)] = (k ÷ 2) · lim(h→0)(sin h ÷ h) = (k ÷ 2) · 1 = k ÷ 2. Equate to f(π ÷ 2) = 3 ⇒ k ÷ 2 = 3 ⇒ k = 6.",
+              "finalAnswer": "k = 6",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 117,
+              "exact_heading": "Exercise 5.1 Q24 (Squeeze-Limit Continuity of x² sin(1 ÷ x))",
+              "problem": "Determine whether f(x) = x² sin(1 ÷ x) (x ≠ 0) and f(0) = 0 is continuous at x = 0.",
+              "given": "f(0) = 0; −1 ≤ sin(1 ÷ x) ≤ 1 for all x ≠ 0.",
+              "formula": "Multiply boundedness inequality by x² ≥ 0 and apply limit as x → 0.",
+              "substitution": "−x² ≤ x² sin(1 ÷ x) ≤ x² for all x ≠ 0.",
+              "calculation": "As x → 0, both −x² → 0 and x² → 0, so lim(x→0) x² sin(1 ÷ x) = 0 = f(0). Hence f is continuous at x = 0 (and everywhere on ℝ − {0} as a product/composition of continuous functions).",
+              "finalAnswer": "f is continuous everywhere on ℝ.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Three-Part Continuity Test (LHL = RHL = f(c)) on Piecewise Functions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 116,
+                  "type": "numerical",
+                  "question": "Find all points of discontinuity of f(x) = |x| + 3 (x ≤ −3), −2x (−3 < x < 3), 6x + 2 (x ≥ 3) (Ex 5.1 Q7: continuous at −3, discontinuous at x = 3) and Q19 (g(x) = x − [x] discontinuous at all integers)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Solving Unknown-Parameter Continuity Problems (Ex 5.1 Q26–Q30)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 117,
+                  "type": "numerical",
+                  "question": "Find λ for continuity of Ex 5.1 Q18 at x = 0 (NO such λ exists since LHL = 0 ≠ RHL = 1!) and check x = 1 (continuous for ALL λ!). Also solve Q28 (k = −2 ÷ π)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Continuity of Composite & Modulus Functions (Theorems 1–2, sin(x²), |cos x|)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 118,
+                  "type": "proof",
+                  "question": "Using Theorem 2, prove f(x) = |cos x| and g(x) = sin|x| are continuous everywhere, and prove h(x) = |x| − |x + 1| has NO points of discontinuity (Ex 5.1 Q32–Q34)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Three-Part Continuity Test (LHL = RHL = f(c)) on Piecewise Functions",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "jump discontinuity removable hole greatest integer",
+              "search_video_query": "animated short video continuity discontinuity types graphs",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "3-panel visual (Figs. 5.1, 5.2, 5.8): Jump discontinuity (LHL = 1 ≠ RHL = 2), Removable hole (LHL = RHL = 1 ≠ f(0) = 2), and Greatest Integer staircase [x] jumping at every integer."
+            },
+            {
+              "concept_title": "Solving Unknown-Parameter Continuity Problems (Ex 5.1 Q26–Q30)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "piecewise linear function matching endpoints continuity",
+              "search_video_query": "finding k a b for continuity class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Ex 5.1 Q30: flat y = 5 for x ≤ 2, connecting ramp y = 2x + 1 on (2, 10) hitting (2, 5) and (10, 21), and flat y = 21 for x ≥ 10 — zero gaps!"
+            },
+            {
+              "concept_title": "Continuity of Composite & Modulus Functions (Theorems 1–2, sin(x²), |cos x|)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "algebra composition continuous functions building blocks",
+              "search_video_query": "composition of continuous functions theorem class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Building-block flow: Continuous primitives (polynomials, sin/cos, |x|, eˣ, log x) → Combine via +, −, ×, ÷ (denom ≠ 0) & Composition f(g(x)) → Guaranteed Continuous!"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "scheduled_date": "2026-12-29",
+          "title": "Session 2: Differentiability, Chain Rule, Implicit & Inverse Trigonometric Derivatives",
+          "description": "Testing differentiability via LHD and RHD (Theorem 3, sharp corners), chaining multi-layer composite derivatives, differentiating implicit relations, and simplifying inverse trig functions prior to differentiation.",
+          "subtopics": [
+            "5.3 Differentiability (LHD = RHD), Theorem 3 (Differentiable ⇒ Continuous) & Non-Differentiability of |x − 1|, [x] (Ex 5.2 Q9–Q10)",
+            "5.3.1 Chain Rule for Multi-Layer Composite Functions (Example 21, Ex 5.2 Q1–Q8)",
+            "5.3.2 Implicit Differentiation (Examples 22–23, Ex 5.3 Q1–Q8)",
+            "5.3.3 Derivatives of sin⁻¹x, cos⁻¹x, tan⁻¹x & Substitution Simplification Before Differentiating (Example 24, Ex 5.3 Q9–Q15)"
+          ],
+          "key_concepts": [
+            "LHD/RHD Differentiability Test & Theorem 3 (Differentiable ⇒ Continuous)",
+            "Chain Rule & Implicit Differentiation (Ex 5.2 & Ex 5.3 Q1–Q8)",
+            "Inverse Trigonometric Derivatives via Smart Substitution (Ex 5.3 Q9–Q15)"
+          ],
+          "success_criteria": "Student proves non-differentiability of |x − 1| and [x] cleanly, differentiates multi-layer composites and implicit xy equations accurately, and reduces Ex 5.3 Q9–Q15 via trig substitutions before differentiating.",
+          "common_misconceptions": [
+            "Forgetting the dy/dx chain factor when differentiating y-terms implicitly (e.g., writing d/dx(y³) = 3y² instead of 3y² · dy/dx!).",
+            "Differentiating sin⁻¹(2x ÷ (1 + x²)) directly with ugly quotient/square-root chains instead of substituting x = tan θ to get 2 tan⁻¹x ⇒ 2 ÷ (1 + x²) in 2 lines!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Differentiability at x = c",
+              "definition": "A function f is differentiable at c if both LHD = lim(h→0⁻) [f(c + h) − f(c)] ÷ h and RHD = lim(h→0⁺) [f(c + h) − f(c)] ÷ h exist, are finite, and are equal.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 125,
+              "exact_heading": "Exercise 5.3 Q6 (Implicit Differentiation of Cubic Polynomial in x, y)",
+              "problem": "Find dy/dx if x³ + x²y + xy² + y³ = 81.",
+              "given": "x³ + x²y + xy² + y³ = 81.",
+              "formula": "Differentiate w.r.t. x using Product Rule on x²y and xy², and Chain Rule on y², y³.",
+              "substitution": "3x² + (2xy + x² dy/dx) + (y² + 2xy dy/dx) + 3y² dy/dx = 0.",
+              "calculation": "Group dy/dx terms: (x² + 2xy + 3y²) dy/dx = −(3x² + 2xy + y²) ⇒ dy/dx = −(3x² + 2xy + y²) ÷ (x² + 2xy + 3y²).",
+              "finalAnswer": "−(3x² + 2xy + y²) ÷ (x² + 2xy + 3y²)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 125,
+              "exact_heading": "Exercise 5.3 Q12 & Q15 (Inverse Trig Derivative via Substitution)",
+              "problem": "Find dy/dx for (a) y = sin⁻¹((1 − x²) ÷ (1 + x²)) (0 < x < 1) and (b) y = sec⁻¹(1 ÷ (2x² − 1)) (0 < x < 1 ÷ √2).",
+              "given": "(a) Put x = tan θ, θ ∈ (0, π ÷ 4); (b) Put x = cos θ, θ ∈ (π ÷ 4, π ÷ 2).",
+              "formula": "(a) (1 − tan²θ) ÷ (1 + tan²θ) = cos 2θ = sin(π ÷ 2 − 2θ); (b) 2 cos²θ − 1 = cos 2θ ⇒ sec⁻¹(sec 2θ) = 2θ.",
+              "substitution": "(a) y = sin⁻¹(sin(π ÷ 2 − 2θ)) = π ÷ 2 − 2θ = π ÷ 2 − 2 tan⁻¹x (valid since π ÷ 2 − 2θ ∈ (0, π ÷ 2)). (b) y = sec⁻¹(sec 2θ) = 2θ = 2 cos⁻¹x (valid since 2θ ∈ (π ÷ 2, π)).",
+              "calculation": "(a) dy/dx = 0 − 2 ÷ (1 + x²) = −2 ÷ (1 + x²). (b) dy/dx = 2 · (−1 ÷ √(1 − x²)) = −2 ÷ √(1 − x²).",
+              "finalAnswer": "(a) −2 ÷ (1 + x²); (b) −2 ÷ √(1 − x²)",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "LHD/RHD Differentiability Test & Theorem 3 (Differentiable ⇒ Continuous)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 122,
+                  "type": "proof",
+                  "question": "Prove f(x) = |x − 1| is not differentiable at x = 1 (Ex 5.2 Q9) and give a function continuous everywhere yet non-differentiable at EXACTLY two points (Misc Ex Q20: e.g., |x − 1| + |x − 2|)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Chain Rule & Implicit Differentiation (Ex 5.2 & Ex 5.3 Q1–Q8)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 122,
+                  "type": "numerical",
+                  "question": "Differentiate sec(tan √x) (Ex 5.2 Q4), cos(x³) · sin²(x⁵) (Q6), and find dy/dx for sin²y + cos(xy) = κ (Ex 5.3 Q7)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Inverse Trigonometric Derivatives via Smart Substitution (Ex 5.3 Q9–Q15)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 141,
+                  "type": "numerical",
+                  "question": "Differentiate sin⁻¹(2ˣ⁺¹ ÷ (1 + 4ˣ)) using 2ˣ = tan θ (Misc Example 40 iii) and y = sin⁻¹x + sin⁻¹√(1 − x²) (Misc Ex Q13: constant π ÷ 2 ⇒ dy/dx = 0!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "LHD/RHD Differentiability Test & Theorem 3 (Differentiable ⇒ Continuous)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "modulus function sharp corner left right",
+              "search_video_query": "animated short video differentiability vs continuity corner",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = |x − 1| showing left tangent slope −1 (x < 1) colliding with right tangent slope +1 (x > 1) at the sharp corner (1, 0), alongside smooth y = x² (unique tangent)."
+            },
+            {
+              "concept_title": "Chain Rule & Implicit Differentiation (Ex 5.2 & Ex 5.3 Q1–Q8)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "chain rule onion layers outer inner",
+              "search_video_query": "animated short video chain rule implicit differentiation",
+              "diagram_type": "flowchart",
+              "what_to_make": "Peeling-layers chain diagram for sec(tan √x): Outer sec(·) → sec(·)tan(·) × Middle tan(·) → sec²(·) × Inner √x → 1 ÷ (2√x)."
+            },
+            {
+              "concept_title": "Inverse Trigonometric Derivatives via Smart Substitution (Ex 5.3 Q9–Q15)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "inverse trig derivatives substitution shortcut table",
+              "search_video_query": "differentiation of inverse trigonometric functions class 12",
+              "diagram_type": "table",
+              "what_to_make": "Table mapping Ex 5.3 Q9–Q15 forms (2x÷(1+x²), (1−x²)÷(1+x²), (3x−x³)÷(1−3x²), 2x√(1−x²), 1÷(2x²−1)) → Substitution → Simplified Function → 1-Line Derivative."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "scheduled_date": "2026-12-30",
+          "title": "Session 3: Exponential & Logarithmic Functions and Logarithmic Differentiation",
+          "description": "Analysing growth and mirror graphs of eˣ and log x, mastering chain-rule derivatives of exponential/log composites (Ex 5.4), and executing logarithmic differentiation for [u(x)]ᵛ⁽ˣ⁾, multi-factor products/quotients, and u + v sums (Ex 5.5).",
+          "subtopics": [
+            "5.4 Exponential (bˣ, eˣ) & Logarithmic (log_e x) Functions, Mirror Graphs (Fig. 5.11) & Log Laws",
+            "Theorem 5: d/dx(eˣ) = eˣ, d/dx(log x) = 1 ÷ x, d/dx(aˣ) = aˣ log a & Change of Base (Examples 25–26, 28, Ex 5.4)",
+            "5.5 Logarithmic Differentiation of Products/Quotients & Variable-Exponent [u(x)]ᵛ⁽ˣ⁾ (Examples 27 & 29)",
+            "Handling Sums u + v = y & Implicit Variable-Power Equations yˣ + xʸ + xˣ = aᵇ (Example 30, Ex 5.5 Q4–Q18)"
+          ],
+          "key_concepts": [
+            "Graphs, Properties & Derivatives of eˣ, aˣ and log x (Ex 5.4)",
+            "Logarithmic Differentiation of [u(x)]ᵛ⁽ˣ⁾ & Complex Products/Radicals",
+            "Separate u + v Logarithmic Differentiation for Sums & Implicit Power Equations"
+          ],
+          "success_criteria": "Student applies change-of-base for non-natural logs (log₇(log x)), differentiates [u(x)]ᵛ⁽ˣ⁾ cleanly, and ALWAYS splits y = u + v before taking logarithms.",
+          "common_misconceptions": [
+            "Applying the power rule to aˣ (writing x · aˣ⁻¹ instead of aˣ log a) or to xˣ (writing x · xˣ⁻¹ instead of xˣ(1 + log x)!).",
+            "Taking log across an addition sign: log(u + v) is NEVER log u + log v!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Logarithmic Differentiation",
+              "definition": "Taking natural logarithms on both sides of y = [u(x)]ᵛ⁽ˣ⁾ (for u(x) > 0, y > 0) to convert exponents/products into products/sums before implicit differentiation.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 132,
+              "exact_heading": "Example 30 (Implicit Sum of Three Variable-Exponent Terms: yˣ + xʸ + xˣ = aᵇ)",
+              "problem": "Find dy/dx if yˣ + xʸ + xˣ = aᵇ (where a, b are constants).",
+              "given": "u = yˣ, v = xʸ, w = xˣ; u + v + w = aᵇ (constant ⇒ derivative = 0).",
+              "formula": "du/dx + dv/dx + dw/dx = 0; differentiate log u, log v, log w separately.",
+              "substitution": "log u = x log y ⇒ du/dx = yˣ[(x ÷ y)(dy/dx) + log y]; log v = y log x ⇒ dv/dx = xʸ[(y ÷ x) + (log x)(dy/dx)]; log w = x log x ⇒ dw/dx = xˣ(1 + log x).",
+              "calculation": "Add all three = 0: (x yˣ⁻¹ + xʸ log x)(dy/dx) = −[yˣ log y + y xʸ⁻¹ + xˣ(1 + log x)] ⇒ dy/dx = −[yˣ log y + y xʸ⁻¹ + xˣ(1 + log x)] ÷ [x yˣ⁻¹ + xʸ log x].",
+              "finalAnswer": "−[yˣ log y + y xʸ⁻¹ + xˣ(1 + log x)] ÷ [x yˣ⁻¹ + xʸ log x]",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 134,
+              "exact_heading": "Exercise 5.5 Q14 & Q16 ((cos x)ʸ = (cos y)ˣ & Product Log-Derivative)",
+              "problem": "(a) Find dy/dx if (cos x)ʸ = (cos y)ˣ. (b) Find f′(1) for f(x) = (1 + x)(1 + x²)(1 + x⁴)(1 + x⁸).",
+              "given": "(a) Single term on each side (log allowed directly!). (b) Product of 4 factors; f(1) = 2 × 2 × 2 × 2 = 16.",
+              "formula": "(a) y log(cos x) = x log(cos y); (b) log f(x) = ∑ log(1 + x to power 2ᵏ).",
+              "substitution": "(a) (dy/dx) log(cos x) − y tan x = log(cos y) − x tan y (dy/dx). (b) f′(x) ÷ f(x) = 1÷(1+x) + 2x÷(1+x²) + 4x³÷(1+x⁴) + 8x⁷÷(1+x⁸).",
+              "calculation": "(a) dy/dx = [log(cos y) + y tan x] ÷ [log(cos x) + x tan y]. (b) At x = 1: f′(1) = 16 × [1÷2 + 2÷2 + 4÷2 + 8÷2] = 16 × (15 ÷ 2) = 120.",
+              "finalAnswer": "(a) [log(cos y) + y tan x] ÷ [log(cos x) + x tan y]; (b) f′(1) = 120",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Graphs, Properties & Derivatives of eˣ, aˣ and log x (Ex 5.4)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 130,
+                  "type": "numerical",
+                  "question": "Differentiate √(exp(√x)) (Ex 5.4 Q7), log(log x) (Q8), and log₇(log x) using change of base (Misc Example 39 ii: 1 ÷ (x log 7 · log x))."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Logarithmic Differentiation of [u(x)]ᵛ⁽ˣ⁾ & Complex Products/Radicals",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 134,
+                  "type": "numerical",
+                  "question": "Differentiate √[(x − 1)(x − 2) ÷ ((x − 3)(x − 4)(x − 5))] (Ex 5.5 Q2) and (log x)ᶜᵒˢ ˣ (Ex 5.5 Q3)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Separate u + v Logarithmic Differentiation for Sums & Implicit Power Equations",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 134,
+                  "type": "numerical",
+                  "question": "Differentiate y = xˢⁱⁿ ˣ + (sin x)ᶜᵒˢ ˣ (Ex 5.5 Q9) and find dy/dx for xʸ + yˣ = 1 (Ex 5.5 Q12) and xy = eˣ⁻ʸ (Q15)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Graphs, Properties & Derivatives of eˣ, aˣ and log x (Ex 5.4)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "exponential e to x and logarithm",
+              "search_video_query": "animated short video graphs of e to x log x",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 5.11: Plot y = eˣ through (0, 1) (asymptotic to negative x-axis), dashed mirror y = x, and y = log_e x through (1, 0) (asymptotic to negative y-axis)."
+            },
+            {
+              "concept_title": "Logarithmic Differentiation of [u(x)]ᵛ⁽ˣ⁾ & Complex Products/Radicals",
+              "preferred_tool": "draw_table",
+              "search_image_query": "four exponent types derivative comparison table",
+              "search_video_query": "logarithmic differentiation u to power v class 12",
+              "diagram_type": "table",
+              "what_to_make": "4-Case Exponent Survival Table (Misc Ex Q10): Constant raised to Constant (aᵃ → 0), Variable raised to Constant (xᵃ → a xᵃ⁻¹), Constant raised to Variable (aˣ → aˣ log a), Variable raised to Variable (xˣ → xˣ(1 + log x))."
+            },
+            {
+              "concept_title": "Separate u + v Logarithmic Differentiation for Sums & Implicit Power Equations",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "logarithmic differentiation sum u plus v",
+              "search_video_query": "how to differentiate sum of variable power functions",
+              "diagram_type": "flowchart",
+              "what_to_make": "Decision split: Is y a SINGLE product/power? (YES → take log y directly) | Is y a SUM u + v? (YES → STOP! Do NOT take log y! Differentiate log u & log v separately, then dy/dx = du/dx + dv/dx)."
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "scheduled_date": "2026-12-31",
+          "title": "Session 4: Parametric Differentiation, Second-Order Derivatives & Miscellaneous Proofs",
+          "description": "Differentiating parametric curves x = f(t), y = g(t) including cycloids and inverse-trig exponents (Ex 5.6), computing second-order derivatives d²y/dx² (including parametric d²y/dx²!), and proving classic board second-order differential identities (Ex 5.7 & Misc Ex).",
+          "subtopics": [
+            "5.6 Parametric Differentiation dy/dx = (dy/dt) ÷ (dx/dt) & Differentiating u w.r.t. v (Examples 31–34, 42–43, Ex 5.6)",
+            "5.7 Second-Order Derivatives d²y/dx² (y₂) & Parametric Second Derivative [d/dt(dy/dx)] ÷ (dx/dt) (Misc Ex Q17)",
+            "Board-Favorite Second-Order Differential Proofs (Examples 36–38, Ex 5.7 Q11–Q17)",
+            "Miscellaneous High-Yield Proofs: cos y = x cos(a + y), Circle Curvature & y = eᵃ ᶜᵒˢ⁻¹ˣ (Misc Ex Q14–Q22)"
+          ],
+          "key_concepts": [
+            "Parametric First & Second-Order Derivatives (Ex 5.6 & Misc Q17)",
+            "Second-Order Differential Identities via Clearing Denominators (Ex 5.7 Q11–Q17)",
+            "High-Yield Board Proofs: cos y = x cos(a + y) & y = eᵃ ᶜᵒˢ⁻¹ˣ (Misc Q16, Q22)"
+          ],
+          "success_criteria": "Student computes parametric dy/dx and d²y/dx² (never omitting ÷ (dx/dt)), proves all second-order identities in Ex 5.7 cleanly by cross-multiplying before differentiating twice, and solves Misc Ex Q14–Q22.",
+          "common_misconceptions": [
+            "Computing parametric d²y/dx² as (d²y/dt²) ÷ (d²x/dt²) — COMPLETELY WRONG! Always compute [d/dt(dy/dx)] ÷ (dx/dt)!",
+            "Differentiating cos y = x cos(a + y) implicitly as-is instead of isolating x = cos y ÷ cos(a + y) and finding dx/dy first (turns a messy proof into 3 effortless lines!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Parametric First & Second Derivatives",
+              "definition": "For x = f(t), y = g(t) with f′(t) ≠ 0: dy/dx = g′(t) ÷ f′(t), and d²y/dx² = [d/dt(dy/dx)] ÷ f′(t).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 145,
+              "exact_heading": "Miscellaneous Exercise Q17 (Parametric Second-Order Derivative)",
+              "problem": "If x = a(cos t + t sin t) and y = a(sin t − t cos t), find d²y/dx².",
+              "given": "x = a(cos t + t sin t), y = a(sin t − t cos t).",
+              "formula": "dy/dx = (dy/dt) ÷ (dx/dt); d²y/dx² = [d/dt(dy/dx)] ÷ (dx/dt).",
+              "substitution": "dx/dt = a(−sin t + sin t + t cos t) = a t cos t; dy/dt = a(cos t − cos t + t sin t) = a t sin t.",
+              "calculation": "dy/dx = (a t sin t) ÷ (a t cos t) = tan t. Now differentiate w.r.t. x: d²y/dx² = [d/dt(tan t)] ÷ (dx/dt) = sec²t ÷ (a t cos t) = sec³t ÷ (a t).",
+              "finalAnswer": "sec³t ÷ (a t)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 145,
+              "exact_heading": "Miscellaneous Exercise Q16 & Q22 (Top 5-Mark Board Proofs)",
+              "problem": "(a) If cos y = x cos(a + y) (cos a ≠ ±1), prove dy/dx = cos²(a + y) ÷ sin a. (b) If y = eᵃ ᶜᵒˢ⁻¹ˣ, prove (1 − x²)y₂ − xy₁ − a²y = 0.",
+              "given": "(a) Isolate x = cos y ÷ cos(a + y); (b) y = eᵃ ᶜᵒˢ⁻¹ˣ.",
+              "formula": "(a) Quotient rule for dx/dy, then invert; (b) Find y₁, square & clear √(1 − x²), differentiate again.",
+              "substitution": "(a) dx/dy = [−sin y cos(a + y) + cos y sin(a + y)] ÷ cos²(a + y) = sin((a + y) − y) ÷ cos²(a + y). (b) y₁ = y · (−a ÷ √(1 − x²)) ⇒ (1 − x²)y₁² = a²y².",
+              "calculation": "(a) dx/dy = sin a ÷ cos²(a + y) ⇒ dy/dx = cos²(a + y) ÷ sin a. (b) Differentiate (1 − x²)y₁² = a²y² w.r.t. x: (1 − x²)(2y₁y₂) − 2x y₁² = 2a²yy₁. Divide by 2y₁ ⇒ (1 − x²)y₂ − xy₁ − a²y = 0!",
+              "finalAnswer": "(a) Proved; (b) (1 − x²)y₂ − xy₁ − a²y = 0 proved.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Parametric First & Second-Order Derivatives (Ex 5.6 & Misc Q17)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 137,
+                  "type": "proof",
+                  "question": "Prove dy/dx = −y ÷ x for x = √(aˢⁱⁿ⁻¹ᵗ), y = √(aᶜᵒˢ⁻¹ᵗ) (Ex 5.6 Q11 — multiply xy = √(a to power (π ÷ 2)) = constant!) and compute dy/dx for Ex 5.6 Q7 (−cot 3t) and Q8 (tan t)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Second-Order Differential Identities via Clearing Denominators (Ex 5.7 Q11–Q17)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 140,
+                  "type": "proof",
+                  "question": "Show x²y₂ + xy₁ + y = 0 for y = 3 cos(log x) + 4 sin(log x) (Ex 5.7 Q13), find d²y/dx² of y = cos⁻¹x purely in terms of y (Q12: −cot y cosec²y), and prove Q17."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "High-Yield Board Proofs: cos y = x cos(a + y) & y = eᵃ ᶜᵒˢ⁻¹ˣ (Misc Q16, Q22)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 145,
+                  "type": "proof",
+                  "question": "For (x − a)² + (y − b)² = c², prove [1 + (dy/dx)²]³⁄² ÷ (d²y/dx²) is independent of a and b (Misc Ex Q15: equals −c) and prove f″(x) exists for f(x) = |x|³ (Q18: 6|x|)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Parametric First & Second-Order Derivatives (Ex 5.6 & Misc Q17)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "astroid cycloid parametric curve tangent slope",
+              "search_video_query": "animated short video parametric differentiation second derivative",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot parametric astroid x = cos³θ, y = sin³θ (Example 34) with tangent slope −tan θ = −(y ÷ x)¹⁄³ and warning box highlighting d²y/dx² = [d/dt(dy/dx)] ÷ (dx/dt)."
+            },
+            {
+              "concept_title": "Second-Order Differential Identities via Clearing Denominators (Ex 5.7 Q11–Q17)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "second order derivative differential identity proof",
+              "search_video_query": "second order derivatives prove that class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Golden 4-step board strategy: Compute y₁ → Clear denominator/radical by cross-multiplying (and square if needed) → Differentiate once more using Product Rule → Divide common 2y₁ factor to match target identity."
+            },
+            {
+              "concept_title": "High-Yield Board Proofs: cos y = x cos(a + y) & y = eᵃ ᶜᵒˢ⁻¹ˣ (Misc Q16, Q22)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "top board exam differentiation tricks summary",
+              "search_video_query": "miscellaneous exercise chapter 5 class 12 maths",
+              "diagram_type": "table",
+              "what_to_make": "Board-exam cheat table matching 4 iconic Misc questions to their winning first move: Q11 (Ex 5.6) multiply xy = const; Misc Q14 square & factor (x − y); Misc Q16 isolate x = cos y ÷ cos(a + y); Misc Q22 square (1 − x²)y₁² = a²y²."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 6,
+      "chapter_title": "Application of Derivatives",
+      "session_count": 4,
+      "ncert_pdf_filename": "lemh106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-01",
+          "2027-01-02",
+          "2027-01-04",
+          "2027-01-05"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Rate of Change of Quantities & Related Rates",
+          "Marginal Cost (dC/dx) & Marginal Revenue (dR/dx)",
+          "Increasing & Decreasing Functions (f′ Sign Table)",
+          "Local Maxima/Minima (First & Second Derivative Tests) & Inflection",
+          "Absolute Maxima & Minima on Closed Interval [a, b]",
+          "5-Mark Geometric & Real-Life Optimisation Word Problems"
+        ],
+        "summary_60s": [
+          "Rate of Change: dy/dx measures rate of change of y w.r.t. x; related time rates use Chain Rule dy/dt = (dy/dx)·(dx/dt) (positive for increasing, NEGATIVE for decreasing — e.g., sliding ladder, shrinking sides). Marginal Cost MC = dC/dx; Marginal Revenue MR = dR/dx.",
+          "Monotonicity (Theorem 1): On an interval I, f′(x) > 0 ⇒ strictly increasing; f′(x) < 0 ⇒ strictly decreasing; f′(x) = 0 ⇒ constant. Partition the domain using roots/discontinuities of f′(x) and build a sign chart.",
+          "Critical Point: Interior point c where f′(c) = 0 OR f is not differentiable (e.g., |x| at 0, x¹⁄³ at 0). Every local extremum occurs at a critical point (Theorem 2), though f′(c) = 0 alone can be a Point of Inflection (e.g., x³ at x = 0).",
+          "First Derivative Test: f′ switches + → − across c ⇒ Local Maximum; − → + ⇒ Local Minimum; same sign (+ → + or − → −) ⇒ Point of Inflection. Second Derivative Test (faster when f″ exists): f′(c) = 0 and f″(c) < 0 ⇒ Local Max; f″(c) > 0 ⇒ Local Min; f″(c) = 0 ⇒ Test FAILS (return to 1st derivative test!).",
+          "Absolute Extrema on Closed Interval [a, b] (Theorem 5): Evaluate f(x) at ALL critical points in (a, b) AND BOTH endpoints a, b — largest value is Absolute Max, smallest is Absolute Min (no f″ test needed!).",
+          "5-Mark Optimisation Recipe: Express target quantity (Area/Volume/Cost/Distance²) in ONE variable using geometric constraints (Pythagoras / similar triangles) → Differentiate & solve f′(x) = 0 → Confirm max/min via f″(x) < 0 or > 0 → State exact required dimension/value with units."
+        ],
+        "flashcards": [
+          {
+            "front": "A 5 m ladder's foot slides away from a wall at 2 cm/s. How fast does its top slide down when the foot is 4 m from the wall (Ex 6.1 Q10)?",
+            "back": "x² + y² = 25 ⇒ 2x(dx/dt) + 2y(dy/dt) = 0. At x = 4 m, y = 3 m ⇒ dy/dt = −(4 ÷ 3)(2 cm/s) = −8 ÷ 3 cm/s (decreasing at 8 ÷ 3 cm/s!).",
+            "tag": "Related Rates Classic"
+          },
+          {
+            "front": "For what values of x is f(x) = x² e⁻ˣ strictly increasing (Ex 6.2 Q19)?",
+            "back": "f′(x) = e⁻ˣ(2x − x²) = x(2 − x)e⁻ˣ > 0 ⇔ x ∈ (0, 2)! (Since e⁻ˣ > 0 always.)",
+            "tag": "Board MCQ Favorite"
+          },
+          {
+            "front": "What do you do when f′(c) = 0 AND f″(c) = 0 in the Second Derivative Test (Example 21)?",
+            "back": "The Second Derivative Test FAILS (gives NO conclusion — it might be a max, min, OR inflection!). Go back to the First Derivative Test and check sign change of f′(x) across c.",
+            "tag": "Exam Trap"
+          },
+          {
+            "front": "Why do we minimise D² (squared distance) instead of D = √(...) in nearest-point problems (Example 29 & Ex 6.3 Q27)?",
+            "back": "Since D > 0, D is minimum at the EXACT same x where D² is minimum — eliminating messy square roots from the derivative!",
+            "tag": "Speed Hack"
+          },
+          {
+            "front": "State the 4 most iconic CBSE 5-mark inscribed-solid optimisation ratios from Ex 6.3 & Misc Ex!",
+            "back": "(1) Largest rectangle in circle → SQUARE (Q19); (2) Cylinder of fixed S & max V → h = 2r (diameter, Q20); (3) Max-volume cone in sphere R → V = (8 ÷ 27)V_sphere & h = 4R ÷ 3 (Q23, Misc Q12); (4) Max-volume cone of given slant height l → semi-vertical angle tan⁻¹(√2) (Q25); given S → sin⁻¹(1 ÷ 3) (Q26).",
+            "tag": "5-Mark Hall of Fame"
+          },
+          {
+            "front": "What is the minimum value of (1 − x + x²) ÷ (1 + x + x²) for all real x (Ex 6.3 Q28)?",
+            "back": "f′(x) = 2(x² − 1) ÷ (1 + x + x²)² = 0 ⇒ x = ±1; f(1) = 1 ÷ 3 (minimum!), f(−1) = 3 (maximum!).",
+            "tag": "Board MCQ"
+          },
+          {
+            "front": "Show why f(x) = (log x) ÷ x attains its maximum at x = e (Misc Ex Q1).",
+            "back": "f′(x) = (1 − log x) ÷ x² = 0 ⇒ log x = 1 ⇒ x = e; f″(e) = −1 ÷ e³ < 0 ⇒ Local (and global) maximum at x = e!",
+            "tag": "Classic Calculus Proof"
+          },
+          {
+            "front": "In closed-interval absolute extrema problems (e.g. [1, 5]), why must you NEVER skip checking endpoints?",
+            "back": "An increasing/decreasing branch can reach a higher or lower value at x = a or x = b than at any interior local extremum (Example 27: local max 29 at x = 2, yet absolute max is 56 at endpoint x = 5!).",
+            "tag": "Absolute Extrema Rule"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A cube's volume increases at 8 cm³/s. How fast is its surface area increasing when edge x = 12 cm (Ex 6.1 Q2)?",
+            "answer": "dV/dt = 3x²(dx/dt) = 8 ⇒ dx/dt = 8 ÷ (3x²). dS/dt = 12x(dx/dt) = 32 ÷ x = 32 ÷ 12 = 8 ÷ 3 cm²/s.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "dx/dt = 8 ÷ (3x²) (0.5m)",
+              "dS/dt = 32 ÷ 12 = 8 ÷ 3 cm²/s (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the marginal revenue when x = 15 for R(x) = 3x² + 36x + 5 (Ex 6.1 Q18).",
+            "answer": "MR = R′(x) = 6x + 36 ⇒ MR(15) = 90 + 36 = ₹126.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "R′(x) = 6x + 36 (0.5m)",
+              "126 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the interval where f(x) = 2x² − 3x is strictly increasing and strictly decreasing (Ex 6.2 Q4).",
+            "answer": "f′(x) = 4x − 3 = 0 ⇒ x = 3 ÷ 4; strictly increasing on (3 ÷ 4, ∞), strictly decreasing on (−∞, 3 ÷ 4).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Critical point x = 3 ÷ 4 (0.5m)",
+              "Inc (3÷4, ∞), Dec (−∞, 3÷4) (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the least value of a so f(x) = x² + ax + 1 is strictly increasing on [1, 2] (Ex 6.2 Q14).",
+            "answer": "f′(x) = 2x + a ≥ 0 on [1, 2]; minimum of 2x + a occurs at x = 1 ⇒ 2(1) + a ≥ 0 ⇒ a ≥ −2 (least value a = −2).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "2x + a ≥ 0 at left endpoint x = 1 (0.5m)",
+              "a ≥ −2 (least value −2) (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the point on x² = 2y nearest to (0, 5) (Ex 6.3 Q27).",
+            "answer": "D² = x² + (y − 5)² = 2y + (y − 5)² = y² − 8y + 25; d(D²)/dy = 2y − 8 = 0 ⇒ y = 4, x = ±2√2 ⇒ (2√2, 4).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "D²(y) = y² − 8y + 25 ⇒ y = 4 (0.5m)",
+              "(2√2, 4) (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "scheduled_date": "2027-01-01",
+          "title": "Session 1: Rate of Change of Quantities, Related Rates & Marginal Economics",
+          "description": "Computing geometric rates of change (circles, spheres, cubes, sand cones, sliding ladders, moving shadows) via Chain Rule and evaluating Marginal Cost & Marginal Revenue.",
+          "subtopics": [
+            "6.2 Instantaneous Rate of Change dy/dx & Parametric Chain Rule dy/dt = (dy/dx)·(dx/dt) (Examples 1–4)",
+            "Cones, Spheres, Ladders & Moving Shadows (Ex 6.1 Q1–Q14, Misc Examples 30–32, 35)",
+            "Marginal Cost MC = dC/dx & Marginal Revenue MR = dR/dx (Examples 5–6, Ex 6.1 Q15–Q18)"
+          ],
+          "key_concepts": [
+            "Related Time Rates via Chain Rule (Cube, Sphere, Ripples, Rectangle)",
+            "Constrained-Geometry Related Rates (Sand Cone, Sliding Ladder, Lamp-Post Shadow)",
+            "Marginal Cost (dC/dx) & Marginal Revenue (dR/dx) Applications"
+          ],
+          "success_criteria": "Student translates word problems into signed rates (negative when decreasing), eliminates extra variables using geometric similarity/ratios BEFORE differentiating, and includes exact SI/CGS units.",
+          "common_misconceptions": [
+            "Substituting the specific instant value (like r = 10 cm or h = 4 cm) BEFORE differentiating (substituting early turns variables into constants with derivative 0!).",
+            "Forgetting a negative sign for decreasing quantities (e.g., dx/dt = −3 cm/min in Example 4)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Marginal Cost & Marginal Revenue",
+              "definition": "Marginal Cost MC = dC/dx is the instantaneous rate of change of total cost with respect to units produced; Marginal Revenue MR = dR/dx is the instantaneous rate of change of total revenue with respect to units sold.",
+              "si_units": "₹/unit"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 151,
+              "exact_heading": "Exercise 6.1 Q14 (Pouring Sand Cone: h = r ÷ 6)",
+              "problem": "Sand pours at 12 cm³/s forming a cone whose height h is always one-sixth of base radius r. Find dh/dt when h = 4 cm.",
+              "given": "dV/dt = 12 cm³/s; h = r ÷ 6 ⇒ r = 6h; instant h = 4 cm.",
+              "formula": "V = (1 ÷ 3)πr²h; express V solely in terms of h first, then differentiate w.r.t. t.",
+              "substitution": "V = (1 ÷ 3)π(6h)²h = 12πh³ ⇒ dV/dt = 36πh² (dh/dt).",
+              "calculation": "12 = 36π(4)²(dh/dt) = 576π(dh/dt) ⇒ dh/dt = 12 ÷ (576π) = 1 ÷ (48π) cm/s.",
+              "finalAnswer": "1 ÷ (48π)",
+              "unit": "cm/s"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 178,
+              "exact_heading": "Miscellaneous Example 32 (Man Walking Away from Lamp-Post — Shadow Rate)",
+              "problem": "A 2 m tall man walks at 5 km/h away from a 6 m high lamp-post. Find the rate at which the length of his shadow increases.",
+              "given": "Lamp height AB = 6 m, man height MN = 2 m, man distance AM = l with dl/dt = 5 km/h, shadow length MS = s.",
+              "formula": "By similar triangles △MSN ~ △ASB: s ÷ (l + s) = 2 ÷ 6 = 1 ÷ 3.",
+              "substitution": "3s = l + s ⇒ 2s = l ⇒ l = 2s.",
+              "calculation": "Differentiate w.r.t. t: dl/dt = 2(ds/dt) ⇒ ds/dt = (1 ÷ 2)(5 km/h) = 5 ÷ 2 = 2.5 km/h (constant, independent of distance!).",
+              "finalAnswer": "2.5 (5 ÷ 2)",
+              "unit": "km/h"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Related Time Rates via Chain Rule (Cube, Sphere, Ripples, Rectangle)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 151,
+                  "type": "numerical",
+                  "question": "A spherical balloon is inflated at 900 cm³/s; find dr/dt at r = 15 cm (Ex 6.1 Q8: 1 ÷ π cm/s). Also find points on 6y = x³ + 2 where dy/dt = 8(dx/dt) (Ex 6.1 Q11: (4, 11) and (−4, −31 ÷ 3))."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Constrained-Geometry Related Rates (Sand Cone, Sliding Ladder, Lamp-Post Shadow)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 178,
+                  "type": "numerical",
+                  "question": "Water pours at 5 m³/h into an inverted cone of semi-vertical angle tan⁻¹(0.5); find dh/dt at h = 4 m (Misc Example 31: 35 ÷ 88 m/h) and solve Misc Ex Q2 (isosceles triangle shrinking sides: −b√3 cm²/s)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Marginal Cost (dC/dx) & Marginal Revenue (dR/dx) Applications",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 151,
+                  "type": "numerical",
+                  "question": "Compute marginal cost at x = 17 for C(x) = 0.007x³ − 0.003x² + 15x + 4000 (Ex 6.1 Q15: ₹20.967) and marginal revenue at x = 7 for R(x) = 13x² + 26x + 15 (Q16: ₹208)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Related Time Rates via Chain Rule (Cube, Sphere, Ripples, Rectangle)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "related rates chain rule four step",
+              "search_video_query": "animated short video rate of change derivatives class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-step Related Rates protocol: Identify Given & Target Rates → Write Geometric Formula (eliminate extra variables first!) → Differentiate w.r.t. t (Chain Rule) → Plug Instant Value LAST & Write Units."
+            },
+            {
+              "concept_title": "Constrained-Geometry Related Rates (Sand Cone, Sliding Ladder, Lamp-Post Shadow)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "inverted cone water level lamp post",
+              "search_video_query": "related rates cone ladder shadow problem class 12",
+              "diagram_type": "shape",
+              "what_to_make": "Side-by-side labelled diagrams (Figs. 6.20–6.21): Inverted cone with r ÷ h = tan α = 0.5, and lamp-post right triangle △ASB ~ △MSN showing AB = 6 m, MN = 2 m, AM = l, MS = s."
+            },
+            {
+              "concept_title": "Marginal Cost (dC/dx) & Marginal Revenue (dR/dx) Applications",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "total cost curve tangent slope marginal",
+              "search_video_query": "marginal cost marginal revenue calculus class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot R(x) = 3x² + 36x + 5 on [0, 16] with tangent line at x = 5 (slope MR = 66) illustrating marginal rate as instantaneous tangent slope."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "scheduled_date": "2027-01-02",
+          "title": "Session 2: Increasing & Decreasing Functions (First Derivative Sign Analysis)",
+          "description": "Determining exact intervals of monotonicity for polynomial, trigonometric, logarithmic, and rational functions using critical-point sign charts (Theorem 1, Examples 7–13, Ex 6.2 & Misc Ex Q3–Q4).",
+          "subtopics": [
+            "6.3 Analytical & Geometric Definitions of Increasing, Strictly Increasing, Decreasing & Monotonic Functions",
+            "Theorem 1 (First Derivative Sign Test) & Critical-Point Number Line Partitions (Examples 8–11)",
+            "Trigonometric Monotonicity on Closed/Open Intervals: sin 3x, sin x + cos x, log(sin x), 4 sin θ ÷ (2 + cos θ) − θ (Examples 12–13, Ex 6.2 Q9, Q16–Q17)",
+            "Rational & Higher-Degree Monotonicity Proofs: log(1 + x) − 2x ÷ (2 + x), x + 1 ÷ x, x³ + 1 ÷ x³ (Ex 6.2 Q7, Q15, Misc Ex Q3–Q4)"
+          ],
+          "key_concepts": [
+            "Critical-Point Sign Chart for Polynomial Monotonicity",
+            "Trigonometric Intervals of Increase & Decrease (sin 3x, sin x + cos x, 4 sin θ ÷ (2 + cos θ) − θ)",
+            "Proving Global Monotonicity on Restricted Domains (log, Rational & Exponential Forms)"
+          ],
+          "success_criteria": "Student factors f′(x) cleanly, builds error-free sign tables on ℝ or [0, 2π], handles repeated roots (even powers don't flip sign!), and proves non-negative derivatives for tricky trigonometric/logarithmic functions.",
+          "common_misconceptions": [
+            "Assuming sign ALWAYS alternates across every root of f′(x) (at an EVEN-power factor like (x − 1)², sign stays the SAME on both sides — Example 18!).",
+            "Forgetting to check domain restrictions (like x > −1 in Ex 6.2 Q7 or x ≠ 0 in Misc Ex Q4) when partitioning the number line."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Strictly Increasing vs Strictly Decreasing",
+              "definition": "f is strictly increasing on I if x₁ < x₂ ⇒ f(x₁) < f(x₂) (sufficient condition: f′(x) > 0 on open I); strictly decreasing if x₁ < x₂ ⇒ f(x₁) > f(x₂) (sufficient condition: f′(x) < 0).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 158,
+              "exact_heading": "Exercise 6.2 Q9 (Board-Favorite Trigonometric Monotonicity Proof)",
+              "problem": "Prove that y = 4 sin θ ÷ (2 + cos θ) − θ is an increasing function of θ on [0, π ÷ 2].",
+              "given": "θ ∈ [0, π ÷ 2], so cos θ ∈ [0, 1] and 2 + cos θ > 0.",
+              "formula": "Compute dy/dθ by Quotient Rule and prove dy/dθ ≥ 0 on [0, π ÷ 2].",
+              "substitution": "dy/dθ = [(2 + cos θ)(4 cos θ) − 4 sin θ(−sin θ)] ÷ (2 + cos θ)² − 1 = [8 cos θ + 4(cos²θ + sin²θ) − (4 + 4 cos θ + cos²θ)] ÷ (2 + cos θ)².",
+              "calculation": "Numerator = 8 cos θ + 4 − 4 − 4 cos θ − cos²θ = 4 cos θ − cos²θ = cos θ(4 − cos θ). On [0, π ÷ 2], cos θ ≥ 0, (4 − cos θ) ≥ 3 > 0, and (2 + cos θ)² > 0 ⇒ dy/dθ ≥ 0 everywhere on [0, π ÷ 2]!",
+              "finalAnswer": "y is increasing on [0, π ÷ 2] proved.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 157,
+              "exact_heading": "Example 13 (Intervals of Increase/Decrease for f(x) = sin x + cos x on [0, 2π])",
+              "problem": "Find the intervals in which f(x) = sin x + cos x (0 ≤ x ≤ 2π) is increasing or decreasing.",
+              "given": "Domain [0, 2π]; f′(x) = cos x − sin x.",
+              "formula": "Solve f′(x) = 0 ⇒ tan x = 1 on [0, 2π], then test sign on each sub-interval.",
+              "substitution": "tan x = 1 ⇒ x = π ÷ 4, 5π ÷ 4, splitting [0, 2π] into [0, π ÷ 4), (π ÷ 4, 5π ÷ 4), and (5π ÷ 4, 2π].",
+              "calculation": "Test x = 0: f′(0) = 1 > 0 (increasing on [0, π ÷ 4]); Test x = π ÷ 2: f′(π ÷ 2) = −1 < 0 (decreasing on [π ÷ 4, 5π ÷ 4]); Test x = 3π ÷ 2: f′(3π ÷ 2) = +1 > 0 (increasing on [5π ÷ 4, 2π]).",
+              "finalAnswer": "Increasing on [0, π ÷ 4] ∪ [5π ÷ 4, 2π]; Decreasing on [π ÷ 4, 5π ÷ 4].",
+              "unit": "rad"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Critical-Point Sign Chart for Polynomial Monotonicity",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 158,
+                  "type": "numerical",
+                  "question": "Find increasing/decreasing intervals of f(x) = (x + 1)³(x − 3)³ (Ex 6.2 Q6 e — watch the even-power factors at x = −1 and x = 3!) and y = [x(x − 2)]² (Ex 6.2 Q8: increasing on (0, 1) ∪ (2, ∞))."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Trigonometric Intervals of Increase & Decrease (sin 3x, sin x + cos x, 4 sin θ ÷ (2 + cos θ) − θ)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 180,
+                  "type": "proof",
+                  "question": "Show f(x) = tan⁻¹(sin x + cos x) is increasing on (0, π ÷ 4) (Misc Example 34) and find increasing/decreasing intervals of f(x) = (4 sin x − 2x − x cos x) ÷ (2 + cos x) (Misc Ex Q3)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Proving Global Monotonicity on Restricted Domains (log, Rational & Exponential Forms)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 158,
+                  "type": "proof",
+                  "question": "Prove y = log(1 + x) − 2x ÷ (2 + x) is increasing for all x > −1 (Ex 6.2 Q7: dy/dx = x² ÷ [(1 + x)(2 + x)²] ≥ 0!) and prove f(x) = x + 1 ÷ x is increasing on any interval disjoint from [−1, 1] (Q15)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Critical-Point Sign Chart for Polynomial Monotonicity",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "cubic polynomial turning points increasing decreasing",
+              "search_video_query": "animated short video increasing decreasing functions first derivative",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot f(x) = 4x³ − 6x² − 72x + 30 (Example 11) with vertical dashed cuts at x = −2 and x = 3, green rising branches on (−∞, −2) & (3, ∞) and red falling branch on (−2, 3), aligned over number-line sign chart (Fig. 6.4)."
+            },
+            {
+              "concept_title": "Trigonometric Intervals of Increase & Decrease (sin 3x, sin x + cos x, 4 sin θ ÷ (2 + cos θ) − θ)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "sin x plus cos x wave",
+              "search_video_query": "increasing decreasing trigonometric functions class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = sin x + cos x on [0, 2π] marking peak (π ÷ 4, √2) and trough (5π ÷ 4, −√2), showing positive slope before π ÷ 4 & after 5π ÷ 4 and negative slope in between."
+            },
+            {
+              "concept_title": "Proving Global Monotonicity on Restricted Domains (log, Rational & Exponential Forms)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "x squared e minus x increasing",
+              "search_video_query": "monotonicity of exponential and logarithmic functions",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = x² e⁻ˣ (Ex 6.2 Q19) on [−1, 5] highlighting local minimum at (0, 0), strictly rising arch across (0, 2) to peak (2, 4 ÷ e²), and falling tail for x > 2."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "scheduled_date": "2027-01-04",
+          "title": "Session 3: Local Maxima/Minima (1st & 2nd Derivative Tests) & Absolute Extrema on [a, b]",
+          "description": "Distinguishing local vs global extrema and points of inflection, mastering First and Second Derivative Tests (Theorems 2–4, Examples 14–21), and executing the Closed-Interval Absolute Extrema Working Rule (Theorems 5–6, Examples 27–28, Ex 6.3 Q1–Q12).",
+          "subtopics": [
+            "6.4 Critical Points, Turning Points vs Points of Inflection (Figs. 6.11–6.14, Examples 14–16)",
+            "Theorem 3 (First Derivative Test) & Theorem 4 (Second Derivative Test + Failure Fallback, Examples 17–21)",
+            "Non-Differentiable Local Extrema (|x|, 3 + |x|, x¹⁄³) & Monotonic Functions Without Extrema (Ex 6.3 Q1–Q4)",
+            "6.4.1 Absolute Maxima & Minima on Closed Interval [a, b] (Examples 27–28, Ex 6.3 Q5–Q12, Misc Ex Q10–Q11)"
+          ],
+          "key_concepts": [
+            "First Derivative Test vs Second Derivative Test & Points of Inflection",
+            "Local Extrema of Algebraic, Trigonometric & Modulus Functions (Ex 6.3 Q1–Q4)",
+            "Closed-Interval Working Rule for Absolute Maxima & Minima (Examples 27–28, Ex 6.3 Q5–Q12)"
+          ],
+          "success_criteria": "Student selects the faster derivative test appropriately, drops back to First Derivative Test whenever f″(c) = 0 or f is non-differentiable, and evaluates ALL critical points + endpoints for closed-interval absolute extrema.",
+          "common_misconceptions": [
+            "Forgetting non-differentiable critical points inside [a, b] (in Example 28, f′(x) = 2(8x − 1) ÷ x²⁄³ is UNDEFINED at x = 0, so x = 0 MUST be tested along with x = 1 ÷ 8 and ±1!).",
+            "Reporting the x-coordinate (point of maximum) when the question asks for the maximum VALUE f(c) — always state BOTH!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Critical Point & Point of Inflection",
+              "definition": "A critical point c in the domain satisfies f′(c) = 0 or f is not differentiable at c; a critical point where f′(x) does not change sign (stays + or stays −) is a point of inflection.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 167,
+              "exact_heading": "Example 20 (Quartic Local Extrema via Second Derivative Test)",
+              "problem": "Find all local maximum and local minimum values of f(x) = 3x⁴ + 4x³ − 12x² + 12.",
+              "given": "f(x) = 3x⁴ + 4x³ − 12x² + 12 on ℝ.",
+              "formula": "Solve f′(x) = 0, then classify each root using sign of f″(x).",
+              "substitution": "f′(x) = 12x³ + 12x² − 24x = 12x(x − 1)(x + 2) = 0 ⇒ x = 0, 1, −2. f″(x) = 36x² + 24x − 24.",
+              "calculation": "f″(0) = −24 < 0 ⇒ Local Max at x = 0, value f(0) = 12. f″(1) = 36 > 0 ⇒ Local Min at x = 1, value f(1) = 3 + 4 − 12 + 12 = 7. f″(−2) = 144 − 48 − 24 = 72 > 0 ⇒ Local Min at x = −2, value f(−2) = 48 − 32 − 48 + 12 = −20.",
+              "finalAnswer": "Local max = 12 (at x = 0); Local mins = 7 (at x = 1) and −20 (at x = −2).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 173,
+              "exact_heading": "Example 28 (Absolute Extrema Including a Non-Differentiable Critical Point)",
+              "problem": "Find the absolute maximum and absolute minimum values of f(x) = 12x⁴⁄³ − 6x¹⁄³ on [−1, 1].",
+              "given": "Closed interval [−1, 1]; f′(x) = 16x¹⁄³ − 2x⁻²⁄³ = 2(8x − 1) ÷ x²⁄³.",
+              "formula": "Test ALL critical points (f′ = 0 AND f′ undefined) plus endpoints −1 and 1.",
+              "substitution": "f′(x) = 0 ⇒ x = 1 ÷ 8; f′(x) undefined ⇒ x = 0. Candidate set = {−1, 0, 1 ÷ 8, 1}.",
+              "calculation": "f(−1) = 12(1) − 6(−1) = 18; f(0) = 0; f(1 ÷ 8) = 12(1 ÷ 16) − 6(1 ÷ 2) = 3 ÷ 4 − 3 = −9 ÷ 4; f(1) = 12 − 6 = 6.",
+              "finalAnswer": "Absolute Max = 18 (at x = −1); Absolute Min = −9 ÷ 4 (at x = 1 ÷ 8).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "First Derivative Test vs Second Derivative Test & Points of Inflection",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 184,
+                  "type": "numerical",
+                  "question": "Classify all critical points (local max, local min, inflection) of f(x) = (x − 2)⁴(x + 1)³ (Misc Ex Q10: max at x = −1÷7, min at x = 2, inflection at x = −1!)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Local Extrema of Algebraic, Trigonometric & Modulus Functions (Ex 6.3 Q1–Q4)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 175,
+                  "type": "numerical",
+                  "question": "Find local extrema of f(x) = x√(1 − x) on (0, 1) (Ex 6.3 Q3 viii: max 2 ÷ (3√3) at x = 2 ÷ 3) and prove eˣ, log x, and x³ + x² + x + 1 have NO extrema (Q4)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Closed-Interval Working Rule for Absolute Maxima & Minima (Examples 27–28, Ex 6.3 Q5–Q12)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 176,
+                  "type": "numerical",
+                  "question": "If x⁴ − 62x² + ax + 9 attains its max on [0, 2] at x = 1, find a (Ex 6.3 Q11: f′(1) = 0 ⇒ a = 120) and find absolute extrema of cos²x + sin x on [0, π] (Misc Ex Q11: max 5 ÷ 4, min 1)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "First Derivative Test vs Second Derivative Test & Points of Inflection",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "local maxima minima point of inflection",
+              "search_video_query": "animated short video first second derivative test maxima",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "3-panel visual (Figs. 6.12–6.13): Concave-down hill (f′: + → −, f″ < 0, Local Max), Concave-up valley (f′: − → +, f″ > 0, Local Min), and y = x³ flat terrace at (0, 0) (f′: + → +, Point of Inflection)."
+            },
+            {
+              "concept_title": "Local Extrema of Algebraic, Trigonometric & Modulus Functions (Ex 6.3 Q1–Q4)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "non differentiable sharp cusp local minimum",
+              "search_video_query": "critical points non differentiable local extrema",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 6.14–6.15 showing smooth hill/valley at f′ = 0 alongside V-shaped minimum y = 3 + |x| at (0, 3) where f′ does not exist yet First Derivative Test catches the minimum."
+            },
+            {
+              "concept_title": "Closed-Interval Working Rule for Absolute Maxima & Minima (Examples 27–28, Ex 6.3 Q5–Q12)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "absolute maximum at endpoint closed interval",
+              "search_video_query": "absolute maxima and minima closed interval class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 6.19 on [a, d]: local min at b, local max at c, yet highest point is left endpoint (a, f(a)) and lowest is right endpoint (d, f(d)) — proving endpoint evaluation is mandatory."
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "scheduled_date": "2027-01-05",
+          "title": "Session 4: 5-Mark Geometric, Inscribed-Solid & Real-Life Optimisation Mastery",
+          "description": "Conquering CBSE's highest-weightage 5-mark & case-study optimisation problems: open-top boxes, wire-cut square+circle, Norman windows, inscribed cylinders/cones in cones/spheres, trapezium area, shortest distance, and profit maximisation.",
+          "subtopics": [
+            "Number, Cost, Profit & Shortest-Distance Optimisation (Examples 22–24, 29, 37, Ex 6.3 Q13–Q16)",
+            "2D Geometric Optimisation: Trapezium (Example 25), Open-Top Box (Example 36, Q17–Q18), Wire Cut (Q22) & Norman Window (Misc Q8)",
+            "3D Inscribed Solids: Cylinder in Cone (Example 26, Misc Q15), Cone in Sphere (Ex 6.3 Q23, Misc Q12) & Cylinder in Sphere (Misc Q14)",
+            "Cone & Cylinder Surface-Area / Volume Duals & Hypotenuse Problem (Ex 6.3 Q19–Q21, Q24–Q26, Misc Q5–Q9)"
+          ],
+          "key_concepts": [
+            "2D Optimisation: Open-Top Box, Wire Cut, Trapezium & Norman Window",
+            "3D Inscribed-Solid Optimisation: Cylinder/Cone in Cone & Sphere",
+            "Fixed-Surface/Fixed-Volume Duals & Real-Life Profit/Cost Models"
+          ],
+          "success_criteria": "Student sets up clean single-variable objective functions from similar triangles or Pythagoras, proves optimality rigorously with the Second Derivative Test (often via V² for cones/cylinders!), and writes complete 5-mark board solutions.",
+          "common_misconceptions": [
+            "Stopping after solving f′(x) = 0 without proving f″(x) < 0 (for max) or f″(x) > 0 (for min) — loses 1 full board mark!",
+            "Differentiating V = (1 ÷ 3)πr²√(l² − r²) directly with a square root instead of maximising V² (eliminates all radicals cleanly!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Optimisation Constraint Elimination",
+              "definition": "Reducing a two-variable objective (e.g., V(r, h) or A(x, y)) into a single-variable function using a geometric or physical constraint equation before applying derivative tests.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 170,
+              "exact_heading": "Example 26 (Cylinder of Greatest CSA Inscribed in a Cone)",
+              "problem": "Prove that the radius of the right circular cylinder of greatest curved surface area inscribed in a given cone (radius r, height h) is r ÷ 2.",
+              "given": "Cone radius OC = r, height OA = h; inscribed cylinder radius OE = x, height QE = y (0 < x < r).",
+              "formula": "Similar triangles △QEC ~ △AOC ⇒ y ÷ h = (r − x) ÷ r ⇒ y = h(r − x) ÷ r; CSA S(x) = 2πxy.",
+              "substitution": "S(x) = (2πh ÷ r)(rx − x²).",
+              "calculation": "S′(x) = (2πh ÷ r)(r − 2x) = 0 ⇒ x = r ÷ 2. S″(x) = −4πh ÷ r < 0 for all x ⇒ x = r ÷ 2 strictly maximises S!",
+              "finalAnswer": "Cylinder radius x = r ÷ 2 (half the cone radius).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 176,
+              "exact_heading": "Exercise 6.3 Q23 (Largest Cone Inscribed in Sphere of Radius R)",
+              "problem": "Prove that the volume of the largest right circular cone that can be inscribed in a sphere of radius R is (8 ÷ 27) of the volume of the sphere.",
+              "given": "Sphere radius R; let cone centre sit distance x below sphere centre (0 < x < R) ⇒ cone height h = R + x and base radius² r² = R² − x².",
+              "formula": "V(x) = (1 ÷ 3)πr²h = (1 ÷ 3)π(R² − x²)(R + x).",
+              "substitution": "Expand V(x) = (π ÷ 3)(R³ + R²x − Rx² − x³).",
+              "calculation": "V′(x) = (π ÷ 3)(R² − 2Rx − 3x²) = (π ÷ 3)(R − 3x)(R + x) = 0 ⇒ x = R ÷ 3 (since x = −R rejected). V″(x) = (π ÷ 3)(−2R − 6x) ⇒ V″(R ÷ 3) = −4πR ÷ 3 < 0 (Maximum!). Max V = (π ÷ 3)(R² − R² ÷ 9)(4R ÷ 3) = (π ÷ 3)(8R² ÷ 9)(4R ÷ 3) = (8 ÷ 27) · [(4 ÷ 3)πR³] = (8 ÷ 27) V_sphere!",
+              "finalAnswer": "V_max = (8 ÷ 27) V_sphere (at cone altitude h = 4R ÷ 3).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 182,
+              "exact_heading": "Example 36 (Largest Open-Topped Box Cut from 3 m × 8 m Sheet)",
+              "problem": "Equal squares of side x are cut from each corner of a 3 m × 8 m aluminium sheet and folded into an open box. Find the maximum box volume.",
+              "given": "Length = 8 − 2x, breadth = 3 − 2x, height = x, with domain 0 < x < 3 ÷ 2.",
+              "formula": "V(x) = x(3 − 2x)(8 − 2x) = 4x³ − 22x² + 24x.",
+              "substitution": "V′(x) = 12x² − 44x + 24 = 4(x − 3)(3x − 2) = 0 ⇒ x = 3 (impossible since 3 − 2(3) < 0) or x = 2 ÷ 3.",
+              "calculation": "V″(x) = 24x − 44 ⇒ V″(2 ÷ 3) = 16 − 44 = −28 < 0 (Maximum!). V(2 ÷ 3) = (2 ÷ 3)(5 ÷ 3)(20 ÷ 3) = 200 ÷ 27 m³.",
+              "finalAnswer": "200 ÷ 27 m³ (cut square side x = 2 ÷ 3 m)",
+              "unit": "m³"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "2D Optimisation: Open-Top Box, Wire Cut, Trapezium & Norman Window",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 176,
+                  "type": "numerical",
+                  "question": "A 28 m wire is cut into a square and a circle; find the piece lengths for minimum total area (Ex 6.3 Q22: 112 ÷ (π + 4) m & 28π ÷ (π + 4) m) and solve the Norman window perimeter = 10 m problem (Misc Ex Q8)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "3D Inscribed-Solid Optimisation: Cylinder/Cone in Cone & Sphere",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 184,
+                  "type": "proof",
+                  "question": "Prove max-volume cylinder in sphere R has height 2R ÷ √3 (Misc Ex Q14) and max-volume cylinder in cone (h, α) has height h ÷ 3 and volume (4 ÷ 27)πh³ tan²α (Misc Ex Q15)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Fixed-Surface/Fixed-Volume Duals & Real-Life Profit/Cost Models",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 184,
+                  "type": "competency",
+                  "question": "Find minimum cost of an open rectangular tank of depth 2 m and volume 8 m³ (base ₹70/m², sides ₹45/m² — Misc Ex Q6: ₹1000) and prove Ex 6.3 Q25–Q26 cone semi-vertical angles."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "2D Optimisation: Open-Top Box, Wire Cut, Trapezium & Norman Window",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "open box corner squares trapezium norman",
+              "search_video_query": "animated short video box and window optimisation calculus",
+              "diagram_type": "shape",
+              "what_to_make": "3-panel geometry card (Figs. 6.17 & 6.23): 3 × 8 m sheet with corner x × x cutouts folded into box; 10-10-10 cm trapezium with base 10 + 2x and height √(100 − x²); rectangle surmounted by semicircle (Norman window)."
+            },
+            {
+              "concept_title": "3D Inscribed-Solid Optimisation: Cylinder/Cone in Cone & Sphere",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "cylinder inscribed in cone cone in",
+              "search_video_query": "animated short video inscribed cone in sphere maxima",
+              "diagram_type": "shape",
+              "what_to_make": "Paired cross-sections (Fig. 6.18 & sphere-cone): Left shows cylinder (x, y) inside cone (r, h) highlighting similar triangles △QEC ~ △AOC; Right shows cone (h = R + x, r = √(R² − x²)) inside sphere of radius R."
+            },
+            {
+              "concept_title": "Fixed-Surface/Fixed-Volume Duals & Real-Life Profit/Cost Models",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "profit function parabola maximum value calculus",
+              "search_video_query": "maximising profit minimising cost derivatives class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Example 37 profit parabola P(x) = (24 ÷ 5)x − x² ÷ 100 − 500 on [0, 480], marking horizontal tangent peak at x = 240 items (P_max = ₹76)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

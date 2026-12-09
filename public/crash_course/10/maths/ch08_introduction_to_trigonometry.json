@@ -1,0 +1,410 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 8,
+      "chapter_title": "Introduction to Trigonometry",
+      "session_count": 3,
+      "ncert_pdf_filename": "jemh108.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-02",
+          "2027-01-03",
+          "2027-01-04"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Six Trigonometric Ratios & Angle-Relative Sides",
+          "Pythagoras Triple & k-Method",
+          "Standard Angle Table (0°, 30°, 45°, 60°, 90°)",
+          "Angle-Sum / Difference Equations (A + B, A − B)",
+          "Three Fundamental Pythagorean Identities",
+          "High-Yield Identity Proofs (Ex 8.3 Q4)"
+        ],
+        "summary_60s": [
+          "In a right triangle with reference acute angle A: sin A = Opp/Hyp, cos A = Adj/Hyp, tan A = Opp/Adj = sin A / cos A; reciprocals: cosec A = 1/sin A, sec A = 1/cos A, cot A = 1/tan A = cos A / sin A.",
+          "Opposite and Adjacent sides SWAP when switching reference angle from A to C — Hypotenuse NEVER changes!",
+          "Bounds for acute angles (0° ≤ A ≤ 90°): 0 ≤ sin A ≤ 1 and 0 ≤ cos A ≤ 1 (sin A increases, cos A decreases); sec A ≥ 1 and cosec A ≥ 1 where defined.",
+          "Standard values: sin(0°, 30°, 45°, 60°, 90°) = √(0/4), √(1/4), √(2/4), √(3/4), √(4/4) = 0, 1/2, 1/√2, √3/2, 1; cos reverses this order; tan = sin/cos.",
+          "Three Pythagorean Identities: (1) sin²A + cos²A = 1 (0° ≤ A ≤ 90°); (2) 1 + tan²A = sec²A (0° ≤ A < 90°); (3) 1 + cot²A = cosec²A (0° < A ≤ 90°).",
+          "Identity proof playbook: convert everything to sin/cos, use a² − b² = (a − b)(a + b), rationalise roots like √[(1 + sin A)/(1 − sin A)], and replace '1' with sec²θ − tan²θ (or cosec²A − cot²A) in 3-term fractions."
+        ],
+        "flashcards": [
+          {
+            "front": "Why must we write BC = 4k and AB = 3k (with positive constant k) when given tan A = 4/3?",
+            "back": "Because 4/3 is a RATIO, not necessarily the actual side lengths (the sides could be 8 and 6, or 12 and 9). The k cancels out cleanly in all trig ratios and preserves full board-marking rigor.",
+            "tag": "Board Marking Rule"
+          },
+          {
+            "front": "Is sin A the product of 'sin' and 'A'? Is sin(A + B) = sin A + sin B?",
+            "back": "NO to both! sin A is a function of angle A, not multiplication. Counterexample: sin(30° + 60°) = sin 90° = 1, whereas sin 30° + sin 60° = 1/2 + √3/2 ≠ 1.",
+            "tag": "Conceptual Trap"
+          },
+          {
+            "front": "Which standard ratios are 'Not Defined' at 0° and 90°?",
+            "back": "At 0°: cosec 0° and cot 0° are not defined (division by sin 0° = 0). At 90°: tan 90° and sec 90° are not defined (division by cos 90° = 0).",
+            "tag": "Domain Trap"
+          },
+          {
+            "front": "State the three Pythagorean identities and their rearranged difference-of-squares forms.",
+            "back": "sin²A + cos²A = 1 → 1 − sin²A = cos²A; 1 + tan²A = sec²A → (sec A − tan A)(sec A + tan A) = 1; 1 + cot²A = cosec²A → (cosec A − cot A)(cosec A + cot A) = 1.",
+            "tag": "Identity Engine"
+          },
+          {
+            "front": "What is the exact trick for proving (sin θ − cos θ + 1)/(sin θ + cos θ − 1) = 1/(sec θ − tan θ)?",
+            "back": "Divide numerator and denominator by cos θ to get [(tan θ + sec θ) − 1]/[(tan θ − sec θ) + 1], then multiply top & bottom by (tan θ − sec θ) (or replace numerator 1 by sec²θ − tan²θ) so a factor cancels!",
+            "tag": "5-Mark Board Classic"
+          },
+          {
+            "front": "Why is cosec A = (sin A)⁻¹ NOT the same as sin⁻¹A?",
+            "back": "(sin A)⁻¹ = 1/sin A = cosec A (reciprocal), whereas sin⁻¹A denotes the inverse sine function (arcsin), studied in Class 12.",
+            "tag": "Notation Trap"
+          },
+          {
+            "front": "Does cos θ increase or decrease as θ increases from 0° to 90°?",
+            "back": "DECREASES from cos 0° = 1 down to cos 90° = 0 (while sin θ increases from 0 to 1).",
+            "tag": "Monotonicity Check"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Given 15 cot A = 8, find sin A and sec A.",
+            "answer": "cot A = 8/15 → Adj = 8k, Opp = 15k → Hyp = √(8² + 15²)k = 17k → sin A = 15/17, sec A = 17/8.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "cot A = 8/15 → Hyp = 17k",
+              "sin A = 15/17, sec A = 17/8"
+            ]
+          },
+          {
+            "question": "Evaluate 2 tan²45° + cos²30° − sin²60°.",
+            "answer": "2(1)² + (√3/2)² − (√3/2)² = 2 + 3/4 − 3/4 = 2.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Substitute tan 45° = 1, cos 30° = √3/2, sin 60° = √3/2",
+              "Cancel 3/4 − 3/4 → 2"
+            ]
+          },
+          {
+            "question": "If tan(A + B) = √3 and tan(A − B) = 1/√3 (0° < A + B ≤ 90°, A > B), find A and B.",
+            "answer": "A + B = 60° and A − B = 30° → add: 2A = 90° → A = 45°, B = 15°.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Form A + B = 60° and A − B = 30°",
+              "Solve A = 45°, B = 15°"
+            ]
+          },
+          {
+            "question": "Evaluate 9 sec²A − 9 tan²A.",
+            "answer": "9(sec²A − tan²A) = 9(1) = 9.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Factor out 9",
+              "Apply sec²A − tan²A = 1 → 9"
+            ]
+          },
+          {
+            "question": "Simplify (1 + tan²A) ÷ (1 + cot²A).",
+            "answer": "sec²A ÷ cosec²A = (1/cos²A) ÷ (1/sin²A) = sin²A/cos²A = tan²A.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Replace with sec²A / cosec²A",
+              "Convert to sin²A / cos²A = tan²A"
+            ]
+          },
+          {
+            "question": "Evaluate (2 tan 30°) ÷ (1 + tan²30°) and match to a single standard trig value.",
+            "answer": "(2/√3) ÷ (1 + 1/3) = (2/√3) ÷ (4/3) = (2/√3) × (3/4) = √3/2 = sin 60° (or cos 30°).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Substitute tan 30° = 1/√3",
+              "Simplify to √3/2 = sin 60°"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-02",
+          "title": "Session 1: Six Trigonometric Ratios & Right-Triangle Problem Solving",
+          "description": "Define all six trigonometric ratios relative to an acute angle, understand via AA similarity why ratios depend only on the angle, and compute all remaining ratios from one given ratio or side-sum/difference constraint.",
+          "subtopics": [
+            "Opposite, adjacent, and hypotenuse relative to ∠A vs ∠C",
+            "Definitions of sin, cos, tan, cosec, sec, cot and reciprocal/quotient relations",
+            "Well-definedness via AA similarity (Fig. 8.6)",
+            "Finding all ratios using k-method and Pythagoras theorem",
+            "Side sum/difference right triangles (Example 5 & Ex 8.1 Q10)"
+          ],
+          "key_concepts": [
+            "Angle-Dependent Opposite/Adjacent Identification",
+            "Six Ratios, Reciprocal & Quotient Relations",
+            "Pythagoras k-Method & Side-Constraint Triangles"
+          ],
+          "success_criteria": "Can switch between ∠A and ∠C without mixing opposite/adjacent legs, solve side-difference triangles like OQ − PQ = 1 cm cleanly, and prove ∠B = ∠Q from sin B = sin Q.",
+          "common_misconceptions": [
+            "Assuming the horizontal base is ALWAYS the adjacent side (false when evaluating trig ratios for the top vertex angle!).",
+            "Omitting the scale constant k when finding sides from a ratio.",
+            "Thinking sin θ = 4/3 is possible (hypotenuse is longest, so sin θ ≤ 1)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Trigonometric Ratios of Acute Angle A",
+              "definition": "In right △ABC (right-angled at B): sin A = BC/AC, cos A = AB/AC, tan A = BC/AB, cosec A = AC/BC, sec A = AC/AB, cot A = AB/BC.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 1 (Fig. 8.8)",
+              "problem": "Given tan A = 4/3, find the other trigonometric ratios of angle A.",
+              "given": "Right △ABC (right-angled at B) with tan A = BC/AB = 4/3.",
+              "formula": "Pythagoras AC² = AB² + BC²; ratio definitions.",
+              "substitution": "Let BC = 4k, AB = 3k (k > 0).",
+              "calculation": "Step 1: AC² = (3k)² + (4k)² = 9k² + 16k² = 25k² → AC = 5k (since length > 0).\nStep 2: sin A = BC/AC = 4k/(5k) = 4/5; cos A = AB/AC = 3k/(5k) = 3/5.\nStep 3: Reciprocals: cot A = 3/4, cosec A = 5/4, sec A = 5/3.",
+              "finalAnswer": "sin A = 4/5, cos A = 3/5, cot A = 3/4, cosec A = 5/4, sec A = 5/3",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Example 5 (Fig. 8.12)",
+              "problem": "In △OPQ, right-angled at P, OP = 7 cm and OQ − PQ = 1 cm. Determine sin Q and cos Q.",
+              "given": "∠P = 90°, OP = 7 cm, OQ − PQ = 1 cm → OQ = 1 + PQ.",
+              "formula": "Pythagoras OQ² = OP² + PQ²; sin Q = OP/OQ, cos Q = PQ/OQ.",
+              "substitution": "(1 + PQ)² = 7² + PQ².",
+              "calculation": "Step 1: Expand: 1 + 2PQ + PQ² = 49 + PQ².\nStep 2: Cancel PQ²: 2PQ = 48 → PQ = 24 cm.\nStep 3: OQ = 1 + 24 = 25 cm.\nStep 4: Relative to ∠Q: Opposite = OP = 7 cm, Adjacent = PQ = 24 cm, Hypotenuse = OQ = 25 cm.\nStep 5: sin Q = 7/25 and cos Q = 24/25.",
+              "finalAnswer": "sin Q = 7/25, cos Q = 24/25",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Angle-Dependent Opposite/Adjacent Identification",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "numerical",
+                  "question": "In △ABC right-angled at B, AB = 24 cm and BC = 7 cm. Determine (i) sin A, cos A and (ii) sin C, cos C."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Pythagoras k-Method & Side-Constraint Triangles",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "numerical",
+                  "question": "In △PQR right-angled at Q, PR + QR = 25 cm and PQ = 5 cm. Determine sin P, cos P, and tan P."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "proof",
+                  "question": "If ∠A and ∠B are acute angles such that cos A = cos B, show that ∠A = ∠B."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Angle-Dependent Opposite/Adjacent Identification",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "right triangle opposite adjacent hypotenuse angle A vs C",
+              "search_video_query": "trigonometric ratios class 10 introduction",
+              "diagram_type": "shape",
+              "what_to_make": "Side-by-side right triangles △ABC (Figs. 8.4 & 8.5, ∠B = 90°): Left highlights ∠A with BC = Opposite, AB = Adjacent; Right highlights ∠C with AB = Opposite, BC = Adjacent; both keep AC = Hypotenuse."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-03",
+          "title": "Session 2: Trigonometric Ratios of Specific Angles (0°, 30°, 45°, 60°, 90°)",
+          "description": "Derive exact surd ratios for 45° (isosceles right triangle) and 30°/60° (bisected equilateral triangle), understand 0° and 90° limiting behaviour, evaluate multi-term radical expressions, and solve angle-sum/difference linear systems.",
+          "subtopics": [
+            "Geometric derivation of 45°, 30°, and 60° ratios",
+            "Limiting intuition for 0° and 90° (and undefined divisions by zero)",
+            "Master Table 8.1 and rapid recall trick",
+            "Solving right triangles with 30°/45°/60°",
+            "Solving sin(A − B) / cos(A + B) / tan(A ± B) systems"
+          ],
+          "key_concepts": [
+            "Geometric Origin of 30°, 45°, 60° Surd Values",
+            "Complete Standard Angle Table (0°–90°) & Domain Gaps",
+            "Rationalising Expressions & Solving (A + B, A − B) Systems"
+          ],
+          "success_criteria": "Can reconstruct all 30 entries of Table 8.1 in 30 seconds, simplify radical fractions by rationalising denominators, and solve angle-pair linear systems cleanly.",
+          "common_misconceptions": [
+            "Swapping sin 30° (1/2) and cos 30° (√3/2), or tan 30° (1/√3) and tan 60° (√3).",
+            "Squaring (2/√3)² as 4/9 instead of 4/3.",
+            "Leaving irrational denominators un-rationalised in board final answers."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Standard Angle Ratios",
+              "definition": "Exact values of the six trigonometric ratios at 0°, 30°, 45°, 60°, and 90° derived from special right triangles and geometric limits.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Example 6 & Example 8",
+              "problem": "(a) In right △ABC (∠B = 90°), AB = 5 cm and ∠ACB = 30°. Find BC and AC. (b) If sin(A − B) = 1/2 and cos(A + B) = 1/2 (0° < A + B ≤ 90°, A > B), find A and B.",
+              "given": "(a) AB = 5 cm, ∠C = 30°; (b) sin(A − B) = 1/2, cos(A + B) = 1/2.",
+              "formula": "tan 30° = 1/√3, sin 30° = 1/2, cos 60° = 1/2.",
+              "substitution": "(a) tan 30° = AB/BC, sin 30° = AB/AC; (b) A − B = 30°, A + B = 60°.",
+              "calculation": "Part (a):\nStep 1: 1/√3 = 5/BC → BC = 5√3 cm.\nStep 2: 1/2 = 5/AC → AC = 10 cm.\nPart (b):\nStep 1: Since sin 30° = 1/2 → A − B = 30° ... (1).\nStep 2: Since cos 60° = 1/2 → A + B = 60° ... (2).\nStep 3: Add (1) and (2): 2A = 90° → A = 45°; B = 60° − 45° = 15°.",
+              "finalAnswer": "(a) BC = 5√3 cm, AC = 10 cm; (b) A = 45°, B = 15°.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Exercise 8.2 Q1(v)",
+              "problem": "Evaluate (5 cos²60° + 4 sec²30° − tan²45°) ÷ (sin²30° + cos²30°).",
+              "given": "Standard trig values at 30°, 45°, 60°.",
+              "formula": "cos 60° = 1/2, sec 30° = 2/√3, tan 45° = 1, sin 30° = 1/2, cos 30° = √3/2.",
+              "substitution": "[5(1/2)² + 4(2/√3)² − 1²] ÷ [(1/2)² + (√3/2)²].",
+              "calculation": "Step 1: Numerator = 5(1/4) + 4(4/3) − 1 = 5/4 + 16/3 − 1.\nStep 2: Common denominator 12: (15 + 64 − 12) ÷ 12 = 67/12.\nStep 3: Denominator = 1/4 + 3/4 = 4/4 = 1.\nStep 4: Ratio = (67/12) ÷ 1 = 67/12.",
+              "finalAnswer": "67/12",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Rationalising Expressions & Solving (A + B, A − B) Systems",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 15,
+                  "type": "numerical",
+                  "question": "Evaluate and rationalise: (i) cos 45° ÷ (sec 30° + cosec 30°); (ii) (sin 30° + tan 45° − cosec 60°) ÷ (sec 30° + cos 60° + cot 45°)."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 15,
+                  "type": "numerical",
+                  "question": "If tan(A + B) = √3 and tan(A − B) = 1/√3 (0° < A + B ≤ 90°, A > B), find A and B."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Complete Standard Angle Table (0°–90°) & Domain Gaps",
+              "preferred_tool": "draw_table",
+              "search_image_query": "trigonometric ratios table 0 30 45 60 90",
+              "search_video_query": "trigonometry table trick class 10",
+              "diagram_type": "table",
+              "what_to_make": "Complete 6×5 Table 8.1 for sin, cos, tan, cosec, sec, cot across 0°, 30°, 45°, 60°, 90°, highlighting the √(0/4)..√(4/4) memory pattern and flagging the four 'Not defined' cells in red."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-04",
+          "title": "Session 3: Trigonometric Identities & High-Yield Board Proofs",
+          "description": "Derive all three Pythagorean identities by dividing AB² + BC² = AC² by AC², AB², and BC², express any ratio in terms of another, and master all proof patterns from Examples 10–12 and Exercise 8.3 Q4.",
+          "subtopics": [
+            "Proof of sin²A + cos²A = 1, 1 + tan²A = sec²A, 1 + cot²A = cosec²A",
+            "Expressing all ratios in terms of sin A, cot A, or sec A",
+            "Strategy 1: Convert to sin and cos",
+            "Strategy 2: Rationalise square-root fractions",
+            "Strategy 3: Replace '1' using sec²θ − tan²θ = 1 or cosec²A − cot²A = 1"
+          ],
+          "key_concepts": [
+            "Three Pythagorean Identities & Their Valid Domains",
+            "Converting Any Trig Ratio in Terms of Another",
+            "Four-Pattern Identity Proof Playbook (Ex 8.3 Q4)"
+          ],
+          "success_criteria": "Can prove all 10 identities in Exercise 8.3 Q4 and Example 12 cleanly without circular logic (never moving terms across LHS = RHS in a 'prove that' question!).",
+          "common_misconceptions": [
+            "Cross-multiplying or transposing terms across the '=' sign of an identity you are trying to PROVE (always work strictly from LHS → RHS, or simplify LHS and RHS separately to the same expression).",
+            "Cancelling terms across addition/subtraction like (1 + sin A)/cos A.",
+            "Forgetting (a + b)² = a² + 2ab + b² when expanding (sin A + cosec A)²."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Trigonometric Identity",
+              "definition": "An equation involving trigonometric ratios of an angle that holds true for all admissible values of the angle.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Example 10 & Example 11",
+              "problem": "Prove: (a) sec A(1 − sin A)(sec A + tan A) = 1; (b) (cot A − cos A)/(cot A + cos A) = (cosec A − 1)/(cosec A + 1).",
+              "given": "Acute angle A for which all ratios are defined.",
+              "formula": "sec A = 1/cos A, tan A = sin A/cos A, cot A = cos A/sin A, 1 − sin²A = cos²A.",
+              "substitution": "Convert LHS to sin A and cos A.",
+              "calculation": "Part (a):\nStep 1: LHS = (1/cos A)(1 − sin A)(1/cos A + sin A/cos A) = [(1 − sin A)(1 + sin A)] ÷ cos²A.\nStep 2: Apply (1 − sin A)(1 + sin A) = 1 − sin²A = cos²A → cos²A ÷ cos²A = 1 = RHS.\nPart (b):\nStep 1: LHS = (cos A/sin A − cos A) ÷ (cos A/sin A + cos A).\nStep 2: Factor out cos A from numerator and denominator: [cos A(1/sin A − 1)] ÷ [cos A(1/sin A + 1)].\nStep 3: Cancel cos A and substitute 1/sin A = cosec A → (cosec A − 1)/(cosec A + 1) = RHS.",
+              "finalAnswer": "Both identities proved.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Example 12",
+              "problem": "Prove that (sin θ − cos θ + 1)/(sin θ + cos θ − 1) = 1/(sec θ − tan θ) using sec²θ = 1 + tan²θ.",
+              "given": "Identity sec²θ − tan²θ = 1.",
+              "formula": "Divide numerator and denominator by cos θ; multiply top and bottom by (tan θ − sec θ).",
+              "substitution": "LHS = (tan θ − 1 + sec θ)/(tan θ + 1 − sec θ).",
+              "calculation": "Step 1: Divide numerator and denominator by cos θ: [(tan θ + sec θ) − 1] ÷ [(tan θ − sec θ) + 1].\nStep 2: Multiply numerator and denominator by (tan θ − sec θ): [(tan²θ − sec²θ) − (tan θ − sec θ)] ÷ [(tan θ − sec θ + 1)(tan θ − sec θ)].\nStep 3: Use tan²θ − sec²θ = −1: [−1 − tan θ + sec θ] ÷ [(tan θ − sec θ + 1)(tan θ − sec θ)].\nStep 4: Factor −1 from numerator: −(tan θ − sec θ + 1) ÷ [(tan θ − sec θ + 1)(tan θ − sec θ)].\nStep 5: Cancel (tan θ − sec θ + 1): −1 ÷ (tan θ − sec θ) = 1 ÷ (sec θ − tan θ) = RHS.",
+              "finalAnswer": "LHS = RHS (Proved).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Four-Pattern Identity Proof Playbook (Ex 8.3 Q4)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 19,
+                  "type": "proof",
+                  "question": "Prove: (i) √[(1 + sin A)/(1 − sin A)] = sec A + tan A; (ii) (cos A − sin A + 1)/(cos A + sin A − 1) = cosec A + cot A; (iii) (sin A + cosec A)² + (cos A + sec A)² = 7 + tan²A + cot²A."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 19,
+                  "type": "proof",
+                  "question": "Prove: tan θ/(1 − cot θ) + cot θ/(1 − tan θ) = 1 + sec θ cosec θ."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Four-Pattern Identity Proof Playbook (Ex 8.3 Q4)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "trigonometric identities proof strategy flowchart",
+              "search_video_query": "trigonometric identities class 10 exercise 8.3",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-branch strategy flowchart for proving identities: (1) Square root fraction → Multiply inside by conjugate; (2) 3-term sin/cos fraction → Divide by cos θ or sin θ & substitute 1 = sec²θ − tan²θ; (3) Squares/binomials → Expand & apply sin² + cos² = 1; (4) Mixed tan/cot/sec/cosec → Convert all to sin & cos and take LCM."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

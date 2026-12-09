@@ -1,0 +1,425 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Science",
+      "term": "Mid-Term",
+      "chapter_number": 9,
+      "chapter_title": "Light - Reflection and Refraction",
+      "session_count": 3,
+      "ncert_pdf_filename": "jesc109.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-05",
+          "2027-01-06",
+          "2027-01-07"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Spherical Mirror Ray Diagrams (6 Concave + 2 Convex Cases)",
+          "New Cartesian Sign Convention (u always negative, f concave −, convex +)",
+          "Mirror Formula (1/v + 1/u = 1/f) & Magnification (m = h'/h = −v/u)",
+          "Glass Slab Refraction, Snell's Law & Absolute/Relative Refractive Index",
+          "Spherical Lens Ray Diagrams (6 Convex + 2 Concave Cases)",
+          "Lens Formula (1/v − 1/u = 1/f), Magnification (+v/u) & Power in Dioptres (P = 1/f)"
+        ],
+        "summary_60s": [
+          "Laws of reflection (∠i = ∠r) hold for plane and curved mirrors; for small-aperture spherical mirrors R = 2f. Concave mirrors form real/inverted images for all positions beyond F (and virtual/erect/enlarged ONLY between P and F); Convex mirrors ALWAYS form virtual, erect, diminished images between P and F (rear-view mirrors).",
+          "New Cartesian Sign Convention: Object ALWAYS on left → u < 0 ALWAYS! Concave mirror/lens → f < 0; Convex mirror/lens → f > 0. Real & inverted image → h' < 0, m < 0; Virtual & erect image → h' > 0, m > 0.",
+          "CRITICAL FORMULA CONTRAST: Mirror formula has PLUS (1/v + 1/u = 1/f) & m = −v/u; Lens formula has MINUS (1/v − 1/u = 1/f) & m = +v/u! Never swap the signs!",
+          "Refraction & Snell's Law: sin i ÷ sin r = constant = n₂₁ = v₁/v₂; absolute refractive index n = c/v (c = 3 × 10⁸ m/s). Rarer → Denser slows down & bends TOWARD normal; Denser → Rarer speeds up & bends AWAY from normal. Rectangular glass slab produces lateral shift with emergent ray ∥ incident ray.",
+          "Spherical lenses: Convex lens (converging, f > 0) mirrors all 6 concave-mirror cases (virtual/erect/enlarged between F₁ and O → magnifying glass); Concave lens (diverging, f < 0) ALWAYS forms virtual, erect, diminished image between O and F₁.",
+          "Power of a lens: P = 1/f (f MUST be in METRES!) = 100/f(cm); SI unit is Dioptre (1 D = 1 m⁻¹). Convex lens P > 0; Concave lens P < 0. Combined lenses in contact: P = P₁ + P₂ + ..."
+        ],
+        "flashcards": [
+          {
+            "front": "State the EXACT sign difference between the Mirror Formula & Magnification vs the Lens Formula & Magnification.",
+            "back": "MIRROR: 1/v + 1/u = 1/f and m = h'/h = −v/u. LENS: 1/v − 1/u = 1/f and m = h'/h = +v/u. Notice the signs FLIP between mirror and lens!",
+            "tag": "#1 Physics Sign Trap"
+          },
+          {
+            "front": "What are the signs of focal length f for Concave Mirror, Convex Mirror, Concave Lens, and Convex Lens?",
+            "back": "EASY RULE: ANY CONCAVE (mirror OR lens) has f < 0 (NEGATIVE)! ANY CONVEX (mirror OR lens) has f > 0 (POSITIVE)! And u is ALWAYS NEGATIVE!",
+            "tag": "Sign Convention Hack"
+          },
+          {
+            "front": "Why is a convex mirror preferred as a vehicle rear-view mirror, and where is a concave mirror used?",
+            "back": "Convex mirror ALWAYS forms an erect (though diminished) image and curves outward to provide a MUCH WIDER field of view. Concave mirror is used in headlights/torches (bulb at F → parallel beam), shaving/dentist mirrors (object between P & F → enlarged erect image), and solar furnaces.",
+            "tag": "Applications Core"
+          },
+          {
+            "front": "If half of a convex lens is covered with black paper (Exercise Q9), will it form a full image or half an image?",
+            "back": "A COMPLETE full image is formed at the exact same position! Only the BRIGHTNESS (intensity) of the image decreases because fewer light rays pass through the uncovered half.",
+            "tag": "Classic Board Trap"
+          },
+          {
+            "front": "What does 'magnification of a plane mirror is +1' mean (Exercise Q13)?",
+            "back": "'+' sign means the image is VIRTUAL and ERECT; magnitude '1' means the image size equals the object size (h' = h).",
+            "tag": "Sign Interpretation"
+          },
+          {
+            "front": "Kerosene has lower mass density than water, yet higher refractive index (1.44 vs 1.33). Which is optically denser?",
+            "back": "KEROSENE is optically denser because optical density depends on refractive index (slower speed of light), NOT mass density!",
+            "tag": "Optical vs Mass Density"
+          },
+          {
+            "front": "A lens has focal length f = −20 cm. What is its power in Dioptres (watch the cm → m trap!)?",
+            "back": "Convert f = −20 cm = −0.20 m FIRST! Then P = 1 ÷ (−0.20) = −5.0 D (concave/diverging lens). Never plug cm directly into 1/f!",
+            "tag": "Unit Conversion Trap"
+          },
+          {
+            "front": "Which lens is better for reading small dictionary letters: convex f = 50 cm or convex f = 5 cm (Exercise Q6)?",
+            "back": "Convex lens of focal length f = 5 cm! Shorter focal length gives higher power (P = +20 D vs +2 D) and much greater magnification when the text is placed within 5 cm.",
+            "tag": "MCQ Reasoning"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A concave mirror produces a 3 times magnified REAL image of an object placed at 10 cm in front of it. Where is the image located?",
+            "answer": "Real image → m = −3, u = −10 cm. m = −v/u → −3 = −v/(−10) → v = −30 cm (30 cm in front of the mirror).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "m = −3 (real), u = −10 cm",
+              "Solve v = −30 cm (in front of mirror)"
+            ]
+          },
+          {
+            "question": "Light enters from air to glass of refractive index 1.50. Find the speed of light in glass (c = 3 × 10⁸ m/s).",
+            "answer": "n = c/v → v = c/n = (3 × 10⁸) ÷ 1.50 = 2 × 10⁸ m/s.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Use n = c/v",
+              "Compute v = 2 × 10⁸ m/s"
+            ]
+          },
+          {
+            "question": "A convex lens forms a real, inverted image of a needle at 50 cm from it, equal in size to the needle. Find object position and lens power.",
+            "answer": "Same size real image → object at 2F₁, image at 2F₂ → u = −50 cm, 2f = 50 cm → f = +25 cm = +0.25 m → P = 1/0.25 = +4 D.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "u = −50 cm (at 2F₁)",
+              "f = +0.25 m → P = +4 D"
+            ]
+          },
+          {
+            "question": "Find the focal length and type of lens having power −2.0 D and +1.5 D.",
+            "answer": "For −2.0 D: f = 1/(−2.0) = −0.5 m = −50 cm (concave/diverging). For +1.5 D: f = 1/1.5 = +0.67 m = +66.7 cm (convex/converging).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "f = −0.5 m (concave)",
+              "f = +0.67 m (convex)"
+            ]
+          },
+          {
+            "question": "An object is placed 10 cm in front of a convex mirror of focal length 15 cm. Find image position and nature.",
+            "answer": "u = −10 cm, f = +15 cm → 1/v = 1/15 − 1/(−10) = 1/15 + 1/10 = 5/30 = 1/6 → v = +6 cm (virtual, erect, behind mirror).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1/v = 1/15 + 1/10 = 1/6",
+              "v = +6 cm, virtual and erect"
+            ]
+          },
+          {
+            "question": "A spherical mirror and a thin spherical lens each have focal length −15 cm. Identify both.",
+            "answer": "Both are CONCAVE (concave mirror has f < 0 and concave lens has f < 0).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Both concave"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-05",
+          "title": "Session 1: Spherical Mirrors — Ray Diagrams, Sign Convention, Mirror Formula & Numericals",
+          "description": "Master all 6 concave and 2 convex mirror ray diagrams (Tables 9.1–9.2, Figs. 9.7–9.8), apply the New Cartesian Sign Convention cleanly (Fig. 9.9), and solve all NCERT mirror numericals (Examples 9.1–9.2 & Exercises Q12, Q14, Q15).",
+          "subtopics": [
+            "Reflection laws, pole P, centre C, radius R = 2f, principal focus F, aperture (Activity 9.1–9.3)",
+            "4 standard mirror ray rules & all 6 concave + 2 convex ray diagrams + practical uses",
+            "New Cartesian Sign Convention (Fig. 9.9)",
+            "Mirror formula 1/v + 1/u = 1/f and magnification m = h'/h = −v/u",
+            "Solved numericals: rear-view convex mirror (Example 9.1) & concave mirror screen placement (Example 9.2)"
+          ],
+          "key_concepts": [
+            "Concave (6 Cases) & Convex (2 Cases) Ray-Diagram Mastery",
+            "New Cartesian Sign Convention & Mirror Formula (1/v + 1/u = 1/f)",
+            "Magnification Sign Interpretation (m = h'/h = −v/u)"
+          ],
+          "success_criteria": "Can sketch any of the 8 mirror ray diagrams with exact arrows/virtual dotted extensions, assign u, v, f, h, h' signs with 100% accuracy, and solve every mirror numerical cleanly.",
+          "common_misconceptions": [
+            "Forgetting to divide radius of curvature R by 2 to get f = R/2 before plugging into the mirror formula.",
+            "Using m = +v/u instead of m = −v/u for mirrors.",
+            "Leaving 1/v = −2/75 as the final answer without inverting to v = −37.5 cm!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Principal Focus of a Concave Mirror",
+              "definition": "The point F on the principal axis where rays parallel to the principal axis actually converge after reflection from the concave mirror.",
+              "si_units": ""
+            },
+            {
+              "concept": "Mirror Formula & Magnification",
+              "definition": "1/v + 1/u = 1/f and m = h'/h = −v/u, where u is object distance, v is image distance, and f = R/2 is focal length measured from pole P.",
+              "si_units": "m or cm (m is unitless)"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 9.1 (Convex Rear-View Mirror)",
+              "problem": "A convex rear-view mirror has radius of curvature 3.00 m. A bus is located 5.00 m from it. Find the position, nature, and relative size of the image.",
+              "given": "R = +3.00 m → f = +R/2 = +1.50 m (convex mirror); u = −5.00 m.",
+              "formula": "1/v + 1/u = 1/f; m = −v/u.",
+              "substitution": "1/v = 1/(+1.50) − 1/(−5.00).",
+              "calculation": "Step 1: 1/v = 1/1.50 + 1/5.00 = (5.00 + 1.50) ÷ 7.50 = 6.50 ÷ 7.50.\nStep 2: Invert: v = +7.50 ÷ 6.50 = +15/13 ≈ +1.15 m (behind the mirror).\nStep 3: Magnification m = −v/u = −(+1.15) ÷ (−5.00) = +0.23.\nStep 4: Since v > 0 and m > 0 (< 1), image is virtual, erect, and diminished (0.23 times the bus size).",
+              "finalAnswer": "v = +1.15 m behind mirror; virtual, erect, diminished (m = +0.23).",
+              "unit": "m"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 9.2 (Concave Mirror Screen Distance)",
+              "problem": "An object 4.0 cm tall is placed 25.0 cm in front of a concave mirror of focal length 15.0 cm. Find screen distance, nature, and image size.",
+              "given": "h = +4.0 cm, u = −25.0 cm, f = −15.0 cm (concave mirror).",
+              "formula": "1/v + 1/u = 1/f; m = h'/h = −v/u.",
+              "substitution": "1/v = 1/(−15.0) − 1/(−25.0).",
+              "calculation": "Step 1: 1/v = −1/15.0 + 1/25.0 = (−5.0 + 3.0) ÷ 75.0 = −2.0 ÷ 75.0.\nStep 2: Invert: v = −75.0 ÷ 2.0 = −37.5 cm (screen placed 37.5 cm in front of mirror; real image).\nStep 3: Image height h' = −(v × h) ÷ u = −[(−37.5)(+4.0)] ÷ (−25.0) = −150.0 ÷ 25.0 = −6.0 cm.\nStep 4: Negative h' confirms inverted and enlarged image (object was between C = 30 cm and F = 15 cm).",
+              "finalAnswer": "v = −37.5 cm (in front); real, inverted, enlarged (h' = −6.0 cm).",
+              "unit": "cm"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "New Cartesian Sign Convention & Mirror Formula (1/v + 1/u = 1/f)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 26,
+                  "type": "numerical",
+                  "question": "An object of size 7.0 cm is placed at 27 cm in front of a concave mirror of focal length 18 cm. At what distance should a screen be placed to get a sharp image? Find image size and nature."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 26,
+                  "type": "diagram",
+                  "question": "We wish to obtain an erect image of an object using a concave mirror of focal length 15 cm. State the range of object distance, image nature/size, and draw the ray diagram."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Concave (6 Cases) & Convex (2 Cases) Ray-Diagram Mastery",
+              "preferred_tool": "draw_table",
+              "search_image_query": "concave and convex mirror image formation table 9.1 9.2",
+              "search_video_query": "ray diagrams spherical mirrors class 10 trick",
+              "diagram_type": "table",
+              "what_to_make": "Complete 8-row reference table combining Tables 9.1 & 9.2 (6 concave + 2 convex positions) mapping Object Position → Image Position → Size → Nature → Sign of v & m → Real-World Use."
+            },
+            {
+              "concept_title": "New Cartesian Sign Convention & Mirror Formula (1/v + 1/u = 1/f)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "new cartesian sign convention spherical mirrors NCERT figure 9.9",
+              "search_video_query": "mirror formula sign convention numericals class 10",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 9.9 Cartesian axes centred at pole P: object arrow on left (u < 0), left distances −ve, right distances +ve, upward heights +ve, downward heights −ve."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-06",
+          "title": "Session 2: Refraction of Light, Glass Slab & Refractive Index",
+          "description": "Explain apparent bending/raising via change in light speed (Activities 9.7–9.9), trace lateral displacement through a rectangular glass slab (Activity 9.10, Fig. 9.10), and master Snell's law and relative/absolute refractive index calculations.",
+          "subtopics": [
+            "Refraction cause (change in speed of light across media) & everyday observations (Activities 9.7–9.9)",
+            "Refraction through a rectangular glass slab: ∠i₁, ∠r₁, ∠i₂, ∠r₂, emergent ray ∥ incident ray, lateral shift (Activity 9.10, Fig. 9.10)",
+            "Two Laws of Refraction & Snell's Law (sin i / sin r = n₂₁)",
+            "Relative refractive index (n₂₁ = v₁/v₂ = 1/n₁₂) & Absolute refractive index (n = c/v, Table 9.3)",
+            "Optical density vs mass density (kerosene vs water; diamond n = 2.42)"
+          ],
+          "key_concepts": [
+            "Rectangular Glass Slab Refraction & Parallel Emergence",
+            "Snell's Law & Bending Rules (Rarer ↔ Denser)",
+            "Absolute & Relative Refractive Index Calculations (n = c/v)"
+          ],
+          "success_criteria": "Can trace Fig. 9.10 cleanly explaining why emergent ray is parallel to incident ray, compute speeds/refractive indices across media without inverting n₂₁, and interpret statements like n_diamond = 2.42.",
+          "common_misconceptions": [
+            "Writing n₂₁ = v₂/v₁ instead of v₁/v₂ (remember: refractive index of medium 2 w.r.t. 1 has medium 2's speed in the DENOMINATOR!).",
+            "Equating higher mass density with higher optical density (kerosene floats on water yet bends light MORE than water!).",
+            "Thinking a ray incident normally (∠i = 0°) bends at the boundary (it passes straight through undeviated, though its speed still changes!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Snell's Law of Refraction",
+              "definition": "The ratio of the sine of the angle of incidence to the sine of the angle of refraction is constant for light of a given colour and a given pair of media: sin i ÷ sin r = n₂₁ (for 0° < i < 90°).",
+              "si_units": "unitless"
+            },
+            {
+              "concept": "Absolute Refractive Index (nₘ)",
+              "definition": "The ratio of the speed of light in vacuum/air (c = 3 × 10⁸ m/s) to the speed of light in the medium (v): nₘ = c ÷ v.",
+              "si_units": "unitless"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Section 9.3.2 & Intext Questions 2 & 5 (Refractive Index Numericals)",
+              "problem": "(a) Light enters from air into glass (n = 1.50). Find the speed of light in glass (c = 3 × 10⁸ m/s). (b) The refractive index of diamond is 2.42. Calculate the speed of light in diamond and state the physical meaning of n = 2.42.",
+              "given": "c = 3 × 10⁸ m/s, n_glass = 1.50, n_diamond = 2.42.",
+              "formula": "n = c ÷ v → v = c ÷ n.",
+              "substitution": "(a) v_glass = (3 × 10⁸) ÷ 1.50; (b) v_diamond = (3 × 10⁸) ÷ 2.42.",
+              "calculation": "Step 1 (a): v_glass = (3 × 10⁸) ÷ 1.50 = 2.0 × 10⁸ m/s.\nStep 2 (b): v_diamond = (3 × 10⁸) ÷ 2.42 ≈ 1.24 × 10⁸ m/s.\nStep 3 (Meaning): n_diamond = 2.42 means the ratio of the speed of light in air/vacuum to the speed of light in diamond is 2.42 (light travels 2.42 times slower in diamond than in vacuum, making diamond optically the densest medium in Table 9.3).",
+              "finalAnswer": "(a) 2 × 10⁸ m/s; (b) 1.24 × 10⁸ m/s (speed reduces by factor 2.42).",
+              "unit": "m/s"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Rectangular Glass Slab Refraction & Parallel Emergence",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "diagram",
+                  "question": "Draw a neat labelled ray diagram of refraction through a rectangular glass slab (Fig. 9.10) and explain why the emergent ray is parallel to the incident ray."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Absolute & Relative Refractive Index Calculations (n = c/v)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 16,
+                  "type": "conceptual",
+                  "question": "Among kerosene (n = 1.44), turpentine (n = 1.47), and water (n = 1.33), in which does light travel fastest and why?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Rectangular Glass Slab Refraction & Parallel Emergence",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "refraction rectangular glass slab lateral displacement NCERT figure 9.10",
+              "search_video_query": "refraction through rectangular glass slab activity 9.10",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 9.10 glass slab ABCD: incident ray EO bending toward normal NN' at O (∠i₁ > ∠r₁), internal refracted ray OO', emergent ray O'H bending away from normal MM' at O' (∠i₂ < ∠r₂, ∠r₂ = ∠i₁) parallel to dotted original path EOP with perpendicular lateral shift O'L."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-07",
+          "title": "Session 3: Spherical Lenses — Ray Diagrams, Lens Formula, Magnification & Power",
+          "description": "Master all 6 convex and 2 concave lens ray diagrams (Tables 9.4–9.5, Figs. 9.16–9.17), execute the Lens Formula (1/v − 1/u = 1/f) and magnification (m = +v/u) cleanly (Examples 9.3–9.4), and compute lens power in dioptres and lens combinations.",
+          "subtopics": [
+            "Converging (convex) vs diverging (concave) lenses, optical centre O, dual foci F₁, F₂ (Activities 9.11–9.13)",
+            "3 standard lens ray rules & all 6 convex + 2 concave lens ray diagrams",
+            "Sign convention for lenses (f convex +, f concave −, u always −)",
+            "Lens formula 1/v − 1/u = 1/f and magnification m = h'/h = +v/u (Examples 9.3–9.4)",
+            "Power of a lens P = 1/f(m) in Dioptres (D) & net power of lenses in contact P = P₁ + P₂ + ..."
+          ],
+          "key_concepts": [
+            "Convex (6 Cases) & Concave (2 Cases) Lens Ray Diagrams",
+            "Lens Formula (1/v − 1/u = 1/f) & Magnification (m = +v/u)",
+            "Lens Power in Dioptres (P = 1/f in m) & Additive Power Rule"
+          ],
+          "success_criteria": "Can draw any of the 8 lens ray diagrams accurately, solve every lens numerical without mixing mirror and lens signs, and convert cm ↔ m cleanly when calculating Dioptres.",
+          "common_misconceptions": [
+            "Forgetting to put a minus sign on v for a concave lens (concave lenses ALWAYS form virtual images on the SAME side as the object → v < 0!).",
+            "Using P = 1/f with f in centimetres instead of metres (f = 50 cm → P = 1/0.5 = +2 D, NOT 1/50 = 0.02 D!).",
+            "Using m = −v/u for lenses (the minus belongs ONLY to mirrors; lenses use m = +v/u!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Lens Formula & Magnification",
+              "definition": "1/v − 1/u = 1/f and m = h'/h = v/u, measured from optical centre O using the New Cartesian Sign Convention.",
+              "si_units": "m or cm"
+            },
+            {
+              "concept": "Power of a Lens (1 Dioptre)",
+              "definition": "The reciprocal of focal length expressed in metres: P = 1/f(m). 1 dioptre (1 D = 1 m⁻¹) is the power of a lens whose focal length is 1 metre.",
+              "si_units": "D (dioptre, m⁻¹)"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Example 9.3 (Concave Lens Numerical)",
+              "problem": "A concave lens has focal length 15 cm. At what distance should an object be placed so it forms an image at 10 cm from the lens? Find the magnification.",
+              "given": "f = −15 cm (concave lens); v = −10 cm (concave lens always forms virtual image on object side).",
+              "formula": "1/v − 1/u = 1/f → 1/u = 1/v − 1/f; m = v/u.",
+              "substitution": "1/u = 1/(−10) − 1/(−15).",
+              "calculation": "Step 1: 1/u = −1/10 + 1/15 = (−3 + 2) ÷ 30 = −1/30.\nStep 2: Invert: u = −30 cm (object placed 30 cm in front of lens).\nStep 3: Magnification m = v/u = (−10) ÷ (−30) = +1/3 ≈ +0.33.\nStep 4: Positive m < 1 confirms virtual, erect image, one-third the object's size.",
+              "finalAnswer": "u = −30 cm; m = +0.33 (virtual, erect, diminished).",
+              "unit": "cm"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Example 9.4 (Convex Lens Numerical)",
+              "problem": "A 2.0 cm tall object is placed 15 cm in front of a convex lens of focal length 10 cm. Find position, nature, size, and magnification of the image.",
+              "given": "h = +2.0 cm, u = −15 cm, f = +10 cm (convex lens).",
+              "formula": "1/v − 1/u = 1/f → 1/v = 1/f + 1/u; m = h'/h = v/u.",
+              "substitution": "1/v = 1/(+10) + 1/(−15).",
+              "calculation": "Step 1: 1/v = 1/10 − 1/15 = (3 − 2) ÷ 30 = +1/30.\nStep 2: Invert: v = +30 cm (30 cm on the other side of lens → real image).\nStep 3: Magnification m = v/u = (+30) ÷ (−15) = −2.\nStep 4: Image height h' = m × h = (−2)(+2.0) = −4.0 cm.\nStep 5: Negative m and h' confirm real, inverted, twice-enlarged image.",
+              "finalAnswer": "v = +30 cm; real, inverted, h' = −4.0 cm, m = −2.",
+              "unit": "cm"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Lens Formula (1/v − 1/u = 1/f) & Magnification (m = +v/u)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 26,
+                  "type": "numerical",
+                  "question": "An object 5 cm tall is held 25 cm away from a converging lens of focal length 10 cm. Draw the ray diagram and find position, size, and nature of the image."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Lens Power in Dioptres (P = 1/f in m) & Additive Power Rule",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 24,
+                  "type": "numerical",
+                  "question": "Find the power of a concave lens of focal length 2 m. Also find the net power of two lenses of +2.0 D and +0.25 D placed in contact."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Convex (6 Cases) & Concave (2 Cases) Lens Ray Diagrams",
+              "preferred_tool": "draw_table",
+              "search_image_query": "convex and concave lens image formation table 9.4 9.5",
+              "search_video_query": "ray diagrams convex concave lenses class 10",
+              "diagram_type": "table",
+              "what_to_make": "8-row Lens Master Table combining Tables 9.4 & 9.5 showing Object Position, Image Position, Size, Nature, Sign of v & m, and Direct Mirror Analogy."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

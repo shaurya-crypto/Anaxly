@@ -1,0 +1,317 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Sets",
+      "session_count": 2,
+      "ncert_pdf_filename": "kemh101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Well-Defined Collections, Roster vs Set-Builder Form",
+          "∈ vs ⊂ Distinction (Nested Sets Trap)",
+          "Intervals as Subsets of R ((a, b), [a, b], [a, b), (a, b])",
+          "Total Subsets = 2ⁿ & Empty/Equal/Disjoint Sets",
+          "Venn Diagrams, Union, Intersection, Difference & Complement",
+          "De Morgan's Laws & Set-Algebra Proofs (Misc. Ex.)"
+        ],
+        "summary_60s": [
+          "A set is a well-defined collection of distinct objects (no subjective adjectives like 'best' or 'talented'); order and repetition do not change a set.",
+          "Element vs Subset: use ∈ between an ELEMENT and a set, and ⊂ between a SET and a set. For A = {1, 2, {3, 4}, 5}, {3, 4} ∈ A (not ⊂ A), whereas {{3, 4}} ⊂ A!",
+          "Empty set ∅ is a subset of EVERY set (∅ ⊂ A), and every set is a subset of itself (A ⊂ A); a finite set with n elements has exactly 2ⁿ subsets.",
+          "Real intervals: open (a, b) = {x ∈ R : a < x < b}, closed [a, b] = {x ∈ R : a ≤ x ≤ b}, half-open [a, b) and (a, b], each of length b − a.",
+          "Core operations: A ∪ B (in A or B), A ∩ B (in both; disjoint if A ∩ B = ∅), A − B (in A, not in B; A − B ≠ B − A), A′ = U − A. Note that A − B, A ∩ B, and B − A are mutually disjoint.",
+          "De Morgan's Laws & Distributive Law: (A ∪ B)′ = A′ ∩ B′, (A ∩ B)′ = A′ ∪ B′, and A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)."
+        ],
+        "flashcards": [
+          {
+            "front": "Why is 'the collection of ten most talented writers of India' NOT a set?",
+            "back": "Because 'most talented' is subjective and varies from person to person — it is NOT a well-defined criterion for deciding membership.",
+            "tag": "Ex 1.1 Q1 Logic"
+          },
+          {
+            "front": "For A = {1, 2, {3, 4}, 5}, why is {3, 4} ⊂ A FALSE while {{3, 4}} ⊂ A is TRUE (Ex 1.3 Q3)?",
+            "back": "Because {3, 4} sits inside A as a SINGLE ELEMENT, so {3, 4} ∈ A. Wrapping that element in another pair of braces {{3, 4}} creates a subset of A!",
+            "tag": "#1 Board MCQ Trap"
+          },
+          {
+            "front": "What is the difference between ∅, {∅}, and {0}?",
+            "back": "∅ (or { }) has 0 elements (empty set); {∅} is a singleton set containing 1 element (the empty set itself); {0} is a singleton set containing the number 0.",
+            "tag": "Empty Set Trap"
+          },
+          {
+            "front": "Why is {∅} ⊂ A FALSE for A = {1, 2, {3, 4}, 5}, while ∅ ⊂ A is TRUE?",
+            "back": "∅ ⊂ A is ALWAYS true for every set. For {∅} to be a subset of A, its element ∅ would have to belong to A (∅ ∈ A), which is false here!",
+            "tag": "Ex 1.3 Q3 Trap"
+          },
+          {
+            "front": "State the four equivalent conditions for A ⊂ B (Misc. Ex. Q4).",
+            "back": "(i) A ⊂ B ⇔ (ii) A − B = ∅ ⇔ (iii) A ∪ B = B ⇔ (iv) A ∩ B = A.",
+            "tag": "Equivalence Theorem"
+          },
+          {
+            "front": "State BOTH of De Morgan's Laws for sets.",
+            "back": "(1) (A ∪ B)′ = A′ ∩ B′ (complement of union = intersection of complements); (2) (A ∩ B)′ = A′ ∪ B′ (complement of intersection = union of complements).",
+            "tag": "De Morgan Core"
+          },
+          {
+            "front": "Does A ∩ B = A ∩ C imply B = C (Misc. Ex. Q8)?",
+            "back": "NO! Counterexample: A = {1, 2}, B = {2, 3}, C = {2, 4} → A ∩ B = {2} = A ∩ C, yet B ≠ C. You need BOTH A ∪ B = A ∪ C AND A ∩ B = A ∩ C to prove B = C!",
+            "tag": "Counterexample Staple"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Write {1/2, 2/3, 3/4, 4/5, 5/6, 6/7} in set-builder form.",
+            "answer": "{x : x = n/(n + 1), where n ∈ N and 1 ≤ n ≤ 6}.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Formula x = n/(n + 1)",
+              "Domain constraint n ∈ N, 1 ≤ n ≤ 6"
+            ]
+          },
+          {
+            "question": "List all subsets of A = {−1, 0, 1} and verify the total count.",
+            "answer": "∅, {−1}, {0}, {1}, {−1, 0}, {−1, 1}, {0, 1}, {−1, 0, 1} — total 2³ = 8 subsets.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Include ∅ and full set A",
+              "All 8 subsets listed"
+            ]
+          },
+          {
+            "question": "Convert {x : x ∈ R, −4 < x ≤ 6} to interval notation and [−23, 5) to set-builder form.",
+            "answer": "(−4, 6] and {x : x ∈ R, −23 ≤ x < 5}.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Correct open/closed brackets (−4, 6]",
+              "Correct inequalities −23 ≤ x < 5"
+            ]
+          },
+          {
+            "question": "If U = {1, 2, 3, 4, 5, 6}, A = {2, 3}, B = {3, 4, 5}, verify (A ∪ B)′ = A′ ∩ B′.",
+            "answer": "A ∪ B = {2, 3, 4, 5} → (A ∪ B)′ = {1, 6}. A′ = {1, 4, 5, 6}, B′ = {1, 2, 6} → A′ ∩ B′ = {1, 6}. Verified.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Compute LHS = {1, 6}",
+              "Compute A′, B′ and RHS = {1, 6}"
+            ]
+          },
+          {
+            "question": "Prove that if A ∪ B = A ∩ B, then A = B (Example 25).",
+            "answer": "Let a ∈ A ⇒ a ∈ A ∪ B = A ∩ B ⇒ a ∈ B ⇒ A ⊂ B. Similarly, b ∈ B ⇒ b ∈ A ∪ B = A ∩ B ⇒ b ∈ A ⇒ B ⊂ A. Hence A = B.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Prove A ⊂ B via arbitrary element a",
+              "Prove B ⊂ A ⇒ A = B"
+            ]
+          },
+          {
+            "question": "If R is the set of real numbers and Q is the set of rational numbers, what is R − Q?",
+            "answer": "R − Q = T, the set of all irrational numbers (numbers in R that cannot be expressed as p/q with p, q ∈ Z, q ≠ 0).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identify R − Q as the set of irrational numbers T"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-15",
+          "title": "Session 1: Set Representations, Classification, Subsets & Real Intervals",
+          "description": "Master converting between roster and set-builder notation, distinguish empty, finite, infinite, and equal sets, nail the ∈ vs ⊂ nested-set distinction, and represent real subsets cleanly using interval notation.",
+          "subtopics": [
+            "Well-defined sets & standard number sets (N, Z, Q, R, T, Z⁺, Q⁺, R⁺)",
+            "Roster (tabular) form vs Set-builder form (Examples 1–5, Ex. 1.1)",
+            "Empty set ∅, finite vs infinite sets, equal sets (Examples 6–8, Ex. 1.2)",
+            "Subsets, proper subsets, singletons, ∈ vs ⊂ traps (Examples 9–11, Ex. 1.3)",
+            "Open, closed, and half-open intervals as subsets of R & number-line plots (Fig. 1.1)"
+          ],
+          "key_concepts": [
+            "Roster ↔ Set-Builder Translation & Well-Defined Criteria",
+            "Strict ∈ (Membership) vs ⊂ (Subset) Logic on Nested Sets",
+            "Real Number Hierarchy (N ⊂ Z ⊂ Q ⊂ R) & Interval Notation"
+          ],
+          "success_criteria": "Can convert any set cleanly between roster, set-builder, and interval notations, list all 2ⁿ subsets without omissions, and evaluate any ∈ / ⊂ truth question on nested sets.",
+          "common_misconceptions": [
+            "Writing {x : x² = 4, x ∈ N} as {−2, 2} instead of {2} (ignoring the domain x ∈ N!).",
+            "Using ⊂ for an element of a set (e.g., writing 1 ⊂ {1, 2} instead of 1 ∈ {1, 2} or {1} ⊂ {1, 2}).",
+            "Confusing open bracket (a, b) with closed bracket [a, b] at endpoints."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Subset (A ⊂ B)",
+              "definition": "A set A is a subset of B if every element of A is also an element of B (a ∈ A ⇒ a ∈ B). Two sets are equal iff A ⊂ B and B ⊂ A.",
+              "si_units": ""
+            },
+            {
+              "concept": "Intervals of R",
+              "definition": "For a < b in R: (a, b) = {x : a < x < b}, [a, b] = {x : a ≤ x ≤ b}, [a, b) = {x : a ≤ x < b}, (a, b] = {x : a < x ≤ b}; length = b − a.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 11 & Exercise 1.3 Q3 (Membership vs Subset Proof/Counterexample)",
+              "problem": "(a) If A ∈ B and B ⊂ C, is it necessarily true that A ⊂ C? Justify with a counterexample. (b) For A = {1, 2, {3, 4}, 5}, determine the truth of {3, 4} ⊂ A, {3, 4} ∈ A, {{3, 4}} ⊂ A, ∅ ∈ A, ∅ ⊂ A, and {∅} ⊂ A.",
+              "given": "Arbitrary sets A, B, C with A ∈ B and B ⊂ C; concrete set A = {1, 2, {3, 4}, 5}.",
+              "formula": "x ∈ S means x is listed as a top-level item of S; T ⊂ S means every element of T is in S.",
+              "substitution": "Take A = {1}, B = {{1}, 2}, C = {{1}, 2, 3}.",
+              "calculation": "Part (a):\nStep 1: Verify A ∈ B: A = {1} is a top-level element of B = {{1}, 2} (True).\nStep 2: Verify B ⊂ C: every element of B ({1} and 2) is in C = {{1}, 2, 3} (True).\nStep 3: Check A ⊂ C: element 1 ∈ A, but 1 ∉ C (C only contains {1}, 2, 3, NOT 1!). Hence A ⊄ C → statement is FALSE.\nPart (b) For A = {1, 2, {3, 4}, 5} (4 elements: 1, 2, {3, 4}, 5):\nStep 1: {3, 4} ∈ A is TRUE (it is one of the 4 elements); {3, 4} ⊂ A is FALSE (3 ∈ {3, 4} but 3 ∉ A).\nStep 2: {{3, 4}} ⊂ A is TRUE (its single element {3, 4} belongs to A).\nStep 3: ∅ ⊂ A is TRUE (empty set is a subset of every set); ∅ ∈ A is FALSE (∅ is not listed among the 4 elements), so {∅} ⊂ A is also FALSE.",
+              "finalAnswer": "(a) False (counterexample A = {1}, B = {{1}, 2}, C = {{1}, 2, 3}); (b) True: {3, 4} ∈ A, {{3, 4}} ⊂ A, ∅ ⊂ A; False: {3, 4} ⊂ A, ∅ ∈ A, {∅} ⊂ A.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Roster ↔ Set-Builder Translation & Well-Defined Criteria",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 5,
+                  "type": "conceptual",
+                  "question": "Write in roster form: (i) C = {x : x is a two-digit natural number whose digit sum is 8}; (ii) D = {x : x is a prime divisor of 60}; (iii) B = {x : x ∈ Z, −1/2 < x < 9/2}."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Real Number Hierarchy (N ⊂ Z ⊂ Q ⊂ R) & Interval Notation",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "conceptual",
+                  "question": "Write {x : x ∈ R, −12 < x < −10} and {x : x ∈ R, 0 ≤ x < 7} as intervals, and write (6, 12] in set-builder form."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Real Number Hierarchy (N ⊂ Z ⊂ Q ⊂ R) & Interval Notation",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "open closed half open intervals number line NCERT fig 1.1",
+              "search_video_query": "intervals as subsets of real numbers class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Four stacked real number lines (Fig. 1.1) plotting (a, b) with two hollow circles, [a, b] with two solid dots, [a, b) solid-to-hollow, and (a, b] hollow-to-solid, shaded between a and b."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2026-12-16",
+          "title": "Session 2: Venn Diagrams, Set Operations, De Morgan's Laws & Element-Chasing Proofs",
+          "description": "Visualise union, intersection, difference, and complement via Venn diagrams (Figs. 1.2–1.10), master algebraic laws (commutative, associative, distributive, De Morgan's), and construct airtight element-chasing & algebraic proofs from the Miscellaneous Exercise.",
+          "subtopics": [
+            "Venn diagrams (Figs. 1.2–1.10) & Union, Intersection, Disjoint Sets, Difference (A − B vs B − A)",
+            "Complement of a set (A′ = U − A), complement laws & double complementation (A′)′ = A",
+            "Distributive law A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) & De Morgan's laws (Examples 22, Ex. 1.5)",
+            "Formal set-identity proofs using element-chasing and set-algebra laws (Example 25 & Misc. Ex. Q3–Q9)"
+          ],
+          "key_concepts": [
+            "Venn Diagram Shading for Complex Set Expressions",
+            "Algebraic Laws of Sets (Distributive & De Morgan's Laws)",
+            "Two-Way Inclusion & Set-Algebra Proof Techniques"
+          ],
+          "success_criteria": "Can shade any 2-set or 3-set Venn expression accurately, verify and apply De Morgan's laws, and prove key identities such as Misc. Ex. Q3, Q5, Q6, and Q9 rigorously without relying on Venn diagrams alone.",
+          "common_misconceptions": [
+            "Assuming (A ∪ B)′ = A′ ∪ B′ (De Morgan's law FLIPS the operator: ∪ becomes ∩, and ∩ becomes ∪!).",
+            "Assuming A − B = B − A (set difference is NOT commutative; A − B, A ∩ B, and B − A partition A ∪ B into 3 disjoint parts).",
+            "In Misc. Ex. Q3 (A ∪ B = A ∪ C and A ∩ B = A ∩ C ⇒ B = C), trying to 'cancel' A directly instead of using the Distributive Law!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "De Morgan's Laws",
+              "definition": "For any subsets A, B of universal set U: (A ∪ B)′ = A′ ∩ B′ and (A ∩ B)′ = A′ ∪ B′.",
+              "si_units": ""
+            },
+            {
+              "concept": "Difference & Complement",
+              "definition": "A − B = {x : x ∈ A and x ∉ B} = A ∩ B′; A′ = U − A = {x : x ∈ U and x ∉ A}.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Miscellaneous Exercise Q3 & Q9 (Distributive Law Set Proof)",
+              "problem": "Let A, B, and C be sets such that A ∪ B = A ∪ C and A ∩ B = A ∩ C. Prove algebraically that B = C.",
+              "given": "A ∪ B = A ∪ C and A ∩ B = A ∩ C.",
+              "formula": "Absorption & Distributive laws: B = B ∩ (A ∪ B) and X ∩ (Y ∪ Z) = (X ∩ Y) ∪ (X ∩ Z).",
+              "substitution": "Start with B = B ∩ (A ∪ B) and replace A ∪ B by A ∪ C.",
+              "calculation": "Step 1: Since B ⊂ A ∪ B, we have B = B ∩ (A ∪ B).\nStep 2: Substitute given A ∪ B = A ∪ C: B = B ∩ (A ∪ C).\nStep 3: Apply Distributive Law: B = (B ∩ A) ∪ (B ∩ C) = (A ∩ B) ∪ (B ∩ C).\nStep 4: Substitute given A ∩ B = A ∩ C: B = (A ∩ C) ∪ (B ∩ C).\nStep 5: Apply Distributive Law in reverse (factor out ∩ C): B = (A ∪ B) ∩ C.\nStep 6: Substitute A ∪ B = A ∪ C again: B = (A ∪ C) ∩ C.\nStep 7: Since C ⊂ A ∪ C, (A ∪ C) ∩ C = C. Therefore, B = C. Q.E.D.",
+              "finalAnswer": "B = C proved strictly via set-algebra laws.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Miscellaneous Exercise Q5 (Contrapositive Element-Chasing Proof)",
+              "problem": "Show that if A ⊂ B, then C − B ⊂ C − A.",
+              "given": "A ⊂ B (i.e., x ∈ A ⇒ x ∈ B).",
+              "formula": "Contrapositive logic: if A ⊂ B and x ∉ B, then x ∉ A.",
+              "substitution": "Pick an arbitrary element x ∈ C − B.",
+              "calculation": "Step 1: Let x ∈ C − B.\nStep 2: By definition of set difference, x ∈ C and x ∉ B.\nStep 3: Since A ⊂ B and x ∉ B, x cannot belong to A (if x ∈ A, then x ∈ B, contradiction). Thus x ∉ A.\nStep 4: Combining x ∈ C and x ∉ A gives x ∈ C − A.\nStep 5: Since every x ∈ C − B also satisfies x ∈ C − A, we conclude C − B ⊂ C − A.",
+              "finalAnswer": "C − B ⊂ C − A proved.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Venn Diagram Shading for Complex Set Expressions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 20,
+                  "type": "conceptual",
+                  "question": "Draw appropriate Venn diagrams for (i) (A ∪ B)′, (ii) A′ ∩ B′, (iii) (A ∩ B)′, and (iv) A′ ∪ B′, confirming visually that (i) = (ii) and (iii) = (iv)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Two-Way Inclusion & Set-Algebra Proof Techniques",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 22,
+                  "type": "proof",
+                  "question": "If A ∩ X = B ∩ X = ∅ and A ∪ X = B ∪ X for some set X, show that A = B using the distributive law."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Venn Diagram Shading for Complex Set Expressions",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "Venn diagram De Morgan laws and set difference NCERT",
+              "search_video_query": "Venn diagrams operations on sets De Morgan laws class 11",
+              "diagram_type": "shape",
+              "what_to_make": "4-panel Venn diagram grid inside rectangle U showing: (1) Partition of A ∪ B into disjoint A − B, A ∩ B, B − A (Fig. 1.9); (2) (A ∪ B)′ = A′ ∩ B′ (outside both circles); (3) (A ∩ B)′ = A′ ∪ B′ (everything except central lens); (4) 3-circle Distributive Law A ∩ (B ∪ C) (Fig. 1.7)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

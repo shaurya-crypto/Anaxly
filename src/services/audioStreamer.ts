@@ -265,7 +265,7 @@ export class AudioStreamer {
     this.onAudioChunk?.(base64);
   }
 
-  public setTeacherSpeaking(speaking: boolean, isSimliActive: boolean = false): void {
+  public setTeacherSpeaking(speaking: boolean, isAvatarActive: boolean = false): void {
     if (this.teacherSpeakingHangoverTimer) {
       clearTimeout(this.teacherSpeakingHangoverTimer);
       this.teacherSpeakingHangoverTimer = null;
@@ -275,7 +275,7 @@ export class AudioStreamer {
       this.teacherSpeechStartTime = Date.now();
       this.consecutiveBargeInFrames = 0;
     } else {
-      const delayMs = isSimliActive ? 750 : 650;
+      const delayMs = isAvatarActive ? 750 : 650;
       this.teacherSpeakingHangoverTimer = setTimeout(() => {
         this.isTeacherSpeaking = false;
         this.consecutiveBargeInFrames = 0;

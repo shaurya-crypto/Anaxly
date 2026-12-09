@@ -1,0 +1,471 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Science",
+      "term": "Mid-Term",
+      "chapter_number": 5,
+      "chapter_title": "Life Processes",
+      "session_count": 3,
+      "ncert_pdf_filename": "jesc105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-26",
+          "2026-12-27",
+          "2026-12-28"
+        ],
+        "board_weightage_marks": 9,
+        "high_yield_tags": [
+          "Photosynthesis (3 Events, Stomata, Activities 5.1 & 5.2)",
+          "Human Digestive System & Enzymes (Amylase, Pepsin, Bile, Trypsin, Lipase)",
+          "Three Pyruvate Breakdown Pathways & ATP (Fig. 5.8)",
+          "Human Respiratory System & Alveoli Gas Exchange",
+          "Double Circulation, Human Heart, Blood Vessels & Plant Transport (Xylem vs Phloem)",
+          "Nephron Filtration, Selective Reabsorption & Plant Excretion"
+        ],
+        "summary_60s": [
+          "Photosynthesis: 6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O (Sunlight, Chlorophyll). Three events: (1) light absorption by chlorophyll, (2) light→chemical energy & splitting of H₂O into H₂ + O₂, (3) reduction of CO₂ to carbohydrates (desert plants absorb CO₂ at night!).",
+          "Human digestion: Mouth (salivary amylase: starch → simple sugar, Activity 5.3); Stomach (HCl acidic medium + kills germs, pepsin digests proteins, mucus protects wall); Small intestine (longest, bile emulsifies fats & makes food alkaline, pancreatic trypsin/lipase, intestinal juice → glucose, amino acids, fatty acids + glycerol; villi absorb).",
+          "Respiration (Fig. 5.8): Glucose (6C) → Pyruvate (3C) in cytoplasm. Then: (1) Yeast/no O₂ → Ethanol (2C) + CO₂ + low energy; (2) Muscle cells/lack of O₂ → Lactic acid (3C, cramps) + low energy; (3) Mitochondria/with O₂ → CO₂ + H₂O + high energy (ATP = 30.5 kJ/mol).",
+          "Human heart & double circulation: Right atrium → Right ventricle → Pulmonary artery → Lungs (oxygenation) → Pulmonary vein → Left atrium → Left ventricle → Aorta → Body → Vena cava → Right atrium. Four chambers prevent O₂/CO₂ blood mixing in warm-blooded birds & mammals.",
+          "Plant transport: Xylem (tracheids & vessels, dead, unidirectional upward via root pressure at night & transpiration pull by day); Phloem (sieve tubes & companion cells, living, bidirectional translocation of sucrose/amino acids using ATP osmotic pressure).",
+          "Excretion: Kidneys contain nephrons (Glomerulus + Bowman's capsule filter ~180 L/day initial filtrate; tubule selectively reabsorbs glucose, amino acids, salts, and major water → 1–2 L urine excreted). Plants excrete via transpiration, falling leaves, vacuoles, resins/gums in old xylem, and soil."
+        ],
+        "flashcards": [
+          {
+            "front": "Why are desert plants able to perform photosynthesis even when their stomata stay closed during the hot day?",
+            "back": "They open stomata at NIGHT to take up CO₂ and prepare an intermediate compound, which is then acted upon by light energy absorbed by chlorophyll during the daytime.",
+            "tag": "Desert Adaptation"
+          },
+          {
+            "front": "Why is potassium hydroxide (KOH) placed inside one bell jar in Activity 5.2?",
+            "back": "KOH absorbs CO₂ inside that bell jar. The leaf from the KOH jar gives NO blue-black starch colour with iodine, proving CO₂ is essential for photosynthesis.",
+            "tag": "Activity 5.2 Staple"
+          },
+          {
+            "front": "State BOTH functions of Bile juice (from liver, stored in gall bladder). Does bile contain digestive enzymes?",
+            "back": "Bile contains NO enzymes! Its two functions are: (1) making acidic chyme from stomach ALKALINE so pancreatic enzymes act, and (2) EMULSIFYING large fat globules into small droplets to increase surface area for lipase.",
+            "tag": "Enzyme Trap"
+          },
+          {
+            "front": "Why is the small intestine longer in herbivores (cow) than in carnivores (tiger)?",
+            "back": "Herbivores eat grass rich in cellulose, which takes much longer to digest completely; meat eaten by carnivores is easier and faster to digest.",
+            "tag": "Reasoning Staple"
+          },
+          {
+            "front": "Why do aquatic animals (fishes) breathe much faster than terrestrial animals?",
+            "back": "The amount of dissolved oxygen in water is much lower than the oxygen concentration in atmospheric air, so fish must pump water past their gills at a much faster rate.",
+            "tag": "Activity 5.6 Reasoning"
+          },
+          {
+            "front": "Why do ventricles have thicker muscular walls than atria, and why do veins have valves while arteries have thick elastic walls?",
+            "back": "Ventricles pump blood forcefully to distant organs (lungs/body), whereas atria only push blood into adjacent ventricles. Arteries carry high-pressure blood away from heart (thick elastic walls); veins carry low-pressure blood back (valves prevent backflow).",
+            "tag": "Anatomy Link"
+          },
+          {
+            "front": "Contrast Xylem transport vs Phloem translocation on direction and energy (ATP) requirement.",
+            "back": "Xylem moves water/minerals UNIDIRECTIONALLY upward via passive physical forces (root pressure & transpiration pull). Phloem translocates sucrose/amino acids BIDIRECTIONALLY (up and down) using ATP energy to drive osmotic pressure.",
+            "tag": "Plant Transport Core"
+          },
+          {
+            "front": "How is an artificial kidney (haemodialysis) different from a natural human kidney?",
+            "back": "Both filter nitrogenous wastes (urea) from blood across semi-permeable membranes, EXCEPT there is NO selective reabsorption in an artificial kidney!",
+            "tag": "Kidney Comparison"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why is simple diffusion insufficient to meet oxygen requirements of multicellular organisms like humans?",
+            "answer": "In multicellular organisms, all body cells are not in direct contact with the environment, and diffusion is too slow over large distances (O₂ would take ~3 years to diffuse from lungs to toes!).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Cells not all in direct contact with environment",
+              "Diffusion is too slow for large body volume"
+            ]
+          },
+          {
+            "question": "Name the three components of gastric juice secreted in the stomach and state one function of each.",
+            "answer": "HCl (creates acidic medium for pepsin & kills germs), Pepsin (digests proteins), Mucus (protects inner stomach lining from HCl).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "HCl + function",
+              "Pepsin + function",
+              "Mucus + function"
+            ]
+          },
+          {
+            "question": "Trace the three pathways of pyruvate breakdown (sites + end products).",
+            "answer": "Yeast (no O₂): Ethanol + CO₂ + energy; Muscle cells (lack of O₂): Lactic acid + energy; Mitochondria (O₂ present): CO₂ + H₂O + high energy.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "All 3 sites/conditions",
+              "Exact end products including 2C ethanol & 3C lactic acid"
+            ]
+          },
+          {
+            "question": "Why are rings of cartilage present in the trachea and what is the role of residual volume of air in lungs?",
+            "answer": "Cartilage rings prevent the air-passage from collapsing when air pressure drops; residual volume ensures sufficient time for O₂ absorption and CO₂ release between breaths.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Cartilage prevents trachea collapse",
+              "Residual volume gives time for continuous gas exchange"
+            ]
+          },
+          {
+            "question": "What are the two factors determining how much water is reabsorbed along the nephron tubule?",
+            "answer": "(1) How much excess water is present in the body, and (2) how much dissolved nitrogenous waste needs to be excreted.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Amount of excess water in body",
+              "Amount of dissolved waste to be excreted"
+            ]
+          },
+          {
+            "question": "Name the respiratory pigment in humans, where it is found, and how CO₂ is mainly transported in blood.",
+            "answer": "Haemoglobin in red blood corpuscles (RBCs) binds and transports O₂; CO₂ is more soluble in water so it is mostly transported in dissolved form in blood plasma.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Haemoglobin in RBCs for O₂",
+              "Dissolved form in plasma for CO₂"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-26",
+          "title": "Session 1: Autotrophic & Heterotrophic Nutrition (Photosynthesis & Human Digestion)",
+          "description": "Master the photosynthesis equation, 3 photochemical/chemical steps, stomatal guard-cell mechanics (Activities 5.1–5.2), Amoeba phagocytosis, and the complete enzyme-by-enzyme human alimentary canal pathway (Activity 5.3).",
+          "subtopics": [
+            "Criteria of life & why diffusion fails in multicellular organisms",
+            "Photosynthesis equation, 3 events, chloroplasts (Fig. 5.1), variegated leaf test (Activity 5.1) & KOH CO₂ test (Activity 5.2)",
+            "Stomatal opening/closing by guard-cell turgidity (Fig. 5.3)",
+            "Heterotrophic modes (saprotrophic, holozoic, parasitic) & Amoeba pseudopodia (Fig. 5.5)",
+            "Human alimentary canal (Fig. 5.6): mouth (Activity 5.3), peristalsis, stomach, liver bile, pancreas, small intestine villi, large intestine"
+          ],
+          "key_concepts": [
+            "Photosynthesis Reaction, Three Events & Guard-Cell Stomatal Control",
+            "NCERT Starch-Iodine Proof Activities (Chlorophyll & CO₂)",
+            "Human Digestive Tract: Organ → Secretion → Enzyme → Substrate → Product"
+          ],
+          "success_criteria": "Can reproduce Activities 5.1–5.3 cleanly, draw and label stomata and human digestive organs, and trace starch, protein, and fat digestion from mouth to villi without mixing up enzymes.",
+          "common_misconceptions": [
+            "Boiling the variegated leaf directly over a flame in alcohol during Activity 5.1 (alcohol is flammable → MUST heat in a WATER BATH!).",
+            "Calling bile an enzyme (bile salts physically emulsify fats; pancreatic LIPASE chemically digests fats).",
+            "Thinking complete digestion happens in the stomach (the SMALL INTESTINE is the site of complete digestion and absorption!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Photosynthesis",
+              "definition": "The autotrophic process by which green plants convert CO₂ and H₂O into carbohydrates (glucose, stored as starch) using sunlight and chlorophyll, releasing O₂.",
+              "si_units": ""
+            },
+            {
+              "concept": "Peristalsis & Emulsification",
+              "definition": "Peristalsis is the rhythmic muscular contraction of the alimentary canal lining that pushes food forward; emulsification is the breakdown of large fat globules into small globules by bile salts to increase enzyme efficiency.",
+              "si_units": ""
+            },
+            {
+              "concept": "Villi",
+              "definition": "Numerous finger-like projections on the inner lining of the small intestine richly supplied with blood vessels that vastly increase surface area for absorbing digested food.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Activity 5.1 (Variegated Leaf) & Activity 5.2 (KOH Bell Jar)",
+              "problem": "Explain the purpose of each step (dark room, boiling water, alcohol water-bath, iodine test) in Activity 5.1 and Activity 5.2.",
+              "given": "Activity 5.1: Variegated money-plant/croton leaf. Activity 5.2: Two destarched potted plants under Vaseline-sealed bell jars, one with KOH in watch-glass.",
+              "formula": "Starch + Iodine → Blue-black colour (confirms photosynthesis occurred).",
+              "substitution": "Compare green vs non-green patches (5.1) and without-KOH vs with-KOH leaves (5.2).",
+              "calculation": "Step 1 (3 days in dark room): Destarches the plant so any starch found later was freshly produced during the experiment.\nStep 2 (Sunlight exposure): Enables photosynthesis wherever chlorophyll, CO₂, water, and light are all available.\nStep 3 (Boiling water → alcohol in water bath): Softens cells and dissolves green chlorophyll into alcohol so leaf turns pale and iodine colour change is clearly visible.\nStep 4 (Iodine test): In 5.1, ONLY originally green areas turn blue-black (proving chlorophyll is essential). In 5.2, ONLY the leaf from the jar WITHOUT KOH turns blue-black; the KOH jar leaf stays brown because KOH absorbed all CO₂ (proving CO₂ is essential).",
+              "finalAnswer": "Chlorophyll (5.1) and CO₂ (5.2) are both strictly essential for starch synthesis.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Section 5.2.4 & Activity 5.3 (Human Digestion Pathway)",
+              "problem": "Trace the complete digestion of a meal containing bread (starch), pulses (proteins), and butter (fats) across the mouth, stomach, and small intestine.",
+              "given": "Food substrates: starch, proteins, fats.",
+              "formula": "Organ-specific enzymatic hydrolysis at optimal pH.",
+              "substitution": "Mouth (saliva) → Stomach (gastric juice) → Small intestine (bile + pancreatic juice + intestinal juice).",
+              "calculation": "Step 1 (Mouth — Activity 5.3): Salivary amylase breaks starch into simple sugar (tube A with saliva does NOT turn blue-black with iodine; tube B without saliva turns blue-black).\nStep 2 (Stomach): Gastric glands secrete HCl (acidic pH, kills germs), mucus (protects wall), and pepsin (partially digests proteins).\nStep 3 (Small Intestine — Bile): Liver secretes bile (stored in gall bladder) making food alkaline and emulsifying butter fats into tiny globules.\nStep 4 (Small Intestine — Pancreatic juice): Trypsin digests proteins; Lipase breaks down emulsified fats.\nStep 5 (Small Intestine — Intestinal juice & Absorption): Final conversion of carbohydrates → glucose, proteins → amino acids, fats → fatty acids + glycerol; absorbed by richly vascularised villi.",
+              "finalAnswer": "Final absorbable products: glucose, amino acids, fatty acids, and glycerol.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Photosynthesis Reaction, Three Events & Guard-Cell Stomatal Control",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "conceptual",
+                  "question": "What are the necessary conditions for autotrophic nutrition and what are its by-products? Explain how guard cells open and close stomatal pores."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Human Digestive Tract: Organ → Secretion → Enzyme → Substrate → Product",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "conceptual",
+                  "question": "How are fats digested in our bodies and where does this process take place? Also state the role of saliva in digestion."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Photosynthesis Reaction, Three Events & Guard-Cell Stomatal Control",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "open and closed stomatal pore guard cells NCERT figure 5.3",
+              "search_video_query": "opening and closing of stomata guard cells animation",
+              "diagram_type": "image",
+              "what_to_make": "Labeled diagram of Fig. 5.3 showing (a) turgid swollen kidney-shaped guard cells with open stomatal pore & chloroplasts and (b) flaccid shrunken guard cells closing the pore."
+            },
+            {
+              "concept_title": "Human Digestive Tract: Organ → Secretion → Enzyme → Substrate → Product",
+              "preferred_tool": "draw_table",
+              "search_image_query": "human digestive enzymes summary table class 10",
+              "search_video_query": "human digestive system digestion process animation class 10",
+              "diagram_type": "table",
+              "what_to_make": "5-row digestion matrix (Mouth, Stomach, Liver/Gall bladder, Pancreas, Small Intestine) listing Secretion, Medium pH, Enzyme/Agent, Substrate, and End Product."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-27",
+          "title": "Session 2: Cellular Respiration, ATP & Human Respiratory System",
+          "description": "Demonstrate CO₂ release in respiration and yeast fermentation (Activities 5.4–5.5), master the three pyruvate breakdown pathways (Fig. 5.8), explain ATP energy currency, and detail breathing mechanics and alveolar gas exchange (Fig. 5.9).",
+          "subtopics": [
+            "Limewater test for exhaled CO₂ vs atmospheric air (Activity 5.4) & yeast fermentation (Activity 5.5)",
+            "Three glucose/pyruvate breakdown pathways (Fig. 5.8) & aerobic vs anaerobic comparison",
+            "ATP synthesis from ADP + Pᵢ (30.5 kJ/mol energy currency)",
+            "Gas exchange in plants (day vs night) and aquatic fish gills (Activity 5.6)",
+            "Human respiratory tract (Fig. 5.9): nostrils, cartilage rings, bronchioles, alveoli (~80 m²), diaphragm/ribs breathing, residual volume, haemoglobin"
+          ],
+          "key_concepts": [
+            "Three Pyruvate Breakdown Pathways (Aerobic, Fermentation, Muscle Cramps)",
+            "Aerobic vs Anaerobic Respiration & ATP Energy Currency",
+            "Human Breathing Mechanism, Alveoli Design & Gas Transport"
+          ],
+          "success_criteria": "Can draw Fig. 5.8 cleanly from memory, explain muscle cramps during sprinting, compare aquatic vs terrestrial breathing rates, and list 3 adaptations of alveoli for rapid gas exchange.",
+          "common_misconceptions": [
+            "Confusing breathing (physical inhalation/exhalation) with cellular respiration (biochemical oxidation of glucose releasing ATP).",
+            "Thinking plants ONLY photosynthesise during the day and ONLY respire at night (plants respire 24/7; during the day photosynthetic O₂ release masks respiratory CO₂!).",
+            "Writing ethanol as a 3-carbon molecule (ethanol is 2-carbon + 1C CO₂; lactic acid is 3-carbon with NO CO₂!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Aerobic & Anaerobic Respiration",
+              "definition": "Aerobic respiration breaks down pyruvate completely using O₂ in mitochondria into CO₂, H₂O, and high energy; anaerobic respiration breaks down pyruvate without O₂ (e.g., into ethanol + CO₂ in yeast) releasing much less energy.",
+              "si_units": ""
+            },
+            {
+              "concept": "Alveoli",
+              "definition": "Balloon-like microscopic air sacs at the terminal ends of bronchioles surrounded by an extensive capillary network that provide an ~80 m² thin moist surface for gas exchange.",
+              "si_units": "m²"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Activities 5.4–5.5 & Figure 5.8 (Glucose Breakdown Pathways)",
+              "problem": "Explain the observations in Activities 5.4 and 5.5, and trace all three pathways of glucose breakdown starting from a 6-carbon glucose molecule.",
+              "given": "Activity 5.4: Fresh limewater + exhaled breath vs pichkari air (Fig. 5.7). Activity 5.5: Sugar solution/fruit juice + yeast connected to limewater.",
+              "formula": "Ca(OH)₂(aq) + CO₂(g) → CaCO₃(s)↓ (milky) + H₂O(l); Cytoplasmic glycolysis → 3 fates of pyruvate.",
+              "substitution": "Compare time taken for limewater to turn milky; trace carbon counts in Fig. 5.8.",
+              "calculation": "Step 1 (Activity 5.4): Exhaled air turns limewater milky MUCH faster than pichkari (atmospheric) air because exhaled air has far higher CO₂ concentration.\nStep 2 (Activity 5.5): Yeast ferments sugar anaerobically releasing CO₂ that turns limewater milky, plus ethanol.\nStep 3 (Universal Step 1 in Cytoplasm): Glucose (6C) → Pyruvate (3C) + small energy.\nStep 4 (Pathway 1 — Absence of O₂ in Yeast): Pyruvate → Ethanol (2C) + CO₂ + Energy.\nStep 5 (Pathway 2 — Lack of O₂ in Human Muscles): Pyruvate → Lactic acid (3C, causes cramps) + Energy.\nStep 6 (Pathway 3 — Presence of O₂ in Mitochondria): Pyruvate → CO₂ + H₂O + Large Energy (synthesises ATP).",
+              "finalAnswer": "All three pathways start with cytoplasmic pyruvate (3C) and diverge by O₂ availability.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Three Pyruvate Breakdown Pathways (Aerobic, Fermentation, Muscle Cramps)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "conceptual",
+                  "question": "Differentiate between aerobic and anaerobic respiration in tabular form and name two organisms that respire anaerobically."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Human Breathing Mechanism, Alveoli Design & Gas Transport",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "conceptual",
+                  "question": "How are the alveoli designed to maximise the exchange of gases? What would be the consequence of haemoglobin deficiency in our body?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Three Pyruvate Breakdown Pathways (Aerobic, Fermentation, Muscle Cramps)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "breakdown of glucose various pathways NCERT figure 5.8",
+              "search_video_query": "aerobic anaerobic respiration pyruvate pathways animation",
+              "diagram_type": "flowchart",
+              "what_to_make": "3-branch NCERT Fig. 5.8 flowchart: [Glucose (6C)] → (In cytoplasm) → [Pyruvate (3C) + Energy] branching to: (1) Absence of O₂ (Yeast) → Ethanol (2C) + CO₂ + Energy; (2) Lack of O₂ (Muscle cells) → Lactic acid (3C) + Energy; (3) Presence of O₂ (Mitochondria) → CO₂ + H₂O + Energy."
+            },
+            {
+              "concept_title": "Human Breathing Mechanism, Alveoli Design & Gas Transport",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "human respiratory system alveoli diagram NCERT figure 5.9",
+              "search_video_query": "human respiratory system alveoli gas exchange animation",
+              "diagram_type": "image",
+              "what_to_make": "Labeled anatomy of Fig. 5.9 showing nasal passage, pharynx, larynx, trachea with rings of cartilage, bronchi, bronchioles, zoomed alveolar sacs, lungs, ribs, and diaphragm."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-28",
+          "title": "Session 3: Transportation (Heart, Vessels, Xylem/Phloem) & Excretion (Nephron, Plants)",
+          "description": "Trace double circulation in the 4-chambered human heart (Figs. 5.10–5.11), contrast arteries/veins/capillaries, platelets, and lymph, compare xylem vs phloem transport (Activity 5.8), and master nephron urine formation and plant excretion (Figs. 5.13–5.14).",
+          "subtopics": [
+            "Blood components (plasma, RBC, WBC, platelets clotting) & Lymph (tissue fluid transporting fats)",
+            "Human 4-chambered heart, double circulation vs 3-chambered amphibians/reptiles & 2-chambered fishes (Figs. 5.10–5.11)",
+            "Blood pressure (120/80 mm Hg, sphygmomanometer), arteries vs veins vs capillaries",
+            "Plant transport: Xylem (root pressure + transpiration pull, Activity 5.8) vs Phloem (ATP translocation)",
+            "Human excretory system & Nephron filtration + selective reabsorption (Figs. 5.13–5.14); Plant excretion strategies"
+          ],
+          "key_concepts": [
+            "Double Circulation in the Human Heart & Blood Vessel Comparison",
+            "Xylem Transpiration Pull vs Phloem Active Translocation",
+            "Nephron Structure, Urine Formation & Plant Excretion"
+          ],
+          "success_criteria": "Can draw/trace the complete double-circulation loop with exact vessel names, distinguish pulmonary artery/vein exceptions, compare xylem vs phloem, and explain nephron filtration vs selective reabsorption.",
+          "common_misconceptions": [
+            "Assuming ALL arteries carry oxygenated blood and ALL veins carry deoxygenated blood (EXCEPTION: Pulmonary artery carries DEOXYGENATED blood to lungs; Pulmonary vein carries OXYGENATED blood from lungs!).",
+            "Reversing left and right sides on a heart diagram (anatomical LEFT is on the viewer's RIGHT side of the page!).",
+            "Confusing transpiration (water vapour loss through stomata via xylem) with translocation (sucrose transport through phloem)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Double Circulation",
+              "definition": "A circulatory pattern in which blood passes through the heart twice during each complete cycle through the body (pulmonary loop + systemic loop), keeping oxygenated and deoxygenated blood completely separated.",
+              "si_units": ""
+            },
+            {
+              "concept": "Transpiration & Translocation",
+              "definition": "Transpiration is the loss of water as vapour from aerial parts of a plant (creating suction pull in xylem); translocation is the active, ATP-driven transport of soluble photosynthetic products (sucrose) and amino acids through phloem.",
+              "si_units": ""
+            },
+            {
+              "concept": "Nephron",
+              "definition": "The basic structural and functional filtration unit of the kidney consisting of a glomerulus inside a cup-shaped Bowman's capsule connected to a coiled renal tubule and collecting duct.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Figures 5.10–5.11 (Double Circulation Pathway & Heart Chambers)",
+              "problem": "Trace the complete pathway of blood through the human heart starting from the lungs, and explain why birds and mammals need 4-chambered hearts whereas fishes have 2-chambered hearts.",
+              "given": "Four heart chambers (LA, LV, RA, RV), septum, valves, aorta, vena cava, pulmonary artery, pulmonary vein.",
+              "formula": "cycle: Lungs → Pulmonary Vein → Left Atrium → Left Ventricle → Aorta → Body Organs → Vena Cava → Right Atrium → Right Ventricle → Pulmonary Artery → Lungs.",
+              "substitution": "Oxygenated left side vs deoxygenated right side separated by muscular septum.",
+              "calculation": "Step 1 (Oxygenated loop): O₂-rich blood from lungs enters thin-walled Left Atrium (relaxing) via Pulmonary Vein → LA contracts, pushes blood into thick-walled Left Ventricle → LV contracts, pumps blood via Aorta to all body organs.\nStep 2 (Deoxygenated loop): CO₂-rich blood returns from body via Vena Cava into Right Atrium → RA contracts into Right Ventricle → RV pumps blood via Pulmonary Artery to lungs for oxygenation.\nStep 3 (Valves & Septum): Valves prevent backflow during contraction; septum stops mixing.\nStep 4 (Evolutionary reason): Warm-blooded birds & mammals need high continuous energy to maintain constant body temperature, requiring maximum O₂ efficiency. Cold-blooded amphibians/reptiles (3-chambered) tolerate some mixing; fishes (2-chambered) exhibit single circulation via gills.",
+              "finalAnswer": "Blood visits heart twice per cycle (double circulation), guaranteeing high O₂ supply for thermoregulation.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 19,
+              "exact_heading": "Figure 5.14 & Exercise Q13 (Nephron Functioning vs Alveoli)",
+              "problem": "Explain how urine is formed in a nephron (180 L filtrate → 1–2 L urine) and compare alveoli and nephrons on structure and function.",
+              "given": "Branch of renal artery → glomerulus → Bowman's capsule → tubular part → collecting duct → ureter.",
+              "formula": "Urine formation = Ultrafiltration (glomerulus) + Selective Reabsorption (tubule).",
+              "substitution": "Initial filtrate = ~180 L/day; Excreted urine = 1–2 L/day (~99% reabsorbed).",
+              "calculation": "Step 1 (Filtration): High-pressure blood in the thin-walled capillary cluster (glomerulus) filters water, glucose, amino acids, salts, and nitrogenous wastes (urea/uric acid) into cup-shaped Bowman's capsule.\nStep 2 (Selective Reabsorption): As filtrate flows along the coiled renal tubule surrounded by capillaries, useful substances (glucose, amino acids, salts, and major water depending on body hydration and waste load) are selectively reabsorbed into blood.\nStep 3 (Collection & Release): Remaining concentrated urine flows into collecting duct → ureter → muscular urinary bladder (under nervous control) → urethra.\nStep 4 (Alveoli vs Nephrons): Both are microscopic, thin-walled, capillary-rich units maximising surface area; alveoli exchange gases (O₂ in, CO₂ out), whereas nephrons filter liquid nitrogenous wastes (urea) from blood.",
+              "finalAnswer": "Glomerular filtration + tubular selective reabsorption reduces 180 L/day filtrate to 1–2 L/day urine.",
+              "unit": "L/day"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Double Circulation in the Human Heart & Blood Vessel Comparison",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "diagram",
+                  "question": "Describe double circulation of blood in human beings with a schematic diagram and explain why it is necessary."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Xylem Transpiration Pull vs Phloem Active Translocation",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "conceptual",
+                  "question": "What are the differences between the transport of materials in xylem and phloem?"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Nephron Structure, Urine Formation & Plant Excretion",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 20,
+                  "type": "conceptual",
+                  "question": "What are the various methods used by plants to get rid of excretory products?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Double Circulation in the Human Heart & Blood Vessel Comparison",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "double circulation human heart diagram NCERT figure 5.10 5.11",
+              "search_video_query": "double circulation of blood in human heart animation",
+              "diagram_type": "flowchart",
+              "what_to_make": "cycle: Lungs (O₂ added) → Pulmonary Vein → Left Atrium → Left Ventricle → Aorta → Body Capillaries (O₂ used, CO₂ added) → Vena Cava → Right Atrium → Right Ventricle → Pulmonary Artery → Lungs, color-coded red (oxygenated) and blue (deoxygenated)."
+            },
+            {
+              "concept_title": "Nephron Structure, Urine Formation & Plant Excretion",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "structure of nephron labeled diagram NCERT figure 5.14",
+              "search_video_query": "structure and functioning of nephron urine formation animation",
+              "diagram_type": "image",
+              "what_to_make": "Clean labeled diagram of Fig. 5.14 showing Branch of renal artery, Glomerulus, Bowman's capsule, Tubular part of nephron, Capillaries, Branch of renal vein, and Collecting duct."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -153,7 +153,7 @@ export function StudyPlannerCard({
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border-subtle bg-surface hover:bg-canvas-soft text-ink-primary text-xs font-medium transition-colors cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border-subtle bg-surface hover:bg-canvas-soft text-ink-primary text-xs font-medium transition-colors active:scale-[0.98] cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
           >
             <Settings className="w-3.5 h-3.5 text-ink-muted" />
             <span>Edit plan</span>
@@ -199,7 +199,7 @@ export function StudyPlannerCard({
             </div>
             <div className="w-full h-1.5 rounded-full bg-border-subtle overflow-hidden mt-2">
               <div
-                className="h-full bg-secondary rounded-full transition-all duration-500 ease-out"
+                className="h-full bg-secondary rounded-full transition-[width] duration-500 ease-out"
                 style={{ width: `${percentComplete}%` }}
               />
             </div>
@@ -260,7 +260,7 @@ export function StudyPlannerCard({
 
       {/* Adaptive Rebalancing Callout Banner */}
       <div
-        className={`p-4 rounded-2xl border transition-all ${
+        className={`p-4 rounded-2xl border transition-[border-color,background-color] ${
           isOnTrack
             ? 'bg-accent-sage-soft/70 border-accent-sage-border text-ink-primary'
             : 'bg-amber-50 border-amber-200 text-amber-950'
@@ -341,7 +341,7 @@ export function StudyPlannerCard({
                     key={opt.minutes}
                     type="button"
                     onClick={() => setDailyMinutesInput(opt.minutes)}
-                    className={`flex items-center justify-between p-3 rounded-xl border text-xs text-left transition-all cursor-pointer ${
+                    className={`flex items-center justify-between p-3 rounded-xl border text-xs text-left transition-[border-color,background-color] cursor-pointer ${
                       dailyMinutesInput === opt.minutes
                         ? 'bg-accent-primary-soft border-primary text-primary font-semibold'
                         : 'bg-canvas border-border-subtle text-ink-secondary hover:border-ink-muted'

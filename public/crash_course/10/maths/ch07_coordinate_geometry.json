@@ -1,0 +1,363 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 7,
+      "chapter_title": "Coordinate Geometry",
+      "session_count": 2,
+      "ncert_pdf_filename": "jemh107.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-31",
+          "2027-01-01"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Distance Formula & Origin Distance",
+          "Collinearity & Equidistant Axis Point",
+          "Quadrilateral Classification (Square/Rhombus/Parallelogram)",
+          "Section Formula (Internal Division & k : 1 Trick)",
+          "Midpoint Formula, Trisection & Parallelogram Diagonal Bisection"
+        ],
+        "summary_60s": [
+          "Distance between P(x₁, y₁) and Q(x₂, y₂): PQ = √[(x₂ − x₁)² + (y₂ − y₁)²]; distance from origin O(0, 0) to P(x, y) is √(x² + y²).",
+          "Point on x-axis has coordinates (x, 0); point on y-axis has coordinates (0, y). For equidistant problems, square immediately: AP² = BP² to avoid square roots.",
+          "Three points A, B, C are collinear iff the sum of two smaller distances equals the largest distance (e.g., AB + BC = AC).",
+          "Quadrilateral checks: Parallelogram (opp sides equal), Rectangle (opp sides equal + diagonals equal), Rhombus (4 sides equal, diagonals unequal), Square (4 sides equal + diagonals equal).",
+          "Section formula for P(x, y) dividing A(x₁, y₁) and B(x₂, y₂) internally in ratio m₁ : m₂: x = (m₁x₂ + m₂x₁) ÷ (m₁ + m₂), y = (m₁y₂ + m₂y₁) ÷ (m₁ + m₂).",
+          "Finding unknown ratio: always assume k : 1 so x = (kx₂ + x₁)/(k + 1) and y = (ky₂ + y₁)/(k + 1). Midpoint (1 : 1) is ((x₁ + x₂)/2, (y₁ + y₂)/2); diagonals of a parallelogram share the same midpoint."
+        ],
+        "flashcards": [
+          {
+            "front": "What is the sign trap in Distance Formula when coordinates are negative, e.g., A(3, 2) and B(−2, −3)?",
+            "back": "Use parentheses carefully: x₂ − x₁ = −2 − 3 = −5 and (−5)² = +25 (NEVER −25!). Also (x₂ − x₁)² = (x₁ − x₂)², so order does not matter.",
+            "tag": "Sign Trap"
+          },
+          {
+            "front": "How do you prove ABCD is a square vs a rhombus using the Distance Formula?",
+            "back": "Both have AB = BC = CD = DA. Compute diagonals AC and BD: if AC = BD, it is a SQUARE; if AC ≠ BD, it is a RHOMBUS!",
+            "tag": "Classification Rule"
+          },
+          {
+            "front": "Why should you write AP² = BP² instead of AP = BP in equidistant problems?",
+            "back": "Squaring both sides eliminates square roots immediately, letting x² and y² cancel cleanly into a simple linear equation!",
+            "tag": "Algebra Shortcut"
+          },
+          {
+            "front": "What is the biggest mistake students make in the Section Formula?",
+            "back": "Multiplying m₁ with x₁ instead of CROSS-multiplying! Remember: m₁ goes with x₂ (farther endpoint) and m₂ goes with x₁ → (m₁x₂ + m₂x₁)/(m₁ + m₂).",
+            "tag": "Cross-Multiply Trap"
+          },
+          {
+            "front": "What ratios do the two points of trisection P and Q divide segment AB into?",
+            "back": "P (closer to A) divides AB in ratio 1 : 2, and Q (closer to B) divides AB in ratio 2 : 1 (or Q is simply the midpoint of PB!).",
+            "tag": "Trisection Rule"
+          },
+          {
+            "front": "If P lies on segment AB such that AP = (3/7)AB, what is the ratio AP : PB?",
+            "back": "AP : PB = 3 : (7 − 3) = 3 : 4 (NOT 3 : 7!). Always check whether the given fraction uses AB (whole) or PB (remaining part).",
+            "tag": "Classic CBSE Trap"
+          },
+          {
+            "front": "How do you find an unknown vertex D(p, 3) of parallelogram ABCD taken in order?",
+            "back": "Diagonals AC and BD bisect each other → Midpoint(AC) = Midpoint(BD) → (x_A + x_C)/2 = (x_B + x_D)/2 and (y_A + y_C)/2 = (y_B + y_D)/2.",
+            "tag": "Fastest Method"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the distance between (a, b) and (−a, −b).",
+            "answer": "√[(−a − a)² + (−b − b)²] = √[4a² + 4b²] = 2√(a² + b²).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Substitute into distance formula",
+              "Factor out √4 = 2 → 2√(a² + b²)"
+            ]
+          },
+          {
+            "question": "Find the values of y for which the distance between P(2, −3) and Q(10, y) is 10 units.",
+            "answer": "(10 − 2)² + (y + 3)² = 10² → 64 + (y + 3)² = 100 → (y + 3)² = 36 → y + 3 = ±6 → y = 3 or y = −9.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Set up 64 + (y + 3)² = 100",
+              "Take BOTH ±6 square roots → y = 3, −9"
+            ]
+          },
+          {
+            "question": "Find the point on the x-axis equidistant from (2, −5) and (−2, 9).",
+            "answer": "Let P(x, 0): (x − 2)² + 25 = (x + 2)² + 81 → −4x + 29 = 4x + 85 → −8x = 56 → x = −7 → (−7, 0).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Take point as (x, 0) and equate squared distances",
+              "Solve −8x = 56 → (−7, 0)"
+            ]
+          },
+          {
+            "question": "Find the ratio in which the x-axis divides the segment joining A(1, −5) and B(−4, 5).",
+            "answer": "Let ratio be k : 1. On x-axis y = 0 → (5k − 5)/(k + 1) = 0 → k = 1 → ratio 1 : 1; point = (−3/2, 0).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Set y-coordinate = 0 in k : 1 formula",
+              "Solve k = 1 (ratio 1 : 1) and x = −3/2"
+            ]
+          },
+          {
+            "question": "AB is a diameter of a circle with centre O(2, −3) and B(1, 4). Find coordinates of A.",
+            "answer": "Centre is midpoint of AB: (x + 1)/2 = 2 → x = 3; (y + 4)/2 = −3 → y = −10 → A(3, −10).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Equate midpoint of AB to (2, −3)",
+              "Solve x = 3, y = −10"
+            ]
+          },
+          {
+            "question": "If A(6, 1), B(8, 2), C(9, 4), D(p, 3) are vertices of a parallelogram in order, find p.",
+            "answer": "Midpoint(AC) = Midpoint(BD) → (6 + 9)/2 = (8 + p)/2 → 15 = 8 + p → p = 7.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Equate x-midpoints of AC and BD",
+              "Solve p = 7"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-31",
+          "title": "Session 1: Distance Formula, Collinearity & Geometric Classification",
+          "description": "Derive the distance formula via Pythagoras theorem, classify triangles and quadrilaterals from coordinates, verify collinearity, and solve equidistant-point and perpendicular-bisector problems.",
+          "subtopics": [
+            "Pythagorean derivation of PQ = √[(x₂ − x₁)² + (y₂ − y₁)²]",
+            "Distance from origin √(x² + y²)",
+            "Triangle type and square/rhombus/rectangle verification",
+            "Collinearity test AB + BC = AC",
+            "Equidistant point on x-axis/y-axis and perpendicular bisector relation"
+          ],
+          "key_concepts": [
+            "Distance Formula & Origin Shortcut",
+            "Coordinate Classification of Triangles & Quadrilaterals",
+            "Collinearity & Equidistant Axis-Point Equations"
+          ],
+          "success_criteria": "Can compute distances cleanly without negative-sign errors, classify any 3-point or 4-point figure by checking sides and diagonals, and solve equidistant problems via AP² = BP².",
+          "common_misconceptions": [
+            "Forgetting to check diagonals when proving a quadrilateral is a square (4 equal sides alone could be a rhombus).",
+            "Forgetting the ± square root when solving (y + 3)² = 36 (missing y = −9).",
+            "Assuming point on y-axis is (y, 0) instead of (0, y)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Distance Formula",
+              "definition": "The distance between points P(x₁, y₁) and Q(x₂, y₂) is PQ = √[(x₂ − x₁)² + (y₂ − y₁)²].",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "Example 2",
+              "problem": "Show that the points A(1, 7), B(4, 2), C(−1, −1), and D(−4, 4) are the vertices of a square.",
+              "given": "Vertices A(1, 7), B(4, 2), C(−1, −1), D(−4, 4).",
+              "formula": "Distance formula PQ = √[(x₂ − x₁)² + (y₂ − y₁)²]; square requires all 4 sides equal AND both diagonals equal.",
+              "substitution": "Compute AB, BC, CD, DA, AC, BD.",
+              "calculation": "Step 1: AB = √[(1 − 4)² + (7 − 2)²] = √(9 + 25) = √34.\nStep 2: BC = √[(4 + 1)² + (2 + 1)²] = √(25 + 9) = √34.\nStep 3: CD = √[(−1 + 4)² + (−1 − 4)²] = √(9 + 25) = √34.\nStep 4: DA = √[(1 + 4)² + (7 − 4)²] = √(25 + 9) = √34.\nStep 5: Diagonal AC = √[(1 + 1)² + (7 + 1)²] = √(4 + 64) = √68.\nStep 6: Diagonal BD = √[(4 + 4)² + (2 − 4)²] = √(64 + 4) = √68.\nStep 7: Since AB = BC = CD = DA = √34 and AC = BD = √68, ABCD is a square.",
+              "finalAnswer": "ABCD is a square (Proved).",
+              "unit": "units"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 3 & Example 5",
+              "problem": "(a) Check whether A(3, 1), B(6, 4), C(8, 6) are collinear. (b) Find a point on the y-axis equidistant from A(6, 5) and B(−4, 3).",
+              "given": "(a) A(3, 1), B(6, 4), C(8, 6); (b) Point P(0, y) with PA = PB.",
+              "formula": "Distance formula; collinear iff AB + BC = AC; equidistant iff PA² = PB².",
+              "substitution": "(b) (6 − 0)² + (5 − y)² = (−4 − 0)² + (3 − y)².",
+              "calculation": "Part (a):\nStep 1: AB = √[(6 − 3)² + (4 − 1)²] = √18 = 3√2; BC = √[(8 − 6)² + (6 − 4)²] = √8 = 2√2; AC = √[(8 − 3)² + (6 − 1)²] = √50 = 5√2.\nStep 2: AB + BC = 3√2 + 2√2 = 5√2 = AC → collinear!\nPart (b):\nStep 1: 36 + (25 − 10y + y²) = 16 + (9 − 6y + y²).\nStep 2: Cancel y²: 61 − 10y = 25 − 6y → 4y = 36 → y = 9.\nStep 3: Required point is (0, 9).",
+              "finalAnswer": "(a) Yes, collinear; (b) (0, 9).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Coordinate Classification of Triangles & Quadrilaterals",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 7,
+                  "type": "numerical",
+                  "question": "Name the type of quadrilateral formed by (−1, −2), (1, 0), (−1, 2), (−3, 0) and by (4, 5), (7, 6), (4, 3), (1, 2) with full reasons."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Collinearity & Equidistant Axis-Point Equations",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 8,
+                  "type": "numerical",
+                  "question": "If Q(0, 1) is equidistant from P(5, −3) and R(x, 6), find values of x, and also find distances QR and PR."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 8,
+                  "type": "numerical",
+                  "question": "Find a relation between x and y such that (x, y) is equidistant from (3, 6) and (−3, 4)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Distance Formula & Origin Shortcut",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "distance formula right triangle derivation coordinate plane",
+              "search_video_query": "distance formula derivation class 10 maths",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot P(x₁, y₁) = (1, 2), Q(x₂, y₂) = (6, 5), and right-angle vertex T(6, 2) forming right △PTQ with horizontal leg x₂ − x₁ = 5, vertical leg y₂ − y₁ = 3, and hypotenuse PQ = √34."
+            },
+            {
+              "concept_title": "Collinearity & Equidistant Axis-Point Equations",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "perpendicular bisector equidistant points graph x-y=2",
+              "search_video_query": "equidistant point coordinate geometry class 10",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 7.7: segment joining A(7, 1) and B(3, 5) with its perpendicular bisector line x − y = 2 intersecting AB at midpoint (5, 3)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-01",
+          "title": "Session 2: Section Formula, Ratio k : 1, Midpoint & Trisection",
+          "description": "Derive the internal section formula using AA triangle similarity, find unknown division ratios using the k : 1 shortcut, compute points of trisection/quadrisection, and apply midpoint bisection to parallelograms and diameters.",
+          "subtopics": [
+            "Section formula derivation via AA similarity (Fig. 7.10)",
+            "Finding coordinates of internal division point in ratio m₁ : m₂",
+            "k : 1 ratio shortcut for unknown ratios and axis intersections",
+            "Points of trisection (1 : 2 and 2 : 1) and four equal parts",
+            "Midpoint formula for parallelogram vertices, circle diameter, and rhombus area"
+          ],
+          "key_concepts": [
+            "Internal Section Formula & Cross-Multiplication Rule",
+            "k : 1 Ratio Shortcut for Axis-Division Problems",
+            "Midpoint Formula, Trisection & Parallelogram Diagonal Property"
+          ],
+          "success_criteria": "Can apply section and midpoint formulae without swapping endpoints, solve axis-division ratio problems with k : 1, and handle AP = (3/7)AB ratio conversions accurately.",
+          "common_misconceptions": [
+            "Multiplying m₁ with x₁ instead of x₂.",
+            "Using ratio 3 : 7 instead of 3 : 4 when AP = (3/7)AB.",
+            "Writing ratio of division by x-axis using x = 0 instead of y = 0."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Section Formula (Internal Division)",
+              "definition": "The point P(x, y) dividing the segment joining A(x₁, y₁) and B(x₂, y₂) internally in the ratio m₁ : m₂ is ((m₁x₂ + m₂x₁)/(m₁ + m₂), (m₁y₂ + m₂y₁)/(m₁ + m₂)).",
+              "si_units": ""
+            },
+            {
+              "concept": "Midpoint Formula",
+              "definition": "The midpoint of the segment joining A(x₁, y₁) and B(x₂, y₂) is ((x₁ + x₂)/2, (y₁ + y₂)/2).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 7",
+              "problem": "In what ratio does the point (−4, 6) divide the line segment joining A(−6, 10) and B(3, −8)?",
+              "given": "A(−6, 10), B(3, −8), dividing point P(−4, 6).",
+              "formula": "k : 1 section formula: P = ((kx₂ + x₁)/(k + 1), (ky₂ + y₁)/(k + 1)).",
+              "substitution": "(−4, 6) = ((3k − 6)/(k + 1), (−8k + 10)/(k + 1)).",
+              "calculation": "Step 1: Equate x-coordinates: −4 = (3k − 6)/(k + 1).\nStep 2: Cross-multiply: −4k − 4 = 3k − 6 → 7k = 2 → k = 2/7.\nStep 3: Verify with y-coordinate: (−8(2/7) + 10) ÷ (2/7 + 1) = (−16/7 + 70/7) ÷ (9/7) = 54/9 = 6 (matches!).\nStep 4: Ratio k : 1 = 2/7 : 1 = 2 : 7.",
+              "finalAnswer": "2 : 7 internally",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Example 8 (Fig. 7.11)",
+              "problem": "Find the coordinates of the points of trisection of the line segment joining A(2, −2) and B(−7, 4).",
+              "given": "A(2, −2), B(−7, 4); P and Q divide AB into 3 equal parts (AP = PQ = QB).",
+              "formula": "P divides AB in ratio 1 : 2; Q is midpoint of PB (or divides AB in ratio 2 : 1).",
+              "substitution": "P: m₁ = 1, m₂ = 2; Q: midpoint of P and B.",
+              "calculation": "Step 1: P = ((1(−7) + 2(2))/(1 + 2), (1(4) + 2(−2))/(1 + 2)) = ((−7 + 4)/3, (4 − 4)/3) = (−3/3, 0/3) = (−1, 0).\nStep 2: Q = midpoint of P(−1, 0) and B(−7, 4) = ((−1 − 7)/2, (0 + 4)/2) = (−8/2, 4/2) = (−4, 2).",
+              "finalAnswer": "(−1, 0) and (−4, 2)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Example 9",
+              "problem": "Find the ratio in which the y-axis divides the line segment joining A(5, −6) and B(−1, −4). Also find the point of intersection.",
+              "given": "A(5, −6), B(−1, −4); dividing point lies on y-axis → x = 0.",
+              "formula": "((kx₂ + x₁)/(k + 1), (ky₂ + y₁)/(k + 1)) with x = 0.",
+              "substitution": "((−k + 5)/(k + 1), (−4k − 6)/(k + 1)).",
+              "calculation": "Step 1: On y-axis, abscissa = 0 → (−k + 5)/(k + 1) = 0 → −k + 5 = 0 → k = 5.\nStep 2: Ratio is 5 : 1.\nStep 3: Substitute k = 5 into y-coordinate: y = (−4(5) − 6)/(5 + 1) = (−20 − 6)/6 = −26/6 = −13/3.",
+              "finalAnswer": "Ratio 5 : 1; intersection point (0, −13/3).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Internal Section Formula & Cross-Multiplication Rule",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "numerical",
+                  "question": "If A(−2, −2) and B(2, −4), find the coordinates of P on AB such that AP = (3/7)AB."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "competency",
+                  "question": "In Sports Day ground (Fig. 7.12), Niharika runs 1/4 of 100 m on the 2nd line and Preet runs 1/5 of 100 m on the 8th line. Find the distance between both flags and where Rashmi should place a flag halfway between them."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Midpoint Formula, Trisection & Parallelogram Diagonal Property",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "numerical",
+                  "question": "Find the coordinates of the points dividing the join of A(−2, 2) and B(2, 8) into four equal parts."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "numerical",
+                  "question": "Find the area of a rhombus whose vertices taken in order are (3, 0), (4, 5), (−1, 4), and (−2, −1)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Internal Section Formula & Cross-Multiplication Rule",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "section formula trisection line segment coordinate graph",
+              "search_video_query": "section formula class 10 coordinate geometry",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot segment from A(2, −2) to B(−7, 4) marking trisection points P(−1, 0) and Q(−4, 2) with equal-segment ticks (1 : 1 : 1), illustrating AP : PB = 1 : 2 and AQ : QB = 2 : 1."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

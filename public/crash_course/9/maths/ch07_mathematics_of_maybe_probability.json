@@ -1,0 +1,478 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 7,
+      "chapter_title": "The Mathematics of Maybe: Introduction to Probability",
+      "session_count": 2,
+      "ncert_pdf_filename": "iemh107.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-04",
+          "2027-01-05"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Randomness & Probability Scale (0 to 1)",
+          "Experimental vs Theoretical Probability",
+          "Sampling & Law of Large Numbers",
+          "Gambler's Fallacy",
+          "Sample Space S & Events E",
+          "Tree Diagrams (With & Without Replacement)",
+          "CG-6 / C-6.2 / CG-9"
+        ],
+        "summary_60s": [
+          "Probability measures likelihood on a scale from 0 (impossible) to 1 (certain): 0 ≤ P(E) ≤ 1; 0.5 denotes an even chance (50%).",
+          "Experimental (empirical) probability = (Number of times event occurred) ÷ (Total trials) — also called relative frequency — and estimates population counts via sampling.",
+          "Law of Large Numbers: as the number of trials increases, experimental probability gets closer to theoretical probability.",
+          "Gambler's Fallacy: independent trials (coin tosses, dice rolls) have NO memory; rolling three 6s in a row does not change the next roll's 1 ÷ 6 probability.",
+          "Theoretical probability (for equally likely outcomes): P(E) = (Number of favourable outcomes) ÷ (Total outcomes in sample space S).",
+          "Tree diagrams list all paths of multi-step experiments cleanly, distinguishing independent draws (with replacement) from changing probabilities (without replacement)."
+        ],
+        "flashcards": [
+          {
+            "front": "What are the bounds of P(E), and what do P(E) = 0 and P(E) = 1 signify?",
+            "back": "0 ≤ P(E) ≤ 1 always. P(E) = 0 means impossible (e.g., rolling 7 on a standard die); P(E) = 1 means certain (e.g., Monday following Sunday).",
+            "tag": "Probability Scale"
+          },
+          {
+            "front": "What is the key difference between experimental and theoretical probability?",
+            "back": "Experimental probability uses actual observed trial/survey data (relative frequency); theoretical probability assumes all outcomes are equally likely without running trials.",
+            "tag": "Empirical vs Theoretical"
+          },
+          {
+            "front": "What does the Law of Large Numbers state?",
+            "back": "As the number of repeated trials of a fair experiment increases (e.g., 60 → 600 → 6000 rolls), experimental probability approaches theoretical probability.",
+            "tag": "Law of Large Numbers"
+          },
+          {
+            "front": "Explain Gambler's Fallacy with a coin-toss example.",
+            "back": "Believing tails is 'due' after 6 heads in a row is false; a fair coin has no memory, so P(Tails) on the 7th toss is still exactly 1 ÷ 2.",
+            "tag": "Common Trap"
+          },
+          {
+            "front": "What is the sample space S and sample size n(S) for tossing two fair coins simultaneously?",
+            "back": "S = {HH, HT, TH, TT}, n(S) = 4. Note that HT and TH are distinct outcomes!",
+            "tag": "Sample Space"
+          },
+          {
+            "front": "For drawing 2 balls from 4 numbered balls (1 to 4), how does sample size change WITH vs WITHOUT replacement?",
+            "back": "With replacement: 4 × 4 = 16 outcomes. Without replacement: 4 × 3 = 12 outcomes (no repeated pairs like (1, 1)).",
+            "tag": "Tree Diagrams"
+          },
+          {
+            "front": "What ancient Indian dice game inspired modern Snakes and Ladders?",
+            "back": "Jñān-Chaupad, an educational game where ladders symbolised virtues and snakes represented vices.",
+            "tag": "IKS Heritage"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A letter is picked at random from 'PROBABILITY'. Find P(picking letter B).",
+            "answer": "2 ÷ 11 (≈ 0.182)",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Total letters n(S) = 11; number of Bs = 2 (0.5m)",
+              "P(B) = 2 ÷ 11 ≈ 0.182 (0.5m)"
+            ]
+          },
+          {
+            "question": "In a sample of 40 students, 9 prefer Sports Club. Estimate how many out of 800 school students prefer Sports Club.",
+            "answer": "180 students",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Empirical P(Sports) = 9 ÷ 40 = 0.225 (0.5m)",
+              "Expected count = (9 ÷ 40) × 800 = 180 students (0.5m)"
+            ]
+          },
+          {
+            "question": "Two fair coins are tossed together. Find the probability of getting at least one head.",
+            "answer": "3 ÷ 4 (0.75)",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "S = {HH, HT, TH, TT}, n(S) = 4; E = {HH, HT, TH}, n(E) = 3 (0.5m)",
+              "P(at least one H) = 3 ÷ 4 = 0.75 (0.5m)"
+            ]
+          },
+          {
+            "question": "A bag has 3 red, 2 blue, and 1 green ball. Find the probability that a randomly drawn ball is NOT red.",
+            "answer": "1 ÷ 2 (0.5)",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Total balls = 6; non-red balls = 2 + 1 = 3 (0.5m)",
+              "P(not red) = 3 ÷ 6 = 1 ÷ 2 (0.5m)"
+            ]
+          },
+          {
+            "question": "A fair coin lands Heads 6 times in a row. What is the probability of getting Tails on the 7th toss?",
+            "answer": "1 ÷ 2 (50%)",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Each toss is independent — coin has no memory (0.5m)",
+              "P(Tails) = 1 ÷ 2 (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-04",
+          "title": "Session 1: Randomness, Probability Scale, Experimental Probability & Gambler's Fallacy",
+          "description": "Understanding subjective vs objective probability, randomness, ranking events on the 0–1 probability scale, computing experimental probability from trials and surveys, statistical sampling, Law of Large Numbers, and Gambler's Fallacy.",
+          "subtopics": [
+            "7.1 Randomness & The Probability Scale (0 to 1)",
+            "7.2.1 Experimental Probability (Relative Frequency) & Jñān-Chaupad",
+            "7.2.3 Statistical Data Analysis, Sampling, Law of Large Numbers & Gambler's Fallacy"
+          ],
+          "key_concepts": [
+            "Randomness, Fair/Unbiased Trials & The 0–1 Probability Scale",
+            "Experimental Probability (Relative Frequency) & Population Sampling",
+            "Law of Large Numbers & Debunking Gambler's Fallacy"
+          ],
+          "success_criteria": "Student ranks everyday events on the 0–1 scale, computes relative frequencies from data tables, scales sample estimates to populations, and refutes Gambler's Fallacy clearly (CG-6, C-6.2).",
+          "common_misconceptions": [
+            "Thinking a probability can be greater than 1 or negative (e.g., 1.2 or −0.3).",
+            "Believing that all two-outcome events (like starting a car or drawing from 3 red and 7 blue marbles) are equally likely.",
+            "Falling for Gambler's Fallacy after a streak of heads or sixes."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Experimental Probability (Relative Frequency)",
+              "definition": "Experimental Probability = (Number of times the event occurred) ÷ (Total number of trials), derived from actual experiments or statistical data.",
+              "si_units": "dimensionless (0 to 1)"
+            },
+            {
+              "concept": "Law of Large Numbers & Gambler's Fallacy",
+              "definition": "Increasing trial count pushes experimental probability toward theoretical probability; Gambler's Fallacy mistakenly assumes past independent outcomes alter future odds.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 162,
+              "exact_heading": "Example 5 (Sampling & Statistical Probability)",
+              "problem": "In a class sample of 50 students, 20 like mangoes, 15 apples, 10 bananas, and 5 grapes. Find the empirical probability of mango and estimate how many mangoes to buy for a school of 1500 students.",
+              "given": "Sample size = 50; mango count = 20; school population = 1500.",
+              "formula": "P(Mango) = (Favourable count in sample) ÷ (Sample size); Expected population count = P(Mango) × Population.",
+              "substitution": "P(Mango) = 20 ÷ 50; Expected mangoes = 0.4 × 1500.",
+              "calculation": "P(Mango) = 20 ÷ 50 = 2 ÷ 5 = 0.4 (40%). Estimated mangoes for whole school = 0.4 × 1500 = 600 mangoes.",
+              "finalAnswer": "P(Mango) = 0.4; approximately 600 mangoes",
+              "unit": "mangoes",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot empirical probability bar chart for mango vs other fruits showing P(Mango) = 0.40.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Mango (20/50 = 40%)", "value": 40, "color": "#f59e0b" },
+                    { "label": "Other Fruits (60%)", "value": 60, "color": "#38bdf8" }
+                  ],
+                  "texts": [
+                    { "x": 1.5, "y": 68, "text": "Expected in 1500 = 0.4 × 1500 = 600" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 171,
+              "exact_heading": "End-of-Chapter Exercises (Q7)",
+              "problem": "A tyre company recorded distances before replacement for 1000 tyres: <4000 km (20), 4001–9000 km (210), 9001–14000 km (325), >14000 km (445). Find the probability that a random tyre lasts (i) <4000 km, (ii) between 4000 and 14000 km, (iii) >14000 km.",
+              "given": "Total cases N = 1000; frequencies 20, 210, 325, 445.",
+              "formula": "Empirical P(E) = (Number of favourable cases) ÷ Total cases.",
+              "substitution": "(i) 20 ÷ 1000; (ii) (210 + 325) ÷ 1000; (iii) 445 ÷ 1000.",
+              "calculation": "(i) 20 ÷ 1000 = 0.02 (1 ÷ 50). (ii) 535 ÷ 1000 = 0.535 (107 ÷ 200). (iii) 445 ÷ 1000 = 0.445 (89 ÷ 200). Check sum: 0.02 + 0.535 + 0.445 = 1.000.",
+              "finalAnswer": "(i) 0.02, (ii) 0.535, (iii) 0.445",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot tyre-distance distribution bars across the 1000-tyre sample.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "<4000 km (20)", "value": 2, "color": "#ef4444" },
+                    { "label": "4001–14000 (535)", "value": 53.5, "color": "#22c55e" },
+                    { "label": ">14000 km (445)", "value": 44.5, "color": "#38bdf8" }
+                  ],
+                  "texts": [
+                    { "x": 2, "y": 60, "text": "Probabilities: 0.020 + 0.535 + 0.445 = 1.000" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Randomness, Fair/Unbiased Trials & The 0–1 Probability Scale",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 170,
+                  "type": "reasoning",
+                  "question": "Which of these have equally likely outcomes and why: (i) starting a car, (ii) tossing a fair coin, (iii) picking a marble from 3 red and 7 blue marbles?"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Experimental Probability (Relative Frequency) & Population Sampling",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 165,
+                  "type": "numerical",
+                  "question": "From a random sample of 30 sweets (10 red, 8 green, 7 yellow, 5 blue), find P(green) and estimate the number of yellow sweets in a bag of 600 sweets."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Law of Large Numbers & Debunking Gambler's Fallacy",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 166,
+                  "type": "conceptual",
+                  "question": "You roll a die 12 times and get '3' three times. Compare experimental vs theoretical probability, and explain what you expect after 60, 600, and 6000 rolls."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Randomness, Fair/Unbiased Trials & The 0–1 Probability Scale",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "probability scale 0 to 1 impossible certain",
+              "search_video_query": "probability scale impossible even chance certain class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Draw horizontal probability line from 0 to 1 matching Fig. 7.1 with labeled ticks: 0 (Impossible: 0÷6 purple cards), 0.25 (Less likely), 0.5 (Even chance: 3÷6), 0.75 (More likely), 1 (Certain: 6÷6)."
+            },
+            {
+              "concept_title": "Experimental Probability (Relative Frequency) & Population Sampling",
+              "preferred_tool": "draw_table",
+              "search_image_query": "statistical frequency sampling probability table",
+              "search_video_query": "experimental probability and sampling class 9",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Draw 4-column table for Example 5 [Fruit, Sample Count (n=50), Relative Frequency P, Estimated School Count (N=1500)] for Mango (20, 0.4, 600), Apple (15, 0.3, 450), Banana (10, 0.2, 300), Grape (5, 0.1, 150)."
+            },
+            {
+              "concept_title": "Law of Large Numbers & Debunking Gambler's Fallacy",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "law of large numbers experimental approaches theoretical",
+              "search_video_query": "law of large numbers and gamblers fallacy explained",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot converging line graph showing experimental P(rolling 3) vs number of trials (12 → 0.25, 60 → 0.20, 600 → 0.172, 6000 → 0.167) approaching dashed horizontal theoretical line y = 1 ÷ 6 ≈ 0.167."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-05",
+          "title": "Session 2: Sample Spaces, Events, Theoretical Probability & Tree Diagrams",
+          "description": "Constructing complete sample spaces S and events E, computing theoretical probability for coins, dice, cards, spinners, and geometric areas, and building tree diagrams for multi-step experiments with and without replacement.",
+          "subtopics": [
+            "7.2.2 Theoretical Probability Formula P(E)",
+            "7.3 Sample Spaces (S), Sample Size n(S) & Events as Subsets",
+            "7.4 Tree Diagrams, Tables & Multi-Step Experiments (With & Without Replacement)"
+          ],
+          "key_concepts": [
+            "Sample Space S, Sample Size n(S) & Events as Subsets",
+            "Theoretical Probability for Coins, Dice, Words, Spinners & Area",
+            "Tree Diagrams & Two-Way Tables (Independent Trials)",
+            "Multi-Step Probability Without Replacement"
+          ],
+          "success_criteria": "Student lists complete non-duplicate sample spaces, builds labelled tree diagrams and outcome tables, and computes exact probabilities with or without replacement (C-6.2, CG-9).",
+          "common_misconceptions": [
+            "Listing {HH, HT, TT} as 3 equally likely outcomes for two coins instead of 4 ({HH, HT, TH, TT}).",
+            "Forgetting to reduce the denominator by 1 on the second draw when items are drawn WITHOUT replacement.",
+            "Omitting 0 from the sample space of 'number of heads in 3 coin tosses' (correct S = {0, 1, 2, 3}, NOT {1, 2, 3})."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Sample Space (S) & Event (E)",
+              "definition": "Sample space S is the set of all distinct possible outcomes of an experiment (size n(S)); an event E is any subset of S.",
+              "si_units": ""
+            },
+            {
+              "concept": "Theoretical Probability",
+              "definition": "When all outcomes in S are equally likely, P(E) = n(E) ÷ n(S) = (Favourable outcomes) ÷ (Total possible outcomes).",
+              "si_units": "dimensionless (0 to 1)"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 168,
+              "exact_heading": "Example 7 (Fig. 7.6) & End-of-Chapter (Q4 v)",
+              "problem": "Use a tree diagram to find (a) P(HH) and P(one head and one tail) for two fair coins, and (b) P(exactly two heads) when three fair coins are tossed simultaneously.",
+              "given": "Fair coins with P(H) = 1 ÷ 2 and P(T) = 1 ÷ 2 on each independent toss.",
+              "formula": "P(E) = n(E) ÷ n(S); multiply branch probabilities along each path.",
+              "substitution": "(a) S₂ = {HH, HT, TH, TT}, n(S₂) = 4. (b) S₃ = {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}, n(S₃) = 8.",
+              "calculation": "(a) P(HH) = 1 ÷ 4 = 0.25; One H & one T = {HT, TH} → P = 2 ÷ 4 = 1 ÷ 2 = 0.5. (b) Exactly 2 heads = {HHT, HTH, THH}, so n(E) = 3 → P = 3 ÷ 8 = 0.375.",
+              "finalAnswer": "(a) P(HH) = 1 ÷ 4, P(1H & 1T) = 1 ÷ 2; (b) P(exactly 2H) = 3 ÷ 8",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Draw branching probability tree for 2-coin (4 outcomes) and 3-coin (8 outcomes) tosses highlighting favorable branches.",
+                "diagram_prompt": "Probability tree diagram showing 1st, 2nd, and 3rd coin flips branching into H and T, listing all 8 outcomes HHH, HHT, HTH, HTT, THH, THT, TTH, TTT and highlighting {HHT, HTH, THH} = 3/8."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 171,
+              "exact_heading": "End-of-Chapter Exercises (Q10)",
+              "problem": "A basket contains 4 red balls and 5 blue balls. One ball is drawn and laid aside (without replacement), then a second ball is drawn. Find (i) P(Red then Blue) and (ii) P(2 Blue balls) using a tree diagram.",
+              "given": "Initially 4 Red, 5 Blue (total 9 balls); second draw has 8 balls remaining.",
+              "formula": "Multiply conditional branch probabilities along the required path.",
+              "substitution": "(i) P(R₁) = 4 ÷ 9, then P(B₂ given R₁) = 5 ÷ 8. (ii) P(B₁) = 5 ÷ 9, then P(B₂ given B₁) = 4 ÷ 8.",
+              "calculation": "(i) P(Red then Blue) = (4 ÷ 9) × (5 ÷ 8) = 20 ÷ 72 = 5 ÷ 18. (ii) P(Blue then Blue) = (5 ÷ 9) × (4 ÷ 8) = 20 ÷ 72 = 5 ÷ 18.",
+              "finalAnswer": "(i) 5 ÷ 18; (ii) 5 ÷ 18",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot the 6 × 6 two-dice sample space lattice highlighting favorable outcome pairs (total 10 of 36 = 5 ÷ 18).",
+                "mafs_graph_config": {
+                  "points": [
+                    { "x": 1, "y": 5, "label": "(1,5)" },
+                    { "x": 2, "y": 4, "label": "(2,4)" },
+                    { "x": 3, "y": 3, "label": "(3,3)" },
+                    { "x": 4, "y": 2, "label": "(4,2)" },
+                    { "x": 5, "y": 1, "label": "(5,1)" },
+                    { "x": 4, "y": 6, "label": "(4,6)" },
+                    { "x": 5, "y": 5, "label": "(5,5)" },
+                    { "x": 6, "y": 4, "label": "(6,4)" },
+                    { "x": 6, "y": 6, "label": "(6,6)" }
+                  ],
+                  "polygons": [
+                    { "points": [[0.5, 0.5], [6.5, 0.5], [6.5, 6.5], [0.5, 6.5]], "color": "#38bdf8", "label": "6 × 6 = 36 Outcomes" }
+                  ],
+                  "texts": [
+                    { "x": 3.5, "y": 7.1, "text": "Two-Dice Grid: P = 10 ÷ 36 = 5 ÷ 18" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 173,
+              "exact_heading": "End-of-Chapter Exercises (Q16, Fig. 7.8)",
+              "problem": "A drop of dye falls randomly onto a 3 m × 2 m rectangular sheet containing a circle of diameter 1 m. Find the probability that it lands inside the circle.",
+              "given": "Rectangle: length = 3 m, breadth = 2 m; Circle: diameter d = 1 m → radius r = 0.5 m = 1 ÷ 2 m.",
+              "formula": "Geometric probability = Area(favourable region) ÷ Area(total region).",
+              "substitution": "Area(rectangle) = 3 × 2 = 6 m²; Area(circle) = π × (1 ÷ 2)² = π ÷ 4 m².",
+              "calculation": "P(inside circle) = (π ÷ 4) ÷ 6 = π ÷ 24 ≈ 3.1416 ÷ 24 ≈ 0.131 (13.1%).",
+              "finalAnswer": "π ÷ 24 (≈ 0.131)",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot the geometric probability target circle area versus bounding rectangle yielding area ratio π ÷ 24.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [6, 0], [6, 4], [0, 4]], "color": "#38bdf8", "label": "Total Area = 24 sq. units" }
+                  ],
+                  "circles": [
+                    { "center": [3, 2], "radius": 1, "color": "#22c55e", "label": "Target Circle Area = π" }
+                  ],
+                  "texts": [
+                    { "x": 3, "y": 4.5, "text": "Geometric P = Target Area ÷ Total Area = π ÷ 24" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Sample Space S, Sample Size n(S) & Events as Subsets",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 172,
+                  "type": "conceptual",
+                  "question": "Three coins are tossed and the number of heads is recorded. Why is {0, 1, 2, 3} the ONLY valid sample space among {1, 2, 3}, {0, 1, 2}, {0, 1, 2, 3, 4}, and {0, 1, 2, 3}?"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Theoretical Probability for Coins, Dice, Words, Spinners & Area",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 171,
+                  "type": "numerical",
+                  "question": "On an equal 8-sector spinner numbered 1 to 8 (Fig. 7.7), find P(odd number), P(number > 2), P(number < 9), and P(multiple of 3)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Tree Diagrams & Two-Way Tables (Independent Trials)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 172,
+                  "type": "numerical",
+                  "question": "Two fair 6-sided dice are rolled. Using a 6 × 6 outcome table, find the probability that their sum is a prime number greater than 5."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Multi-Step Probability Without Replacement",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 172,
+                  "type": "numerical",
+                  "question": "A box contains 4 balls numbered 1 to 4. Compare the tree diagrams and sample sizes when 2 balls are drawn (i) with replacement and (ii) without replacement."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Sample Space S, Sample Size n(S) & Events as Subsets",
+              "preferred_tool": "draw_table",
+              "search_image_query": "sample space events examples table probability",
+              "search_video_query": "sample space and events probability class 9",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Create 4-column table [Experiment, Sample Space S, n(S), Example Event E & P(E)] for 1 coin, 1 die, 2 coins, and village fair snacks × drinks (Samosa/Pakora/Bhaji × Chai/Lassi)."
+            },
+            {
+              "concept_title": "Theoretical Probability for Coins, Dice, Words, Spinners & Area",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "geometric probability circle inside rectangle diagram",
+              "search_video_query": "theoretical probability spinner and area class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw Fig. 7.8: 3 m × 2 m blue rectangle with centred tan circle of diameter 1 m (r = 0.5 m), annotating Area(rect) = 6 m², Area(circle) = π ÷ 4 m², P = π ÷ 24."
+            },
+            {
+              "concept_title": "Tree Diagrams & Two-Way Tables (Independent Trials)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "tree diagram tossing two fair coins probabilities",
+              "search_video_query": "probability tree diagram two coins class 9",
+              "diagram_type": "chalkboard_flowchart",
+              "what_to_make": "Draw horizontal tree diagram matching Fig. 7.6: Start → First Toss [H (1÷2), T (1÷2)] → Second Toss [H (1÷2), T (1÷2) from each] → Leaves [HH (1÷4), HT (1÷4), TH (1÷4), TT (1÷4)]."
+            },
+            {
+              "concept_title": "Multi-Step Probability Without Replacement",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "probability tree diagram without replacement balls",
+              "search_video_query": "tree diagram without replacement probability class 9",
+              "diagram_type": "chalkboard_flowchart",
+              "what_to_make": "Draw 2-stage tree for 4 Red, 5 Blue balls without replacement: Draw 1 [R (4÷9), B (5÷9)] → Draw 2 from R [R (3÷8), B (5÷8)] and from B [R (4÷8), B (4÷8)], listing leaf products 12÷72, 20÷72, 20÷72, 20÷72."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

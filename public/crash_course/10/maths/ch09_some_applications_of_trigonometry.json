@@ -1,0 +1,318 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 9,
+      "chapter_title": "Some Applications of Trigonometry",
+      "session_count": 2,
+      "ncert_pdf_filename": "jemh109.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-05",
+          "2027-01-06"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Angle of Elevation vs Angle of Depression",
+          "Observer Eye-Level Height Adjustment",
+          "Two-Right-Triangle Shared Side Elimination",
+          "Broken Tree & Flagstaff Problems",
+          "Moving Car / Balloon Speed-Time Trigonometry"
+        ],
+        "summary_60s": [
+          "Line of sight: straight line from observer's eye to the viewed point. Angles of elevation (looking UP) and depression (looking DOWN) are ALWAYS measured from the HORIZONTAL level (never from the vertical!).",
+          "Alternate interior angle bridge: Angle of depression from top P to ground point A equals the angle of elevation from A to P (horizontal through P ∥ ground).",
+          "Observer height rule: If observer is h₀ m tall (e.g., 1.5 m), subtract h₀ from the building/balloon height when working inside the eye-level right triangle, OR add h₀ back at the very end.",
+          "CBSE syllabus scope: at most TWO right triangles and angles strictly limited to 30°, 45°, and 60° (memorise tan 30° = 1/√3, tan 45° = 1, tan 60° = √3).",
+          "Two-triangle strategy: Identify the COMMON side (shared height or shared horizontal base), write two tan equations, and eliminate the unwanted variable.",
+          "Angle–distance intuition check: Moving CLOSER to a vertical tower INCREASES the angle of elevation (60° is always closer to the foot than 30°!)."
+        ],
+        "flashcards": [
+          {
+            "front": "Where do students mistakenly mark the Angle of Depression?",
+            "back": "Between the vertical tower and the line of sight! WRONG — draw a dashed HORIZONTAL line from the observer's eye first, mark depression below that horizontal, then transfer it inside the right triangle via alternate interior angles.",
+            "tag": "Diagram Trap"
+          },
+          {
+            "front": "When a 1.2 m tall girl spots a balloon at height 88.2 m from the ground, what vertical height enters the trig triangle?",
+            "back": "88.2 − 1.2 = 87 m! Always subtract eye height from ground-measured altitude.",
+            "tag": "Eye-Level Trap"
+          },
+          {
+            "front": "Which angle (30° or 60°) sits closer to the base of a tower in a two-observation diagram?",
+            "back": "60° is ALWAYS closer to the tower (steeper look up); 30° is farther away. Swapping them produces a negative distance!",
+            "tag": "Geometry Sanity Check"
+          },
+          {
+            "front": "In the broken-tree storm problem (Ex 9.1 Q2), what equals the total original height of the tree?",
+            "back": "Total height = standing vertical part AB + slanted broken hypotenuse AC (NOT just AB!). Use both tan 30° and cos 30°.",
+            "tag": "Broken-Tree Trap"
+          },
+          {
+            "front": "In a 45° right triangle, what immediate equality saves two lines of algebra?",
+            "back": "Since tan 45° = 1, Opposite = Adjacent (height = horizontal distance)! Use this right away in two-triangle problems.",
+            "tag": "45° Shortcut"
+          },
+          {
+            "front": "How do you rationalise h = 8 ÷ (√3 − 1) cleanly in height-and-distance answers?",
+            "back": "Multiply top and bottom by (√3 + 1): 8(√3 + 1) ÷ (3 − 1) = 4(√3 + 1) m.",
+            "tag": "Rationalisation"
+          },
+          {
+            "front": "A car's angle of depression from a tower changes from 30° to 60° in 6 seconds at uniform speed. How many more seconds to reach the foot?",
+            "back": "3 seconds! Distance from 30° to 60° is 2x while distance from 60° to foot is x (half as far → half the time = 6 ÷ 2 = 3 s).",
+            "tag": "Classic 5-Mark Board Q"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "From a point 15 m away from the foot of a tower, the angle of elevation of the top is 60°. Find the height of the tower.",
+            "answer": "tan 60° = h/15 → √3 = h/15 → h = 15√3 m.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Use tan 60° = h/15",
+              "Compute h = 15√3 m"
+            ]
+          },
+          {
+            "question": "A 1.5 m tall observer stands 28.5 m from a chimney; angle of elevation to top is 45°. Find chimney height.",
+            "answer": "Above eye level: AE = 28.5 × tan 45° = 28.5 m; total height = 28.5 + 1.5 = 30 m.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Find AE = 28.5 m",
+              "Add observer height 1.5 m → 30 m"
+            ]
+          },
+          {
+            "question": "A circus artist climbs a 20 m tightly stretched rope inclined at 30° to the ground. Find pole height.",
+            "answer": "sin 30° = h/20 → 1/2 = h/20 → h = 10 m.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Choose sin 30° = Opp/Hyp = h/20",
+              "Compute h = 10 m"
+            ]
+          },
+          {
+            "question": "From a bridge 3 m high, angles of depression of opposite river banks are 30° and 45°. Find river width.",
+            "answer": "AD = 3/tan 30° = 3√3 m, DB = 3/tan 45° = 3 m → width = 3(√3 + 1) m.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Compute AD = 3√3 m and DB = 3 m",
+              "Add to get 3(√3 + 1) m"
+            ]
+          },
+          {
+            "question": "A kite flies at height 60 m with string inclined at 60° to the ground. Find string length.",
+            "answer": "sin 60° = 60/L → √3/2 = 60/L → L = 120/√3 = 40√3 m.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Use sin 60° = 60/L",
+              "Rationalise 120/√3 = 40√3 m"
+            ]
+          },
+          {
+            "question": "A tower's shadow is 40 m longer at 30° Sun altitude than at 60°. Find tower height.",
+            "answer": "h = x√3 and h = (x + 40)/√3 → 3x = x + 40 → x = 20 m → h = 20√3 m.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Write h = x√3 and x + 40 = h√3",
+              "Solve x = 20 m → h = 20√3 m"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-05",
+          "title": "Session 1: Single-Triangle Models (Elevation, Depression & Eye-Level Height)",
+          "description": "Translate verbal height-and-distance scenarios into accurately labeled right triangles, select the exact ratio (sin, cos, or tan) linking known and unknown sides, and handle observer height and broken-tree geometry.",
+          "subtopics": [
+            "Line of sight, horizontal level, angle of elevation, angle of depression",
+            "Ratio selection rule: Hypotenuse involved → sin/cos; legs only → tan/cot",
+            "Observer height adjustment (Example 3)",
+            "Ladder & broken-tree problems (Example 2, Ex 9.1 Q1–Q5)"
+          ],
+          "key_concepts": [
+            "Correct Diagram Construction (Horizontal Baseline & Alternate Angles)",
+            "Choosing Between sin, cos, and tan in Single Right Triangles",
+            "Observer Height & Two-Part Vertical Geometry (Broken Tree)"
+          ],
+          "success_criteria": "Can draw a clean, labeled diagram for any single-triangle problem, pick the optimal ratio immediately, and remember to add observer height or broken-part hypotenuse.",
+          "common_misconceptions": [
+            "Using tan when the hypotenuse (rope/string/ladder) is given or asked.",
+            "Forgetting to add the observer's height back to the triangle's vertical leg.",
+            "Leaving 8/√3 un-rationalised instead of 8√3/3."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Angle of Elevation",
+              "definition": "The angle formed by the line of sight with the horizontal when the object viewed is above the horizontal level.",
+              "si_units": "°"
+            },
+            {
+              "concept": "Angle of Depression",
+              "definition": "The angle formed by the line of sight with the horizontal when the object viewed is below the horizontal level.",
+              "si_units": "°"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Example 2 (Fig. 9.5)",
+              "problem": "An electrician must reach a point 1.3 m below the top of a 5 m pole using a ladder inclined at 60° to the horizontal. Find the ladder length and distance of its foot from the pole (√3 = 1.73).",
+              "given": "Pole AD = 5 m, AB = 1.3 m → reach height BD = 5 − 1.3 = 3.7 m; angle ∠BCD = 60°.",
+              "formula": "sin 60° = BD/BC (ladder length); cot 60° = DC/BD (foot distance).",
+              "substitution": "√3/2 = 3.7/BC and 1/√3 = DC/3.7.",
+              "calculation": "Step 1: BD = 5 − 1.3 = 3.7 m.\nStep 2: BC = (3.7 × 2) ÷ √3 = 7.4 ÷ 1.73 ≈ 4.28 m.\nStep 3: DC = 3.7 ÷ √3 = 3.7 ÷ 1.73 ≈ 2.14 m.",
+              "finalAnswer": "Ladder length ≈ 4.28 m; distance from pole ≈ 2.14 m.",
+              "unit": "m"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Exercise 9.1 Q2 (Broken Tree)",
+              "problem": "A tree breaks due to storm so its top touches the ground 8 m from the foot making 30° with the ground. Find the original height of the tree.",
+              "given": "Horizontal distance BC = 8 m, angle ∠ACB = 30°; standing part = AB, broken part = AC.",
+              "formula": "tan 30° = AB/BC; cos 30° = BC/AC; Total height = AB + AC.",
+              "substitution": "1/√3 = AB/8 and √3/2 = 8/AC.",
+              "calculation": "Step 1: AB = 8/√3 m.\nStep 2: AC = 16/√3 m.\nStep 3: Original height = AB + AC = 8/√3 + 16/√3 = 24/√3.\nStep 4: Rationalise: (24 × √3) ÷ 3 = 8√3 m.",
+              "finalAnswer": "8√3 m",
+              "unit": "m"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Choosing Between sin, cos, and tan in Single Right Triangles",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "numerical",
+                  "question": "A contractor installs two slides: height 1.5 m at 30° for younger children, and height 3 m at 60° for elder children. Find the length of each slide."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Correct Diagram Construction (Horizontal Baseline & Alternate Angles)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "angle of elevation vs depression horizontal diagram",
+              "search_video_query": "heights and distances introduction class 10",
+              "diagram_type": "shape",
+              "what_to_make": "Split diagram (Figs. 9.2 & 9.3): Left shows eye-level dashed horizontal, upward line of sight, and Angle of Elevation above horizontal; Right shows balcony dashed horizontal, downward line of sight, Angle of Depression below horizontal, and equal alternate angle at ground object."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-06",
+          "title": "Session 2: Two-Triangle Board Mastery (Flagstaffs, Buildings & Moving Objects)",
+          "description": "Solve all high-weightage 5-mark two-triangle board problems: stacked flagstaffs/statues, multi-storeyed buildings, opposite-bank rivers, equal-height roadside poles, moving balloons, and uniform-speed approaching cars.",
+          "subtopics": [
+            "Nested right triangles sharing a horizontal base (flagstaff/statue: Example 4, Ex 9.1 Q7–Q8)",
+            "Overlapping right triangles sharing a vertical tower (shadow/canal/ships/car: Example 5, Q11, Q13, Q15)",
+            "Parallel-line rectangle + two triangles (multi-storeyed building: Example 6, Q12)",
+            "Back-to-back triangles on opposite sides (bridge/poles: Example 7, Q10)",
+            "Uniform-speed time problem (Ex 9.1 Q15)"
+          ],
+          "key_concepts": [
+            "Shared-Base & Shared-Height Two-Triangle Elimination",
+            "Double Angle of Depression & Rectangle Splitting",
+            "Uniform-Speed Distance-to-Time Conversion (Ex 9.1 Q15)"
+          ],
+          "success_criteria": "Can handle every two-triangle configuration from NCERT Examples 4–7 and Exercise 9.1 Q6–Q15 with clean algebra and exact surd rationalisation.",
+          "common_misconceptions": [
+            "Applying trigonometric ratios to a non-right triangle (like obtuse △ACD in Fig. 9.8) instead of the two RIGHT triangles △ABC and △ABD!",
+            "Subtracting tan 60° − tan 30° as tan 30° (tan is NOT linear!).",
+            "Forgetting to subtract the 1.2 m girl height in Q14 (balloon) or 1.5 m boy height in Q6."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Two-Triangle Elimination Method",
+              "definition": "Setting up two tangent equations from two right triangles sharing a common vertical or horizontal segment and substituting one into the other to isolate the target length.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Example 6 (Fig. 9.9)",
+              "problem": "Angles of depression of top and bottom of an 8 m tall building from the top of a multi-storeyed building are 30° and 45°. Find the height of the multi-storeyed building and distance between the buildings.",
+              "given": "Small building AB = 8 m; tall building PC = PD + DC where DC = 8 m; AC = BD; alternate angles ∠PBD = 30°, ∠PAC = 45°.",
+              "formula": "tan 30° = PD/BD and tan 45° = PC/AC.",
+              "substitution": "1/√3 = PD/BD → BD = PD√3; 1 = PC/AC → PC = AC = BD.",
+              "calculation": "Step 1: From right △PAC: PC = AC.\nStep 2: Since AC = BD and PC = PD + 8, we get PD + 8 = BD.\nStep 3: Substitute BD = PD√3 from right △PBD: PD + 8 = PD√3.\nStep 4: PD(√3 − 1) = 8 → PD = 8 ÷ (√3 − 1).\nStep 5: Rationalise: PD = [8(√3 + 1)] ÷ (3 − 1) = 4(√3 + 1) m.\nStep 6: Total height PC = 4(√3 + 1) + 8 = 4√3 + 12 = 4(3 + √3) m; distance AC = PC = 4(3 + √3) m.",
+              "finalAnswer": "Height = 4(3 + √3) m; Distance = 4(3 + √3) m.",
+              "unit": "m"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Exercise 9.1 Q15 (Approaching Car)",
+              "problem": "From the top of a tower, a man sees a car approaching the foot at uniform speed at an angle of depression of 30°. Six seconds later, the depression is 60°. Find the time taken by the car to reach the foot from this point.",
+              "given": "Tower AB = h; car moves D → C in 6 s; ∠ADB = 30°, ∠ACB = 60°; uniform speed v.",
+              "formula": "tan 60° = h/BC, tan 30° = h/BD; time = distance ÷ speed.",
+              "substitution": "h = BC√3 and h = BD/√3.",
+              "calculation": "Step 1: Equate h: BC√3 = BD/√3 → 3BC = BD.\nStep 2: Since BD = DC + BC, 3BC = DC + BC → DC = 2BC, so BC = DC/2.\nStep 3: Car covered distance DC in 6 seconds at uniform speed.\nStep 4: Since remaining distance BC is half of DC, time required = 6 ÷ 2 = 3 seconds.",
+              "finalAnswer": "3 seconds",
+              "unit": "s"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Shared-Base & Shared-Height Two-Triangle Elimination",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "numerical",
+                  "question": "A statue 1.6 m tall stands on top of a pedestal. From a ground point, elevation of top of statue is 60° and top of pedestal is 45°. Find the height of the pedestal."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "numerical",
+                  "question": "Two poles of equal heights stand opposite each other across an 80 m wide road. From a point between them, elevations of their tops are 60° and 30°. Find pole height and distances from both poles."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Double Angle of Depression & Rectangle Splitting",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "competency",
+                  "question": "A 1.2 m tall girl spots a balloon moving horizontally at height 88.2 m from the ground. Its angle of elevation drops from 60° to 30°. Find the distance travelled by the balloon."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Double Angle of Depression & Rectangle Splitting",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "multi storeyed building angles of depression 30 45",
+              "search_video_query": "example 6 applications of trigonometry class 10",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 9.9: vertical tall building PC, smaller building AB = 8 m, horizontal dashed ray PQ at top showing 30° and 45° depression arcs, internal horizontal BD forming rectangle ABDC, and alternate interior angles ∠PBD = 30° and ∠PAC = 45°."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

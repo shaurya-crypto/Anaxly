@@ -1,0 +1,253 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 11,
+      "chapter_title": "Introduction to Three Dimensional Geometry",
+      "session_count": 2,
+      "ncert_pdf_filename": "kemh111.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-12",
+          "2027-01-13"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "3D Coordinate Axes, Coordinate Planes (XY, YZ, ZX) & Perpendicular Distances",
+          "Eight Octants (I–VIII) Sign Table (Memory Shortcut: Q1–Q4 + z>0 / z<0!)",
+          "3D Distance Formula PQ = √[(x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²]",
+          "3D Collinearity (PQ + QR = PR), Isosceles, Right Triangle & Parallelogram Tests",
+          "3D Locus Equations (PA = PB, PA + PB = 10, PA² + PB² = 2k²)",
+          "Centroid of a Triangle & Fourth Vertex of a Parallelogram via Midpoint Equality"
+        ],
+        "summary_60s": [
+          "Three mutually perpendicular axes (X′OX, Y′OY, Z′OZ) define three coordinate planes (XY: z = 0; YZ: x = 0; ZX: y = 0) dividing space into 8 octants. For P(x, y, z), perpendicular distances to YZ, ZX, XY planes are |x|, |y|, |z| respectively!",
+          "Instant Octant Shortcut (Table 11.1): Match the (x, y) signs to standard 2D Quadrants I–IV; if z > 0, keep I, II, III, IV; if z < 0, ADD 4 to get V, VI, VII, VIII! E.g., (4, −2, −5) has (x, y) = (+, −) → Q4; z < 0 → 4 + 4 = Octant VIII!",
+          "Point on x-axis = (x, 0, 0); y-axis = (0, y, 0); z-axis = (0, 0, z). Perpendicular distance of P(x, y, z) from x-axis is √(y² + z²) (NOT |x|!).",
+          "3D Distance Formula (derived via rectangular parallelepiped Fig. 11.4): PQ = √[(x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²]; from origin OQ = √(x² + y² + z²).",
+          "Geometry verification in 3D: Collinear iff largest distance = sum of other two; Right triangle iff sum of two squared sides = largest squared side; Parallelogram (not rectangle) iff AB = CD, BC = DA, AND diagonals AC ≠ BD (Example 7)!",
+          "Midpoint & Centroid shortcuts: Midpoint of AB is ((x₁+x₂)/2, (y₁+y₂)/2, (z₁+z₂)/2) — equates AC midpoint = BD midpoint to find 4th parallelogram vertex D in 10 seconds (Misc. Ex. Q1)! Centroid G = ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3, (z₁+z₂+z₃)/3) (Example 9, Misc. Ex. Q3)."
+        ],
+        "flashcards": [
+          {
+            "front": "State the 3-second rule to find the Octant (I–VIII) of ANY point (x, y, z).",
+            "back": "Find the 2D quadrant (1, 2, 3, or 4) of (x, y). If z > 0, that IS the octant (I–IV). If z < 0, ADD 4 to get Octant V–VIII! Example: (−4, 2, −5) → (−, +) is Q2; z < 0 → 2 + 4 = Octant VI!",
+            "tag": "Zero-Error Octant Hack"
+          },
+          {
+            "front": "For P(2, 4, 5), what are its distances from (a) the XY-plane, (b) the YZ-plane, and (c) the X-AXIS?",
+            "back": "(a) From XY-plane: |z| = 5; (b) From YZ-plane: |x| = 2; (c) From X-AXIS (foot is (2, 0, 0)): √(4² + 5²) = √41! Never confuse distance from a PLANE with distance from an AXIS!",
+            "tag": "#1 3D MCQ Trap"
+          },
+          {
+            "front": "How do you prove 4 points A, B, C, D form a parallelogram that is NOT a rectangle (Example 7)?",
+            "back": "Show (1) opposite sides are equal: AB = CD and BC = DA (or midpoints of AC and BD coincide), AND (2) diagonals are UNEQUAL: AC ≠ BD!",
+            "tag": "Example 7 Proof"
+          },
+          {
+            "front": "Given A(3, −1, 2), B(1, 2, −4), C(−1, 1, 2) of parallelogram ABCD, find the 4th vertex D rapidly (Misc. Ex. Q1).",
+            "back": "Diagonals AC and BD share the same midpoint ⇒ A + C = B + D ⇒ D = A + C − B = (3 − 1 − 1, −1 + 1 − 2, 2 + 2 − (−4)) = (1, −2, 8)!",
+            "tag": "10-Second Vector-Free Hack"
+          },
+          {
+            "front": "What equation represents the set of points P(x, y, z) such that PA + PB = 10 for A(4, 0, 0) and B(−4, 0, 0) (Ex. 11.2 Q5)?",
+            "back": "Isolate one radical, square twice (just like the ellipse derivation!): 9x² + 25y² + 25z² = 225 (an ellipsoid of revolution!).",
+            "tag": "Must-Practice 4-Marker"
+          },
+          {
+            "front": "If the origin (0, 0, 0) is the centroid of △PQR with P(2a, 2, 6), Q(−4, 3b, −10), R(8, 14, 2c), find a, b, c (Misc. Ex. Q3).",
+            "back": "(2a − 4 + 8)/3 = 0 ⇒ a = −2; (2 + 3b + 14)/3 = 0 ⇒ b = −16/3; (6 − 10 + 2c)/3 = 0 ⇒ c = 2.",
+            "tag": "Centroid Staple"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Name the octants for (4, −2, 3), (4, −2, −5), (−3, −1, 6), and (−2, −4, −7) (Ex. 11.1 Q3).",
+            "answer": "(+, −, +) → IV; (+, −, −) → VIII; (−, −, +) → III; (−, −, −) → VII.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "IV, VIII, III, VII all correct"
+            ]
+          },
+          {
+            "question": "Show that P(−2, 3, 5), Q(1, 2, 3), and R(7, 0, −1) are collinear (Example 4).",
+            "answer": "PQ = √(9 + 1 + 4) = √14; QR = √(36 + 4 + 16) = √56 = 2√14; PR = √(81 + 9 + 36) = √126 = 3√14. Since PQ + QR = PR, P, Q, R are collinear.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "PQ = √14, QR = 2√14, PR = 3√14",
+              "PQ + QR = PR ⇒ collinear"
+            ]
+          },
+          {
+            "question": "Find the equation of the set of points equidistant from A(1, 2, 3) and B(3, 2, −1) (Ex. 11.2 Q4).",
+            "answer": "(x − 1)² + (y − 2)² + (z − 3)² = (x − 3)² + (y − 2)² + (z + 1)² ⇒ −2x − 6z + 10 = −6x + 2z + 10 ⇒ 4x − 8z = 0 ⇒ x − 2z = 0.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Equate PA² = PB²",
+              "Simplify to x − 2z = 0"
+            ]
+          },
+          {
+            "question": "Find the lengths of the medians of △ABC with vertices A(0, 0, 6), B(0, 4, 0), C(6, 0, 0) (Misc. Ex. Q2).",
+            "answer": "Midpoints: D(3, 2, 0), E(3, 0, 3), F(0, 2, 3). Medians: AD = √(9 + 4 + 36) = 7; BE = √(9 + 16 + 9) = √34; CF = √(36 + 4 + 9) = 7.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Find midpoints D, E, F",
+              "AD = 7, BE = √34, CF = 7"
+            ]
+          },
+          {
+            "question": "The centroid of △ABC is (1, 1, 1); A is (3, −5, 7) and B is (−1, 7, −6). Find C (Example 9).",
+            "answer": "(x + 3 − 1)/3 = 1 ⇒ x = 1; (y − 5 + 7)/3 = 1 ⇒ y = 1; (z + 7 − 6)/3 = 1 ⇒ z = 2 ⇒ C(1, 1, 2).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Apply centroid formula to x, y, z",
+              "C(1, 1, 2)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-12",
+          "title": "Session 1: 3D Coordinate Axes, Coordinate Planes, Octants & Point Projections",
+          "description": "Visualise 3D rectangular coordinate space, coordinate planes (XY, YZ, ZX), rectangular-box projections (Figs. 11.1–11.3), and master octant identification without memorisation errors (Examples 1–2, Ex. 11.1).",
+          "subtopics": [
+            "Coordinate axes X′OX, Y′OY, Z′OZ & planes XY, YZ, ZX (Fig. 11.1)",
+            "Ordered triplet (x, y, z) as signed perpendicular distances from YZ, ZX, XY planes (Figs. 11.2–11.3, Example 1)",
+            "Coordinates on axes & planes + Eight Octants sign table (Table 11.1, Example 2, Ex. 11.1)"
+          ],
+          "key_concepts": [
+            "3D Coordinate Planes & Foot-of-Perpendicular Projections (Fig. 11.3)",
+            "Eight Octants (I–VIII) Quadrant-Plus-4 Rule",
+            "Distances of P(x, y, z) from Planes vs Coordinate Axes"
+          ],
+          "success_criteria": "Can immediately name the octant of any 3D triplet, read off any vertex of the coordinate cuboid in Fig. 11.3, and compute perpendicular distances to any coordinate plane or axis.",
+          "common_misconceptions": [
+            "Thinking a point in the XZ-plane has x = 0 or z = 0 instead of y = 0 (the MISSING letter is always zero!).",
+            "Saying distance from the XY-plane is √(x² + y²) instead of |z|!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "3D Rectangular Coordinates & Octants",
+              "definition": "Every point P in space corresponds uniquely to an ordered triplet (x, y, z) giving signed perpendicular distances from YZ, ZX, and XY planes; the three planes partition space into 8 octants (I–VIII).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Example 1 & Example 2 (3D Box Vertices & Octants)",
+              "problem": "(a) In Fig. 11.3, if P is (2, 4, 5), find the coordinates of its feet on all three planes (D on XY, E on YZ, F on ZX) and on all three axes (A, B, C). (b) Identify the octants of (−3, 1, 2) and (−3, 1, −2).",
+              "given": "P(2, 4, 5); points (−3, 1, 2) and (−3, 1, −2).",
+              "formula": "Set the missing coordinate(s) to 0 for plane/axis projections; use Q + (0 if z>0 else 4) for octant.",
+              "substitution": "XY-plane → z = 0; YZ-plane → x = 0; ZX-plane → y = 0.",
+              "calculation": "Part (a):\nStep 1 (Feet on planes): D on XY-plane = (2, 4, 0); E on YZ-plane = (0, 4, 5); F on ZX-plane = (2, 0, 5).\nStep 2 (Feet on axes): A on x-axis = (2, 0, 0); B on y-axis = (0, 4, 0); C on z-axis = (0, 0, 5).\nPart (b):\nStep 1: For (−3, 1, 2): (x, y) = (−, +) lies in 2D Quadrant II; z = +2 > 0 ⇒ Octant II.\nStep 2: For (−3, 1, −2): (x, y) = (−, +) lies in 2D Quadrant II; z = −2 < 0 ⇒ 2 + 4 = Octant VI.",
+              "finalAnswer": "(a) D(2,4,0), E(0,4,5), F(2,0,5), A(2,0,0), B(0,4,0), C(0,0,5); (b) Octant II and Octant VI.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Eight Octants (I–VIII) Quadrant-Plus-4 Rule",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 4,
+                  "type": "conceptual",
+                  "question": "Name the octants for (1, 2, 3), (4, −2, 3), (4, −2, −5), (4, 2, −5), (−4, 2, −5), (−4, 2, 5), (−3, −1, 6), and (−2, −4, −7)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "3D Coordinate Planes & Foot-of-Perpendicular Projections (Fig. 11.3)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "3D coordinate box cuboid point P(x,y,z) NCERT fig 11.3",
+              "search_video_query": "introduction to 3D geometry octants and coordinates class 11",
+              "diagram_type": "shape",
+              "what_to_make": "Isometric 3D cuboid OADB–CFPE (Fig. 11.3) with origin O(0,0,0), opposite vertex P(x,y,z), edge lengths x, y, z along axes, and labeled plane feet D(x,y,0), E(0,y,z), F(x,0,z)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-13",
+          "title": "Session 2: 3D Distance Formula, Collinearity, Geometry Proofs, Loci & Centroid",
+          "description": "Derive the 3D distance formula via right triangles in a cuboid (Fig. 11.4), verify collinearity, isosceles/right triangles, and parallelograms (Examples 3–5, 7, Ex. 11.2), and master 3D locus equations (PA = PB, PA + PB = 10, PA² + PB² = 2k²), medians, and centroids (Examples 6, 8–9, Misc. Ex. 11).",
+          "subtopics": [
+            "3D Distance Formula derivation (Fig. 11.4) & collinearity PQ + QR = PR (Examples 3–4, Ex. 11.2 Q1–Q2)",
+            "Triangle & quadrilateral classification: isosceles, right-angled, parallelogram vs rectangle (Examples 5, 7, Ex. 11.2 Q3)",
+            "3D locus equations: equidistant plane PA = PB, sphere-like PA² + PB² = 2k², ellipsoid PA + PB = 10 (Examples 6, 8, Ex. 11.2 Q4–Q5, Misc. Ex. Q4)",
+            "Midpoints, medians, 4th parallelogram vertex & triangle centroid (Example 9, Misc. Ex. Q1–Q3)"
+          ],
+          "key_concepts": [
+            "3D Distance Formula & Collinearity / Shape Verification",
+            "3D Locus Algebra (Squaring Radicals Twice for PA + PB = 10)",
+            "3D Midpoint, Median Lengths & Centroid Formula"
+          ],
+          "success_criteria": "Can prove collinearity and quadrilateral types rigorously with distances, derive the exact simplified equation for PA + PB = 10 without sign mistakes, and solve all Misc. Ex. 11 midpoint/centroid problems cleanly.",
+          "common_misconceptions": [
+            "Squaring √A + √B = 10 directly as A + B = 100 (FATAL ALGEBRA ERROR! Always move one radical to the RHS: √A = 10 − √B, square once, isolate the remaining radical, and square a second time!).",
+            "Checking only AB = CD and BC = DA without checking AC ≠ BD when asked to prove ABCD is a parallelogram 'but NOT a rectangle' (Example 7)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "3D Distance & Centroid Formulae",
+              "definition": "Distance between P(x₁, y₁, z₁) and Q(x₂, y₂, z₂): PQ = √[(x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²]. Centroid of △ABC: G = ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3, (z₁+z₂+z₃)/3).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Exercise 11.2 Q5 (3D Sum-of-Distances Locus PA + PB = 10)",
+              "problem": "Find the equation of the set of points P(x, y, z) such that the sum of its distances from A(4, 0, 0) and B(−4, 0, 0) is equal to 10.",
+              "given": "A(4, 0, 0), B(−4, 0, 0), PA + PB = 10.",
+              "formula": "√[(x − 4)² + y² + z²] + √[(x + 4)² + y² + z²] = 10; isolate one radical before squaring.",
+              "substitution": "√[(x − 4)² + y² + z²] = 10 − √[(x + 4)² + y² + z²].",
+              "calculation": "Step 1 (Square both sides): (x − 4)² + y² + z² = 100 − 20√[(x + 4)² + y² + z²] + (x + 4)² + y² + z².\nStep 2 (Cancel x², y², z², 16): −8x = 100 − 20√[(x + 4)² + y² + z²] + 8x ⇒ 20√[(x + 4)² + y² + z²] = 100 + 16x.\nStep 3 (Divide by 4): 5√[(x + 4)² + y² + z²] = 25 + 4x.\nStep 4 (Square both sides again): 25(x² + 8x + 16 + y² + z²) = 625 + 200x + 16x².\nStep 5 (Expand & cancel 200x): 25x² + 200x + 400 + 25y² + 25z² = 625 + 200x + 16x² ⇒ 9x² + 25y² + 25z² = 225.",
+              "finalAnswer": "9x² + 25y² + 25z² = 225 (or 9x² + 25y² + 25z² − 225 = 0)",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "3D Midpoint, Median Lengths & Centroid Formula",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 8,
+                  "type": "numerical",
+                  "question": "Three vertices of parallelogram ABCD are A(3, −1, 2), B(1, 2, −4), and C(−1, 1, 2). Find D, and also find the equation of points P satisfying PA² + PB² = k² for A(3, 4, 5) and B(−1, 3, −7)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "3D Distance Formula & Collinearity / Shape Verification",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "3D distance formula parallelepiped diagonal PQ NCERT fig 11.4",
+              "search_video_query": "distance formula in 3D geometry class 11",
+              "diagram_type": "shape",
+              "what_to_make": "Isometric parallelepiped (Fig. 11.4) between P(x₁,y₁,z₁) and Q(x₂,y₂,z₂) highlighting right triangles △ANQ (AQ² = Δx² + Δz²) and △PAQ (PQ² = Δy² + AQ² = Δx² + Δy² + Δz²)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

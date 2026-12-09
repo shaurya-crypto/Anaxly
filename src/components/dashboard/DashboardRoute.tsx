@@ -15,6 +15,9 @@ import {
   invalidateUserEnrollmentsCache,
   profileCacheStore,
 } from "@/lib/cache/dataCache";
+import { getWaitlistEntitlementForEmail } from "@/lib/waitlistEntitlement";
+import { getCurriculumCourseMode, isMainCourseLaunched } from "@/lib/programAccess";
+import { ensureAndGetUserWallet } from "@/lib/tokens/serverTokenWallet";
 
 /** Loads everything the dashboard shell needs with zero sequential waterfalls and SWR caching. */
 export async function DashboardRoute({
@@ -44,6 +47,8 @@ export async function DashboardRoute({
     memoriesData,
     studyPlan,
     prewarmedCurriculums,
+    waitlistEntitlement,
+    tokenWallet,
   ] = await Promise.all([
     getCachedUserProfile(supabase, user.id),
     getCachedUserEnrollments(supabase, user.id),
@@ -57,6 +62,8 @@ export async function DashboardRoute({
           isPublished: true,
         })
       : Promise.resolve(null),
+    getWaitlistEntitlementForEmail(user.email),
+    ensureAndGetUserWallet(user),
   ]);
 
   let profile = fetchedProfile;
@@ -69,7 +76,10 @@ export async function DashboardRoute({
         id: user.id,
         email: user.email!,
         full_name: (user.user_metadata?.full_name as string) || null,
-        class_level: (user.user_metadata?.class_level as string) || null,
+        class_level:
+          waitlistEntitlement.lockedClassLevel ||
+          (user.user_metadata?.class_level as string) ||
+          null,
         onboarding_completed: false,
       })
       .select("*")
@@ -77,12 +87,31 @@ export async function DashboardRoute({
 
     profile = newProfile;
     invalidateUserProfileCache(user.id);
+  } else if (
+    waitlistEntitlement.lockedClassLevel &&
+    profile.class_level !== waitlistEntitlement.lockedClassLevel
+  ) {
+    // Keep profile aligned automatically with paid waitlist Crash Course class
+    profile = { ...profile, class_level: waitlistEntitlement.lockedClassLevel };
+    profileCacheStore.set(`profile_${user.id}`, profile);
+    void supabase
+      .from("profiles")
+      .update({
+        class_level: waitlistEntitlement.lockedClassLevel,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", user.id);
   }
 
   // Redirect to onboarding if not yet completed
   if (!profile || !profile.onboarding_completed) {
     redirect("/onboarding");
   }
+
+  profile = {
+    ...profile,
+    token_balance: tokenWallet.balance,
+  };
 
   // 2. Daily Active Streak Engine: non-blocking fire-and-forget update
   const todayStr = new Date().toISOString().split("T")[0];
@@ -192,9 +221,13 @@ export async function DashboardRoute({
     return p?.status === "in_progress" && !p?.completed_at;
   };
 
+  const mainLaunched = isMainCourseLaunched();
+  const playableFilter = (curr: any) =>
+    mainLaunched || getCurriculumCourseMode(curr) === "crash_course";
+
   let primaryCurriculum = null;
 
-  for (const curr of enrolledCurriculums) {
+  for (const curr of enrolledCurriculums.filter(playableFilter)) {
     const cMods = allModules.filter((m: any) => m.curriculum_id === curr.id);
     if (cMods.some((m: any) => isModuleInProgress(m.id))) {
       primaryCurriculum = curr;
@@ -203,7 +236,7 @@ export async function DashboardRoute({
   }
 
   if (!primaryCurriculum) {
-    for (const curr of enrolledCurriculums) {
+    for (const curr of enrolledCurriculums.filter(playableFilter)) {
       const cMods = allModules.filter((m: any) => m.curriculum_id === curr.id);
       if (cMods.length > 0 && cMods.some((m: any) => !isModuleDone(m.id))) {
         primaryCurriculum = curr;
@@ -213,7 +246,7 @@ export async function DashboardRoute({
   }
 
   if (!primaryCurriculum) {
-    for (const curr of allCurriculums) {
+    for (const curr of allCurriculums.filter(playableFilter)) {
       const cMods = allModules.filter((m: any) => m.curriculum_id === curr.id);
       if (cMods.length > 0 && cMods.some((m: any) => !isModuleDone(m.id))) {
         primaryCurriculum = curr;
@@ -238,7 +271,10 @@ export async function DashboardRoute({
   }
 
   if (!primaryCurriculum) {
-    primaryCurriculum = enrolledCurriculums[0] || allCurriculums[0] || null;
+    primaryCurriculum =
+      enrolledCurriculums.find(playableFilter) ||
+      allCurriculums.find(playableFilter) ||
+      null;
   }
 
   return (
@@ -252,6 +288,13 @@ export async function DashboardRoute({
       progressRecords={userProgress}
       memories={userMemories}
       studyPlan={studyPlan}
+      entitlement={{
+        hasCrashCourse: waitlistEntitlement.hasCrashCourse,
+        lockedClassLevel: waitlistEntitlement.lockedClassLevel,
+        crashCoursePlan: waitlistEntitlement.crashCoursePlan,
+        hasMainPaidPlan: waitlistEntitlement.hasMainPaidPlan,
+        mainPlan: waitlistEntitlement.mainPlan,
+      }}
       view={view}
     />
   );

@@ -18,6 +18,8 @@ import { MasteryQuizModal } from '@/components/quiz/MasteryQuizModal'
 import { StudyPlanData } from './StudyPlannerCard'
 import { ScheduleView } from './schedule/ScheduleView'
 import { HomeExtras } from './HomeExtras'
+import { ToolsHubView } from './tools/ToolsHubView'
+import { CrashCoursePracticeView } from './practice/CrashCoursePracticeView'
 import { WeakConceptsReviewCard } from './WeakConceptsReviewCard'
 import { pyqCacheStore } from '@/lib/cache/dataCache'
 import { VOICE_OPTIONS } from '@/lib/voiceAndLanguageConfig'
@@ -26,6 +28,27 @@ import { UserMenu } from './UserMenu'
 import { HistoryPanel } from './HistoryPanel'
 import { DailyActivityChart } from './DailyActivityChart'
 import { DashCard, StatTile, SectionHeader } from './primitives'
+import { TokenBalancePill } from './tokens/TokenBalancePill'
+import { TokenStoreView } from './tokens/TokenStoreView'
+import {
+  evaluateCrashDayUnlock,
+  formatShortISTDate,
+  evaluateModuleClassAccess,
+  getCurriculumCourseMode,
+  isMainCourseLaunched,
+  ProgramEntitlementSummary,
+} from '@/lib/programAccess'
+import {
+  getInitialScheduleSnapshot,
+  hydrateAndReconcileSchedule,
+  subscribeSchedule,
+  todayISO,
+} from '@/lib/schedule/scheduleStore'
+import {
+  defaultCrashCourseSelectedDate,
+  ensureCrashCourseInSchedule,
+  getCrashCourseDayByDate,
+} from '@/lib/schedule/crashCourseSchedule'
 import {
   calculateStudentProgress,
   getCachedStudentProgress,
@@ -100,6 +123,7 @@ interface Profile {
   class_level?: string | null
   last_class_date?: string | null
   completed_chapters_count?: number | null
+  token_balance?: number | null
 }
 
 interface StitchDashboardViewProps {
@@ -115,22 +139,30 @@ interface StitchDashboardViewProps {
   progressRecords: ProgressRecord[]
   memories: MemoryItem[]
   studyPlan?: StudyPlanData | null
+  entitlement?: ProgramEntitlementSummary | null
   view?: DashboardViewId
 }
 
-export type DashboardViewId = 'home' | 'syllabus' | 'learn' | 'practice' | 'progress' | 'schedule' | 'history'
+export type DashboardViewId =
+  | 'home'
+  | 'syllabus'
+  | 'schedule'
+  | 'practice'
+  | 'tools'
+  | 'tokens'
+  | 'progress'
+  | 'learn'
 
 const VIEW_META: Record<DashboardViewId, { title: string; subtitle: string }> = {
   home: { title: '', subtitle: '' },
-  syllabus: { title: 'Syllabus', subtitle: 'Chapters and lessons for your class.' },
-  learn: { title: 'Learn', subtitle: 'Your subjects and where you left off.' },
-  practice: { title: 'Practice', subtitle: 'Past year questions and concepts to revise.' },
-  progress: { title: 'Progress', subtitle: 'Your streak, study time and activity.' },
-  schedule: { title: 'Schedule', subtitle: "Your exam plan and today's tasks." },
-  history: { title: 'History', subtitle: 'Every lesson you have taken.' },
+  syllabus: { title: 'Syllabus', subtitle: '' },
+  schedule: { title: 'Schedule', subtitle: '' },
+  practice: { title: 'Practice', subtitle: '' },
+  tools: { title: 'Tools', subtitle: '' },
+  tokens: { title: 'Study Tokens', subtitle: 'Tool credits, Razorpay top-ups & live usage' },
+  progress: { title: 'Progress', subtitle: '' },
+  learn: { title: 'Syllabus', subtitle: '' },
 }
-
-
 
 export function StitchDashboardView({
   user,
@@ -142,17 +174,29 @@ export function StitchDashboardView({
   progressRecords = [],
   memories = [],
   studyPlan = null,
+  entitlement = null,
   view: initialView = 'home',
 }: StitchDashboardViewProps) {
   const router = useRouter()
   const pathname = usePathname()
 
+  const normalizeCrashView = (v: string | undefined): DashboardViewId | null => {
+    if (!v) return null
+    if (v === 'practise') return 'practice'
+    if (v === 'learn') return 'syllabus'
+    if (v === 'history') return 'progress'
+    if (v in VIEW_META) return v as DashboardViewId
+    return null
+  }
+
   const resolveViewFromPath = (p: string | null | undefined, fallback: DashboardViewId): DashboardViewId => {
-    if (!p) return fallback
-    const seg = p.split('/')[3] as DashboardViewId | undefined
-    if (seg && seg in VIEW_META) return seg
+    const safeFallback = normalizeCrashView(fallback) || 'home'
+    if (!p) return safeFallback
+    const seg = p.split('/')[3]
+    const resolved = normalizeCrashView(seg)
+    if (resolved) return resolved
     if (p.split('/').length <= 3) return 'home'
-    return fallback
+    return safeFallback
   }
 
   // Instant 0ms view state synced with URL history (pushState + popstate) without server round-trips.
@@ -199,7 +243,9 @@ export function StitchDashboardView({
   const [selectedVoice, setSelectedVoice] = useState(profile.preferred_teacher_voice || 'Leda')
   const [selectedStyle, setSelectedStyle] = useState(profile.learning_style || 'socratic')
   const [selectedPacing, setSelectedPacing] = useState(profile.preferred_pacing || 'standard')
-  const [selectedClass, setSelectedClass] = useState(profile.class_level || 'Class 10')
+  const [selectedClass, setSelectedClass] = useState(
+    entitlement?.lockedClassLevel || profile.class_level || 'Class 9'
+  )
   const [savingPrefs, setSavingPrefs] = useState(false)
 
   // Student Identity: Strictly from DB, no fake constants
@@ -239,49 +285,9 @@ export function StitchDashboardView({
     return p?.status === 'in_progress' && !p?.completed_at
   }
 
-  // Find Primary Active Course & Active Module
-  // Dynamic resolution:
-  // 1. If primaryCurriculum has unfinished modules, keep it active
-  // 2. If primaryCurriculum is 100% completed, check other enrolled curriculums for pending modules
-  // 3. If all enrolled are completed, advance to next chapter in allCurriculums
-  // 4. Fallback to primaryCurriculum or first enrolled curriculum
-  const activeCourse = (() => {
-    if (primaryCurriculum) {
-      const pMods = modules.filter((m) => m.curriculum_id === primaryCurriculum.id)
-      const allDone = pMods.length > 0 && pMods.every((m) => isModuleComplete(m.id))
-      if (!allDone) return primaryCurriculum
-    }
-    for (const curr of enrolledCurriculums) {
-      const cMods = modules.filter((m) => m.curriculum_id === curr.id)
-      const allDone = cMods.length > 0 && cMods.every((m) => isModuleComplete(m.id))
-      if (!allDone) return curr
-    }
-    for (const curr of allCurriculums) {
-      const cMods = modules.filter((m) => m.curriculum_id === curr.id)
-      const allDone = cMods.length > 0 && cMods.every((m) => isModuleComplete(m.id))
-      if (!allDone && cMods.length > 0) return curr
-    }
-    return primaryCurriculum || enrolledCurriculums[0] || allCurriculums[0] || null
-  })()
+  const mainLaunched = isMainCourseLaunched()
 
-  const activeCourseModules = activeCourse
-    ? modules.filter((m) => m.curriculum_id === activeCourse.id).sort((a, b) => a.order_index - b.order_index)
-    : []
-
-  const inProgressModule = activeCourseModules.find((m) => isModuleInProgress(m.id))
-  const nextUncompletedModule = activeCourseModules.find((m) => !isModuleComplete(m.id) && !isModuleInProgress(m.id))
-
-  // If all completed, activeModule is the last module (for review), otherwise the next module
-  const activeModule =
-    inProgressModule ||
-    nextUncompletedModule ||
-    activeCourseModules[activeCourseModules.length - 1] ||
-    null
-
-  const activeModuleIndex = activeModule ? activeCourseModules.findIndex((m) => m.id === activeModule.id) + 1 : 0
-  const activeModuleTotal = activeCourseModules.length
-
-  // Universe of curriculums available to the student (deduplicated by id) — memoised for stable identity
+  // Universe of curriculums available to the student (deduplicated by id)
   const allAvailableCurriculums = useMemo(() => {
     const map = new Map<string, Curriculum>()
     allCurriculums.forEach((c) => map.set(c.id, c))
@@ -289,9 +295,89 @@ export function StitchDashboardView({
     return Array.from(map.values()).sort((a, b) => (a.order_index ?? 0) - (b.order_index ?? 0))
   }, [allCurriculums, enrolledCurriculums])
 
-  // Distinct subjects / disciplines
+  const crashCourseCurriculums = useMemo(
+    () => allAvailableCurriculums.filter((c) => getCurriculumCourseMode(c) === 'crash_course'),
+    [allAvailableCurriculums]
+  )
+
+  const mainSyllabusCurriculums = useMemo(() => {
+    const onlyMain = allAvailableCurriculums.filter((c) => getCurriculumCourseMode(c) === 'full_syllabus')
+    return onlyMain.length > 0 ? onlyMain : allAvailableCurriculums
+  }, [allAvailableCurriculums])
+
+  const crashScheduleCandidates = useMemo(() => {
+    const doneSet = new Set(
+      progressRecords.filter((p) => p.status === 'completed' || !!p.completed_at).map((p) => p.syllabus_module_id)
+    )
+    return crashCourseCurriculums.flatMap((c) =>
+      modules
+        .filter((m) => m.curriculum_id === c.id)
+        .sort((a, b) => a.order_index - b.order_index)
+        .map((m) => ({
+          moduleId: m.id,
+          title: m.title,
+          subject: `${c.category || ''} ${c.title || ''}`.trim(),
+          chapterTitle: c.title,
+          orderIndex: m.order_index,
+          completed: doneSet.has(m.id),
+        }))
+    )
+  }, [crashCourseCurriculums, modules, progressRecords])
+
+  const isCoursePlayable = (curr: Curriculum | null | undefined) =>
+    Boolean(curr && (mainLaunched || getCurriculumCourseMode(curr) === 'crash_course'))
+
+  const activeCourse = (() => {
+    if (isCoursePlayable(primaryCurriculum)) {
+      const pMods = modules.filter((m) => m.curriculum_id === primaryCurriculum!.id)
+      const allDone = pMods.length > 0 && pMods.every((m) => isModuleComplete(m.id))
+      if (!allDone) return primaryCurriculum
+    }
+    for (const curr of enrolledCurriculums.filter(isCoursePlayable)) {
+      const cMods = modules.filter((m) => m.curriculum_id === curr.id)
+      const allDone = cMods.length > 0 && cMods.every((m) => isModuleComplete(m.id))
+      if (!allDone) return curr
+    }
+    for (const curr of allAvailableCurriculums.filter(isCoursePlayable)) {
+      const cMods = modules.filter((m) => m.curriculum_id === curr.id)
+      const allDone = cMods.length > 0 && cMods.every((m) => isModuleComplete(m.id))
+      if (!allDone && cMods.length > 0) return curr
+    }
+    return allAvailableCurriculums.find(isCoursePlayable) || null
+  })()
+
+  const activeCourseModules = activeCourse
+    ? modules.filter((m) => m.curriculum_id === activeCourse.id).sort((a, b) => a.order_index - b.order_index)
+    : []
+
+  const playableCourseModules = activeCourseModules.filter((m) =>
+    evaluateModuleClassAccess({
+      module: m,
+      curriculum: activeCourse,
+      entitlement,
+      crashCandidates: crashScheduleCandidates,
+      studentClassLevel: entitlement?.lockedClassLevel || profile.class_level,
+      mainLaunchedOverride: mainLaunched,
+    }).allowed
+  )
+
+  const inProgressModule = playableCourseModules.find((m) => isModuleInProgress(m.id))
+  const nextUncompletedModule = playableCourseModules.find(
+    (m) => !isModuleComplete(m.id) && !isModuleInProgress(m.id)
+  )
+
+  const activeModule =
+    inProgressModule ||
+    nextUncompletedModule ||
+    playableCourseModules[playableCourseModules.length - 1] ||
+    null
+
+  const activeModuleIndex = activeModule ? activeCourseModules.findIndex((m) => m.id === activeModule.id) + 1 : 0
+  const activeModuleTotal = activeCourseModules.length
+
+  // Distinct subjects / disciplines shown in Syllabus tab
   const syllabusSubjects = Array.from(
-    new Set(allAvailableCurriculums.map((c) => c.category || 'General').filter(Boolean))
+    new Set(mainSyllabusCurriculums.map((c) => c.category || 'General').filter(Boolean))
   )
 
   // Chapter PYQs State
@@ -338,14 +424,13 @@ export function StitchDashboardView({
     }
   }, [view, selectedPyqChapterId])
 
-  // Prefetch hot classroom, profile, and settings routes during browser idle time for instant navigation
+  // Prefetch hot classroom and settings routes during browser idle time for instant navigation
   useEffect(() => {
     const runPrefetch = () => {
       try {
         if (activeModule?.id) {
           router.prefetch(`/dashboard/${user.id}/class/${activeModule.id}`)
         }
-        router.prefetch(`/dashboard/${user.id}/profile`)
         router.prefetch(`/dashboard/${user.id}/settings`)
       } catch {}
     }
@@ -357,9 +442,11 @@ export function StitchDashboardView({
     return () => clearTimeout(timer)
   }, [router, user.id, activeModule?.id])
 
-  // Stable memoized chapter list for ScheduleView (falls back to available class curriculums if none enrolled yet)
+  // Stable memoized chapter list for ScheduleView (supports both Crash Course and Main Syllabus timetable)
   const scheduleChapters = useMemo(() => {
-    const sourceCurriculums = enrolledCurriculums.length > 0 ? enrolledCurriculums : allAvailableCurriculums
+    const sourceCurriculums = (enrolledCurriculums.length > 0 ? enrolledCurriculums : allAvailableCurriculums).filter(
+      (c) => mainLaunched || getCurriculumCourseMode(c) === 'crash_course'
+    )
     const doneSet = new Set(
       progressRecords.filter((p) => p.status === 'completed' || !!p.completed_at).map((p) => p.syllabus_module_id)
     )
@@ -372,23 +459,31 @@ export function StitchDashboardView({
           title: m.title,
           subject: c.title,
           completed: doneSet.has(m.id),
+          courseMode: getCurriculumCourseMode(c, m),
         }))
     )
-  }, [enrolledCurriculums, allAvailableCurriculums, modules, progressRecords])
+  }, [enrolledCurriculums, allAvailableCurriculums, modules, progressRecords, mainLaunched])
 
-  // Current active subject in syllabus modal
-  const activeSyllabusCategory = selectedSyllabusCategory 
-    || (activeCourse?.category || syllabusSubjects[0] || 'General')
+  // Current active subject in syllabus view
+  const activeSyllabusCategory =
+    selectedSyllabusCategory ||
+    syllabusSubjects[0] ||
+    activeCourse?.category ||
+    'General'
 
   // Chapters in the active subject
-  const currentSubjectChapters = allAvailableCurriculums
+  const currentSubjectChapters = mainSyllabusCurriculums
     .filter((c) => (c.category || 'General') === activeSyllabusCategory)
     .sort((a, b) => (a.order_index ?? 0) - (b.order_index ?? 0))
 
-  // Current active chapter in syllabus modal
-  const activeSyllabusChapter = (selectedSyllabusCurriculumId
-    ? currentSubjectChapters.find((c) => c.id === selectedSyllabusCurriculumId)
-    : null) || currentSubjectChapters[0] || activeCourse || allAvailableCurriculums[0] || null
+  // Current active chapter in syllabus view
+  const activeSyllabusChapter =
+    (selectedSyllabusCurriculumId
+      ? currentSubjectChapters.find((c) => c.id === selectedSyllabusCurriculumId)
+      : null) ||
+    currentSubjectChapters[0] ||
+    mainSyllabusCurriculums[0] ||
+    null
 
   // Divided capsules for the active chapter
   const activeChapterCapsules = activeSyllabusChapter
@@ -466,7 +561,7 @@ export function StitchDashboardView({
           targetElementId: 'browse-curriculums-btn',
           expression: 'curious-left',
           animation: 'listening',
-          message: `Welcome, ${studentName}! Choose a chapter from your class syllabus to start learning.`,
+          message: `Welcome, ${studentName}! Tap here to start or resume your class with your AI tutor.`,
         })
       }
     }, 1000)
@@ -561,14 +656,64 @@ export function StitchDashboardView({
     const el = document.getElementById(id)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
+  // Today's Crash Course Day Progress (Hero Card ring + live sync with Today's plan)
+  const effectiveClassLevel = entitlement?.lockedClassLevel || profile.class_level || 'Class 9'
+  const [crashScheduleState, setCrashScheduleState] = useState(() => {
+    const base = getInitialScheduleSnapshot(user.id, studyPlan, studyPlan?.target_exam_date || null)
+    return ensureCrashCourseInSchedule(base, { classLevel: effectiveClassLevel, candidates: crashScheduleCandidates })
+  })
+  useEffect(() => {
+    const reconciled = hydrateAndReconcileSchedule(user.id, studyPlan, studyPlan?.target_exam_date || null)
+    setCrashScheduleState(
+      ensureCrashCourseInSchedule(reconciled, { classLevel: effectiveClassLevel, candidates: crashScheduleCandidates })
+    )
+    return subscribeSchedule(user.id, (next) =>
+      setCrashScheduleState(
+        ensureCrashCourseInSchedule(next, { classLevel: effectiveClassLevel, candidates: crashScheduleCandidates })
+      )
+    )
+  }, [user.id, studyPlan, effectiveClassLevel, crashScheduleCandidates])
+
+  const todayIsoDate = todayISO()
+  const focusCrashDate = defaultCrashCourseSelectedDate(todayIsoDate)
+  const todayCrashDay = getCrashCourseDayByDate(focusCrashDate, effectiveClassLevel)
+  const todayCrashDayNumber = todayCrashDay?.dayNumber ?? 1
+  const todayCrashTasks = crashScheduleState.tasks.filter(
+    (t) => t.date === focusCrashDate && t.id.startsWith('cc-')
+  )
+  const todayCrashDoneCount = todayCrashTasks.filter((t) => t.done).length
+  const todayCrashTotalCount = todayCrashTasks.length
+  const todayCrashPercent =
+    todayCrashTotalCount > 0
+      ? Math.round((todayCrashDoneCount / todayCrashTotalCount) * 100)
+      : todayCrashDay?.type === 'holiday'
+      ? 100
+      : 0
+  const nextTodayTask = todayCrashTasks.find((t) => !t.done) || todayCrashTasks[0] || null
+  const todayHeroModuleId = nextTodayTask?.moduleId || activeModule?.id || null
+  const todayHeroHref =
+    nextTodayTask?.kind === 'mock'
+      ? `/dashboard/${user.id}/tool/mock-test?day=${todayCrashDayNumber}`
+      : todayHeroModuleId
+      ? `/dashboard/${user.id}/class/${todayHeroModuleId}?crashcourse&day=${todayCrashDayNumber}`
+      : `/dashboard/${user.id}/class?crashcourse&day=${todayCrashDayNumber}`
+  const todayHeroUnlock = evaluateCrashDayUnlock({
+    dayNumber: todayCrashDayNumber,
+    date: focusCrashDate,
+    hasCrashCourse: Boolean(entitlement?.hasCrashCourse),
+    purchasedClassLevel: entitlement?.lockedClassLevel,
+    targetClassLevel: effectiveClassLevel,
+    todayIso: todayIsoDate,
+  })
+
   const navItems: NavItem[] = [
     { id: 'home', label: 'Home', icon: 'home', onSelect: () => goToView('home') },
-    { id: 'syllabus', label: 'Syllabus', icon: 'menu_book', onSelect: () => goToView('syllabus') },
-    { id: 'learn', label: 'Learn', icon: 'auto_stories', onSelect: () => goToView('learn') },
+    { id: 'syllabus', label: 'Syllabus', icon: 'menu_book', comingSoon: !mainLaunched, onSelect: () => goToView('syllabus') },
+    { id: 'schedule', label: 'Schedule', icon: 'calendar_month', onSelect: () => goToView('schedule') },
     { id: 'practice', label: 'Practice', icon: 'edit_note', onSelect: () => goToView('practice') },
-    { id: 'schedule', label: 'Schedule', icon: 'event', onSelect: () => goToView('schedule') },
+    { id: 'tools', label: 'Tools', icon: 'widgets', onSelect: () => goToView('tools') },
+    { id: 'tokens', label: 'Tokens', icon: 'toll', onSelect: () => goToView('tokens') },
     { id: 'progress', label: 'Progress', icon: 'insights', onSelect: () => goToView('progress') },
-    { id: 'history', label: 'History', icon: 'history', onSelect: () => goToView('history') },
   ]
 
   const hour = new Date().getHours()
@@ -625,7 +770,7 @@ export function StitchDashboardView({
       <div className="md:pl-64 flex flex-col min-h-screen">
         
         {/* Top Sticky Bar */}
-        <header className="sticky top-0 z-30 flex w-full items-center justify-between gap-3 border-b border-border-subtle bg-canvas/90 px-4 py-3 backdrop-blur-md sm:px-6 md:px-8">
+        <header className="sticky top-0 z-30 flex w-full items-center justify-between gap-3 border-b border-border-subtle/80 bg-canvas/90 px-4 py-3 backdrop-blur-md sm:px-6 md:px-8">
           <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
@@ -636,9 +781,11 @@ export function StitchDashboardView({
               <span aria-hidden="true" className="material-symbols-outlined">menu</span>
             </button>
             <div className="min-w-0">
-              <p className="truncate text-sm text-ink-muted" suppressHydrationWarning>
-                {view === 'home' ? todayFormatted : VIEW_META[view].subtitle}
-              </p>
+              {(view === 'home' || VIEW_META[view].subtitle) && (
+                <p className="truncate text-sm text-ink-muted" suppressHydrationWarning>
+                  {view === 'home' ? todayFormatted : VIEW_META[view].subtitle}
+                </p>
+              )}
               <h1 className="truncate font-editorial text-2xl leading-tight text-ink-primary" suppressHydrationWarning>
                 {view === 'home' ? `${greeting}, ${firstName}` : VIEW_META[view].title}
               </h1>
@@ -646,30 +793,11 @@ export function StitchDashboardView({
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-
-            <Link
-              href={
-                activeModule?.id
-                  ? `/dashboard/${user.id}/class/${activeModule.id}?mode=focus`
-                  : `/dashboard/${user.id}/class?mode=focus`
-              }
-              onClick={(e) => handleModuleClick(e, activeModule?.id)}
-              className={`${iconButtonClass} hidden sm:inline-flex`}
-              aria-label="Quick focus session"
-              title="Quick focus"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-xl">timer</span>
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => goToView('schedule')}
-              className={`${iconButtonClass} hidden sm:inline-flex`}
-              aria-label="Open schedule"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-xl">calendar_today</span>
-            </button>
-
+            <TokenBalancePill
+              userId={user.id}
+              initialBalance={profile.token_balance}
+              onSelect={() => goToView('tokens')}
+            />
             <div className="relative">
               <button
                 type="button"
@@ -703,146 +831,158 @@ export function StitchDashboardView({
         <main className="flex-1 px-6 sm:px-10 lg:px-12 py-8 max-w-[1536px] w-full mx-auto space-y-10">
           
           {(view === 'home') && (<>
-          {/* SECTION 1: CONTINUE LEARNING (primary focus of the page) */}
+          {/* SECTION 1: CRASH COURSE HERO CARD (Deep Primary + Today's Completion Ring) */}
           <section aria-labelledby="continue-heading">
-            {activeCourse ? (
-              <DashCard tone="primary" size="lg" className="relative overflow-hidden md:p-10">
-                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-                  <div className="space-y-6 lg:col-span-8">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span id="continue-heading" className="text-sm font-medium text-white/80">
-                        Continue learning
-                      </span>
-                      <span className="text-sm text-white/60">· {activeCourse.title}</span>
-                      {isAllCourseCompleted && (
-                        <span className="text-sm text-white/60">· Chapter completed</span>
-                      )}
-                    </div>
+            <DashCard tone="primary" size="lg" className="relative overflow-hidden md:p-10">
+              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+                <div className="space-y-6 lg:col-span-8">
+                  <div className="flex flex-wrap items-center gap-2 text-sm">
+                    <span id="continue-heading" className="font-medium text-white/85">
+                      Day {todayCrashDayNumber} crash course
+                    </span>
+                    <span className="text-white/60">· {formatShortISTDate(focusCrashDate)}</span>
+                    {todayCrashDay?.type === 'mock' && (
+                      <span className="text-white/70">· Weekly 3-hr mock</span>
+                    )}
+                  </div>
 
-                    <div className="space-y-3">
-                      <h2 className="font-editorial text-4xl leading-[1.1] text-white md:text-5xl">
-                        {activeModule?.title || activeCourse.title}
-                      </h2>
-                      <p className="max-w-prose text-base leading-relaxed text-white/80">
-                        {activeModule?.description
-                          ? activeModule.description
-                          : activeCourse.description || 'Pick up where you left off.'}
-                      </p>
-                      <p className="flex items-center gap-1.5 text-sm text-white/70">
-                        <span aria-hidden="true" className="material-symbols-outlined text-base">schedule</span>
-                        {activeModule?.estimated_minutes ? `${activeModule.estimated_minutes} min remaining` : '15 min remaining'}
-                      </p>
-                    </div>
+                  <div className="space-y-2.5">
+                    <h2 className="font-editorial text-3xl leading-[1.12] text-white md:text-5xl">
+                      {todayCrashDay?.type === 'holiday'
+                        ? todayCrashDay.holidayTitle || 'Scheduled rest day'
+                        : nextTodayTask?.title || activeModule?.title || `Day ${todayCrashDayNumber} Sessions`}
+                    </h2>
+                    <p className="max-w-prose text-base leading-relaxed text-white/80">
+                      {todayCrashDay?.type === 'holiday'
+                        ? 'No scheduled classes today. Review past notes or open the study tools.'
+                        : todayCrashTotalCount > 0
+                        ? `${todayCrashDoneCount} of ${todayCrashTotalCount} crash course items completed for Day ${todayCrashDayNumber}.`
+                        : activeModule?.description || 'Start today’s live crash course session on the chalkboard.'}
+                    </p>
+                  </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
-                      <Link
-                        id="primary-resume-btn"
-                        className="inline-flex min-h-12 items-center gap-2.5 rounded-lg bg-white px-6 py-3 text-base font-semibold text-accent-primary shadow-xs transition-colors hover:bg-accent-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-accent-primary"
-                        href={activeModule?.id ? `/dashboard/${user.id}/class/${activeModule.id}` : `/dashboard/${user.id}/class`}
-                        onClick={(e) => handleModuleClick(e, activeModule?.id)}
-                      >
-                        <span aria-hidden="true" className="material-symbols-outlined text-xl" style={{ fontVariationSettings: '"FILL" 1' }}>
-                          play_arrow
-                        </span>
-                        <span>
-                          {isAllCourseCompleted
-                            ? 'Review chapter'
-                            : isModuleInProgress(activeModule?.id || '')
-                            ? 'Resume lesson'
-                            : 'Start lesson'}
-                        </span>
-                      </Link>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {todayCrashDay?.type !== 'holiday' && (
+                      todayHeroUnlock.unlocked ? (
+                        <Link
+                          id="primary-resume-btn"
+                          className="inline-flex min-h-12 items-center gap-2.5 rounded-lg bg-white px-6 py-3 text-base font-semibold text-accent-primary shadow-xs transition-colors hover:bg-accent-primary-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-accent-primary"
+                          href={todayHeroHref}
+                          onClick={(e) => handleModuleClick(e, todayHeroModuleId || undefined)}
+                        >
+                          <span aria-hidden="true" className="material-symbols-outlined text-xl" style={{ fontVariationSettings: '"FILL" 1' }}>
+                            play_arrow
+                          </span>
+                          <span>
+                            {nextTodayTask?.kind === 'mock'
+                              ? 'Open 3-hr mock'
+                              : todayCrashDoneCount > 0
+                              ? 'Continue today’s class'
+                              : 'Start today’s class'}
+                          </span>
+                        </Link>
+                      ) : (
+                        <button
+                          id="primary-resume-btn"
+                          type="button"
+                          disabled
+                          aria-disabled="true"
+                          className="relative inline-flex min-h-12 cursor-not-allowed items-center gap-2.5 overflow-hidden rounded-lg border border-white/25 bg-white/15 px-5 py-3 text-sm font-semibold text-white"
+                        >
+                          <span className="inline-flex items-center gap-2 blur-[1.5px] opacity-65">
+                            <span aria-hidden="true" className="material-symbols-outlined text-lg">play_arrow</span>
+                            <span>Start today’s class</span>
+                          </span>
+                          <span className="relative z-10 rounded-md border border-white/30 bg-white/20 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-sm">
+                            {todayHeroUnlock.reason === 'crash_before_date'
+                              ? `Coming soon · ${formatShortISTDate(focusCrashDate)}`
+                              : 'Coming soon · Crash Course'}
+                          </span>
+                        </button>
+                      )
+                    )}
 
-                      <button
-                        id="hero-open-syllabus-btn"
-                        type="button"
-                        onClick={() => {
-                          openSyllabus(activeCourse?.id)
-                        }}
-                        className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-white ring-1 ring-white/30 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                      >
-                        <span aria-hidden="true" className="material-symbols-outlined text-lg">menu_book</span>
-                        <span>Open syllabus</span>
-                      </button>
+                    <button
+                      id="hero-open-schedule-btn"
+                      type="button"
+                      onClick={() => goToView('schedule')}
+                      className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-white ring-1 ring-white/30 transition-colors hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <span aria-hidden="true" className="material-symbols-outlined text-lg">calendar_month</span>
+                      <span>45-day schedule</span>
+                    </button>
 
+                    {activeModule && (
                       <button
                         type="button"
                         onClick={() => setNotesDialogOpen(true)}
-                        className="inline-flex min-h-12 cursor-pointer items-center gap-1.5 rounded-lg px-1 py-3 text-sm font-medium text-white/90 sm:px-3 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        className="inline-flex min-h-12 cursor-pointer items-center gap-1.5 rounded-lg px-2 py-3 text-sm font-medium text-white/90 sm:px-3 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                       >
                         <span>Chapter notes</span>
                         <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_forward</span>
                       </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Progress ring: Today's Crash Course Content Completion % */}
+                <div className="flex items-center gap-5 lg:col-span-4 lg:justify-end">
+                  <div
+                    className="relative h-32 w-32 shrink-0"
+                    role="img"
+                    aria-label={`${todayCrashPercent}% of Day ${todayCrashDayNumber} crash course content complete`}
+                  >
+                    <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
+                      <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="10" />
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="52"
+                        fill="none"
+                        stroke="#FFFFFF"
+                        strokeWidth="10"
+                        strokeLinecap="round"
+                        strokeDasharray={2 * Math.PI * 52}
+                        strokeDashoffset={2 * Math.PI * 52 * (1 - Math.min(100, Math.max(0, todayCrashPercent)) / 100)}
+                        className="transition-[stroke-dashoffset] duration-500 ease-out"
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                      <span className="text-3xl font-semibold tabular-nums leading-none text-white">{todayCrashPercent}%</span>
+                      <span className="mt-1 text-xs text-white/75">today</span>
                     </div>
                   </div>
-
-                  {/* Progress ring */}
-                  <div className="flex items-center gap-5 lg:col-span-4 lg:justify-end">
-                    <div
-                      className="relative h-32 w-32 shrink-0"
-                      role="img"
-                      aria-label={`${activePercentComplete}% of ${activeCourse.title} complete`}
-                    >
-                      <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
-                        <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="10" />
-                        <circle
-                          cx="60"
-                          cy="60"
-                          r="52"
-                          fill="none"
-                          stroke="#FFFFFF"
-                          strokeWidth="10"
-                          strokeLinecap="round"
-                          strokeDasharray={2 * Math.PI * 52}
-                          strokeDashoffset={2 * Math.PI * 52 * (1 - Math.min(100, Math.max(0, activePercentComplete)) / 100)}
-                          className="transition-all duration-500 ease-out"
-                        />
-                      </svg>
-                      <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="text-3xl font-semibold tabular-nums leading-none text-white">{activePercentComplete}%</span>
-                        <span className="mt-1 text-xs text-white/70">complete</span>
-                      </div>
-                    </div>
-                    <p className="text-sm leading-snug text-white/80 lg:hidden xl:block">
-                      {activeModuleIndex > 0 ? `Lesson ${activeModuleIndex} of ${activeModuleTotal}` : activeCourse.title}
+                  <div className="text-sm leading-snug text-white/85 lg:hidden xl:block">
+                    <p className="font-medium tabular-nums">
+                      {todayCrashTotalCount > 0
+                        ? `${todayCrashDoneCount} / ${todayCrashTotalCount} tasks`
+                        : `Day ${todayCrashDayNumber}`}
+                    </p>
+                    <p className="text-xs text-white/65 mt-0.5">
+                      {todayCrashDay?.sessions?.length
+                        ? `${todayCrashDay.sessions.length} classes today`
+                        : todayCrashDay?.type === 'mock'
+                        ? 'Sunday mock'
+                        : 'Rest day'}
                     </p>
                   </div>
                 </div>
-              </DashCard>
-            ) : (
-              <DashCard size="lg" className="space-y-5 md:p-10">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-border-subtle bg-canvas-soft text-secondary">
-                  <span aria-hidden="true" className="material-symbols-outlined text-2xl">school</span>
-                </div>
-                <div className="space-y-2">
-                  <h2 id="continue-heading" className="font-editorial text-4xl leading-tight text-ink-primary">
-                    Choose a course to begin
-                  </h2>
-                  <p className="max-w-prose text-base text-ink-secondary">
-                    You have not enrolled in a curriculum yet. Browse the published courses or open the syllabus to get started.
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    id="browse-curriculums-btn"
-                    type="button"
-                    onClick={() => setCoursesDialogOpen(true)}
-                    className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-white shadow-xs transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2"
-                  >
-                    <span aria-hidden="true" className="material-symbols-outlined text-lg">add</span>
-                    <span>Browse courses</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openSyllabus()}
-                    className={`${textButtonClass} min-h-12`}
-                  >
-                    <span aria-hidden="true" className="material-symbols-outlined text-lg text-secondary">menu_book</span>
-                    <span>Open syllabus</span>
-                  </button>
-                </div>
-              </DashCard>
-            )}
+              </div>
+            </DashCard>
+          </section>
+
+          <section id="lesson-history-section" aria-labelledby="lesson-history-heading" className="space-y-5">
+            <SectionHeader
+              title={<span id="lesson-history-heading">Lesson history</span>}
+              description="Your completed lessons, scores, notes, and what your tutor remembers."
+            />
+            <HistoryPanel
+              userId={user.id}
+              modules={modules}
+              progressRecords={progressRecords}
+              curriculums={allCurriculums.length ? allCurriculums : enrolledCurriculums}
+              memories={memories}
+            />
           </section>
 
           </>)}
@@ -875,20 +1015,20 @@ export function StitchDashboardView({
                 <StatTile
                   role="button"
                   tabIndex={0}
-                  onClick={() => router.push(`/dashboard/${user.id}/profile`)}
+                  onClick={() => document.getElementById('lesson-history-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
                   onKeyDown={(e: React.KeyboardEvent) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault()
-                      router.push(`/dashboard/${user.id}/profile`)
+                      document.getElementById('lesson-history-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                     }
                   }}
-                  className="cursor-pointer transition-colors hover:border-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                  aria-label={`Chapters completed: ${completedChaptersCount} of ${totalChaptersCount}. Open profile and master notes.`}
+                  className="cursor-pointer transition-[border-color,background-color,transform] hover:border-ink-muted active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                  aria-label={`Chapters completed: ${completedChaptersCount} of ${totalChaptersCount}. Scroll to lesson history.`}
                   label="Chapters completed"
                   value={`${completedChaptersCount} of ${totalChaptersCount}`}
                   unit="done"
                   icon={<span aria-hidden="true" className="material-symbols-outlined text-lg text-ink-muted">school</span>}
-                  hint={completedChaptersCount > 0 ? `${completedChaptersCount} chapters done • View notes` : 'Finish every lesson in a chapter to complete it'}
+                  hint={completedChaptersCount > 0 ? `${completedChaptersCount} chapters done · View history below` : 'Finish every lesson in a chapter to complete it'}
                 />
                 <StatTile
                   label="Lessons mastered"
@@ -933,6 +1073,53 @@ export function StitchDashboardView({
                 </span>
               </p>
             </DashCard>
+
+            {/* Crash Course Milestone Strip grounded in live Day status */}
+            <DashCard size="md" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="space-y-1">
+                <p className="text-xs font-medium text-ink-muted">45-Day Crash Course · {effectiveClassLevel}</p>
+                <h3 className="font-editorial text-xl text-ink-primary">
+                  Day {todayCrashDayNumber} of 45
+                </h3>
+                <p className="text-sm text-ink-secondary">
+                  {todayCrashTotalCount > 0
+                    ? `${todayCrashDoneCount} of ${todayCrashTotalCount} scheduled items finished today (${todayCrashPercent}%).`
+                    : todayCrashDay?.holidayTitle || 'Keep your daily momentum steady with practice sets or revision.'}
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => goToView('schedule')}
+                  className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-xs font-medium text-ink-primary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                >
+                  <span aria-hidden="true" className="material-symbols-outlined text-base text-primary">calendar_month</span>
+                  <span>View 45-day plan</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goToView('tools')}
+                  className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                >
+                  <span aria-hidden="true" className="material-symbols-outlined text-base">auto_awesome</span>
+                  <span>Open study tools</span>
+                </button>
+              </div>
+            </DashCard>
+          </section>
+
+          <section id="lesson-history-section" aria-labelledby="lesson-history-heading" className="space-y-5">
+            <SectionHeader
+              title={<span id="lesson-history-heading">Lesson history</span>}
+              description="Your completed lessons, scores, notes, and what your tutor remembers."
+            />
+            <HistoryPanel
+              userId={user.id}
+              modules={modules}
+              progressRecords={progressRecords}
+              curriculums={allCurriculums.length ? allCurriculums : enrolledCurriculums}
+              memories={memories}
+            />
           </section>
 
           </>)}
@@ -942,158 +1129,50 @@ export function StitchDashboardView({
               studyPlan={studyPlan}
               planExamDate={studyPlan?.target_exam_date || null}
               chapters={scheduleChapters}
+              classLevel={entitlement?.lockedClassLevel || profile.class_level}
+              entitlement={entitlement}
             />
           )}
-          {(view === 'home') && (<>
-          {/* SECTION 3: TODAY'S STRUCTURED LEARNING PLAN */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-12 space-y-4">
-              <div className="flex items-baseline justify-between">
-                <div>
-                  <h3 className="font-editorial text-2xl text-ink-primary leading-tight">
-                    Today's plan
-                  </h3>
-                  <p className="text-sm text-ink-secondary mt-0.5">
-                    What to do today.
-                  </p>
-                </div>
-                <span className="text-xs font-mono text-ink-muted font-medium">
-                  {activeModule ? '3 to do' : 'All done'}
-                </span>
-              </div>
-
-              {activeModule ? (
-                <div className="space-y-3.5">
-                  {/* Task 1: Lesson */}
-                  <div className="group bg-surface rounded-2xl border border-border-subtle p-5 md:p-6 transition-all hover:border-ink-muted flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft">
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-surface-container-low border border-border-subtle flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
-                        <span className="material-symbols-outlined text-xl">menu_book</span>
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-medium text-primary">
-                            Lesson
-                          </span>
-                          <span className="text-ink-muted text-xs">
-                            • Est. {activeModule.estimated_minutes || 20} min
-                          </span>
-                        </div>
-                        <h4 className="text-base font-semibold text-ink-primary mt-0.5 group-hover:text-primary transition-colors">
-                          Complete {activeModule.title}
-                        </h4>
-                        <p className="text-sm text-ink-secondary mt-0.5 leading-relaxed">
-                          {activeModule.description || 'Continue this lesson.'}
-                        </p>
-                      </div>
-                    </div>
-                    <Link
-                      href={activeModule?.id ? `/dashboard/${user.id}/class/${activeModule.id}` : `/dashboard/${user.id}/class`}
-                      onClick={(e) => handleModuleClick(e, activeModule?.id)}
-                      className="sm:self-center flex-shrink-0 px-5 py-2.5 rounded-xl bg-primary hover:bg-accent-hover text-white font-medium text-sm transition-colors text-center shadow-xs"
-                    >
-                      Continue
-                    </Link>
-                  </div>
-
-                  {/* Task 2: Practice & 10 MCQs Mastery */}
-                  <div className="group bg-surface rounded-2xl border border-border-subtle p-5 md:p-6 transition-all hover:border-ink-muted flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft">
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-surface-container-low border border-border-subtle flex items-center justify-center text-secondary flex-shrink-0 mt-0.5">
-                        <span className="material-symbols-outlined text-xl">psychology_alt</span>
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-medium text-secondary">
-                            Chapter quiz
-                          </span>
-                          <span className="text-ink-muted text-xs">• 10 questions</span>
-                        </div>
-                        <h4 className="text-base font-semibold text-ink-primary mt-0.5 group-hover:text-secondary transition-colors">
-                          Quiz: {activeModule.title}
-                        </h4>
-                        <p className="text-sm text-ink-secondary mt-0.5 leading-relaxed">
-                          10 questions on this lesson. Score 70% or more to unlock the next one.
-                        </p>
-                      </div>
-                    </div>
-                    <button
-                      id="open-quiz-btn"
-                      onClick={() => setQuizModalOpen(true)}
-                      className="sm:self-center flex-shrink-0 px-6 py-2.5 rounded-xl bg-secondary/10 hover:bg-secondary/20 text-secondary text-sm font-semibold transition-colors text-center cursor-pointer border border-secondary/20 shadow-xs active:scale-95"
-                    >
-                      Start quiz
-                    </button>
-                  </div>
-
-                  {/* Task 3: Review */}
-                  <div className="group bg-surface rounded-2xl border border-border-subtle p-5 md:p-6 transition-all hover:border-ink-muted flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft">
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-surface-container-low border border-border-subtle flex items-center justify-center text-ink-secondary flex-shrink-0 mt-0.5">
-                        <span className="material-symbols-outlined text-xl">history_edu</span>
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-medium text-ink-muted">
-                            Review
-                          </span>
-                          <span className="text-ink-muted text-xs">• 5 min flash review</span>
-                        </div>
-                        <h4 className="text-base font-semibold text-ink-primary mt-0.5">
-                          {(() => {
-                            const memorySnippet = (memories[0]?.memory_text || memories[0]?.content || '').trim()
-                            return memorySnippet
-                              ? `Spaced Repetition: ${memorySnippet.slice(0, 42)}...`
-                              : `Spaced Repetition: ${activeCourse.title} Concepts`
-                          })()}
-                        </h4>
-                        <p className="text-sm text-ink-secondary mt-0.5 leading-relaxed">
-                          Keep key concepts from your recent sessions fresh with a quick review.
-                        </p>
-                      </div>
-                    </div>
-                    <Link
-                      href={
-                        activeModule?.id
-                          ? `/dashboard/${user.id}/class/${activeModule.id}?mode=review`
-                          : `/dashboard/${user.id}/class?mode=review`
-                      }
-                      onClick={(e) => handleModuleClick(e)}
-                      className="sm:self-center flex-shrink-0 px-5 py-2.5 rounded-xl border border-border-subtle bg-surface hover:bg-canvas-soft text-ink-primary text-sm font-medium transition-colors text-center shadow-xs"
-                    >
-                      Quick review
-                    </Link>
-                  </div>
-                </div>
-              ) : (
-                <div className="p-8 text-center bg-surface rounded-2xl border border-border-subtle shadow-soft space-y-3">
-                  <span className="material-symbols-outlined text-3xl text-ink-muted">playlist_add_check</span>
-                  <p className="font-editorial text-xl text-ink-primary">Nothing to do today</p>
-                  <p className="text-sm text-ink-secondary max-w-sm mx-auto">
-                    Pick a subject to get a daily plan.
-                  </p>
-                  <button
-                    onClick={() => setCoursesDialogOpen(true)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white font-medium text-sm hover:bg-accent-hover cursor-pointer shadow-xs"
-                  >
-                    <span>Browse Courses</span>
-                  </button>
-                </div>
-              )}
-            </div>
-          </section>
-
+          {(view === 'tools') && (
+            <ToolsHubView
+              userId={user.id}
+              classLevel={effectiveClassLevel}
+            />
+          )}
+          {(view === 'tokens') && (
+            <TokenStoreView
+              userId={user.id}
+              userEmail={user.email || null}
+              studentName={studentName}
+              initialBalance={profile.token_balance ?? 0}
+              hasCrashCourse={Boolean(entitlement?.hasCrashCourse)}
+            />
+          )}
+          {(view === 'home') && (
           <HomeExtras
             userId={user.id}
             studyPlan={studyPlan}
             activeModuleId={activeModule?.id || null}
+            activeModuleTitle={activeModule?.title || null}
+            classLevel={effectiveClassLevel}
+            entitlement={entitlement}
+            candidates={crashScheduleCandidates}
             onOpenQuiz={() => setQuizModalOpen(true)}
             onOpenSchedule={() => goToView('schedule')}
             onOpenPractice={() => goToView('practice')}
-            onOpenSyllabus={() => openSyllabus(activeCourse?.id)}
+            onOpenTools={() => goToView('tools')}
           />
-
-          </>)}
+          )}
+          {(view === 'practice') && (
+            <CrashCoursePracticeView
+              userId={user.id}
+              classLevel={effectiveClassLevel}
+              studyPlan={studyPlan}
+              candidates={scheduleChapters}
+              curriculums={allAvailableCurriculums}
+              activeModuleId={activeModule?.id || null}
+            />
+          )}
           {(view === 'home' || view === 'practice') && (<>
           {/* SECTION 3B: WEAK-CONCEPT REVISION SPOTLIGHT */}
           <WeakConceptsReviewCard
@@ -1161,7 +1240,7 @@ export function StitchDashboardView({
                         </div>
                         <div className="w-full h-1.5 rounded-full bg-border-subtle overflow-hidden">
                           <div
-                            className={`h-full ${card.progressBg} rounded-full transition-all duration-500`}
+                            className={`h-full ${card.progressBg} rounded-full transition-[width] duration-500`}
                             style={{ width: `${card.percent}%` }}
                           />
                         </div>
@@ -1209,218 +1288,38 @@ export function StitchDashboardView({
           </section>
 
           </>)}
-          {(view === 'practice') && (<>
-          {/* SECTION 5: DELIBERATE PRACTICE & PAST YEAR QUESTIONS (PYQ) HUB */}
-          <section id="deliberate-practice-section" className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12">
-            <div className="lg:col-span-5 bg-surface rounded-3xl border border-border-subtle p-7 md:p-8 shadow-soft flex flex-col justify-between">
-              <div className="space-y-5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-ink-muted font-medium">
-                    Practice
-                  </span>
-                  <span className="material-symbols-outlined text-ink-muted text-xl">tune</span>
-                </div>
-                <div>
-                  <h4 className="font-editorial text-2xl text-ink-primary leading-tight">
-                    Question bank
-                  </h4>
-                  <p className="text-sm text-ink-secondary mt-1.5 leading-relaxed">
-                    Questions focused on the topics you find hardest.
-                  </p>
-                </div>
-
-                {/* Subject Toggle Chips */}
-                <div className="space-y-2 pt-1">
-                  <span className="text-xs text-ink-muted font-medium">
-                    Subject
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {availableDisciplines.map((discipline) => {
-                      const isSelected = selectedDiscipline === discipline
-                      return (
-                        <button
-                          key={discipline}
-                          onClick={() => setSelectedDiscipline(discipline)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                            isSelected
-                              ? 'bg-ink-primary text-white'
-                              : 'border border-border-subtle bg-canvas hover:bg-surface text-ink-secondary'
-                          }`}
-                        >
-                          {discipline}
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-6 mt-6 border-t border-border-subtle">
-                {(() => {
-                  const matchedCurr = allAvailableCurriculums.find((c) => c.title === selectedDiscipline)
-                  const matchedModId =
-                    (matchedCurr ? modules.find((m) => m.curriculum_id === matchedCurr.id)?.id : null) ||
-                    activeModule?.id ||
-                    null
-                  const diagHref = matchedModId
-                    ? `/dashboard/${user.id}/class/${matchedModId}?mode=diagnostic&discipline=${encodeURIComponent(selectedDiscipline)}`
-                    : `/dashboard/${user.id}/class?mode=diagnostic&discipline=${encodeURIComponent(selectedDiscipline)}`
-                  return (
-                    <Link
-                      href={diagHref}
-                      onClick={(e) => handleModuleClick(e, matchedModId || undefined)}
-                      className="w-full flex items-center justify-center gap-2 border border-border-subtle bg-surface hover:bg-canvas-soft text-ink-primary py-2.5 rounded-xl text-sm font-medium transition-colors text-center shadow-xs"
-                    >
-                      <span className="material-symbols-outlined text-lg">edit_document</span>
-                      <span>Start 15 questions</span>
-                    </Link>
-                  )
-                })()}
-              </div>
-            </div>
-
-            {/* Chapter Past Year Questions (PYQ) Practice Hub */}
-            <div className="lg:col-span-7 bg-surface rounded-3xl border border-border-subtle p-7 md:p-8 shadow-soft flex flex-col justify-between space-y-5">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span />
-                  {chapterPyqsData && (
-                    <span className="text-xs text-ink-muted">
-                      {chapterPyqsData.practice_set?.length || 0} Questions
-                    </span>
-                  )}
-                </div>
-
-                <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <h4 className="font-editorial text-2xl text-ink-primary leading-tight">
-                      Previous year questions
-                    </h4>
-                    <p className="text-xs text-ink-secondary mt-1 leading-relaxed">
-                      Real board exam questions with worked solutions.
-                    </p>
-                  </div>
-
-                  {/* Chapter Selector Dropdown */}
-                  {allCurriculums.length > 0 && (
-                    <select
-                      value={selectedPyqChapterId || ''}
-                      onChange={(e) => setSelectedPyqChapterId(e.target.value)}
-                      className="h-9 px-3 rounded-xl bg-canvas border border-border-subtle text-xs text-ink-primary focus:outline-none focus:border-secondary font-sans cursor-pointer max-w-[210px] truncate"
-                    >
-                      {allCurriculums.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.title}
-                        </option>
-                      ))}
-                    </select>
-                  )}
-                </div>
-
-                {/* Mark Allocation Filter Chips */}
-                <div className="flex flex-wrap items-center gap-2 mt-4">
-                  <span className="text-xs text-ink-muted font-medium">Filter:</span>
-                  {(['all', '1', '2', '3', '5'] as const).map((m) => (
-                    <button
-                      key={m}
-                      onClick={() => setPyqMarkFilter(m)}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
-                        pyqMarkFilter === m
-                          ? 'bg-secondary text-white font-bold'
-                          : 'bg-canvas text-ink-secondary border border-border-subtle hover:text-ink-primary'
-                      }`}
-                    >
-                      {m === 'all' ? 'All Marks' : `${m} Mark${m !== '1' ? 's' : ''}`}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Questions List */}
-              <div className="space-y-3 min-h-[220px] max-h-[340px] overflow-y-auto pr-1">
-                {isLoadingPyqs ? (
-                  <div className="py-12 text-center text-xs font-mono text-ink-muted">
-                    Loading questions…
-                  </div>
-                ) : chapterPyqsData && chapterPyqsData.practice_set?.length > 0 ? (
-                  (() => {
-                    const filteredQuestions = chapterPyqsData.practice_set.filter((q: any) =>
-                      pyqMarkFilter === 'all' ? true : String(q.marks) === pyqMarkFilter
-                    )
-
-                    if (filteredQuestions.length === 0) {
-                      return (
-                        <div className="py-8 text-center text-xs font-mono text-ink-muted">
-                          No {pyqMarkFilter}-mark questions in this practice set.
-                        </div>
-                      )
-                    }
-
-                    const matchingModule = modules.find((m) => m.curriculum_id === selectedPyqChapterId) || activeModule
-
-                    return filteredQuestions.map((q: any, idx: number) => (
-                      <div
-                        key={q.id || idx}
-                        className="p-4 rounded-2xl bg-canvas border border-border-subtle space-y-2 hover:border-secondary/40 transition-colors"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="px-2 py-0.5 rounded bg-surface text-secondary text-xs font-mono border border-secondary/20 font-bold">
-                            {q.year || 'Board Exam'}
-                          </span>
-                          <span className="px-2 py-0.5 rounded bg-surface text-ink-primary text-xs font-mono border border-border-subtle">
-                            {q.marks || 1} Mark{(q.marks || 1) > 1 ? 's' : ''}
-                          </span>
-                        </div>
-
-                        <p className="text-xs text-ink-primary font-medium leading-relaxed">
-                          {q.question}
-                        </p>
-
-                        <div className="pt-2 flex items-center justify-between border-t border-border-subtle/60 text-xs">
-                          <span className="text-xs font-mono text-ink-muted">
-                            {q.topic || 'Core Concept'}
-                          </span>
-                          {matchingModule && (
-                            <Link
-                              href={`/dashboard/${user.id}/class/${matchingModule.id}?pyqQuestion=${encodeURIComponent(q.question)}`}
-                              onClick={(e) => handleModuleClick(e, matchingModule.id)}
-                              className="text-xs font-medium text-secondary hover:underline flex items-center gap-1"
-                            >
-                              <span>Solve on Chalkboard</span>
-                              <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                            </Link>
-                          )}
-                        </div>
-                      </div>
-                    ))
-                  })()
-                ) : (
-                  <div className="py-12 text-center rounded-2xl bg-canvas border border-border-subtle text-xs text-ink-muted font-mono">
-                    No past year questions for this chapter yet.
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
-          </>)}
-          {view === 'syllabus' && (
+          {(view === 'syllabus' || view === 'learn') && (
       <div className="w-full bg-surface border border-border-subtle rounded-3xl overflow-hidden shadow-xs flex flex-col text-ink-primary">
-          {/* Modal Header */}
-          <div className="p-6 md:p-7 border-b border-border-subtle bg-surface/95 backdrop-blur-md">
-            <p className="mb-1.5 text-sm text-ink-muted">
-              {activeSyllabusChapter?.board || 'CBSE'} · {activeSyllabusChapter?.class_level || profile.class_level || 'Class 9'} · {activeSyllabusCategory}
-            </p>
-
-            <h2 className="font-headline-md text-2xl md:text-3xl text-ink-primary tracking-tight">
-              Syllabus
-            </h2>
-            <p className="font-body-md text-ink-secondary text-sm mt-1">
-              Chapters for your class, split into short lessons.
-            </p>
+          {/* Header */}
+          <div className="p-6 md:p-7 border-b border-border-subtle bg-surface/95 flex flex-col gap-3">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="mb-1.5 text-sm text-ink-muted">
+                  {activeSyllabusChapter?.board || 'CBSE'} · {entitlement?.lockedClassLevel || activeSyllabusChapter?.class_level || profile.class_level || 'Class 9'} · {activeSyllabusCategory}
+                </p>
+                <h2 className="font-headline-md text-2xl md:text-3xl text-ink-primary tracking-tight">
+                  Syllabus
+                </h2>
+                <p className="font-body-md text-ink-secondary text-sm mt-1">
+                  Chapters for your class, split into short lessons.
+                </p>
+              </div>
+              {!mainLaunched && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-canvas-soft/80 px-3 py-1.5 text-xs font-medium text-ink-secondary backdrop-blur-xs">
+                  <span aria-hidden="true" className="material-symbols-outlined text-sm">schedule</span>
+                  <span>Coming soon</span>
+                </span>
+              )}
+            </div>
 
             {/* Subject Selector Tabs */}
             {syllabusSubjects.length > 1 && (
-              <div className="flex items-center gap-2 mt-4 pt-3 border-t border-border-subtle/60 overflow-x-auto no-scrollbar">
+              <div
+                aria-hidden={!mainLaunched ? 'true' : undefined}
+                className={`flex items-center gap-2 mt-2 pt-3 border-t border-border-subtle/60 overflow-x-auto no-scrollbar ${
+                  !mainLaunched ? 'pointer-events-none select-none blur-[2px] opacity-65' : ''
+                }`}
+              >
                 <span className="font-label-micro text-xs text-ink-muted shrink-0 mr-1">
                   Subject:
                 </span>
@@ -1429,12 +1328,14 @@ export function StitchDashboardView({
                   return (
                     <button
                       key={sub}
+                      type="button"
+                      disabled={!mainLaunched}
                       onClick={() => {
                         setSelectedSyllabusCategory(sub)
-                        const firstCh = allAvailableCurriculums.find((c) => (c.category || 'General') === sub)
+                        const firstCh = mainSyllabusCurriculums.find((c) => (c.category || 'General') === sub)
                         if (firstCh) setSelectedSyllabusCurriculumId(firstCh.id)
                       }}
-                      className={`px-3.5 py-1.5 rounded-xl font-label-micro text-xs font-medium transition-all shrink-0 cursor-pointer ${
+                      className={`px-3.5 py-1.5 rounded-xl font-label-micro text-xs font-medium transition-colors shrink-0 cursor-pointer ${
                         isSelected
                           ? 'bg-ink-primary text-white shadow-xs'
                           : 'border border-border-subtle bg-canvas hover:bg-surface-container-low text-ink-secondary'
@@ -1448,8 +1349,14 @@ export function StitchDashboardView({
             )}
           </div>
 
-          {/* Modal Body: Scrollable */}
-          <div className="flex-1 overflow-y-auto p-6 md:p-7 space-y-6">
+          {/* Syllabus Body: blurred preview + Coming Soon overlay until Next Year launch */}
+          <div className="relative flex-1 overflow-hidden">
+          <div
+            aria-hidden={!mainLaunched ? 'true' : undefined}
+            className={`p-6 md:p-7 space-y-6 ${
+              !mainLaunched ? 'pointer-events-none select-none blur-[4px] opacity-75' : 'overflow-y-auto'
+            }`}
+          >
             {/* Chapters Navigator */}
             {currentSubjectChapters.length > 0 ? (
               <div className="space-y-2.5">
@@ -1470,7 +1377,7 @@ export function StitchDashboardView({
                       <button
                         key={ch.id}
                         onClick={() => setSelectedSyllabusCurriculumId(ch.id)}
-                        className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                        className={`p-3.5 rounded-2xl border text-left transition-[border-color,background-color,box-shadow] cursor-pointer flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
                           isSelected
                             ? 'border-primary bg-primary/5 ring-1 ring-primary shadow-xs'
                             : 'border-border-subtle bg-canvas hover:bg-surface-container-low'
@@ -1589,7 +1496,7 @@ export function StitchDashboardView({
                     return (
                       <div
                         key={mod.id}
-                        className={`p-5 rounded-2xl border transition-all ${
+                        className={`p-5 rounded-2xl border transition-[border-color,background-color,box-shadow] ${
                           isInProg
                             ? 'bg-surface border-primary/40 ring-1 ring-primary/20 shadow-xs'
                             : isDone
@@ -1679,38 +1586,45 @@ export function StitchDashboardView({
                         {/* Launch Action */}
                         <div className="mt-4 pt-3 border-t border-border-subtle/50 flex items-center justify-between">
                           {isDone ? (
-                            <Link
-                              href={`/dashboard/${user.id}/profile`}
-                              onClick={() => setSyllabusModalOpen(false)}
+                            <button
+                              type="button"
+                              onClick={() => setNotesDialogOpen(true)}
                               className="inline-flex items-center gap-1 text-xs text-primary hover:underline font-medium cursor-pointer"
                             >
                               <span className="material-symbols-outlined text-sm">edit_note</span>
                               <span>View Saved Notes</span>
-                            </Link>
+                            </button>
                           ) : (
                             <span />
                           )}
-                          <Link
-                            href={`/dashboard/${user.id}/class/${mod.id}`}
-                            onClick={(e) => {
-                              handleModuleClick(e, mod.id)
-                              setSyllabusModalOpen(false)
-                            }}
-                            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl font-label-md text-xs font-semibold transition-all ${
-                              isInProg
-                                ? 'bg-primary hover:bg-accent-hover text-white font-semibold shadow-xs'
-                                : isDone
-                                ? 'border border-border-subtle hover:bg-canvas text-ink-primary'
-                                : 'bg-primary hover:bg-accent-hover text-white font-semibold shadow-xs'
-                            }`}
-                          >
-                            <span className="material-symbols-outlined text-sm">
-                              {isDone ? 'replay' : 'play_arrow'}
+                          {!mainLaunched ? (
+                            <span className="inline-flex items-center gap-1.5 rounded-xl border border-border-subtle bg-canvas-soft/85 px-3.5 py-2 text-xs font-medium text-ink-muted backdrop-blur-xs">
+                              <span aria-hidden="true" className="material-symbols-outlined text-sm">lock</span>
+                              <span>Coming soon</span>
                             </span>
-                            <span>
-                              {isInProg ? 'Resume lesson' : isDone ? 'Review lesson' : 'Start lesson'}
-                            </span>
-                          </Link>
+                          ) : (
+                            <Link
+                              href={`/dashboard/${user.id}/class/${mod.id}`}
+                              onClick={(e) => {
+                                handleModuleClick(e, mod.id)
+                                setSyllabusModalOpen(false)
+                              }}
+                              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl font-label-md text-xs font-semibold transition-colors ${
+                                isInProg
+                                  ? 'bg-primary hover:bg-accent-hover text-white font-semibold shadow-xs'
+                                  : isDone
+                                  ? 'border border-border-subtle hover:bg-canvas text-ink-primary'
+                                  : 'bg-primary hover:bg-accent-hover text-white font-semibold shadow-xs'
+                              }`}
+                            >
+                              <span className="material-symbols-outlined text-sm">
+                                {isDone ? 'replay' : 'play_arrow'}
+                              </span>
+                              <span>
+                                {isInProg ? 'Resume lesson' : isDone ? 'Review lesson' : 'Start lesson'}
+                              </span>
+                            </Link>
+                          )}
                         </div>
                       </div>
                     )
@@ -1725,16 +1639,44 @@ export function StitchDashboardView({
               )}
             </div>
           </div>
-      </div>
+
+          {!mainLaunched && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-canvas/55 p-6 backdrop-blur-[2px]">
+              <DashCard size="lg" className="max-w-md w-full space-y-4 border-border-subtle bg-surface/95 p-7 text-center shadow-sm">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-border-subtle bg-canvas-soft text-secondary">
+                  <span aria-hidden="true" className="material-symbols-outlined text-2xl">schedule</span>
+                </div>
+                <div className="space-y-1.5">
+                  <h3 className="font-editorial text-2xl text-ink-primary">
+                    Full-Year Syllabus — Coming soon
+                  </h3>
+                  <p className="text-sm leading-relaxed text-ink-secondary">
+                    The complete chapter-by-chapter syllabus opens next academic year. Your daily crash course classes, schedule, practice sets, and study tools are active right now.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => goToView('schedule')}
+                    className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                  >
+                    <span aria-hidden="true" className="material-symbols-outlined text-base">calendar_month</span>
+                    <span>Open schedule</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => goToView('tools')}
+                    className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-border-subtle bg-surface px-4 py-2 text-sm font-medium text-ink-primary transition-colors hover:bg-canvas-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                  >
+                    <span aria-hidden="true" className="material-symbols-outlined text-base">widgets</span>
+                    <span>Study tools</span>
+                  </button>
+                </div>
+              </DashCard>
+            </div>
           )}
-          {view === 'history' && (
-            <HistoryPanel
-              userId={user.id}
-              modules={modules}
-              progressRecords={progressRecords}
-              curriculums={allCurriculums.length ? allCurriculums : enrolledCurriculums}
-              memories={memories}
-            />
+          </div>
+      </div>
           )}
         </main>
 
@@ -1748,7 +1690,9 @@ export function StitchDashboardView({
           <div className="bg-surface rounded-3xl border border-border-subtle max-w-lg w-full p-8 shadow-card relative">
             {/* Close button */}
             <button
-              className="absolute top-6 right-6 p-2 rounded-full text-ink-muted hover:text-ink-primary hover:bg-canvas transition-colors cursor-pointer"
+              type="button"
+              aria-label="Close modal"
+              className="absolute top-6 right-6 p-2 rounded-full text-ink-muted hover:text-ink-primary hover:bg-canvas transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
               onClick={() => setLiveModalOpen(false)}
             >
               <span className="material-symbols-outlined text-xl">close</span>
@@ -1774,14 +1718,14 @@ export function StitchDashboardView({
               </p>
             </div>
 
-            {/* Audio wave animation placeholder simulation */}
+            {/* Clean static mic readiness waveform */}
             <div className="my-6 p-6 rounded-2xl bg-canvas border border-border-subtle flex flex-col items-center justify-center space-y-3 text-center">
-              <div className="flex items-center justify-center gap-1.5 h-10">
-                <span className="w-1.5 h-4 bg-secondary rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
-                <span className="w-1.5 h-8 bg-secondary rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
-                <span className="w-1.5 h-10 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.3s' }} />
-                <span className="w-1.5 h-6 bg-secondary rounded-full animate-bounce" style={{ animationDelay: '0.4s' }} />
-                <span className="w-1.5 h-3 bg-secondary rounded-full animate-bounce" style={{ animationDelay: '0.5s' }} />
+              <div className="flex items-center justify-center gap-1.5 h-10" aria-hidden="true">
+                <span className="w-1.5 h-4 bg-secondary/75 rounded-full" />
+                <span className="w-1.5 h-7 bg-secondary rounded-full" />
+                <span className="w-1.5 h-10 bg-primary rounded-full" />
+                <span className="w-1.5 h-6 bg-secondary rounded-full" />
+                <span className="w-1.5 h-3.5 bg-secondary/75 rounded-full" />
               </div>
               <span className="text-xs font-mono text-ink-muted">
                 Microphone ready
@@ -1791,15 +1735,17 @@ export function StitchDashboardView({
             {/* Action buttons */}
             <div className="flex items-center gap-3 pt-2">
               <button
-                className="flex-1 py-2.5 px-4 rounded-xl border border-border-subtle text-ink-primary text-sm font-medium hover:bg-canvas-soft transition-colors cursor-pointer shadow-xs"
+                type="button"
+                className="flex-1 py-2.5 px-4 rounded-xl border border-border-subtle text-ink-primary text-sm font-medium hover:bg-canvas-soft transition-colors active:scale-[0.98] cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
                 onClick={() => setLiveModalOpen(false)}
               >
                 Cancel
               </button>
               <button
+                type="button"
                 disabled={isStartingSession}
                 onClick={handleStartSession}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-primary hover:bg-accent-hover text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-primary hover:bg-accent-hover text-white text-sm font-semibold transition-colors active:scale-[0.98] flex items-center justify-center gap-2 shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2"
               >
                 <span className="material-symbols-outlined text-lg">mic</span>
                 <span>{isStartingSession ? 'Connecting...' : 'Begin Conversation'}</span>
@@ -1834,15 +1780,15 @@ export function StitchDashboardView({
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="font-label-micro text-xs text-emerald-800 font-semibold flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
+                        <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
                         Notes from class
                       </span>
                       <Link
-                        href={`/dashboard/${user.id}/profile`}
+                        href={`/dashboard/${user.id}/tool/last-minute-revision`}
                         onClick={() => setNotesDialogOpen(false)}
                         className="text-xs text-primary underline hover:text-accent-hover font-medium"
                       >
-                        Open notes
+                        Revision sheet
                       </Link>
                     </div>
                     <div className="p-4 rounded-2xl bg-[#0E2016] border border-[#1A3324] text-[#D8EADB] space-y-2 max-h-64 overflow-y-auto font-mono text-xs whitespace-pre-wrap leading-relaxed shadow-inner">
@@ -1873,7 +1819,7 @@ export function StitchDashboardView({
                         {otherNotes.map((on) => (
                           <Link
                             key={on.moduleId}
-                            href={`/dashboard/${user.id}/profile`}
+                            href={`/dashboard/${user.id}/class/${on.moduleId}`}
                             onClick={() => setNotesDialogOpen(false)}
                             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface border border-border-subtle hover:bg-canvas text-xs text-ink-primary"
                           >
@@ -1909,11 +1855,14 @@ export function StitchDashboardView({
 
           <DialogFooter className="flex gap-2">
             <Link
-              href={`/dashboard/${user.id}/profile`}
-              onClick={() => setNotesDialogOpen(false)}
+              href={`/dashboard/${user.id}/progress#lesson-history-section`}
+              onClick={() => {
+                setNotesDialogOpen(false)
+                goToView('progress')
+              }}
               className="px-4 py-2 rounded-xl border border-border-subtle text-ink-primary font-label-md hover:bg-canvas cursor-pointer inline-flex items-center justify-center gap-1.5"
             >
-              <span>Master Notes Vault</span>
+              <span>Lesson history</span>
             </Link>
             <button
               onClick={() => setNotesDialogOpen(false)}
@@ -2002,13 +1951,21 @@ export function StitchDashboardView({
 
             {/* Class / Grade Level */}
             <div className="space-y-1.5">
-              <Label className="font-label-micro text-xs text-ink-muted">
-                Class
-              </Label>
+              <div className="flex items-center justify-between gap-2">
+                <Label className="font-label-micro text-xs text-ink-muted">
+                  Class
+                </Label>
+                {entitlement?.lockedClassLevel && (
+                  <span className="text-[11px] font-medium text-secondary">
+                    Locked to {entitlement.lockedClassLevel}
+                  </span>
+                )}
+              </div>
               <select
-                value={selectedClass}
+                value={entitlement?.lockedClassLevel || selectedClass}
+                disabled={Boolean(entitlement?.lockedClassLevel)}
                 onChange={(e) => setSelectedClass(e.target.value)}
-                className="w-full p-2.5 rounded-xl border border-border-subtle bg-surface text-ink-primary text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+                className="w-full p-2.5 rounded-xl border border-border-subtle bg-surface text-ink-primary text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <option value="Class 9">Class 9</option>
                 <option value="Class 10">Class 10</option>
@@ -2030,14 +1987,14 @@ export function StitchDashboardView({
                 <button
                   type="button"
                   onClick={() => setPreferencesOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-border-subtle text-ink-primary font-label-md text-sm hover:bg-canvas cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-border-subtle text-ink-primary font-label-md text-sm hover:bg-canvas active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingPrefs}
-                  className="px-5 py-2 rounded-xl bg-primary text-white font-semibold font-label-md text-sm hover:bg-accent-hover cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-primary text-white font-semibold font-label-md text-sm hover:bg-accent-hover active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2"
                 >
                   {savingPrefs ? 'Saving...' : 'Save Settings'}
                 </button>
@@ -2153,6 +2110,9 @@ export function StitchDashboardView({
               },
             }))}
           />
+        </div>
+
+        <div className="border-t border-border-subtle pt-4">
           <Link
             href={`/dashboard/${user.id}/settings`}
             onClick={() => setMobileMenuOpen(false)}

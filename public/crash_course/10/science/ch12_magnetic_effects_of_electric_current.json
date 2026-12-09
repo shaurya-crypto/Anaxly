@@ -1,0 +1,307 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Science",
+      "term": "Final-Term",
+      "chapter_number": 12,
+      "chapter_title": "Magnetic Effects of Electric Current",
+      "session_count": 2,
+      "ncert_pdf_filename": "jesc112.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-13",
+          "2027-01-14"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Magnetic Field Lines Properties & Bar Magnet Pattern",
+          "Right-Hand Thumb Rule (Straight Wire, Circular Loop & Solenoid)",
+          "Uniform Solenoid Field & Soft-Iron Electromagnet",
+          "Force on Current-Carrying Conductor (Activity 12.7) & Fleming's Left-Hand Rule",
+          "Electron vs Proton / Alpha-Particle Deflection (Example 12.2)",
+          "Domestic Electric Circuits (220 V, 50 Hz AC, Live/Neutral/Earth, Fuse, Short-Circuit & Overloading)"
+        ],
+        "summary_60s": [
+          "Magnetic field lines emerge from North pole and merge at South pole outside a magnet (and run S → N inside, forming CLOSED CURVES). Crowded lines = stronger field. Two field lines NEVER intersect (otherwise a compass needle at the crossing would point in two directions simultaneously — impossible!).",
+          "Straight current-carrying wire (Activities 12.1, 12.4–12.5): concentric circular field lines centred on wire; strength ∝ I and ∝ 1/r. Direction given by Right-Hand Thumb Rule (thumb = current I, curled fingers = field B).",
+          "Circular loop (n turns multiplies field n×) & Solenoid (closely wound cylindrical coil): Solenoid field resembles a bar magnet outside and consists of parallel equidistant straight lines INSIDE (UNIFORM magnetic field at all interior points!). Inserting soft iron forms a strong temporary electromagnet.",
+          "Force on current-carrying conductor (Activity 12.7): F is perpendicular to both I and B, maximum when I ⊥ B (90°), reverses if I OR B is reversed, and increases with I, B, and length l. Direction via Fleming's Left-Hand Rule: Forefinger = Field (B), Middle finger = Current (I), Thumb = Force/Motion (F).",
+          "Particle-beam sign trap: Positive charge (proton/alpha particle) velocity = direction of current I; NEGATIVE charge (electron) velocity is OPPOSITE to current I!",
+          "Domestic AC circuits in India (Fig. 12.15): 220 V, 50 Hz AC; Live wire (RED), Neutral wire (BLACK), Earth wire (GREEN — low-resistance path to ground preventing electric shock from metallic-body appliances). Two parallel circuits: 15 A (geysers/AC) & 5 A (bulbs/fans). Fuse in series prevents damage from short-circuiting (live touches neutral → abrupt huge current) and overloading."
+        ],
+        "flashcards": [
+          {
+            "front": "Why do two magnetic field lines NEVER intersect each other?",
+            "back": "If two field lines intersected, a compass needle placed at the point of intersection would have to point in TWO different directions simultaneously, which is physically impossible.",
+            "tag": "Guaranteed 2-Marker"
+          },
+          {
+            "front": "What is the direction of magnetic field lines OUTSIDE vs INSIDE a bar magnet (and a solenoid)?",
+            "back": "OUTSIDE: North pole → South pole. INSIDE: South pole → North pole (so magnetic field lines are always continuous CLOSED loops!). Inside a long solenoid, lines are parallel & equidistant (UNIFORM field).",
+            "tag": "Closed-Loop Trap"
+          },
+          {
+            "front": "A circular loop lies flat on a table with CLOCKWISE current. What is the field direction inside and outside the loop?",
+            "back": "By Right-Hand Thumb Rule: INSIDE the loop the magnetic field points vertically DOWNWARD (into the table, South face on top); OUTSIDE the loop it points vertically UPWARD (out of the table).",
+            "tag": "Intext Q1 Classic"
+          },
+          {
+            "front": "State Fleming's Left-Hand Rule cleanly with its mnemonic (FBI).",
+            "back": "Stretch thumb, forefinger, and middle finger of LEFT hand mutually perpendicular: Forefinger = Magnetic Field (B), Middle finger = Current (I), Thumb = Force/Motion (F). (Mnemonic: Father-Mother-Child or F–B–I for Thumb–Fore–Middle!)",
+            "tag": "Core Rule"
+          },
+          {
+            "front": "In Example 12.2, an electron moves downward into a rightward magnetic field. Why is the force INTO the page?",
+            "back": "Electron moves DOWNWARD → conventional current I is UPWARD! Apply Fleming's Left-Hand Rule: Forefinger RIGHT (B), Middle finger UP (I) → Thumb points INTO the page!",
+            "tag": "Electron Direction Trap"
+          },
+          {
+            "front": "In Exercise Q6, an electron beam moves horizontally from back wall to front wall and deflects to your RIGHT. Find B direction.",
+            "back": "Electron moves back→front ⇒ conventional current I is FRONT→BACK (toward you). Force F is to your RIGHT. Fleming's Left-Hand Rule: Thumb RIGHT, Middle finger TOWARD YOU → Forefinger (B) points vertically DOWNWARD!",
+            "tag": "Hard Board Problem"
+          },
+          {
+            "front": "What happens if a 2 kW electric oven is operated on a 220 V domestic circuit with a 5 A fuse (Intext Q2 p.205)?",
+            "back": "Current drawn I = P/V = 2000 W ÷ 220 V = 9.09 A > 5 A circuit rating! The circuit will OVERLOAD and the 5 A fuse will MELT and break the circuit to prevent fire/damage.",
+            "tag": "Overload Numerical"
+          },
+          {
+            "front": "List the exact wire insulation colours in Indian domestic circuits and the function of the Earth wire.",
+            "back": "Live = Red; Neutral = Black; Earth = Green. Earth wire connects metallic appliance bodies to a deep metal plate in the ground, providing a low-resistance path for leakage current so the appliance stays at earth potential and the user avoids severe electric shock.",
+            "tag": "Domestic Circuit Core"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why does a compass needle get deflected when brought near a bar magnet or current-carrying wire?",
+            "answer": "A compass needle is itself a small pivoted bar magnet; it experiences a magnetic force/torque due to the magnetic field of the bar magnet or current-carrying conductor.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Compass needle is a small magnet",
+              "Interacts with external magnetic field"
+            ]
+          },
+          {
+            "question": "A horizontal power line carries current East to West. Find the direction of magnetic field directly below and directly above it.",
+            "answer": "By Right-Hand Thumb Rule: viewed from East end, field circulates CLOCKWISE (so directly BELOW it points SOUTH, and directly ABOVE it points NORTH).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Apply Right-Hand Thumb Rule",
+              "Below: South; Above: North (clockwise from East end)"
+            ]
+          },
+          {
+            "question": "How is the magnetic field inside a long straight current-carrying solenoid characterised?",
+            "answer": "The magnetic field is uniform (same magnitude and direction at all points inside), represented by parallel, equidistant straight field lines.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Uniform / same at all points",
+              "Parallel straight lines"
+            ]
+          },
+          {
+            "question": "A positively-charged alpha-particle projected towards West is deflected towards North by a magnetic field. Find the direction of the magnetic field.",
+            "answer": "Positive charge moving West → I = West; F = North. Fleming's Left-Hand Rule: Middle West, Thumb North → Forefinger (B) points vertically UPWARD!",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "I = West (positive particle), F = North",
+              "B = Upward via Fleming's Left-Hand Rule"
+            ]
+          },
+          {
+            "question": "State the three factors that increase the displacement (force) on rod AB in Activity 12.7, and when the force is maximum.",
+            "answer": "Force increases if (i) current I is increased, (ii) a stronger magnet (larger B) is used, or (iii) rod length l is increased. Force is largest when current is perpendicular (90°) to magnetic field.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Increase I, B, or l",
+              "Maximum when I ⊥ B (90°)"
+            ]
+          },
+          {
+            "question": "Differentiate between short-circuiting and overloading, and state two precautions to prevent overloading.",
+            "answer": "Short-circuiting occurs when live and neutral wires touch directly (damaged insulation/fault) causing abrupt huge current. Overloading occurs from connecting too many high-power appliances to one socket or voltage hikes. Precautions: don't plug too many appliances into one socket; use separate 15 A / 5 A circuits with proper fuses.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Define short-circuit vs overloading",
+              "Two valid domestic precautions"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-13",
+          "title": "Session 1: Magnetic Field Lines, Right-Hand Thumb Rule, Circular Loop & Solenoid",
+          "description": "Map magnetic fields around bar magnets (Activities 12.2–12.3), straight conductors (Activities 12.1, 12.4–12.5), circular coils (Activity 12.6), and solenoids/electromagnets, mastering the Right-Hand Thumb Rule cleanly.",
+          "subtopics": [
+            "Oersted's discovery (Activity 12.1) & magnetic field line properties (Activities 12.2–12.3, Figs. 12.2–12.4)",
+            "Straight current-carrying wire: concentric circles, dependence on I and r, Right-Hand Thumb Rule (Activities 12.4–12.5, Figs. 12.5–12.7, Example 12.1)",
+            "Circular loop & n-turn coil field pattern (Activity 12.6, Figs. 12.8–12.9)",
+            "Solenoid uniform interior field & soft-iron electromagnet (Figs. 12.10–12.11)"
+          ],
+          "key_concepts": [
+            "Bar Magnet Field Lines & Non-Intersection Proof",
+            "Right-Hand Thumb Rule for Straight Conductors & Circular Loops",
+            "Solenoid Field Pattern & Electromagnet Construction"
+          ],
+          "success_criteria": "Can sketch accurate arrowed field patterns for a bar magnet, straight wire, circular loop, and solenoid, and apply the Right-Hand Thumb Rule in 3D compass directions without error.",
+          "common_misconceptions": [
+            "Drawing field lines terminating at poles instead of continuing S → N inside the magnet/solenoid.",
+            "Using the LEFT hand instead of the RIGHT hand for the Thumb Rule!",
+            "Thinking the magnetic field inside a solenoid decreases toward the ends (NCERT Exercise/Intext Q3 explicitly specifies: 'is the same at all points' inside a long solenoid!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Magnetic Field & Field Lines",
+              "definition": "The region around a magnet or current-carrying conductor where its magnetic force can be detected; field lines trace the path of a free north pole (emerging from N, merging at S outside; closed loops).",
+              "si_units": ""
+            },
+            {
+              "concept": "Solenoid & Electromagnet",
+              "definition": "A closely wound cylindrical coil of many circular turns of insulated copper wire producing a uniform interior magnetic field; inserting a soft iron core creates a strong temporary electromagnet.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 12.1 & Activity 12.5 (Right-Hand Thumb Rule Application)",
+              "problem": "A horizontal overhead power line carries current from East to West. Determine the direction of the magnetic field (i) directly below the wire and (ii) directly above the wire, and state how field strength changes if current is doubled or distance is increased.",
+              "given": "Straight horizontal wire; current I directed East → West.",
+              "formula": "Right-Hand Thumb Rule; B ∝ I and B ∝ 1/r.",
+              "substitution": "Point right-hand thumb toward West (direction of I).",
+              "calculation": "Step 1: Point right thumb toward WEST along the horizontal wire.\nStep 2: Observe curl of fingers: directly BELOW the wire fingers point SOUTH; directly ABOVE the wire fingers point NORTH (clockwise when viewed from the East end, anti-clockwise from the West end).\nStep 3 (Magnitude factors): Doubling current I doubles the magnetic field strength; moving farther away (increasing distance r) weakens the field (concentric circles grow larger and more spaced out).",
+              "finalAnswer": "Below: South; Above: North (clockwise from East end); increases with I, decreases with distance.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Bar Magnet Field Lines & Non-Intersection Proof",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "diagram",
+                  "question": "Draw magnetic field lines around a bar magnet and a current-carrying solenoid, listing three key properties of magnetic field lines."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Solenoid Field Pattern & Electromagnet Construction",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "magnetic field lines solenoid and bar magnet NCERT figure 12.4 12.10",
+              "search_video_query": "magnetic field due to straight wire loop solenoid animation",
+              "diagram_type": "image",
+              "what_to_make": "Side-by-side comparison of Fig. 12.4 (Bar magnet) and Fig. 12.10 (Current-carrying solenoid) showing identical closed external loops (N → S) and parallel uniform straight lines inside the solenoid."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-14",
+          "title": "Session 2: Fleming's Left-Hand Rule & Domestic Electric Circuits",
+          "description": "Demonstrate magnetic force on a current-carrying rod (Activity 12.7, Fig. 12.12), master Fleming's Left-Hand Rule on wires and charged particles (Example 12.2, Fig. 12.13–12.14), and understand Indian 220 V / 50 Hz domestic circuits, earthing, and fuse safety (Fig. 12.15).",
+          "subtopics": [
+            "Force on current-carrying aluminium rod in horseshoe magnet (Activity 12.7, Fig. 12.12); maximum force at 90°",
+            "Fleming's Left-Hand Rule (Fig. 12.13) & charged particle deflection: electron vs proton/alpha (Example 12.2, Intext Q1 & Q3, Exercise Q6)",
+            "AC vs DC (India mains: 220 V, 50 Hz AC; AC transmits long distances with low energy loss)",
+            "Domestic electric circuit schematic (Fig. 12.15): Live (Red), Neutral (Black), Earth (Green), 15 A & 5 A parallel circuits",
+            "Safety measures: Earthing metallic bodies, Electric Fuse in series, Short-circuiting vs Overloading"
+          ],
+          "key_concepts": [
+            "Force on Current-Carrying Conductor & Fleming's Left-Hand Rule",
+            "Charged Particle Deflection (Electron Opposite to I; Proton Along I)",
+            "Domestic Circuit Wiring (220 V, 50 Hz AC), Earthing & Fuse Safety"
+          ],
+          "success_criteria": "Can apply Fleming's Left-Hand Rule flawlessly to wires, electrons, and alpha particles, draw/label Fig. 12.15, and solve domestic overloading fuse numericals.",
+          "common_misconceptions": [
+            "Pointing middle finger in the direction of ELECTRON motion instead of OPPOSITE to electron motion!",
+            "Thinking a magnetic field changes the SPEED or MASS of a freely moving proton (Intext Q1 p.203: magnetic force is perpendicular to velocity, so it changes VELOCITY direction and MOMENTUM, NOT speed or mass!).",
+            "Confusing wire colours (Red = Live, Black = Neutral, Green = Earth)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Fleming's Left-Hand Rule",
+              "definition": "Stretch the thumb, forefinger, and middle finger of the left hand mutually perpendicular: if forefinger points along Magnetic Field and middle finger along Current, the thumb points along Force (motion) on the conductor.",
+              "si_units": ""
+            },
+            {
+              "concept": "Short-Circuiting & Overloading",
+              "definition": "Short-circuiting happens when live and neutral wires make direct contact causing abrupt huge current; overloading happens when total current drawn exceeds safe circuit rating (e.g., too many appliances on one socket).",
+              "si_units": "A"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 12.2 (Electron in Magnetic Field) & Intext Q2 p.205 (2 kW Oven Overload)",
+              "problem": "(a) An electron enters a magnetic field directed rightward while moving downward (Fig. 12.14). Find the direction of magnetic force. (b) A 2 kW oven runs on a 220 V domestic circuit rated 5 A. Predict and explain the outcome.",
+              "given": "(a) B = Right, electron velocity = Downward; (b) P = 2 kW = 2000 W, V = 220 V, circuit rating = 5 A.",
+              "formula": "(a) Fleming's Left-Hand Rule (I opposite to e⁻ velocity); (b) I = P ÷ V.",
+              "substitution": "(a) Forefinger = Right (B), Middle finger = Up (I); (b) I = 2000 ÷ 220.",
+              "calculation": "Part (a):\nStep 1: Since electron is negatively charged and moves downward, conventional current I is vertically UPWARD.\nStep 2: Using LEFT hand, point Forefinger RIGHT (B) and Middle finger UP (I) → Thumb points INTO THE PAGE.\nPart (b):\nStep 1: Current drawn by oven I = 2000 W ÷ 220 V = 9.09 A.\nStep 2: Compare with circuit rating: 9.09 A exceeds the 5 A limit.\nStep 3: Outcome: Circuit overloads; Joule heating melts the 5 A fuse wire immediately, breaking the circuit to prevent wire fire/appliance damage.",
+              "finalAnswer": "(a) Into the page; (b) Draws 9.09 A > 5 A → fuse melts due to overloading.",
+              "unit": "A"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Charged Particle Deflection (Electron Opposite to I; Proton Along I)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "conceptual",
+                  "question": "Which properties of a proton can change while moving freely in a magnetic field: mass, speed, velocity, momentum? Justify."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Domestic Circuit Wiring (220 V, 50 Hz AC), Earthing & Fuse Safety",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "diagram",
+                  "question": "Draw a schematic diagram of a common domestic electric circuit (Fig. 12.15) and explain the function of the green earth wire."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Force on Current-Carrying Conductor & Fleming's Left-Hand Rule",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "Fleming left hand rule magnetic force NCERT figure 12.13",
+              "search_video_query": "Fleming left hand rule class 10 physics tricks",
+              "diagram_type": "image",
+              "what_to_make": "Labeled diagram of Fig. 12.13 showing mutually perpendicular left-hand Thumb (Force/Motion), Forefinger (Field B), and Middle finger (Current I) alongside 3D orthogonal axes."
+            },
+            {
+              "concept_title": "Domestic Circuit Wiring (220 V, 50 Hz AC), Earthing & Fuse Safety",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "domestic electric circuit schematic diagram NCERT figure 12.15",
+              "search_video_query": "domestic electric circuits earthing fuse overloading class 10",
+              "diagram_type": "image",
+              "what_to_make": "Clean schematic of Fig. 12.15 tracing Red Live wire, Black Neutral wire, and Green Earth wire through Electricity Board fuse, Meter, Distribution box (main switch + fuses), into parallel 220 V sockets."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

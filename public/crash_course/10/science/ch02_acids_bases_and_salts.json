@@ -1,0 +1,483 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Science",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Acids, Bases and Salts",
+      "session_count": 3,
+      "ncert_pdf_filename": "jesc102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Indicators (Litmus, Phenolphthalein, Methyl Orange, Olfactory)",
+          "Reactions of Acids & Bases (Metals, Carbonates, Oxides, Neutralisation)",
+          "Aqueous Ionisation (H₃O⁺/OH⁻), Dry HCl & Safe Dilution",
+          "pH Scale & Everyday pH Applications",
+          "Chlor-Alkali Process & Five Industrial Salts (NaOH, Ca(ClO)₂, NaHCO₃, Na₂CO₃·10H₂O, PoP)",
+          "Water of Crystallisation (CuSO₄·5H₂O, Gypsum & PoP)"
+        ],
+        "summary_60s": [
+          "Indicators: Acids turn blue litmus red, methyl orange red, phenolphthalein colourless; Bases turn red litmus blue, methyl orange yellow, phenolphthalein pink, turmeric reddish-brown. Olfactory indicators: onion, vanilla, clove oil (lose smell in base, retain in acid).",
+          "Core reactions: Acid + Metal → Salt + H₂ (pop test); Acid + Metal carbonate/hydrogencarbonate → Salt + CO₂ (limewater milky → excess CO₂ clears to soluble Ca(HCO₃)₂) + H₂O; Acid + Base → Salt + H₂O; Metallic oxides are basic, non-metallic oxides are acidic.",
+          "Acids produce H⁺(aq)/H₃O⁺ and bases produce OH⁻(aq) ONLY in aqueous solution (dry HCl does NOT turn dry blue litmus red; glucose/alcohol don't ionise → don't conduct electricity). Always add acid slowly to water (exothermic dilution decreases ion concentration per unit volume).",
+          "pH scale (0–14): pH < 7 acidic (higher [H⁺] → lower pH), pH = 7 neutral, pH > 7 basic. Critical thresholds: body 7.0–7.8, acid rain < 5.6, tooth decay < 5.5, gastric juice 1.2, milk of magnesia 10.",
+          "Salt pH rule: Strong Acid + Strong Base → Neutral (pH 7); Strong Acid + Weak Base → Acidic (pH < 7); Weak Acid + Strong Base → Basic (pH > 7).",
+          "Five key salts from NaCl (brine): NaOH (chlor-alkali: Cl₂ anode, H₂ cathode, NaOH near cathode), Bleaching powder Ca(ClO)₂, Baking soda NaHCO₃, Washing soda Na₂CO₃·10H₂O, and Plaster of Paris CaSO₄·½H₂O (gypsum CaSO₄·2H₂O heated at 373 K)."
+        ],
+        "flashcards": [
+          {
+            "front": "How do you identify distilled water, acid, and base using ONLY red litmus paper (Intext Q1)?",
+            "back": "Dip red litmus in all 3: the one turning it BLUE is the BASE. Now dip that newly blue litmus into the remaining two: the one turning it back to RED is the ACID; the one causing no change is distilled WATER.",
+            "tag": "Classic Board Logic Q"
+          },
+          {
+            "front": "Why does lime water first turn milky and then become clear again on passing excess CO₂ (Activity 2.5)?",
+            "back": "Initially insoluble white CaCO₃(s) precipitates: Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O. Excess CO₂ converts it into water-soluble calcium hydrogencarbonate: CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂(aq).",
+            "tag": "2-Step CO₂ Test"
+          },
+          {
+            "front": "Why do glucose (C₆H₁₂O₆) and alcohol (C₂H₅OH) NOT behave as acids or conduct electricity despite containing hydrogen?",
+            "back": "They are covalent molecules that do NOT dissociate in water to produce free H⁺(aq) ions, so no mobile ions carry current (bulb does not glow in Activity 2.8).",
+            "tag": "Activity 2.8 Reasoning"
+          },
+          {
+            "front": "Why must concentrated acid be added slowly to water (never water to acid) during dilution?",
+            "back": "Dissolution is highly exothermic. Adding water to concentrated acid releases sudden localised heat that can splash corrosive acid out and crack the glass beaker.",
+            "tag": "Safety Board Staple"
+          },
+          {
+            "front": "Why does a milkman add a pinch of baking soda to fresh milk (pH 6), and why does it take longer to set as curd?",
+            "back": "Baking soda shifts pH slightly alkaline (> 7) so milk does not sour quickly. When setting into curd, lactic acid produced by bacteria must FIRST neutralise the added baking soda before pH drops enough to curdle milk.",
+            "tag": "Exercise Q12 Classic"
+          },
+          {
+            "front": "What is the difference between baking soda and baking powder?",
+            "back": "Baking soda is pure NaHCO₃ (heating alone forms bitter Na₂CO₃). Baking powder is a mixture of NaHCO₃ + a mild edible acid like tartaric acid, which neutralises bitterness and releases CO₂ to make cakes soft and spongy.",
+            "tag": "High-Yield Distinction"
+          },
+          {
+            "front": "Write the 2026–27 NCERT formula & preparation of Bleaching Powder, and the setting equation of Plaster of Paris.",
+            "back": "Bleaching powder Ca(ClO)₂: 2Ca(OH)₂ + 2Cl₂ → Ca(ClO)₂ + CaCl₂ + 2H₂O. Setting of PoP: CaSO₄·½H₂O + 1½H₂O → CaSO₄·2H₂O (hard gypsum mass; hence store PoP moisture-proof!).",
+            "tag": "2026-27 Formula Check"
+          },
+          {
+            "front": "What is the role of anhydrous CaCl₂ in the guard tube during Activity 2.9 on a humid day?",
+            "back": "Anhydrous CaCl₂ acts as a drying agent to absorb atmospheric moisture so the evolved HCl gas remains completely dry when tested with dry blue litmus.",
+            "tag": "Activity 2.9 Detail"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why should curd and sour substances not be kept in brass and copper vessels?",
+            "answer": "Acids in curd/sour food react with copper and zinc (in brass) to form toxic metal salts that spoil food and cause food poisoning.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Mention acids react with metals (Cu/Zn)",
+              "Form harmful/toxic salts unfit for consumption"
+            ]
+          },
+          {
+            "question": "Metal compound A reacts with dil. HCl producing effervescence of a gas that extinguishes a burning candle. If one product is CaCl₂, write the balanced equation.",
+            "answer": "Compound A is CaCO₃; gas is CO₂. CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identify CaCO₃ and CO₂",
+              "Balanced equation with 2HCl"
+            ]
+          },
+          {
+            "question": "Five solutions A, B, C, D, E have pH 4, 1, 11, 7, 9. Identify neutral, strongly acidic, strongly alkaline, and arrange in increasing order of [H⁺].",
+            "answer": "Neutral: D(7); Strongly acidic: B(1); Strongly alkaline: C(11). Increasing [H⁺] = decreasing pH: C(11) < E(9) < D(7) < A(4) < B(1).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Correct classifications",
+              "Inverse pH-[H⁺] order: C < E < D < A < B"
+            ]
+          },
+          {
+            "question": "Write the balanced equation for the chlor-alkali process and name the products obtained at anode, cathode, and near cathode.",
+            "answer": "2NaCl(aq) + 2H₂O(l) → 2NaOH(aq) + Cl₂(g) + H₂(g). Anode (+): Cl₂; Cathode (−): H₂; Near cathode: NaOH(aq).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Balanced chlor-alkali equation",
+              "Correct electrode locations (Cl₂ anode, H₂ cathode, NaOH near cathode)"
+            ]
+          },
+          {
+            "question": "Equal Mg ribbons are placed in test tube A (HCl) and B (CH₃COOH) of same concentration. Which fizzes more vigorously and why?",
+            "answer": "Test tube A (HCl) fizzes more vigorously because HCl is a strong acid that completely ionises to furnish a higher concentration of H⁺(aq) ions than weak acetic acid.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Choose test tube A (HCl)",
+              "Strong acid = more H⁺(aq) ions than weak CH₃COOH"
+            ]
+          },
+          {
+            "question": "What happens when blue copper sulphate crystals are heated in a dry boiling tube, and then moistened with water? Write formula.",
+            "answer": "Hydrated CuSO₄·5H₂O loses 5 water molecules of crystallisation to turn white anhydrous CuSO₄; adding water restores blue colour.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "CuSO₄·5H₂O (blue) → CuSO₄ (white) + 5H₂O",
+              "Rehydration restores blue colour"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-17",
+          "title": "Session 1: Indicators & Chemical Properties of Acids and Bases",
+          "description": "Distinguish acids and bases using visual and olfactory indicators (Activities 2.1–2.2), and master all five core reaction classes: metals, metal carbonates/hydrogencarbonates, neutralisation, metallic oxides, and non-metallic oxides (Activities 2.3–2.7).",
+          "subtopics": [
+            "Natural, synthetic, and olfactory indicators (Activities 2.1 & 2.2)",
+            "Acids + Metals → Salt + H₂ (pop test, Activity 2.3); Zn + 2NaOH → Na₂ZnO₂ + H₂ (Activity 2.4)",
+            "Acids + Metal carbonates/hydrogencarbonates → Salt + CO₂ + H₂O & limewater test (Activity 2.5)",
+            "Neutralisation reaction with phenolphthalein (Activity 2.6)",
+            "Basic nature of metallic oxides (CuO + 2HCl, Activity 2.7) & acidic nature of non-metallic oxides (CO₂ + Ca(OH)₂)"
+          ],
+          "key_concepts": [
+            "Visual vs Olfactory Indicators",
+            "Hydrogen Pop Test & Limewater Two-Stage CO₂ Test",
+            "Neutralisation & Acidic/Basic Oxide Classification"
+          ],
+          "success_criteria": "Can predict indicator colours cleanly, write balanced equations for all five acid-base reaction classes, and explain why metallic oxides are basic while non-metallic oxides are acidic.",
+          "common_misconceptions": [
+            "Thinking ALL metals react with bases like NaOH to liberate H₂ (only certain metals like Zn and Al do, forming sodium zincate Na₂ZnO₂).",
+            "Assuming phenolphthalein turns red in acids (it is COLOURLESS in acidic/neutral media and PINK in basic media!).",
+            "Forgetting the second stage when excess CO₂ clears milky limewater to soluble Ca(HCO₃)₂."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Olfactory Indicators",
+              "definition": "Substances such as onion, vanilla essence, and clove oil whose odour changes in acidic or basic media.",
+              "si_units": ""
+            },
+            {
+              "concept": "Neutralisation Reaction",
+              "definition": "The reaction between an acid and a base to produce a salt and water: H⁺(aq) + OH⁻(aq) → H₂O(l).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Activity 2.3 & Activity 2.4 (Reaction with Metals)",
+              "problem": "Describe Apparatus → Observation → Inference and balanced equations for zinc granules reacting with (a) dilute H₂SO₄ and (b) warm NaOH solution.",
+              "given": "(a) 5 mL dil. H₂SO₄ + Zn granules; (b) 2 mL NaOH(aq) + Zn granules warmed; delivery tube into soap solution + burning candle.",
+              "formula": "Acid + Metal → Salt + H₂(g); Base + Zn → Sodium zincate + H₂(g).",
+              "substitution": "(a) Zn(s) + H₂SO₄(aq); (b) 2NaOH(aq) + Zn(s).",
+              "calculation": "Step 1 (Apparatus): Test tube on stand with cork and delivery tube dipping into soap trough (Fig. 2.1).\nStep 2 (Observation): Brisk effervescence around Zn; gas-filled soap bubbles rise and burn with a characteristic 'pop' sound near a burning candle.\nStep 3 (Inference): Evolved gas is hydrogen (H₂).\nStep 4 (Balanced Equations): (a) Zn(s) + H₂SO₄(aq) → ZnSO₄(aq) + H₂(g); (b) 2NaOH(aq) + Zn(s) → Na₂ZnO₂(s) + H₂(g) (Heat).",
+              "finalAnswer": "(a) Zn + H₂SO₄ → ZnSO₄ + H₂; (b) 2NaOH + Zn → Na₂ZnO₂ + H₂ (pop test confirms H₂)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Activity 2.5 (Carbonates/Hydrogencarbonates) & Activity 2.7 (Metallic Oxide)",
+              "problem": "Write balanced equations and observations for (a) Na₂CO₃ and NaHCO₃ with dil. HCl followed by passing gas through limewater (initial and excess), and (b) black CuO stirred with dil. HCl.",
+              "given": "(a) 0.5 g Na₂CO₃ / NaHCO₃ + 2 mL dil. HCl + Ca(OH)₂(aq) (Fig. 2.2); (b) CuO(s) + dil. HCl(aq).",
+              "formula": "Metal carbonate/hydrogencarbonate + Acid → Salt + CO₂ + H₂O; Metal oxide + Acid → Salt + H₂O.",
+              "substitution": "Substitute reactants and balance atoms.",
+              "calculation": "Step 1 (Activity 2.5): Test tube A: Na₂CO₃(s) + 2HCl(aq) → 2NaCl(aq) + H₂O(l) + CO₂(g). Test tube B: NaHCO₃(s) + HCl(aq) → NaCl(aq) + H₂O(l) + CO₂(g).\nStep 2 (Limewater test): Ca(OH)₂(aq) + CO₂(g) → CaCO₃(s)↓ (white ppt, milky) + H₂O(l).\nStep 3 (Excess CO₂): CaCO₃(s) + H₂O(l) + CO₂(g) → Ca(HCO₃)₂(aq) (colourless soluble solution).\nStep 4 (Activity 2.7): CuO(s) + 2HCl(aq) → CuCl₂(aq) (blue-green solution) + H₂O(l) → proves CuO is a basic oxide.",
+              "finalAnswer": "CO₂ turns limewater milky then clear in excess; CuO + 2HCl → CuCl₂ (blue-green) + H₂O.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Visual vs Olfactory Indicators",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 2,
+                  "type": "competency",
+                  "question": "You are given three test tubes containing distilled water, an acidic solution, and a basic solution. Using only red litmus paper, how will you identify each?"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Hydrogen Pop Test & Limewater Two-Stage CO₂ Test",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 18,
+                  "type": "numerical",
+                  "question": "10 mL of NaOH solution is completely neutralised by 8 mL of a given HCl solution. How much of the same HCl solution is needed to neutralise 20 mL of the same NaOH solution?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Visual vs Olfactory Indicators",
+              "preferred_tool": "draw_table",
+              "search_image_query": "acid base indicators colour change table class 10",
+              "search_video_query": "indicators acids bases class 10 NCERT",
+              "diagram_type": "table",
+              "what_to_make": "Master indicator table with columns: Indicator (Red litmus, Blue litmus, Phenolphthalein, Methyl orange, Turmeric, Onion/Vanilla/Clove), Colour/Smell in Acid, Colour/Smell in Base, Neutral state."
+            },
+            {
+              "concept_title": "Hydrogen Pop Test & Limewater Two-Stage CO₂ Test",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "zinc dilute sulphuric acid hydrogen pop test NCERT",
+              "search_video_query": "reaction of acids with metals and carbonates class 10",
+              "diagram_type": "image",
+              "what_to_make": "Labeled apparatus diagrams of Fig. 2.1 (Zn + dil. H₂SO₄ → soap bubbles burning with pop) and Fig. 2.2 (thistle funnel + Na₂CO₃ + HCl → CO₂ bubbling into limewater)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-18",
+          "title": "Session 2: Aqueous Ionisation, Dilution & The pH Scale in Everyday Life",
+          "description": "Prove that acidic/basic character and conductivity require free aqueous ions H₃O⁺ and OH⁻ (Activities 2.8–2.10), master the 0–14 pH scale, and connect pH thresholds to acid rain, digestion, tooth decay, soil treatment, and natural stings.",
+          "subtopics": [
+            "Electrical conductivity of acids/alkalis vs glucose/alcohol (Activity 2.8)",
+            "Dry HCl gas vs moist litmus & hydronium ion H₃O⁺ formation (Activity 2.9)",
+            "Alkalis (water-soluble bases) & exothermic dilution safety rule (Activity 2.10)",
+            "Universal indicator, pH scale (0–14), strong vs weak acids/bases (Activity 2.11)",
+            "Importance of pH in everyday life & Table 2.3 natural acids (Activity 2.12)"
+          ],
+          "key_concepts": [
+            "Role of Water in Ionisation (H₃O⁺ / OH⁻) & Safe Dilution",
+            "pH Scale Inverse Relationship with [H⁺] & Strong vs Weak Strength",
+            "Everyday pH Thresholds & Natural Organic Acids"
+          ],
+          "success_criteria": "Can explain dry HCl and glucose/alcohol experiments via ion dissociation, rank solutions by [H⁺] from pH values without sign inversion, and cite exact pH values and remedies for soil, stomach, teeth, and stings.",
+          "common_misconceptions": [
+            "Thinking basic solutions have ZERO H⁺(aq) ions (they DO have H⁺(aq) ions, but [OH⁻] is much greater than [H⁺]!).",
+            "Assuming higher pH means higher [H⁺] concentration (it is INVERSE: lower pH = higher [H⁺]!).",
+            "Confusing 'concentrated vs dilute' (amount of water) with 'strong vs weak' (degree of ionisation into H⁺/OH⁻)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Alkali",
+              "definition": "A base that is soluble in water and generates OH⁻(aq) ions (e.g., NaOH, KOH, Ca(OH)₂).",
+              "si_units": ""
+            },
+            {
+              "concept": "Dilution",
+              "definition": "Mixing an acid or base with water, resulting in a decrease in the concentration of H₃O⁺ or OH⁻ ions per unit volume.",
+              "si_units": ""
+            },
+            {
+              "concept": "pH Scale",
+              "definition": "A scale from 0 (very acidic) to 14 (very alkaline) measuring hydrogen ion concentration in a solution, with 7 as neutral.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Activity 2.8 (Conductivity) & Activity 2.9 (Dry HCl Gas)",
+              "problem": "Compare Apparatus → Observation → Inference for Activity 2.8 (HCl vs glucose/alcohol) and Activity 2.9 (dry vs moist blue litmus with HCl gas).",
+              "given": "Activity 2.8: 6 V battery, bulb, switch, 2 nails on cork in beaker (Fig. 2.3). Activity 2.9: 1 g solid NaCl + conc. H₂SO₄ in dry test tube + CaCl₂ guard tube (Fig. 2.4).",
+              "formula": "HCl + H₂O → H₃O⁺(aq) + Cl⁻(aq); no dissociation without water.",
+              "substitution": "2NaCl(s) + H₂SO₄(conc.) → Na₂SO₄(s) + 2HCl(g).",
+              "calculation": "Step 1 (Activity 2.8): Bulb glows brightly with dil. HCl and dil. H₂SO₄ (mobile H⁺/anions carry current), but does NOT glow with glucose or alcohol (covalent, no ions formed).\nStep 2 (Activity 2.9): Dry HCl gas evolved from NaCl + conc. H₂SO₄ causes NO colour change on dry blue litmus paper, but turns MOIST blue litmus paper RED.\nStep 3 (Inference): Separation of H⁺ from HCl molecules occurs ONLY in the presence of water to form hydronium ions (H₃O⁺), which cause acidic behaviour.",
+              "finalAnswer": "Water is essential for acid ionisation (H⁺ + H₂O → H₃O⁺) and electrical conduction.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Section 2.3.1: Everyday pH Applications & Table 2.3",
+              "problem": "A farmer finds his field soil is overly acidic (pH 4.5). Which substances can he add and why? Also state the acid causing tooth decay, nettle sting, and the remedy for each.",
+              "given": "Acidic soil pH = 4.5; human mouth threshold pH < 5.5; nettle sting injects methanoic acid.",
+              "formula": "Neutralise excess acid using mild/agricultural bases.",
+              "substitution": "Soil bases: quicklime (CaO), slaked lime (Ca(OH)₂), or chalk (CaCO₃); Toothpaste: mild base; Nettle/bee sting: baking soda (NaHCO₃) or dock plant leaf.",
+              "calculation": "Step 1 (Soil): Adding basic CaO, Ca(OH)₂, or CaCO₃ neutralises excess soil acid to restore optimal crop pH.\nStep 2 (Teeth): Mouth bacteria degrade sugars into acids; when pH falls below 5.5, enamel (calcium hydroxyapatite) corrodes → basic toothpaste neutralises mouth acid.\nStep 3 (Stings): Bee and nettle stings inject methanoic acid (HCOOH) → applying mild base like baking soda (or rubbing dock plant leaf) neutralises the acid and relieves pain.",
+              "finalAnswer": "Soil: CaO/Ca(OH)₂/CaCO₃; Teeth (< 5.5): basic toothpaste; Nettle/bee sting (methanoic acid): baking soda/dock leaf.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Role of Water in Ionisation (H₃O⁺ / OH⁻) & Safe Dilution",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 18,
+                  "type": "conceptual",
+                  "question": "Why does distilled water not conduct electricity, whereas rain water does?"
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "conceptual",
+                  "question": "How is the concentration of H₃O⁺ affected when an acid is diluted, and how is OH⁻ affected when excess base is dissolved in NaOH solution?"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "pH Scale Inverse Relationship with [H⁺] & Strong vs Weak Strength",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 12,
+                  "type": "conceptual",
+                  "question": "Solutions A and B have pH 6 and 8 respectively. Which has higher [H⁺] concentration? Do basic solutions also contain H⁺(aq) ions? Why are they basic?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "pH Scale Inverse Relationship with [H⁺] & Strong vs Weak Strength",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "pH scale 0 to 14 common substances NCERT figure 2.7",
+              "search_video_query": "pH scale and importance in everyday life class 10",
+              "diagram_type": "shape",
+              "what_to_make": "Color-graded 0–14 pH bar (Figs. 2.6–2.7) marking Gastric juice (1.2), Lemon (2.2), Tooth decay (< 5.5), Acid rain (< 5.6), Pure water/Blood (7.0–7.4), Milk of magnesia (10), and NaOH (14), with opposing [H⁺] and [OH⁻] wedges."
+            },
+            {
+              "concept_title": "Everyday pH Thresholds & Natural Organic Acids",
+              "preferred_tool": "draw_table",
+              "search_image_query": "naturally occurring acids table 2.3 NCERT class 10",
+              "search_video_query": "natural sources of acids class 10",
+              "diagram_type": "table",
+              "what_to_make": "8-row Table 2.3 mapping Natural Source → Acid: Vinegar (Acetic), Orange & Lemon (Citric), Tamarind (Tartaric), Tomato (Oxalic), Curd (Lactic), Ant sting & Nettle sting (Methanoic)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-19",
+          "title": "Session 3: Salt Families, pH of Salts, Chlor-Alkali Chemicals & Water of Crystallisation",
+          "description": "Classify salts by parent acid/base strength to predict salt pH, master the preparation equations and industrial uses of NaOH, bleaching powder Ca(ClO)₂, baking soda, washing soda, and Plaster of Paris, and explain water of crystallisation (Activity 2.15).",
+          "subtopics": [
+            "Salt families & predicting salt pH from parent acid/base strength (Activities 2.13–2.14)",
+            "Chlor-alkali process (brine electrolysis, Fig. 2.8) and uses of NaOH, Cl₂, H₂",
+            "Bleaching powder Ca(ClO)₂: preparation from dry slaked lime + Cl₂ & uses",
+            "Baking soda NaHCO₃ (preparation, heating, baking powder) & Washing soda Na₂CO₃·10H₂O (recrystallisation, softening hard water)",
+            "Water of crystallisation (CuSO₄·5H₂O, Activity 2.15) & Gypsum ↔ Plaster of Paris (373 K)"
+          ],
+          "key_concepts": [
+            "Parent Acid–Base Strength Rule for Salt pH",
+            "Chlor-Alkali Process & Five Industrial Salts from Common Salt",
+            "Water of Crystallisation (CuSO₄·5H₂O, Washing Soda, Gypsum & Plaster of Paris)"
+          ],
+          "success_criteria": "Can deduce parent acid/base and pH of any salt, write every preparation and heating equation cleanly from memory (including 2026–27 Ca(ClO)₂), and explain why PoP must be stored in moisture-proof containers.",
+          "common_misconceptions": [
+            "Thinking crystals containing water of crystallisation (like CuSO₄·5H₂O or Na₂CO₃·10H₂O) feel wet (water molecules are chemically bound in the crystal lattice).",
+            "Overheating gypsum above 373 K (forms dead-burnt anhydrous CaSO₄ instead of Plaster of Paris CaSO₄·½H₂O).",
+            "Assuming '½H₂O' means a water molecule is physically cut in half (two formula units of CaSO₄ share one H₂O molecule)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Chlor-Alkali Process",
+              "definition": "Electrolysis of aqueous sodium chloride (brine) yielding chlorine gas (anode), hydrogen gas (cathode), and sodium hydroxide solution (near cathode).",
+              "si_units": ""
+            },
+            {
+              "concept": "Water of Crystallisation",
+              "definition": "The fixed number of water molecules chemically bound in one formula unit of a crystalline salt (e.g., CuSO₄·5H₂O, Na₂CO₃·10H₂O, CaSO₄·2H₂O).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Section 2.4.3: Chemicals from Common Salt (NaOH, Bleaching Powder, Baking & Washing Soda)",
+              "problem": "Trace the complete chemical reaction pathway starting from brine (NaCl(aq)) to produce (i) NaOH, Cl₂, H₂; (ii) Bleaching powder; (iii) Baking soda; and (iv) Washing soda.",
+              "given": "Raw material: aqueous NaCl (brine), dry Ca(OH)₂, CO₂, NH₃, H₂O.",
+              "formula": "Balanced equations for chlor-alkali, chlorination of slaked lime, Solvay reaction, thermal decomposition, and recrystallisation.",
+              "substitution": "Write and balance each industrial step sequentially.",
+              "calculation": "Step 1 (Chlor-alkali): 2NaCl(aq) + 2H₂O(l) → 2NaOH(aq) + Cl₂(g) [anode] + H₂(g) [cathode] (Electricity).\nStep 2 (Bleaching powder): Pass anode Cl₂ over dry slaked lime: 2Ca(OH)₂(s) + 2Cl₂(g) → Ca(ClO)₂(s) + CaCl₂(s) + 2H₂O(l).\nStep 3 (Baking soda): NaCl + H₂O + CO₂ + NH₃ → NH₄Cl + NaHCO₃(s).\nStep 4 (Washing soda — 2 steps): Heat baking soda: 2NaHCO₃(s) → Na₂CO₃(s) + H₂O(l) + CO₂(g); recrystallise soda ash: Na₂CO₃(s) + 10H₂O(l) → Na₂CO₃·10H₂O(s).",
+              "finalAnswer": "All four industrial products derived cleanly from common salt (NaCl).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Activity 2.15 & Section 2.4.4: Gypsum and Plaster of Paris",
+              "problem": "Write balanced equations for (a) heating and rehydrating blue copper sulphate crystals, (b) preparing Plaster of Paris from gypsum at 373 K, and (c) setting of Plaster of Paris with water.",
+              "given": "CuSO₄·5H₂O (blue), Gypsum CaSO₄·2H₂O, temperature = 373 K (100 °C).",
+              "formula": "Dehydration on controlled heating; rehydration restores hydrated crystal lattice.",
+              "substitution": "Substitute exact water-of-crystallisation stoichiometry.",
+              "calculation": "Step 1 (Activity 2.15): Heating CuSO₄·5H₂O(s) (blue) → CuSO₄(s) (white) + 5H₂O(g) (water droplets condense on upper cooler wall of boiling tube). Adding 2–3 drops of water restores blue CuSO₄·5H₂O.\nStep 2 (Preparation of PoP at 373 K): CaSO₄·2H₂O(s) → CaSO₄·½H₂O(s) + 1½H₂O(g) (at 373 K).\nStep 3 (Setting of PoP): CaSO₄·½H₂O(s) + 1½H₂O(l) → CaSO₄·2H₂O(s) (hard solid gypsum mass—used for fractured bones, toys, smooth surfaces).",
+              "finalAnswer": "Controlled heating at 373 K converts gypsum to PoP; water sets PoP back into hard gypsum.",
+              "unit": "K"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Parent Acid–Base Strength Rule for Salt pH",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "conceptual",
+                  "question": "Identify the parent acid, parent base, and expected pH (< 7, = 7, > 7) of NaCl, NH₄Cl, CuSO₄, Na₂CO₃, and CH₃COONa."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Chlor-Alkali Process & Five Industrial Salts from Common Salt",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 17,
+                  "type": "conceptual",
+                  "question": "Name the compound Ca(ClO)₂, the substance treated with Cl₂ to produce it, and the sodium compound used to remove permanent hardness of water."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Water of Crystallisation (CuSO₄·5H₂O, Washing Soda, Gypsum & Plaster of Paris)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 19,
+                  "type": "conceptual",
+                  "question": "Why should Plaster of Paris be stored in a moisture-proof container? Support your answer with a balanced chemical equation."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Chlor-Alkali Process & Five Industrial Salts from Common Salt",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "chlor alkali process membrane cell diagram NCERT figure 2.8",
+              "search_video_query": "chlor alkali process and salts from common salt class 10",
+              "diagram_type": "flowchart",
+              "what_to_make": "Hub-and-spoke reaction map with NaCl (Brine) at centre branching to: (1) Electrolysis → NaOH (soaps/paper), Cl₂ (bleaching powder Ca(ClO)₂, PVC, water treatment), H₂ (fuels/ammonia); (2) Solvay → NaHCO₃ (baking powder, antacids, fire extinguisher) → Heat + 10H₂O → Na₂CO₃·10H₂O (glass/soap/softening water)."
+            },
+            {
+              "concept_title": "Water of Crystallisation (CuSO₄·5H₂O, Washing Soda, Gypsum & Plaster of Paris)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "five salts formula preparation uses summary table class 10",
+              "search_video_query": "plaster of paris and water of crystallisation class 10",
+              "diagram_type": "table",
+              "what_to_make": "5-row rapid-revision table for NaOH, Ca(ClO)₂, NaHCO₃, Na₂CO₃·10H₂O, and CaSO₄·½H₂O listing Common Name, Chemical Name & Formula, Preparation Equation, and Top 3 Board Uses."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

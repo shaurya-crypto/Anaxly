@@ -1,0 +1,333 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 14,
+      "chapter_title": "Probability",
+      "session_count": 2,
+      "ncert_pdf_filename": "jemh114.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-16",
+          "2027-01-17"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Theoretical Probability & Equally Likely Outcomes",
+          "Complementary Events P(E) + P(not E) = 1",
+          "Sure vs Impossible Events & Range 0 ≤ P(E) ≤ 1",
+          "52 Playing Cards Deck Structure (Suits, Colours, Face Cards)",
+          "Two Dice 36-Outcome Grid & Three Coins 8-Outcome Space",
+          "Non-Replacement Sequential Draw & Disc Numbering"
+        ],
+        "summary_60s": [
+          "Theoretical (classical) probability: P(E) = (Number of outcomes favourable to E) ÷ (Total number of equally likely outcomes).",
+          "Probability bounds: 0 ≤ P(E) ≤ 1 ALWAYS (never negative, never > 1, never > 100%). P(impossible event) = 0; P(sure/certain event) = 1.",
+          "Elementary events: events with a single outcome; sum of probabilities of all elementary events = 1. Complementary rule: P(E) + P(Ē) = 1 → P(not E) = 1 − P(E).",
+          "Standard 52-card deck: 4 suits × 13 cards (26 Red: 13 Hearts + 13 Diamonds; 26 Black: 13 Spades + 13 Clubs). 12 Face Cards total (J, Q, K of each suit — Aces are NOT face cards!).",
+          "Coins: 1 coin → 2 outcomes; 2 coins → 4 outcomes (HH, HT, TH, TT); 3 coins → 8 outcomes (HHH, HHT, HTH, THH, HTT, THT, TTH, TTT).",
+          "Two dice (or one die thrown twice): 6 × 6 = 36 equally likely ordered pairs (a, b); sums 2..12 have favourable counts 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 (NOT equally likely 1/11!)."
+        ],
+        "flashcards": [
+          {
+            "front": "Are Aces counted as Face Cards in a standard 52-card deck?",
+            "back": "NO! Only Kings, Queens, and Jacks are face cards → 3 per suit × 4 suits = 12 face cards total (6 red face cards, 6 black face cards). Aces are separate (4 aces total).",
+            "tag": "Card Deck Trap"
+          },
+          {
+            "front": "How many two-digit numbers are on discs numbered 1 to 90 (Ex 14.1 Q18)?",
+            "back": "81 (numbers 10 to 90: 90 − 9 = 81, NOT 90 − 10 = 80!). So P(two-digit) = 81/90 = 9/10. Perfect squares 1..90 are 1², 2², ..., 9² → 9 discs (9/90 = 1/10).",
+            "tag": "Off-by-One Trap"
+          },
+          {
+            "front": "Why is 'sum on two dice has 11 values (2..12), so each has probability 1/11' FALSE?",
+            "back": "Because the 11 sums are NOT equally likely! Sum 2 occurs in only 1 way (1, 1) → 1/36, whereas Sum 7 occurs in 6 ways → 6/36 = 1/6.",
+            "tag": "Equally Likely Trap"
+          },
+          {
+            "front": "When tossing two coins, why is P(one head and one tail) = 2/4 = 1/2 and NOT 1/3?",
+            "back": "The 4 equally likely outcomes are (H, H), (H, T), (T, H), (T, T). 'One of each' comprises TWO outcomes (H, T) and (T, H), so P = 2/4 = 1/2!",
+            "tag": "Ordered-Pair Trap"
+          },
+          {
+            "front": "In Ex 14.1 Q17(ii), 20 bulbs have 4 defective (16 good). One GOOD bulb is drawn and NOT replaced. What is P(next bulb is not defective)?",
+            "back": "Remaining total = 19 bulbs; remaining good bulbs = 16 − 1 = 15 → P = 15/19 (both numerator AND denominator drop by 1!).",
+            "tag": "Without-Replacement Trap"
+          },
+          {
+            "front": "In Ex 14.1 Q13, on a single die, how many numbers are (i) prime, and (ii) lying BETWEEN 2 and 6?",
+            "back": "(i) Primes on {1, 2, 3, 4, 5, 6} are {2, 3, 5} → 3/6 = 1/2 (1 is NOT prime!). (ii) Strictly between 2 and 6 are {3, 4, 5} → 3/6 = 1/2.",
+            "tag": "Prime & Between Trap"
+          },
+          {
+            "front": "What is P(5 will come up AT LEAST ONCE) when a die is thrown twice (Ex 14.1 Q24)?",
+            "back": "Use complement! Outcomes with NO 5 = 5 × 5 = 25 → P(no 5) = 25/36 → P(at least one 5) = 1 − 25/36 = 11/36 (NOT 12/36, because (5, 5) would be double-counted!).",
+            "tag": "Complement Shortcut"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Which of the following CANNOT be the probability of an event: (A) 2/3, (B) −1.5, (C) 15%, (D) 0.7?",
+            "answer": "(B) −1.5, because 0 ≤ P(E) ≤ 1 and probability can never be negative.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identify −1.5",
+              "State 0 ≤ P(E) ≤ 1"
+            ]
+          },
+          {
+            "question": "If P(E) = 0.05, what is P(not E)?",
+            "answer": "P(not E) = 1 − 0.05 = 0.95.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Apply P(Ē) = 1 − P(E)",
+              "Compute 0.95"
+            ]
+          },
+          {
+            "question": "One card is drawn from a well-shuffled 52-card deck. Find P(red face card) and P(queen of diamonds).",
+            "answer": "Red face cards = 6 (J, Q, K of Hearts & Diamonds) → 6/52 = 3/26; Queen of diamonds = 1/52.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "6/52 = 3/26",
+              "1/52"
+            ]
+          },
+          {
+            "question": "12 defective pens are mixed with 132 good ones. Find the probability of drawing a good pen at random.",
+            "answer": "Total = 12 + 132 = 144; P(good) = 132/144 = 11/12.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Total = 144",
+              "Reduce 132/144 = 11/12"
+            ]
+          },
+          {
+            "question": "A coin is tossed 3 times. Hanif wins if all 3 tosses match (HHH or TTT) and loses otherwise. Find P(Hanif loses).",
+            "answer": "Total = 8; winning outcomes = 2 (HHH, TTT) → losing = 6 → P(loses) = 6/8 = 3/4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Total 8 outcomes, 2 winning",
+              "P(lose) = 6/8 = 3/4"
+            ]
+          },
+          {
+            "question": "Two dice are thrown simultaneously. Find P(sum = 8) and P(sum = 13).",
+            "answer": "Sum 8: (2,6),(3,5),(4,4),(5,3),(6,2) → 5/36; Sum 13: impossible → 0.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "5 favourable pairs → 5/36",
+              "Sum 13 impossible → 0"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-16",
+          "title": "Session 1: Classical Probability, Complements & Everyday Sample Spaces",
+          "description": "Master Laplace's theoretical probability formula, distinguish equally likely from non-equally-likely experiments, use complementary events P(Ē) = 1 − P(E), and solve bag, birthday, piggy-bank, defective-lot, and numbered-disc problems.",
+          "subtopics": [
+            "Equally likely outcomes vs biased/non-equally-likely situations",
+            "Theoretical probability P(E), elementary events, sure (1) and impossible (0) events",
+            "Complementary event rule P(E) + P(Ē) = 1",
+            "Single-draw models: marbles, coins in piggy bank, defective lots, birthdays, 1–90 discs",
+            "Non-replacement two-step draws (Ex 14.1 Q15 & Q17)"
+          ],
+          "key_concepts": [
+            "Classical Probability Formula & 0 ≤ P(E) ≤ 1 Bounds",
+            "Complementary Event Shortcut (P(not E) = 1 − P(E))",
+            "Counting Without Off-by-One Errors & Without-Replacement Draws"
+          ],
+          "success_criteria": "Can identify whether outcomes are equally likely, apply P(Ē) = 1 − P(E) to 'not' and 'at least one' prompts, and update both numerator and denominator cleanly in without-replacement problems.",
+          "common_misconceptions": [
+            "Forgetting to add defective + good items to get total (e.g., 12 + 132 = 144, NOT 132!).",
+            "Counting 1 as a prime number on a die or disc.",
+            "Forgetting to reduce total count by 1 after drawing without replacement."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Theoretical (Classical) Probability",
+              "definition": "P(E) = (Number of outcomes favourable to E) ÷ (Number of all possible equally likely outcomes of the experiment), satisfying 0 ≤ P(E) ≤ 1.",
+              "si_units": ""
+            },
+            {
+              "concept": "Complementary Events",
+              "definition": "Events E and 'not E' (Ē) such that P(E) + P(Ē) = 1.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Example 6",
+              "problem": "Savita and Hamida are friends (ignoring leap year). Find the probability that both have (i) different birthdays, (ii) the same birthday.",
+              "given": "365 equally likely days in a non-leap year.",
+              "formula": "P(E) = Favourable ÷ Total; P(same) = 1 − P(different).",
+              "substitution": "After fixing Savita's birthday, 364 days remain different for Hamida.",
+              "calculation": "Step 1 (i): Favourable outcomes for different birthday = 365 − 1 = 364 → P(different) = 364/365.\nStep 2 (ii): By complementary event rule, P(same birthday) = 1 − 364/365 = 1/365.",
+              "finalAnswer": "(i) 364/365; (ii) 1/365",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Example 12",
+              "problem": "A carton of 100 shirts has 88 good, 8 with minor defects, and 4 with major defects. Jimmy accepts only good shirts; Sujatha rejects only major-defect shirts. Find P(acceptable to Jimmy) and P(acceptable to Sujatha).",
+              "given": "Total = 100; Good = 88, Minor = 8, Major = 4.",
+              "formula": "P(E) = Favourable ÷ 100.",
+              "substitution": "Jimmy: 88; Sujatha: 88 + 8 = 96 (or 100 − 4).",
+              "calculation": "Step 1: P(acceptable to Jimmy) = 88/100 = 22/25 = 0.88.\nStep 2: P(acceptable to Sujatha) = (88 + 8)/100 = 96/100 = 24/25 = 0.96.",
+              "finalAnswer": "(i) 0.88; (ii) 0.96",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Counting Without Off-by-One Errors & Without-Replacement Draws",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 14,
+                  "type": "numerical",
+                  "question": "A box contains 90 discs numbered 1 to 90. Find the probability that a randomly drawn disc bears (i) a two-digit number, (ii) a perfect square, (iii) a number divisible by 5."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 14,
+                  "type": "competency",
+                  "question": "A lot of 20 bulbs contains 4 defective ones. (i) Find P(drawing a defective bulb). (ii) If a non-defective bulb is drawn and not replaced, find P(next bulb is not defective)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Classical Probability Formula & 0 ≤ P(E) ≤ 1 Bounds",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "probability scale 0 to 1 impossible certain",
+              "search_video_query": "probability class 10 introduction NCERT",
+              "diagram_type": "shape",
+              "what_to_make": "Horizontal probability number line from 0 to 1 marking 0 (Impossible: rolling 8 on die), 0.5 (Equally likely: coin head), 1 (Sure: rolling < 7 on die), and complementary pair P(E) + P(Ē) = 1."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-17",
+          "title": "Session 2: Standard 52-Card Deck, Multi-Coin Tosses & Two-Dice 36-Grid",
+          "description": "Master the three highest-frequency CBSE board probability systems: the complete 52-card deck hierarchy, 2-coin and 3-coin ordered sample spaces, and the 6×6 two-dice ordered grid (sums, products, doublets, and 'at least once').",
+          "subtopics": [
+            "52-card deck breakdown: 2 colours, 4 suits, 12 face cards, 4 aces, specific cards",
+            "Two coins (4 outcomes) and three coins (8 outcomes): 'at least', 'at most', 'same result'",
+            "Two dice / one die thrown twice: 36 ordered pairs (Example 13, Ex 14.1 Q22, Q24)",
+            "Refuting classic fallacious probability arguments (Ex 14.1 Q22(ii) & Q25)"
+          ],
+          "key_concepts": [
+            "Complete 52-Card Deck Classification Tree",
+            "Ordered Sample Spaces for 2 & 3 Coins (At Least / At Most)",
+            "Two-Dice 6×6 Grid & Complement Counting"
+          ],
+          "success_criteria": "Can compute any card, coin, or two-dice probability in under 30 seconds without double-counting overlaps (like (5, 5) or red kings) and spot non-equally-likely fallacies.",
+          "common_misconceptions": [
+            "Counting Aces among face cards (writing 16/52 instead of 12/52).",
+            "Treating (1, 4) and (4, 1) as the same outcome when throwing two dice.",
+            "Confusing 'at least one head' (≥ 1: 3/4) with 'at most one head' (≤ 1: 3/4) or 'exactly one head' (2/4)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Standard 52-Card Deck",
+              "definition": "52 cards split into 4 suits of 13 cards each — Red (Hearts, Diamonds) and Black (Spades, Clubs); each suit has Ace, 2–10, and 3 face cards (Jack, Queen, King), giving 12 face cards total.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 9",
+              "problem": "Harpreet tosses two different coins simultaneously. Find the probability of getting at least one head.",
+              "given": "Sample space S = {(H, H), (H, T), (T, H), (T, T)}; total outcomes = 4.",
+              "formula": "P(at least one H) = 1 − P(no H) (or count directly).",
+              "substitution": "Favourable outcomes = {(H, H), (H, T), (T, H)} → 3 outcomes.",
+              "calculation": "Step 1: List all 4 equally likely ordered outcomes: (H, H), (H, T), (T, H), (T, T).\nStep 2: Direct count with ≥ 1 head: 3 outcomes → P(E) = 3/4.\nStep 3: Complement check: P(no head) = P((T, T)) = 1/4 → P(at least one head) = 1 − 1/4 = 3/4.",
+              "finalAnswer": "3/4",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Example 13 (Fig. 14.3)",
+              "problem": "Two dice (one blue, one grey) are thrown simultaneously. Find the probability that the sum of the two numbers is (i) 8, (ii) 13, (iii) ≤ 12.",
+              "given": "6 × 6 = 36 equally likely ordered pairs (a, b) with a, b ∈ {1, 2, 3, 4, 5, 6}.",
+              "formula": "P(E) = Favourable pairs ÷ 36.",
+              "substitution": "(i) Sum 8 pairs: (2, 6), (3, 5), (4, 4), (5, 3), (6, 2); (ii) Max sum is 6 + 6 = 12; (iii) All pairs have sum ≤ 12.",
+              "calculation": "Step 1 (i): 5 favourable pairs → P(sum = 8) = 5/36.\nStep 2 (ii): 0 favourable pairs (impossible event) → P(sum = 13) = 0/36 = 0.\nStep 3 (iii): All 36 pairs satisfy sum ≤ 12 (sure event) → P(sum ≤ 12) = 36/36 = 1.",
+              "finalAnswer": "(i) 5/36; (ii) 0; (iii) 1",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Complete 52-Card Deck Classification Tree",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 14,
+                  "type": "numerical",
+                  "question": "One card is drawn from a well-shuffled deck of 52 cards. Find P of getting: (i) a king of red colour, (ii) a face card, (iii) a red face card, (iv) the jack of hearts, (v) a spade, (vi) the queen of diamonds."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Two-Dice 6×6 Grid & Complement Counting",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 15,
+                  "type": "numerical",
+                  "question": "A die is thrown twice. Find the probability that (i) 5 will not come up either time, (ii) 5 will come up at least once."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 15,
+                  "type": "conceptual",
+                  "question": "Complete the sum table (2 to 12) for two dice and explain why the argument '11 possible sums so each has probability 1/11' is incorrect."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Complete 52-Card Deck Classification Tree",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "52 playing cards classification tree diagram",
+              "search_video_query": "playing cards probability class 10 trick",
+              "diagram_type": "flowchart",
+              "what_to_make": "Hierarchy tree: 52 Cards → [26 Red: 13 Hearts, 13 Diamonds] + [26 Black: 13 Spades, 13 Clubs]; under each suit show 13 cards = 1 Ace + 9 Number Cards (2–10) + 3 Face Cards (J, Q, K), totaling 12 face cards."
+            },
+            {
+              "concept_title": "Two-Dice 6×6 Grid & Complement Counting",
+              "preferred_tool": "draw_table",
+              "search_image_query": "two dice 36 outcomes sample space table",
+              "search_video_query": "two dice probability class 10 NCERT",
+              "diagram_type": "table",
+              "what_to_make": "6×6 ordered-pair table (Fig. 14.3) from (1,1) to (6,6) with diagonal highlighting for Sum = 8 (5 cells) and row-5 + column-5 highlighting showing 11 cells containing at least one 5 (with (5,5) counted once)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

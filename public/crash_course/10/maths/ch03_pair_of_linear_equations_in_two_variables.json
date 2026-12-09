@@ -1,0 +1,490 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Pair of Linear Equations in Two Variables",
+      "session_count": 3,
+      "ncert_pdf_filename": "jemh103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Consistency Ratio Conditions",
+          "Graphical Solution & Shaded Triangle",
+          "Substitution Method",
+          "Elimination Method",
+          "Two-Digit Number, Age, Fraction & Fixed-Charge Word Problems"
+        ],
+        "summary_60s": [
+          "Standard form: a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0 (move both constants to the same side before comparing c₁/c₂).",
+          "Intersecting lines (Unique solution, Consistent): a₁/a₂ ≠ b₁/b₂.",
+          "Coincident lines (Infinitely many solutions, Dependent & Consistent): a₁/a₂ = b₁/b₂ = c₁/c₂.",
+          "Parallel lines (No solution, Inconsistent): a₁/a₂ = b₁/b₂ ≠ c₁/c₂.",
+          "Algebraic special outcomes: Variable-free TRUE statement (18 = 18) → infinite solutions; FALSE statement (0 = 9) → no solution.",
+          "Two-digit number modelling: tens digit x, units digit y → original number = 10x + y, reversed = 10y + x."
+        ],
+        "flashcards": [
+          {
+            "front": "State all three ratio conditions for a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0.",
+            "back": "a₁/a₂ ≠ b₁/b₂ → Intersecting, Unique (Consistent); a₁/a₂ = b₁/b₂ = c₁/c₂ → Coincident, Infinite (Dependent Consistent); a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → Parallel, No solution (Inconsistent).",
+            "tag": "Core Table"
+          },
+          {
+            "front": "Is a dependent pair of linear equations consistent or inconsistent?",
+            "back": "Always CONSISTENT, because it has at least one solution (infinitely many common solutions).",
+            "tag": "Terminology Trap"
+          },
+          {
+            "front": "What sign trap occurs in 2x + 3y = 8 and 4x + 6y − 16 = 0?",
+            "back": "Constants are on opposite sides! Rewrite both as −8 and −16 on LHS → c₁/c₂ = (−8)/(−16) = 1/2 (coincident, NOT parallel).",
+            "tag": "Sign Trap"
+          },
+          {
+            "front": "During elimination you obtain 0 = 9. What does this mean?",
+            "back": "False statement with no variable → INCONSISTENT system (parallel lines, no solution). A true statement like 18 = 18 means infinitely many solutions.",
+            "tag": "Algebraic Cue"
+          },
+          {
+            "front": "Write the original and reversed forms of a two-digit number with tens digit x and units digit y.",
+            "back": "Original = 10x + y; Reversed = 10y + x. Sum = 11(x + y); Difference = ±9(x − y).",
+            "tag": "Word Problem Formula"
+          },
+          {
+            "front": "When digits differ by 2, why do we test two equations?",
+            "back": "Either digit may be larger: solve BOTH x − y = 2 and y − x = 2 (giving two valid numbers, e.g., 42 and 24).",
+            "tag": "Case Trap"
+          },
+          {
+            "front": "A library charges fixed fee x for the first 3 days and y per extra day. Write the equation for 7 days costing ₹27.",
+            "back": "x + (7 − 3)y = 27 → x + 4y = 27 (subtract the 3 included days!).",
+            "tag": "Word Problem Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find k so that kx + 3y − (k − 3) = 0 and 12x + ky − k = 0 have infinitely many solutions.",
+            "answer": "k/12 = 3/k = (k − 3)/k → k² = 36 → k = ±6. Testing 3/k = (k − 3)/k gives k = 6 only.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Apply a₁/a₂ = b₁/b₂ = c₁/c₂",
+              "Solve k² = 36 → k = ±6",
+              "Verify c₁/c₂ to select k = 6"
+            ]
+          },
+          {
+            "question": "Classify 6x − 3y + 10 = 0 and 2x − y + 9 = 0 as intersecting, parallel, or coincident.",
+            "answer": "6/2 = (−3)/(−1) = 3 ≠ 10/9 → parallel lines (no solution).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Compute ratios 3, 3, 10/9",
+              "Conclude parallel lines"
+            ]
+          },
+          {
+            "question": "Solve x + y = 14 and x − y = 4.",
+            "answer": "Add: 2x = 18 → x = 9; y = 14 − 9 = 5.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Add to get x = 9",
+              "Back-substitute to get y = 5"
+            ]
+          },
+          {
+            "question": "Given 2x + 3y − 8 = 0, write another equation forming parallel lines.",
+            "answer": "4x + 6y − 10 = 0 (since 2/4 = 3/6 ≠ −8/−10).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Keep a₁/a₂ = b₁/b₂",
+              "Make c₁/c₂ unequal"
+            ]
+          },
+          {
+            "question": "The larger of two supplementary angles exceeds the smaller by 18°. Find both angles.",
+            "answer": "x + y = 180 and x − y = 18 → 2x = 198 → x = 99°, y = 81°.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Form x + y = 180 and x − y = 18",
+              "Solve to get 99° and 81°"
+            ]
+          },
+          {
+            "question": "Solve √2x + √3y = 0 and √3x − √8y = 0.",
+            "answer": "a₁/a₂ = √2/√3 ≠ −√3/√8 = b₁/b₂ → unique solution x = 0, y = 0.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Verify unique solution condition or substitute",
+              "Conclude x = 0, y = 0"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-19",
+          "title": "Session 1: Graphical Method & Consistency Ratio Conditions",
+          "description": "Translate situations into pairs of linear equations, plot straight lines using clean coordinate tables to read intersection solutions and triangular areas, and classify consistency instantly via a₁/a₂, b₁/b₂, c₁/c₂.",
+          "subtopics": [
+            "Formulating linear equations from contextual situations",
+            "Plotting two lines and locating intersection",
+            "Consistent, inconsistent, and dependent pairs",
+            "Algebraic ratio test (Table 3.1)",
+            "Vertices and shading of triangle bounded by two lines and x-axis"
+          ],
+          "key_concepts": [
+            "Graphical Intersection as Simultaneous Solution",
+            "Three Ratio Conditions for Consistency & Line Behaviour",
+            "Finding Vertices of Triangle Bounded by Two Lines and an Axis"
+          ],
+          "success_criteria": "Can classify any linear pair in under 15 seconds, solve parameter-k consistency questions, and accurately plot two lines to extract intersection coordinates and triangle vertices.",
+          "common_misconceptions": [
+            "Comparing c₁/c₂ when constants sit on opposite sides of '='.",
+            "Choosing awkward x-values that produce fractions on graph paper.",
+            "Not checking both +k and −k against the c₁/c₂ ratio in infinite-solution problems."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Consistent Pair",
+              "definition": "A pair of linear equations having at least one common solution (unique for intersecting lines or infinitely many for coincident lines).",
+              "si_units": ""
+            },
+            {
+              "concept": "Inconsistent Pair",
+              "definition": "A pair of linear equations having no common solution (parallel lines).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Example 1 (Table 3.2 & Fig. 3.1)",
+              "problem": "Check graphically whether x + 3y = 6 and 2x − 3y = 12 is consistent. If so, solve graphically.",
+              "given": "Eq (1): x + 3y = 6; Eq (2): 2x − 3y = 12.",
+              "formula": "Express y in terms of x, plot clean integer points, find intersection.",
+              "substitution": "y = (6 − x) ÷ 3 and y = (2x − 12) ÷ 3.",
+              "calculation": "Step 1: Line 1: x = 0 → y = 2 (A(0, 2)); x = 6 → y = 0 (B(6, 0)).\nStep 2: Line 2: x = 0 → y = −4 (P(0, −4)); x = 3 → y = −2 (Q(3, −2)); x = 6 → y = 0 (B(6, 0)).\nStep 3: Both lines meet uniquely at B(6, 0).",
+              "finalAnswer": "Consistent; unique solution x = 6, y = 0.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "Example 3 (Table 3.3 & Fig. 3.2)",
+              "problem": "Number of skirts y is two less than twice pants x, and four less than four times pants. Find x and y graphically.",
+              "given": "y = 2x − 2 and y = 4x − 4.",
+              "formula": "Plot both lines and locate common point.",
+              "substitution": "Line 1 points: (2, 2), (0, −2); Line 2 points: (0, −4), (1, 0).",
+              "calculation": "Step 1: Check (1, 0) in y = 2x − 2: 2(1) − 2 = 0 (lies on Line 1).\nStep 2: Lines intersect at Q(1, 0) → x = 1, y = 0.",
+              "finalAnswer": "1 pant and 0 skirts.",
+              "unit": "items"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Graphical Intersection as Simultaneous Solution",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "numerical",
+                  "question": "5 pencils and 7 pens cost ₹50, whereas 7 pencils and 5 pens cost ₹46. Find cost of one pencil and one pen graphically."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Three Ratio Conditions for Consistency & Line Behaviour",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "numerical",
+                  "question": "Check consistency via ratios: (i) (3/2)x + (5/3)y = 7 and 9x − 10y = 14; (ii) (4/3)x + 2y = 8 and 2x + 3y = 12."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Finding Vertices of Triangle Bounded by Two Lines and an Axis",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "competency",
+                  "question": "Draw x − y + 1 = 0 and 3x + 2y − 12 = 0. Determine coordinates of vertices of the triangle formed with the x-axis and shade it."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Graphical Intersection as Simultaneous Solution",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "intersecting lines x+3y=6 2x-3y=12 graph",
+              "search_video_query": "graphical method linear equations class 10",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot x + 3y = 6 through (0, 2) and (6, 0) and 2x − 3y = 12 through (0, −4), (3, −2), and (6, 0); mark unique intersection B(6, 0)."
+            },
+            {
+              "concept_title": "Three Ratio Conditions for Consistency & Line Behaviour",
+              "preferred_tool": "draw_table",
+              "search_image_query": "consistency of linear equations ratio table",
+              "search_video_query": "conditions for unique infinite no solution",
+              "diagram_type": "table",
+              "what_to_make": "Master reference table (Table 3.1) mapping ratio tests to line behaviour, solution count, and consistency status."
+            },
+            {
+              "concept_title": "Finding Vertices of Triangle Bounded by Two Lines and an Axis",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "shaded triangle x-y+1=0 3x+2y-12=0 x-axis",
+              "search_video_query": "exercise 3.1 question 7 class 10",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = x + 1 and y = (12 − 3x)/2; mark intersection (2, 3) and x-intercepts (−1, 0), (4, 0), shading the enclosed triangle."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-20",
+          "title": "Session 2: Algebraic Solution by Substitution Method",
+          "description": "Solve linear systems cleanly—including fractional, decimal, and radical coefficients—by isolating one variable and substituting into the other equation, while recognizing true/false variable-free statements.",
+          "subtopics": [
+            "3-step substitution algorithm",
+            "Choosing a variable with coefficient ±1",
+            "Clearing decimals and fractions before substituting",
+            "Variable-free TRUE vs FALSE statements",
+            "Word problems: age, taxi charges, fractions"
+          ],
+          "key_concepts": [
+            "Optimal Variable Isolation & Back-Substitution",
+            "Clearing Decimals and Fractions Before Substituting",
+            "Detecting Infinite and No-Solution Cases Algebraically"
+          ],
+          "success_criteria": "Can solve any linear system by substitution accurately, clear decimals/fractions in step 1, and model age, taxi-fare, and fraction problems.",
+          "common_misconceptions": [
+            "Substituting back into the SAME equation it came from.",
+            "Forgetting to multiply the RHS constant when clearing decimals.",
+            "Mixing fixed charge and per-km rate in taxi problems."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Substitution Method",
+              "definition": "Solving two linear equations by expressing one variable in terms of the other from one equation and substituting into the second equation.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Example 4",
+              "problem": "Solve 7x − 15y = 2 and x + 2y = 3 by the substitution method.",
+              "given": "Eq (1): 7x − 15y = 2; Eq (2): x + 2y = 3.",
+              "formula": "Isolate x from Eq (2), substitute into Eq (1), solve for y, back-substitute.",
+              "substitution": "x = 3 − 2y → 7(3 − 2y) − 15y = 2.",
+              "calculation": "Step 1: 21 − 14y − 15y = 2 → 21 − 29y = 2.\nStep 2: −29y = −19 → y = 19/29.\nStep 3: x = 3 − 2(19/29) = (87 − 38) ÷ 29 = 49/29.",
+              "finalAnswer": "x = 49/29, y = 19/29",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Example 5",
+              "problem": "Seven years ago Aftab was 7 times his daughter's age; 3 years from now he will be 3 times her age. Find present ages by substitution.",
+              "given": "Aftab = s years, daughter = t years. Eq (1): s − 7 = 7(t − 7); Eq (2): s + 3 = 3(t + 3).",
+              "formula": "Simplify both equations, isolate s from Eq (2), substitute into Eq (1).",
+              "substitution": "Eq (1): s − 7t + 42 = 0; Eq (2): s = 3t + 6.",
+              "calculation": "Step 1: (3t + 6) − 7t + 42 = 0 → −4t + 48 = 0 → t = 12.\nStep 2: s = 3(12) + 6 = 42.",
+              "finalAnswer": "Aftab = 42 years, daughter = 12 years",
+              "unit": "years"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 6 & Example 7",
+              "problem": "Solve (a) 2x + 3y = 9, 4x + 6y = 18 and (b) x + 2y − 4 = 0, 2x + 4y − 12 = 0 by substitution.",
+              "given": "System (a) and System (b).",
+              "formula": "True variable-free identity → infinite solutions; False statement → no solution.",
+              "substitution": "(a) x = (9 − 3y)/2; (b) x = 4 − 2y.",
+              "calculation": "Step 1 (a): 4[(9 − 3y)/2] + 6y = 18 → 18 − 6y + 6y = 18 → 18 = 18 (TRUE → infinitely many solutions).\nStep 2 (b): 2(4 − 2y) + 4y − 12 = 0 → 8 − 12 = 0 → −4 = 0 (FALSE → no solution).",
+              "finalAnswer": "(a) Infinitely many solutions; (b) No solution.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Optimal Variable Isolation & Back-Substitution",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "numerical",
+                  "question": "Solve 2x + 3y = 11 and 2x − 4y = −24, and hence find m for which y = mx + 3."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Clearing Decimals and Fractions Before Substituting",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "numerical",
+                  "question": "Solve by substitution: (i) 0.2x + 0.3y = 1.3 and 0.4x + 0.5y = 2.3; (ii) 3x/2 − 5y/3 = −2 and x/3 + y/2 = 13/6."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Detecting Infinite and No-Solution Cases Algebraically",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 10,
+                  "type": "competency",
+                  "question": "Taxi charges consist of a fixed charge plus a per-km rate. For 10 km the charge is ₹105 and for 15 km it is ₹155. Find both charges and the fare for 25 km."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Optimal Variable Isolation & Back-Substitution",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "substitution method linear equations flowchart",
+              "search_video_query": "substitution method class 10 maths",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-stage flowchart: Clear fractions → Isolate variable with coeff ±1 → Substitute into OTHER equation → Branch into Unique (solve & back-substitute) | True identity (infinite) | False statement (no solution)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-21",
+          "title": "Session 3: Elimination Method & High-Yield Board Word Problems",
+          "description": "Master the elimination method by equalising coefficients using LCM, and conquer classic CBSE board word problems involving income–expenditure ratios, two-digit numbers with reversed digits, currency notes, and library charges.",
+          "subtopics": [
+            "4-step elimination method using LCM",
+            "Same signs → subtract; opposite signs → add",
+            "Special cases in elimination (0 = 9 false)",
+            "Income/expenditure, two-digit numbers, currency notes, fixed-day library word problems"
+          ],
+          "key_concepts": [
+            "Coefficient Equalisation & Sign Rule",
+            "Two-Digit Number & Reversed-Digit Modelling (10x + y vs 10y + x)",
+            "Ratio, Currency-Note & Fixed-Threshold Word Problems"
+          ],
+          "success_criteria": "Can execute elimination without sign errors during subtraction, and reliably translate every NCERT Exercise 3.3 word-problem archetype into solvable linear equations.",
+          "common_misconceptions": [
+            "Forgetting to flip signs of ALL terms when subtracting equations.",
+            "Writing a two-digit number as xy instead of 10x + y.",
+            "Missing the second solution when |x − y| = 2."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Elimination Method",
+              "definition": "Multiplying equations by suitable non-zero constants to make one variable's coefficients numerically equal, then adding or subtracting to eliminate it.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Example 8",
+              "problem": "Ratio of incomes of two persons is 9 : 7 and ratio of expenditures is 4 : 3. Each saves ₹2000/month. Find their monthly incomes.",
+              "given": "Incomes 9x, 7x; Expenditures 4y, 3y; Savings ₹2000 each.",
+              "formula": "Income − Expenditure = Savings.",
+              "substitution": "Eq (1): 9x − 4y = 2000; Eq (2): 7x − 3y = 2000.",
+              "calculation": "Step 1: Multiply Eq (1) by 3 → 27x − 12y = 6000; Eq (2) by 4 → 28x − 12y = 8000.\nStep 2: Subtract: (28x − 27x) + (−12y + 12y) = 8000 − 6000 → x = 2000.\nStep 3: Substitute into Eq (1): 18000 − 4y = 2000 → y = 4000.\nStep 4: Monthly incomes: 9(2000) = ₹18000 and 7(2000) = ₹14000.",
+              "finalAnswer": "₹18000 and ₹14000",
+              "unit": "₹"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Example 10",
+              "problem": "The sum of a two-digit number and its digit-reversed number is 66. If the digits differ by 2, find all such numbers.",
+              "given": "Tens digit x, units digit y; original = 10x + y, reversed = 10y + x.",
+              "formula": "11(x + y) = 66; two cases x − y = 2 or y − x = 2.",
+              "substitution": "Eq (1): x + y = 6; Case A: x − y = 2; Case B: y − x = 2.",
+              "calculation": "Step 1: (10x + y) + (10y + x) = 66 → 11(x + y) = 66 → x + y = 6.\nStep 2: Case A (x − y = 2): add with x + y = 6 → 2x = 8 → x = 4, y = 2 → 42.\nStep 3: Case B (y − x = 2): add with x + y = 6 → 2y = 8 → y = 4, x = 2 → 24.",
+              "finalAnswer": "Two numbers: 42 and 24.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Coefficient Equalisation & Sign Rule",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "numerical",
+                  "question": "Solve by elimination and substitution: 3x + 4y = 10 and 2x − 2y = 2; also x/2 + 2y/3 = −1 and x − y/3 = 3."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Two-Digit Number & Reversed-Digit Modelling (10x + y vs 10y + x)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "competency",
+                  "question": "The sum of digits of a two-digit number is 9. Nine times this number is twice the number obtained by reversing its digits. Find the number."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Ratio, Currency-Note & Fixed-Threshold Word Problems",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 14,
+                  "type": "numerical",
+                  "question": "Meena withdrew ₹2000 in ₹50 and ₹100 notes only, receiving 25 notes in all. Find the count of each note."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 14,
+                  "type": "competency",
+                  "question": "A lending library has a fixed charge for the first 3 days and an additional charge per extra day. Saritha paid ₹27 for 7 days and Susy paid ₹21 for 5 days. Find both charges."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Two-Digit Number & Reversed-Digit Modelling (10x + y vs 10y + x)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "linear equations word problems translation table",
+              "search_video_query": "elimination method word problems class 10",
+              "diagram_type": "table",
+              "what_to_make": "5-row Word-Problem Blueprint Table: Two-digit (10x + y), Fraction (x/y), Age (x ± t), Currency notes (x + y = N, 50x + 100y = T), Fixed + extra days (x + (d − 3)y = C)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

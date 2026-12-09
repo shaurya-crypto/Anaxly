@@ -51,13 +51,28 @@ export class AudioPlayer {
 
   /**
    * Mute or unmute speaker output.
-   * When Simli WebRTC is connected, speaker output is muted so Simli's synced audio plays without echo.
    */
   public setOutputMuted(muted: boolean): void {
     this.isOutputMuted = muted;
     if (this.gainNode && this.audioCtx) {
       this.gainNode.gain.setValueAtTime(muted ? 0 : 1, this.audioCtx.currentTime);
     }
+  }
+
+  /**
+   * Expose the active Web Audio graph so in-browser avatar lip-sync (HeadAudio)
+   * can analyze the exact playback stream without duplicating audio output.
+   */
+  public getAudioGraph(): {
+    audioCtx: AudioContext | null;
+    analyser: AnalyserNode | null;
+    gainNode: GainNode | null;
+  } {
+    return {
+      audioCtx: this.audioCtx,
+      analyser: this.analyser,
+      gainNode: this.gainNode,
+    };
   }
 
   /**

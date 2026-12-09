@@ -1,4 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
+import {
+  extractSubstantiveTokens,
+  isEducationalVideoClean,
+  isVideoRelevantToQuery,
+  parseVideoDurationSeconds,
+  tokenMatchesTarget,
+} from '@/lib/diagramImageFilter'
 
 interface VideoResult {
   url: string
@@ -44,6 +51,46 @@ function isSafeEducationalVideo(title: string, description: string): boolean {
     }
   }
   return true
+}
+
+function scoreEducationalVideo(
+  title: string,
+  description: string,
+  query: string,
+  durationSeconds: number | null,
+  channel: string
+): number {
+  let score = 0
+  const target = `${title} ${description} ${channel}`.toLowerCase()
+
+  const queryTokens = extractSubstantiveTokens(query)
+  if (queryTokens.length > 0) {
+    const matched = queryTokens.filter((t) => tokenMatchesTarget(t, target)).length
+    score += Math.round((matched / queryTokens.length) * 80)
+    if (matched === queryTokens.length) score += 25
+  }
+
+  if (/animat|3d|visual|simulation|how it works|demonstration|experiment|diagram/i.test(target)) {
+    score += 40
+  }
+
+  if (
+    /3blue1brown|khan academy|ted-ed|amoeba sisters|crashcourse|kurzgesagt|veritasium|fuseschool|cognito|freesciencelessons|organic chemistry tutor|peekaboo kidz|phet|minutephysics|scishow|professor dave|stated clearly|bozeman science/i.test(
+      channel
+    )
+  ) {
+    score += 35
+  }
+
+  if (typeof durationSeconds === 'number') {
+    if (durationSeconds >= 45 && durationSeconds <= 600) {
+      score += 25
+    } else if (durationSeconds < 30 || durationSeconds > 720) {
+      score -= 20
+    }
+  }
+
+  return score
 }
 
 // Fast low-latency link verification (1.5s timeout, parallel execution)
@@ -111,7 +158,7 @@ async function searchOnlineVideos(query: string, limit: number = 5): Promise<Vid
 
     const data = JSON.parse(m[1])
     const sectionList = data?.contents?.twoColumnSearchResultsRenderer?.primaryContents?.sectionListRenderer?.contents || []
-    const videos: VideoResult[] = []
+    const videos: Array<VideoResult & { _score: number }> = []
     const seenIds = new Set<string>()
 
     for (const sec of sectionList) {
@@ -125,9 +172,20 @@ async function searchOnlineVideos(query: string, limit: number = 5): Promise<Vid
           if (!title || title.length < 3 || /playlist|channel|mix/i.test(title)) continue
 
           const desc = vr.detailedMetadataSnippets?.[0]?.snippetText?.runs?.map((r: any) => r.text).join('') || `Educational experiment demonstration: ${title}`
+          const channel = vr.ownerText?.runs?.[0]?.text || vr.longBylineText?.runs?.[0]?.text || ''
+          const durationText = vr.lengthText?.simpleText || ''
+          const durationSeconds = parseVideoDurationSeconds(durationText)
+          const isLive =
+            !durationText &&
+            Array.isArray(vr.badges) &&
+            vr.badges.some((b: any) => /live/i.test(b?.metadataBadgeRenderer?.label || ''))
+
           if (!isSafeEducationalVideo(title, desc)) continue
+          if (!isEducationalVideoClean(title, desc, durationSeconds, isLive)) continue
+          if (!isVideoRelevantToQuery(cleanQ, title, desc, channel)) continue
 
           const thumb = vr.thumbnail?.thumbnails?.[0]?.url || `https://i.ytimg.com/vi/${vr.videoId}/hqdefault.jpg`
+          const score = scoreEducationalVideo(title, desc, cleanQ, durationSeconds, channel)
 
           videos.push({
             url: `https://www.youtube.com/watch?v=${vr.videoId}`,
@@ -135,23 +193,20 @@ async function searchOnlineVideos(query: string, limit: number = 5): Promise<Vid
             description: desc,
             mimeType: 'video/youtube',
             thumbnailUrl: thumb,
-            source: 'Online Video Search (YouTube)',
+            source: channel ? `Online Video Search (YouTube • ${channel})` : 'Online Video Search (YouTube)',
+            _score: score,
           })
 
-          if (videos.length >= limit * 2) break
+          if (videos.length >= limit * 3) break
         }
       }
-      if (videos.length >= limit * 2) break
+      if (videos.length >= limit * 3) break
     }
 
-    // Rank animated concept videos first
-    videos.sort((a, b) => {
-      const aAnim = /animat|3d|visual|simulation|how it works|diagram/i.test(`${a.title} ${a.description}`) ? 1 : 0
-      const bAnim = /animat|3d|visual|simulation|how it works|diagram/i.test(`${b.title} ${b.description}`) ? 1 : 0
-      return bAnim - aAnim
-    })
+    // Rank by relevance, animation quality, trusted channels, and ideal concept duration
+    videos.sort((a, b) => b._score - a._score)
 
-    return videos.slice(0, limit)
+    return videos.slice(0, limit).map(({ _score, ...rest }) => rest)
   } catch (err: any) {
     if (err?.name !== 'AbortError') {
       console.warn('[searchOnlineVideos notice]:', err?.message || err)
@@ -198,6 +253,7 @@ async function searchWikimediaVideos(query: string, limit: number = 6): Promise<
 
         const title = sanitizeTitle(page.title || query)
         if (!isSafeEducationalVideo(title, 'Scientific video demonstration')) continue
+        if (!isVideoRelevantToQuery(cleanQ, title, 'Scientific video demonstration')) continue
 
         results.push({
           url: info.url,
@@ -231,7 +287,7 @@ export async function POST(req: Request) {
     }
 
     const cleanQuery = query.toLowerCase().replace(/^["']|["']$/g, '').trim()
-    const cacheKey = `video_${cleanQuery}_${limit}`
+    const cacheKey = `video_v2_${cleanQuery}_${limit}`
 
     const cached = videoSearchCache.get(cacheKey)
     if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {

@@ -379,12 +379,12 @@ export function saveSchedule(userId: string, state: ScheduleState, opts?: { sync
 export function syncCompletedModulesIntoSchedule(
   state: ScheduleState,
   completedModuleIds: Set<string>,
-  today = todayISO()
+  _today = todayISO()
 ): ScheduleState | null {
   if (completedModuleIds.size === 0 || state.tasks.length === 0) return null
   let changed = false
   const nextTasks = state.tasks.map((t) => {
-    if (!t.done && t.kind === 'lesson' && t.moduleId && completedModuleIds.has(t.moduleId) && t.date <= today) {
+    if (!t.done && t.kind === 'lesson' && t.moduleId && completedModuleIds.has(t.moduleId)) {
       changed = true
       return { ...t, done: true }
     }
@@ -414,7 +414,12 @@ export function addDays(iso: string, n: number): string {
 }
 
 export function todayISO(): string {
-  return toISODate(new Date())
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
 }
 
 export function daysBetween(a: string, b: string): number {
@@ -437,9 +442,9 @@ export function endTime(start: string, durationMin: number): string {
 
 // ---------------------------------------------------------------- missed-day fixer
 
-/** Incomplete, non-break tasks dated before today. */
+/** Incomplete personal/main tasks dated before today (Crash Course `cc-*` sessions stay fixed to calendar dates). */
 export function getMissedTasks(state: ScheduleState, today = todayISO()): ScheduleTask[] {
-  return state.tasks.filter((t) => !t.done && t.kind !== 'break' && t.date < today)
+  return state.tasks.filter((t) => !t.done && t.kind !== 'break' && !t.id.startsWith('cc-') && t.date < today)
 }
 
 function nextStudyDay(iso: string, offDays: number[]): string {

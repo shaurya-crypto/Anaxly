@@ -1,0 +1,255 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 5,
+      "chapter_title": "Linear Inequalities",
+      "session_count": 2,
+      "ncert_pdf_filename": "kemh105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Strict (<, >) vs Slack (≤, ≥) Inequalities & Domain Restriction (N, Z, R)",
+          "Negative Multiplication/Division Sign-Reversal Rule",
+          "Number-Line Representation (Hollow vs Solid Endpoint Circles)",
+          "Double Inequalities & Systems of 1-Variable Linear Inequalities",
+          "Average Marks, Consecutive Even/Odd Integer & Triangle Word Problems",
+          "Acid Dilution Mixture & Celsius–Fahrenheit / IQ Range Problems"
+        ],
+        "summary_60s": [
+          "Rule 1: Adding or subtracting any real number on both sides NEVER changes the inequality sign. Rule 2: Multiplying or dividing by a POSITIVE number keeps the sign; multiplying or dividing by a NEGATIVE number REVERSES the sign (< ↔ >, ≤ ↔ ≥)!",
+          "Always check the solution domain specified in the question: N = {1, 2, 3, ...}, Z = {..., −1, 0, 1, ...}, or R (expressed in interval notation with ( ) for strict and [ ] for slack).",
+          "Number-line plotting: hollow circle ○ at endpoint a for strict x < a or x > a; solid dark dot ● at a for slack x ≤ a or x ≥ a, with bold shading extending to the solution side.",
+          "Double inequalities (e.g., −5 ≤ (5 − 3x)/2 ≤ 8): isolate x in the middle simultaneously, flipping BOTH signs if dividing by a negative number, then rewrite from smaller to larger!",
+          "Systems of two 1-variable inequalities: solve each separately, plot both on one number line, and take their INTERSECTION (overlap region) as the final solution set.",
+          "Word-problem templates: 'at least' → ≥; 'at most' → ≤; 'more than' → >; 'less than' → <. Acid mixtures use (pure acid in A + pure acid in B) bounded between target % of total volume (x + V₀)."
+        ],
+        "flashcards": [
+          {
+            "front": "Solve −12x > 30 when (i) x ∈ N and (ii) x ∈ Z (Ex. 5.1 Q2).",
+            "back": "Divide by −12 (REVERSE sign!): x < −30/12 = −2.5. (i) For x ∈ N: NO natural number is < −2.5 ⇒ solution set = ∅ (no solution!). (ii) For x ∈ Z: {..., −5, −4, −3}.",
+            "tag": "Domain & Sign Trap"
+          },
+          {
+            "front": "What happens to BOTH signs in −15 ≤ −3x ≤ 11 when you divide through by −3 (Example 10)?",
+            "back": "BOTH inequality signs flip: 5 ≥ x ≥ −11/3, which MUST be rewritten in standard ascending order as −11/3 ≤ x ≤ 5, i.e., x ∈ [−11/3, 5].",
+            "tag": "Double-Inequality Flip"
+          },
+          {
+            "front": "How do you translate 'at least 60 marks', 'at most 91 cm', and 'between 30 °C and 35 °C' into inequalities?",
+            "back": "'at least 60' → ≥ 60; 'at most 91' → ≤ 91; 'between 30 and 35' → 30 < C < 35 (strict inequality).",
+            "tag": "Word-Problem Cues"
+          },
+          {
+            "front": "When solving a system of two linear inequalities in x, do we take the UNION or INTERSECTION of their individual solution intervals?",
+            "back": "INTERSECTION (common overlap)! Because x must satisfy BOTH inequalities simultaneously (if intervals don't overlap, the solution is ∅).",
+            "tag": "System Logic"
+          },
+          {
+            "front": "In Example 13, 600 L of 12% acid is mixed with x L of 30% acid. Write the double inequality for the mixture to stay strictly between 15% and 18% acid.",
+            "back": "15% of (600 + x) < 12% of 600 + 30% of x < 18% of (600 + x) ⇒ 120 < x < 300 litres.",
+            "tag": "Acid Mixture Staple"
+          },
+          {
+            "front": "In Misc. Ex. Q13, if PURE WATER (x litres) is added to 1125 L of 45% acid, what is the acid percentage of water?",
+            "back": "0%! So pure acid stays 45% of 1125 L while total volume becomes (1125 + x) L: 25% of (1125 + x) < 45% of 1125 < 30% of (1125 + x) ⇒ 562.5 < x < 900 litres.",
+            "tag": "Pure-Water Mixture Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Solve (5 − 2x)/3 ≤ x/6 − 5 for real x (Example 4).",
+            "answer": "Multiply by 6: 2(5 − 2x) ≤ x − 30 ⇒ 10 − 4x ≤ x − 30 ⇒ −5x ≤ −40 ⇒ x ≥ 8 ⇒ [8, ∞).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Clear denominators → −5x ≤ −40",
+              "Flip sign on ÷(−5) → x ∈ [8, ∞)"
+            ]
+          },
+          {
+            "question": "Solve −8 ≤ 5x − 3 < 7 and write the answer in interval form (Example 9).",
+            "answer": "Add 3: −5 ≤ 5x < 10 ⇒ divide by 5: −1 ≤ x < 2 ⇒ [−1, 2).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "−5 ≤ 5x < 10",
+              "Interval [−1, 2)"
+            ]
+          },
+          {
+            "question": "Find all pairs of consecutive odd natural numbers both larger than 10 whose sum is less than 40 (Example 8).",
+            "answer": "x > 10 and x + (x + 2) < 40 ⇒ 2x < 38 ⇒ x < 19. Odd x ∈ (10, 19) are 11, 13, 15, 17 → pairs: (11, 13), (13, 15), (15, 17), (17, 19).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "10 < x < 19",
+              "All 4 pairs listed"
+            ]
+          },
+          {
+            "question": "Solve the system: 3x − 7 < 5 + x and 11 − 5x ≤ 1 (Example 11).",
+            "answer": "First: 2x < 12 ⇒ x < 6. Second: −5x ≤ −10 ⇒ x ≥ 2. Overlap: 2 ≤ x < 6, i.e., [2, 6).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "x < 6 and x ≥ 2",
+              "Intersection [2, 6)"
+            ]
+          },
+          {
+            "question": "If IQ = (MA/CA) × 100 and 80 ≤ IQ ≤ 140 for 12-year-old children (CA = 12), find the range of mental age MA (Misc. Ex. Q14).",
+            "answer": "80 ≤ (MA/12) × 100 ≤ 140 ⇒ (80 × 12)/100 ≤ MA ≤ (140 × 12)/100 ⇒ 9.6 ≤ MA ≤ 16.8 years.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Substitute CA = 12",
+              "9.6 ≤ MA ≤ 16.8"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-26",
+          "title": "Session 1: Algebraic Solutions of 1-Variable Linear Inequalities & Number-Line Plots",
+          "description": "Master the two rules of linear inequalities (highlighting sign reversal on negative multiplication/division), solve over N, Z, and R, plot solution rays on the real number line, and translate average/integer/geometry statements into inequalities (Examples 1–8, Ex. 5.1).",
+          "subtopics": [
+            "Strict (<, >) vs slack (≤, ≥) inequalities & Rules 1–2 (negative reversal)",
+            "Solving ax + b < cx + d over N, Z, and R (Examples 1–4, Ex. 5.1 Q1–Q16)",
+            "Number-line graphing with hollow ○ and solid ● circles (Examples 5–6, Figs. 5.1–5.2, Ex. 5.1 Q17–Q20)",
+            "Word problems: exam averages, consecutive odd/even integers, triangle perimeter & board cutting (Examples 7–8, Ex. 5.1 Q21–Q26)"
+          ],
+          "key_concepts": [
+            "Negative Multiplier Sign-Reversal Rule & Fraction Clearing",
+            "Domain-Sensitive Solutions (N vs Z vs R) & Number-Line Plotting",
+            "Single-Variable Word Problem Modelling (Marks, Integers, Lengths)"
+          ],
+          "success_criteria": "Can solve multi-fraction linear inequalities cleanly without losing track of negative signs, draw exact hollow/solid number-line rays, and set up every Ex. 5.1 word problem accurately.",
+          "common_misconceptions": [
+            "Forgetting to reverse the inequality sign when dividing by a negative coefficient (e.g., turning −2x < 4 into x < −2 instead of x > −2!).",
+            "Giving a real interval (−∞, 2) when the problem explicitly asked for INTEGER solutions x ∈ Z!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Rules of Linear Inequalities",
+              "definition": "Equal numbers may be added/subtracted on both sides without changing the sign; multiplying/dividing by a positive number preserves the sign, while multiplying/dividing by a negative number reverses the sign.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Exercise 5.1 Q15 & Q26 (Multi-Fraction Inequality & Board-Cutting Word Problem)",
+              "problem": "(a) Solve x/4 < (5x − 2)/3 − (7x − 3)/5 for real x. (b) Three lengths are cut from a 91 cm board: second is 3 cm longer than shortest, third is twice the shortest, and third is at least 5 cm longer than second. Find possible lengths of the shortest piece.",
+              "given": "(a) LCM of denominators (4, 3, 5) = 60; (b) shortest = x cm, second = (x + 3) cm, third = 2x cm; total ≤ 91 cm and 2x ≥ (x + 3) + 5.",
+              "formula": "Multiply by positive LCM 60 to clear fractions; solve both board constraints and intersect.",
+              "substitution": "(a) 15x < 20(5x − 2) − 12(7x − 3); (b) x + (x + 3) + 2x ≤ 91 and 2x ≥ x + 8.",
+              "calculation": "Part (a):\nStep 1: Multiply throughout by +60 (sign unchanged): 15x < 20(5x − 2) − 12(7x − 3).\nStep 2: Expand RHS: 15x < 100x − 40 − 84x + 36 ⇒ 15x < 16x − 4.\nStep 3: Subtract 16x: −x < −4 ⇒ multiply by −1 (REVERSE sign!): x > 4 → x ∈ (4, ∞).\nPart (b):\nStep 1 (Total length constraint): 4x + 3 ≤ 91 ⇒ 4x ≤ 88 ⇒ x ≤ 22.\nStep 2 (Third vs second constraint): 2x ≥ x + 8 ⇒ x ≥ 8.\nStep 3 (Combine): 8 ≤ x ≤ 22 cm (shortest piece is at least 8 cm and at most 22 cm).",
+              "finalAnswer": "(a) (4, ∞); (b) 8 cm ≤ shortest piece ≤ 22 cm.",
+              "unit": "cm"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Negative Multiplier Sign-Reversal Rule & Fraction Clearing",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 7,
+                  "type": "numerical",
+                  "question": "Solve (2x − 1)/3 ≥ (3x − 2)/4 − (2 − x)/5 for real x and graph the solution on a number line."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Domain-Sensitive Solutions (N vs Z vs R) & Number-Line Plotting",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "linear inequality solution number line NCERT fig 5.1 5.2",
+              "search_video_query": "linear inequalities number line representation class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Three stacked number lines plotting Example 5 (x < 3, hollow circle at 3 shaded left), Example 6 (x ≥ 1, solid dot at 1 shaded right), and Example 11 overlap (2 ≤ x < 6, solid dot at 2 to hollow circle at 6)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2026-12-27",
+          "title": "Session 2: Double Inequalities, Systems in One Variable & Mixture/Temperature Applications",
+          "description": "Solve simultaneous double inequalities and two-inequality 1-variable systems via number-line intersection (Examples 9–11), and master high-weightage CBSE word problems on Celsius–Fahrenheit ranges, acid dilution mixtures, and IQ bounds (Examples 12–13, Misc. Ex. 5).",
+          "subtopics": [
+            "Simultaneous double inequalities a ≤ px + q ≤ b with negative-coefficient flips (Examples 9–10, Misc. Ex. Q1–Q6)",
+            "Systems of two 1-variable inequalities & overlap intervals on number line (Example 11, Fig. 5.3, Misc. Ex. Q7–Q10)",
+            "Temperature conversion ranges C = (5/9)(F − 32) & IQ formula bounds (Example 12, Misc. Ex. Q11, Q14)",
+            "Acid dilution / concentration mixture double inequalities (Example 13, Misc. Ex. Q12–Q13)"
+          ],
+          "key_concepts": [
+            "Simultaneous Double-Inequality Isolation & Sign Reversal",
+            "Number-Line Intersection of 1-Variable Systems",
+            "Concentration-Mixture & Formula-Bound Modelling"
+          ],
+          "success_criteria": "Can solve every Miscellaneous Exercise 5 algebraic system and mixture word problem accurately, including both boric-acid dilution (Q12) and pure-water dilution (Q13).",
+          "common_misconceptions": [
+            "Forgetting to flip BOTH inequality symbols when dividing a double inequality by a negative denominator (like −3 in Example 10 or −7/2 in Misc. Ex. Q3).",
+            "Forgetting to include x in the total mixture volume (640 + x) on the target-percentage sides of the inequality!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Solution of a System of 1-Variable Inequalities",
+              "definition": "The set of all real values of x that simultaneously satisfy every inequality in the system, obtained as the intersection of their individual solution intervals.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 10 (Double Inequality) & Misc. Ex. Q12 (Boric Acid Mixture)",
+              "problem": "(a) Solve −5 ≤ (5 − 3x)/2 ≤ 8. (b) 640 L of 8% boric acid solution is diluted by adding x L of 2% boric acid so the resulting mixture is > 4% and < 6% boric acid. Find the range of x.",
+              "given": "(a) −5 ≤ (5 − 3x)/2 ≤ 8; (b) 640 L at 8%, x L at 2%, total = (640 + x) L, target ∈ (4%, 6%).",
+              "formula": "Multiply double inequality by 2, subtract 5, divide by −3 (flip both signs); acid content = 0.08(640) + 0.02x.",
+              "substitution": "4% of (640 + x) < 8% of 640 + 2% of x < 6% of (640 + x).",
+              "calculation": "Part (a):\nStep 1: Multiply by 2: −10 ≤ 5 − 3x ≤ 16.\nStep 2: Subtract 5: −15 ≤ −3x ≤ 11.\nStep 3: Divide by −3 (FLIP BOTH SIGNS!): 5 ≥ x ≥ −11/3 ⇒ rewrite ascending: −11/3 ≤ x ≤ 5 → [−11/3, 5].\nPart (b):\nStep 1: Multiply both mixture inequalities by 100: 4(640 + x) < 8(640) + 2x < 6(640 + x).\nStep 2 (Left inequality): 2560 + 4x < 5120 + 2x ⇒ 2x < 2560 ⇒ x < 1280.\nStep 3 (Right inequality): 5120 + 2x < 3840 + 6x ⇒ 1280 < 4x ⇒ x > 320.\nStep 4 (Combine): 320 < x < 1280 litres.",
+              "finalAnswer": "(a) [−11/3, 5]; (b) More than 320 L and less than 1280 L.",
+              "unit": "litres"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Concentration-Mixture & Formula-Bound Modelling",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 11,
+                  "type": "numerical",
+                  "question": "How many litres of pure water must be added to 1125 L of 45% acid solution so the resulting mixture contains more than 25% but less than 30% acid?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Number-Line Intersection of 1-Variable Systems",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "system of linear inequalities intersection number line NCERT fig 5.3",
+              "search_video_query": "double linear inequalities and mixture word problems class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Number line showing Ray 1 (x < 6, hollow at 6 going left) above axis, Ray 2 (x ≥ 2, solid at 2 going right) below axis, and highlighted bold overlap interval [2, 6) on the axis."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

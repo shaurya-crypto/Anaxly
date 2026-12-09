@@ -1,0 +1,377 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Inverse Trigonometric Functions",
+      "session_count": 2,
+      "ncert_pdf_filename": "lemh102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-18",
+          "2026-12-19"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Domains & Principal Value Branches (All 6 Functions)",
+          "Graphs by Reflection Across y = x",
+          "Negative Argument Evaluation (−θ vs π − θ)",
+          "f⁻¹(f(x)) Folding Back into Principal Branch",
+          "Trigonometric Substitutions for Simplest Form",
+          "Board-Favorite Simplifications & Misc Identities"
+        ],
+        "summary_60s": [
+          "Because trig functions are periodic (many-one), we restrict their domains to make them bijective; the inverse graphs are mirror reflections of the restricted trig graphs across the line y = x (NEVER confuse sin⁻¹x with (sin x)⁻¹ = 1 ÷ sin x!).",
+          "Group 1 (Range centred at 0, odd/symmetric): sin⁻¹x ∈ [−π ÷ 2, π ÷ 2] (domain [−1, 1]); tan⁻¹x ∈ (−π ÷ 2, π ÷ 2) (domain ℝ); cosec⁻¹x ∈ [−π ÷ 2, π ÷ 2] − {0} (domain ℝ − (−1, 1)). Negative input pulls straight out as −θ!",
+          "Group 2 (Range in [0, π]): cos⁻¹x ∈ [0, π] (domain [−1, 1]); cot⁻¹x ∈ (0, π) (domain ℝ); sec⁻¹x ∈ [0, π] − {π ÷ 2} (domain ℝ − (−1, 1)). Negative input maps to π − θ (2nd quadrant)!",
+          "Cancellation Guardrail: sin⁻¹(sin x) = x ONLY when x ∈ [−π ÷ 2, π ÷ 2], and cos⁻¹(cos x) = x ONLY when x ∈ [0, π]. Otherwise fold the angle into the principal branch first (e.g., sin⁻¹(sin 3π ÷ 5) = 2π ÷ 5, NOT 3π ÷ 5!).",
+          "Standard Simplification Substitutions: √(a² − x²) → x = a sin θ or a cos θ; √(a² + x²) → x = a tan θ; √(x² − a²) → x = a sec θ; (1 − cos x) ÷ (1 + cos x) → tan²(x ÷ 2); (cos x ± sin x) → divide by cos x to form tan(π ÷ 4 ± x).",
+          "Key Inverse Identities on valid domains: 3 sin⁻¹x = sin⁻¹(3x − 4x³), 3 cos⁻¹x = cos⁻¹(4x³ − 3x), 2 tan⁻¹x = sin⁻¹(2x ÷ (1 + x²)) = cos⁻¹((1 − x²) ÷ (1 + x²))."
+        ],
+        "flashcards": [
+          {
+            "front": "List the exact Domains and Principal Value Branches (Ranges) of all 6 inverse trig functions.",
+            "back": "sin⁻¹: [−1,1]→[−π÷2, π÷2]; cos⁻¹: [−1,1]→[0, π]; tan⁻¹: ℝ→(−π÷2, π÷2); cot⁻¹: ℝ→(0, π); cosec⁻¹: ℝ−(−1,1)→[−π÷2, π÷2]−{0}; sec⁻¹: ℝ−(−1,1)→[0, π]−{π÷2}.",
+            "tag": "Must-Memorise Table"
+          },
+          {
+            "front": "Evaluate the negative-input pair: sin⁻¹(−1 ÷ 2) vs cos⁻¹(−1 ÷ 2) vs cot⁻¹(−1 ÷ √3).",
+            "back": "sin⁻¹(−1 ÷ 2) = −π ÷ 6 (Group 1: −θ); cos⁻¹(−1 ÷ 2) = π − π ÷ 3 = 2π ÷ 3 (Group 2: π − θ); cot⁻¹(−1 ÷ √3) = π − π ÷ 3 = 2π ÷ 3 (Group 2: π − θ).",
+            "tag": "Negative Input Trap"
+          },
+          {
+            "front": "Evaluate cos⁻¹(cos 7π ÷ 6) and sin⁻¹(sin 2π ÷ 3) — DO NOT cancel blindly!",
+            "back": "cos⁻¹(cos 7π ÷ 6) = cos⁻¹(cos(2π − 5π ÷ 6)) = 5π ÷ 6 ∈ [0, π]. sin⁻¹(sin 2π ÷ 3) = sin⁻¹(sin(π − π ÷ 3)) = π ÷ 3 ∈ [−π ÷ 2, π ÷ 2].",
+            "tag": "Ex 2.2 Q10 & Q13 Trap"
+          },
+          {
+            "front": "Evaluate tan⁻¹(√3) − sec⁻¹(−2) (Ex 2.1 Q14) and tan⁻¹(√3) − cot⁻¹(−√3) (Ex 2.2 Q15).",
+            "back": "Q14: π ÷ 3 − (π − π ÷ 3) = π ÷ 3 − 2π ÷ 3 = −π ÷ 3. Q15: π ÷ 3 − (π − π ÷ 6) = π ÷ 3 − 5π ÷ 6 = −π ÷ 2.",
+            "tag": "Board MCQ"
+          },
+          {
+            "front": "Which substitution simplifies (a) √(a² − x²), (b) √(1 + x²), and (c) √(x² − 1)?",
+            "back": "(a) x = a sin θ (or a cos θ); (b) x = tan θ; (c) x = sec θ (or cosec θ).",
+            "tag": "Substitution Toolkit"
+          },
+          {
+            "front": "How do you simplify cos x ÷ (1 − sin x) inside tan⁻¹ (Example 4)?",
+            "back": "Rewrite cos x = cos²(x ÷ 2) − sin²(x ÷ 2) and 1 − sin x = (cos(x ÷ 2) − sin(x ÷ 2))², cancel one factor, divide by cos(x ÷ 2) → tan(π ÷ 4 + x ÷ 2) ⇒ π ÷ 4 + x ÷ 2.",
+            "tag": "High-Yield Trick"
+          },
+          {
+            "front": "What is sin(tan⁻¹x) for |x| < 1 (Misc Ex Q13)?",
+            "back": "Let tan⁻¹x = θ ⇒ tan θ = x ÷ 1 ⇒ hypotenuse = √(1 + x²) ⇒ sin θ = x ÷ √(1 + x²).",
+            "tag": "Right-Triangle Trick"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the value of tan⁻¹(1) + cos⁻¹(−1 ÷ 2) + sin⁻¹(−1 ÷ 2) (Ex 2.1 Q11).",
+            "answer": "π ÷ 4 + 2π ÷ 3 + (−π ÷ 6) = (3π + 8π − 2π) ÷ 12 = 9π ÷ 12 = 3π ÷ 4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Principal values π ÷ 4, 2π ÷ 3, −π ÷ 6 (0.5m)",
+              "Sum = 3π ÷ 4 (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate tan⁻¹(tan 3π ÷ 4) (Ex 2.2 Q11).",
+            "answer": "3π ÷ 4 ∉ (−π ÷ 2, π ÷ 2); tan(3π ÷ 4) = tan(π − π ÷ 4) = −tan(π ÷ 4) = tan(−π ÷ 4) ⇒ −π ÷ 4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Folds 3π ÷ 4 into (−π ÷ 2, π ÷ 2) (0.5m)",
+              "−π ÷ 4 (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate cos⁻¹(cos 13π ÷ 6) (Misc Ex Q1).",
+            "answer": "13π ÷ 6 = 2π + π ÷ 6 ⇒ cos(13π ÷ 6) = cos(π ÷ 6) ⇒ π ÷ 6 ∈ [0, π].",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Writes 2π + π ÷ 6 (0.5m)",
+              "π ÷ 6 (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate tan⁻¹[2 cos(2 sin⁻¹(1 ÷ 2))] (Ex 2.2 Q8).",
+            "answer": "sin⁻¹(1 ÷ 2) = π ÷ 6 ⇒ 2(π ÷ 6) = π ÷ 3 ⇒ 2 cos(π ÷ 3) = 2(1 ÷ 2) = 1 ⇒ tan⁻¹(1) = π ÷ 4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Innermost sin⁻¹(1 ÷ 2) = π ÷ 6 → 2 cos(π ÷ 3) = 1 (0.5m)",
+              "tan⁻¹(1) = π ÷ 4 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find sin(π ÷ 3 − sin⁻¹(−1 ÷ 2)) (Ex 2.2 Q14).",
+            "answer": "sin⁻¹(−1 ÷ 2) = −π ÷ 6 ⇒ sin(π ÷ 3 + π ÷ 6) = sin(π ÷ 2) = 1.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "sin⁻¹(−1 ÷ 2) = −π ÷ 6 (0.5m)",
+              "sin(π ÷ 2) = 1 (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-18",
+          "title": "Session 1: Principal Value Branches, Graphs & Principal Value Evaluations",
+          "description": "Deriving the restricted bijective branches of all six trigonometric functions, sketching inverse graphs via reflection across y = x, and evaluating principal values for positive, negative, and out-of-branch angles.",
+          "subtopics": [
+            "2.1–2.2 Domain Restrictions Making Trig Functions Bijective & Principal Value Table (p. 25)",
+            "Graphs of sin⁻¹x, cos⁻¹x, tan⁻¹x, cot⁻¹x, sec⁻¹x, cosec⁻¹x via Reflection in y = x (Figs. 2.1–2.6)",
+            "Evaluating Principal Values with Positive & Negative Arguments (Examples 1–2, Ex 2.1 Q1–Q14)",
+            "Folding Out-of-Branch Angles in f⁻¹(f(x)) (Example 6, Ex 2.2 Q10–Q15, Misc Ex Q1–Q2)"
+          ],
+          "key_concepts": [
+            "Domains, Principal Value Branches & Open vs Closed Endpoints",
+            "Graphs of Inverse Trigonometric Functions (Mirror Reflection in y = x)",
+            "Evaluating Principal Values & Folding f⁻¹(f(x)) into Principal Range"
+          ],
+          "success_criteria": "Student recalls all 6 domains/ranges including open vs closed brackets and excluded points ({0}, {π ÷ 2}), sketches all 6 graphs, and evaluates any principal value or f⁻¹(f(θ)) without blind cancellation errors.",
+          "common_misconceptions": [
+            "Writing cos⁻¹(−1 ÷ 2) = −π ÷ 3 instead of 2π ÷ 3 (forgetting cos⁻¹, cot⁻¹, sec⁻¹ live in [0, π], never negative!).",
+            "Confusing closed brackets [−π ÷ 2, π ÷ 2] for sin⁻¹x with open brackets (−π ÷ 2, π ÷ 2) for tan⁻¹x (Ex 2.1 Q13 tests this!).",
+            "Cancelling sin⁻¹(sin 3π ÷ 5) directly to 3π ÷ 5 instead of folding into [−π ÷ 2, π ÷ 2] to get 2π ÷ 5."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Principal Value Branch",
+              "definition": "The standard chosen range interval on which an inverse trigonometric function is single-valued (e.g., [−π ÷ 2, π ÷ 2] for sin⁻¹, [0, π] for cos⁻¹); the output inside this interval is the principal value.",
+              "si_units": "rad"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 26,
+              "exact_heading": "Example 2 & Exercise 2.1 Q14 (Negative Principal Values)",
+              "problem": "Find the principal value of (a) cot⁻¹(−1 ÷ √3) and (b) tan⁻¹(√3) − sec⁻¹(−2).",
+              "given": "Principal ranges: cot⁻¹ ∈ (0, π), tan⁻¹ ∈ (−π ÷ 2, π ÷ 2), sec⁻¹ ∈ [0, π] − {π ÷ 2}.",
+              "formula": "For Group 2 functions (cos⁻¹, cot⁻¹, sec⁻¹) with negative input −k (k > 0): angle = π − θ where θ ∈ (0, π ÷ 2).",
+              "substitution": "(a) cot y = −1 ÷ √3 = −cot(π ÷ 3) = cot(π − π ÷ 3). (b) tan⁻¹(√3) = π ÷ 3; sec y = −2 = −sec(π ÷ 3) = sec(π − π ÷ 3).",
+              "calculation": "(a) y = 2π ÷ 3 ∈ (0, π). (b) sec⁻¹(−2) = 2π ÷ 3 ∈ [0, π] − {π ÷ 2} ⇒ tan⁻¹(√3) − sec⁻¹(−2) = π ÷ 3 − 2π ÷ 3 = −π ÷ 3.",
+              "finalAnswer": "(a) 2π ÷ 3; (b) −π ÷ 3",
+              "unit": "rad"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 30,
+              "exact_heading": "Example 6 & Misc Ex Q2 (Folding Angles into Principal Branch)",
+              "problem": "Evaluate (a) sin⁻¹(sin 3π ÷ 5) and (b) tan⁻¹(tan 7π ÷ 6).",
+              "given": "3π ÷ 5 ∉ [−π ÷ 2, π ÷ 2]; 7π ÷ 6 ∉ (−π ÷ 2, π ÷ 2).",
+              "formula": "Use sin(π − θ) = sin θ and tan(π + θ) = tan θ to move the angle inside the principal range.",
+              "substitution": "(a) sin(3π ÷ 5) = sin(π − 3π ÷ 5) = sin(2π ÷ 5). (b) tan(7π ÷ 6) = tan(π + π ÷ 6) = tan(π ÷ 6).",
+              "calculation": "(a) 2π ÷ 5 ∈ [−π ÷ 2, π ÷ 2] ⇒ sin⁻¹(sin 2π ÷ 5) = 2π ÷ 5. (b) π ÷ 6 ∈ (−π ÷ 2, π ÷ 2) ⇒ tan⁻¹(tan π ÷ 6) = π ÷ 6.",
+              "finalAnswer": "(a) 2π ÷ 5; (b) π ÷ 6",
+              "unit": "rad"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Domains, Principal Value Branches & Open vs Closed Endpoints",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 27,
+                  "type": "conceptual",
+                  "question": "Find the domain and principal range of all 6 inverse trig functions, and explain why y = 0 is excluded from cosec⁻¹x and y = π ÷ 2 is excluded from sec⁻¹x (Exercise 2.1 Q13)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Graphs of Inverse Trigonometric Functions (Mirror Reflection in y = x)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 20,
+                  "type": "conceptual",
+                  "question": "Explain how reflecting y = sin x on [−π ÷ 2, π ÷ 2] and y = tan x on (−π ÷ 2, π ÷ 2) across y = x produces the bounded/asymptotic graphs of y = sin⁻¹x (Fig. 2.1) and y = tan⁻¹x (Fig. 2.5)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Evaluating Principal Values & Folding f⁻¹(f(x)) into Principal Range",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 27,
+                  "type": "numerical",
+                  "question": "Compute cos⁻¹(1 ÷ 2) + 2 sin⁻¹(1 ÷ 2) (Ex 2.1 Q12: 2π ÷ 3) and tan⁻¹(√3) − cot⁻¹(−√3) (Ex 2.2 Q15: −π ÷ 2)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Domains, Principal Value Branches & Open vs Closed Endpoints",
+              "preferred_tool": "draw_table",
+              "search_image_query": "inverse trigonometric functions domain range table",
+              "search_video_query": "animated short video principal value branch inverse trig",
+              "diagram_type": "table",
+              "what_to_make": "Master 6-row NCERT summary table (p. 32) colour-grouped into Group 1 ([−π÷2, π÷2] family: sin⁻¹, tan⁻¹, cosec⁻¹) and Group 2 ([0, π] family: cos⁻¹, cot⁻¹, sec⁻¹) with negative-argument rules."
+            },
+            {
+              "concept_title": "Graphs of Inverse Trigonometric Functions (Mirror Reflection in y = x)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "arcsin arccos arctan graphs reflection line",
+              "search_video_query": "animated short video graphs of inverse trig functions",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 2.1(iii): y = sin x on [−π ÷ 2, π ÷ 2], mirror line y = x (dashed), and reflected y = sin⁻¹x on [−1, 1], plus y = tan⁻¹x bounded between horizontal asymptotes y = ±π ÷ 2."
+            },
+            {
+              "concept_title": "Evaluating Principal Values & Folding f⁻¹(f(x)) into Principal Range",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "unit circle quadrants principal value branches",
+              "search_video_query": "animated short video unit circle inverse trig quadrants",
+              "diagram_type": "shape",
+              "what_to_make": "Unit circle showing Q-I (all 6 positive), Q-IV (negative branch for sin⁻¹, tan⁻¹, cosec⁻¹), and Q-II (negative branch π − θ for cos⁻¹, cot⁻¹, sec⁻¹), leaving Q-III completely unused!"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2026-12-19",
+          "title": "Session 2: Simplifying Inverse Trig Expressions, Substitutions & Miscellaneous Proofs",
+          "description": "Converting complex algebraic/trigonometric expressions inside inverse trig functions to simplest form via targeted substitutions (Examples 3–5, Ex 2.2 Q1–Q9) and conquering Miscellaneous Exercise proofs and equations (Misc Ex Q3–Q14).",
+          "subtopics": [
+            "2.3 Substitutions for Radical Forms: √(a² − x²), √(1 + x²), √(x² − 1) (Examples 3 & 5, Ex 2.2 Q1–Q7)",
+            "Half-Angle & Tangent-Sum Simplifications: (cos x − sin x) ÷ (cos x + sin x) & √[(1 − cos x) ÷ (1 + cos x)] (Example 4, Ex 2.2 Q4–Q5)",
+            "Right-Triangle Conversions & Proving Inverse Trig Identities (Ex 2.2 Q12, Misc Ex Q3–Q10)",
+            "Solving Inverse Trigonometric Equations & Checking Extraneous Roots (Misc Ex Q11–Q14)"
+          ],
+          "key_concepts": [
+            "Algebraic-to-Trigonometric Substitutions & Simplest Form (Ex 2.2 Q1–Q9)",
+            "Half-Angle Simplifications & Composite Inverse Identities (Example 4, Misc Q8–Q10)",
+            "Inverse Trig Equations & Extraneous Root Filtering (Misc Ex Q11–Q14)"
+          ],
+          "success_criteria": "Student chooses the exact trigonometric substitution on sight, applies domain restrictions accurately when taking square roots, and filters out invalid/extraneous solutions in inverse trig equations.",
+          "common_misconceptions": [
+            "Forgetting to verify candidate roots back in the original equation (in Misc Ex Q14: sin⁻¹(1 − x) − 2 sin⁻¹x = π ÷ 2 gives x = 0 and x = 1 ÷ 2 algebraically, yet x = 1 ÷ 2 FAILS upon back-substitution!).",
+            "Writing √(1 − sin²θ) = cos θ without checking whether θ lies in the quadrant where cos θ ≥ 0."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Simplest Form of Inverse Trig Expression",
+              "definition": "Reducing a compound expression f⁻¹(algebraic/trig expression in x) to a linear expression in x or a single standard inverse trig function by valid substitution within the stated domain.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 28,
+              "exact_heading": "Example 4 & Exercise 2.2 Q5 (Simplifying tan⁻¹ with cos x & sin x)",
+              "problem": "Express (a) tan⁻¹[cos x ÷ (1 − sin x)] (−3π ÷ 2 < x < π ÷ 2) and (b) tan⁻¹[(cos x − sin x) ÷ (cos x + sin x)] (−π ÷ 4 < x < 3π ÷ 4) in simplest form.",
+              "given": "(a) −3π ÷ 2 < x < π ÷ 2 ⇒ −π ÷ 2 < π ÷ 4 + x ÷ 2 < π ÷ 2; (b) −π ÷ 4 < x < 3π ÷ 4 ⇒ −π ÷ 2 < π ÷ 4 − x < π ÷ 2.",
+              "formula": "(a) cos x = cos²(x ÷ 2) − sin²(x ÷ 2) and 1 − sin x = (cos(x ÷ 2) − sin(x ÷ 2))²; (b) divide numerator & denominator by cos x.",
+              "substitution": "(a) Fraction = [cos(x ÷ 2) + sin(x ÷ 2)] ÷ [cos(x ÷ 2) − sin(x ÷ 2)] = [1 + tan(x ÷ 2)] ÷ [1 − tan(x ÷ 2)]. (b) Fraction = (1 − tan x) ÷ (1 + tan x).",
+              "calculation": "(a) tan⁻¹[tan(π ÷ 4 + x ÷ 2)] = π ÷ 4 + x ÷ 2. (b) tan⁻¹[tan(π ÷ 4 − x)] = π ÷ 4 − x.",
+              "finalAnswer": "(a) π ÷ 4 + x ÷ 2; (b) π ÷ 4 − x",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 29,
+              "exact_heading": "Exercise 2.2 Q3 & Q7 (Radical & Cubic Tangent Substitutions)",
+              "problem": "Simplify (a) tan⁻¹[(√(1 + x²) − 1) ÷ x] (x ≠ 0) and (b) tan⁻¹[(3a²x − x³) ÷ (a³ − 3ax²)] (|x| < a ÷ √3).",
+              "given": "Substitutions: (a) x = tan θ, θ ∈ (−π ÷ 2, π ÷ 2) − {0}; (b) x = a tan θ, θ ∈ (−π ÷ 6, π ÷ 6).",
+              "formula": "(a) 1 + tan²θ = sec²θ, (1 − cos θ) ÷ sin θ = tan(θ ÷ 2); (b) tan 3θ = (3 tan θ − tan³θ) ÷ (1 − 3 tan²θ).",
+              "substitution": "(a) (sec θ − 1) ÷ tan θ = (1 − cos θ) ÷ sin θ = [2 sin²(θ ÷ 2)] ÷ [2 sin(θ ÷ 2) cos(θ ÷ 2)]. (b) (3a³ tan θ − a³ tan³θ) ÷ (a³ − 3a³ tan²θ).",
+              "calculation": "(a) tan⁻¹[tan(θ ÷ 2)] = θ ÷ 2 = (1 ÷ 2) tan⁻¹x (valid since θ ÷ 2 ∈ (−π ÷ 4, π ÷ 4)). (b) tan⁻¹[tan 3θ] = 3θ = 3 tan⁻¹(x ÷ a) (valid since 3θ ∈ (−π ÷ 2, π ÷ 2)).",
+              "finalAnswer": "(a) (1 ÷ 2) tan⁻¹x; (b) 3 tan⁻¹(x ÷ a)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 31,
+              "exact_heading": "Miscellaneous Exercise Q14 (Extraneous Root Check in Inverse Trig Equation)",
+              "problem": "Solve sin⁻¹(1 − x) − 2 sin⁻¹x = π ÷ 2.",
+              "given": "x ∈ [0, 1] for both terms to be defined.",
+              "formula": "Isolate sin⁻¹(1 − x) = π ÷ 2 + 2 sin⁻¹x and take sin on both sides using sin(π ÷ 2 + θ) = cos θ = 1 − 2 sin²(θ ÷ 2).",
+              "substitution": "Let sin⁻¹x = θ ⇒ sin θ = x. Then 1 − x = sin(π ÷ 2 + 2θ) = cos 2θ = 1 − 2 sin²θ = 1 − 2x².",
+              "calculation": "1 − x = 1 − 2x² ⇒ 2x² − x = 0 ⇒ x(2x − 1) = 0 ⇒ x = 0 or x = 1 ÷ 2. Back-check: At x = 0: sin⁻¹(1) − 0 = π ÷ 2 (VALID!). At x = 1 ÷ 2: sin⁻¹(1 ÷ 2) − 2 sin⁻¹(1 ÷ 2) = −π ÷ 6 ≠ π ÷ 2 (EXTRANEOUS — rejected!).",
+              "finalAnswer": "x = 0 (only)",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Algebraic-to-Trigonometric Substitutions & Simplest Form (Ex 2.2 Q1–Q9)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 29,
+                  "type": "proof",
+                  "question": "Prove 3 sin⁻¹x = sin⁻¹(3x − 4x³) for x ∈ [−1 ÷ 2, 1 ÷ 2] (Ex 2.2 Q1) and evaluate tan[(1 ÷ 2)(sin⁻¹(2x ÷ (1 + x²)) + cos⁻¹((1 − y²) ÷ (1 + y²)))] (Ex 2.2 Q9: (x + y) ÷ (1 − xy))."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Half-Angle Simplifications & Composite Inverse Identities (Example 4, Misc Q8–Q10)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 31,
+                  "type": "proof",
+                  "question": "Prove cot⁻¹[(√(1 + sin x) + √(1 − sin x)) ÷ (√(1 + sin x) − √(1 − sin x))] = x ÷ 2 for x ∈ (0, π ÷ 4) (Misc Ex Q9) and Misc Ex Q10 using x = cos 2θ."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Inverse Trig Equations & Extraneous Root Filtering (Misc Ex Q11–Q14)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 31,
+                  "type": "numerical",
+                  "question": "Solve 2 tan⁻¹(cos x) = tan⁻¹(2 cosec x) (Misc Ex Q11: x = π ÷ 4) and tan⁻¹((1 − x) ÷ (1 + x)) = (1 ÷ 2) tan⁻¹x (x > 0, Misc Ex Q12: x = 1 ÷ √3)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Algebraic-to-Trigonometric Substitutions & Simplest Form (Ex 2.2 Q1–Q9)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "trigonometric substitution patterns radicals inverse trig",
+              "search_video_query": "animated short video trig substitution inverse trigonometry",
+              "diagram_type": "table",
+              "what_to_make": "Substitution lookup table: Expression Pattern (√(a²−x²), √(a²+x²), √(x²−a²), √((a−x)÷(a+x)), 3x−4x³, 4x³−3x) → Exact Substitution → Resulting Identity."
+            },
+            {
+              "concept_title": "Half-Angle Simplifications & Composite Inverse Identities (Example 4, Misc Q8–Q10)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "simplifying inverse trigonometric expressions step flowchart",
+              "search_video_query": "simplifying inverse trig expressions class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Simplification flowchart: Inspect inside expression → (1 ± cos x) use 2 sin²/cos²(x ÷ 2) | (1 ± sin x) use (cos x÷2 ± sin x÷2)² | (cos x ± sin x) divide by cos x → Check domain bounds → Cancel f⁻¹(f(·))."
+            },
+            {
+              "concept_title": "Inverse Trig Equations & Extraneous Root Filtering (Misc Ex Q11–Q14)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "right triangle conversion sin inverse tan",
+              "search_video_query": "solving inverse trig equations extraneous roots",
+              "diagram_type": "shape",
+              "what_to_make": "Right-triangle conversion visual for sin⁻¹(3 ÷ 5) ↔ tan⁻¹(3 ÷ 4) (3–4–5 triangle) and tan⁻¹x → sin θ = x ÷ √(1 + x²) with red 'Always Back-Substitute Roots!' warning box."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

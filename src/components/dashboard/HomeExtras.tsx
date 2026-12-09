@@ -7,65 +7,70 @@ import type { StudyPlanData } from './StudyPlannerCard'
 import {
   KIND_META,
   ScheduleState,
-  daysBetween,
   endTime,
   getInitialScheduleSnapshot,
-  getMissedTasks,
   hydrateAndReconcileSchedule,
   saveSchedule,
   sortTasks,
   subscribeSchedule,
   todayISO,
 } from '@/lib/schedule/scheduleStore'
+import {
+  ModuleCandidate,
+  defaultCrashCourseSelectedDate,
+  ensureCrashCourseInSchedule,
+  getCrashCourseDayByDate,
+} from '@/lib/schedule/crashCourseSchedule'
+import { ToolsHubView } from './tools/ToolsHubView'
+import { evaluateCrashDayUnlock, isMainCourseLaunched, ProgramEntitlementSummary } from '@/lib/programAccess'
 
-interface Tool {
-  id: string
-  title: string
-  blurb: string
-  icon: string
-  href?: string
-  onClick?: () => void
-  soon?: boolean
-}
-
-interface HomeExtrasProps {
+export interface HomeExtrasProps {
   userId: string
   studyPlan?: StudyPlanData | null
   activeModuleId?: string | null
-  onOpenQuiz: () => void
+  activeModuleTitle?: string | null
+  classLevel?: string | null
+  entitlement?: ProgramEntitlementSummary | null
+  candidates?: ModuleCandidate[]
+  onOpenQuiz?: () => void
   onOpenSchedule?: () => void
   onOpenPractice?: () => void
   onOpenSyllabus?: () => void
+  onOpenTools?: () => void
 }
 
-/** Study tools grid + live today's schedule snapshot synced with Supabase & multi-tier cache. */
 export function HomeExtras({
   userId,
   studyPlan,
   activeModuleId,
+  activeModuleTitle,
+  classLevel = 'Class 9',
+  entitlement,
+  candidates = [],
   onOpenQuiz,
   onOpenSchedule,
-  onOpenPractice,
-  onOpenSyllabus,
+  onOpenTools,
 }: HomeExtrasProps) {
-  const [schedule, setSchedule] = useState<ScheduleState>(() =>
-    getInitialScheduleSnapshot(userId, studyPlan, studyPlan?.target_exam_date || null)
-  )
-  const [mounted, setMounted] = useState(false)
+  const [schedule, setSchedule] = useState<ScheduleState>(() => {
+    const base = getInitialScheduleSnapshot(userId, studyPlan, studyPlan?.target_exam_date || null)
+    return ensureCrashCourseInSchedule(base, { classLevel, candidates })
+  })
 
   useEffect(() => {
     const reconciled = hydrateAndReconcileSchedule(userId, studyPlan, studyPlan?.target_exam_date || null)
-    setSchedule(reconciled)
-    setMounted(true)
-    return subscribeSchedule(userId, (next) => setSchedule(next))
-  }, [userId, studyPlan])
+    const enriched = ensureCrashCourseInSchedule(reconciled, { classLevel, candidates })
+    setSchedule(enriched)
+    return subscribeSchedule(userId, (next) =>
+      setSchedule(ensureCrashCourseInSchedule(next, { classLevel, candidates }))
+    )
+  }, [userId, studyPlan, classLevel, candidates])
 
   const today = todayISO()
-  const todayTasks = sortTasks(schedule.tasks.filter((t) => t.date === today))
-  const missed = mounted ? getMissedTasks(schedule, today).length : 0
-  const nextExam = schedule.exams
-    .filter((e) => e.date >= today)
-    .sort((a, b) => a.date.localeCompare(b.date))[0]
+  const focusDate = defaultCrashCourseSelectedDate(today)
+  const ccDay = getCrashCourseDayByDate(focusDate, classLevel)
+  const focusTasks = sortTasks(schedule.tasks.filter((t) => t.date === focusDate && t.id.startsWith('cc-')))
+  const focusDone = focusTasks.filter((t) => t.done).length
+  const dayNum = ccDay?.dayNumber ?? 1
 
   const toggleTaskDone = (taskId: string) => {
     const next = saveSchedule(userId, {
@@ -76,235 +81,196 @@ export function HomeExtras({
   }
 
   const handleScheduleNav = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (onOpenSchedule && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+    if (onOpenSchedule && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
       e.preventDefault()
       onOpenSchedule()
     }
   }
 
-  const revisionHref = activeModuleId
-    ? `/dashboard/${userId}/class/${activeModuleId}?mode=review`
-    : `/dashboard/${userId}/class?mode=review`
-
-  const tools: Tool[] = [
-    {
-      id: 'quiz',
-      title: 'Chapter quiz',
-      blurb: '10 board-pattern MCQs on your current lesson',
-      icon: 'quiz',
-      onClick: onOpenQuiz,
-    },
-    {
-      id: 'revision',
-      title: 'Rapid revision',
-      blurb: '60-second last-minute recap with your tutor',
-      icon: 'bolt',
-      href: revisionHref,
-    },
-    {
-      id: 'pyq',
-      title: 'PYQ solver',
-      blurb: 'Past-year board questions, solved step by step',
-      icon: 'history_edu',
-      onClick: onOpenPractice,
-      href: onOpenPractice ? undefined : `/dashboard/${userId}/practice`,
-    },
-    {
-      id: 'syllabus-map',
-      title: 'Chapter map',
-      blurb: 'Subtopics, formulas & lesson roadmap for your class',
-      icon: 'account_tree',
-      onClick: onOpenSyllabus,
-      href: onOpenSyllabus ? undefined : `/dashboard/${userId}/syllabus`,
-    },
-    {
-      id: 'flashcards',
-      title: 'Flashcards',
-      blurb: 'Spaced-repetition cards for formulas & definitions',
-      icon: 'style',
-      soon: true,
-    },
-    {
-      id: 'mock',
-      title: 'Mock exam',
-      blurb: 'Timed board paper with step-marking feedback',
-      icon: 'timer',
-      soon: true,
-    },
-    {
-      id: 'blitz',
-      title: 'Morning blitz',
-      blurb: '10-minute exam-day sprint',
-      icon: 'wb_twilight',
-      soon: true,
-    },
-    {
-      id: 'notebook',
-      title: 'Notebook check',
-      blurb: 'Snap your work, get step-by-step error check',
-      icon: 'photo_camera',
-      soon: true,
-    },
-  ]
+  const mainLaunched = isMainCourseLaunched()
 
   return (
     <>
-      {/* Today at a glance from the schedule */}
-      <section aria-labelledby="glance-heading" className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <section aria-labelledby="todays-plan-heading" className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <DashCard size="md" className="space-y-4 lg:col-span-8">
           <SectionHeader
             as="h3"
-            title={<span id="glance-heading">From your schedule</span>}
+            title={<span id="todays-plan-heading">Today&apos;s plan</span>}
             description={
-              todayTasks.length
-                ? `${todayTasks.filter((t) => t.done).length} of ${todayTasks.length} done today`
-                : 'No tasks planned for today.'
+              focusTasks.length
+                ? `Day ${dayNum} · ${focusDone} of ${focusTasks.length} completed`
+                : ccDay?.holidayTitle || 'Scheduled rest day'
             }
             action={
               <Link
                 href={`/dashboard/${userId}/schedule`}
                 onClick={handleScheduleNav}
-                className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                className="inline-flex items-center gap-1 rounded-md text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
               >
-                Open schedule
+                <span>Full schedule</span>
                 <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_forward</span>
               </Link>
             }
           />
-          {todayTasks.length ? (
+
+          {focusTasks.length > 0 ? (
             <ul className="divide-y divide-border-subtle">
-              {todayTasks.slice(0, 4).map((t) => (
-                <li key={t.id} className="flex items-center gap-3 py-2.5">
-                  <button
-                    type="button"
-                    onClick={() => toggleTaskDone(t.id)}
-                    aria-pressed={t.done}
-                    aria-label={t.done ? `Mark "${t.title}" not done` : `Mark "${t.title}" done`}
-                    className={`flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded border transition-colors ${
-                      t.done
-                        ? 'border-secondary bg-secondary text-white'
-                        : 'border-border-strong hover:border-secondary'
-                    }`}
-                  >
-                    {t.done && <span aria-hidden="true" className="material-symbols-outlined text-sm">check</span>}
-                  </button>
-                  <span className="w-24 shrink-0 font-mono text-xs text-ink-muted">
-                    {t.start}–{endTime(t.start, t.durationMin)}
-                  </span>
-                  <span
-                    className={`min-w-0 flex-1 truncate text-sm ${
-                      t.done ? 'text-ink-muted line-through' : 'text-ink-primary'
-                    }`}
-                  >
-                    {t.title}
-                  </span>
-                  {t.moduleId && !t.done && (t.kind === 'lesson' || t.kind === 'practice') ? (
-                    <Link
-                      href={`/dashboard/${userId}/class/${t.moduleId}`}
-                      className="text-xs font-semibold text-primary hover:underline"
+              {focusTasks.map((t) => {
+                const unlock = evaluateCrashDayUnlock({
+                  dayNumber: dayNum,
+                  date: t.date,
+                  hasCrashCourse: Boolean(entitlement?.hasCrashCourse),
+                  purchasedClassLevel: entitlement?.lockedClassLevel,
+                  targetClassLevel: classLevel,
+                  todayIso: today,
+                })
+                const isLocked = !unlock.unlocked
+                return (
+                  <li key={t.id} className="flex items-center gap-3 py-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleTaskDone(t.id)}
+                      aria-pressed={t.done}
+                      aria-label={t.done ? `Mark "${t.title}" not done` : `Mark "${t.title}" done`}
+                      className={`flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                        t.done
+                          ? 'border-accent-sage bg-accent-sage text-white'
+                          : 'border-border-strong bg-surface hover:border-accent-sage'
+                      }`}
                     >
-                      Start
-                    </Link>
-                  ) : (
-                    <span className="hidden text-xs text-ink-muted sm:inline">{KIND_META[t.kind].label}</span>
-                  )}
-                </li>
-              ))}
+                      {t.done && <span aria-hidden="true" className="material-symbols-outlined text-sm">check</span>}
+                    </button>
+                    <span className="hidden w-24 shrink-0 font-mono text-xs tabular-nums text-ink-muted sm:inline-block">
+                      {t.start}–{endTime(t.start, t.durationMin)}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p
+                        className={`truncate text-sm font-medium ${
+                          t.done ? 'text-ink-muted line-through' : 'text-ink-primary'
+                        }`}
+                      >
+                        {t.title}
+                      </p>
+                      <p className="text-xs text-ink-muted sm:hidden tabular-nums">
+                        {t.start}–{endTime(t.start, t.durationMin)} · {KIND_META[t.kind].label}
+                      </p>
+                    </div>
+                    {t.kind === 'lesson' ? (
+                      isLocked ? (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border-subtle bg-canvas-soft/80 px-2.5 py-1 text-[11px] font-medium text-ink-muted backdrop-blur-xs">
+                          <span aria-hidden="true" className="material-symbols-outlined text-xs">lock</span>
+                          <span>{unlock.reason === 'crash_before_date' ? 'Coming soon' : 'Crash Course'}</span>
+                        </span>
+                      ) : !t.id.startsWith('cc-') && t.moduleId && !mainLaunched ? (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border-subtle bg-canvas-soft/80 px-2.5 py-1 text-[11px] font-medium text-ink-muted backdrop-blur-xs">
+                          Coming soon
+                        </span>
+                      ) : (
+                        <Link
+                          href={
+                            t.moduleId
+                              ? `/dashboard/${userId}/class/${t.moduleId}?crashcourse&day=${dayNum}`
+                              : `/dashboard/${userId}/class?crashcourse&day=${dayNum}`
+                          }
+                          className="shrink-0 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                        >
+                          {t.done ? 'Review' : 'Start class'}
+                        </Link>
+                      )
+                    ) : t.kind === 'mock' ? (
+                      isLocked ? (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border-subtle bg-canvas-soft/80 px-2.5 py-1 text-[11px] font-medium text-ink-muted backdrop-blur-xs">
+                          Coming soon
+                        </span>
+                      ) : (
+                        <Link
+                          href={`/dashboard/${userId}/tool/mock-test?day=${dayNum}`}
+                          className="shrink-0 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                        >
+                          Open mock
+                        </Link>
+                      )
+                    ) : (
+                      <Link
+                        href={`/dashboard/${userId}/practice?date=${focusDate}`}
+                        className="shrink-0 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                      >
+                        Practice
+                      </Link>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           ) : (
-            <Link
-              href={`/dashboard/${userId}/schedule`}
-              onClick={handleScheduleNav}
-              className="flex items-center gap-3 rounded-lg border border-dashed border-border-strong p-4 text-sm text-ink-secondary hover:bg-canvas-soft"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-primary">auto_awesome</span>
-              Build a day-by-day exam plan with AI in under a minute
-            </Link>
-          )}
-          {missed > 0 && (
-            <Link
-              href={`/dashboard/${userId}/schedule`}
-              onClick={handleScheduleNav}
-              className="flex items-center gap-2 text-sm text-accent-warm hover:underline"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-base">event_busy</span>
-              {missed} missed task{missed === 1 ? '' : 's'} waiting to be rescheduled
-            </Link>
-          )}
-        </DashCard>
-
-        <DashCard tone="soft" size="md" className="flex flex-col justify-between gap-3 lg:col-span-4">
-          <p className="text-sm text-ink-muted">Exam countdown</p>
-          {nextExam ? (
-            <>
-              <p className="flex items-baseline gap-2" suppressHydrationWarning>
-                <span className="font-editorial text-4xl leading-none text-ink-primary">
-                  {daysBetween(today, nextExam.date)}
-                </span>
-                <span className="text-sm text-ink-muted">days</span>
-              </p>
-              <p className="text-sm text-ink-secondary">until {nextExam.name}</p>
-            </>
-          ) : (
             <p className="text-sm text-ink-secondary">
-              Add your exam dates in{' '}
-              <Link
-                href={`/dashboard/${userId}/schedule`}
-                onClick={handleScheduleNav}
-                className="font-medium text-primary hover:underline"
-              >
-                Schedule
-              </Link>{' '}
-              to see a countdown here.
+              {ccDay?.holidayTitle || 'Open the schedule to view upcoming sessions.'}
             </p>
           )}
         </DashCard>
+
+        <DashCard tone="soft" size="md" className="flex flex-col justify-between gap-4 lg:col-span-4">
+          <div className="space-y-3">
+            <div className="space-y-1">
+              <h3 className="font-editorial text-xl text-ink-primary">Quick actions</h3>
+              <p className="text-xs text-ink-muted tabular-nums">
+                Day {dayNum} · {focusDate}
+              </p>
+            </div>
+            <div className="space-y-2">
+              {activeModuleId && onOpenQuiz && (
+                <button
+                  type="button"
+                  onClick={onOpenQuiz}
+                  className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-left text-sm font-medium text-ink-primary transition-colors hover:border-border-strong hover:bg-canvas active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                >
+                  <span className="truncate pr-2">
+                    Chapter quiz{activeModuleTitle ? `: ${activeModuleTitle.split(':')[0]}` : ''}
+                  </span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-base text-secondary">quiz</span>
+                </button>
+              )}
+              <Link
+                href={
+                  activeModuleId
+                    ? `/dashboard/${userId}/class/${activeModuleId}?mode=review`
+                    : `/dashboard/${userId}/class?mode=review`
+                }
+                className="flex w-full items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-border-strong hover:bg-canvas active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+              >
+                <span>5-min flash review</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-base text-primary">history_edu</span>
+              </Link>
+              <Link
+                href={`/dashboard/${userId}/practice`}
+                className="flex w-full items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-border-strong hover:bg-canvas active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+              >
+                <span>Due practice sets</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-base text-ink-muted">arrow_forward</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="border-t border-border-subtle pt-3">
+            <Link
+              href={`/dashboard/${userId}/schedule`}
+              onClick={handleScheduleNav}
+              className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2"
+            >
+              <span aria-hidden="true" className="material-symbols-outlined text-sm">calendar_month</span>
+              <span>45-day calendar</span>
+            </Link>
+          </div>
+        </DashCard>
       </section>
 
-      {/* Study tools */}
-      <section aria-labelledby="tools-heading" className="space-y-4">
-        <SectionHeader
-          title={<span id="tools-heading">Study tools</span>}
-          description="Quick ways to learn, revise and test yourself."
-        />
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {tools.map((tool) => {
-            const inner = (
-              <>
-                <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle bg-canvas-soft text-primary">
-                    <span aria-hidden="true" className="material-symbols-outlined text-xl">{tool.icon}</span>
-                  </span>
-                  {tool.soon && (
-                    <span className="rounded-full bg-canvas-soft px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-ink-muted">
-                      Soon
-                    </span>
-                  )}
-                </div>
-                <div>
-                  <p className="font-semibold text-ink-primary">{tool.title}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-ink-secondary">{tool.blurb}</p>
-                </div>
-              </>
-            )
-            const cls = `flex h-full flex-col gap-3 rounded-xl border border-border-subtle bg-surface p-4 text-left shadow-soft transition-colors ${
-              tool.soon ? 'cursor-default opacity-75' : 'cursor-pointer hover:border-ink-muted'
-            }`
-            if (tool.href) {
-              return (
-                <Link key={tool.id} href={tool.href} className={cls}>
-                  {inner}
-                </Link>
-              )
-            }
-            return (
-              <button key={tool.id} type="button" className={cls} disabled={tool.soon} onClick={tool.onClick}>
-                {inner}
-              </button>
-            )
-          })}
-        </div>
-      </section>
+      <ToolsHubView
+        userId={userId}
+        classLevel={classLevel}
+        compact
+        maxCards={3}
+        onOpenTools={onOpenTools}
+      />
     </>
   )
 }

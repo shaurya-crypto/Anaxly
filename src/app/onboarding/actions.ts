@@ -8,6 +8,7 @@ import {
   invalidateUserEnrollmentsCache,
   invalidateUserProgressCache,
 } from '@/lib/cache/dataCache'
+import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 
 // Strictly Classes 6 to 12 only (CBSE, ICSE, IB)
 const VALID_CLASSES = [
@@ -67,7 +68,10 @@ export async function completeOnboardingAction(data: Phase4OnboardingData) {
     ? data.age
     : null
 
-  const classLevel = VALID_CLASSES.includes(data.classLevel) ? data.classLevel : 'Class 10'
+  const waitlistEntitlement = await getWaitlistEntitlementForEmail(user.email)
+  const requestedClass = VALID_CLASSES.includes(data.classLevel) ? data.classLevel : 'Class 10'
+  // Purchased waitlist Crash Course plan (crash9..crash12) fixes grade permanently.
+  const classLevel = waitlistEntitlement.lockedClassLevel || requestedClass
   const targetBoard = VALID_BOARDS.includes(data.targetBoard) ? data.targetBoard : 'CBSE'
   
   const careerAspiration = typeof data.careerAspiration === 'string'
@@ -134,16 +138,30 @@ export async function completeOnboardingAction(data: Phase4OnboardingData) {
 
   // 4. Auto-enroll student into the first chapter capsule for their class and board
   try {
-    let query = supabase
+    // Prefer Crash Course module for auto-enrollment during Crash Course launch
+    const { data: crashCurriculums } = await supabase
       .from('curriculums')
       .select('id, title')
       .eq('class_level', classLevel)
       .eq('is_published', true)
+      .eq('board', targetBoard)
+      .eq('course_mode', 'crash_course')
+      .limit(1)
 
-    // Try matching board first
-    const { data: boardCurriculums } = await query.eq('board', targetBoard).limit(1)
+    let matchedCurriculum =
+      crashCurriculums && crashCurriculums.length > 0 ? crashCurriculums[0] : null
 
-    let matchedCurriculum = boardCurriculums && boardCurriculums.length > 0 ? boardCurriculums[0] : null
+    if (!matchedCurriculum) {
+      const query = supabase
+        .from('curriculums')
+        .select('id, title')
+        .eq('class_level', classLevel)
+        .eq('is_published', true)
+
+      const { data: boardCurriculums } = await query.eq('board', targetBoard).limit(1)
+      matchedCurriculum =
+        boardCurriculums && boardCurriculums.length > 0 ? boardCurriculums[0] : null
+    }
 
     // Fallback to any published curriculum for this class level
     if (!matchedCurriculum) {

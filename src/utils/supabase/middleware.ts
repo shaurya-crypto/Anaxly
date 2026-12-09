@@ -27,21 +27,12 @@ export async function updateSession(request: NextRequest) {
     pathname.startsWith('/landing_images') ||
     pathname.startsWith('/audio') ||
     pathname.startsWith('/avatars') ||
+    pathname.startsWith('/headaudio') ||
     pathname.startsWith('/templates') ||
     pathname.startsWith('/worklets') ||
-    /\.(?:svg|png|jpg|jpeg|gif|webp|ico|wav|mp3|ogg|m4a|mp4|webm|woff|woff2|ttf|eot|json|css|js)$/i.test(pathname)
+    /\.(?:svg|png|jpg|jpeg|gif|webp|ico|wav|mp3|ogg|m4a|mp4|webm|woff|woff2|ttf|eot|json|css|js|mjs|glb|bin)$/i.test(pathname)
 
   if (isStaticAsset) {
-    return supabaseResponse
-  }
-
-  // 1b. Development-only UI preview (mock data, no Supabase). Disabled in production
-  // and unless ENABLE_DEV_PREVIEW=true is set explicitly in the local environment.
-  if (
-    pathname.startsWith('/dev-preview') &&
-    process.env.NODE_ENV !== 'production' &&
-    process.env.ENABLE_DEV_PREVIEW === 'true'
-  ) {
     return supabaseResponse
   }
 
@@ -59,12 +50,6 @@ export async function updateSession(request: NextRequest) {
   if (PUBLIC_PATHS.has(pathname)) {
     return supabaseResponse
   }
-
-  // 3. E2E test bypass for automated Playwright verification (strictly disabled in production)
-  const isE2ETest =
-    process.env.NODE_ENV !== 'production' &&
-    (request.cookies.get('playwright_e2e')?.value === 'true' ||
-      request.headers.get('x-playwright-test') === 'true')
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -140,10 +125,6 @@ export async function updateSession(request: NextRequest) {
 
   // CASE A: User is NOT authenticated (Not logged in / hasn't signed up)
   if (!user) {
-    if (isE2ETest && isOnboardingPage) {
-      return supabaseResponse
-    }
-
     // Block /onboarding and /dashboard for unauthenticated users -> redirect to /login
     if (isOnboardingPage || isDashboardPage) {
       const url = request.nextUrl.clone()

@@ -1,0 +1,340 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 9,
+      "chapter_title": "Straight Lines",
+      "session_count": 3,
+      "ncert_pdf_filename": "kemh109.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-05",
+          "2027-01-06",
+          "2027-01-07"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Slope m = tan θ = (y₂ − y₁)/(x₂ − x₁), Collinearity & Parallel/Perpendicular Slopes",
+          "Acute Angle Between Two Lines: tan θ = |(m₂ − m₁)/(1 + m₁m₂)|",
+          "Five Equation Forms (Axes-Parallel, Point-Slope, Two-Point, Slope-Intercept, Intercept)",
+          "Perpendicular Distance of a Point from a Line d = |Ax₁ + By₁ + C|/√(A² + B²)",
+          "Distance Between Parallel Lines d = |C₁ − C₂|/√(A² + B²) (Equalise A, B First!)",
+          "Foot of Perpendicular, Mirror Image of a Point, Concurrency & Distance Along a Line"
+        ],
+        "summary_60s": [
+          "Slope m = tan θ (0° ≤ θ < 180°, θ ≠ 90°) = (y₂ − y₁)/(x₂ − x₁). Horizontal line: m = 0 (y = a); vertical line: m undefined (x = b). Parallel ⇔ m₁ = m₂; Perpendicular ⇔ m₁m₂ = −1; Collinear A, B, C ⇔ slope(AB) = slope(BC).",
+          "Acute angle θ between two non-vertical lines: tan θ = |(m₂ − m₁)/(1 + m₁m₂)|. Because of the modulus | · |, finding a second line at angle θ to a given line ALWAYS yields TWO slopes (Example 2, Fig. 9.7)!",
+          "Five forms of line equation: (1) Horizontal y = ±a, Vertical x = ±b; (2) Point-slope y − y₀ = m(x − x₀); (3) Two-point y − y₁ = [(y₂ − y₁)/(x₂ − x₁)](x − x₁); (4) Slope-intercept y = mx + c (y-intercept c) or y = m(x − d) (x-intercept d); (5) Intercept form x/a + y/b = 1.",
+          "General line Ax + By + C = 0 has slope m = −A/B, y-intercept −C/B, x-intercept −C/A. Line parallel to Ax + By + C = 0 is Ax + By + k = 0; line perpendicular to it is Bx − Ay + k = 0 (swap A, B and flip middle sign!).",
+          "Perpendicular distance from P(x₁, y₁) to Ax + By + C = 0 is d = |Ax₁ + By₁ + C| ÷ √(A² + B²). Distance between parallel lines Ax + By + C₁ = 0 and Ax + By + C₂ = 0 is d = |C₁ − C₂| ÷ √(A² + B²) — CRITICAL: make A and B IDENTICAL in both equations before subtracting C₁ − C₂!",
+          "Mirror image Q(h, k) of P(x₁, y₁) in line L (Example 13, Misc. Ex. Q17): use TWO conditions — (1) slope(PQ) × slope(L) = −1, and (2) midpoint ((h + x₁)/2, (k + y₁)/2) lies on L!"
+        ],
+        "flashcards": [
+          {
+            "front": "A line makes an angle of 30° with the positive y-axis measured anticlockwise. What is its slope (Ex. 9.1 Q7)?",
+            "back": "Inclination θ is ALWAYS measured anticlockwise from the POSITIVE X-AXIS! Here θ = 90° + 30° = 120° ⇒ m = tan 120° = −√3!",
+            "tag": "Inclination Trap"
+          },
+          {
+            "front": "Why does Example 2 (finding slope m₂ making 45° with slope m₁ = 1/2) give TWO answers (3 and −1/3)?",
+            "back": "Because two distinct lines can cut a given line at 45° — one tilted 45° anticlockwise and one 45° clockwise! Removing the modulus in |(m − 1/2)/(1 + m/2)| = 1 gives BOTH ±1 cases.",
+            "tag": "Modulus 2-Line Rule"
+          },
+          {
+            "front": "Find the distance between parallel lines 9x + 6y − 7 = 0 and 3x + 2y + 6 = 0 (Misc. Ex. Q20 setup!).",
+            "back": "NEVER subtract −7 and 6 directly! First match coefficients: divide first by 3 → 3x + 2y − 7/3 = 0 (or multiply second by 3 → 9x + 6y + 18 = 0). Then d = |6 − (−7/3)|/√(3² + 2²) = (25/3)/√13 = 25/(3√13)!",
+            "tag": "#1 Parallel-Distance Trap"
+          },
+          {
+            "front": "What is the line EQUIDISTANT from parallel lines Ax + By + C₁ = 0 and Ax + By + C₂ = 0 (Misc. Ex. Q20)?",
+            "back": "Match A and B first, then average the constants: Ax + By + (C₁ + C₂)/2 = 0! For 9x + 6y − 7 = 0 and 9x + 6y + 18 = 0 → 9x + 6y + 11/2 = 0 ⇒ 18x + 12y + 11 = 0!",
+            "tag": "Mid-Line Shortcut"
+          },
+          {
+            "front": "If P(a, b) is the midpoint of a line segment intercepted between the coordinate axes, what is the line's equation (Ex. 9.2 Q17)?",
+            "back": "x-intercept = 2a, y-intercept = 2b ⇒ x/(2a) + y/(2b) = 1 ⇒ x/a + y/b = 2!",
+            "tag": "Intercept Staple"
+          },
+          {
+            "front": "How do you prove 1/p² = 1/a² + 1/b² where p is perpendicular distance from origin to x/a + y/b = 1 (Ex. 9.3 Q17)?",
+            "back": "Distance from (0, 0) to (1/a)x + (1/b)y − 1 = 0 is p = |0 + 0 − 1| ÷ √(1/a² + 1/b²) ⇒ squaring & inverting gives 1/p² = 1/a² + 1/b²!",
+            "tag": "Classic 3-Mark Proof"
+          },
+          {
+            "front": "How do you find the reflection point A on the x-axis for a ray from P(1, 2) reflecting to Q(5, 3) (Misc. Ex. Q21)?",
+            "back": "Reflect P(1, 2) across the x-axis to P′(1, −2) (or use equal inclination slopes: −(2)/(1 − a) = 3/(5 − a))! Line P′Q hits x-axis at A(13/5, 0)!",
+            "tag": "Optics-Line Gem"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find x if the line through (−2, 6) and (4, 8) is perpendicular to the line through (8, 12) and (x, 24) (Example 3).",
+            "answer": "m₁ = (8 − 6)/(4 + 2) = 1/3; m₂ = (24 − 12)/(x − 8) = 12/(x − 8). m₁m₂ = −1 ⇒ 4/(x − 8) = −1 ⇒ x = 4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "m₁ = 1/3, m₂ = 12/(x − 8)",
+              "m₁m₂ = −1 ⇒ x = 4"
+            ]
+          },
+          {
+            "question": "Find the acute angle between √3 x + y = 1 and x + √3 y = 1 (Ex. 9.3 Q8).",
+            "answer": "m₁ = −√3, m₂ = −1/√3. tan θ = |(−1/√3 + √3)/(1 + 1)| = |(2/√3)/2| = 1/√3 ⇒ θ = 30° (obtuse = 150°).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "m₁ = −√3, m₂ = −1/√3",
+              "tan θ = 1/√3 ⇒ 30°"
+            ]
+          },
+          {
+            "question": "Find the equation of the line through (2, 3) cutting off equal intercepts on the coordinate axes (Ex. 9.2 Q11).",
+            "answer": "x/a + y/a = 1 ⇒ x + y = a. Passes through (2, 3) ⇒ a = 5 ⇒ x + y = 5.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Intercept form x + y = a",
+              "Substitute (2, 3) → x + y = 5"
+            ]
+          },
+          {
+            "question": "Find the distance of (3, −5) from 3x − 4y − 26 = 0 (Example 9) and between 15x + 8y − 34 = 0 and 15x + 8y + 31 = 0 (Ex. 9.3 Q5).",
+            "answer": "(i) |3(3) − 4(−5) − 26|/√(9 + 16) = |3|/5 = 3/5. (ii) |31 − (−34)|/√(225 + 64) = 65/17.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Point-line d = 3/5",
+              "Parallel-line d = 65/17"
+            ]
+          },
+          {
+            "question": "Find k if the lines 2x + y − 3 = 0, 5x + ky − 3 = 0, and 3x − y − 2 = 0 are concurrent (Example 11).",
+            "answer": "Add 1st & 3rd: 5x − 5 = 0 ⇒ x = 1, y = 1. Plug (1, 1) into 2nd: 5(1) + k(1) − 3 = 0 ⇒ k = −2.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Intersection (1, 1)",
+              "Substitute → k = −2"
+            ]
+          },
+          {
+            "question": "Find the points on the x-axis whose distance from x/3 + y/4 = 1 is 4 units (Ex. 9.3 Q4).",
+            "answer": "Line is 4x + 3y − 12 = 0; point (a, 0): |4a − 12|/5 = 4 ⇒ |4a − 12| = 20 ⇒ 4a − 12 = ±20 ⇒ a = 8 or a = −2 → (8, 0) and (−2, 0).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Set |4a − 12|/5 = 4",
+              "Both points (8, 0) and (−2, 0)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-05",
+          "title": "Session 1: Slope, Collinearity, Parallelism, Perpendicularity & Angle Between Lines",
+          "description": "Recall 2D distance/section/triangle-area foundations, derive slope m = tan θ = (y₂ − y₁)/(x₂ − x₁) (Figs. 9.2–9.3), prove parallelism (m₁ = m₂) and perpendicularity (m₁m₂ = −1) criteria, and master the acute-angle formula tan θ = |(m₂ − m₁)/(1 + m₁m₂)| (Examples 1–3, Ex. 9.1).",
+          "subtopics": [
+            "2D coordinate recall: distance, section, midpoint, triangle area & collinearity",
+            "Inclination θ ∈ [0°, 180°), slope m = tan θ = (y₂ − y₁)/(x₂ − x₁) (Figs. 9.2–9.3, Example 1)",
+            "Parallel (m₁ = m₂) & perpendicular (m₁m₂ = −1) tests without Pythagoras/distance formula (Figs. 9.4–9.5, Ex. 9.1 Q6, Q8)",
+            "Angle between two lines tan θ = |(m₂ − m₁)/(1 + m₁m₂)| & two-slope modulus solutions (Examples 2–3, Figs. 9.6–9.7, Ex. 9.1 Q10)"
+          ],
+          "key_concepts": [
+            "Slope from Inclination vs Two Points & Collinearity Test",
+            "Slope Proofs of Right Triangles & Parallelograms",
+            "Angle-Between-Lines Formula & Both Modulus Branches"
+          ],
+          "success_criteria": "Can determine slopes in any quadrant, prove geometric shapes using slope criteria alone, and solve two-slope angle problems cleanly without dropping the negative branch of | · |.",
+          "common_misconceptions": [
+            "Dropping the modulus in tan θ = |(m₂ − m₁)/(1 + m₁m₂)| and missing the second valid line slope!",
+            "Measuring inclination from the y-axis or clockwise instead of anticlockwise from the positive x-axis."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Slope & Angle Between Lines",
+              "definition": "Slope m = tan θ = (y₂ − y₁)/(x₂ − x₁) (x₁ ≠ x₂). Acute angle θ between lines of slopes m₁, m₂ satisfies tan θ = |(m₂ − m₁)/(1 + m₁m₂)| (1 + m₁m₂ ≠ 0).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Example 2 (Two Slopes at 45°) & Exercise 9.1 Q10 (Slope = 2m)",
+              "problem": "The slope of one line is double the slope of another line. If the tangent of the angle between them is 1/3, find all possible pairs of slopes.",
+              "given": "m₁ = m, m₂ = 2m; tan θ = 1/3.",
+              "formula": "tan θ = |(m₂ − m₁)/(1 + m₁m₂)|.",
+              "substitution": "1/3 = |(2m − m)/(1 + 2m²)| = |m/(1 + 2m²)|.",
+              "calculation": "Step 1: Since 1 + 2m² > 0 always, remove modulus via ± signs: m/(1 + 2m²) = 1/3 OR m/(1 + 2m²) = −1/3.\nStep 2 (Case +): 2m² − 3m + 1 = 0 ⇒ (2m − 1)(m − 1) = 0 ⇒ m = 1/2 or m = 1 → pairs (1/2, 1) and (1, 2).\nStep 3 (Case −): 2m² + 3m + 1 = 0 ⇒ (2m + 1)(m + 1) = 0 ⇒ m = −1/2 or m = −1 → pairs (−1/2, −1) and (−1, −2).",
+              "finalAnswer": "Four slope pairs: (1/2, 1), (1, 2), (−1/2, −1), (−1, −2).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Slope Proofs of Right Triangles & Parallelograms",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "proof",
+                  "question": "Without using Pythagoras theorem or distance formula, show that (4, 4), (3, 5), (−1, −1) form a right triangle and (−2, −1), (4, 0), (3, 3), (−3, 2) form a parallelogram."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Angle-Between-Lines Formula & Both Modulus Branches",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "two lines making 45 degree angle with given line NCERT fig 9.7",
+              "search_video_query": "slope and angle between two lines class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 9.7 showing base line L (m = 1/2) intersected at 45° by BOTH L₂ (m = 3) and L₁ (m = −1/3), visually proving why the modulus equation produces two perpendicular solutions."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-06",
+          "title": "Session 2: Five Forms of the Equation of a Line & General Form Conversions",
+          "description": "Derive and deploy all five NCERT line forms—axes-parallel, point-slope, two-point, slope-intercept, and intercept form (Examples 4–8, Figs. 9.8–9.13)—and solve median, right-bisector, section-between-axes, and linear-model problems (Ex. 9.2 & Ex. 9.3 Q1–Q2, Q6–Q7, Q10–Q14).",
+          "subtopics": [
+            "Horizontal (y = ±a) & vertical (x = ±b) lines (Example 4, Figs. 9.8–9.9)",
+            "Point-slope y − y₀ = m(x − x₀) & Two-point form (Examples 5–6, Figs. 9.10–9.11)",
+            "Slope-intercept y = mx + c and x-intercept form y = m(x − d) (Example 7, Fig. 9.12)",
+            "Intercept form x/a + y/b = 1 & intercept-sum/section-between-axes problems (Example 8, Fig. 9.13, Ex. 9.2 Q11–Q12, Q17–Q18)",
+            "General form Ax + By + C = 0 reduction to slope-intercept & intercept forms (Ex. 9.3 Q1–Q2)"
+          ],
+          "key_concepts": [
+            "Selecting the Optimal Line Form from Given Data",
+            "Intercept-Form Puzzles (Sum/Product of Intercepts & Axis-Segment Ratios)",
+            "Perpendicular-Bisector, Median & Parallel/Perpendicular Family Tricks"
+          ],
+          "success_criteria": "Can pick the fastest line equation form immediately, solve quadratic intercept problems (Ex. 9.2 Q12 & Misc. Ex. Q2), and find right bisectors, medians, and altitudes cleanly.",
+          "common_misconceptions": [
+            "Writing y = mx + d instead of y = m(x − d) when x-intercept d (not y-intercept!) is given!",
+            "Forgetting to check both signs or both roots in intercept-sum/product quadratics (Ex. 9.2 Q12 gives TWO valid lines: x + 2y = 6 and 2x + y = 6!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Intercept Form of a Line",
+              "definition": "Equation of a line making non-zero x-intercept a and y-intercept b on the coordinate axes is x/a + y/b = 1.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Exercise 9.2 Q12 (Sum of Intercepts) & Q18 (Axis Segment Divided 1 : 2)",
+              "problem": "(a) Find the equation of the line passing through (2, 2) cutting off intercepts whose sum is 9. (b) Point R(h, k) divides a line segment between the axes in ratio 1 : 2. Find the equation of the line.",
+              "given": "(a) Point (2, 2), a + b = 9; (b) A(a, 0) on x-axis, B(0, b) on y-axis, R(h, k) divides AB in ratio 1 : 2.",
+              "formula": "Intercept form x/a + y/b = 1; section formula (m x₂ + n x₁)/(m + n).",
+              "substitution": "(a) b = 9 − a ⇒ 2/a + 2/(9 − a) = 1; (b) h = (1·0 + 2·a)/3, k = (1·b + 2·0)/3.",
+              "calculation": "Part (a):\nStep 1: Substitute (2, 2) and b = 9 − a: 2/a + 2/(9 − a) = 1 ⇒ [2(9 − a) + 2a] = a(9 − a).\nStep 2: 18 = 9a − a² ⇒ a² − 9a + 18 = 0 ⇒ (a − 3)(a − 6) = 0 ⇒ a = 3 (b = 6) or a = 6 (b = 3).\nStep 3: Equations: x/3 + y/6 = 1 ⇒ 2x + y − 6 = 0; and x/6 + y/3 = 1 ⇒ x + 2y − 6 = 0.\nPart (b):\nStep 1: By section formula (A to B in 1 : 2): h = 2a/3 ⇒ a = 3h/2; k = b/3 ⇒ b = 3k.\nStep 2: Substitute into x/a + y/b = 1: x/(3h/2) + y/(3k) = 1 ⇒ 2x/(3h) + y/(3k) = 1 ⇒ 2kx + hy = 3hk.",
+              "finalAnswer": "(a) 2x + y = 6 or x + 2y = 6; (b) 2kx + hy = 3hk (or kx + 2hy = 3hk if measured from y-axis to x-axis).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Perpendicular-Bisector, Median & Parallel/Perpendicular Family Tricks",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 18,
+                  "type": "numerical",
+                  "question": "Two lines passing through (2, 3) intersect at 60°. If the slope of one line is 2, find the equation of the other line (both cases!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Selecting the Optimal Line Form from Given Data",
+              "preferred_tool": "draw_table",
+              "search_image_query": "five forms of equation of straight line summary table class 11",
+              "search_video_query": "various forms of equation of a straight line class 11",
+              "diagram_type": "table",
+              "what_to_make": "5-row Quick-Select Table (Axes-Parallel, Point-Slope, Two-Point, Slope-Intercept, Intercept Form) listing Given Data, Formula, Slope Extraction, and Ideal NCERT Use Case."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-07",
+          "title": "Session 3: Point-to-Line Distance, Parallel Lines, Foot of Perpendicular & Mirror Image",
+          "description": "Derive and apply perpendicular distance formulas from a point and between parallel lines (Examples 9–10, Figs. 9.14–9.15), and conquer high-weightage board problems on concurrency, foot of perpendicular, mirror image, distance along an inclined line, and bisected segments (Examples 11–16, Ex. 9.3 & Misc. Ex. 9).",
+          "subtopics": [
+            "Perpendicular distance d = |Ax₁ + By₁ + C|/√(A² + B²) (Fig. 9.14, Example 9, Ex. 9.3 Q3–Q4, Q15–Q17)",
+            "Distance between parallel lines d = |C₁ − C₂|/√(A² + B²) (Fig. 9.15, Example 10, Ex. 9.3 Q5, Misc. Ex. Q20)",
+            "Concurrency of three lines (Example 11, Misc. Ex. Q8–Q9) & triangle area (Example 14, Fig. 9.18)",
+            "Foot of perpendicular (Ex. 9.3 Q13) & Mirror image of a point in a line (Example 13, Fig. 9.17, Misc. Ex. Q17)",
+            "Distance of a point from a line measured ALONG another line (Example 12, Fig. 9.16, Misc. Ex. Q14) & bisected segment (Example 15)"
+          ],
+          "key_concepts": [
+            "Point-to-Line & Parallel-Line Distance Formulae (Coefficient-Matching Rule)",
+            "Foot of Perpendicular & Mirror Image Two-Equation Method",
+            "Concurrency, Inclined Distance & Locus/Reflection Applications"
+          ],
+          "success_criteria": "Can compute any point-line or parallel-line distance with matched coefficients, find the foot of perpendicular or mirror image of any point accurately, and solve Examples 12, 13, and 15 cleanly.",
+          "common_misconceptions": [
+            "Using the perpendicular distance formula when the question asks for distance 'ALONG a line making angle 135°' (Example 12 — you MUST find the intersection point Q of the two lines and use the 2-point distance PQ!).",
+            "Forgetting to equalise A and B before applying |C₁ − C₂|/√(A² + B²) to parallel lines."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Perpendicular Distance Formulae",
+              "definition": "From P(x₁, y₁) to Ax + By + C = 0: d = |Ax₁ + By₁ + C|/√(A² + B²). Between parallel lines Ax + By + C₁ = 0 and Ax + By + C₂ = 0: d = |C₁ − C₂|/√(A² + B²).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 19,
+              "exact_heading": "Example 13 (Mirror Image of a Point, Fig. 9.17) & Ex. 9.3 Q13 (Foot of Perpendicular)",
+              "problem": "(a) Find the mirror image of P(1, 2) in the line x − 3y + 4 = 0. (b) Find the coordinates of the foot of the perpendicular from (−1, 3) to 3x − 4y − 16 = 0.",
+              "given": "(a) P(1, 2), mirror L: x − 3y + 4 = 0 (slope 1/3); (b) A(−1, 3), line L: 3x − 4y − 16 = 0 (slope 3/4).",
+              "formula": "Image Q(h, k): slope(PQ)·m_L = −1 AND midpoint of PQ lies on L. Foot M: intersection of L with perpendicular through A.",
+              "substitution": "(a) (k − 2)/(h − 1) = −3 and (h + 1)/2 − 3(k + 2)/2 + 4 = 0.",
+              "calculation": "Part (a) Mirror Image Q(h, k):\nStep 1 (Perpendicularity): (k − 2)/(h − 1) = −3 ⇒ k − 2 = −3h + 3 ⇒ 3h + k = 5.\nStep 2 (Midpoint on L): (h + 1)/2 − 3(k + 2)/2 + 4 = 0 ⇒ h + 1 − 3k − 6 + 8 = 0 ⇒ h − 3k = −3.\nStep 3 (Solve simultaneously): From eq 1, k = 5 − 3h; substitute into eq 2: h − 3(5 − 3h) = −3 ⇒ 10h = 12 ⇒ h = 6/5; k = 5 − 18/5 = 7/5 → Image Q(6/5, 7/5).\nPart (b) Foot of Perpendicular M:\nStep 1: Perpendicular to 3x − 4y − 16 = 0 has form 4x + 3y + λ = 0. Passes through (−1, 3) ⇒ 4(−1) + 3(3) + λ = 0 ⇒ λ = −5 ⇒ 4x + 3y − 5 = 0.\nStep 2: Solve 3x − 4y = 16 and 4x + 3y = 5: multiply by 3 and 4 → 9x − 12y = 48 and 16x + 12y = 20 ⇒ add: 25x = 68 ⇒ x = 68/25.\nStep 3: 3y = 5 − 4(68/25) = (125 − 272)/25 = −147/25 ⇒ y = −49/25 → Foot M(68/25, −49/25).",
+              "finalAnswer": "(a) Image Q(6/5, 7/5); (b) Foot M(68/25, −49/25).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Concurrency, Inclined Distance & Locus/Reflection Applications",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 23,
+                  "type": "numerical",
+                  "question": "Find the distance of the line 4x + 7y + 5 = 0 from (1, 2) measured along the line 2x − y = 0, and find the image of (3, 8) in the line x + 3y = 7."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Foot of Perpendicular & Mirror Image Two-Equation Method",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "image of a point in a straight line NCERT fig 9.17",
+              "search_video_query": "foot of perpendicular and image of a point in a line class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Coordinate plot of Fig. 9.17 graphing mirror line x − 3y + 4 = 0, point P(1, 2), perpendicular segment PQ crossing line at right angle at midpoint M(11/10, 17/10), and reflected image Q(6/5, 7/5)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

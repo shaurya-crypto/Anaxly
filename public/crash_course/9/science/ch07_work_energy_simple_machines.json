@@ -1,0 +1,627 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Science",
+      "term": "Final-Term",
+      "chapter_number": 7,
+      "chapter_title": "Work, Energy, and Simple Machines",
+      "session_count": 3,
+      "ncert_pdf_filename": "iesc107.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-04",
+          "2027-01-05",
+          "2027-01-07"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Scientific Work W = F × s & Zero/Negative Work",
+          "Force-Displacement Graph Area",
+          "Work-Energy Theorem & Kinetic Energy (½mv²)",
+          "Gravitational Potential Energy (mgh) & Conservation of Mechanical Energy",
+          "Power P = W ÷ t (Watt & Horsepower)",
+          "Simple Machines & Mechanical Advantage (Pulley, Inclined Plane, Levers)"
+        ],
+        "summary_60s": [
+          "Work by a constant force: W = F × s (SI unit: joule, 1 J = 1 N × 1 m = 1 kg m² s⁻²); scalar with sign: positive (F along s), negative (F opposite s, e.g., friction/brakes/goalkeeper), zero (F = 0, s = 0, or F ⊥ s). Area under F–s graph = Work done!",
+          "Work-Energy Theorem: W_net = ΔE (change in energy). Kinetic energy of mass m at speed v is K = (1 ÷ 2)mv² (doubling v quadruples K!).",
+          "Gravitational Potential Energy near Earth's surface: U = mgh (depends ONLY on vertical height h, NOT on path taken — elevator vs stairs!). Elastic PE is stored in deformed springs/bows/slingshots.",
+          "Conservation of Mechanical Energy (no external friction): K + U = constant = mgh during free fall, pendulum swings (Activity 7.2), or frictionless slides (bottom speed v = √(2gh), independent of mass or slide shape!).",
+          "Power = rate of doing work: P = W ÷ t (SI unit: watt, 1 W = 1 J s⁻¹; 1 horsepower = 746 W).",
+          "Simple Machines NEVER reduce total work — they trade smaller effort over larger distance: Mechanical Advantage MA = Load ÷ Effort. Fixed pulley MA = 1 (changes direction); Inclined plane MA = L ÷ h > 1; Lever: Effort × Effort arm = Load × Load arm → MA = Effort arm ÷ Load arm (Classes I, II, III)."
+        ],
+        "flashcards": [
+          {
+            "front": "List all three conditions under which scientific work done by a force is ZERO.",
+            "back": "(1) Force F = 0; (2) Displacement s = 0 (pushing a rigid wall or holding a barbell steady); (3) Force is perpendicular to displacement (carrying a box horizontally while applying upward force).",
+            "tag": "Core Concept"
+          },
+          {
+            "front": "Two objects A (mass m) and B (mass 4m) have the SAME kinetic energy. Find the ratio of their speeds v_A : v_B.",
+            "back": "(1 ÷ 2)m v_A² = (1 ÷ 2)(4m) v_B² → v_A² = 4 v_B² → v_A : v_B = 2 : 1 (lighter body moves twice as fast!).",
+            "tag": "Pause & Ponder Q4"
+          },
+          {
+            "front": "Two children of DIFFERENT masses slide down two DIFFERENT-SHAPED frictionless slides of the SAME height h. Who reaches the bottom faster?",
+            "back": "Both reach the bottom at the EXACT SAME speed v = √(2gh)! Mass m cancels in (1 ÷ 2)mv² = mgh, and only vertical height h matters.",
+            "tag": "Example 7.8"
+          },
+          {
+            "front": "An astronaut throws a ball up to height 8 m on Earth. How high will the same throw reach on the Moon (g_Moon = g_Earth ÷ 6)?",
+            "back": "Same initial KE = m g_E h_E = m g_M h_M → h_M = 6 × h_E = 6 × 8 = 48 m! (Exercise Q12)",
+            "tag": "High-Yield Numerical"
+          },
+          {
+            "front": "How do you identify Class I, Class II, and Class III levers instantly?",
+            "back": "Remember 'F-L-E' (middle component): Class I = Fulcrum in middle (scissors, seesaw, crowbar, pliers); Class II = Load in middle (lemon squeezer, wheelbarrow, bottle opener); Class III = Effort in middle (tweezers, broom, tongs, hammer).",
+            "tag": "Table 7.2 Memory"
+          },
+          {
+            "front": "Does a simple machine reduce the total work required to lift a load to height h?",
+            "back": "NO! Ignoring friction, Work input (Effort × distance) = Work output (mgh). A machine reduces the required FORCE (effort) by increasing the distance over which you apply it.",
+            "tag": "Mega Exam Trap"
+          },
+          {
+            "front": "Why do subsequent peaks C, D, E on a science-park ball roller coaster (Fig. 7.22) progressively decrease in height?",
+            "back": "Part of the mechanical energy converts into heat/sound due to rolling friction and air resistance at every dip, so less mechanical energy remains to climb the next peak.",
+            "tag": "Real-World Conservation"
+          },
+          {
+            "front": "How many watts equal 1 horsepower (hp)?",
+            "back": "1 hp = 746 W (746 J s⁻¹).",
+            "tag": "Unit Fact"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A goalkeeper stops a ball while moving back 15 cm applying 200 N opposing force. Find the work done on the ball.",
+            "answer": "s = −0.15 m → W = 200 N × (−0.15 m) = −30 J.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Converts 15 cm = 0.15 m with minus sign (0.5m)",
+              "W = −30 J (0.5m)"
+            ]
+          },
+          {
+            "question": "A 200 g cricket ball is bowled at 154.8 km h⁻¹ (43 m s⁻¹). Calculate its kinetic energy.",
+            "answer": "m = 0.2 kg → K = (1 ÷ 2) × 0.2 × 43² = 0.1 × 1849 = 184.9 J.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Converts 200 g = 0.2 kg, 154.8 km h⁻¹ = 43 m s⁻¹ (0.5m)",
+              "K = 184.9 J (0.5m)"
+            ]
+          },
+          {
+            "question": "A weightlifter lifts 75 kg by 2 m in 5 s (g = 10 m s⁻²). Find work done and power developed.",
+            "answer": "W = mgh = 75 × 10 × 2 = 1500 J; P = 1500 ÷ 5 = 300 W.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "W = 1500 J (0.5m)",
+              "P = 300 W (0.5m)"
+            ]
+          },
+          {
+            "question": "An inclined ramp raises a load over a 30 cm step across a 40 cm horizontal width. Find its mechanical advantage.",
+            "answer": "Ramp length L = √(30² + 40²) = 50 cm → MA = L ÷ h = 50 ÷ 30 = 1.67.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Computes hypotenuse L = 50 cm (0.5m)",
+              "MA = 50 ÷ 30 = 1.67 (0.5m)"
+            ]
+          },
+          {
+            "question": "On a seesaw, a 15 kg child sits 2 m from fulcrum C. Where must a 30 kg child sit on the other side to balance it?",
+            "answer": "15 × 2 = 30 × L → L = 30 ÷ 30 = 1 m from the fulcrum.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Applies Effort × arm = Load × arm (0.5m)",
+              "L = 1 m (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-04",
+          "title": "Session 1: Scientific Work, F–s Graphs, Work-Energy Theorem & Kinetic Energy",
+          "description": "Establishing the scalar work formula W = F × s, classifying positive/negative/zero work, computing work from F–s graph areas, and deriving K = (1 ÷ 2)mv² from the Work-Energy Theorem.",
+          "subtopics": [
+            "7.1 Work Done by a Constant Force (Wheat-Bag Scaling, 1 J = 1 N × 1 m, F–s Graph Area)",
+            "7.1.1–7.1.2 Zero Work (Wall Push, Horizontal Carrying) & Positive vs Negative Work (Wheelchair, Goalkeeper)",
+            "7.2–7.3 Work-Energy Theorem (W = ΔE, Carrom Collisions) & Forms of Energy",
+            "7.4.1 Derivation of Kinetic Energy K = (1 ÷ 2)mv² & Stopping-Force Numericals (Aircraft Carrier Jet)"
+          ],
+          "key_concepts": [
+            "Scientific Work W = F × s, Sign Rules & F–s Graph Area",
+            "Work-Energy Theorem (W = ΔE) & Energy Interconversions",
+            "Kinetic Energy K = (1 ÷ 2)mv² Derivation & Applications"
+          ],
+          "success_criteria": "Student computes work from constant and variable F–s graphs, assigns correct +/-/0 signs to work done by specific agencies, and solves kinetic energy and stopping-force numericals.",
+          "common_misconceptions": [
+            "Thinking feeling muscular fatigue while holding a heavy barbell or pushing a rigid wall counts as scientific work on the object (s = 0 → W = 0 J on the object!).",
+            "Applying Class 11 F cos θ when Class 9 strictly uses collinear/perpendicular cases (along, opposite, or perpendicular to displacement)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "1 Joule (1 J)",
+              "definition": "The work done on an object when a constant force of 1 N displaces it by 1 m in the direction of the force (1 J = 1 N m = 1 kg m² s⁻²).",
+              "si_units": "J"
+            },
+            {
+              "concept": "Work-Energy Theorem",
+              "definition": "The net work done on an object or system equals the change in its energy: W = ΔE (specifically W = (1 ÷ 2)m(v² − u²) for change in kinetic energy).",
+              "si_units": "J"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 123,
+              "exact_heading": "Example 7.6 (Jet Aircraft Arresting Wire on Carrier Deck)",
+              "problem": "A 15,000 kg jet lands on an aircraft carrier and is stopped within 100 m by an arresting wire exerting a constant backward force of 3,67,500 N. Find its landing speed.",
+              "given": "m = 15,000 kg, F = 3,67,500 N opposing motion, s = 100 m, v_final = 0 m s⁻¹.",
+              "formula": "Work-Energy Theorem: W = K_final − K_initial → −F × s = 0 − (1 ÷ 2)mv².",
+              "substitution": "−(367500 × 100) = −(1 ÷ 2) × 15000 × v².",
+              "calculation": "7500 v² = 3,67,50,000 → v² = 3,67,50,000 ÷ 7500 = 4900 m² s⁻² → v = √4900 = 70 m s⁻¹ (= 70 × 18 ÷ 5 = 252 km h⁻¹).",
+              "finalAnswer": "70 m s⁻¹ (252 km h⁻¹)",
+              "unit": "m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot stopping force vs displacement (367.5 kN over 100 m) illustrating Work-Energy braking area F × s = (1÷2)mv² solving to v = 70 m s⁻¹.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [100, 0], [100, 36.75], [0, 36.75]], "color": "#ef4444", "label": "Work = −3.675 × 10⁷ J (100 m × 367.5 kN)" }
+                  ],
+                  "texts": [
+                    { "x": 50, "y": 42, "text": "ΔK = −(1÷2)(15000)v² → v = 70 m s⁻¹" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 138,
+              "exact_heading": "Exercise Q11 & Fig. 7.37 (Variable F–s Trapezium Graph)",
+              "problem": "A 10.0 kg block starts at x = 0 m with K₀ = 180 J on a frictionless floor. A forward variable force (trapezium Fig. 7.37: rises 0→50 N on 0–1 m, constant 50 N on 1–3 m, drops 50→0 N on 3–4 m) acts on it. Find speed at 0 m and 4 m.",
+              "given": "m = 10 kg, K₀ = 180 J; F–s trapezium has parallel sides 4 m (bottom) and 2 m (top), height 50 N.",
+              "formula": "K₀ = (1 ÷ 2)mv₀²; W = Area under F–s graph = (1 ÷ 2)(sum of parallel sides) × height; K_final = K₀ + W.",
+              "substitution": "(i) 180 = (1 ÷ 2)(10)v₀² → v₀² = 36. (ii) W = (1 ÷ 2)(4 + 2)(50) = 150 J → K₄ = 180 + 150 = 330 J.",
+              "calculation": "(i) v₀ = √36 = 6 m s⁻¹. (ii) 330 = (1 ÷ 2)(10)v₄² → v₄² = 66 → v₄ = √66 ≈ 8.12 m s⁻¹. Does it ever have negative acceleration? NO, because force stays positive (≥ 0) in direction of motion throughout (even when decreasing from 50 N to 0 N, it still accelerates the block, just less rapidly!).",
+              "finalAnswer": "v(0 m) = 6 m s⁻¹; v(4 m) ≈ 8.12 m s⁻¹; No negative acceleration.",
+              "unit": "m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot exact NCERT Fig. 7.37 F–s trapezium (0→50 N on 0–1 m, flat 50 N on 1–3 m, 50→0 N on 3–4 m) with shaded area W = 150 J.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [4, 0], [3, 50], [1, 50]], "color": "#22c55e", "label": "Work Area = 150 J (K₀ 180 J → K₄ 330 J)" }
+                  ],
+                  "texts": [
+                    { "x": 2, "y": 55, "text": "F ≥ 0 throughout → a ≥ 0 everywhere (v₄ ≈ 8.12 m s⁻¹)" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Scientific Work W = F × s, Sign Rules & F–s Graph Area",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 119,
+                  "type": "conceptual",
+                  "question": "A girl lifts a dumbbell up and lowers it slowly down (Example 7.1). Identify when she does positive work vs negative work, and explain why the ball does positive work on the goalkeeper while the goalkeeper does negative work on the ball."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Work-Energy Theorem (W = ΔE) & Energy Interconversions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 137,
+                  "type": "conceptual",
+                  "question": "Identify the energy transformation in: (ii) unwinding watch spring, (iii) photosynthesis, (iv) dam water, (vi) firecracker, (vii) microphone, and (ix) solar panel. (Exercise Q4)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Kinetic Energy K = (1 ÷ 2)mv² Derivation & Applications",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 138,
+                  "type": "numerical",
+                  "question": "From Fig. 7.38 (1000 kg car steady at 35 m s⁻¹ on 0–1 s, braking to 0 on 1–3 s), find initial KE at A, work done by brakes from B to C, and what the KE transforms into. (Exercise Q13)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Scientific Work W = F × s, Sign Rules & F–s Graph Area",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "force displacement graph area equals work",
+              "search_video_query": "animated short video work done force displacement graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 7.4 (constant F = 10 N from s = 0 to 1 m, shaded 10 J rectangle) beside Fig. 7.37 (variable trapezium 0→50 N→50 N→0 N on [0, 4] m, shaded area = 150 J)."
+            },
+            {
+              "concept_title": "Work-Energy Theorem (W = ΔE) & Energy Interconversions",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "forms of energy interconversion cycle flowchart",
+              "search_video_query": "animated short video work energy theorem forms energy",
+              "diagram_type": "flowchart",
+              "what_to_make": "Energy-conversion web (Fig. 7.10) connecting Chemical (food/fuel) → Mechanical (motion/height) → Electrical → Light/Thermal/Sound, anchored on W_net = ΔE."
+            },
+            {
+              "concept_title": "Kinetic Energy K = (1 ÷ 2)mv² Derivation & Applications",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "kinetic energy versus velocity squared parabola",
+              "search_video_query": "animated short video kinetic energy half m v squared",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot K = (1 ÷ 2)(2 kg)v² = v² for v ∈ [0, 10] m s⁻¹, highlighting points (2, 4 J), (4, 16 J), and (8, 64 J) to show 2× speed → 4× kinetic energy."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-05",
+          "title": "Session 2: Potential Energy (U = mgh), Conservation of Mechanical Energy & Power",
+          "description": "Understanding elastic and gravitational potential energy (Activity 7.1), proving mechanical energy conservation during free fall and pendulum swings (Activity 7.2), solving escape-ramp and roller-coaster energy problems, and computing Power.",
+          "subtopics": [
+            "7.4.2 Elastic Potential Energy (Slingshot, Bow, Spring) & Gravitational Potential Energy U = mgh (Activity 7.1)",
+            "7.4.3 Conservation of Mechanical Energy: Free-Fall Proof (Fig. 7.19) & Simple Pendulum (Activity 7.2)",
+            "Energy Conservation Applications: Frictionless Slide (v = √(2gh)), Escape Ramp (Example 7.9) & Gharat Watermill",
+            "7.5 Power P = W ÷ t, Watt (1 J s⁻¹) & Horsepower (746 W) (Examples 7.10–7.11)"
+          ],
+          "key_concepts": [
+            "Gravitational Potential Energy (U = mgh) & Path Independence",
+            "Conservation of Mechanical Energy (Free Fall, Pendulum & Escape Ramp)",
+            "Power P = W ÷ t, Watt & Horsepower Calculations"
+          ],
+          "success_criteria": "Student proves K + U = mgh at any height during free fall, solves work-energy problems with friction (escape ramp, air drag, sand impact), and calculates power cleanly from both mgh and ½mv² changes.",
+          "common_misconceptions": [
+            "Thinking gravitational potential energy depends on the path taken (climbing stairs vs vertical elevator to height h gives identical ΔU = mgh — Exercise Q5!).",
+            "Confusing Energy (total work done in J) with Power (rate of doing work in W = J s⁻¹): running vs walking up stairs takes the SAME work but HIGHER power!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Conservation of Mechanical Energy",
+              "definition": "When an object moves solely under gravitational (or elastic) forces with no external dissipative forces like friction, the sum of its kinetic energy and potential energy (K + U) remains constant.",
+              "si_units": "J"
+            },
+            {
+              "concept": "Power",
+              "definition": "The rate at which work is done or energy is transferred: P = W ÷ t, with SI unit watt (1 W = 1 J s⁻¹; 1 hp = 746 W).",
+              "si_units": "W (J s⁻¹)"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 128,
+              "exact_heading": "Example 7.9 (Highway Truck Escape Ramp — Conservation + Friction Work)",
+              "problem": "A 10,000 kg truck at 72 km h⁻¹ steers onto a 30° sand escape ramp (rises 1 m vertically per 2 m along ramp). Sand exerts 50,000 N opposing force. Find minimum ramp length d (g = 10 m s⁻²).",
+              "given": "m = 10,000 kg, u = 72 × (5 ÷ 18) = 20 m s⁻¹, v_f = 0, f_sand = 50,000 N opposing, h = d ÷ 2, g = 10 m s⁻².",
+              "formula": "Work done by sand = Δ(K + U) → −f_sand × d = (0 + mg(d ÷ 2)) − ((1 ÷ 2)mu² + 0).",
+              "substitution": "K_initial = (1 ÷ 2)(10,000)(20²) = 20,00,000 J; U_final = 10,000 × 10 × (d ÷ 2) = 50,000d; W_sand = −50,000d.",
+              "calculation": "−50,000d = 50,000d − 20,00,000 → 1,00,000d = 20,00,000 → d = 20 m.",
+              "finalAnswer": "20",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot ramp incline angle/height (10 m rise at d = 20 m) balancing initial 2.0 MJ truck kinetic energy against mg(d÷2) + f_sand × d.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [17.32, 0], [17.32, 10]], "color": "#f59e0b", "label": "Runaway Ramp (d = 20 m, h = 10 m)" }
+                  ],
+                  "texts": [
+                    { "x": 8, "y": 6.5, "text": "d = 20 m" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 138,
+              "exact_heading": "Exercise Q15 (Falling Coconut Impact Depth in Sand)",
+              "problem": "A 1.5 kg coconut falls from a 10 m tree onto beach sand (g = 10 m s⁻²). Find (i) velocity just before hitting sand and (ii) depression depth if sand exerts 3000 N average resistive force.",
+              "given": "m = 1.5 kg, h = 10 m, g = 10 m s⁻², F_sand = 3000 N upward.",
+              "formula": "(i) (1 ÷ 2)mv² = mgh → v = √(2gh). (ii) Resistive work equals initial energy: F_sand × d = mgh.",
+              "substitution": "(i) v = √(2 × 10 × 10); (ii) 3000 × d = 1.5 × 10 × 10.",
+              "calculation": "(i) v = √200 ≈ 14.14 m s⁻¹. (ii) mgh = 150 J → d = 150 ÷ 3000 = 0.05 m = 5 cm.",
+              "finalAnswer": "(i) 14.14 m s⁻¹; (ii) 0.05 m (5 cm)",
+              "unit": "m s⁻¹ / m",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot free-fall mechanical energy trade-off (U = 150 J at h = 10 m converting completely to K = 150 J at h = 0) and sand stopping work 3000 × 0.05 = 150 J.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Potential Energy Top (J)", "value": 150, "color": "#38bdf8" },
+                    { "label": "Kinetic Impact (J)", "value": 150, "color": "#22c55e" }
+                  ],
+                  "texts": [
+                    { "x": 1.5, "y": 165, "text": "v = 14.14 m s⁻¹; Sand depth d = 150 ÷ 3000 = 0.05 m" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 129,
+              "exact_heading": "Example 7.11 (Car Engine Power to Reach 72 km h⁻¹)",
+              "problem": "A 1000 kg car starts from rest and reaches 72 km h⁻¹ in 10 s. Calculate the power of the engine.",
+              "given": "m = 1000 kg, u = 0 m s⁻¹, v = 72 × (5 ÷ 18) = 20 m s⁻¹, t = 10 s.",
+              "formula": "W = ΔK = (1 ÷ 2)mv² − 0; P = W ÷ t.",
+              "substitution": "W = (1 ÷ 2) × 1000 × 20²; P = W ÷ 10.",
+              "calculation": "W = 500 × 400 = 2,00,000 J. P = 2,00,000 ÷ 10 = 20,000 W (20 kW).",
+              "finalAnswer": "20,000 (20 kW)",
+              "unit": "W",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot car kinetic energy gain ΔK = 200 kJ over t = 10 s yielding constant power output P = 20 kW.",
+                "mafs_graph_config": {
+                  "formula": "20*x",
+                  "points": [
+                    { "x": 0, "y": 0, "label": "0 s (0 kJ)" },
+                    { "x": 10, "y": 200, "label": "10 s (200 kJ → P = 20 kW)" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Gravitational Potential Energy (U = mgh) & Path Independence",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 137,
+                  "type": "numerical",
+                  "question": "A 50 kg student reaches a 72.5 m tall building's roof once by elevator and once by stairs (g = 10 m s⁻²). Compute ΔU in both cases and state what this proves about path dependence. (Exercise Q5)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Conservation of Mechanical Energy (Free Fall, Pendulum & Escape Ramp)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 138,
+                  "type": "competency",
+                  "question": "From the PE–displacement track in Fig. 7.39 (0.5 kg ball released from rest at O with U = 30 J), calculate its speed at P (U = 20 J), Q (U = 30 J), and explain why it CANNOT reach R (U = 40 J). (Exercise Q14)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Power P = W ÷ t, Watt & Horsepower Calculations",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 137,
+                  "type": "conceptual",
+                  "question": "A crane lifts mass m to the 10th floor in time t, then lifts the same mass to the 20th floor in time 2t. Compare the energy and power required in both cases (Exercise Q6)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Gravitational Potential Energy (U = mgh) & Path Independence",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "mechanical energy conservation free fall graph",
+              "search_video_query": "animated short video potential kinetic energy free fall",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Energy vs Height h' during free fall: U = mgh' rising linearly from 0 to mgh, K = mg(h − h') falling linearly from mgh to 0, and flat horizontal sum E = K + U = mgh."
+            },
+            {
+              "concept_title": "Conservation of Mechanical Energy (Free Fall, Pendulum & Escape Ramp)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "simple pendulum potential kinetic energy extremes",
+              "search_video_query": "animated short video pendulum energy conservation class 9",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 7.20 pendulum swinging P → Q → R: Extreme P & R labeled (K = 0, U = mgh max); Lowest point Q labeled (U = 0, K = ½mv² max), plus Fig. 7.39 potential-energy curve showing forbidden region above E = 30 J."
+            },
+            {
+              "concept_title": "Power P = W ÷ t, Watt & Horsepower Calculations",
+              "preferred_tool": "draw_table",
+              "search_image_query": "work energy power units formulas comparison",
+              "search_video_query": "animated short video power watt horsepower class 9",
+              "diagram_type": "table",
+              "what_to_make": "Summary card contrasting Work (W = F×s, J), Kinetic Energy (½mv², J), Potential Energy (mgh, J), and Power (P = W ÷ t, W = J s⁻¹, 1 hp = 746 W) with Example 7.10 & 7.11 benchmarks."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-07",
+          "title": "Session 3: Simple Machines, Mechanical Advantage & High-Yield Applications",
+          "description": "Analysing how Pulleys, Inclined Planes (Activity 7.3), and Levers (Activities 7.4–7.5, Classes I–III) provide Mechanical Advantage without violating energy conservation, plus mastering Exercise Q7–Q12.",
+          "subtopics": [
+            "7.6 Simple Machines: Load, Effort & Mechanical Advantage (MA = Load ÷ Effort)",
+            "7.6.1 Fixed Pulley (MA = 1, Direction Change) vs Movable Pulley System (MA > 1)",
+            "7.6.2 Inclined Plane (Activity 7.3, MA = L ÷ h, Winding Hill Roads & Ladders)",
+            "7.6.3 Levers (Activities 7.4–7.5, Effort × Effort Arm = Load × Load Arm, Table 7.2 Classes I, II, III)"
+          ],
+          "key_concepts": [
+            "Mechanical Advantage of Pulleys & Inclined Planes (MA = L ÷ h)",
+            "Lever Principle (Effort × Effort Arm = Load × Load Arm) & Three Lever Classes",
+            "Energy Conservation in Machines & Why Perpetual Motion Is Impossible"
+          ],
+          "success_criteria": "Student computes MA for pulleys, ramps, and levers, classifies everyday tools into Class I, II, or III levers, and proves why work input equals work output (or exceeds it with friction).",
+          "common_misconceptions": [
+            "Believing a longer ramp or longer lever saves ENERGY/WORK (it reduces only the EFFORT FORCE while increasing distance proportionally!).",
+            "Mixing up Class II (Load in middle, MA always > 1) and Class III levers (Effort in middle, MA < 1, traded for speed/reach like broom or tweezers)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Mechanical Advantage (MA)",
+              "definition": "The dimensionless ratio of the load overcome by a simple machine to the effort applied: MA = Load ÷ Effort (equals L ÷ h for an ideal inclined plane and Effort arm ÷ Load arm for an ideal lever).",
+              "si_units": "dimensionless"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 132,
+              "exact_heading": "Example 7.12 (Inclined Ramp Mechanical Advantage)",
+              "problem": "A ramp raises an object over a 30 cm high step and has a horizontal width of 40 cm. Calculate the mechanical advantage of the ramp.",
+              "given": "Height h = 30 cm, horizontal base b = 40 cm.",
+              "formula": "Ramp length L = √(h² + b²); MA = L ÷ h.",
+              "substitution": "L = √(30² + 40²) = √(900 + 1600) = √2500 = 50 cm; MA = 50 cm ÷ 30 cm.",
+              "calculation": "MA = 5 ÷ 3 ≈ 1.67 (effort required is reduced by factor 1.67, while pushing distance increases by 1.67).",
+              "finalAnswer": "1.67",
+              "unit": "dimensionless",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot 30–40–50 cm right-triangle inclined plane illustrating Mechanical Advantage L ÷ h = 50 ÷ 30 = 1.67.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [40, 0], [40, 30]], "color": "#38bdf8", "label": "Inclined Plane (L = 50 cm, MA = 1.67)" }
+                  ],
+                  "texts": [
+                    { "x": 20, "y": -3, "text": "b = 40 cm" },
+                    { "x": 42, "y": 15, "text": "h = 30 cm" },
+                    { "x": 18, "y": 18, "text": "L = 50 cm" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 134,
+              "exact_heading": "Example 7.13 (Balancing a Seesaw Lever)",
+              "problem": "On a seesaw with fulcrum at C, seats A & E are 2 m from C and seats B & D are 1 m from C. If a 15 kg child sits at A, where should a 30 kg child sit to balance the seesaw?",
+              "given": "m₁ = 15 kg at L₁ = AC = 2 m; m₂ = 30 kg at unknown L₂ on opposite side.",
+              "formula": "Lever balance principle: Effort × Effort arm = Load × Load arm → m₁g × L₁ = m₂g × L₂.",
+              "substitution": "15 kg × 2 m = 30 kg × L₂.",
+              "calculation": "30 = 30 L₂ → L₂ = 1 m from fulcrum C, which corresponds to seat D.",
+              "finalAnswer": "Seat D (1 m from fulcrum C)",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot seesaw beam centered at fulcrum C(0, 0) with 15 kg child at A(−2, 0) balanced by 30 kg child at D(+1, 0) via m₁L₁ = m₂L₂.",
+                "mafs_graph_config": {
+                  "segments": [
+                    { "from": [-2.2, 0], "to": [2.2, 0], "color": "#38bdf8", "label": "Seesaw Beam" }
+                  ],
+                  "vectors": [
+                    { "from": [-2, 0], "to": [-2, -1.5], "color": "#22c55e", "label": "15 kg at A (2 m)" },
+                    { "from": [1, 0], "to": [1, -3.0], "color": "#ef4444", "label": "30 kg at D (1 m)" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "Fulcrum C" },
+                    { "x": -2, "y": 0, "label": "A" },
+                    { "x": 1, "y": 0, "label": "D" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 138,
+              "exact_heading": "Exercise Q10 (Ball Thrown Up Against Air Resistance)",
+              "problem": "A 2 kg ball is thrown up at 20 m s⁻¹ and reaches height 19.4 m (g = 10 m s⁻²). Find (i) sign of gravity's work going up & down, and (ii) work done by air resistance.",
+              "given": "m = 2 kg, u = 20 m s⁻¹, h = 19.4 m, v_top = 0, g = 10 m s⁻².",
+              "formula": "W_air = E_final − E_initial = (0 + mgh) − ((1 ÷ 2)mu² + 0).",
+              "substitution": "E_initial = (1 ÷ 2)(2)(20²) = 400 J; E_final = 2 × 10 × 19.4 = 388 J.",
+              "calculation": "(i) Gravity pulls downward, so its work is NEGATIVE going up and POSITIVE coming down. (ii) W_air = 388 J − 400 J = −12 J (12 J dissipated as heat against air drag).",
+              "finalAnswer": "(i) Negative upward, Positive downward; (ii) −12 J",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Compare initial kinetic energy (400 J) vs peak potential energy (388 J at 19.4 m) visually isolating −12 J air-drag loss.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "Launch K_i (400 J)", "value": 400, "color": "#38bdf8" },
+                    { "label": "Peak U_f (388 J)", "value": 388, "color": "#22c55e" },
+                    { "label": "Air Drag Loss (12 J)", "value": 12, "color": "#ef4444" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Mechanical Advantage of Pulleys & Inclined Planes (MA = L ÷ h)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 132,
+                  "type": "conceptual",
+                  "question": "Explain using MA = L ÷ h why hill roads wind around gentle slopes instead of going straight up (Pause and Ponder Q9) and why climbing an inclined ladder is easier than a vertical ladder (Q10)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Lever Principle (Effort × Effort Arm = Load × Load Arm) & Three Lever Classes",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 135,
+                  "type": "conceptual",
+                  "question": "Why is it easier to pry open a tin lid with a long spoon (Fig. 7.35), and why do we place hard objects close to the hinge (fulcrum) of scissors? (Pause and Ponder Q11–Q12)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Energy Conservation in Machines & Why Perpetual Motion Is Impossible",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 137,
+                  "type": "numerical",
+                  "question": "A 60 kg man rides a 100 kg scooter to speed v; next day his 40 kg son rides along to the same speed v. Find the ratio of fuel used on the two days (160 : 200 = 4 : 5). (Exercise Q8)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Mechanical Advantage of Pulleys & Inclined Planes (MA = L ÷ h)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "fixed pulley inclined plane mechanical advantage",
+              "search_video_query": "animated short video pulley inclined plane mechanical advantage",
+              "diagram_type": "shape",
+              "what_to_make": "Side-by-side diagrams (Figs. 7.24, 7.25, 7.28): Fixed pulley (MA = 1, downward pull), Fixed+Movable pulley system (MA > 1), and 30–40–50 cm right-triangle ramp showing F' × L = mg × h → MA = L ÷ h = 1.67."
+            },
+            {
+              "concept_title": "Lever Principle (Effort × Effort Arm = Load × Load Arm) & Three Lever Classes",
+              "preferred_tool": "draw_table",
+              "search_image_query": "three classes of levers fulcrum load",
+              "search_video_query": "animated short video class 1 2 3 levers",
+              "diagram_type": "table",
+              "what_to_make": "Reproduce NCERT Table 7.2: 3 columns for Class I (Fulcrum middle — scissors, seesaw, crowbar), Class II (Load middle — lemon squeezer, wheelbarrow, bottle opener), Class III (Effort middle — tweezers, broom, tongs) with fulcrum triangles and arrows."
+            },
+            {
+              "concept_title": "Energy Conservation in Machines & Why Perpetual Motion Is Impossible",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "simple machine energy conservation friction losses",
+              "search_video_query": "animated short video why perpetual motion machines fail",
+              "diagram_type": "flowchart",
+              "what_to_make": "Energy balance flow: Input Work (F_effort × d_effort) → Splits into Useful Output Work (Load × h) + Friction Heat Loss, explaining why real machines always slow down without continuous energy supply."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

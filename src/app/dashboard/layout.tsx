@@ -3,7 +3,7 @@
 // critical path). React 19 hoists this stylesheet into <head>.
 // NOTE: Google Fonts requires `icon_names` to be in strict ASCII alphabetical order.
 const DASHBOARD_ICON_NAMES =
-  'account_tree,add,arrow_forward,arrow_right,auto_awesome,auto_stories,biotech,bolt,calendar_today,check,check_circle,chevron_left,chevron_right,close,cloud_done,cloud_off,delete,eco,edit,edit_document,edit_note,event,event_busy,event_note,event_upcoming,functions,history,history_edu,home,insights,menu,menu_book,mic,notifications,photo_camera,play_arrow,play_circle,playlist_add_check,psychology_alt,quiz,replay,schedule,school,science,self_care,settings,star,style,sync,timer,tune,verified,wb_twilight'
+  'account_tree,add,arrow_back,arrow_forward,arrow_right,auto_awesome,auto_stories,biotech,bolt,calendar_month,calendar_today,check,check_circle,chevron_left,chevron_right,close,cloud_done,cloud_off,co_present,crop_square,delete,deployed_code,description,done_all,draw,eco,edit,edit_document,edit_note,event,event_available,event_busy,event_note,event_upcoming,functions,history,history_edu,home,horizontal_rule,ink_eraser,ink_highlighter,insights,lock,lock_open,menu,menu_book,mic,notifications,payments,photo_camera,play_arrow,play_circle,playlist_add_check,print,progress_activity,psychology_alt,quiz,radio_button_unchecked,record_voice_over,refresh,replay,restart_alt,schedule,school,science,self_care,settings,star,style,sync,timer,toll,tune,verified,view_in_ar,visibility,visibility_off,wb_twilight,widgets'
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (

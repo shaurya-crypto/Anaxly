@@ -400,6 +400,7 @@ export async function getCachedNextChapterInfo(
     category?: string
     currentOrderIndex?: number
     board?: string
+    courseMode?: 'crash_course' | 'full_syllabus'
   }
 ): Promise<{
   chapterId: string
@@ -408,21 +409,24 @@ export async function getCachedNextChapterInfo(
   firstModuleTitle: string
   orderIndex: number
 } | null> {
-  const { classLevel, category, currentOrderIndex = 1, board } = params
+  const { classLevel, category, currentOrderIndex = 1, board, courseMode } = params
   if (!classLevel || !category) return null
 
-  const cacheKey = `next_chapter_${classLevel}_${category}_${board || 'all'}_${currentOrderIndex}`
+  const cacheKey = `next_chapter_${classLevel}_${category}_${board || 'all'}_${courseMode || 'all'}_${currentOrderIndex}`
 
   return nextChapterCacheStore.getOrSet(cacheKey, async () => {
     let nextQuery = supabase
       .from('curriculums')
-      .select('id, title, order_index, category, class_level, board')
+      .select('id, title, order_index, category, class_level, board, course_mode')
       .eq('class_level', classLevel)
       .eq('category', category)
       .gt('order_index', currentOrderIndex)
 
     if (board) {
       nextQuery = nextQuery.eq('board', board)
+    }
+    if (courseMode) {
+      nextQuery = nextQuery.eq('course_mode', courseMode)
     }
 
     const { data: nextChapters, error: currErr } = await nextQuery

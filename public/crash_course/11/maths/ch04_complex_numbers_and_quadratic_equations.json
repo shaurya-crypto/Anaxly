@@ -1,0 +1,268 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Complex Numbers and Quadratic Equations",
+      "session_count": 2,
+      "ncert_pdf_filename": "kemh104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-24",
+          "2026-12-25"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Imaginary Unit i = √(−1) & Cyclic Powers i⁴ᵏ, i⁴ᵏ⁺¹, i⁴ᵏ⁺², i⁴ᵏ⁺³",
+          "Critical Trap: √a × √b ≠ √(ab) When Both a, b < 0",
+          "Algebra of Complex Numbers, Equality & Standard Form a + ib",
+          "Conjugate z̄, Modulus |z| = √(a² + b²) & Multiplicative Inverse z⁻¹ = z̄/|z|²",
+          "Modulus & Conjugate Identities (z·z̄ = |z|², |z₁/z₂| = |z₁|/|z₂|)",
+          "Argand Plane Representation & Mirror Reflection of Conjugate"
+        ],
+        "summary_60s": [
+          "Complex number z = a + ib (a = Re z, b = Im z ∈ R, i = √(−1), i² = −1). Two complex numbers are equal iff Re(z₁) = Re(z₂) AND Im(z₁) = Im(z₂); note that order inequalities (<, >) are NOT defined on non-real complex numbers.",
+          "Cyclic powers of i: i⁴ᵏ = 1, i⁴ᵏ⁺¹ = i, i⁴ᵏ⁺² = −1, i⁴ᵏ⁺³ = −i (divide exponent by 4 and keep remainder!; also 1/i = −i and sum of any 4 consecutive powers of i is 0).",
+          "Square root of negative numbers: for a > 0, √(−a) = i√a. CRITICAL TRAP: √(−a) × √(−b) = (i√a)(i√b) = −√(ab) ≠ +√(ab)!",
+          "Division & Multiplicative Inverse: multiply numerator & denominator by the CONJUGATE of the denominator. For z = a + ib ≠ 0, z⁻¹ = z̄ ÷ |z|² = (a − ib)/(a² + b²).",
+          "Modulus & Conjugate properties: |z| = √(a² + b²), z·z̄ = |z|², |z₁z₂| = |z₁||z₂|, |z₁/z₂| = |z₁|/|z₂|, and conjugate distributes over +, −, ×, ÷ — shortcut for Misc. Ex. Q4, Q6, Q13!",
+          "Argand plane: z = x + iy maps to point P(x, y); |z| = distance OP from origin; conjugate z̄ = x − iy is the mirror reflection of P across the real (x-) axis (Figs. 4.1–4.3)."
+        ],
+        "flashcards": [
+          {
+            "front": "Why is √(−2) × √(−3) equal to −√6 and NOT +√6?",
+            "back": "Because √a × √b = √(ab) FAILS when BOTH a < 0 and b < 0! Convert to i FIRST: √(−2) × √(−3) = (i√2)(i√3) = i²√6 = −√6.",
+            "tag": "#1 Complex Trap"
+          },
+          {
+            "front": "State the 4-cycle rule for powers of i and evaluate i⁻³⁹ (Ex. 4.1 Q3).",
+            "back": "i⁴ᵏ = 1, i⁴ᵏ⁺¹ = i, i⁴ᵏ⁺² = −1, i⁴ᵏ⁺³ = −i. For i⁻³⁹: multiply by i⁴⁰ (= 1) ⇒ i⁻³⁹ × i⁴⁰ = i¹ = i! (Instant negative-power trick!)",
+            "tag": "Power-of-i Shortcut"
+          },
+          {
+            "front": "What is the fastest way to prove (x² + y²)² = (a² + b²)/(c² + d²) when x − iy = √[(a − ib)/(c − id)] (Misc. Ex. Q4)?",
+            "back": "Take CONJUGATE of both sides: x + iy = √[(a + ib)/(c + id)]. Multiply the two equations: (x − iy)(x + iy) = √[(a² + b²)/(c² + d²)] ⇒ x² + y² = √[(a² + b²)/(c² + d²)] ⇒ square both sides!",
+            "tag": "Conjugate Shortcut"
+          },
+          {
+            "front": "What is the least positive integer m such that [(1 + i)/(1 − i)]ᵐ = 1 (Misc. Ex. Q14)?",
+            "back": "Simplify inside first: (1 + i)/(1 − i) = (1 + i)²/(1 + 1) = 2i/2 = i. Then iᵐ = 1 ⇒ least positive integer m = 4!",
+            "tag": "Board MCQ Classic"
+          },
+          {
+            "front": "How many non-zero integral solutions exist for |1 − i|ˣ = 2ˣ (Misc. Ex. Q12)?",
+            "back": "ZERO! Because |1 − i| = √(1² + (−1)²) = √2 = 2¹/². Equation becomes 2ˣ/² = 2ˣ ⇒ x/2 = x ⇒ x = 0 only, so ZERO non-zero integral solutions!",
+            "tag": "Misc Ex Q12 Trap"
+          },
+          {
+            "front": "If |β| = 1 and α ≠ β, what is |(β − α)/(1 − ᾱβ)| (Misc. Ex. Q11)?",
+            "back": "1! Since |β| = 1 ⇒ ββ̄ = 1, substitute 1 = ββ̄ in denominator: |(β − α)/(ββ̄ − ᾱβ)| = |(β − α)/[β(β̄ − ᾱ)]| = |β − α| ÷ (|β| × |β − α|) = 1!",
+            "tag": "4-Mark Board Gem"
+          },
+          {
+            "front": "What is the geometric meaning of z = x + iy, |z|, and z̄ in the Argand plane?",
+            "back": "z is point P(x, y); |z| = √(x² + y²) is distance OP from origin; z̄ = x − iy is the mirror image of P across the Real axis (x-axis).",
+            "tag": "Argand Plane"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Evaluate [i¹⁸ + (1/i)²⁵]³ (Misc. Ex. Q1).",
+            "answer": "i¹⁸ = (i⁴)⁴i² = −1; (1/i)²⁵ = (−i)²⁵ = −i²⁵ = −i. Thus (−1 − i)³ = −(1 + i)³ = −(1 + 3i + 3i² + i³) = −(−2 + 2i) = 2 − 2i.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Reduce to (−1 − i)³",
+              "Expand to 2 − 2i"
+            ]
+          },
+          {
+            "question": "Find the multiplicative inverse of z = 4 − 3i and z = −i.",
+            "answer": "(4 − 3i)⁻¹ = (4 + 3i)/(16 + 9) = 4/25 + (3/25)i; (−i)⁻¹ = 1/(−i) = i.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "z̄/|z|² = 4/25 + 3i/25",
+              "(−i)⁻¹ = i"
+            ]
+          },
+          {
+            "question": "Express (1 − i)⁴ in standard form a + ib (Ex. 4.1 Q8).",
+            "answer": "(1 − i)² = 1 − 2i + i² = −2i ⇒ (1 − i)⁴ = (−2i)² = 4i² = −4 + 0i.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "(1 − i)² = −2i",
+              "(−2i)² = −4 + 0i"
+            ]
+          },
+          {
+            "question": "If z₁ = 2 − i and z₂ = 1 + i, find |(z₁ + z₂ + 1)/(z₁ − z₂ + 1)| (Misc. Ex. Q5).",
+            "answer": "Num = 4; Den = 2 − 2i ⇒ |4/(2 − 2i)| = 4 ÷ √(4 + 4) = 4/(2√2) = √2.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Compute Num = 4, Den = 2 − 2i",
+              "Modulus = 4/√8 = √2"
+            ]
+          },
+          {
+            "question": "Find real x and y if 4x + i(3x − y) = 3 + i(−6) (Example 1).",
+            "answer": "4x = 3 ⇒ x = 3/4; 3(3/4) − y = −6 ⇒ y = 9/4 + 6 = 33/4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "x = 3/4",
+              "y = 33/4"
+            ]
+          },
+          {
+            "question": "Express (5 + √2 i)/(1 − √2 i) in the form a + ib (Example 6).",
+            "answer": "Multiply by (1 + √2 i)/(1 + √2 i): (5 + 6√2 i − 2)/(1 + 2) = (3 + 6√2 i)/3 = 1 + 2√2 i.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Multiply by conjugate 1 + √2 i",
+              "Simplify to 1 + 2√2 i"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-24",
+          "title": "Session 1: Algebra of Complex Numbers, Powers of i & Standard Form a + ib",
+          "description": "Introduce i = √(−1) to extend real numbers, master cyclic integer powers of i and negative square-root traps, and simplify complex sums, products, cubes, and quotients into standard form a + ib (Examples 1–6, Ex. 4.1).",
+          "subtopics": [
+            "Definition z = a + ib (Re z, Im z) & equality of complex numbers (Example 1)",
+            "Addition, subtraction, multiplication, algebraic identities (z₁ ± z₂)², (z₁ ± z₂)³ (Example 3)",
+            "Cyclic powers of i (positive & negative exponents) & √(−a) = i√a trap (Examples 2, 4, 6)",
+            "Conjugate z̄, modulus |z|, division & multiplicative inverse z⁻¹ = z̄/|z|² (Examples 5–6, Ex. 4.1)"
+          ],
+          "key_concepts": [
+            "Cyclic Powers of i & Negative Square-Root Rule (√(−a) = i√a)",
+            "Standard Form a + ib via Conjugate Rationalisation",
+            "Multiplicative Inverse z⁻¹ = z̄ ÷ |z|²"
+          ],
+          "success_criteria": "Can reduce any power of i instantly, convert any rational or cubed complex expression into a + ib without sign slips on i² = −1, and compute multiplicative inverses rapidly.",
+          "common_misconceptions": [
+            "Writing Im(2 + 5i) = 5i instead of 5 (both Re z and Im z are PURE REAL NUMBERS without i!).",
+            "Writing (a + ib)(a − ib) = a² − b² instead of a² + b² (remember −i² = +1!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Complex Number, Modulus & Conjugate",
+              "definition": "For z = a + ib (a, b ∈ R), Re z = a, Im z = b, conjugate z̄ = a − ib, and modulus |z| = √(a² + b²), satisfying z·z̄ = |z|².",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 3 & Exercise 4.1 Q14 (Cubes & Conjugate Rationalisation)",
+              "problem": "Express in standard form a + ib: (a) (5 − 3i)³ and (b) [(3 + i√5)(3 − i√5)] ÷ [(√3 + √2 i) − (√3 − i√2)].",
+              "given": "Complex expressions requiring cube expansion and denominator rationalisation.",
+              "formula": "(z₁ − z₂)³ = z₁³ − 3z₁²z₂ + 3z₁z₂² − z₂³; (a + ib)(a − ib) = a² + b²; i² = −1, i³ = −i.",
+              "substitution": "(a) z₁ = 5, z₂ = 3i; (b) simplify numerator and denominator separately first.",
+              "calculation": "Part (a):\nStep 1: (5 − 3i)³ = 5³ − 3(5²)(3i) + 3(5)(3i)² − (3i)³.\nStep 2: = 125 − 225i + 15(9i²) − 27i³.\nStep 3: Substitute i² = −1 and i³ = −i: = 125 − 225i − 135 + 27i = −10 − 198i.\nPart (b):\nStep 1 (Numerator): (3 + i√5)(3 − i√5) = 3² − (i√5)² = 9 − 5(−1) = 14.\nStep 2 (Denominator): (√3 + √2 i) − (√3 − √2 i) = 2√2 i.\nStep 3 (Rationalise): 14 ÷ (2√2 i) = 7 ÷ (√2 i) = [7 × (−i)√2] ÷ [√2 × √2 × (−i²)] = −(7√2/2)i = 0 − (7√2/2)i.",
+              "finalAnswer": "(a) −10 − 198i; (b) 0 − (7√2/2)i.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Standard Form a + ib via Conjugate Rationalisation",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 8,
+                  "type": "numerical",
+                  "question": "Express (1/3 + 3i)³ and (−2 − (1/3)i)³ in standard form a + ib, and find the multiplicative inverse of √5 + 3i."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Cyclic Powers of i & Negative Square-Root Rule (√(−a) = i√a)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "powers of i cycle table complex numbers class 11",
+              "search_video_query": "complex numbers algebra powers of i class 11",
+              "diagram_type": "table",
+              "what_to_make": "4-cycle table of iⁿ for remainder r = 0, 1, 2, 3 (1, i, −1, −i) plus negative-exponent column (i⁻¹ = −i, i⁻² = −1, i⁻³ = i, i⁻⁴ = 1) and side warning box showing √(−a)√(−b) = −√(ab)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2026-12-25",
+          "title": "Session 2: Argand Plane & Modulus–Conjugate Identities (Misc. Proofs)",
+          "description": "Plot complex numbers and their conjugates geometrically in the Argand plane (Figs. 4.1–4.3), and deploy modulus–conjugate laws (|z₁z₂| = |z₁||z₂|, z·z̄ = |z|²) to crack high-weightage Miscellaneous Exercise proofs cleanly.",
+          "subtopics": [
+            "Argand (complex) plane: Real axis, Imaginary axis, modulus as distance OP, conjugate as x-axis reflection (Figs. 4.1–4.3)",
+            "Modulus & conjugate algebra: |z₁z₂|, |z₁/z₂|, z̄₁ ± z̄₂, z̄₁z̄₂, z̄₁/z̄₂",
+            "High-yield Miscellaneous proofs: Examples 7–8, Misc. Ex. Q4, Q6, Q8, Q10, Q11, Q13"
+          ],
+          "key_concepts": [
+            "Argand Plane Geometry (Distance |z| & Reflection z̄)",
+            "Conjugate-Multiplication Shortcut for x² + y² Proofs",
+            "Unit-Modulus Substitution Trick (|β| = 1 ⇒ ββ̄ = 1)"
+          ],
+          "success_criteria": "Can plot any z and z̄ on the Argand plane, and solve Misc. Ex. Q4, Q6, Q10, Q11, and Q13 in 4–6 clean lines using conjugate/modulus laws instead of brute-force expansion.",
+          "common_misconceptions": [
+            "Expanding (a + ib)(c + id)(e + if)(g + ih) by hand in Misc. Ex. Q13 instead of taking | · |² on both sides in 2 lines!",
+            "Forgetting to check whether |z₁ + z₂| = |z₁| + |z₂| (FALSE in general; |z| distributes over × and ÷, NOT + or −!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Argand Plane",
+              "definition": "The Cartesian XY-plane representing each complex number z = x + iy as point P(x, y), where x-axis is the real axis, y-axis is the imaginary axis, OP = |z|, and Q(x, −y) represents z̄.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Miscellaneous Exercise Q10 & Q11 (Cube Identity & Unit-Modulus Proof)",
+              "problem": "(a) If (x + iy)³ = u + iv, show that u/x + v/y = 4(x² − y²). (b) If α and β are different complex numbers with |β| = 1, find |(β − α)/(1 − ᾱβ)|.",
+              "given": "(a) (x + iy)³ = u + iv (x, y, u, v ∈ R, x, y ≠ 0); (b) |β| = 1 ⇒ |β|² = ββ̄ = 1.",
+              "formula": "(x + iy)³ = (x³ − 3xy²) + i(3x²y − y³); |z₁/z₂| = |z₁|/|z₂| and |z̄| = |z|.",
+              "substitution": "(a) Equate real and imaginary parts; (b) replace 1 by ββ̄ in denominator.",
+              "calculation": "Part (a):\nStep 1: Expand LHS: (x + iy)³ = x³ + 3x²(iy) + 3x(iy)² + (iy)³ = (x³ − 3xy²) + i(3x²y − y³).\nStep 2: Equate real and imaginary parts: u = x³ − 3xy² = x(x² − 3y²) ⇒ u/x = x² − 3y²; v = 3x²y − y³ = y(3x² − y²) ⇒ v/y = 3x² − y².\nStep 3: Add: u/x + v/y = (x² − 3y²) + (3x² − y²) = 4x² − 4y² = 4(x² − y²).\nPart (b):\nStep 1: Since |β| = 1, ββ̄ = |β|² = 1.\nStep 2: Substitute 1 = ββ̄: |(β − α)/(1 − ᾱβ)| = |(β − α)/(ββ̄ − ᾱβ)| = |(β − α)/[β(β̄ − ᾱ)]|.\nStep 3: Apply modulus product/quotient laws: = |β − α| ÷ (|β| × |β̄ − ᾱ|).\nStep 4: Since |β̄ − ᾱ| = |conj(β − α)| = |β − α| and |β| = 1, expression simplifies to |β − α| ÷ (1 × |β − α|) = 1.",
+              "finalAnswer": "(a) u/x + v/y = 4(x² − y²) proved; (b) 1.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Conjugate-Multiplication Shortcut for x² + y² Proofs",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 11,
+                  "type": "proof",
+                  "question": "If a + ib = (x + i)²/(2x² + 1), prove that a² + b² = (x² + 1)²/(2x² + 1)² using modulus/conjugate properties."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Argand Plane Geometry (Distance |z| & Reflection z̄)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "Argand plane complex number modulus conjugate reflection NCERT fig 4.2 4.3",
+              "search_video_query": "Argand plane modulus and conjugate class 11",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Argand plane plotting P(3, 4) for z = 3 + 4i with segment OP labeled |z| = 5, reflected vertically across Real axis to Q(3, −4) for z̄ = 3 − 4i with OQ = 5, plus Fig. 4.1 sample points on real and imaginary axes."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

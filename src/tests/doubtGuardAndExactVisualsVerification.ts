@@ -220,9 +220,14 @@ async function runVerification() {
   // Test 6: Image relevance filter precision gate
   console.log('[Test 6] Testing Image Search Relevance & Scoring Quality...');
   const searchImageRoute = fs.readFileSync('src/app/api/diagram/search-image/route.ts', 'utf8');
-  assert.ok(searchImageRoute.includes('minRequiredMatches'), 'Image route must contain precision gate');
-  assert.ok(searchImageRoute.includes('ratio * 80'), 'Image route must score token match ratio');
-  assert.ok(searchImageRoute.includes('freepik') && searchImageRoute.includes('canva'), 'Harmful patterns must include stock/canva/freepik');
+  // The 2-token relevance gate moved into the shared filter module; the route must still use it.
+  const imageFilterLib = fs.readFileSync('src/lib/diagramImageFilter.ts', 'utf8');
+  assert.ok(searchImageRoute.includes('isImageRelevantToQuery('), 'Image route must apply the relevance gate');
+  assert.ok(imageFilterLib.includes('minRequiredMatches'), 'Image relevance filter must contain precision gate');
+  const imageSources = `${searchImageRoute}
+${imageFilterLib}`;
+  assert.ok(imageSources.includes('ratio * 80'), 'Image route must score token match ratio');
+  assert.ok(imageSources.includes('freepik') && imageSources.includes('canva'), 'Harmful patterns must include stock/canva/freepik');
 
   const searchVideoRoute = fs.readFileSync('src/app/api/diagram/search-video/route.ts', 'utf8');
   assert.ok(searchVideoRoute.includes('animated short video'), 'Video route must search animated short videos');

@@ -10,6 +10,7 @@ import {
   getCachedCurriculums,
   getCachedCurriculumModules,
 } from '@/lib/cache/dataCache'
+import { isMainCourseLaunched, getCurriculumCourseMode } from '@/lib/programAccess'
 
 export const dynamic = 'force-dynamic'
 
@@ -35,50 +36,55 @@ export default function ClassRedirectPage() {
           (p: any) => p.status === 'completed' || Boolean(p.completed_at)
         )
 
+        const mainLaunched = isMainCourseLaunched()
+
+        const currs = await getCachedCurriculums(supabase, {
+          classLevel: profile?.class_level,
+          isPublished: true,
+        })
+        const allowedCurrs = mainLaunched
+          ? currs
+          : currs.filter((c: any) => getCurriculumCourseMode(c) === 'crash_course')
+        const allowedCurrIds = new Set(allowedCurrs.map((c: any) => c.id))
+
         const inProgRec = (allProgress || []).find(
           (p: any) => p.status === 'in_progress' && !p.completed_at && p.syllabus_module_id
         )
         if (inProgRec?.syllabus_module_id) {
-          router.replace(`/dashboard/${userId}/class/${inProgRec.syllabus_module_id}${querySuffix}`)
-          return
-        }
-
-        const completedSet = new Set(completedList.map((p: any) => p.syllabus_module_id))
-        const enrolledCurriculumIds = (enrollments || []).map((e: any) => e.curriculum_id).filter(Boolean)
-
-        let candidateMods: any[] = []
-        if (enrolledCurriculumIds.length > 0) {
-          candidateMods = await getCachedCurriculumModules(supabase, enrolledCurriculumIds)
-        } else {
-          const currs = await getCachedCurriculums(supabase, {
-            classLevel: profile?.class_level,
-            isPublished: true,
-          })
-          const currIds = currs.map((c: any) => c.id).filter(Boolean)
-          if (currIds.length > 0) {
-            candidateMods = await getCachedCurriculumModules(supabase, currIds)
+          const checkRes = await fetch(`/api/class/access?moduleId=${encodeURIComponent(inProgRec.syllabus_module_id)}`)
+          const checkJson = checkRes.ok ? await checkRes.json().catch(() => null) : null
+          if (checkJson?.allowed) {
+            router.replace(`/dashboard/${userId}/class/${inProgRec.syllabus_module_id}${querySuffix}`)
+            return
           }
         }
 
-        if (candidateMods && candidateMods.length > 0) {
-          const nextMod = candidateMods.find((m) => !completedSet.has(m.id))
-          const targetModId = nextMod ? nextMod.id : candidateMods[0].id
-          router.replace(`/dashboard/${userId}/class/${targetModId}${querySuffix}`)
-          return
+        const completedSet = new Set(completedList.map((p: any) => p.syllabus_module_id))
+        const enrolledCurriculumIds = (enrollments || [])
+          .map((e: any) => e.curriculum_id)
+          .filter((cid: string) => Boolean(cid) && (mainLaunched || allowedCurrIds.has(cid)))
+
+        const targetCurrIds =
+          enrolledCurriculumIds.length > 0
+            ? enrolledCurriculumIds
+            : allowedCurrs.map((c: any) => c.id).filter(Boolean)
+
+        const candidateMods =
+          targetCurrIds.length > 0
+            ? await getCachedCurriculumModules(supabase, targetCurrIds)
+            : []
+
+        for (const m of candidateMods) {
+          if (completedSet.has(m.id)) continue
+          const checkRes = await fetch(`/api/class/access?moduleId=${encodeURIComponent(m.id)}`)
+          const checkJson = checkRes.ok ? await checkRes.json().catch(() => null) : null
+          if (checkJson?.allowed) {
+            router.replace(`/dashboard/${userId}/class/${m.id}${querySuffix}`)
+            return
+          }
         }
 
-        // Absolute fallback: any module in database
-        const { data: anyMod } = await supabase
-          .from('syllabus_modules')
-          .select('id')
-          .order('order_index', { ascending: true })
-          .limit(1)
-
-        if (anyMod && anyMod.length > 0) {
-          router.replace(`/dashboard/${userId}/class/${anyMod[0].id}${querySuffix}`)
-        } else {
-          router.replace(`/dashboard/${userId}`)
-        }
+        router.replace(`/dashboard/${userId}/schedule`)
       } catch (err) {
         console.error('Error routing to module class:', err)
         router.replace(`/dashboard/${userId}`)

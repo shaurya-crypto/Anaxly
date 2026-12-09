@@ -149,7 +149,7 @@ export default function PrivacyPolicyPage() {
             <ul className="list-disc pl-5 space-y-1.5 text-[#57534E]">
               <li><strong>Supabase (PostgreSQL):</strong> Encrypted database hosting and user authentication with Row Level Security (RLS).</li>
               <li><strong>Google Gemini API:</strong> Socratic voice synthesis and curriculum decomposition via secure backend server endpoints.</li>
-              <li><strong>Simli (WebRTC):</strong> Real-time facial avatar animation rendering for accounts with video avatars enabled.</li>
+              <li><strong>3D TalkingHead Avatar (In-Browser WebGL):</strong> Real-time local facial lip-sync and gesture animation processed directly in your browser without transmitting video streams externally.</li>
               <li><strong>Vercel &amp; Vercel Analytics:</strong> Web hosting, edge delivery, and privacy-friendly, anonymized performance analytics without cookies.</li>
             </ul>
           </section>

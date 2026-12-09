@@ -1,0 +1,339 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 6,
+      "chapter_title": "Permutations and Combinations",
+      "session_count": 3,
+      "ncert_pdf_filename": "kemh106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Fundamental Principle of Counting (Multiplication vs Addition Rule)",
+          "Factorial Algebra (n! = n(n − 1)!, 0! = 1) & Permutation Formula ⁿPᵣ",
+          "Permutations with Identical Objects (n! ÷ (p₁! p₂! ... pₖ!))",
+          "String-Block Method ('All Together' vs 'Never Together') & Gap Method ('No Two Together')",
+          "Dictionary Rank Problems (AGAIN, EXAMINATION)",
+          "Combinations ⁿCᵣ, Symmetry ⁿCᵣ = ⁿCₙ₋ᵣ, Pascal's Identity & Committee/Deck Selection"
+        ],
+        "summary_60s": [
+          "Fundamental Principle of Counting: sequential independent choices MULTIPLY (m × n × p); mutually exclusive cases ADD (Example 4: 2-flag + 3-flag + 4-flag + 5-flag signals).",
+          "Factorials & Permutations (ORDER MATTERS): n! = n(n − 1)...1 with 0! = 1; ⁿPᵣ = n!/(n − r)! (no repetition); nʳ (repetition allowed). Leading-zero rule: NEVER put 0 in the leftmost digit of an n-digit number!",
+          "Permutations of non-distinct objects (e.g., ALLAHABAD, MISSISSIPPI, INDEPENDENCE): n! ÷ (p₁! p₂! ... pₖ!).",
+          "Three iconic arrangement tricks: (1) Always together → tie into 1 super-block × internal arrangements; (2) Not all together → Total − (All together); (3) NO TWO together (Example 24 boys & girls) → seat the other group first, then place restricted items into the (k + 1) GAPS!",
+          "Combinations (ORDER DOES NOT MATTER): ⁿCᵣ = n!/[r!(n − r)!] = ⁿPᵣ/r!. Key identities: ⁿC₀ = ⁿCₙ = 1; ⁿCᵣ = ⁿCₙ₋ᵣ; ⁿCₐ = ⁿC_b ⇒ a = b or a + b = n; Pascal's rule ⁿCᵣ + ⁿCᵣ₋₁ = ⁿ⁺¹Cᵣ.",
+          "Select-then-Arrange rule (Example 20 INVOLUTE, Misc. Ex. Q1 DAUGHTER, Q6): when forming words with a specified mix of vowels and consonants, FIRST select with ⁿCᵣ, THEN multiply by total_letters! to arrange!"
+        ],
+        "flashcards": [
+          {
+            "front": "When do you use 'Total − All Together' vs the 'Gap Method'?",
+            "back": "Use 'Total − All Together' ONLY when asked 'all vowels do NOT occur together' (or 2 objects not together). For ≥ 3 objects where 'NO TWO are together' (e.g., 3 boys, Example 24), you MUST use the GAP METHOD — 'Total − All Together' still leaves 2 together!",
+            "tag": "#1 Counting Trap"
+          },
+          {
+            "front": "What is the exact difference between ⁿPᵣ and ⁿCᵣ, and how are they linked?",
+            "back": "ⁿPᵣ counts ORDERED arrangements (chairman + vice-chairman, digits, words); ⁿCᵣ counts UNORDERED selections (committees, handshakes, chords, card hands). Link: ⁿPᵣ = ⁿCᵣ × r!.",
+            "tag": "Theorem 5 Core"
+          },
+          {
+            "front": "In Ex. 6.3 Q11(iii) for PERMUTATIONS (12 letters, two T's), how do you count arrangements with ALWAYS 4 letters between P and S?",
+            "back": "Valid (P, S) position pairs with 4 letters between: (1, 6), (2, 7), (3, 8), (4, 9), (5, 10), (6, 11), (7, 12) → 7 slots × 2 (P/S swap) = 14 ways! Remaining 10 letters (two T's) fill the 10 spots in 10!/2! ways ⇒ 14 × (10!/2!) = 25,401,600!",
+            "tag": "Hardest Ex 6.3 Q"
+          },
+          {
+            "front": "If ⁿC₈ = ⁿC₂, find ⁿC₂ rapidly (Ex. 6.4 Q1).",
+            "back": "Since 8 ≠ 2, use ⁿCₐ = ⁿC_b ⇒ n = a + b = 8 + 2 = 10. Thus ¹⁰C₂ = (10 × 9)/2 = 45!",
+            "tag": "Symmetry Shortcut"
+          },
+          {
+            "front": "In a standard 52-card deck, recall the exact counts of suits, colours, aces, and face cards.",
+            "back": "4 suits × 13 cards each (spades, clubs = 26 black; hearts, diamonds = 26 red); 4 aces; 12 face cards (4 J + 4 Q + 4 K; 6 red + 6 black — Aces are NOT face cards!).",
+            "tag": "Card Deck Facts"
+          },
+          {
+            "front": "In Example 13, 5 · ⁴Pᵣ = 6 · ⁵Pᵣ₋₁ gives r = 8 or r = 3. Why must we REJECT r = 8?",
+            "back": "CRITICAL TRAP (even NCERT Example 13 overlooks checking domain!): in ⁴Pᵣ we MUST have 0 ≤ r ≤ 4! Since 8 > 4, r = 8 is INVALID — only r = 3 is valid!",
+            "tag": "Domain-Check Alert"
+          },
+          {
+            "front": "How do you count words before the first word starting with E in dictionary order for EXAMINATION (Misc. Ex. Q4)?",
+            "back": "Alphabetical letters: A(2), E, I(2), M, N(2), O, T, X (11 letters). Only 'A' comes before 'E'! Fix one A in spot 1; remaining 10 letters have 2 I's and 2 N's (only 1 A left!) ⇒ 10!/(2! 2!) = 907,200 words!",
+            "tag": "Dictionary Classic"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If 1/8! + 1/9! = x/10!, find x (Example 8).",
+            "answer": "Multiply by 8!: 1 + 1/9 = x/(10 × 9) ⇒ 10/9 = x/90 ⇒ x = 100.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Factor out 1/8!",
+              "Solve x = 100"
+            ]
+          },
+          {
+            "question": "How many 3-digit numbers lie between 100 and 1000 using digits 0, 1, 2, 3, 4, 5 without repetition (Example 11)?",
+            "answer": "Hundreds place: 5 choices (1–5, not 0), tens: 5 choices, units: 4 choices ⇒ 5 × 5 × 4 = 100 (or ⁶P₃ − ⁵P₂ = 120 − 20 = 100).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Exclude 0 from hundreds place",
+              "Compute 100"
+            ]
+          },
+          {
+            "question": "Find the number of distinct permutations of ALLAHABAD (Example 9) and MISSISSIPPI where four I's do NOT come together (Ex. 6.3 Q10).",
+            "answer": "ALLAHABAD (9 letters, 4A, 2L): 9!/(4!2!) = 7560. MISSISSIPPI (11 letters, 4I, 4S, 2P): Total 11!/(4!4!2!) = 34650; 4I together = 8!/(4!2!) = 840 ⇒ 34650 − 840 = 33810.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "ALLAHABAD = 7560",
+              "MISSISSIPPI = 34650 − 840 = 33810"
+            ]
+          },
+          {
+            "question": "How many chords can be drawn through 21 points on a circle (Ex. 6.4 Q3)?",
+            "answer": "Every pair of points defines 1 unique chord (order doesn't matter): ²¹C₂ = (21 × 20)/2 = 210 chords.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Use ²¹C₂",
+              "210 chords"
+            ]
+          },
+          {
+            "question": "How many 5-letter words with 3 vowels and 2 consonants can be formed from INVOLUTE (Example 20)?",
+            "answer": "4 vowels (I, O, U, E), 4 consonants (N, V, L, T). Select: ⁴C₃ × ⁴C₂ = 4 × 6 = 24; Arrange 5 letters: 24 × 5! = 24 × 120 = 2880.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Select ⁴C₃ × ⁴C₂ = 24",
+              "Multiply by 5! = 2880"
+            ]
+          },
+          {
+            "question": "From 25 students, 10 go on an excursion, and 3 friends decide either ALL 3 join or NONE join. Find the number of ways (Misc. Ex. Q10).",
+            "answer": "Case 1 (all 3 join): choose 7 from remaining 22 → ²²C₇. Case 2 (none join): choose 10 from remaining 22 → ²²C₁₀. Total = ²²C₇ + ²²C₁₀.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Two disjoint cases: all 3 in or all 3 out",
+              "Total = ²²C₇ + ²²C₁₀"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-28",
+          "title": "Session 1: Fundamental Principle of Counting, Factorials & Distinct Permutations",
+          "description": "Master multiplication vs addition counting trees (Figs. 6.1–6.2, Ex. 6.1), factorial simplification equations (Ex. 6.2), and distinct-object permutation derivations ⁿPᵣ = n!/(n − r)! with leading-zero and parity constraints (Examples 1–13).",
+          "subtopics": [
+            "Fundamental Principle of Counting: multiplication rule & multi-case addition (Examples 1–4, Ex. 6.1)",
+            "Factorial notation n!, 0! = 1 & factorial equations (Examples 5–8, Ex. 6.2)",
+            "Derivation of ⁿPᵣ = n!/(n − r)! (no repetition) & nʳ (with repetition) (Theorems 1–2)",
+            "Solving algebraic equations in ⁿPᵣ (Examples 12–13, Ex. 6.3 Q6–Q7) & digit-formation constraints (Examples 10–11, Ex. 6.3 Q1–Q4)"
+          ],
+          "key_concepts": [
+            "Slot-Filling Multiplication Rule (Fill Most Restricted Slot First!)",
+            "Factorial Reduction & ⁿPᵣ Equation Solving",
+            "Digit-Formation Rules (Zero Restriction & Even-Number Parity)"
+          ],
+          "success_criteria": "Can always fill the most restricted slot first (units digit for even numbers, leftmost digit ≠ 0 for n-digit numbers), solve ratio equations like ⁿ⁻¹P₃ : ⁿP₄ = 1 : 9, and reject extraneous roots violating 0 ≤ r ≤ n.",
+          "common_misconceptions": [
+            "Filling the leftmost slot before the units slot in even-number digit problems when 0 is available (fill the most constrained slot or split into units = 0 vs units ≠ 0!).",
+            "Thinking 3! + 4! = 7! (3! + 4! = 6 + 24 = 30 ≠ 5040!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Permutation (ⁿPᵣ)",
+              "definition": "An ordered arrangement of r objects chosen from n distinct objects without repetition: ⁿPᵣ = n!/(n − r)! for 0 ≤ r ≤ n (and nʳ if repetition is allowed).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Example 12(i) & Exercise 6.3 Q3–Q4 (ⁿPᵣ Equation & Even-Digit Counting)",
+              "problem": "(a) Find n > 4 if ⁿP₅ = 42 · ⁿP₃. (b) How many 3-digit even numbers can be formed from digits 1, 2, 3, 4, 6, 7 with no repetition?",
+              "given": "(a) ⁿP₅ = 42 · ⁿP₃, n > 4; (b) 6 digits {1, 2, 3, 4, 6, 7} containing 3 even digits {2, 4, 6}, 3 slots, no repetition.",
+              "formula": "ⁿPᵣ = n(n − 1)...(n − r + 1); fill restricted units digit first.",
+              "substitution": "(a) n(n − 1)(n − 2)(n − 3)(n − 4) = 42 n(n − 1)(n − 2).",
+              "calculation": "Part (a):\nStep 1: Since n > 4, n(n − 1)(n − 2) ≠ 0; divide both sides by it: (n − 3)(n − 4) = 42.\nStep 2: Expand: n² − 7n + 12 = 42 ⇒ n² − 7n − 30 = 0.\nStep 3: Factor: (n − 10)(n + 3) = 0 ⇒ n = 10 or n = −3.\nStep 4: Since n > 4, n = 10.\nPart (b):\nStep 1 (Units place — must be even): 3 choices (2, 4, or 6).\nStep 2 (Tens place): 5 remaining digits.\nStep 3 (Hundreds place): 4 remaining digits.\nStep 4: By multiplication rule: 3 × 5 × 4 = 60 even 3-digit numbers.",
+              "finalAnswer": "(a) n = 10; (b) 60 even numbers.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Factorial Reduction & ⁿPᵣ Equation Solving",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 15,
+                  "type": "numerical",
+                  "question": "Find n if ⁿ⁻¹P₃ : ⁿP₄ = 1 : 9, and find r if ⁵Pᵣ = 2 · ⁶Pᵣ₋₁ (remember to check 0 ≤ r ≤ 5!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Slot-Filling Multiplication Rule (Fill Most Restricted Slot First!)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "fundamental principle of counting tree diagram NCERT fig 6.2",
+              "search_video_query": "fundamental principle of counting and permutations class 11",
+              "diagram_type": "flowchart",
+              "what_to_make": "Branching decision tree of Fig. 6.2 (2 bags × 3 tiffins × 2 bottles = 12 paths) alongside a 3-box slot diagram for Ex. 6.3 Q3 marking [4 choices] [5 choices] [3 even choices (fill first!)] = 60."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-29",
+          "title": "Session 2: Identical-Object Permutations, Block/Gap Tricks & Dictionary Rank",
+          "description": "Handle repeated letters via n!/(p₁! p₂! ... pₖ!) (Theorems 3–4), conquer 'together', 'not together', and 'no two together' constraints (Examples 14–16, 24), and solve dictionary-rank and large-number problems cleanly (Examples 22–23).",
+          "subtopics": [
+            "Permutations with repetitions: n!/(p₁! p₂! ... pₖ!) (ROOT, INSTITUTE, ALLAHABAD, INDEPENDENCE — Examples 9, 15, 16)",
+            "String-block method ('all vowels together') & complement ('all vowels never together') (Examples 14, 16)",
+            "Gap method ('no two boys together' — Example 24) & fixed-separation slots (PERMUTATIONS Ex. 6.3 Q11)",
+            "Dictionary-order word rank (AGAIN Example 22, EXAMINATION Misc. Ex. Q4) & repeated-digit numbers > 1000000 (Example 23)"
+          ],
+          "key_concepts": [
+            "Multiset Permutations: Dividing Out Identical-Object Factorials",
+            "String-Block Method vs Gap Method (Crucial Distinction!)",
+            "Lexicographical (Dictionary) Rank Counting with Repeats"
+          ],
+          "success_criteria": "Can execute all four subparts of INDEPENDENCE (Example 16) and all three subparts of PERMUTATIONS (Ex. 6.3 Q11), find exact dictionary words/ranks, and never confuse 'not all together' with 'no two together'.",
+          "common_misconceptions": [
+            "Forgetting to multiply by internal rearrangements of the tied block (e.g., 5!/4! for EEEEI inside INDEPENDENCE!).",
+            "Double-counting identical starting letters in dictionary problems (for AGAIN, fixing ONE 'A' leaves only ONE 'A' among the remaining 4 letters → 4! = 24, NOT 4!/2!!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Permutations with Identical Objects (Theorem 4)",
+              "definition": "The number of distinct permutations of n objects where p₁ are of one kind, p₂ of a second kind, ..., pₖ of a kᵗʰ kind (and rest distinct) is n! ÷ (p₁! p₂! ... pₖ!).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Example 16 (INDEPENDENCE) & Example 22 (50th Word of AGAIN)",
+              "problem": "(a) For INDEPENDENCE (12 letters: 3 N, 4 E, 2 D), find arrangements where all 5 vowels occur together and where they never occur together. (b) If all permutations of AGAIN are listed in dictionary order, find the 50th word.",
+              "given": "(a) INDEPENDENCE: 12 letters (I, N×3, D×2, E×4, P, C); (b) AGAIN: alphabetical order A, A, G, I, N.",
+              "formula": "Block method × internal arrangement; alphabetical prefix counting.",
+              "substitution": "(a) Tie EEEEI as 1 block → 1 + 7 = 8 objects (3 N, 2 D); internal vowels = 5!/4!.",
+              "calculation": "Part (a):\nStep 1 (Total): 12!/(3! 4! 2!) = 1,663,200.\nStep 2 (All 5 vowels together): Arrange 8 blocks (with 3 N, 2 D) in 8!/(3! 2!) = 3360 ways; arrange EEEEI internally in 5!/4! = 5 ways ⇒ 3360 × 5 = 16,800.\nStep 3 (Not all together): 1,663,200 − 16,800 = 1,646,400.\nPart (b) Dictionary list of AGAIN (total 5!/2! = 60 words):\nStep 1: Words starting with A (remaining A, G, I, N all distinct): 4! = 24.\nStep 2: Words starting with G (remaining A, A, I, N): 4!/2! = 12 (cumulative: 36).\nStep 3: Words starting with I (remaining A, A, G, N): 4!/2! = 12 (cumulative: 48).\nStep 4: Words starting with N begin at #49 in alphabetical order of {A, A, G, I}: #49 = NAAGI, #50 = NAAIG.",
+              "finalAnswer": "(a) Together: 16,800; Not together: 1,646,400; (b) 50th word is NAAIG.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "String-Block Method vs Gap Method (Crucial Distinction!)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 23,
+                  "type": "numerical",
+                  "question": "In how many ways can 5 girls and 3 boys be seated in a row so that no two boys are together? Also find arrangements of ASSASSINATION with all S's together."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "String-Block Method vs Gap Method (Crucial Distinction!)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "gap method seating boys and girls permutation class 11",
+              "search_video_query": "permutations with repetition string and gap method class 11",
+              "diagram_type": "shape",
+              "what_to_make": "Visual contrast of two diagrams: Top (Block Method): [AUE] boxed as 1 unit among 5 consonants = 6! × 3!; Bottom (Gap Method, Example 24): × G × G × G × G × G × showing 5! girl seats creating 6 ×-gaps for 3 boys in ⁶P₃ ways."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-30",
+          "title": "Session 3: Combinations, Pascal's Identity, Cards/Committees & Select-Then-Arrange",
+          "description": "Derive ⁿCᵣ = ⁿPᵣ/r! and Pascal's identity ⁿCᵣ + ⁿCᵣ₋₁ = ⁿ⁺¹Cᵣ (Theorems 5–6), master playing-card and 'at least / at most' committee selection cases (Examples 17–19, 21, Ex. 6.4), and combine selection with arrangement (Example 20, Misc. Ex. 6).",
+          "subtopics": [
+            "Theorem 5 (ⁿPᵣ = ⁿCᵣ · r!), symmetry ⁿCᵣ = ⁿCₙ₋ᵣ, ⁿCₐ = ⁿC_b, and Theorem 6 (Pascal's rule)",
+            "Solving ratio equations like ²ⁿC₃ : ⁿC₃ = 12 : 1 (Ex. 6.4 Q1–Q2)",
+            "Playing-card combinations (Example 19, Ex. 6.4 Q6, Misc. Ex. Q8) & geometric chords",
+            "Committee/exam selection with 'exactly', 'at least', 'at most', 'compulsory', and 'all-or-none' conditions (Examples 18, 21, Ex. 6.4 Q4–Q9, Misc. Ex. Q3, Q7, Q10)",
+            "Hybrid Select-then-Arrange word problems (Example 20 INVOLUTE, Misc. Ex. Q1, Q6)"
+          ],
+          "key_concepts": [
+            "Combination Identities (Symmetry & Pascal's Addition Rule)",
+            "Disjoint Case-Splitting for 'At Least / At Most' Selections",
+            "Hybrid Select-Then-Arrange Strategy (ⁿCᵣ × k!)"
+          ],
+          "success_criteria": "Can prove Theorems 5 and 6 cleanly, avoid double-counting in 'at least' selections by listing disjoint cases (or subtracting invalid cases from total), and distinguish pure combinations from select-then-arrange problems.",
+          "common_misconceptions": [
+            "Computing 'at least 1 boy and 1 girl' in a 5-member team as ⁷C₁ × ⁴C₁ × ⁹C₃ (MASSIVE OVERCOUNTING trap! Always list mutually exclusive exact compositions (1B,4G), (2B,3G), (3B,2G), (4B,1G) or use Total − All-Boys − All-Girls!).",
+            "Using ⁿPᵣ instead of ⁿCᵣ when selecting cards or committee members without distinct posts."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Combination (ⁿCᵣ) & Pascal's Identity",
+              "definition": "Unordered selection of r objects from n distinct objects: ⁿCᵣ = n!/[r!(n − r)!] for 0 ≤ r ≤ n; satisfies ⁿCᵣ = ⁿCₙ₋ᵣ and ⁿCᵣ + ⁿCᵣ₋₁ = ⁿ⁺¹Cᵣ.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Example 19 (52-Card Hand) & Example 21 (At Least 1 Boy & 1 Girl Committee)",
+              "problem": "(a) From 52 cards, find ways to choose 4 cards that are (i) of the same suit, (ii) from 4 different suits, (iii) 2 red and 2 black. (b) From 4 girls and 7 boys, form a 5-member team with at least 1 boy and 1 girl.",
+              "given": "(a) 4 suits of 13 cards; 26 red, 26 black; (b) 4 girls, 7 boys, team size = 5.",
+              "formula": "Disjoint cases ADD; simultaneous independent picks MULTIPLY.",
+              "substitution": "(a) (i) 4 × ¹³C₄, (ii) (¹³C₁)⁴, (iii) ²⁶C₂ × ²⁶C₂; (b) Total ¹¹C₅ − no-girl ⁷C₅ (since only 4 girls exist, no-boy is impossible!).",
+              "calculation": "Part (a):\nStep 1 (i — Same suit): 4 diamonds OR 4 clubs OR 4 spades OR 4 hearts = 4 × ¹³C₄ = 4 × (13×12×11×10)/(4×3×2×1) = 4 × 715 = 2860.\nStep 2 (ii — 4 different suits): 1 from each suit = ¹³C₁ × ¹³C₁ × ¹³C₁ × ¹³C₁ = 13⁴ = 28,561.\nStep 3 (iii — 2 red & 2 black): ²⁶C₂ × ²⁶C₂ = 325 × 325 = 105,625.\nPart (b) (Two cross-checked methods!):\nMethod 1 (Case sum): (1B,4G) ⁷C₁·⁴C₄ + (2B,3G) ⁷C₂·⁴C₃ + (3B,2G) ⁷C₃·⁴C₂ + (4B,1G) ⁷C₄·⁴C₁ = 7(1) + 21(4) + 35(6) + 35(4) = 7 + 84 + 210 + 140 = 441.\nMethod 2 (Complement): Total ¹¹C₅ − (0 girls, 5 boys) ⁷C₅ = 462 − 21 = 441 (instant verification!).",
+              "finalAnswer": "(a) (i) 2860, (ii) 13⁴, (iii) 105,625; (b) 441 teams.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Disjoint Case-Splitting for 'At Least / At Most' Selections",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 24,
+                  "type": "numerical",
+                  "question": "A question paper has Part I (5 questions) and Part II (7 questions). In how many ways can a student attempt 8 questions selecting at least 3 from each part?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Hybrid Select-Then-Arrange Strategy (ⁿCᵣ × k!)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "permutation vs combination decision flowchart class 11",
+              "search_video_query": "combinations committee card problems class 11",
+              "diagram_type": "flowchart",
+              "what_to_make": "Decision tree: Does Order Matter? → [NO → Combination ⁿCᵣ (committees, cards, chords)] | [YES → Are objects all distinct? (YES + no repeat → ⁿPᵣ; YES + repeat → nʳ; NO → n!/(p₁!p₂!...))] | [Select subset FIRST then arrange → ⁿCᵣ × k!]."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

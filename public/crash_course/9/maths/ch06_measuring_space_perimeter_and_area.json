@@ -1,0 +1,747 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 6,
+      "chapter_title": "Measuring Space: Perimeter and Area",
+      "session_count": 3,
+      "ncert_pdf_filename": "iemh106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-02"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Pi (π) History & Irrationality",
+          "Arc Length & 400 m Track Stagger",
+          "Heron's Formula & Median Area Property",
+          "Brahmagupta's Cyclic 4-gon Formula",
+          "Baudhāyana's Squaring a Rectangle",
+          "Circle Area, Sectors & Segments",
+          "CG-5 / C-5.1 / CG-9"
+        ],
+        "summary_60s": [
+          "π = C ÷ D is constant and irrational for all circles (Archimedes: 3 10÷71 < π < 3 1÷7; Zu Chongzhi: 355 ÷ 113; Āryabhaṭa: 3.1416 āsanna; Mādhava: π ÷ 4 = 1 − 1÷3 + 1÷5 − 1÷7 + ...).",
+          "Circumference C = 2πr = πd; arc length of central angle θ° is l = 2πr × (θ° ÷ 360°); perimeter of a sector is 2r + l.",
+          "A median divides any triangle into two triangles of equal area; triangle area = (1 ÷ 2)bh = √[s(s − a)(s − b)(s − c)] (Heron's formula, s = (a + b + c) ÷ 2).",
+          "Brahmagupta's formula (628 CE) for a cyclic 4-gon of sides a, b, c, d is √[(s − a)(s − b)(s − c)(s − d)] with s = (a + b + c + d) ÷ 2; setting d = 0 yields Heron's formula as a special case.",
+          "Baudhāyana's Śhulbasūtra squares a rectangle (a × b) into an equal-area square via ((a + b) ÷ 2)² − ((a − b) ÷ 2)² = ab.",
+          "Area of a circle is πr² (Archimedes & Nīlakaṇṭha Somayājī's slice rearrangement); sector area = πr² × (θ° ÷ 360°); minor segment area = sector area − △OAB area."
+        ],
+        "flashcards": [
+          {
+            "front": "List three historic rational/radical approximations of π and Mādhava's exact formula.",
+            "back": "Zu Chongzhi: 355 ÷ 113 (and 22 ÷ 7); Āryabhaṭa: 62832 ÷ 20000 = 3.1416; Brahmagupta: √10; Mādhava's exact series: π = 4(1 − 1÷3 + 1÷5 − 1÷7 + ...).",
+            "tag": "Pi & IKS"
+          },
+          {
+            "front": "What is the difference between arc length of a sector and perimeter of a sector?",
+            "back": "Arc length is only the curved edge l = 2πr × (θ° ÷ 360°); sector perimeter adds the two straight radii: P = 2r + l.",
+            "tag": "Sector Trap"
+          },
+          {
+            "front": "Why can't you find the area of a general quadrilateral knowing only its four side lengths?",
+            "back": "A 4-gon is not rigid (e.g., a rhombus of sides 3, 3, 3, 3 can be sheared to different areas). You need an angle, diagonal, or a constraint like cyclicity.",
+            "tag": "4-gon Rigidity"
+          },
+          {
+            "front": "How is Heron's formula a special case of Brahmagupta's formula?",
+            "back": "In Brahmagupta's cyclic 4-gon formula √[(s−a)(s−b)(s−c)(s−d)], set d = 0 (two vertices merge into a triangle, which is always cyclic) to get √[s(s−a)(s−b)(s−c)].",
+            "tag": "Generalisation"
+          },
+          {
+            "front": "What algebraic identity powers Baudhāyana's construction for squaring a rectangle of sides a and b?",
+            "back": "((a + b) ÷ 2)² − ((a − b) ÷ 2)² = ab, translated geometrically into a right triangle of hypotenuse (a + b) ÷ 2 and leg (a − b) ÷ 2.",
+            "tag": "Baudhāyana Śhulbasūtra"
+          },
+          {
+            "front": "How did Nīlakaṇṭha Somayājī (c. 1500) visually derive Area of a Circle = πr²?",
+            "back": "By slicing the circle into many thin sectors and alternating them into a near-parallelogram of base = half circumference (πr) and height = radius (r) → πr × r = πr².",
+            "tag": "Circle Area Proof"
+          },
+          {
+            "front": "What are the two circle-linked formulas for the area of △ABC with sides a, b, c?",
+            "back": "Circumcircle radius R: Area = abc ÷ (4R). Incircle radius r: Area = r(a + b + c) ÷ 2 = rs.",
+            "tag": "Triangle-Circle Area"
+          },
+          {
+            "front": "How is the area of a minor segment found from the minor sector?",
+            "back": "Area(minor segment) = Area(minor sector OAPB) − Area(△OAB). Area(major segment) = πr² − Area(minor segment).",
+            "tag": "Segment Formula"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the radius of a circle whose circumference is 44 cm (use π ≈ 22 ÷ 7).",
+            "answer": "7 cm",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "2 × (22 ÷ 7) × r = 44 (0.5m)",
+              "r = (44 × 7) ÷ 44 = 7 cm (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the area swept by a 7 cm minute hand of a clock in 10 minutes (π ≈ 22 ÷ 7).",
+            "answer": "77 ÷ 3 cm² (≈ 25.67 cm²)",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Angle in 10 min = (10 ÷ 60) × 360° = 60° (0.5m)",
+              "Area = (22 ÷ 7) × 7² × (60 ÷ 360) = 154 ÷ 6 = 77 ÷ 3 cm² (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the area of a triangle with sides 8 cm, 11 cm, and perimeter 32 cm.",
+            "answer": "8√30 cm²",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Third side c = 32 − 19 = 13 cm; s = 16 cm (0.5m)",
+              "Area = √(16 × 8 × 5 × 3) = √(16 × 4 × 30) = 8√30 cm² (0.5m)"
+            ]
+          },
+          {
+            "question": "If the ratio of perimeters of two circles is 5 : 4, what is the ratio of their radii and areas?",
+            "answer": "Radii = 5 : 4; Areas = 25 : 16",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "2πr₁ : 2πr₂ = 5 : 4 → r₁ : r₂ = 5 : 4 (0.5m)",
+              "πr₁² : πr₂² = 5² : 4² = 25 : 16 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the area of a quadrant of a circle whose circumference is 44 cm.",
+            "answer": "38.5 cm² (77 ÷ 2 cm²)",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "2πr = 44 → r = 7 cm (0.5m)",
+              "Quadrant area = (1 ÷ 4) × (22 ÷ 7) × 7 × 7 = 77 ÷ 2 = 38.5 cm² (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-31",
+          "title": "Session 1: Perimeter, C ÷ D Ratio (π), Arc Length & Athletics Track Stagger",
+          "description": "Polygon perimeters, discovering the constant C ÷ D ratio π, historical approximations (Archimedes, Zu Chongzhi, Āryabhaṭa, Brahmagupta, Mādhava), irrationality of π, arc length formula, and perimeter puzzles.",
+          "subtopics": [
+            "6.1–6.2 Perimeter of Shapes & Constant C ÷ D Ratio (π) Through History",
+            "6.3 Irrationality of π (Lambert) & Practical Approximations",
+            "6.4–6.5 Arc Length Formula, 400 m Athletics Track Stagger & Perimeter Puzzles"
+          ],
+          "key_concepts": [
+            "Constant C ÷ D Ratio (π), Historical Approximations & Mādhava's Series",
+            "Irrationality of π (π ≈ 22 ÷ 7 but π ≠ 22 ÷ 7)",
+            "Arc Length Formula l = 2πr × (θ° ÷ 360°) & Sector Perimeter",
+            "Real-World Staggers (400 m Track) & Composite Curved Perimeters"
+          ],
+          "success_criteria": "Student recalls major historical bounds for π, computes circumferences, arc lengths, sector perimeters, wheel revolutions, and track staggers accurately (CG-5, CG-10, CG-9).",
+          "common_misconceptions": [
+            "Treating π = 22 ÷ 7 as an exact equality rather than a rational approximation.",
+            "Forgetting to add the two straight radii 2r when asked for the PERIMETER of a sector or semicircle.",
+            "Mixing units (cm vs km) when computing tyre revolutions over a 10 km journey."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Circumference & Pi (π)",
+              "definition": "π is the irrational constant ratio of circumference C to diameter D for all circles; C = πd = 2πr.",
+              "si_units": "cm / m"
+            },
+            {
+              "concept": "Arc Length Formula",
+              "definition": "An arc of radius r subtending central angle θ° has length l = 2πr × (θ° ÷ 360°).",
+              "si_units": "cm / m"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 127,
+              "exact_heading": "Section 6.4 — 400 m Athletics Track & Lane Stagger",
+              "problem": "A 400 m track has two 84.39 m straights and two semicircles of inner radius 36.5 m. Athletes run 0.3 m from the inner border of each 1.22 m wide lane. Verify Lane 1 distance and compute the stagger needed for Lane 2.",
+              "given": "Straight = 84.39 m; r₁ = 36.5 + 0.3 = 36.8 m; lane width w = 1.22 m; r₂ = 36.8 + 1.22 = 38.02 m; π ≈ 3.1416.",
+              "formula": "Track length = 2(straight) + 2πr; Stagger = 2π(r₂ − r₁) = 2πw.",
+              "substitution": "Lane 1 = 2(84.39) + 2(3.1416)(36.8); Stagger = 2(3.1416)(1.22).",
+              "calculation": "Lane 1 = 168.78 + 231.22 = 400.00 m. Stagger between consecutive lanes = 2 × 3.1416 × 1.22 = 7.6655 m ≈ 7.67 m (identical between every pair of adjacent lanes since radius increases by 1.22 m each time).",
+              "finalAnswer": "Lane 1 = 400 m; Stagger per lane ≈ 7.67 m",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Scale concentric inner/outer track semicircles and parallel 84.39 m straights to show why each 1.22 m outer lane adds 2π × 1.22 ≈ 7.67 m stagger.",
+                "mafs_graph_config": {
+                  "circles": [
+                    { "center": [-4, 0], "radius": 3.68, "color": "#38bdf8", "label": "Lane 1 curve (r₁ = 36.8 m)" },
+                    { "center": [-4, 0], "radius": 4.9, "color": "#f59e0b", "label": "Lane 2 (+1.22 m)" },
+                    { "center": [4, 0], "radius": 3.68, "color": "#38bdf8" },
+                    { "center": [4, 0], "radius": 4.9, "color": "#f59e0b" }
+                  ],
+                  "segments": [
+                    { "from": [-4, 3.68], "to": [4, 3.68], "color": "#38bdf8", "label": "Straight = 84.39 m" },
+                    { "from": [-4, -3.68], "to": [4, -3.68], "color": "#38bdf8" },
+                    { "from": [-4, 4.9], "to": [4, 4.9], "color": "#f59e0b", "label": "Stagger = 2πw ≈ 7.67 m" },
+                    { "from": [-4, -4.9], "to": [4, -4.9], "color": "#f59e0b" }
+                  ],
+                  "texts": [
+                    { "x": 0, "y": 0, "text": "Equal straights; stagger = 2π(r₂ − r₁)" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 128,
+              "exact_heading": "Example 1 (Fig. 6.12)",
+              "problem": "Two congruent circles of radius r pass through each other's centres A and B, intersecting at C and D. Find the outer perimeter of the combined figure in terms of r.",
+              "given": "Two circles of radius r centred at A and B with AB = AC = BC = AD = BD = r.",
+              "formula": "Equilateral triangle angle = 60°; Arc length = 2πr × (θ° ÷ 360°).",
+              "substitution": "△ABC and △ABD are equilateral → ∠CAB = 60° and ∠DAB = 60° → interior ∠CAD = 120°; outer reflex angle = 360° − 120° = 240°.",
+              "calculation": "Each outer red arc subtends 240° = (2 ÷ 3) of a full circle, so length of one red arc = (2 ÷ 3) × 2πr = (4 ÷ 3)πr. Total outer perimeter of both red arcs = 2 × (4 ÷ 3)πr = (8 ÷ 3)πr.",
+              "finalAnswer": "(8 ÷ 3)πr units",
+              "unit": "units",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot two congruent intersecting circles centred at A(-1, 0) and B(1, 0) with radius r = 2 intersecting at C(0, √3) and D(0, −√3) so each outer reflex arc subtends 240°.",
+                "mafs_graph_config": {
+                  "circles": [
+                    { "center": [-1, 0], "radius": 2, "color": "#38bdf8", "label": "Circle A" },
+                    { "center": [1, 0], "radius": 2, "color": "#22c55e", "label": "Circle B" }
+                  ],
+                  "polygons": [
+                    { "points": [[-1, 0], [1, 0], [0, 1.732]], "color": "#f59e0b", "label": "Equilateral △ABC (60°)" },
+                    { "points": [[-1, 0], [1, 0], [0, -1.732]], "color": "#f59e0b" }
+                  ],
+                  "points": [
+                    { "x": -1, "y": 0, "label": "A" },
+                    { "x": 1, "y": 0, "label": "B" },
+                    { "x": 0, "y": 1.732, "label": "C" },
+                    { "x": 0, "y": -1.732, "label": "D" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 129,
+              "exact_heading": "Exercise Set 6.1 (Q4)",
+              "problem": "Find the perimeter of a sector of a circle of radius 14 cm and central angle 75° (use π ≈ 22 ÷ 7).",
+              "given": "r = 14 cm, θ = 75°, π ≈ 22 ÷ 7.",
+              "formula": "Perimeter of sector = 2r + 2πr × (θ° ÷ 360°).",
+              "substitution": "P = 2(14) + 2 × (22 ÷ 7) × 14 × (75 ÷ 360).",
+              "calculation": "2r = 28 cm. Arc length = 88 × (75 ÷ 360) = 88 × (5 ÷ 24) = 11 × (5 ÷ 3) = 55 ÷ 3 ≈ 18.33 cm. Total perimeter = 28 + 55 ÷ 3 = 139 ÷ 3 ≈ 46.33 cm.",
+              "finalAnswer": "139 ÷ 3 cm (≈ 46.33 cm)",
+              "unit": "cm",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Visualize composite curved and straight boundary segments contributing to the 139 ÷ 3 cm perimeter.",
+                "mafs_graph_config": {
+                  "circles": [
+                    { "center": [0, 0], "radius": 3.5, "color": "#22c55e", "label": "Circular arc part" }
+                  ],
+                  "segments": [
+                    { "from": [-3.5, 0], "to": [3.5, 0], "color": "#38bdf8", "label": "Chord / Base" },
+                    { "from": [0, 0], "to": [3.5, 0], "color": "#f59e0b", "label": "Radius r" }
+                  ],
+                  "texts": [
+                    { "x": 0, "y": 4.2, "text": "Total Boundary = 139 ÷ 3 cm" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Constant C ÷ D Ratio (π), Historical Approximations & Mādhava's Series",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 121,
+                  "type": "proof",
+                  "question": "Using an inscribed and circumscribed regular hexagon around a circle of radius 1 (Fig. 6.7), prove geometrically why 3 < π < 2√3."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Irrationality of π (π ≈ 22 ÷ 7 but π ≠ 22 ÷ 7)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 124,
+                  "type": "conceptual",
+                  "question": "Explain why there is no 'best fraction' for π, and compare the accuracy of 22 ÷ 7 and Zu Chongzhi's 355 ÷ 113."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Arc Length Formula l = 2πr × (θ° ÷ 360°) & Sector Perimeter",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 130,
+                  "type": "numerical",
+                  "question": "A car tyre has diameter 56 cm. How far does it travel in one revolution, and how many revolutions does it make over 10 km?"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Real-World Staggers (400 m Track) & Composite Curved Perimeters",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 128,
+                  "type": "reasoning",
+                  "question": "In Fig. 6.13, path 1 is a single semicircle from P to Q and path 2 is three smaller semicircles spanning PQ. Prove algebraically why both paths have equal length."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Constant C ÷ D Ratio (π), Historical Approximations & Mādhava's Series",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "archimedes inscribed circumscribed hexagon circle pi",
+              "search_video_query": "archimedes polygon method approximating pi class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw unit circle (r = 1) trapped between an inscribed regular hexagon (perimeter 6 → π > 3) and a circumscribed regular hexagon (perimeter 4√3 → π < 2√3), matching Fig. 6.7."
+            },
+            {
+              "concept_title": "Irrationality of π (π ≈ 22 ÷ 7 but π ≠ 22 ÷ 7)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "historical approximations of pi timeline table",
+              "search_video_query": "history of pi aryabhata madhava archimedes",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Draw 4-column timeline table [Mathematician / Culture, Era, Value / Formula, Decimal / Note] covering Mesopotamia (3.125), Archimedes (3 10÷71 < π < 3 1÷7), Zu Chongzhi (355 ÷ 113), Āryabhaṭa (3.1416), Brahmagupta (√10), and Mādhava (infinite series)."
+            },
+            {
+              "concept_title": "Arc Length Formula l = 2πr × (θ° ÷ 360°) & Sector Perimeter",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "circle arc length central angle theta sector",
+              "search_video_query": "length of arc of a circle formula class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw sector OAB with radii OA = OB = r, central angle θ° (Fig. 6.10), highlighted red arc AB labeled l = 2πr × (θ° ÷ 360°), and perimeter note P = 2r + l."
+            },
+            {
+              "concept_title": "Real-World Staggers (400 m Track) & Composite Curved Perimeters",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "400 meter athletics track stadium geometry dimensions",
+              "search_video_query": "why athletics track lanes are staggered math",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw schematic 400 m oval track (Fig. 6.11) with two parallel 84.39 m straights, concentric semicircles at centres A and B with inner r = 36.5 m and lane width 1.22 m, marking the 7.67 m stagger offset."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-01",
+          "title": "Session 2: Polygon Areas, Heron's Formula, Brahmagupta's Formula & Squaring a Rectangle",
+          "description": "Rectangle, parallelogram (including thin parallelograms), triangle & median equal-area theorem, Heron's formula, Brahmagupta's cyclic 4-gon formula as a generalisation of Heron's formula, and Baudhāyana's squaring a rectangle.",
+          "subtopics": [
+            "6.6–6.8 Areas of Rectangles, Parallelograms, Triangles & Median Equal-Area Theorem",
+            "6.8.1 Heron's Formula & Triangle-Circle Area Relations (abc ÷ 4R, rs)",
+            "Brahmagupta's Cyclic 4-gon Formula, Special Cases & Generalisation",
+            "6.9 Baudhāyana's Squaring a Rectangle (Śhulbasūtra Construction & Proof)"
+          ],
+          "key_concepts": [
+            "Parallelogram & Triangle Areas + Median Equal-Area Theorem",
+            "Heron's Formula √[s(s − a)(s − b)(s − c)] & Applications",
+            "Brahmagupta's Cyclic 4-gon Formula & Heron as Special Case (d = 0)",
+            "Baudhāyana's Squaring a Rectangle Construction & Proof"
+          ],
+          "success_criteria": "Student proves the median equal-area property, computes triangle areas via Heron's formula, applies Brahmagupta's formula to cyclic quadrilaterals, and explains Baudhāyana's squaring proof (CG-5, C-5.1).",
+          "common_misconceptions": [
+            "Using full perimeter P instead of semi-perimeter s = P ÷ 2 inside Heron's or Brahmagupta's square root.",
+            "Applying Brahmagupta's formula to a non-cyclic quadrilateral such as a general rhombus or parallelogram.",
+            "Forgetting that a median creates two triangles of equal area even though they are NOT congruent."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Heron's Formula",
+              "definition": "For △ABC with sides a, b, c and semi-perimeter s = (a + b + c) ÷ 2, Area = √[s(s − a)(s − b)(s − c)].",
+              "si_units": "sq. units"
+            },
+            {
+              "concept": "Brahmagupta's Formula",
+              "definition": "For a cyclic 4-gon with sides a, b, c, d and semi-perimeter s = (a + b + c + d) ÷ 2, Area = √[(s − a)(s − b)(s − c)(s − d)].",
+              "si_units": "sq. units"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 142,
+              "exact_heading": "Exercise Set 6.2 (Q4)",
+              "problem": "The sides of a triangular plot are in the ratio 3 : 5 : 7 and its perimeter is 300 m. Find its area using Heron's formula.",
+              "given": "Sides a : b : c = 3 : 5 : 7; Perimeter = 300 m.",
+              "formula": "s = (a + b + c) ÷ 2; Area = √[s(s − a)(s − b)(s − c)].",
+              "substitution": "Let sides be 3k, 5k, 7k → 15k = 300 → k = 20 → a = 60 m, b = 100 m, c = 140 m; s = 300 ÷ 2 = 150 m.",
+              "calculation": "s − a = 90, s − b = 50, s − c = 10. Area = √(150 × 90 × 50 × 10) = √[(3 × 50) × (9 × 10) × 50 × 10] = √(50² × 10² × 3² × 3) = 50 × 10 × 3 × √3 = 1500√3 m².",
+              "finalAnswer": "1500√3 m²",
+              "unit": "m²",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot the 3:5:7 triangular field (scaled 1 unit = 10 m; sides 60 m, 100 m, 140 m) for Heron's formula semiperimeter s = 150 m.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [14, 0], [4.71, 3.71]], "color": "#38bdf8", "label": "△ABC (Area = 1500√3 m²)" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "A" },
+                    { "x": 14, "y": 0, "label": "B" },
+                    { "x": 4.71, "y": 3.71, "label": "C" }
+                  ],
+                  "texts": [
+                    { "x": 7, "y": -0.7, "text": "c = 140 m" },
+                    { "x": 1.8, "y": 2.2, "text": "b = 60 m" },
+                    { "x": 9.8, "y": 2.2, "text": "a = 100 m" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 138,
+              "exact_heading": "Example 7 (Fig. 6.29)",
+              "problem": "Verify Brahmagupta's formula for an isosceles trapezium with parallel sides 2a and 2b and equal non-parallel sides c.",
+              "given": "Cyclic isosceles trapezium with sides 2a, 2b, c, c.",
+              "formula": "s = (2a + 2b + 2c) ÷ 2 = a + b + c; Area = √[(s − 2a)(s − 2b)(s − c)(s − c)].",
+              "substitution": "s − 2a = b + c − a; s − 2b = a + c − b; s − c = a + b.",
+              "calculation": "Area = √[(b + c − a)(a + c − b)(a + b)²] = (a + b)√[(c + (b − a))(c − (b − a))] = (a + b)√[c² − (b − a)²]. By Baudhāyana-Pythagoras, altitude h = √[c² − (b − a)²], giving Area = (a + b)h = (1 ÷ 2)(2a + 2b)h, matching the standard trapezium formula!",
+              "finalAnswer": "(a + b)√[c² − (b − a)²] = (1 ÷ 2)(sum of parallel sides) × h",
+              "unit": "sq. units",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot trapezium split into a rectangle and triangle with dropped perpendicular altitude h.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [8, 0], [6, 3], [2, 3]], "color": "#22c55e", "label": "Trapezium (parallel bases a, b)" }
+                  ],
+                  "segments": [
+                    { "from": [2, 3], "to": [2, 0], "color": "#f59e0b", "label": "h" },
+                    { "from": [6, 3], "to": [6, 0], "color": "#f59e0b", "label": "h" }
+                  ],
+                  "texts": [
+                    { "x": 4, "y": 3.5, "text": "Top base a" },
+                    { "x": 4, "y": -0.7, "text": "Bottom base b" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 141,
+              "exact_heading": "Section 6.9 — Baudhāyana's Squaring a Rectangle Proof (Fig. 6.30)",
+              "problem": "Prove algebraically why Baudhāyana's Śhulbasūtra construction produces a square HPQS equal in area to rectangle ABCD of sides a and b (a > b).",
+              "given": "Rectangle ABCD with AD = a, AB = b (a > b); AE = b; F midpoint of ED; square AFGH; arc AG (centre H) cuts BC at K.",
+              "formula": "Baudhāyana-Pythagoras on right △HKP: HP² = HK² − BH²; identity ((a + b) ÷ 2)² − ((a − b) ÷ 2)² = ab.",
+              "substitution": "AF = (AE + AD) ÷ 2 = (a + b) ÷ 2 → radius HK = HG = (a + b) ÷ 2; BH = AH − AB = (a + b) ÷ 2 − b = (a − b) ÷ 2.",
+              "calculation": "HP² = [(a + b) ÷ 2]² − [(a − b) ÷ 2]² = (a² + 2ab + b²) ÷ 4 − (a² − 2ab + b²) ÷ 4 = 4ab ÷ 4 = ab. Thus Area(square HPQS) = HP² = ab = Area(rectangle ABCD).",
+              "finalAnswer": "HP² = ab (square HPQS equals rectangle ABCD in area)",
+              "unit": "sq. units",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Illustrate mean proportional geometry HP² = a × b using a semicircle of diameter (a + b) over segment lengths a = 4 and b = 1.",
+                "mafs_graph_config": {
+                  "circles": [
+                    { "center": [2.5, 0], "radius": 2.5, "color": "#94a3b8", "label": "Circle on diameter (a + b)" }
+                  ],
+                  "polygons": [
+                    { "points": [[4, 0], [6, 0], [6, 2], [4, 2]], "color": "#38bdf8", "label": "Square HP² = 4" }
+                  ],
+                  "segments": [
+                    { "from": [0, 0], "to": [4, 0], "color": "#22c55e", "label": "a" },
+                    { "from": [4, 0], "to": [5, 0], "color": "#f59e0b", "label": "b" },
+                    { "from": [4, 0], "to": [4, 2], "color": "#ef4444", "label": "HP = √(ab)" }
+                  ],
+                  "points": [
+                    { "x": 4, "y": 2, "label": "P" },
+                    { "x": 4, "y": 0, "label": "H" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Parallelogram & Triangle Areas + Median Equal-Area Theorem",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 143,
+                  "type": "proof",
+                  "question": "In △ABC, AD is a median and P is any point on AD (Fig. 6.32). Prove that Area(△ABP) = Area(△ACP)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Heron's Formula √[s(s − a)(s − b)(s − c)] & Applications",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 149,
+                  "type": "numerical",
+                  "question": "A triangle has sides 7 cm, 24 cm, and 25 cm. Find its area in two different ways (Heron's formula and right-triangle formula)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Brahmagupta's Cyclic 4-gon Formula & Heron as Special Case (d = 0)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 114,
+                  "type": "numerical",
+                  "question": "A cyclic quadrilateral has sides 5, 5, 12, and 12 units. Find its area using Brahmagupta's formula."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Baudhāyana's Squaring a Rectangle Construction & Proof",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 142,
+                  "type": "reasoning",
+                  "question": "Outline a two-step geometric procedure to 'square a given triangle' (construct a square equal in area to a given triangle) using Baudhāyana's method."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Parallelogram & Triangle Areas + Median Equal-Area Theorem",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "triangle median divides into two equal areas",
+              "search_video_query": "median of triangle divides it into two equal areas",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw △ABC with base BC = 2a bisected at midpoint D (BD = DC = a), dashed median AD, and external perpendicular height h (Fig. 6.22), labeling Area(△ABD) = Area(△ACD) = ah ÷ 2."
+            },
+            {
+              "concept_title": "Heron's Formula √[s(s − a)(s − b)(s − c)] & Applications",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "triangle circumcircle incircle sides a b c",
+              "search_video_query": "heron formula area of triangle class 9 ncert",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw △ABC with sides a, b, c showing both circumcircle (radius R) and incircle (radius r) (Fig. 6.26), alongside the three area formulas: √[s(s−a)(s−b)(s−c)], abc ÷ (4R), and rs."
+            },
+            {
+              "concept_title": "Brahmagupta's Cyclic 4-gon Formula & Heron as Special Case (d = 0)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "cyclic quadrilateral brahmagupta formula sides a b c d",
+              "search_video_query": "brahmagupta formula cyclic quadrilateral class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw cyclic 4-gon ABCD inscribed in a circle with sides a, b, c, d (Fig. 6.28), next to a collapsed triangle arrow labeled 'd → 0 (A and D coincide) ⇒ Heron's Formula'."
+            },
+            {
+              "concept_title": "Baudhāyana's Squaring a Rectangle Construction & Proof",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "baudhayana sulbasutra squaring a rectangle diagram",
+              "search_video_query": "squaring a rectangle baudhayana sulbasutra proof",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw Fig. 6.30 construction of rectangle ABCD (a × b), midpoint F of ED, square AFGH of side (a+b)÷2, circular arc AG (centre H) cutting BC at K, right triangle △HKP, and equal-area square HPQS."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-02",
+          "title": "Session 3: Area of a Circle, Sectors, Segments & Composite Shaded-Region Proofs",
+          "description": "Historical circle area formulas (Babylonian, Egyptian, Baudhāyana), Archimedes' & Nīlakaṇṭha Somayājī's derivations of πr², area of sectors and segments, and high-yield shaded-region problems.",
+          "subtopics": [
+            "6.10 Area of a Circle: Scaling Ratio P² : A, Ancient Formulas, Archimedes & Nīlakaṇṭha",
+            "6.10.1 Area of Sectors & Segments of a Circle",
+            "Composite Shaded-Region & Concentric-Circle Problems (Ex 6.3 & End-of-Chapter)"
+          ],
+          "key_concepts": [
+            "Derivation of Circle Area A = πr² (Archimedes & Nīlakaṇṭha Somayājī)",
+            "Area of Minor/Major Sectors: πr² × (θ° ÷ 360°)",
+            "Area of Minor/Major Segments & Inscribed Regular Polygon Ratios",
+            "High-Yield Composite Area & Concentric Ring Proofs"
+          ],
+          "success_criteria": "Student explains the slice-rearrangement derivation of πr², computes minor/major sector and segment areas, and solves shaded-region problems including flowers, rings, and lunes (CG-5, CG-9).",
+          "common_misconceptions": [
+            "Confusing sector area (includes triangle OAB) with segment area (excludes triangle OAB).",
+            "Using diameter instead of radius in πr² (yielding 4 times the actual area).",
+            "Forgetting to compute major segment area as (Circle Area − Minor Segment Area) rather than just major sector area."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Sector & Segment of a Circle",
+              "definition": "A sector is bounded by an arc and two radii (Area = πr² × θ° ÷ 360°); a segment is bounded by an arc and its chord (Minor Segment Area = Minor Sector Area − Area of △OAB).",
+              "si_units": "cm² / sq. units"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 148,
+              "exact_heading": "Exercise Set 6.3 (Q5)",
+              "problem": "A chord of a circle of radius 15 cm subtends an angle of 60° at the centre. Find the areas of the corresponding minor and major segments (use π ≈ 3.14, √3 ≈ 1.73).",
+              "given": "r = 15 cm, θ = 60°, π ≈ 3.14, √3 ≈ 1.73.",
+              "formula": "Minor sector = πr² × (θ° ÷ 360°); △OAB (equilateral since θ = 60°) = (√3 ÷ 4)r²; Minor segment = sector − △OAB; Major segment = πr² − minor segment.",
+              "substitution": "Sector = 3.14 × 15² × (60 ÷ 360); △OAB = (1.73 ÷ 4) × 15²; Circle = 3.14 × 15².",
+              "calculation": "Circle area = 3.14 × 225 = 706.5 cm². Minor sector = 706.5 ÷ 6 = 117.75 cm². △OAB area = 0.4325 × 225 = 97.3125 cm². Minor segment = 117.75 − 97.3125 = 20.4375 cm². Major segment = 706.5 − 20.4375 = 686.0625 cm².",
+              "finalAnswer": "Minor segment = 20.4375 cm²; Major segment = 686.0625 cm²",
+              "unit": "cm²",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot circle of radius 15 cm with 60° central chord triangle OAB separating minor segment from major segment.",
+                "mafs_graph_config": {
+                  "circles": [
+                    { "center": [0, 0], "radius": 15, "color": "#38bdf8", "label": "Circle (r = 15 cm)" }
+                  ],
+                  "polygons": [
+                    { "points": [[0, 0], [15, 0], [7.5, 12.99]], "color": "#f59e0b", "label": "Equilateral △OAB (θ = 60°)" }
+                  ],
+                  "segments": [
+                    { "from": [15, 0], "to": [7.5, 12.99], "color": "#ef4444", "label": "Chord AB" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "O" },
+                    { "x": 15, "y": 0, "label": "A" },
+                    { "x": 7.5, "y": 12.99, "label": "B" }
+                  ],
+                  "texts": [
+                    { "x": 12.6, "y": 7.4, "text": "Minor Segment" },
+                    { "x": -6, "y": -5, "text": "Major Segment" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 152,
+              "exact_heading": "End-of-Chapter Exercises (Q22 & Q23)",
+              "problem": "(a) Four semicircles are drawn inside a square of side 2 units with centres at side midpoints, forming a 4-petalled flower (Fig. 6.50). Find its perimeter and area. (b) In two concentric circles, a chord BC of length l of the outer circle touches the inner circle at A (Fig. 6.51). Prove that the ring area is (1 ÷ 4)πl².",
+              "given": "(a) Square side = 2 units → 4 semicircles of radius r = 1 unit; (b) Outer radius R, inner radius r, tangent chord BC = l.",
+              "formula": "(a) Flower area = (Sum of 4 semicircle areas) − Area(square); (b) Ring area = π(R² − r²), with OA ⊥ BC so BA = l ÷ 2.",
+              "substitution": "(a) 4 semicircles = 2 full circles of r = 1 → area = 2π(1)² = 2π; Square area = 2² = 4; Perimeter = 4 semicircular arcs = 2 × 2π(1). (b) In right △OAB, R² − r² = BA² = (l ÷ 2)².",
+              "calculation": "(a) Every petal is covered twice by the 4 semicircles while empty regions are covered once, so Flower Area = 2π − 4 sq. units; Perimeter = 4π units. (b) Ring area = π(R² − r²) = π(l² ÷ 4) = (1 ÷ 4)πl².",
+              "finalAnswer": "(a) Perimeter = 4π units, Area = (2π − 4) sq. units; (b) Ring area = (1 ÷ 4)πl²",
+              "unit": "sq. units",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot concentric circles with chord of length l tangent to inner circle, showing R² − r² = (l ÷ 2)² by Pythagoras.",
+                "mafs_graph_config": {
+                  "circles": [
+                    { "center": [0, 0], "radius": 5, "color": "#38bdf8", "label": "Outer radius R" },
+                    { "center": [0, 0], "radius": 3, "color": "#22c55e", "label": "Inner radius r" }
+                  ],
+                  "segments": [
+                    { "from": [-4, 3], "to": [4, 3], "color": "#ef4444", "label": "Tangent chord l = 8" },
+                    { "from": [0, 0], "to": [0, 3], "color": "#f59e0b", "label": "r = 3" },
+                    { "from": [0, 0], "to": [4, 3], "color": "#38bdf8", "label": "R = 5" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "O" },
+                    { "x": 0, "y": 3, "label": "M" },
+                    { "x": 4, "y": 3, "label": "A" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Derivation of Circle Area A = πr² (Archimedes & Nīlakaṇṭha Somayājī)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 145,
+                  "type": "conceptual",
+                  "question": "Compare the ancient Egyptian/Baudhāyana approximation (256 ÷ 81)r² with Archimedes' exact πr², and explain Nīlakaṇṭha Somayājī's slice rearrangement."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Area of Minor/Major Sectors: πr² × (θ° ÷ 360°)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 148,
+                  "type": "numerical",
+                  "question": "Two non-overlapping car wipers each have blade length 28 cm and sweep through 120°. Find the total area cleaned per sweep (π ≈ 22 ÷ 7)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Area of Minor/Major Segments & Inscribed Regular Polygon Ratios",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 148,
+                  "type": "proof",
+                  "question": "Show that the ratio of the area of an inscribed square to the area of its circle is 2 ÷ π (≈ 0.637), and for an inscribed regular hexagon is 3√3 ÷ (2π) (≈ 0.827)."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "High-Yield Composite Area & Concentric Ring Proofs",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 153,
+                  "type": "proof",
+                  "question": "In Fig. 6.52 (Lunes of Hippocrates), semicircles are drawn on all three sides of a right-angled triangle. Prove that Area(A) + Area(B) = Area(C)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Derivation of Circle Area A = πr² (Archimedes & Nīlakaṇṭha Somayājī)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "circle sectors rearranged into parallelogram area proof",
+              "search_video_query": "area of circle visual proof slicing sectors",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw Fig. 6.37: circle sliced into 16 alternating yellow/orange sectors on left, rearranged into a parallelogram-like strip on right with labeled base = πr and height = r → Area = πr²."
+            },
+            {
+              "concept_title": "Area of Minor/Major Sectors: πr² × (θ° ÷ 360°)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "minor sector major sector circle central angle",
+              "search_video_query": "area of sector of a circle class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw circle of radius 10 cm with 90° shaded minor sector (25π) and 270° unshaded major sector (75π), matching Figs. 6.38–6.40."
+            },
+            {
+              "concept_title": "Area of Minor/Major Segments & Inscribed Regular Polygon Ratios",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "minor segment major segment chord sector triangle",
+              "search_video_query": "area of segment of a circle class 9",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw circle of radius 15 cm with chord AB subtending 60° at O, shading minor segment between chord AB and arc AB, with visual subtraction equation: [Minor Segment] = [Sector OAB] − [Equilateral △OAB]."
+            },
+            {
+              "concept_title": "High-Yield Composite Area & Concentric Ring Proofs",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "concentric circles chord tangent inner circle ring area",
+              "search_video_query": "area of concentric circle ring chord problem",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw Fig. 6.51 concentric circles centred at O with shaded green annulus, outer chord BC = l touching inner circle at A, right angle at A showing OA = r, OB = R, BA = l ÷ 2."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

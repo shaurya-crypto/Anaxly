@@ -13,13 +13,13 @@ import {
 import { DashCard, SectionHeader } from '../primitives'
 import type { StudyPlanData } from '../StudyPlannerCard'
 import {
+  ExamEntry,
+  KIND_META,
+  MissedStrategy,
   ScheduleState,
   ScheduleSyncStatus,
   ScheduleTask,
   TaskKind,
-  ExamEntry,
-  KIND_META,
-  MissedStrategy,
   addDays,
   daysBetween,
   endTime,
@@ -40,21 +40,33 @@ import {
   todayISO,
   uid,
 } from '@/lib/schedule/scheduleStore'
+import {
+  CRASH_COURSE_START_ISO,
+  defaultCrashCourseSelectedDate,
+  ensureCrashCourseInSchedule,
+  getCrashCourseDays,
+} from '@/lib/schedule/crashCourseSchedule'
+import {
+  evaluateCrashDayUnlock,
+  isMainCourseLaunched,
+  ProgramEntitlementSummary,
+} from '@/lib/programAccess'
 
 export interface ScheduleChapter {
   moduleId: string
   title: string
   subject?: string
   completed?: boolean
+  courseMode?: 'full_syllabus' | 'crash_course'
 }
 
-interface ScheduleViewProps {
+export interface ScheduleViewProps {
   userId: string
   chapters: ScheduleChapter[]
-  /** Active Supabase `student_study_plans` row hydrated on SSR via `dataCache`. */
   studyPlan?: StudyPlanData | null
-  /** Exam date fallback (`student_study_plans.target_exam_date`). */
   planExamDate?: string | null
+  classLevel?: string | null
+  entitlement?: ProgramEntitlementSummary | null
 }
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
@@ -63,18 +75,18 @@ const WEEKDAY_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'F
 const inputClass =
   'h-10 w-full rounded-lg border border-border-subtle bg-surface px-3 text-sm text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm'
 const btnPrimary =
-  'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm disabled:opacity-50'
+  'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2 disabled:opacity-50'
 const btnGhost =
-  'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-ink-primary transition-colors hover:bg-canvas-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm'
+  'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-ink-primary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2 disabled:opacity-50'
 
 function formatDayHeading(iso: string) {
   const d = fromISODate(iso)
-  return new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }).format(d)
-}
-
-function formatShortDayMonth(iso: string) {
-  const d = fromISODate(iso)
-  return new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' }).format(d)
+  return new Intl.DateTimeFormat('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(d)
 }
 
 function to12h(hhmm: string) {
@@ -83,21 +95,41 @@ function to12h(hhmm: string) {
   return `${(((h || 0) + 11) % 12) + 1}:${String(m || 0).padStart(2, '0')} ${suffix}`
 }
 
-export function ScheduleView({ userId, chapters, studyPlan, planExamDate }: ScheduleViewProps) {
+export function ScheduleView({
+  userId,
+  chapters,
+  studyPlan,
+  planExamDate,
+  classLevel = 'Class 9',
+  entitlement = null,
+}: ScheduleViewProps) {
   const today = todayISO()
-  const [state, setState] = useState<ScheduleState>(() =>
-    getInitialScheduleSnapshot(userId, studyPlan, planExamDate)
-  )
-  const [hydrated, setHydrated] = useState(false)
+  const initialSelected = defaultCrashCourseSelectedDate(today)
+  const mainLaunched = isMainCourseLaunched()
+
+  const [state, setState] = useState<ScheduleState>(() => {
+    const base = getInitialScheduleSnapshot(userId, studyPlan, planExamDate)
+    return ensureCrashCourseInSchedule(base, { classLevel, candidates: chapters })
+  })
+
   const [syncStatus, setSyncStatus] = useState<ScheduleSyncStatus>(() => getScheduleSyncStatus(userId))
-  const [selected, setSelected] = useState(today)
-  const [month, setMonth] = useState(() => {
-    const d = new Date()
+  const [selected, setSelected] = useState<string>(initialSelected)
+  const [month, setMonth] = useState<Date>(() => {
+    const d = fromISODate(initialSelected)
     return new Date(d.getFullYear(), d.getMonth(), 1)
   })
+  const TIMETABLE_COMING_SOON = true
   const [editing, setEditing] = useState<ScheduleTask | null>(null)
   const [aiOpen, setAiOpen] = useState(false)
   const [examOpen, setExamOpen] = useState(false)
+  const detailRef = useRef<HTMLElement | null>(null)
+
+  const crashDays = useMemo(() => getCrashCourseDays(classLevel), [classLevel])
+  const crashDayByDate = useMemo(() => {
+    const m = new Map<string, (typeof crashDays)[number]>()
+    for (const d of crashDays) m.set(d.date, d)
+    return m
+  }, [crashDays])
 
   const completedModuleIdsKey = useMemo(
     () =>
@@ -111,24 +143,30 @@ export function ScheduleView({ userId, chapters, studyPlan, planExamDate }: Sche
 
   useEffect(() => {
     const reconciled = hydrateAndReconcileSchedule(userId, studyPlan, planExamDate)
+    const withCrashCourse = ensureCrashCourseInSchedule(reconciled, {
+      classLevel,
+      candidates: chapters,
+    })
     const completedSet = new Set(completedModuleIdsKey ? completedModuleIdsKey.split(',') : [])
-    const autoSynced = syncCompletedModulesIntoSchedule(reconciled, completedSet, todayISO())
-    if (autoSynced) {
-      const saved = saveSchedule(userId, autoSynced)
+    const autoSynced = syncCompletedModulesIntoSchedule(withCrashCourse, completedSet, today)
+    const finalState = autoSynced || withCrashCourse
+
+    if (finalState.tasks.length !== reconciled.tasks.length || autoSynced) {
+      const saved = saveSchedule(userId, finalState)
       setState(saved)
     } else {
-      setState(reconciled)
+      setState(finalState)
     }
-    setSyncStatus(getScheduleSyncStatus(userId))
-    setHydrated(true)
 
-    const unsubState = subscribeSchedule(userId, (next) => setState(next))
-    const unsubStatus = subscribeScheduleSyncStatus(userId, (st) => setSyncStatus(st))
+    const unsub = subscribeSchedule(userId, (next) => {
+      setState(ensureCrashCourseInSchedule(next, { classLevel, candidates: chapters }))
+    })
+    const unsubSync = subscribeScheduleSyncStatus(userId, (status) => setSyncStatus(status))
     return () => {
-      unsubState()
-      unsubStatus()
+      unsub()
+      unsubSync()
     }
-  }, [userId, studyPlan, planExamDate, completedModuleIdsKey])
+  }, [userId, studyPlan, planExamDate, classLevel, chapters, completedModuleIdsKey, today])
 
   const commit = (next: ScheduleState) => {
     const saved = saveSchedule(userId, next)
@@ -137,27 +175,13 @@ export function ScheduleView({ userId, chapters, studyPlan, planExamDate }: Sche
 
   const tasksByDate = useMemo(() => {
     const map: Record<string, ScheduleTask[]> = {}
-    for (const t of sortTasks(state.tasks)) (map[t.date] ||= []).push(t)
+    for (const t of sortTasks(state.tasks)) {
+      if (t.kind === 'break') continue
+      ;(map[t.date] ||= []).push(t)
+    }
     return map
   }, [state.tasks])
 
-  const examsByDate = useMemo(() => {
-    const map: Record<string, ExamEntry[]> = {}
-    for (const e of state.exams) (map[e.date] ||= []).push(e)
-    return map
-  }, [state.exams])
-
-  const missed = hydrated ? getMissedTasks(state, today) : []
-  const nextExam = [...state.exams].filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0]
-  const dayTasks = tasksByDate[selected] || []
-  const dayDone = dayTasks.filter((t) => t.done).length
-  const dayMinutes = dayTasks.filter((t) => t.kind !== 'break').reduce((s, t) => s + t.durationMin, 0)
-
-  const weekStart = addDays(today, -((fromISODate(today).getDay() + 6) % 7))
-  const weekTasks = state.tasks.filter((t) => t.date >= weekStart && t.date <= addDays(weekStart, 6) && t.kind !== 'break')
-  const weekDone = weekTasks.filter((t) => t.done).length
-
-  // ---------------------------------------------------------- calendar grid
   const grid = useMemo(() => {
     const first = new Date(month)
     const lead = (first.getDay() + 6) % 7
@@ -171,10 +195,22 @@ export function ScheduleView({ userId, chapters, studyPlan, planExamDate }: Sche
   }, [month])
 
   const monthLabel = new Intl.DateTimeFormat('en-IN', { month: 'long', year: 'numeric' }).format(month)
+  const missedCustomTasks = useMemo(() => getMissedTasks(state, today), [state, today])
 
-  const toggleDone = (id: string) =>
-    commit({ ...state, tasks: state.tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)) })
-  const removeTask = (id: string) => commit({ ...state, tasks: state.tasks.filter((t) => t.id !== id) })
+  const toggleDone = (id: string) => {
+    commit({
+      ...state,
+      tasks: state.tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
+    })
+  }
+
+  const removeTask = (id: string) => {
+    commit({
+      ...state,
+      tasks: state.tasks.filter((t) => t.id !== id),
+    })
+  }
+
   const upsertTask = (task: ScheduleTask) => {
     const exists = state.tasks.some((t) => t.id === task.id)
     commit({
@@ -183,108 +219,79 @@ export function ScheduleView({ userId, chapters, studyPlan, planExamDate }: Sche
     })
     setEditing(null)
   }
-  const fixMissed = (s: MissedStrategy) => commit(fixMissedTasks(state, s, today))
 
-  const newTask = (): ScheduleTask => {
-    const last = dayTasks[dayTasks.length - 1]
+  const fixMissed = (strategy: MissedStrategy) => {
+    commit(fixMissedTasks(state, strategy, today))
+  }
+
+  const setAllDayDone = (iso: string, done: boolean) => {
+    commit({
+      ...state,
+      tasks: state.tasks.map((t) => (t.date === iso && t.kind !== 'break' ? { ...t, done } : t)),
+    })
+  }
+
+  const handleSelectDate = (iso: string) => {
+    setSelected(iso)
+    const clickedDate = fromISODate(iso)
+    if (
+      clickedDate.getMonth() !== month.getMonth() ||
+      clickedDate.getFullYear() !== month.getFullYear()
+    ) {
+      setMonth(new Date(clickedDate.getFullYear(), clickedDate.getMonth(), 1))
+    }
+  }
+
+  const newCustomTask = (): ScheduleTask => {
+    const sameDayCustom = (tasksByDate[selected] || []).filter((t) => !t.id.startsWith('cc-'))
+    const last = sameDayCustom[sameDayCustom.length - 1]
     return {
-      id: uid(),
+      id: `custom-${uid()}`,
       date: selected,
-      start: last ? endTime(last.start, last.durationMin + 10) : state.startTime || '17:00',
+      start: last ? endTime(last.start, last.durationMin + 10) : state.startTime || '07:30',
       durationMin: 30,
       title: '',
-      kind: 'lesson',
+      kind: 'revision',
       done: false,
     }
   }
 
+  const selectedCrashDay = crashDayByDate.get(selected) || null
+  const dayTasks = tasksByDate[selected] || []
+  const crashClassTasks = dayTasks.filter((t) => t.id.startsWith('cc-') && t.kind === 'lesson')
+  const crashQuestionAndMockTasks = dayTasks.filter((t) => t.id.startsWith('cc-') && t.kind !== 'lesson')
+  const customTimetableTasks = dayTasks.filter((t) => !t.id.startsWith('cc-'))
+  const dayDoneCount = dayTasks.filter((t) => t.done).length
+  const isDayCompletelyDone = dayTasks.length > 0 && dayDoneCount === dayTasks.length
+
+  const hasCrashCourseAccess = Boolean(entitlement?.hasCrashCourse)
+  // Crash course items on a day that has not unlocked yet cannot be ticked off: the class
+  // has not happened. Same rule the "Start class" button uses.
+  const selectedDayLocked =
+    Boolean(selectedCrashDay) &&
+    !evaluateCrashDayUnlock({
+      dayNumber: selectedCrashDay?.dayNumber ?? 1,
+      date: selected,
+      hasCrashCourse: hasCrashCourseAccess,
+      purchasedClassLevel: entitlement?.lockedClassLevel,
+      targetClassLevel: classLevel,
+      todayIso: today,
+    }).unlocked
+
   return (
-    <div className="space-y-10">
-      {/* ================================================= header strip */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <DashCard tone="primary" size="md" className="flex flex-col justify-between gap-4 sm:col-span-1">
-          <div>
-            <p className="text-sm text-white/75">Next exam</p>
-            <p className="mt-1 font-editorial text-3xl leading-tight text-white">
-              {nextExam ? nextExam.name : 'Not set'}
-            </p>
-            {nextExam && (
-              <p className="mt-1 text-sm text-white/80" suppressHydrationWarning>
-                {formatDayHeading(nextExam.date)} ·{' '}
-                <span className="font-semibold">
-                  {daysBetween(today, nextExam.date) === 0 ? 'today' : `${daysBetween(today, nextExam.date)} days left`}
-                </span>
-              </p>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={() => setExamOpen(true)}
-            className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-white ring-1 ring-white/30 hover:bg-white/10"
-          >
-            <span aria-hidden="true" className="material-symbols-outlined text-base">event_upcoming</span>
-            Manage exams
-          </button>
-        </DashCard>
-
-        <DashCard size="md" className="flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-sm text-ink-muted">This week</p>
-            {hydrated && syncStatus !== 'idle' && (
-              <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
-                <span
-                  aria-hidden="true"
-                  className={`material-symbols-outlined text-sm ${
-                    syncStatus === 'saving'
-                      ? 'animate-spin text-primary'
-                      : syncStatus === 'synced'
-                      ? 'text-secondary'
-                      : 'text-accent-warm'
-                  }`}
-                >
-                  {syncStatus === 'saving' ? 'sync' : syncStatus === 'synced' ? 'cloud_done' : 'cloud_off'}
-                </span>
-                <span>
-                  {syncStatus === 'saving' ? 'Saving…' : syncStatus === 'synced' ? 'Synced' : 'Saved locally'}
-                </span>
-              </span>
-            )}
-          </div>
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-3xl font-semibold tabular-nums text-ink-primary">{weekDone}</span>
-            <span className="text-sm text-ink-muted">of {weekTasks.length} tasks done</span>
-          </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-canvas-soft">
-            <div
-              className="h-full rounded-full bg-secondary transition-all"
-              style={{ width: `${weekTasks.length ? Math.round((weekDone / weekTasks.length) * 100) : 0}%` }}
-            />
-          </div>
-        </DashCard>
-
-        <DashCard size="md" className="flex flex-col justify-between gap-3">
-          <p className="text-sm text-ink-muted">Build your plan</p>
-          <p className="text-sm text-ink-secondary">
-            Answer a few questions and Anaxly lays out every day until your exam. You can edit anything after.
-          </p>
-          <button type="button" onClick={() => setAiOpen(true)} className={`${btnPrimary} w-fit`}>
-            <span aria-hidden="true" className="material-symbols-outlined text-lg">auto_awesome</span>
-            Generate with AI
-          </button>
-        </DashCard>
-      </section>
-
-      {/* ================================================= missed-day banner */}
-      {missed.length > 0 && (
+    <div className="space-y-8">
+      {/* Missed custom/main timetable tasks banner (never shifts fixed Crash Course days) */}
+      {missedCustomTasks.length > 0 && (
         <DashCard tone="soft" size="md" className="flex flex-col gap-4 border-accent-warm/40 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-3">
             <span aria-hidden="true" className="material-symbols-outlined mt-0.5 text-2xl text-accent-warm">event_busy</span>
             <div>
               <p className="font-semibold text-ink-primary">
-                You missed {missed.length} task{missed.length === 1 ? '' : 's'} on{' '}
-                {new Set(missed.map((t) => t.date)).size} day{new Set(missed.map((t) => t.date)).size === 1 ? '' : 's'}
+                {missedCustomTasks.length} custom timetable task{missedCustomTasks.length === 1 ? '' : 's'} pending from earlier days
               </p>
-              <p className="text-sm text-ink-secondary">No stress. Pick how to fit them back in before your exam.</p>
+              <p className="text-sm text-ink-secondary">
+                Reschedule your personal timetable tasks forward. Scheduled crash course dates stay fixed.
+              </p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -301,49 +308,152 @@ export function ScheduleView({ userId, chapters, studyPlan, planExamDate }: Sche
         </DashCard>
       )}
 
-      {/* ================================================= calendar */}
-      <section aria-labelledby="cal-heading" className="space-y-4">
-        <SectionHeader
-          title={<span id="cal-heading">Exam prep calendar</span>}
-          description="Tap any day to see and edit its plan."
-          action={
-            <div className="flex items-center gap-2">
+      {/* ================================================= Unified Calendar + Timetable Controls */}
+      <section aria-labelledby="cal-controls" className="space-y-4">
+        <div id="cal-controls" className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-lg border border-border-subtle bg-surface p-0.5">
               <button
                 type="button"
-                className={btnGhost}
-                aria-label="Previous month"
-                onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}
-              >
-                <span aria-hidden="true" className="material-symbols-outlined text-lg">chevron_left</span>
-              </button>
-              <span className="min-w-36 text-center text-sm font-semibold text-ink-primary" suppressHydrationWarning>
-                {monthLabel}
-              </span>
-              <button
-                type="button"
-                className={btnGhost}
-                aria-label="Next month"
-                onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}
-              >
-                <span aria-hidden="true" className="material-symbols-outlined text-lg">chevron_right</span>
-              </button>
-              <button
-                type="button"
-                className={`${btnGhost} hidden sm:inline-flex`}
                 onClick={() => {
-                  const d = new Date()
-                  setMonth(new Date(d.getFullYear(), d.getMonth(), 1))
-                  setSelected(today)
+                  setMonth(new Date(2026, 11, 1))
+                  if (!selected.startsWith('2026-12')) setSelected(CRASH_COURSE_START_ISO)
                 }}
+                className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                  month.getFullYear() === 2026 && month.getMonth() === 11
+                    ? 'bg-primary text-white'
+                    : 'text-ink-secondary hover:text-ink-primary'
+                }`}
               >
-                Today
+                Dec 2026
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMonth(new Date(2027, 0, 1))
+                  if (!selected.startsWith('2027-01')) setSelected('2027-01-01')
+                }}
+                className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                  month.getFullYear() === 2027 && month.getMonth() === 0
+                    ? 'bg-primary text-white'
+                    : 'text-ink-secondary hover:text-ink-primary'
+                }`}
+              >
+                Jan 2027
               </button>
             </div>
-          }
-        />
+
+            <button
+              type="button"
+              className={btnGhost}
+              aria-label="Previous month"
+              onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}
+            >
+              <span aria-hidden="true" className="material-symbols-outlined text-lg">chevron_left</span>
+            </button>
+            <span className="min-w-36 text-center text-sm font-semibold text-ink-primary tabular-nums" suppressHydrationWarning>
+              {monthLabel}
+            </span>
+            <button
+              type="button"
+              className={btnGhost}
+              aria-label="Next month"
+              onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}
+            >
+              <span aria-hidden="true" className="material-symbols-outlined text-lg">chevron_right</span>
+            </button>
+
+            <button
+              type="button"
+              className={btnGhost}
+              onClick={() => {
+                const d = fromISODate(today)
+                setMonth(new Date(d.getFullYear(), d.getMonth(), 1))
+                setSelected(today)
+              }}
+            >
+              Today
+            </button>
+          </div>
+
+          {/* Timetable & Schedule Maker Controls — Coming soon */}
+          <div className="flex flex-wrap items-center gap-2">
+            {syncStatus !== 'idle' && (
+              <span className="mr-1 inline-flex items-center gap-1 text-xs text-ink-muted">
+                <span
+                  aria-hidden="true"
+                  className={`material-symbols-outlined text-sm ${
+                    syncStatus === 'saving'
+                      ? 'animate-spin text-primary'
+                      : syncStatus === 'synced'
+                      ? 'text-secondary'
+                      : 'text-accent-warm'
+                  }`}
+                >
+                  {syncStatus === 'saving' ? 'sync' : syncStatus === 'synced' ? 'cloud_done' : 'cloud_off'}
+                </span>
+                <span>{syncStatus === 'saving' ? 'Saving' : syncStatus === 'synced' ? 'Saved' : 'Offline'}</span>
+              </span>
+            )}
+            <button
+              type="button"
+              disabled={TIMETABLE_COMING_SOON}
+              aria-disabled="true"
+              title="Exam dates — Coming soon"
+              onClick={() => {
+                if (!TIMETABLE_COMING_SOON) setExamOpen(true)
+              }}
+              className="relative inline-flex min-h-10 cursor-not-allowed items-center gap-2 overflow-hidden rounded-lg border border-border-subtle bg-surface/80 px-3.5 py-2 text-sm font-medium text-ink-muted"
+            >
+              <span className="inline-flex items-center gap-1.5 blur-[1.5px] opacity-60">
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">event_upcoming</span>
+                <span>Exam dates</span>
+              </span>
+              <span className="relative z-10 rounded-md border border-border-subtle bg-surface/90 px-2 py-0.5 text-[11px] font-medium text-ink-primary backdrop-blur-sm">
+                Coming soon
+              </span>
+            </button>
+            <button
+              type="button"
+              disabled={TIMETABLE_COMING_SOON}
+              aria-disabled="true"
+              title="Add task — Coming soon"
+              onClick={() => {
+                if (!TIMETABLE_COMING_SOON) setEditing(newCustomTask())
+              }}
+              className="relative inline-flex min-h-10 cursor-not-allowed items-center gap-2 overflow-hidden rounded-lg border border-border-subtle bg-surface/80 px-3.5 py-2 text-sm font-medium text-ink-muted"
+            >
+              <span className="inline-flex items-center gap-1.5 blur-[1.5px] opacity-60">
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">add</span>
+                <span>Add task</span>
+              </span>
+              <span className="relative z-10 rounded-md border border-border-subtle bg-surface/90 px-2 py-0.5 text-[11px] font-medium text-ink-primary backdrop-blur-sm">
+                Coming soon
+              </span>
+            </button>
+            <button
+              type="button"
+              disabled={TIMETABLE_COMING_SOON}
+              aria-disabled="true"
+              title="Timetable maker — Coming soon"
+              onClick={() => {
+                if (!TIMETABLE_COMING_SOON) setAiOpen(true)
+              }}
+              className="relative inline-flex min-h-10 cursor-not-allowed items-center gap-2 overflow-hidden rounded-lg border border-primary/25 bg-primary/80 px-4 py-2 text-sm font-medium text-white"
+            >
+              <span className="inline-flex items-center gap-1.5 blur-[1.5px] opacity-65">
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">auto_awesome</span>
+                <span>Timetable maker</span>
+              </span>
+              <span className="relative z-10 rounded-md border border-white/30 bg-white/20 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
+                Coming soon
+              </span>
+            </button>
+          </div>
+        </div>
 
         <DashCard size="md" className="p-3 sm:p-5">
-          <div className="grid grid-cols-7 gap-1 pb-2 text-center text-xs font-medium text-ink-muted">
+          <div className="grid grid-cols-7 gap-1.5 pb-2 text-center text-xs font-medium text-ink-muted">
             {WEEKDAYS.map((d) => (
               <span key={d}>
                 <span className="sm:hidden">{d[0]}</span>
@@ -351,198 +461,552 @@ export function ScheduleView({ userId, chapters, studyPlan, planExamDate }: Sche
               </span>
             ))}
           </div>
-          <div className="grid grid-cols-7 gap-1">
+
+          <div className="grid grid-cols-7 gap-1.5">
             {grid.map((cell) => {
+              const ccDay = crashDayByDate.get(cell.iso) || null
               const tasks = tasksByDate[cell.iso] || []
-              const exams = examsByDate[cell.iso] || []
+              const doneCount = tasks.filter((t) => t.done).length
+              const allDone = tasks.length > 0 && doneCount === tasks.length
+              const partialDone = doneCount > 0 && !allDone
               const isToday = cell.iso === today
               const isSel = cell.iso === selected
-              const allDone = tasks.length > 0 && tasks.every((t) => t.done)
-              const hasMissed = cell.iso < today && tasks.some((t) => !t.done && t.kind !== 'break')
-              const isOff = state.offDays.includes(fromISODate(cell.iso).getDay())
+              const isHoliday = ccDay?.type === 'holiday'
+              const isMockDay = ccDay?.type === 'mock'
+              const customCount = tasks.filter((t) => !t.id.startsWith('cc-')).length
+
               return (
                 <button
                   key={cell.iso}
                   type="button"
-                  onClick={() => setSelected(cell.iso)}
+                  onClick={() => handleSelectDate(cell.iso)}
                   aria-pressed={isSel}
-                  aria-label={`${formatDayHeading(cell.iso)}: ${tasks.length} tasks${exams.length ? `, exam: ${exams.map((e) => e.name).join(', ')}` : ''}`}
+                  aria-label={`${formatDayHeading(cell.iso)}${ccDay ? `, Day ${ccDay.dayNumber}` : ''}${allDone ? ', completed' : ''}`}
                   className={[
-                    'group relative flex min-h-16 cursor-pointer flex-col items-stretch gap-1 rounded-lg border p-1.5 text-left transition-colors sm:min-h-24 sm:p-2',
-                    cell.inMonth ? 'bg-surface' : 'bg-canvas-soft/60 text-ink-muted',
-                    isSel ? 'border-primary ring-2 ring-primary/30' : 'border-border-subtle hover:border-ink-muted',
-                    exams.length ? 'bg-accent-primary/5' : '',
+                    'group relative flex min-h-20 cursor-pointer flex-col justify-between gap-1.5 rounded-xl border p-2 text-left transition-[border-color,background-color,box-shadow] duration-150 sm:min-h-28 sm:p-2.5',
+                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-1',
+                    allDone
+                      ? 'border-accent-sage/60 bg-accent-sage-soft/55'
+                      : isHoliday
+                      ? 'border-border-subtle bg-canvas-soft/80'
+                      : isMockDay
+                      ? 'border-accent-warm/35 bg-accent-warm-soft/55'
+                      : cell.inMonth
+                      ? 'border-border-subtle bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] hover:border-border-strong hover:shadow-soft'
+                      : 'border-border-subtle/60 bg-canvas-soft/45 text-ink-muted',
+                    isSel ? 'ring-2 ring-primary border-primary shadow-soft' : '',
                   ].join(' ')}
                 >
-                  <span className="flex items-center justify-between">
-                    <span
-                      className={[
-                        'flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold tabular-nums',
-                        isToday ? 'bg-primary text-white' : cell.inMonth ? 'text-ink-primary' : 'text-ink-muted',
-                      ].join(' ')}
-                    >
-                      {cell.day}
-                    </span>
-                    {allDone && (
-                      <span aria-hidden="true" className="material-symbols-outlined text-sm text-secondary">check_circle</span>
-                    )}
-                    {hasMissed && !allDone && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent-warm" />}
-                    {isOff && !tasks.length && <span className="text-[10px] text-ink-muted">off</span>}
-                  </span>
-
-                  {exams.map((e) => (
-                    <span
-                      key={e.id}
-                      className="truncate rounded bg-primary px-1 py-0.5 text-[10px] font-semibold text-white sm:text-xs"
-                    >
-                      {e.name}
-                    </span>
-                  ))}
-
-                  {/* desktop: chips, mobile: dots */}
-                  <span className="hidden flex-col gap-0.5 sm:flex">
-                    {tasks.slice(0, 2).map((t) => (
+                  {/* Top row: date number + Crash Course Day badge / Done indicator */}
+                  <div className="flex w-full items-center justify-between gap-1">
+                    <div className="flex items-center gap-1.5">
                       <span
-                        key={t.id}
-                        className={`truncate rounded border px-1 py-0.5 text-[11px] ${KIND_META[t.kind].chip} ${t.done ? 'line-through opacity-60' : ''}`}
+                        className={[
+                          'flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold tabular-nums',
+                          isToday
+                            ? 'bg-primary text-white'
+                            : allDone
+                            ? 'bg-accent-sage text-white'
+                            : cell.inMonth
+                            ? 'text-ink-primary'
+                            : 'text-ink-muted',
+                        ].join(' ')}
                       >
-                        {t.title}
+                        {cell.day}
                       </span>
-                    ))}
-                    {tasks.length > 2 && <span className="text-[11px] text-ink-muted">+{tasks.length - 2} more</span>}
-                  </span>
-                  <span className="flex flex-wrap gap-0.5 sm:hidden">
-                    {tasks.slice(0, 4).map((t) => (
-                      <span key={t.id} className={`h-1.5 w-1.5 rounded-full ${KIND_META[t.kind].dot}`} />
-                    ))}
-                  </span>
+                      {ccDay && (
+                        <span className="hidden rounded bg-canvas-soft px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-ink-secondary lg:inline">
+                          Day {ccDay.dayNumber}
+                        </span>
+                      )}
+                    </div>
+
+                    {allDone ? (
+                      <span className="inline-flex items-center gap-0.5 rounded-md bg-accent-sage px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                        <span aria-hidden="true" className="material-symbols-outlined text-[13px] leading-none">
+                          check
+                        </span>
+                        <span className="hidden sm:inline">Done</span>
+                      </span>
+                    ) : partialDone ? (
+                      <span className="rounded bg-secondary/10 px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-secondary">
+                        {doneCount}/{tasks.length}
+                      </span>
+                    ) : null}
+                  </div>
+
+                  {/* Body summary */}
+                  <div className="w-full space-y-1">
+                    {isHoliday && ccDay ? (
+                      <span className="block truncate rounded-md bg-surface/80 px-1.5 py-0.5 text-[11px] font-medium text-ink-secondary">
+                        {ccDay.holidayTitle}
+                      </span>
+                    ) : isMockDay && ccDay ? (
+                      <div className="space-y-0.5">
+                        <span className="block truncate rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-medium text-white">
+                          3-hr Sunday mock
+                        </span>
+                        <span className="hidden truncate text-[10px] text-ink-secondary sm:block">
+                          {ccDay.mockScope}
+                        </span>
+                      </div>
+                    ) : tasks.length > 0 ? (
+                      <>
+                        <div className="hidden flex-col gap-0.5 sm:flex">
+                          {tasks
+                            .filter((t) => t.kind === 'lesson' || !t.id.startsWith('cc-'))
+                            .slice(0, 2)
+                            .map((t) => (
+                              <span
+                                key={t.id}
+                                className={`truncate rounded border px-1.5 py-0.5 text-[11px] ${KIND_META[t.kind].chip} ${
+                                  t.done ? 'line-through opacity-70' : ''
+                                }`}
+                              >
+                                {t.title.replace(/^([A-Za-z]+)\s–\s/, '$1: ')}
+                              </span>
+                            ))}
+                          <span className="text-[10px] text-ink-muted tabular-nums">
+                            {ccDay
+                              ? `${tasks.filter((t) => t.id.startsWith('cc-') && t.kind === 'lesson').length} classes${
+                                  customCount > 0 ? ` · ${customCount} custom` : ''
+                                }`
+                              : `${tasks.length} planned`}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap gap-1 sm:hidden">
+                          {tasks.slice(0, 6).map((t) => (
+                            <span
+                              key={t.id}
+                              className={`h-1.5 w-1.5 rounded-full ${t.done ? 'bg-accent-sage' : KIND_META[t.kind].dot}`}
+                            />
+                          ))}
+                        </div>
+                      </>
+                    ) : null}
+                  </div>
                 </button>
               )
             })}
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-border-subtle pt-3 text-xs text-ink-secondary">
-            {(Object.keys(KIND_META) as TaskKind[]).filter((k) => k !== 'break').map((k) => (
-              <span key={k} className="inline-flex items-center gap-1.5">
-                <span className={`h-2 w-2 rounded-full ${KIND_META[k].dot}`} />
-                {KIND_META[k].label}
-              </span>
-            ))}
+          {/* Legend */}
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border-subtle pt-3 text-xs text-ink-secondary">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-accent-warm" /> Missed
+              <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+              Guided class
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
+              Daily practice
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-accent-warm" />
+              Revision / custom timetable
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-accent-sage" />
+              Day completed
             </span>
           </div>
         </DashCard>
       </section>
 
-      {/* ================================================= day plan */}
-      <section aria-labelledby="day-heading" className="space-y-4">
+      {/* ================================================= Selected Date Plan Breakdown */}
+      <section ref={detailRef} id="selected-day-breakdown" aria-labelledby="day-heading" className="space-y-5">
         <SectionHeader
-          title={<span id="day-heading">{selected === today ? "Today's plan" : 'Plan for the day'}</span>}
-          description={
-            <span suppressHydrationWarning>
-              {formatDayHeading(selected)} · {dayTasks.length ? `${dayDone}/${dayTasks.length} done · ${dayMinutes} min` : 'Nothing planned yet'}
+          title={
+            <span id="day-heading" className="flex flex-wrap items-center gap-2.5">
+              <span>
+                {selectedCrashDay ? `Day ${selectedCrashDay.dayNumber}: ` : ''}
+                {formatDayHeading(selected)}
+              </span>
+              {selectedCrashDay?.dayNumber === 1 && (
+                <span className="rounded-full border border-secondary/30 bg-secondary/10 px-2.5 py-0.5 text-xs font-medium text-secondary">
+                  Day 1 free for all
+                </span>
+              )}
+              {isDayCompletelyDone && (
+                <span className="inline-flex items-center gap-1 rounded-lg bg-accent-sage px-2.5 py-1 text-xs font-medium text-white">
+                  <span aria-hidden="true" className="material-symbols-outlined text-sm">check_circle</span>
+                  Day completed
+                </span>
+              )}
             </span>
           }
+          description={
+            selectedCrashDay?.type === 'holiday'
+              ? `Scheduled holiday — ${selectedCrashDay.holidayTitle}`
+              : dayTasks.length > 0
+              ? `${dayDoneCount} of ${dayTasks.length} scheduled items completed.`
+              : 'Nothing scheduled on this date yet.'
+          }
           action={
-            <button type="button" className={btnGhost} onClick={() => setEditing(newTask())}>
-              <span aria-hidden="true" className="material-symbols-outlined text-lg">add</span>
-              Add task
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={TIMETABLE_COMING_SOON}
+                aria-disabled="true"
+                onClick={() => {
+                  if (!TIMETABLE_COMING_SOON) setEditing(newCustomTask())
+                }}
+                className="relative inline-flex min-h-10 cursor-not-allowed items-center gap-2 overflow-hidden rounded-lg border border-border-subtle bg-surface/80 px-3.5 py-2 text-sm font-medium text-ink-muted"
+              >
+                <span className="inline-flex items-center gap-1.5 blur-[1.5px] opacity-60">
+                  <span aria-hidden="true" className="material-symbols-outlined text-lg">add</span>
+                  <span>Add task</span>
+                </span>
+                <span className="relative z-10 rounded-md border border-border-subtle bg-surface/90 px-2 py-0.5 text-[11px] font-medium text-ink-primary backdrop-blur-sm">
+                  Coming soon
+                </span>
+              </button>
+              {dayTasks.length > 0 && !selectedDayLocked && (
+                <button
+                  type="button"
+                  onClick={() => setAllDayDone(selected, !isDayCompletelyDone)}
+                  className={isDayCompletelyDone ? btnGhost : btnPrimary}
+                >
+                  <span aria-hidden="true" className="material-symbols-outlined text-lg">
+                    {isDayCompletelyDone ? 'restart_alt' : 'done_all'}
+                  </span>
+                  <span>{isDayCompletelyDone ? 'Mark day incomplete' : 'Mark all day items done'}</span>
+                </button>
+              )}
+            </div>
           }
         />
 
-        {dayTasks.length === 0 ? (
+        {selectedCrashDay?.type === 'holiday' && customTimetableTasks.length === 0 ? (
+          <DashCard tone="soft" size="md" className="flex items-start gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface text-accent-sage">
+              <span aria-hidden="true" className="material-symbols-outlined text-2xl">event_available</span>
+            </div>
+            <div className="space-y-1">
+              <h3 className="text-base font-semibold text-ink-primary">{selectedCrashDay.holidayTitle}</h3>
+              <p className="text-sm text-ink-secondary">
+                No classes or mandatory practice sets are scheduled today. Review earlier lessons or open the study tools.
+              </p>
+            </div>
+          </DashCard>
+        ) : dayTasks.length === 0 ? (
           <DashCard size="md" className="space-y-3 text-center">
             <span aria-hidden="true" className="material-symbols-outlined text-3xl text-ink-muted">event_note</span>
-            <p className="font-editorial text-xl text-ink-primary">
-              {state.tasks.length ? 'A free day' : 'No schedule yet'}
-            </p>
-            <p className="mx-auto max-w-sm text-sm text-ink-secondary">
-              {state.tasks.length
-                ? 'Add a task yourself, or regenerate the plan with AI.'
-                : 'Let AI build a day-by-day plan from your exam dates and chapters, or add tasks yourself.'}
+            <p className="font-editorial text-xl text-ink-primary">No sessions on this date</p>
+            <p className="mx-auto max-w-md text-sm text-ink-secondary">
+              Jump directly to the 15 Dec 2026 – 28 Jan 2027 crash course dates.
             </p>
             <div className="flex flex-wrap justify-center gap-2">
-              <button type="button" className={btnPrimary} onClick={() => setAiOpen(true)}>
-                <span aria-hidden="true" className="material-symbols-outlined text-lg">auto_awesome</span>
-                Generate with AI
+              <button
+                type="button"
+                disabled={TIMETABLE_COMING_SOON}
+                aria-disabled="true"
+                onClick={() => {
+                  if (!TIMETABLE_COMING_SOON) setAiOpen(true)
+                }}
+                className="relative inline-flex min-h-10 cursor-not-allowed items-center gap-2 overflow-hidden rounded-lg border border-primary/25 bg-primary/80 px-4 py-2 text-sm font-medium text-white"
+              >
+                <span className="inline-flex items-center gap-1.5 blur-[1.5px] opacity-65">
+                  <span aria-hidden="true" className="material-symbols-outlined text-lg">auto_awesome</span>
+                  <span>Build timetable</span>
+                </span>
+                <span className="relative z-10 rounded-md border border-white/30 bg-white/20 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
+                  Coming soon
+                </span>
               </button>
-              <button type="button" className={btnGhost} onClick={() => setEditing(newTask())}>
-                Add a task
+              <button
+                type="button"
+                className={btnGhost}
+                onClick={() => {
+                  setMonth(new Date(2026, 11, 1))
+                  setSelected(CRASH_COURSE_START_ISO)
+                }}
+              >
+                Jump to 15 Dec 2026
               </button>
             </div>
           </DashCard>
         ) : (
-          <ol className="relative space-y-3 border-l border-border-subtle pl-5 sm:pl-6">
-            {dayTasks.map((t) => {
-              const meta = KIND_META[t.kind]
-              return (
-                <li key={t.id} className="relative">
-                  <span
-                    aria-hidden="true"
-                    className={`absolute -left-[27px] top-5 h-3 w-3 rounded-full ring-4 ring-canvas sm:-left-[31px] ${t.done ? 'bg-secondary' : meta.dot}`}
-                  />
-                  <DashCard
-                    size="sm"
-                    className={`flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between ${t.done ? 'opacity-70' : ''}`}
-                  >
-                    <div className="flex items-start gap-3">
-                      <button
-                        type="button"
-                        onClick={() => toggleDone(t.id)}
-                        aria-pressed={t.done}
-                        aria-label={t.done ? `Mark "${t.title}" not done` : `Mark "${t.title}" done`}
-                        className={`mt-0.5 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors ${t.done ? 'border-secondary bg-secondary text-white' : 'border-border-strong hover:border-secondary'}`}
-                      >
-                        {t.done && <span aria-hidden="true" className="material-symbols-outlined text-base">check</span>}
-                      </button>
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-xs">
-                          <span className="font-mono font-medium text-ink-secondary">
-                            {to12h(t.start)} – {to12h(endTime(t.start, t.durationMin))}
-                          </span>
-                          <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 ${meta.chip}`}>
-                            <span aria-hidden="true" className="material-symbols-outlined text-sm">{meta.icon}</span>
-                            {meta.label}
-                          </span>
-                          {t.subject && <span className="text-ink-muted">{t.subject}</span>}
-                          {t.rescheduledFrom && (
-                            <span className="text-accent-warm">moved from {formatShortDayMonth(t.rescheduledFrom)}</span>
-                          )}
-                        </div>
-                        <p className={`mt-1 font-semibold text-ink-primary ${t.done ? 'line-through' : ''}`}>{t.title}</p>
-                      </div>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1.5 self-end sm:self-center">
-                      {t.moduleId && (t.kind === 'lesson' || t.kind === 'practice') && !t.done && (
-                        <Link
-                          href={
-                            t.kind === 'practice'
-                              ? `/dashboard/${userId}/class/${t.moduleId}?mode=diagnostic`
-                              : `/dashboard/${userId}/class/${t.moduleId}`
-                          }
-                          className={btnPrimary}
+          <div className="space-y-6">
+            {/* Crash Course Classes + Practice/Mocks */}
+            {(crashClassTasks.length > 0 || crashQuestionAndMockTasks.length > 0) && (
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                {crashClassTasks.length > 0 && (
+                  <div className="space-y-3 lg:col-span-7">
+                    <h3 className="text-base font-semibold text-ink-primary">
+                      Scheduled classes ({crashClassTasks.filter((t) => t.done).length}/{crashClassTasks.length} done)
+                    </h3>
+                    <ol className="space-y-3">
+                      {crashClassTasks.map((t) => {
+                        const unlock = evaluateCrashDayUnlock({
+                          dayNumber: selectedCrashDay?.dayNumber ?? 1,
+                          date: selected,
+                          hasCrashCourse: hasCrashCourseAccess,
+                          purchasedClassLevel: entitlement?.lockedClassLevel,
+                          targetClassLevel: classLevel,
+                          todayIso: today,
+                        })
+                        return (
+                          <li key={t.id}>
+                            <DashCard
+                              size="sm"
+                              className={`flex flex-col gap-3 transition-colors sm:flex-row sm:items-center sm:justify-between ${
+                                t.done ? 'border-accent-sage/40 bg-accent-sage-soft/35' : ''
+                              }`}
+                            >
+                              <div className="flex items-start gap-3">
+                                <button
+                                  type="button"
+                                  onClick={() => toggleDone(t.id)}
+                                  disabled={selectedDayLocked}
+                                  aria-pressed={t.done}
+                                  aria-label={t.done ? `Mark "${t.title}" incomplete` : `Mark "${t.title}" done`}
+                                  className={`mt-0.5 flex h-6 w-6 shrink-0 cursor-pointer items-center disabled:cursor-not-allowed disabled:opacity-40 justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                                    t.done
+                                      ? 'border-accent-sage bg-accent-sage text-white'
+                                      : 'border-border-strong bg-surface hover:border-accent-sage'
+                                  }`}
+                                >
+                                  {t.done && <span aria-hidden="true" className="material-symbols-outlined text-base">check</span>}
+                                </button>
+
+                                <div className="min-w-0 space-y-1">
+                                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                                    <span className="font-mono font-medium tabular-nums text-ink-secondary">
+                                      {to12h(t.start)} – {to12h(endTime(t.start, t.durationMin))}
+                                    </span>
+                                    {t.subject && (
+                                      <span className="rounded-md bg-primary/10 px-2 py-0.5 font-medium text-primary">
+                                        {t.subject}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className={`text-sm font-semibold text-ink-primary ${t.done ? 'line-through opacity-75' : ''}`}>
+                                    {t.title}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="flex shrink-0 items-center gap-2 self-end sm:self-center">
+                                {unlock.unlocked ? (
+                                  <Link
+                                    href={
+                                      t.moduleId
+                                        ? `/dashboard/${userId}/class/${t.moduleId}?crashcourse&day=${selectedCrashDay?.dayNumber ?? 1}`
+                                        : `/dashboard/${userId}/class?crashcourse&day=${selectedCrashDay?.dayNumber ?? 1}`
+                                    }
+                                    className={t.done ? btnGhost : btnPrimary}
+                                  >
+                                    <span aria-hidden="true" className="material-symbols-outlined text-base">
+                                      {t.done ? 'replay' : 'play_arrow'}
+                                    </span>
+                                    <span>{t.done ? 'Review class' : 'Start class'}</span>
+                                  </Link>
+                                ) : (
+                                  <span
+                                    title={unlock.message}
+                                    className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas-soft/85 px-3 py-2 text-xs font-medium text-ink-muted backdrop-blur-xs"
+                                  >
+                                    <span aria-hidden="true" className="material-symbols-outlined text-sm">lock</span>
+                                    <span>
+                                      {unlock.reason === 'crash_upgrade_required'
+                                        ? 'Crash Course only'
+                                        : unlock.reason === 'crash_before_date'
+                                        ? `Coming soon · ${unlock.message.replace(/^Unlocks on\s*/i, '')}`
+                                        : unlock.message}
+                                    </span>
+                                  </span>
+                                )}
+                              </div>
+                            </DashCard>
+                          </li>
+                        )
+                      })}
+                    </ol>
+                  </div>
+                )}
+
+                {crashQuestionAndMockTasks.length > 0 && (
+                  <div className={`space-y-3 ${crashClassTasks.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
+                    <h3 className="text-base font-semibold text-ink-primary">
+                      {selectedCrashDay?.type === 'mock'
+                        ? `Sunday mock exam & review (${crashQuestionAndMockTasks.filter((t) => t.done).length}/${crashQuestionAndMockTasks.length} done)`
+                        : `Practice questions for this day (${crashQuestionAndMockTasks.filter((t) => t.done).length}/${crashQuestionAndMockTasks.length} done)`}
+                    </h3>
+                    <ol className="space-y-3">
+                      {crashQuestionAndMockTasks.map((t) => {
+                        const isMock = t.kind === 'mock'
+                        const targetHref = isMock
+                          ? `/dashboard/${userId}/tool/mock-test?day=${selectedCrashDay?.dayNumber || 6}`
+                          : `/dashboard/${userId}/practice?date=${selected}`
+                        const dayUnlock = evaluateCrashDayUnlock({
+                          dayNumber: selectedCrashDay?.dayNumber ?? 1,
+                          date: selected,
+                          hasCrashCourse: hasCrashCourseAccess,
+                          purchasedClassLevel: entitlement?.lockedClassLevel,
+                          targetClassLevel: classLevel,
+                          todayIso: today,
+                        })
+                        return (
+                          <li key={t.id}>
+                            <DashCard
+                              size="sm"
+                              className={`flex flex-col gap-3 transition-colors sm:flex-row sm:items-center sm:justify-between ${
+                                t.done ? 'border-accent-sage/40 bg-accent-sage-soft/35' : ''
+                              }`}
+                            >
+                              <div className="flex items-start gap-3">
+                                <button
+                                  type="button"
+                                  onClick={() => toggleDone(t.id)}
+                                  disabled={selectedDayLocked}
+                                  aria-pressed={t.done}
+                                  aria-label={t.done ? `Mark "${t.title}" incomplete` : `Mark "${t.title}" done`}
+                                  className={`mt-0.5 flex h-6 w-6 shrink-0 cursor-pointer items-center disabled:cursor-not-allowed disabled:opacity-40 justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                                    t.done
+                                      ? 'border-accent-sage bg-accent-sage text-white'
+                                      : 'border-border-strong bg-surface hover:border-accent-sage'
+                                  }`}
+                                >
+                                  {t.done && <span aria-hidden="true" className="material-symbols-outlined text-base">check</span>}
+                                </button>
+
+                                <div className="min-w-0 space-y-1">
+                                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                                    <span className="font-mono font-medium tabular-nums text-ink-secondary">
+                                      {to12h(t.start)} ({t.durationMin} min)
+                                    </span>
+                                    <span className={`rounded-md border px-2 py-0.5 font-medium ${KIND_META[t.kind].chip}`}>
+                                      {isMock ? '3-hour test' : 'Questions'}
+                                    </span>
+                                  </div>
+                                  <p className={`text-sm font-semibold text-ink-primary ${t.done ? 'line-through opacity-75' : ''}`}>
+                                    {t.title}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="flex shrink-0 items-center gap-2 self-end sm:self-center">
+                                {dayUnlock.unlocked ? (
+                                  <Link href={targetHref} className={btnGhost}>
+                                    <span>{isMock ? 'Open 3-hr test' : 'Solve set'}</span>
+                                    <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_forward</span>
+                                  </Link>
+                                ) : (
+                                  <span className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border-subtle bg-canvas-soft/85 px-3 py-2 text-xs font-medium text-ink-muted backdrop-blur-xs">
+                                    <span aria-hidden="true" className="material-symbols-outlined text-sm">lock</span>
+                                    <span>
+                                      {dayUnlock.reason === 'crash_upgrade_required'
+                                        ? 'Crash Course only'
+                                        : dayUnlock.reason === 'crash_before_date'
+                                        ? `Coming soon · ${dayUnlock.message.replace(/^Unlocks on\s*/i, '')}`
+                                        : dayUnlock.message}
+                                    </span>
+                                  </span>
+                                )}
+                              </div>
+                            </DashCard>
+                          </li>
+                        )
+                      })}
+                    </ol>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Parallel Personal / Main Timetable Tasks */}
+            {customTimetableTasks.length > 0 && (
+              <div className="space-y-3">
+                <h3 className="text-base font-semibold text-ink-primary">
+                  Personal &amp; syllabus timetable ({customTimetableTasks.filter((t) => t.done).length}/{customTimetableTasks.length} done)
+                </h3>
+                <ol className="space-y-3">
+                  {customTimetableTasks.map((t) => {
+                    const meta = KIND_META[t.kind]
+                    const matchedChapter = t.moduleId ? chapters.find((c) => c.moduleId === t.moduleId) : null
+                    const isMainBlocked = Boolean(t.moduleId) && !mainLaunched && matchedChapter?.courseMode !== 'crash_course'
+                    return (
+                      <li key={t.id}>
+                        <DashCard
+                          size="sm"
+                          className={`flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between ${t.done ? 'opacity-75' : ''}`}
                         >
-                          Start
-                        </Link>
-                      )}
-                      <button type="button" className={btnGhost} aria-label={`Edit ${t.title}`} onClick={() => setEditing(t)}>
-                        <span aria-hidden="true" className="material-symbols-outlined text-lg">edit</span>
-                      </button>
-                      <button type="button" className={btnGhost} aria-label={`Delete ${t.title}`} onClick={() => removeTask(t.id)}>
-                        <span aria-hidden="true" className="material-symbols-outlined text-lg">delete</span>
-                      </button>
-                    </div>
-                  </DashCard>
-                </li>
-              )
-            })}
-          </ol>
+                          <div className="flex items-start gap-3">
+                            <button
+                              type="button"
+                              onClick={() => toggleDone(t.id)}
+                              aria-pressed={t.done}
+                              aria-label={t.done ? `Mark "${t.title}" incomplete` : `Mark "${t.title}" done`}
+                              className={`mt-0.5 flex h-6 w-6 shrink-0 cursor-pointer items-center disabled:cursor-not-allowed disabled:opacity-40 justify-center rounded-md border transition-colors ${
+                                t.done ? 'border-accent-sage bg-accent-sage text-white' : 'border-border-strong bg-surface hover:border-accent-sage'
+                              }`}
+                            >
+                              {t.done && <span aria-hidden="true" className="material-symbols-outlined text-base">check</span>}
+                            </button>
+                            <div className="min-w-0 space-y-1">
+                              <div className="flex flex-wrap items-center gap-2 text-xs">
+                                <span className="font-mono font-medium tabular-nums text-ink-secondary">
+                                  {to12h(t.start)} – {to12h(endTime(t.start, t.durationMin))}
+                                </span>
+                                <span className={`rounded-md border px-2 py-0.5 font-medium ${meta.chip}`}>
+                                  {meta.label}
+                                </span>
+                              </div>
+                              <p className={`text-sm font-semibold text-ink-primary ${t.done ? 'line-through opacity-75' : ''}`}>
+                                {t.title}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="flex shrink-0 items-center gap-2 self-end sm:self-center">
+                            {t.moduleId && (
+                              isMainBlocked ? (
+                                <span className="rounded-lg border border-border-subtle bg-canvas-soft/85 px-3 py-1.5 text-xs font-medium text-ink-muted backdrop-blur-xs">
+                                  Coming soon
+                                </span>
+                              ) : (
+                                <Link href={`/dashboard/${userId}/class/${t.moduleId}`} className={btnPrimary}>
+                                  <span aria-hidden="true" className="material-symbols-outlined text-base">play_arrow</span>
+                                  <span>{t.done ? 'Review' : 'Start class'}</span>
+                                </Link>
+                              )
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => setEditing(t)}
+                              aria-label={`Edit "${t.title}"`}
+                              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border-subtle text-ink-secondary hover:bg-canvas-soft hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                            >
+                              <span aria-hidden="true" className="material-symbols-outlined text-lg">edit</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => removeTask(t.id)}
+                              aria-label={`Delete "${t.title}"`}
+                              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border-subtle text-ink-secondary hover:bg-canvas-soft hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                            >
+                              <span aria-hidden="true" className="material-symbols-outlined text-lg">delete</span>
+                            </button>
+                          </div>
+                        </DashCard>
+                      </li>
+                    )
+                  })}
+                </ol>
+              </div>
+            )}
+          </div>
         )}
       </section>
 
-      <TaskDialog task={editing} chapters={chapters} onClose={() => setEditing(null)} onSave={upsertTask} />
+      {/* ================================================= Restored Timetable Maker Dialogs */}
+      <TaskDialog
+        task={editing}
+        chapters={chapters}
+        onClose={() => setEditing(null)}
+        onSave={upsertTask}
+      />
+
       <ExamDialog
         open={examOpen}
         exams={state.exams}
@@ -553,6 +1017,7 @@ export function ScheduleView({ userId, chapters, studyPlan, planExamDate }: Sche
           setExamOpen(false)
         }}
       />
+
       <AiPlanDialog
         open={aiOpen}
         chapters={chapters}
@@ -560,24 +1025,35 @@ export function ScheduleView({ userId, chapters, studyPlan, planExamDate }: Sche
         initialOffDays={state.offDays}
         initialDailyMinutes={state.dailyMinutes}
         initialStartTime={state.startTime}
-        hasExistingPlan={state.tasks.length > 0}
+        hasExistingPlan={state.tasks.some((t) => !t.id.startsWith('cc-'))}
         onClose={() => setAiOpen(false)}
-        onGenerated={(next, mode) => {
-          const keepDone = state.tasks.filter((t) => t.done || t.date < today)
-          commit(
+        onGenerated={(generated, mode) => {
+          const crashTasks = state.tasks.filter((t) => t.id.startsWith('cc-'))
+          const existingCustom = state.tasks.filter((t) => !t.id.startsWith('cc-'))
+          const keptDone = existingCustom.filter((t) => t.done || t.date < today)
+          const nonCrashNew = generated.tasks
+            .filter((t) => !t.id.startsWith('cc-'))
+            .map((t) => ({ ...t, id: t.id.startsWith('custom-') ? t.id : `custom-${t.id}` }))
+
+          const combinedCustom =
             mode === 'replace'
-              ? { ...next, tasks: sortTasks([...keepDone, ...next.tasks]) }
-              : { ...next, tasks: sortTasks([...state.tasks, ...next.tasks]) }
-          )
+              ? [...keptDone, ...nonCrashNew]
+              : [...existingCustom, ...nonCrashNew]
+
+          commit({
+            ...state,
+            exams: generated.exams.length ? generated.exams : state.exams,
+            offDays: generated.offDays,
+            dailyMinutes: generated.dailyMinutes,
+            startTime: generated.startTime,
+            tasks: sortTasks([...crashTasks, ...combinedCustom]),
+          })
           setAiOpen(false)
-          setSelected(today)
         }}
       />
     </div>
   )
 }
-
-// ======================================================================= dialogs
 
 function TaskDialog({
   task,
@@ -599,8 +1075,8 @@ function TaskDialog({
     <Dialog open={!!task} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>{draft.title ? 'Edit task' : 'New task'}</DialogTitle>
-          <DialogDescription>Set what to study, when and for how long.</DialogDescription>
+          <DialogTitle>{draft.title ? 'Edit timetable task' : 'Add timetable task'}</DialogTitle>
+          <DialogDescription>Schedule custom study, revision, flashcards, or syllabus tasks alongside your crash course.</DialogDescription>
         </DialogHeader>
         <form
           className="space-y-3"
@@ -610,7 +1086,7 @@ function TaskDialog({
           }}
         >
           <label className="block space-y-1 text-sm">
-            <span className="text-ink-secondary">Lesson / Chapter (optional)</span>
+            <span className="text-ink-secondary">Linked lesson (optional)</span>
             <select
               className={inputClass}
               value={draft.moduleId || ''}
@@ -624,7 +1100,7 @@ function TaskDialog({
                 })
               }}
             >
-              <option value="">Custom task</option>
+              <option value="">Custom study task</option>
               {chapters.map((c) => (
                 <option key={c.moduleId} value={c.moduleId}>
                   {c.subject ? `${c.subject} · ` : ''}
@@ -651,7 +1127,7 @@ function TaskDialog({
               <input type="date" className={inputClass} value={draft.date} onChange={(e) => set('date', e.target.value)} />
             </label>
             <label className="block space-y-1 text-sm">
-              <span className="text-ink-secondary">Start</span>
+              <span className="text-ink-secondary">Start time</span>
               <input type="time" className={inputClass} value={draft.start} onChange={(e) => set('start', e.target.value)} />
             </label>
             <label className="block space-y-1 text-sm">
@@ -669,7 +1145,7 @@ function TaskDialog({
           </div>
           <DialogFooter className="pt-2">
             <button type="button" className={btnGhost} onClick={onClose}>Cancel</button>
-            <button type="submit" className={btnPrimary}>Save</button>
+            <button type="submit" className={btnPrimary}>Save task</button>
           </DialogFooter>
         </form>
       </DialogContent>
@@ -705,8 +1181,8 @@ function ExamDialog({
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Exams &amp; study days</DialogTitle>
-          <DialogDescription>Your plan counts down to these dates and skips your off days.</DialogDescription>
+          <DialogTitle>Exam dates &amp; weekly off days</DialogTitle>
+          <DialogDescription>Timetable maker paces custom revision around your exams and skips off days.</DialogDescription>
         </DialogHeader>
         <ExamListEditor list={list} setList={setList} />
         <OffDayPicker off={off} setOff={setOff} />
@@ -732,7 +1208,7 @@ function ExamListEditor({ list, setList }: { list: ExamEntry[]; setList: (l: Exa
         <div key={e.id} className="grid grid-cols-[1fr_9.5rem_auto] gap-2">
           <input
             className={inputClass}
-            placeholder="e.g. Maths mid-term"
+            placeholder="e.g. Science final exam"
             value={e.name}
             onChange={(ev) => setList(list.map((x, j) => (j === i ? { ...x, name: ev.target.value } : x)))}
           />
@@ -767,7 +1243,7 @@ function ExamListEditor({ list, setList }: { list: ExamEntry[]; setList: (l: Exa
 function OffDayPicker({ off, setOff }: { off: number[]; setOff: (o: number[]) => void }) {
   return (
     <fieldset className="space-y-2">
-      <legend className="text-sm text-ink-secondary">Days you won&apos;t study</legend>
+      <legend className="text-sm text-ink-secondary">Weekly off days</legend>
       <div className="flex flex-wrap gap-1.5">
         {[1, 2, 3, 4, 5, 6, 0].map((d) => {
           const on = off.includes(d)
@@ -777,7 +1253,9 @@ function OffDayPicker({ off, setOff }: { off: number[]; setOff: (o: number[]) =>
               type="button"
               aria-pressed={on}
               onClick={() => setOff(on ? off.filter((x) => x !== d) : [...off, d])}
-              className={`h-9 cursor-pointer rounded-full border px-3 text-xs font-medium transition-colors ${on ? 'border-ink-primary bg-ink-primary text-white' : 'border-border-subtle bg-surface text-ink-secondary hover:bg-canvas-soft'}`}
+              className={`h-9 cursor-pointer rounded-full border px-3 text-xs font-medium transition-colors ${
+                on ? 'border-ink-primary bg-ink-primary text-white' : 'border-border-subtle bg-surface text-ink-secondary hover:bg-canvas-soft'
+              }`}
             >
               {WEEKDAY_FULL[d].slice(0, 3)}
             </button>
@@ -815,7 +1293,7 @@ function AiPlanDialog({
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [weakIds, setWeakIds] = useState<string[]>([])
   const [hours, setHours] = useState(2)
-  const [startTime, setStartTime] = useState('17:00')
+  const [startTime, setStartTime] = useState('07:30')
   const [off, setOff] = useState<number[]>(initialOffDays)
   const [mode, setMode] = useState<'replace' | 'append'>('replace')
   const [busy, setBusy] = useState(false)
@@ -826,8 +1304,8 @@ function AiPlanDialog({
       setStep(0)
       setExams(initialExams.length ? initialExams : [{ id: uid(), name: 'Board exam', date: addDays(todayISO(), 30) }])
       setOff(initialOffDays)
-      setHours(initialDailyMinutes ? Math.max(0.5, Math.min(6, Math.round((initialDailyMinutes / 60) * 2) / 2)) : 2)
-      setStartTime(initialStartTime || '17:00')
+      setHours(initialDailyMinutes ? Math.max(0.5, Math.min(6, Math.round((initialDailyMinutes / 60) * 2) / 2)) : 1.5)
+      setStartTime(initialStartTime || '07:30')
       const uncompleted = chapters.filter((c) => !c.completed).map((c) => c.moduleId)
       setSelectedIds(uncompleted.length > 0 ? uncompleted : chapters.map((c) => c.moduleId))
       setWeakIds([])
@@ -836,7 +1314,7 @@ function AiPlanDialog({
   }, [open, initialExams, initialOffDays, initialDailyMinutes, initialStartTime, chapters])
 
   const pending = chapters.filter((c) => selectedIds.includes(c.moduleId))
-  const steps = ['Your goal', 'Exams', 'Chapters', 'Routine']
+  const steps = ['Goal', 'Exams', 'Chapters', 'Routine']
   const canNext =
     step === 1
       ? exams.some((e) => e.name.trim() && e.date)
@@ -876,9 +1354,7 @@ function AiPlanDialog({
         setBusy(false)
         return
       }
-    } catch {
-      /* Fall back cleanly to instant deterministic planner below */
-    }
+    } catch {}
 
     const next = generateLocalPlan({
       prompt,
@@ -898,7 +1374,7 @@ function AiPlanDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <span aria-hidden="true" className="material-symbols-outlined text-primary">auto_awesome</span>
-            Plan my exam prep
+            <span>Build personal timetable</span>
           </DialogTitle>
           <DialogDescription>
             Step {step + 1} of {steps.length} · {steps[step]}
@@ -914,15 +1390,15 @@ function AiPlanDialog({
         <div className="min-h-56 space-y-4 py-2">
           {step === 0 && (
             <label className="block space-y-2 text-sm">
-              <span className="text-ink-secondary">Tell us what you need in your own words</span>
+              <span className="text-ink-secondary">What should your timetable prioritize?</span>
               <textarea
                 className={`${inputClass} h-32 resize-none py-2`}
-                placeholder="e.g. My maths half-yearly is on 15 Dec. I'm weak in polynomials and want weekends lighter."
+                placeholder="e.g. Revise quadratic polynomials and force & motion in the morning alongside crash course."
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
               />
               <span className="flex flex-wrap gap-1.5">
-                {['Finish syllabus 2 weeks early', 'More practice, less theory', 'Weekends light', 'Revise every Sunday'].map((s) => (
+                {['Finish 2 weeks early', 'More practice', 'Weekends light', 'Revise every Sunday'].map((s) => (
                   <button
                     key={s}
                     type="button"
@@ -938,7 +1414,7 @@ function AiPlanDialog({
 
           {step === 1 && (
             <div className="space-y-3">
-              <p className="text-sm text-ink-secondary">Add at least one upcoming exam date so we can pace your lessons.</p>
+              <p className="text-sm text-ink-secondary">Set your exam dates so revision is paced automatically.</p>
               <ExamListEditor list={exams} setList={setExams} />
             </div>
           )}
@@ -946,9 +1422,7 @@ function AiPlanDialog({
           {step === 2 && (
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-ink-secondary">
-                  Pick lessons to include — tap <span className="font-semibold">★</span> on topics you find tough
-                </span>
+                <span className="text-ink-secondary">Select chapters or sessions for extra study slots</span>
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
@@ -968,7 +1442,7 @@ function AiPlanDialog({
               </div>
               <ul className="max-h-72 space-y-1 overflow-y-auto rounded-lg border border-border-subtle p-1">
                 {chapters.length === 0 && (
-                  <li className="p-3 text-sm text-ink-muted">Enroll in a subject first to pick lessons.</li>
+                  <li className="p-3 text-sm text-ink-muted">No syllabus chapters unlocked yet; custom revision blocks will still be generated.</li>
                 )}
                 {chapters.map((c) => {
                   const on = selectedIds.includes(c.moduleId)
@@ -977,22 +1451,21 @@ function AiPlanDialog({
                     <li key={c.moduleId} className="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-canvas-soft">
                       <input
                         type="checkbox"
-                        id={`ch-${c.moduleId}`}
+                        id={`tt-${c.moduleId}`}
                         checked={on}
                         onChange={() =>
                           setSelectedIds(on ? selectedIds.filter((x) => x !== c.moduleId) : [...selectedIds, c.moduleId])
                         }
                         className="h-4 w-4 cursor-pointer accent-[var(--color-primary,#0f766e)]"
                       />
-                      <label htmlFor={`ch-${c.moduleId}`} className="min-w-0 flex-1 cursor-pointer truncate text-sm text-ink-primary">
+                      <label htmlFor={`tt-${c.moduleId}`} className="min-w-0 flex-1 cursor-pointer truncate text-sm text-ink-primary">
                         {c.subject && <span className="text-ink-muted">{c.subject} · </span>}
                         {c.title}
-                        {c.completed && <span className="ml-1 text-xs text-secondary">(done)</span>}
                       </label>
                       <button
                         type="button"
                         aria-pressed={weak}
-                        aria-label={`Mark ${c.title} as a weak chapter`}
+                        aria-label={`Mark ${c.title} as weak`}
                         onClick={() => setWeakIds(weak ? weakIds.filter((x) => x !== c.moduleId) : [...weakIds, c.moduleId])}
                         className={`material-symbols-outlined cursor-pointer text-lg ${weak ? 'text-accent-warm' : 'text-ink-muted hover:text-accent-warm'}`}
                         style={weak ? { fontVariationSettings: '"FILL" 1' } : undefined}
@@ -1010,7 +1483,7 @@ function AiPlanDialog({
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <label className="block space-y-1 text-sm">
-                  <span className="text-ink-secondary">Hours per day</span>
+                  <span className="text-ink-secondary">Daily study hours</span>
                   <input
                     type="number"
                     min={0.5}
@@ -1022,26 +1495,26 @@ function AiPlanDialog({
                   />
                 </label>
                 <label className="block space-y-1 text-sm">
-                  <span className="text-ink-secondary">Usually start at</span>
+                  <span className="text-ink-secondary">Preferred start time</span>
                   <input type="time" className={inputClass} value={startTime} onChange={(e) => setStartTime(e.target.value)} />
                 </label>
               </div>
               <OffDayPicker off={off} setOff={setOff} />
               {hasExistingPlan && (
                 <fieldset className="space-y-1.5 text-sm">
-                  <legend className="text-ink-secondary">You already have a plan</legend>
+                  <legend className="text-ink-secondary">Existing custom timetable</legend>
                   <label className="flex cursor-pointer items-center gap-2">
                     <input type="radio" checked={mode === 'replace'} onChange={() => setMode('replace')} />
-                    Replace upcoming tasks (finished tasks are kept)
+                    Replace upcoming custom tasks (crash course stays intact)
                   </label>
                   <label className="flex cursor-pointer items-center gap-2">
                     <input type="radio" checked={mode === 'append'} onChange={() => setMode('append')} />
-                    Add on top of my current plan
+                    Add alongside existing tasks
                   </label>
                 </fieldset>
               )}
               <p className="rounded-lg bg-canvas-soft p-3 text-xs text-ink-secondary">
-                {pending.length} lessons · {weakIds.length} marked weak · last 2 days before each exam are kept for revision and a mock test. Missed a day? We&apos;ll offer to fit it back in.
+                {pending.length} items selected · {weakIds.length} prioritized · crash course schedule remains locked to its calendar dates.
               </p>
             </div>
           )}
@@ -1060,7 +1533,7 @@ function AiPlanDialog({
           ) : (
             <button type="button" className={btnPrimary} disabled={busy} onClick={generate}>
               <span aria-hidden="true" className="material-symbols-outlined text-lg">auto_awesome</span>
-              {busy ? 'Building with AI…' : 'Build my plan'}
+              {busy ? 'Building timetable…' : 'Build timetable'}
             </button>
           )}
         </DialogFooter>

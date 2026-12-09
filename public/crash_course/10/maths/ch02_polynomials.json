@@ -1,0 +1,384 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 2,
+      "chapter_title": "Polynomials",
+      "session_count": 2,
+      "ncert_pdf_filename": "jemh102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-17",
+          "2026-12-18"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Geometrical Meaning of Zeroes",
+          "Parabola Orientation a > 0 vs a < 0",
+          "Sum and Product of Zeroes",
+          "Forming Quadratic Polynomial from Zeroes",
+          "Symmetric Expressions of α and β"
+        ],
+        "summary_60s": [
+          "A polynomial p(x) of degree n has at most n real zeroes (linear: 1, quadratic: at most 2, cubic: at most 3).",
+          "Geometrical meaning: Zeroes of y = p(x) are the x-coordinates of points where the graph intersects or touches the x-axis (y-axis intersections do NOT count).",
+          "Graph of quadratic y = ax² + bx + c (a ≠ 0) is a parabola: opens upward (∪) if a > 0, downward (∩) if a < 0; cuts x-axis at 2, 1 (tangent), or 0 points.",
+          "For quadratic p(x) = ax² + bx + c with zeroes α and β: Sum α + β = −b/a and Product αβ = c/a.",
+          "Forming a quadratic polynomial from given sum S = α + β and product P = αβ: p(x) = k[x² − (α + β)x + αβ] = k(x² − Sx + P), where k ≠ 0.",
+          "Key symmetric identities for competency questions: α² + β² = (α + β)² − 2αβ and 1/α + 1/β = (α + β) ÷ (αβ)."
+        ],
+        "flashcards": [
+          {
+            "front": "How do you read the number of zeroes of y = p(x) from a graph?",
+            "back": "Count ONLY the points where the curve intersects or touches the x-axis. Ignore y-axis crossings! (If x = p(y), count y-axis crossings.)",
+            "tag": "Graph Trap"
+          },
+          {
+            "front": "If a parabola touches the x-axis at exactly one point A, how many zeroes does it have?",
+            "back": "1 distinct zero (two equal/coincident zeroes). Example: y = (x − 2)² touches the x-axis at (2, 0).",
+            "tag": "Case (ii) Parabola"
+          },
+          {
+            "front": "What are α + β and αβ for ax² + bx + c (a ≠ 0)?",
+            "back": "Sum: α + β = −b/a = −(coeff of x) ÷ (coeff of x²). Product: αβ = c/a = (constant) ÷ (coeff of x²).",
+            "tag": "Core Identity"
+          },
+          {
+            "front": "In 6x² − 3 − 7x, what are a, b, and c?",
+            "back": "Reorder in descending powers first: 6x² − 7x − 3. Thus a = 6, b = −7, c = −3 (NOT b = −3!).",
+            "tag": "Sign & Order Trap"
+          },
+          {
+            "front": "What is the formula for a quadratic polynomial whose sum of zeroes is S and product is P?",
+            "back": "p(x) = k(x² − Sx + P), where k is any non-zero real number. Note the MINUS sign before Sx!",
+            "tag": "Sign Trap"
+          },
+          {
+            "front": "How do you express α² + β² and (1/α) + (1/β) using only (α + β) and αβ?",
+            "back": "α² + β² = (α + β)² − 2αβ, and (1/α) + (1/β) = (α + β) ÷ (αβ).",
+            "tag": "Competency Tool"
+          },
+          {
+            "front": "What does the sign of 'a' tell you about the parabola y = ax² + bx + c?",
+            "back": "If a > 0, the parabola opens upwards (∪-shaped). If a < 0, the parabola opens downwards (∩-shaped).",
+            "tag": "Graph Intuition"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the zeroes of the quadratic polynomial t² − 15.",
+            "answer": "t² − (√15)² = (t − √15)(t + √15) = 0 → t = √15 and t = −√15.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Apply a² − b² = (a − b)(a + b)",
+              "State both roots √15 and −√15"
+            ]
+          },
+          {
+            "question": "Find a quadratic polynomial whose sum and product of zeroes are 1/4 and −1 respectively.",
+            "answer": "p(x) = k(x² − (1/4)x − 1). Taking k = 4 gives 4x² − x − 4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Use k(x² − Sx + P) with S = 1/4, P = −1",
+              "Choose k = 4 to obtain 4x² − x − 4"
+            ]
+          },
+          {
+            "question": "If one zero of p(x) = (k − 1)x² + kx + 1 is −3, find k.",
+            "answer": "p(−3) = 0 → 9(k − 1) − 3k + 1 = 0 → 6k = 8 → k = 4/3.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Substitute x = −3 and equate to 0",
+              "Solve 6k − 8 = 0 → k = 4/3"
+            ]
+          },
+          {
+            "question": "Find the zeroes of 4u² + 8u and verify the sum and product of zeroes.",
+            "answer": "4u(u + 2) = 0 → zeroes 0 and −2. Sum = −2 = −8/4; Product = 0 = 0/4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Factor 4u(u + 2) → zeroes 0, −2",
+              "Verify −b/a = −2 and c/a = 0"
+            ]
+          },
+          {
+            "question": "If α and β are zeroes of x² − 5x + 6, find 1/α + 1/β without finding α and β.",
+            "answer": "α + β = 5, αβ = 6 → 1/α + 1/β = (α + β) ÷ (αβ) = 5/6.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Extract α + β = 5 and αβ = 6",
+              "Compute (α + β)/(αβ) = 5/6"
+            ]
+          },
+          {
+            "question": "A graph of y = p(x) is a horizontal line through (0, 3). How many zeroes does p(x) have?",
+            "answer": "0 zeroes, because the line never intersects the x-axis.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identify zero x-intercepts",
+              "Conclude 0 zeroes"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2026-12-17",
+          "title": "Session 1: Polynomial Degrees & Geometrical Meaning of Zeroes",
+          "description": "Connect algebraic zeroes p(k) = 0 to x-intercepts on the Cartesian plane for linear, quadratic (parabola), and cubic graphs, and master reading zero counts from arbitrary polynomial curves.",
+          "subtopics": [
+            "Degree and classification: linear, quadratic, cubic polynomials",
+            "Value p(k) and algebraic zero p(k) = 0",
+            "Linear graph y = ax + b intersecting x-axis at (−b/a, 0)",
+            "Quadratic parabola y = ax² + bx + c: opening direction and 3 x-intercept cases",
+            "General rule: degree n polynomial has at most n real zeroes"
+          ],
+          "key_concepts": [
+            "Algebraic Zero vs Geometrical x-Intercept",
+            "Parabola Orientation & Three Zero Cases (2, 1, or 0 Zeroes)",
+            "Maximum Zero Bound for Degree-n Polynomials"
+          ],
+          "success_criteria": "Can instantly identify the number of real zeroes from any graph of y = p(x), explain why a quadratic has at most 2 zeroes geometrically, and distinguish touching points from non-intersections.",
+          "common_misconceptions": [
+            "Counting the y-intercept along with x-intercepts when finding zeroes of y = p(x).",
+            "Thinking a parabola tangent to the x-axis has 0 zeroes instead of 1 zero.",
+            "Assuming a degree-3 polynomial must have exactly 3 real zeroes instead of at most 3."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Zero of a Polynomial",
+              "definition": "A real number k is a zero of a polynomial p(x) if p(k) = 0; geometrically, it is the x-coordinate of a point where y = p(x) intersects the x-axis.",
+              "si_units": ""
+            },
+            {
+              "concept": "Quadratic Polynomial",
+              "definition": "A polynomial of degree 2 in x of the form ax² + bx + c, where a, b, c are real numbers and a ≠ 0.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Section 2.2: Table 2.1 & Fig. 2.2",
+              "problem": "Find the zeroes of p(x) = x² − 3x − 4 by evaluating points and interpreting the parabola y = x² − 3x − 4.",
+              "given": "p(x) = x² − 3x − 4 with a = 1 > 0, b = −3, c = −4.",
+              "formula": "Evaluate y = x² − 3x − 4; zeroes occur at y = 0.",
+              "substitution": "Substitute x = −2, −1, 0, 1, 2, 3, 4, 5.",
+              "calculation": "Step 1: x = −2 → y = 4 + 6 − 4 = 6; x = −1 → y = 1 + 3 − 4 = 0.\nStep 2: x = 0 → y = −4; x = 1 → y = −6; x = 2 → y = −6; x = 3 → y = −4.\nStep 3: x = 4 → y = 16 − 12 − 4 = 0; x = 5 → y = 25 − 15 − 4 = 6.\nStep 4: Upward parabola (a = 1 > 0) cuts x-axis at (−1, 0) and (4, 0).",
+              "finalAnswer": "Zeroes are x = −1 and x = 4.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Example 1 (Fig. 2.9)",
+              "problem": "For each of the six graphs of y = p(x) in Fig. 2.9, determine the number of zeroes of p(x).",
+              "given": "Six polynomial curves y = p(x) in Fig. 2.9(i)–(vi).",
+              "formula": "Count distinct points where the curve cuts or touches the x-axis.",
+              "substitution": "Inspect x-intercepts of graphs (i) to (vi).",
+              "calculation": "Step 1: (i) cuts x-axis once → 1 zero; (ii) downward parabola cuts twice → 2 zeroes.\nStep 2: (iii) cubic wave cuts 3 times → 3 zeroes; (iv) line cuts once → 1 zero.\nStep 3: (v) parabola touches x-axis at 1 point → 1 zero; (vi) cuts x-axis at 4 points → 4 zeroes.",
+              "finalAnswer": "(i) 1, (ii) 2, (iii) 3, (iv) 1, (v) 1, (vi) 4",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Algebraic Zero vs Geometrical x-Intercept",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "conceptual",
+                  "question": "Look at the six graphs of y = p(x) in Exercise 2.1 (Fig. 2.10) and find the number of zeroes of p(x) in each case."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Parabola Orientation & Three Zero Cases (2, 1, or 0 Zeroes)",
+              "questions": [
+                {
+                  "source": "practice",
+                  "pdf_page": 5,
+                  "type": "competency",
+                  "question": "If the graph of y = ax² + bx + c lies completely below the x-axis, what are the sign of a and the number of real zeroes?"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Maximum Zero Bound for Degree-n Polynomials",
+              "questions": [
+                {
+                  "source": "practice",
+                  "pdf_page": 7,
+                  "type": "conceptual",
+                  "question": "Compare y = x³ − 4x, y = x³, and y = x³ − x² (Figs. 2.6–2.8). How many distinct zeroes does each have?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Algebraic Zero vs Geometrical x-Intercept",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "graph y = x² - 3x - 4 parabola",
+              "search_video_query": "geometrical meaning of zeroes of polynomial",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = x² − 3x − 4 on x ∈ [−3, 6], y ∈ [−7, 7]; highlight x-intercepts (−1, 0) and (4, 0) as zeroes, y-intercept (0, −4) as non-zero, and vertex (1.5, −6.25)."
+            },
+            {
+              "concept_title": "Parabola Orientation & Three Zero Cases (2, 1, or 0 Zeroes)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "quadratic parabola three cases zeroes graph",
+              "search_video_query": "parabola zeroes cases class 10 maths",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = x² − 4 (2 zeroes), y = (x − 2)² (1 tangent zero), y = x² + 2 (0 zeroes), and y = −x² + 4 (downward opening)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2026-12-18",
+          "title": "Session 2: Zeroes–Coefficients Relationship & Constructing Quadratics",
+          "description": "Factorise quadratic polynomials (middle-term splitting, common factor, difference of squares), verify α + β = −b/a and αβ = c/a, form quadratic polynomials from given sum and product, and solve symmetric-root competency problems.",
+          "subtopics": [
+            "Derivation of α + β = −b/a and αβ = c/a",
+            "Factorising ax² + bx + c, ax² + bx, and ax² − c",
+            "Verifying zeroes–coefficients relationships",
+            "Forming quadratic polynomials k(x² − Sx + P)",
+            "Symmetric expressions of zeroes (α² + β², 1/α + 1/β)"
+          ],
+          "key_concepts": [
+            "Factorisation Techniques for All Quadratic Forms",
+            "Sum & Product Identities (α + β = −b/a, αβ = c/a)",
+            "Reconstructing a Quadratic Polynomial from Sum & Product",
+            "Symmetric Root Expressions & Parameter Problems"
+          ],
+          "success_criteria": "Can find zeroes of any quadratic polynomial, verify both coefficient relationships cleanly, build a fraction-free quadratic polynomial from S and P, and compute symmetric root expressions without finding α and β.",
+          "common_misconceptions": [
+            "Forgetting to arrange terms in descending powers of x before reading b and c.",
+            "Confusing given sum and product with the individual zeroes themselves.",
+            "Writing x² + Sx + P instead of x² − Sx + P.",
+            "Dividing 4u² + 8u = 0 by u and losing the root u = 0."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Sum and Product of Zeroes",
+              "definition": "If α and β are the zeroes of ax² + bx + c (a ≠ 0), then α + β = −b/a and αβ = c/a.",
+              "si_units": ""
+            },
+            {
+              "concept": "Quadratic Polynomial from Zeroes",
+              "definition": "A quadratic polynomial with sum S = α + β and product P = αβ is k(x² − Sx + P) for any non-zero real k.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Example 2",
+              "problem": "Find the zeroes of x² + 7x + 10 and verify the relationship between the zeroes and the coefficients.",
+              "given": "p(x) = x² + 7x + 10 (a = 1, b = 7, c = 10).",
+              "formula": "Middle-term split; α + β = −b/a, αβ = c/a.",
+              "substitution": "7 = 2 + 5 and 2 × 5 = 10.",
+              "calculation": "Step 1: x² + 7x + 10 = x² + 2x + 5x + 10 = (x + 2)(x + 5).\nStep 2: Setting p(x) = 0 gives x = −2, −5 (so α = −2, β = −5).\nStep 3: Sum: α + β = −2 + (−5) = −7; −b/a = −7/1 = −7. Verified.\nStep 4: Product: αβ = (−2)(−5) = 10; c/a = 10/1 = 10. Verified.",
+              "finalAnswer": "Zeroes are −2 and −5; verified.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Example 3",
+              "problem": "Find the zeroes of x² − 3 and verify the relationship between the zeroes and the coefficients.",
+              "given": "p(x) = x² + 0x − 3 (a = 1, b = 0, c = −3).",
+              "formula": "a² − b² = (a − b)(a + b); α + β = −b/a, αβ = c/a.",
+              "substitution": "x² − 3 = (x − √3)(x + √3).",
+              "calculation": "Step 1: Set (x − √3)(x + √3) = 0 → x = √3 or x = −√3.\nStep 2: Sum: √3 + (−√3) = 0 = −0/1 = −b/a. Verified.\nStep 3: Product: (√3)(−√3) = −3 = −3/1 = c/a. Verified.",
+              "finalAnswer": "Zeroes are √3 and −√3; verified.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Example 4",
+              "problem": "Find a quadratic polynomial, the sum and product of whose zeroes are −3 and 2, respectively.",
+              "given": "α + β = −3, αβ = 2.",
+              "formula": "p(x) = k[x² − (α + β)x + αβ].",
+              "substitution": "p(x) = k[x² − (−3)x + 2].",
+              "calculation": "Step 1: Simplify sign: p(x) = k(x² + 3x + 2).\nStep 2: Taking k = 1 yields x² + 3x + 2.",
+              "finalAnswer": "x² + 3x + 2 (generally k(x² + 3x + 2), k ≠ 0)",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Factorisation Techniques for All Quadratic Forms",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 14,
+                  "type": "numerical",
+                  "question": "Find the zeroes of (i) 6x² − 3 − 7x, (ii) 4u² + 8u, (iii) t² − 15, (iv) 4s² − 4s + 1 and verify the relationship between zeroes and coefficients."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Reconstructing a Quadratic Polynomial from Sum & Product",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 14,
+                  "type": "numerical",
+                  "question": "Find a quadratic polynomial each with sum and product of zeroes: (i) 1/4, −1; (ii) √2, 1/3; (iii) 0, √5; (iv) −1/4, 1/4."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Symmetric Root Expressions & Parameter Problems",
+              "questions": [
+                {
+                  "source": "practice",
+                  "pdf_page": 11,
+                  "type": "competency",
+                  "question": "If α and β are zeroes of 2x² − 5x + 7, find α² + β² and 1/α + 1/β without finding α and β."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Factorisation Techniques for All Quadratic Forms",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "factorising quadratic polynomials decision tree",
+              "search_video_query": "zeroes and coefficients quadratic polynomial class 10",
+              "diagram_type": "flowchart",
+              "what_to_make": "3-branch flowchart: Standardise ax² + bx + c → c = 0 (factor out x, one zero is 0) | b = 0 (use a² − b², zeroes ±√(c/a)) | all terms present (middle-term split p + q = b, pq = ac)."
+            },
+            {
+              "concept_title": "Sum & Product Identities (α + β = −b/a, αβ = c/a)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "quadratic zeroes coefficients verification table",
+              "search_video_query": "relationship between zeroes and coefficients",
+              "diagram_type": "table",
+              "what_to_make": "Verification table for x² + 7x + 10, x² − 3, 4u² + 8u, and 6x² − 7x − 3 showing Standard Form, (a, b, c), Zeroes, α + β vs −b/a, and αβ vs c/a."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

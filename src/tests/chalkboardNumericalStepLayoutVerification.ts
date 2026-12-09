@@ -221,12 +221,14 @@ assert(
 )
 
 assert(
-  wsSource.includes('Given with units -> Formula -> Substitution -> Intermediate Calculation & square roots -> Boxed Answer with units') &&
+  // Check the rule, not one exact sentence: the prompt wording was revised in release/final-v1.
+  /Given[^\n]{0,40}->\s*Formula\s*->\s*Substitution\s*->[^\n]{0,60}Calculation[^\n]{0,40}->\s*Boxed Answer/.test(wsSource) &&
+  /never skipping intermediate arithmetic or units|Boxed Answer with units/i.test(wsSource) &&
   wsSource.includes('1 or max 2 steps per line in topper layout'),
   'geminiWebSocket.ts systemInstruction must mandate 1 or max 2 steps per line and full topper layout'
 )
 assert(
-  wsSource.includes('write cleanly with 1 or at most 2 steps per line in standard topper layout'),
+  /1 or (?:max|at most) 2 steps per line/.test(wsSource),
   'geminiWebSocket.ts write_chalkboard tool description must specify 1 or at most 2 steps per line'
 )
 assert(
@@ -242,9 +244,10 @@ console.log('\n--- SUITE 5: Classroom Page (page.tsx) Prompts Verification ---')
 const pageSource = fs.readFileSync(path.resolve('src/app/dashboard/[id]/class/[moduleId]/page.tsx'), 'utf8')
 
 assert(
-  pageSource.includes('Every problem solution MUST show ALL steps cleanly with 1 or max 2 steps per line') &&
-  pageSource.includes('Given (with units) -> To Find / To Prove -> Formula / Law / Balanced Equation -> Substitution -> Intermediate Calculation') &&
-  pageSource.includes('Boxed Answer (with SI units)'),
+  // Check the rule, not one exact sentence: the prompt wording was revised in release/final-v1.
+  /1 or max 2 steps per line/.test(pageSource) &&
+  /Given[^\n]{0,40}->[^\n]{0,40}To (?:Find|Prove)[^\n]{0,60}Formula[^\n]{0,30}->\s*Substitution\s*->[^\n]{0,60}Calculation/.test(pageSource) &&
+  /Boxed (?:Final )?Answer[^\n]{0,20}SI/i.test(pageSource),
   'page.tsx pedagogical layout must mandate 1 or max 2 steps per line in standard topper format'
 )
 assert(

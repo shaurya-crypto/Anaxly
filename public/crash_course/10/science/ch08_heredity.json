@@ -1,0 +1,279 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Science",
+      "term": "Final-Term",
+      "chapter_number": 8,
+      "chapter_title": "Heredity",
+      "session_count": 2,
+      "ncert_pdf_filename": "jesc108.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-03",
+          "2027-01-04"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Accumulation of Variations in Asexual vs Sexual Reproduction",
+          "Mendel's Monohybrid Cross (F₁ All Tall, F₂ 3:1 Phenotypic & 1:2:1 Genotypic)",
+          "Mendel's Dihybrid Cross (9:3:3:1 Independent Assortment)",
+          "DNA → Gene → Enzyme → Hormone → Trait Expression",
+          "Independent Chromosomes & Equal Parental Genetic Contribution",
+          "Sex Determination in Humans (XX Female, XY Male — Father Determines Sex)"
+        ],
+        "summary_60s": [
+          "Variations accumulate across generations (Fig. 8.1): asexual reproduction yields minimal variations (sugarcane field); sexual reproduction maximises diversity. In an asexually reproducing species, a trait at 60% frequency arose EARLIER than one at 10%.",
+          "Mendel's Monohybrid Cross (TT × tt): F₁ = 100% Tall (Tt — no medium-height blending; proves Dominance of T over recessive t). F₁ × F₁ self-pollination gives F₂ phenotypic ratio 3 Tall : 1 Short and genotypic ratio 1 TT : 2 Tt : 1 tt (Fig. 8.3).",
+          "Mendel's Dihybrid Cross (RRyy × rrYY or RRYY × rryy): F₁ = 100% Round Yellow (RrYy). F₂ self-pollination produces 9 Round Yellow : 3 Round Green : 3 Wrinkled Yellow : 1 Wrinkled Green (556 seeds in Fig. 8.5), proving traits are INHERITED INDEPENDENTLY.",
+          "How traits are expressed: Gene (DNA segment) codes for an enzyme → efficient enzyme produces abundant growth hormone → Tall plant; altered/less efficient enzyme → less hormone → Short plant.",
+          "Equal parental contribution: Each somatic cell has 2 copies of each chromosome (1 maternal + 1 paternal); meiosis puts ONE chromosome from each pair into each gamete, and fertilisation restores the full diploid pair.",
+          "Sex determination: Reptiles (incubation temperature) & snails (can change sex) are non-genetic. Humans are genetic: 22 autosome pairs + 1 sex chromosome pair (Female XX, Male XY). Mother always contributes X; Father's sperm (X or Y, 50% each) determines the child's sex (XX girl, XY boy)."
+        ],
+        "flashcards": [
+          {
+            "front": "In an asexually reproducing population, Trait A exists in 10% and Trait B in 60%. Which arose earlier and why?",
+            "back": "Trait B (60%) arose earlier, because in asexual reproduction traits copy directly to offspring; an older mutation has had more generations to replicate and spread to a larger fraction of the population.",
+            "tag": "Intext Logic Q"
+          },
+          {
+            "front": "State BOTH the phenotypic and genotypic ratios of Mendel's F₂ Monohybrid Cross (Tt × Tt).",
+            "back": "Phenotypic ratio = 3 Tall : 1 Short. Genotypic ratio = 1 TT : 2 Tt : 1 tt. Note that a single copy of dominant 'T' produces tallness, whereas BOTH copies must be 't' (tt) for shortness.",
+            "tag": "Core Mendelian Ratio"
+          },
+          {
+            "front": "What new recombinant phenotypes appear in Mendel's F₂ Dihybrid Cross (Fig. 8.5: RRyy × rrYY), and what do they prove?",
+            "back": "Parents were Round-Green and Wrinkled-Yellow; F₂ yields 9 Round-Yellow : 3 Round-Green : 3 Wrinkled-Yellow : 1 Wrinkled-Green. New combinations (Round-Yellow & Wrinkled-Green) prove seed shape and seed colour are INHERITED INDEPENDENTLY.",
+            "tag": "Dihybrid Proof"
+          },
+          {
+            "front": "Why must genes be located on SEPARATE chromosomes rather than one single long DNA thread?",
+            "back": "If all genes were on one single thread, traits like seed shape (R) and seed colour (y) would always stay linked together and could NOT assort independently during gamete formation.",
+            "tag": "Chromosome Insight"
+          },
+          {
+            "front": "A man with blood group A marries a woman with blood group O and their daughter has blood group O. Can we tell which trait is dominant?",
+            "back": "NO! Information is insufficient. Case 1: If A is dominant, father could be AO and mother OO → daughter OO. Case 2: If O were dominant, father could be AA and mother OA → daughter OA (group O). Both cases fit!",
+            "tag": "Classic CBSE Logic Trap"
+          },
+          {
+            "front": "Why is the statistical probability of having a boy or a girl ALWAYS 50% in humans, and which parent determines the child's sex?",
+            "back": "Mothers (XX) produce ONLY X eggs. Fathers (XY) produce 50% X-bearing sperms and 50% Y-bearing sperms. Thus the FATHER's sperm determines sex: X + X = XX (girl, 50%), X + Y = XY (boy, 50%).",
+            "tag": "Sex Determination Staple"
+          },
+          {
+            "front": "In Exercise Q1, Tall Violet × Short White gives ALL Violet progeny, of which HALF are Short. What is the genotype of the Tall Violet parent?",
+            "back": "TtWW! All violet means homozygous dominant WW for flower colour (WW × ww → all Ww); half short (1 : 1 tall : short) means heterozygous Tt for height (Tt × tt → 50% Tt, 50% tt).",
+            "tag": "Board MCQ Classic"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Cross a pure tall (TT) pea plant with a pure short (tt) pea plant up to F₂ generation and state F₁ and F₂ ratios.",
+            "answer": "F₁: All Tt (100% Tall). F₂ (Tt × Tt): TT, Tt, Tt, tt → Phenotypic 3 Tall : 1 Short; Genotypic 1 : 2 : 1.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "F₁ all Tt (tall)",
+              "F₂ 3:1 phenotypic & 1:2:1 genotypic"
+            ]
+          },
+          {
+            "question": "How do genes control a physical trait like plant tallness?",
+            "answer": "A gene (section of DNA) provides code for a specific enzyme that synthesises a growth hormone. An efficient enzyme makes more hormone → tall plant; an altered, less efficient enzyme makes less hormone → short plant.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Gene → protein/enzyme",
+              "Enzyme efficiency → growth hormone quantity → height"
+            ]
+          },
+          {
+            "question": "Out of 556 F₂ seeds in Mendel's dihybrid cross, approximately how many are (i) Round Yellow and (ii) Wrinkled Green? State the ideal ratio.",
+            "answer": "Ideal ratio 9 : 3 : 3 : 1 (out of 16). Round Yellow ≈ (9/16) × 556 ≈ 315; Wrinkled Green ≈ (1/16) × 556 ≈ 32.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Ratio 9 : 3 : 3 : 1",
+              "315 round yellow, 32 wrinkled green"
+            ]
+          },
+          {
+            "question": "Give two examples of non-genetic sex determination in animals.",
+            "answer": "(1) Certain reptiles, where the incubation temperature of fertilised eggs determines male/female sex; (2) Snails, where individuals can change sex during their lifetime.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Reptiles: egg incubation temperature",
+              "Snails: can change sex"
+            ]
+          },
+          {
+            "question": "How is equal genetic contribution of male and female parents ensured in human progeny?",
+            "answer": "Through meiosis during gamete formation, each parent contributes exactly one chromosome from each of the 23 pairs (23 from mother + 23 from father = 46 in zygote).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Meiosis halves chromosomes to 1 set per gamete",
+              "Fertilisation combines 1 maternal + 1 paternal set"
+            ]
+          },
+          {
+            "question": "Draw/trace the human sex determination cross (Male XY × Female XX).",
+            "answer": "Gametes: Male (X, Y) × Female (X, X) → Offspring: XX (Female, 50%) and XY (Male, 50%).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Correct gametes X, Y and X",
+              "50% XX girl, 50% XY boy"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-03",
+          "title": "Session 1: Variation Accumulation & Mendel's Monohybrid and Dihybrid Crosses",
+          "description": "Analyse how variations accumulate over generations (Fig. 8.1), master Punnett-square derivations for Mendel's monohybrid (3:1 / 1:2:1) and dihybrid (9:3:3:1) crosses (Figs. 8.3–8.5), and prove dominance and independent assortment.",
+          "subtopics": [
+            "Accumulation of variations in asexual vs sexual reproduction (Fig. 8.1)",
+            "Inherited traits: free vs attached earlobes (Activity 8.1, Fig. 8.2)",
+            "Mendel's monohybrid cross (TT × tt → F₁ Tt → F₂ TT, Tt, Tt, tt) & dominant vs recessive traits (Figs. 8.3–8.4)",
+            "Mendel's dihybrid cross (RRyy × rrYY → F₁ RrYy → F₂ 16-box Punnett square, 9:3:3:1) proving independent inheritance (Fig. 8.5)"
+          ],
+          "key_concepts": [
+            "Dominant vs Recessive Inheritance (Monohybrid 3:1 & 1:2:1)",
+            "Independent Assortment via Dihybrid 16-Box Punnett Square (9:3:3:1)",
+            "Reverse-Genotype Deduction Problems (Exercise Q1 & Blood-Group Logic)"
+          ],
+          "success_criteria": "Can construct both 2×2 monohybrid and 4×4 dihybrid Punnett squares accurately without mixing gametes, compute offspring counts from ratios, and solve reverse parent-genotype MCQs.",
+          "common_misconceptions": [
+            "Forming dihybrid gametes as RR, yy instead of taking ONE allele from each pair (RY, Ry, rY, ry!).",
+            "Thinking dominant means 'more common' or 'better' (dominant simply means expressed even when only ONE copy of the allele is present!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Dominant & Recessive Traits",
+              "definition": "A dominant trait (e.g., T) is expressed even when only a single copy of its gene is present (TT or Tt); a recessive trait (e.g., t) is expressed only when both copies are identical (tt).",
+              "si_units": ""
+            },
+            {
+              "concept": "Independent Inheritance (Assortment)",
+              "definition": "Different contrasting traits (such as seed shape and seed colour) are inherited independently of each other during gamete formation, producing new recombinant combinations in F₂.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Figure 8.5 (Mendel's Dihybrid Cross: Round Green × Wrinkled Yellow)",
+              "problem": "Work out Mendel's dihybrid cross between Round Green (RRyy) and Wrinkled Yellow (rrYY) pea plants up to the F₂ generation, listing all 4 phenotypes and their exact 16-square ratio.",
+              "given": "Parents: RRyy (Round, Green) × rrYY (Wrinkled, Yellow); Dominant alleles: R (Round), Y (Yellow); Recessive: r (Wrinkled), y (Green).",
+              "formula": "Each gamete carries one allele of each gene; 4 × 4 = 16 equally likely F₂ combinations.",
+              "substitution": "P gametes: Ry and rY → F₁: 100% RrYy (Round, Yellow). F₁ gametes: RY, Ry, rY, ry.",
+              "calculation": "Step 1 (F₁ Generation): Cross Ry × rY → all F₁ offspring are RrYy (phenotypically Round & Yellow).\nStep 2 (F₁ Self-Pollination): RrYy × RrYy produces 4 gamete types from each parent: RY, Ry, rY, ry.\nStep 3 (Count 16 F₂ boxes): Round Yellow (R_Y_): RRYY(1), RRYy(2), RrYY(2), RrYy(4) = 9/16 (315 seeds).\nStep 4: Round Green (R_yy): RRyy(1), Rryy(2) = 3/16 (108 seeds).\nStep 5: Wrinkled Yellow (rrY_): rrYY(1), rrYy(2) = 3/16 (101 seeds).\nStep 6: Wrinkled Green (rryy): rryy(1) = 1/16 (32 seeds). Total = 556 seeds → ratio 9 : 3 : 3 : 1.",
+              "finalAnswer": "F₂ Phenotypic Ratio = 9 Round Yellow : 3 Round Green : 3 Wrinkled Yellow : 1 Wrinkled Green.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Reverse-Genotype Deduction Problems (Exercise Q1 & Blood-Group Logic)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "competency",
+                  "question": "Tall pea plants with violet flowers crossed with short pea plants with white flowers gave all violet progeny, half of which were short. Deduce the genotype of the tall violet parent."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Independent Assortment via Dihybrid 16-Box Punnett Square (9:3:3:1)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "mendel dihybrid cross 9:3:3:1 punnett square NCERT figure 8.5",
+              "search_video_query": "mendel monohybrid and dihybrid cross class 10 animation",
+              "diagram_type": "table",
+              "what_to_make": "Complete 4×4 Punnett square (Fig. 8.5) with headers RY, Ry, rY, ry across top and left, filling all 16 genotypes color-coded into 9 Round Yellow, 3 Round Green, 3 Wrinkled Yellow, and 1 Wrinkled Green."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-04",
+          "title": "Session 2: Gene Expression Mechanism, Chromosomal Segregation & Sex Determination",
+          "description": "Connect DNA genes to proteins/enzymes and physical traits, explain why separate chromosomes preserve equal maternal/paternal inheritance, and master environmental vs human XX/XY sex determination (Fig. 8.6).",
+          "subtopics": [
+            "DNA → Gene → Protein/Enzyme → Hormone → Trait expression (Section 8.2.3)",
+            "Separate chromosomes vs single DNA thread; meiosis restoring diploid stability",
+            "Environmental sex determination (reptiles temperature, snails) vs genetic sex determination",
+            "Human sex determination: 22 pairs autosomes + XX (female) / XY (male) sex chromosomes (Fig. 8.6)"
+          ],
+          "key_concepts": [
+            "Gene → Enzyme → Hormone → Trait Expression Chain",
+            "Chromosomal Segregation & Equal Parental Contribution",
+            "Human XX/XY Sex Determination Cross (50:50 Probability)"
+          ],
+          "success_criteria": "Can explain how a gene alteration causes shortness via enzyme efficiency, explain why the father's sperm determines a child's sex, and draw Fig. 8.6 cleanly.",
+          "common_misconceptions": [
+            "Blaming the mother for the sex of a child (scientifically false: mothers ONLY contribute an X chromosome; the father's X or Y sperm determines whether the zygote is XX or XY!).",
+            "Confusing 23 chromosomes (haploid gamete) with 23 PAIRS = 46 chromosomes (diploid body cell)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Gene",
+              "definition": "A functional section of cellular DNA that provides the blueprint (information) for synthesising one specific protein/enzyme, thereby controlling a trait.",
+              "si_units": ""
+            },
+            {
+              "concept": "Sex Chromosomes (Human)",
+              "definition": "The 23rd chromosome pair in humans that determines biological sex: a matched pair XX in females and a mismatched pair XY (Y is shorter) in males.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "Section 8.2.4 & Figure 8.6 (Sex Determination in Human Beings)",
+              "problem": "Draw and explain the chromosomal mechanism of sex determination in human beings, showing why there is an equal 50% probability of a boy or a girl in every pregnancy.",
+              "given": "Father = 22 pairs + XY (46 chromosomes); Mother = 22 pairs + XX (46 chromosomes).",
+              "formula": "Meiosis produces haploid gametes (22 + X or 22 + Y in sperm; 22 + X in ovum); fertilisation restores 46.",
+              "substitution": "Cross: Male (X, Y) × Female (X, X).",
+              "calculation": "Step 1 (Gametes): Mother produces ONLY one type of egg carrying X chromosome (100% X). Father produces TWO types of sperms in equal proportion: 50% carrying X and 50% carrying Y.\nStep 2 (Fertilisation Case 1): X-sperm fertilises X-egg → XX zygote → Female child (girl, 50% probability).\nStep 3 (Fertilisation Case 2): Y-sperm fertilises X-egg → XY zygote → Male child (boy, 50% probability).\nStep 4 (Conclusion): Sex of the child is determined solely by the paternal chromosome (X or Y) inherited from the father.",
+              "finalAnswer": "XX (girl, 50%) and XY (boy, 50%); sex is determined by the father's sperm.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Human XX/XY Sex Determination Cross (50:50 Probability)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 6,
+                  "type": "diagram",
+                  "question": "Explain with a neat flowchart how the sex of a newborn child is determined in human beings."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Human XX/XY Sex Determination Cross (50:50 Probability)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "sex determination in human beings XX XY NCERT figure 8.6",
+              "search_video_query": "sex determination in humans class 10 animation",
+              "diagram_type": "flowchart",
+              "what_to_make": "Clean cross flowchart of Fig. 8.6: Parents [Male XY] × [Female XX] → Gametes [Sperms: X, Y] × [Egg: X] → Zygotes [XX → Female 50%] and [XY → Male 50%]."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

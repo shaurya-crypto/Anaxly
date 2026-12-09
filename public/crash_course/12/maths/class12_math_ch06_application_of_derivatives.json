@@ -1,0 +1,622 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 6,
+      "chapter_title": "Application of Derivatives",
+      "session_count": 4,
+      "ncert_pdf_filename": "lemh106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-01",
+          "2027-01-02",
+          "2027-01-04",
+          "2027-01-05"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Rate of Change of Quantities & Related Rates",
+          "Marginal Cost (dC/dx) & Marginal Revenue (dR/dx)",
+          "Increasing & Decreasing Functions (f′ Sign Table)",
+          "Local Maxima/Minima (First & Second Derivative Tests) & Inflection",
+          "Absolute Maxima & Minima on Closed Interval [a, b]",
+          "5-Mark Geometric & Real-Life Optimisation Word Problems"
+        ],
+        "summary_60s": [
+          "Rate of Change: dy/dx measures rate of change of y w.r.t. x; related time rates use Chain Rule dy/dt = (dy/dx)·(dx/dt) (positive for increasing, NEGATIVE for decreasing — e.g., sliding ladder, shrinking sides). Marginal Cost MC = dC/dx; Marginal Revenue MR = dR/dx.",
+          "Monotonicity (Theorem 1): On an interval I, f′(x) > 0 ⇒ strictly increasing; f′(x) < 0 ⇒ strictly decreasing; f′(x) = 0 ⇒ constant. Partition the domain using roots/discontinuities of f′(x) and build a sign chart.",
+          "Critical Point: Interior point c where f′(c) = 0 OR f is not differentiable (e.g., |x| at 0, x¹⁄³ at 0). Every local extremum occurs at a critical point (Theorem 2), though f′(c) = 0 alone can be a Point of Inflection (e.g., x³ at x = 0).",
+          "First Derivative Test: f′ switches + → − across c ⇒ Local Maximum; − → + ⇒ Local Minimum; same sign (+ → + or − → −) ⇒ Point of Inflection. Second Derivative Test (faster when f″ exists): f′(c) = 0 and f″(c) < 0 ⇒ Local Max; f″(c) > 0 ⇒ Local Min; f″(c) = 0 ⇒ Test FAILS (return to 1st derivative test!).",
+          "Absolute Extrema on Closed Interval [a, b] (Theorem 5): Evaluate f(x) at ALL critical points in (a, b) AND BOTH endpoints a, b — largest value is Absolute Max, smallest is Absolute Min (no f″ test needed!).",
+          "5-Mark Optimisation Recipe: Express target quantity (Area/Volume/Cost/Distance²) in ONE variable using geometric constraints (Pythagoras / similar triangles) → Differentiate & solve f′(x) = 0 → Confirm max/min via f″(x) < 0 or > 0 → State exact required dimension/value with units."
+        ],
+        "flashcards": [
+          {
+            "front": "A 5 m ladder's foot slides away from a wall at 2 cm/s. How fast does its top slide down when the foot is 4 m from the wall (Ex 6.1 Q10)?",
+            "back": "x² + y² = 25 ⇒ 2x(dx/dt) + 2y(dy/dt) = 0. At x = 4 m, y = 3 m ⇒ dy/dt = −(4 ÷ 3)(2 cm/s) = −8 ÷ 3 cm/s (decreasing at 8 ÷ 3 cm/s!).",
+            "tag": "Related Rates Classic"
+          },
+          {
+            "front": "For what values of x is f(x) = x² e⁻ˣ strictly increasing (Ex 6.2 Q19)?",
+            "back": "f′(x) = e⁻ˣ(2x − x²) = x(2 − x)e⁻ˣ > 0 ⇔ x ∈ (0, 2)! (Since e⁻ˣ > 0 always.)",
+            "tag": "Board MCQ Favorite"
+          },
+          {
+            "front": "What do you do when f′(c) = 0 AND f″(c) = 0 in the Second Derivative Test (Example 21)?",
+            "back": "The Second Derivative Test FAILS (gives NO conclusion — it might be a max, min, OR inflection!). Go back to the First Derivative Test and check sign change of f′(x) across c.",
+            "tag": "Exam Trap"
+          },
+          {
+            "front": "Why do we minimise D² (squared distance) instead of D = √(...) in nearest-point problems (Example 29 & Ex 6.3 Q27)?",
+            "back": "Since D > 0, D is minimum at the EXACT same x where D² is minimum — eliminating messy square roots from the derivative!",
+            "tag": "Speed Hack"
+          },
+          {
+            "front": "State the 4 most iconic CBSE 5-mark inscribed-solid optimisation ratios from Ex 6.3 & Misc Ex!",
+            "back": "(1) Largest rectangle in circle → SQUARE (Q19); (2) Cylinder of fixed S & max V → h = 2r (diameter, Q20); (3) Max-volume cone in sphere R → V = (8 ÷ 27)V_sphere & h = 4R ÷ 3 (Q23, Misc Q12); (4) Max-volume cone of given slant height l → semi-vertical angle tan⁻¹(√2) (Q25); given S → sin⁻¹(1 ÷ 3) (Q26).",
+            "tag": "5-Mark Hall of Fame"
+          },
+          {
+            "front": "What is the minimum value of (1 − x + x²) ÷ (1 + x + x²) for all real x (Ex 6.3 Q28)?",
+            "back": "f′(x) = 2(x² − 1) ÷ (1 + x + x²)² = 0 ⇒ x = ±1; f(1) = 1 ÷ 3 (minimum!), f(−1) = 3 (maximum!).",
+            "tag": "Board MCQ"
+          },
+          {
+            "front": "Show why f(x) = (log x) ÷ x attains its maximum at x = e (Misc Ex Q1).",
+            "back": "f′(x) = (1 − log x) ÷ x² = 0 ⇒ log x = 1 ⇒ x = e; f″(e) = −1 ÷ e³ < 0 ⇒ Local (and global) maximum at x = e!",
+            "tag": "Classic Calculus Proof"
+          },
+          {
+            "front": "In closed-interval absolute extrema problems (e.g. [1, 5]), why must you NEVER skip checking endpoints?",
+            "back": "An increasing/decreasing branch can reach a higher or lower value at x = a or x = b than at any interior local extremum (Example 27: local max 29 at x = 2, yet absolute max is 56 at endpoint x = 5!).",
+            "tag": "Absolute Extrema Rule"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A cube's volume increases at 8 cm³/s. How fast is its surface area increasing when edge x = 12 cm (Ex 6.1 Q2)?",
+            "answer": "dV/dt = 3x²(dx/dt) = 8 ⇒ dx/dt = 8 ÷ (3x²). dS/dt = 12x(dx/dt) = 32 ÷ x = 32 ÷ 12 = 8 ÷ 3 cm²/s.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "dx/dt = 8 ÷ (3x²) (0.5m)",
+              "dS/dt = 32 ÷ 12 = 8 ÷ 3 cm²/s (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the marginal revenue when x = 15 for R(x) = 3x² + 36x + 5 (Ex 6.1 Q18).",
+            "answer": "MR = R′(x) = 6x + 36 ⇒ MR(15) = 90 + 36 = ₹126.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "R′(x) = 6x + 36 (0.5m)",
+              "126 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the interval where f(x) = 2x² − 3x is strictly increasing and strictly decreasing (Ex 6.2 Q4).",
+            "answer": "f′(x) = 4x − 3 = 0 ⇒ x = 3 ÷ 4; strictly increasing on (3 ÷ 4, ∞), strictly decreasing on (−∞, 3 ÷ 4).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Critical point x = 3 ÷ 4 (0.5m)",
+              "Inc (3÷4, ∞), Dec (−∞, 3÷4) (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the least value of a so f(x) = x² + ax + 1 is strictly increasing on [1, 2] (Ex 6.2 Q14).",
+            "answer": "f′(x) = 2x + a ≥ 0 on [1, 2]; minimum of 2x + a occurs at x = 1 ⇒ 2(1) + a ≥ 0 ⇒ a ≥ −2 (least value a = −2).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "2x + a ≥ 0 at left endpoint x = 1 (0.5m)",
+              "a ≥ −2 (least value −2) (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the point on x² = 2y nearest to (0, 5) (Ex 6.3 Q27).",
+            "answer": "D² = x² + (y − 5)² = 2y + (y − 5)² = y² − 8y + 25; d(D²)/dy = 2y − 8 = 0 ⇒ y = 4, x = ±2√2 ⇒ (2√2, 4).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "D²(y) = y² − 8y + 25 ⇒ y = 4 (0.5m)",
+              "(2√2, 4) (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "scheduled_date": "2027-01-01",
+          "title": "Session 1: Rate of Change of Quantities, Related Rates & Marginal Economics",
+          "description": "Computing geometric rates of change (circles, spheres, cubes, sand cones, sliding ladders, moving shadows) via Chain Rule and evaluating Marginal Cost & Marginal Revenue.",
+          "subtopics": [
+            "6.2 Instantaneous Rate of Change dy/dx & Parametric Chain Rule dy/dt = (dy/dx)·(dx/dt) (Examples 1–4)",
+            "Cones, Spheres, Ladders & Moving Shadows (Ex 6.1 Q1–Q14, Misc Examples 30–32, 35)",
+            "Marginal Cost MC = dC/dx & Marginal Revenue MR = dR/dx (Examples 5–6, Ex 6.1 Q15–Q18)"
+          ],
+          "key_concepts": [
+            "Related Time Rates via Chain Rule (Cube, Sphere, Ripples, Rectangle)",
+            "Constrained-Geometry Related Rates (Sand Cone, Sliding Ladder, Lamp-Post Shadow)",
+            "Marginal Cost (dC/dx) & Marginal Revenue (dR/dx) Applications"
+          ],
+          "success_criteria": "Student translates word problems into signed rates (negative when decreasing), eliminates extra variables using geometric similarity/ratios BEFORE differentiating, and includes exact SI/CGS units.",
+          "common_misconceptions": [
+            "Substituting the specific instant value (like r = 10 cm or h = 4 cm) BEFORE differentiating (substituting early turns variables into constants with derivative 0!).",
+            "Forgetting a negative sign for decreasing quantities (e.g., dx/dt = −3 cm/min in Example 4)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Marginal Cost & Marginal Revenue",
+              "definition": "Marginal Cost MC = dC/dx is the instantaneous rate of change of total cost with respect to units produced; Marginal Revenue MR = dR/dx is the instantaneous rate of change of total revenue with respect to units sold.",
+              "si_units": "₹/unit"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 151,
+              "exact_heading": "Exercise 6.1 Q14 (Pouring Sand Cone: h = r ÷ 6)",
+              "problem": "Sand pours at 12 cm³/s forming a cone whose height h is always one-sixth of base radius r. Find dh/dt when h = 4 cm.",
+              "given": "dV/dt = 12 cm³/s; h = r ÷ 6 ⇒ r = 6h; instant h = 4 cm.",
+              "formula": "V = (1 ÷ 3)πr²h; express V solely in terms of h first, then differentiate w.r.t. t.",
+              "substitution": "V = (1 ÷ 3)π(6h)²h = 12πh³ ⇒ dV/dt = 36πh² (dh/dt).",
+              "calculation": "12 = 36π(4)²(dh/dt) = 576π(dh/dt) ⇒ dh/dt = 12 ÷ (576π) = 1 ÷ (48π) cm/s.",
+              "finalAnswer": "1 ÷ (48π)",
+              "unit": "cm/s"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 178,
+              "exact_heading": "Miscellaneous Example 32 (Man Walking Away from Lamp-Post — Shadow Rate)",
+              "problem": "A 2 m tall man walks at 5 km/h away from a 6 m high lamp-post. Find the rate at which the length of his shadow increases.",
+              "given": "Lamp height AB = 6 m, man height MN = 2 m, man distance AM = l with dl/dt = 5 km/h, shadow length MS = s.",
+              "formula": "By similar triangles △MSN ~ △ASB: s ÷ (l + s) = 2 ÷ 6 = 1 ÷ 3.",
+              "substitution": "3s = l + s ⇒ 2s = l ⇒ l = 2s.",
+              "calculation": "Differentiate w.r.t. t: dl/dt = 2(ds/dt) ⇒ ds/dt = (1 ÷ 2)(5 km/h) = 5 ÷ 2 = 2.5 km/h (constant, independent of distance!).",
+              "finalAnswer": "2.5 (5 ÷ 2)",
+              "unit": "km/h"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Related Time Rates via Chain Rule (Cube, Sphere, Ripples, Rectangle)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 151,
+                  "type": "numerical",
+                  "question": "A spherical balloon is inflated at 900 cm³/s; find dr/dt at r = 15 cm (Ex 6.1 Q8: 1 ÷ π cm/s). Also find points on 6y = x³ + 2 where dy/dt = 8(dx/dt) (Ex 6.1 Q11: (4, 11) and (−4, −31 ÷ 3))."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Constrained-Geometry Related Rates (Sand Cone, Sliding Ladder, Lamp-Post Shadow)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 178,
+                  "type": "numerical",
+                  "question": "Water pours at 5 m³/h into an inverted cone of semi-vertical angle tan⁻¹(0.5); find dh/dt at h = 4 m (Misc Example 31: 35 ÷ 88 m/h) and solve Misc Ex Q2 (isosceles triangle shrinking sides: −b√3 cm²/s)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Marginal Cost (dC/dx) & Marginal Revenue (dR/dx) Applications",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 151,
+                  "type": "numerical",
+                  "question": "Compute marginal cost at x = 17 for C(x) = 0.007x³ − 0.003x² + 15x + 4000 (Ex 6.1 Q15: ₹20.967) and marginal revenue at x = 7 for R(x) = 13x² + 26x + 15 (Q16: ₹208)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Related Time Rates via Chain Rule (Cube, Sphere, Ripples, Rectangle)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "related rates chain rule four step",
+              "search_video_query": "animated short video rate of change derivatives class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-step Related Rates protocol: Identify Given & Target Rates → Write Geometric Formula (eliminate extra variables first!) → Differentiate w.r.t. t (Chain Rule) → Plug Instant Value LAST & Write Units."
+            },
+            {
+              "concept_title": "Constrained-Geometry Related Rates (Sand Cone, Sliding Ladder, Lamp-Post Shadow)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "inverted cone water level lamp post",
+              "search_video_query": "related rates cone ladder shadow problem class 12",
+              "diagram_type": "shape",
+              "what_to_make": "Side-by-side labelled diagrams (Figs. 6.20–6.21): Inverted cone with r ÷ h = tan α = 0.5, and lamp-post right triangle △ASB ~ △MSN showing AB = 6 m, MN = 2 m, AM = l, MS = s."
+            },
+            {
+              "concept_title": "Marginal Cost (dC/dx) & Marginal Revenue (dR/dx) Applications",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "total cost curve tangent slope marginal",
+              "search_video_query": "marginal cost marginal revenue calculus class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot R(x) = 3x² + 36x + 5 on [0, 16] with tangent line at x = 5 (slope MR = 66) illustrating marginal rate as instantaneous tangent slope."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "scheduled_date": "2027-01-02",
+          "title": "Session 2: Increasing & Decreasing Functions (First Derivative Sign Analysis)",
+          "description": "Determining exact intervals of monotonicity for polynomial, trigonometric, logarithmic, and rational functions using critical-point sign charts (Theorem 1, Examples 7–13, Ex 6.2 & Misc Ex Q3–Q4).",
+          "subtopics": [
+            "6.3 Analytical & Geometric Definitions of Increasing, Strictly Increasing, Decreasing & Monotonic Functions",
+            "Theorem 1 (First Derivative Sign Test) & Critical-Point Number Line Partitions (Examples 8–11)",
+            "Trigonometric Monotonicity on Closed/Open Intervals: sin 3x, sin x + cos x, log(sin x), 4 sin θ ÷ (2 + cos θ) − θ (Examples 12–13, Ex 6.2 Q9, Q16–Q17)",
+            "Rational & Higher-Degree Monotonicity Proofs: log(1 + x) − 2x ÷ (2 + x), x + 1 ÷ x, x³ + 1 ÷ x³ (Ex 6.2 Q7, Q15, Misc Ex Q3–Q4)"
+          ],
+          "key_concepts": [
+            "Critical-Point Sign Chart for Polynomial Monotonicity",
+            "Trigonometric Intervals of Increase & Decrease (sin 3x, sin x + cos x, 4 sin θ ÷ (2 + cos θ) − θ)",
+            "Proving Global Monotonicity on Restricted Domains (log, Rational & Exponential Forms)"
+          ],
+          "success_criteria": "Student factors f′(x) cleanly, builds error-free sign tables on ℝ or [0, 2π], handles repeated roots (even powers don't flip sign!), and proves non-negative derivatives for tricky trigonometric/logarithmic functions.",
+          "common_misconceptions": [
+            "Assuming sign ALWAYS alternates across every root of f′(x) (at an EVEN-power factor like (x − 1)², sign stays the SAME on both sides — Example 18!).",
+            "Forgetting to check domain restrictions (like x > −1 in Ex 6.2 Q7 or x ≠ 0 in Misc Ex Q4) when partitioning the number line."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Strictly Increasing vs Strictly Decreasing",
+              "definition": "f is strictly increasing on I if x₁ < x₂ ⇒ f(x₁) < f(x₂) (sufficient condition: f′(x) > 0 on open I); strictly decreasing if x₁ < x₂ ⇒ f(x₁) > f(x₂) (sufficient condition: f′(x) < 0).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 158,
+              "exact_heading": "Exercise 6.2 Q9 (Board-Favorite Trigonometric Monotonicity Proof)",
+              "problem": "Prove that y = 4 sin θ ÷ (2 + cos θ) − θ is an increasing function of θ on [0, π ÷ 2].",
+              "given": "θ ∈ [0, π ÷ 2], so cos θ ∈ [0, 1] and 2 + cos θ > 0.",
+              "formula": "Compute dy/dθ by Quotient Rule and prove dy/dθ ≥ 0 on [0, π ÷ 2].",
+              "substitution": "dy/dθ = [(2 + cos θ)(4 cos θ) − 4 sin θ(−sin θ)] ÷ (2 + cos θ)² − 1 = [8 cos θ + 4(cos²θ + sin²θ) − (4 + 4 cos θ + cos²θ)] ÷ (2 + cos θ)².",
+              "calculation": "Numerator = 8 cos θ + 4 − 4 − 4 cos θ − cos²θ = 4 cos θ − cos²θ = cos θ(4 − cos θ). On [0, π ÷ 2], cos θ ≥ 0, (4 − cos θ) ≥ 3 > 0, and (2 + cos θ)² > 0 ⇒ dy/dθ ≥ 0 everywhere on [0, π ÷ 2]!",
+              "finalAnswer": "y is increasing on [0, π ÷ 2] proved.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 157,
+              "exact_heading": "Example 13 (Intervals of Increase/Decrease for f(x) = sin x + cos x on [0, 2π])",
+              "problem": "Find the intervals in which f(x) = sin x + cos x (0 ≤ x ≤ 2π) is increasing or decreasing.",
+              "given": "Domain [0, 2π]; f′(x) = cos x − sin x.",
+              "formula": "Solve f′(x) = 0 ⇒ tan x = 1 on [0, 2π], then test sign on each sub-interval.",
+              "substitution": "tan x = 1 ⇒ x = π ÷ 4, 5π ÷ 4, splitting [0, 2π] into [0, π ÷ 4), (π ÷ 4, 5π ÷ 4), and (5π ÷ 4, 2π].",
+              "calculation": "Test x = 0: f′(0) = 1 > 0 (increasing on [0, π ÷ 4]); Test x = π ÷ 2: f′(π ÷ 2) = −1 < 0 (decreasing on [π ÷ 4, 5π ÷ 4]); Test x = 3π ÷ 2: f′(3π ÷ 2) = +1 > 0 (increasing on [5π ÷ 4, 2π]).",
+              "finalAnswer": "Increasing on [0, π ÷ 4] ∪ [5π ÷ 4, 2π]; Decreasing on [π ÷ 4, 5π ÷ 4].",
+              "unit": "rad"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Critical-Point Sign Chart for Polynomial Monotonicity",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 158,
+                  "type": "numerical",
+                  "question": "Find increasing/decreasing intervals of f(x) = (x + 1)³(x − 3)³ (Ex 6.2 Q6 e — watch the even-power factors at x = −1 and x = 3!) and y = [x(x − 2)]² (Ex 6.2 Q8: increasing on (0, 1) ∪ (2, ∞))."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Trigonometric Intervals of Increase & Decrease (sin 3x, sin x + cos x, 4 sin θ ÷ (2 + cos θ) − θ)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 180,
+                  "type": "proof",
+                  "question": "Show f(x) = tan⁻¹(sin x + cos x) is increasing on (0, π ÷ 4) (Misc Example 34) and find increasing/decreasing intervals of f(x) = (4 sin x − 2x − x cos x) ÷ (2 + cos x) (Misc Ex Q3)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Proving Global Monotonicity on Restricted Domains (log, Rational & Exponential Forms)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 158,
+                  "type": "proof",
+                  "question": "Prove y = log(1 + x) − 2x ÷ (2 + x) is increasing for all x > −1 (Ex 6.2 Q7: dy/dx = x² ÷ [(1 + x)(2 + x)²] ≥ 0!) and prove f(x) = x + 1 ÷ x is increasing on any interval disjoint from [−1, 1] (Q15)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Critical-Point Sign Chart for Polynomial Monotonicity",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "cubic polynomial turning points increasing decreasing",
+              "search_video_query": "animated short video increasing decreasing functions first derivative",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot f(x) = 4x³ − 6x² − 72x + 30 (Example 11) with vertical dashed cuts at x = −2 and x = 3, green rising branches on (−∞, −2) & (3, ∞) and red falling branch on (−2, 3), aligned over number-line sign chart (Fig. 6.4)."
+            },
+            {
+              "concept_title": "Trigonometric Intervals of Increase & Decrease (sin 3x, sin x + cos x, 4 sin θ ÷ (2 + cos θ) − θ)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "sin x plus cos x wave",
+              "search_video_query": "increasing decreasing trigonometric functions class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = sin x + cos x on [0, 2π] marking peak (π ÷ 4, √2) and trough (5π ÷ 4, −√2), showing positive slope before π ÷ 4 & after 5π ÷ 4 and negative slope in between."
+            },
+            {
+              "concept_title": "Proving Global Monotonicity on Restricted Domains (log, Rational & Exponential Forms)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "x squared e minus x increasing",
+              "search_video_query": "monotonicity of exponential and logarithmic functions",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = x² e⁻ˣ (Ex 6.2 Q19) on [−1, 5] highlighting local minimum at (0, 0), strictly rising arch across (0, 2) to peak (2, 4 ÷ e²), and falling tail for x > 2."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "scheduled_date": "2027-01-04",
+          "title": "Session 3: Local Maxima/Minima (1st & 2nd Derivative Tests) & Absolute Extrema on [a, b]",
+          "description": "Distinguishing local vs global extrema and points of inflection, mastering First and Second Derivative Tests (Theorems 2–4, Examples 14–21), and executing the Closed-Interval Absolute Extrema Working Rule (Theorems 5–6, Examples 27–28, Ex 6.3 Q1–Q12).",
+          "subtopics": [
+            "6.4 Critical Points, Turning Points vs Points of Inflection (Figs. 6.11–6.14, Examples 14–16)",
+            "Theorem 3 (First Derivative Test) & Theorem 4 (Second Derivative Test + Failure Fallback, Examples 17–21)",
+            "Non-Differentiable Local Extrema (|x|, 3 + |x|, x¹⁄³) & Monotonic Functions Without Extrema (Ex 6.3 Q1–Q4)",
+            "6.4.1 Absolute Maxima & Minima on Closed Interval [a, b] (Examples 27–28, Ex 6.3 Q5–Q12, Misc Ex Q10–Q11)"
+          ],
+          "key_concepts": [
+            "First Derivative Test vs Second Derivative Test & Points of Inflection",
+            "Local Extrema of Algebraic, Trigonometric & Modulus Functions (Ex 6.3 Q1–Q4)",
+            "Closed-Interval Working Rule for Absolute Maxima & Minima (Examples 27–28, Ex 6.3 Q5–Q12)"
+          ],
+          "success_criteria": "Student selects the faster derivative test appropriately, drops back to First Derivative Test whenever f″(c) = 0 or f is non-differentiable, and evaluates ALL critical points + endpoints for closed-interval absolute extrema.",
+          "common_misconceptions": [
+            "Forgetting non-differentiable critical points inside [a, b] (in Example 28, f′(x) = 2(8x − 1) ÷ x²⁄³ is UNDEFINED at x = 0, so x = 0 MUST be tested along with x = 1 ÷ 8 and ±1!).",
+            "Reporting the x-coordinate (point of maximum) when the question asks for the maximum VALUE f(c) — always state BOTH!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Critical Point & Point of Inflection",
+              "definition": "A critical point c in the domain satisfies f′(c) = 0 or f is not differentiable at c; a critical point where f′(x) does not change sign (stays + or stays −) is a point of inflection.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 167,
+              "exact_heading": "Example 20 (Quartic Local Extrema via Second Derivative Test)",
+              "problem": "Find all local maximum and local minimum values of f(x) = 3x⁴ + 4x³ − 12x² + 12.",
+              "given": "f(x) = 3x⁴ + 4x³ − 12x² + 12 on ℝ.",
+              "formula": "Solve f′(x) = 0, then classify each root using sign of f″(x).",
+              "substitution": "f′(x) = 12x³ + 12x² − 24x = 12x(x − 1)(x + 2) = 0 ⇒ x = 0, 1, −2. f″(x) = 36x² + 24x − 24.",
+              "calculation": "f″(0) = −24 < 0 ⇒ Local Max at x = 0, value f(0) = 12. f″(1) = 36 > 0 ⇒ Local Min at x = 1, value f(1) = 3 + 4 − 12 + 12 = 7. f″(−2) = 144 − 48 − 24 = 72 > 0 ⇒ Local Min at x = −2, value f(−2) = 48 − 32 − 48 + 12 = −20.",
+              "finalAnswer": "Local max = 12 (at x = 0); Local mins = 7 (at x = 1) and −20 (at x = −2).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 173,
+              "exact_heading": "Example 28 (Absolute Extrema Including a Non-Differentiable Critical Point)",
+              "problem": "Find the absolute maximum and absolute minimum values of f(x) = 12x⁴⁄³ − 6x¹⁄³ on [−1, 1].",
+              "given": "Closed interval [−1, 1]; f′(x) = 16x¹⁄³ − 2x⁻²⁄³ = 2(8x − 1) ÷ x²⁄³.",
+              "formula": "Test ALL critical points (f′ = 0 AND f′ undefined) plus endpoints −1 and 1.",
+              "substitution": "f′(x) = 0 ⇒ x = 1 ÷ 8; f′(x) undefined ⇒ x = 0. Candidate set = {−1, 0, 1 ÷ 8, 1}.",
+              "calculation": "f(−1) = 12(1) − 6(−1) = 18; f(0) = 0; f(1 ÷ 8) = 12(1 ÷ 16) − 6(1 ÷ 2) = 3 ÷ 4 − 3 = −9 ÷ 4; f(1) = 12 − 6 = 6.",
+              "finalAnswer": "Absolute Max = 18 (at x = −1); Absolute Min = −9 ÷ 4 (at x = 1 ÷ 8).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "First Derivative Test vs Second Derivative Test & Points of Inflection",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 184,
+                  "type": "numerical",
+                  "question": "Classify all critical points (local max, local min, inflection) of f(x) = (x − 2)⁴(x + 1)³ (Misc Ex Q10: max at x = −1÷7, min at x = 2, inflection at x = −1!)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Local Extrema of Algebraic, Trigonometric & Modulus Functions (Ex 6.3 Q1–Q4)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 175,
+                  "type": "numerical",
+                  "question": "Find local extrema of f(x) = x√(1 − x) on (0, 1) (Ex 6.3 Q3 viii: max 2 ÷ (3√3) at x = 2 ÷ 3) and prove eˣ, log x, and x³ + x² + x + 1 have NO extrema (Q4)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Closed-Interval Working Rule for Absolute Maxima & Minima (Examples 27–28, Ex 6.3 Q5–Q12)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 176,
+                  "type": "numerical",
+                  "question": "If x⁴ − 62x² + ax + 9 attains its max on [0, 2] at x = 1, find a (Ex 6.3 Q11: f′(1) = 0 ⇒ a = 120) and find absolute extrema of cos²x + sin x on [0, π] (Misc Ex Q11: max 5 ÷ 4, min 1)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "First Derivative Test vs Second Derivative Test & Points of Inflection",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "local maxima minima point of inflection",
+              "search_video_query": "animated short video first second derivative test maxima",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "3-panel visual (Figs. 6.12–6.13): Concave-down hill (f′: + → −, f″ < 0, Local Max), Concave-up valley (f′: − → +, f″ > 0, Local Min), and y = x³ flat terrace at (0, 0) (f′: + → +, Point of Inflection)."
+            },
+            {
+              "concept_title": "Local Extrema of Algebraic, Trigonometric & Modulus Functions (Ex 6.3 Q1–Q4)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "non differentiable sharp cusp local minimum",
+              "search_video_query": "critical points non differentiable local extrema",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Fig. 6.14–6.15 showing smooth hill/valley at f′ = 0 alongside V-shaped minimum y = 3 + |x| at (0, 3) where f′ does not exist yet First Derivative Test catches the minimum."
+            },
+            {
+              "concept_title": "Closed-Interval Working Rule for Absolute Maxima & Minima (Examples 27–28, Ex 6.3 Q5–Q12)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "absolute maximum at endpoint closed interval",
+              "search_video_query": "absolute maxima and minima closed interval class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 6.19 on [a, d]: local min at b, local max at c, yet highest point is left endpoint (a, f(a)) and lowest is right endpoint (d, f(d)) — proving endpoint evaluation is mandatory."
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "scheduled_date": "2027-01-05",
+          "title": "Session 4: 5-Mark Geometric, Inscribed-Solid & Real-Life Optimisation Mastery",
+          "description": "Conquering CBSE's highest-weightage 5-mark & case-study optimisation problems: open-top boxes, wire-cut square+circle, Norman windows, inscribed cylinders/cones in cones/spheres, trapezium area, shortest distance, and profit maximisation.",
+          "subtopics": [
+            "Number, Cost, Profit & Shortest-Distance Optimisation (Examples 22–24, 29, 37, Ex 6.3 Q13–Q16)",
+            "2D Geometric Optimisation: Trapezium (Example 25), Open-Top Box (Example 36, Q17–Q18), Wire Cut (Q22) & Norman Window (Misc Q8)",
+            "3D Inscribed Solids: Cylinder in Cone (Example 26, Misc Q15), Cone in Sphere (Ex 6.3 Q23, Misc Q12) & Cylinder in Sphere (Misc Q14)",
+            "Cone & Cylinder Surface-Area / Volume Duals & Hypotenuse Problem (Ex 6.3 Q19–Q21, Q24–Q26, Misc Q5–Q9)"
+          ],
+          "key_concepts": [
+            "2D Optimisation: Open-Top Box, Wire Cut, Trapezium & Norman Window",
+            "3D Inscribed-Solid Optimisation: Cylinder/Cone in Cone & Sphere",
+            "Fixed-Surface/Fixed-Volume Duals & Real-Life Profit/Cost Models"
+          ],
+          "success_criteria": "Student sets up clean single-variable objective functions from similar triangles or Pythagoras, proves optimality rigorously with the Second Derivative Test (often via V² for cones/cylinders!), and writes complete 5-mark board solutions.",
+          "common_misconceptions": [
+            "Stopping after solving f′(x) = 0 without proving f″(x) < 0 (for max) or f″(x) > 0 (for min) — loses 1 full board mark!",
+            "Differentiating V = (1 ÷ 3)πr²√(l² − r²) directly with a square root instead of maximising V² (eliminates all radicals cleanly!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Optimisation Constraint Elimination",
+              "definition": "Reducing a two-variable objective (e.g., V(r, h) or A(x, y)) into a single-variable function using a geometric or physical constraint equation before applying derivative tests.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 170,
+              "exact_heading": "Example 26 (Cylinder of Greatest CSA Inscribed in a Cone)",
+              "problem": "Prove that the radius of the right circular cylinder of greatest curved surface area inscribed in a given cone (radius r, height h) is r ÷ 2.",
+              "given": "Cone radius OC = r, height OA = h; inscribed cylinder radius OE = x, height QE = y (0 < x < r).",
+              "formula": "Similar triangles △QEC ~ △AOC ⇒ y ÷ h = (r − x) ÷ r ⇒ y = h(r − x) ÷ r; CSA S(x) = 2πxy.",
+              "substitution": "S(x) = (2πh ÷ r)(rx − x²).",
+              "calculation": "S′(x) = (2πh ÷ r)(r − 2x) = 0 ⇒ x = r ÷ 2. S″(x) = −4πh ÷ r < 0 for all x ⇒ x = r ÷ 2 strictly maximises S!",
+              "finalAnswer": "Cylinder radius x = r ÷ 2 (half the cone radius).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 176,
+              "exact_heading": "Exercise 6.3 Q23 (Largest Cone Inscribed in Sphere of Radius R)",
+              "problem": "Prove that the volume of the largest right circular cone that can be inscribed in a sphere of radius R is (8 ÷ 27) of the volume of the sphere.",
+              "given": "Sphere radius R; let cone centre sit distance x below sphere centre (0 < x < R) ⇒ cone height h = R + x and base radius² r² = R² − x².",
+              "formula": "V(x) = (1 ÷ 3)πr²h = (1 ÷ 3)π(R² − x²)(R + x).",
+              "substitution": "Expand V(x) = (π ÷ 3)(R³ + R²x − Rx² − x³).",
+              "calculation": "V′(x) = (π ÷ 3)(R² − 2Rx − 3x²) = (π ÷ 3)(R − 3x)(R + x) = 0 ⇒ x = R ÷ 3 (since x = −R rejected). V″(x) = (π ÷ 3)(−2R − 6x) ⇒ V″(R ÷ 3) = −4πR ÷ 3 < 0 (Maximum!). Max V = (π ÷ 3)(R² − R² ÷ 9)(4R ÷ 3) = (π ÷ 3)(8R² ÷ 9)(4R ÷ 3) = (8 ÷ 27) · [(4 ÷ 3)πR³] = (8 ÷ 27) V_sphere!",
+              "finalAnswer": "V_max = (8 ÷ 27) V_sphere (at cone altitude h = 4R ÷ 3).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 182,
+              "exact_heading": "Example 36 (Largest Open-Topped Box Cut from 3 m × 8 m Sheet)",
+              "problem": "Equal squares of side x are cut from each corner of a 3 m × 8 m aluminium sheet and folded into an open box. Find the maximum box volume.",
+              "given": "Length = 8 − 2x, breadth = 3 − 2x, height = x, with domain 0 < x < 3 ÷ 2.",
+              "formula": "V(x) = x(3 − 2x)(8 − 2x) = 4x³ − 22x² + 24x.",
+              "substitution": "V′(x) = 12x² − 44x + 24 = 4(x − 3)(3x − 2) = 0 ⇒ x = 3 (impossible since 3 − 2(3) < 0) or x = 2 ÷ 3.",
+              "calculation": "V″(x) = 24x − 44 ⇒ V″(2 ÷ 3) = 16 − 44 = −28 < 0 (Maximum!). V(2 ÷ 3) = (2 ÷ 3)(5 ÷ 3)(20 ÷ 3) = 200 ÷ 27 m³.",
+              "finalAnswer": "200 ÷ 27 m³ (cut square side x = 2 ÷ 3 m)",
+              "unit": "m³"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "2D Optimisation: Open-Top Box, Wire Cut, Trapezium & Norman Window",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 176,
+                  "type": "numerical",
+                  "question": "A 28 m wire is cut into a square and a circle; find the piece lengths for minimum total area (Ex 6.3 Q22: 112 ÷ (π + 4) m & 28π ÷ (π + 4) m) and solve the Norman window perimeter = 10 m problem (Misc Ex Q8)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "3D Inscribed-Solid Optimisation: Cylinder/Cone in Cone & Sphere",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 184,
+                  "type": "proof",
+                  "question": "Prove max-volume cylinder in sphere R has height 2R ÷ √3 (Misc Ex Q14) and max-volume cylinder in cone (h, α) has height h ÷ 3 and volume (4 ÷ 27)πh³ tan²α (Misc Ex Q15)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Fixed-Surface/Fixed-Volume Duals & Real-Life Profit/Cost Models",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 184,
+                  "type": "competency",
+                  "question": "Find minimum cost of an open rectangular tank of depth 2 m and volume 8 m³ (base ₹70/m², sides ₹45/m² — Misc Ex Q6: ₹1000) and prove Ex 6.3 Q25–Q26 cone semi-vertical angles."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "2D Optimisation: Open-Top Box, Wire Cut, Trapezium & Norman Window",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "open box corner squares trapezium norman",
+              "search_video_query": "animated short video box and window optimisation calculus",
+              "diagram_type": "shape",
+              "what_to_make": "3-panel geometry card (Figs. 6.17 & 6.23): 3 × 8 m sheet with corner x × x cutouts folded into box; 10-10-10 cm trapezium with base 10 + 2x and height √(100 − x²); rectangle surmounted by semicircle (Norman window)."
+            },
+            {
+              "concept_title": "3D Inscribed-Solid Optimisation: Cylinder/Cone in Cone & Sphere",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "cylinder inscribed in cone cone in",
+              "search_video_query": "animated short video inscribed cone in sphere maxima",
+              "diagram_type": "shape",
+              "what_to_make": "Paired cross-sections (Fig. 6.18 & sphere-cone): Left shows cylinder (x, y) inside cone (r, h) highlighting similar triangles △QEC ~ △AOC; Right shows cone (h = R + x, r = √(R² − x²)) inside sphere of radius R."
+            },
+            {
+              "concept_title": "Fixed-Surface/Fixed-Volume Duals & Real-Life Profit/Cost Models",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "profit function parabola maximum value calculus",
+              "search_video_query": "maximising profit minimising cost derivatives class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Example 37 profit parabola P(x) = (24 ÷ 5)x − x² ÷ 100 − 500 on [0, 480], marking horizontal tangent peak at x = 240 items (P_max = ₹76)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

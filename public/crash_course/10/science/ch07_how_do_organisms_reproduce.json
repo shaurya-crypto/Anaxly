@@ -1,0 +1,389 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Science",
+      "term": "Final-Term",
+      "chapter_number": 7,
+      "chapter_title": "How do Organisms Reproduce?",
+      "session_count": 3,
+      "ncert_pdf_filename": "jesc107.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-02"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "DNA Copying, Variation & Species Survival",
+          "Six Asexual Modes (Fission, Fragmentation, Regeneration, Budding, Vegetative, Spores)",
+          "Sexual Reproduction & Meiosis (Chromosome Stability)",
+          "Flower Anatomy, Pollination, Fertilisation & Seed Germination",
+          "Human Male & Female Reproductive Systems, Placenta & Menstruation",
+          "Reproductive Health, STDs & Four Contraceptive Categories"
+        ],
+        "summary_60s": [
+          "Basic event of reproduction is DNA copying + creating additional cellular apparatus; slight biochemical copying inaccuracies introduce variations that ensure survival of the SPECIES when environmental niches change (e.g., heat-resistant bacteria).",
+          "Six Asexual Modes (single parent): (1) Fission — Binary in Amoeba (any plane) & Leishmania (definite plane due to whip-like flagellum), Multiple in Plasmodium; (2) Fragmentation — Spirogyra; (3) Regeneration — Planaria, Hydra (specialised cells); (4) Budding — Hydra, Yeast; (5) Vegetative propagation — potato buds, Bryophyllum leaf notches, layering/grafting, tissue culture; (6) Spore formation — Rhizopus (sporangia thick-walled spores).",
+          "Sexual reproduction combines variations from two parents; MEIOSIS halves chromosome/DNA count in gametes so zygote restores the species' constant chromosome number.",
+          "Flowering plants (Figs. 7.7–7.9): Unisexual (papaya, watermelon) vs Bisexual (Hibiscus, mustard). Pollen lands on stigma (self/cross-pollination) → pollen tube grows through style to ovule → fertilisation forms zygote → embryo; Ovule → Seed (plumule = future shoot, radicle = future root, cotyledon = food); Ovary → Fruit.",
+          "Humans (Figs. 7.10–7.11): Testes sit in scrotum (lower temperature needed for sperm formation + testosterone); prostate & seminal vesicles add fluid for transport & nutrition. Fertilisation occurs in OVIDUCT (Fallopian tube); embryo implants in thickened uterine wall and gets O₂/glucose & removes wastes via PLACENTA (villi + maternal blood spaces). Unfertilised egg → uterine lining sheds as menstruation (2–8 days).",
+          "Reproductive health: STDs — Bacterial (gonorrhoea, syphilis) & Viral (warts, HIV-AIDS). Contraception: (1) Mechanical barrier (condom — ONLY method also protecting against STDs!), (2) Hormonal (oral pills — prevent ovulation), (3) IUCD (Copper-T/loop — prevents implantation, does NOT prevent STDs), (4) Surgical (vasectomy in vas deferens / tubectomy in fallopian tube)."
+        ],
+        "flashcards": [
+          {
+            "front": "Why is variation beneficial to the SPECIES but not necessarily for an INDIVIDUAL?",
+            "back": "A sudden variation (like heat tolerance in bacteria) may not help one individual in normal temperatures, but if global warming heats the water niche, most die while the resistant variants survive and preserve the species.",
+            "tag": "Intext Reasoning"
+          },
+          {
+            "front": "How does binary fission in Leishmania differ from Amoeba, and how does multiple fission in Plasmodium differ?",
+            "back": "Amoeba splits in ANY plane; Leishmania (causes kala-azar) has a whip-like structure at one end so binary fission occurs in a DEFINITE longitudinal orientation. Plasmodium divides simultaneously into MANY daughter cells (multiple fission).",
+            "tag": "Fission Comparison"
+          },
+          {
+            "front": "Why can complex multicellular organisms (like humans) NOT reproduce by regeneration like Planaria?",
+            "back": "Complex organisms have specialised cells organised into tissues, organs, and organ systems at fixed positions; simple cell-by-cell division from a cut fragment cannot rebuild an entire organised body.",
+            "tag": "Intext Staple"
+          },
+          {
+            "front": "List 3 advantages of Vegetative Propagation (e.g., banana, rose, sugarcane, Bryophyllum).",
+            "back": "(1) Plants bear flowers and fruits earlier than seed-grown plants; (2) Propagates seedless plants (banana, orange, rose, jasmine); (3) Offspring are genetically identical clones retaining desired parent traits.",
+            "tag": "3-Mark Staple"
+          },
+          {
+            "front": "After fertilisation in a flower, what do the Ovule, Ovary, Zygote, Plumule, and Radicle become?",
+            "back": "Ovule → Seed; Ovary → Fruit; Zygote → Embryo; Plumule → Future shoot; Radicle → Future root; Petals/sepals/stamens/style/stigma shrivel and fall off.",
+            "tag": "Post-Fertilisation Map"
+          },
+          {
+            "front": "Why are human testes located outside the abdominal cavity inside the scrotum?",
+            "back": "Sperm formation (spermatogenesis) requires a temperature slightly LOWER than normal internal human body temperature.",
+            "tag": "Board 1-Marker"
+          },
+          {
+            "front": "What is the structure and dual role of the Placenta?",
+            "back": "A disc-shaped tissue embedded in the uterine wall with embryonic villi surrounded by maternal blood spaces, providing large surface area to (1) transfer glucose & O₂ from mother to embryo and (2) remove embryonic wastes into mother's blood.",
+            "tag": "High-Yield Human Bio"
+          },
+          {
+            "front": "If a woman uses a Copper-T, will it protect her from sexually transmitted diseases (STDs)?",
+            "back": "NO! Copper-T is placed inside the uterus to prevent implantation/pregnancy; it does not prevent exchange of body fluids during intercourse. Only barrier condoms help prevent STD transmission.",
+            "tag": "Intext Contraception Q"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why is DNA copying accompanied by the creation of an additional cellular apparatus?",
+            "answer": "Because pushing a bare DNA copy out of a cell would leave it with no organised cellular machinery to carry out life processes; each separated DNA copy needs its own cellular apparatus to form a viable daughter cell.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Bare DNA cannot sustain life processes",
+              "Additional cellular apparatus enables cell division into 2 functional cells"
+            ]
+          },
+          {
+            "question": "How do spores benefit Rhizopus (bread mould) during reproduction?",
+            "answer": "Spores inside sporangia are covered by thick protective walls that survive harsh dry conditions until they land on a moist surface and germinate into new Rhizopus individuals.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Thick protective walls resist unfavourable conditions",
+              "Germinate upon finding moisture"
+            ]
+          },
+          {
+            "question": "Differentiate between pollination and fertilisation in flowering plants.",
+            "answer": "Pollination is the physical transfer of pollen grains from anther to stigma (by wind/water/animals). Fertilisation is the biological fusion of male germ-cell (from pollen tube) with female egg cell inside the ovule to form a zygote.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Pollination: anther → stigma transfer",
+              "Fertilisation: fusion of male & female gametes in ovule"
+            ]
+          },
+          {
+            "question": "What is the role of seminal vesicles and the prostate gland in the male reproductive system?",
+            "answer": "They add fluid secretions along the vas deferens so sperms are suspended in a fluid medium that (1) makes transport easier and (2) provides nutrition.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Easier fluid transport",
+              "Nutrition for sperms"
+            ]
+          },
+          {
+            "question": "Explain why menstruation occurs in human females.",
+            "answer": "Each month the uterus prepares a thick, blood-rich spongy lining to nourish a fertilised egg. If the egg is not fertilised (lives ~1 day), this lining is not needed, slowly breaks down, and exits via vagina as blood and mucus (2–8 days).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Monthly thickened uterine lining for embryo",
+              "Unfertilised egg → lining sheds as blood + mucus"
+            ]
+          },
+          {
+            "question": "Name two bacterial STDs and two viral STDs, and state which contraceptive method blocks vas deferens / fallopian tubes.",
+            "answer": "Bacterial: Gonorrhoea, Syphilis; Viral: Warts, HIV-AIDS. Surgical methods block vas deferens (males) or fallopian tubes (females).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Bacterial: gonorrhoea, syphilis; Viral: warts, HIV-AIDS",
+              "Surgical methods"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-31",
+          "title": "Session 1: DNA Copying, Variation & All Six Modes of Asexual Reproduction",
+          "description": "Connect DNA replication fidelity to population stability and variation, and compare all six asexual modes with NCERT Activities 7.1–7.6 (fission, fragmentation, regeneration, budding, vegetative propagation, and spore formation).",
+          "subtopics": [
+            "DNA copying, cellular apparatus & ecological importance of variation",
+            "Binary fission (Amoeba, Leishmania — Activity 7.3) & Multiple fission (Plasmodium) (Figs. 7.1–7.2)",
+            "Fragmentation (Spirogyra — Activity 7.4) vs Regeneration (Planaria, Hydra — Fig. 7.3)",
+            "Budding (Yeast — Activity 7.1, Hydra — Fig. 7.4)",
+            "Vegetative propagation (potato notches Activity 7.5, money plant Activity 7.6, Bryophyllum Fig. 7.5, tissue culture) & Spore formation (Rhizopus — Activity 7.2, Fig. 7.6)"
+          ],
+          "key_concepts": [
+            "DNA Copying Fidelity & Variation for Species Survival",
+            "Unicellular vs Simple Multicellular Asexual Modes",
+            "Vegetative Propagation, Tissue Culture & Rhizopus Spores"
+          ],
+          "success_criteria": "Can classify any NCERT organism to its exact asexual mode, contrast fragmentation vs regeneration cleanly, and explain tissue culture and potato/Bryophyllum vegetative buds.",
+          "common_misconceptions": [
+            "Equating regeneration with normal reproduction (NCERT stresses regeneration is NOT the same as reproduction because organisms don't depend on being cut up to reproduce!).",
+            "Calling Rhizopus hyphae reproductive parts (the thread-like hyphae are non-reproductive; the blob-on-a-stick SPORANGIA contain the reproductive spores!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Asexual Reproduction",
+              "definition": "Creation of new generations from a single parent individual without involvement of gametes (includes fission, fragmentation, regeneration, budding, vegetative propagation, and spore formation).",
+              "si_units": ""
+            },
+            {
+              "concept": "Tissue Culture",
+              "definition": "Growing disease-free plantlets from cells/tissues taken from the growing tip of a parent plant via callus formation in an artificial hormone medium.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Activities 7.1–7.6 & Section 7.2 (Asexual Reproduction Classification)",
+              "problem": "Compare yeast growth in warm sugar solution (Activity 7.1), bread mould on moist bread (Activity 7.2), and potato pieces with vs without notches (Activity 7.5).",
+              "given": "Activity 7.1: yeast + sugar water; Activity 7.2: wet bread in cool dark place; Activity 7.5: potato pieces on wet cotton.",
+              "formula": "Body-design-matched asexual strategies.",
+              "substitution": "Yeast → budding; Rhizopus → spore formation; Potato → vegetative propagation.",
+              "calculation": "Step 1 (Activity 7.1 — Yeast): Microscopic slide shows small outgrowths (buds) detaching or forming chains on unicellular yeast (budding).\nStep 2 (Activity 7.2 — Rhizopus): White cottony threads (hyphae) spread on bread, topped with black pin-head blobs (sporangia) bursting to release thick-walled spores.\nStep 3 (Activity 7.5 — Potato): ONLY potato pieces containing a notch ('eye'/bud) sprout fresh green shoots and roots on moist cotton; notch-free pieces do not grow (vegetative propagation).",
+              "finalAnswer": "Yeast: budding; Rhizopus: sporangial spores; Potato: vegetative buds at notches.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Unicellular vs Simple Multicellular Asexual Modes",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "conceptual",
+                  "question": "How are the modes of reproduction different in unicellular and multicellular organisms? Explain with examples."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Unicellular vs Simple Multicellular Asexual Modes",
+              "preferred_tool": "draw_table",
+              "search_image_query": "modes of asexual reproduction examples table class 10",
+              "search_video_query": "asexual reproduction fission budding regeneration animation",
+              "diagram_type": "table",
+              "what_to_make": "6-row master comparison table: Mode (Binary Fission, Multiple Fission, Fragmentation, Regeneration, Budding, Spore Formation, Vegetative Propagation), Key Mechanism, NCERT Example Organism(s), Special Board Note."
+            },
+            {
+              "concept_title": "Vegetative Propagation, Tissue Culture & Rhizopus Spores",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "budding in hydra regeneration planaria rhizopus spores NCERT",
+              "search_video_query": "vegetative propagation bryophyllum rhizopus spores class 10",
+              "diagram_type": "image",
+              "what_to_make": "Labeled diagrams of Figs. 7.3 (Planaria regeneration), 7.4 (Hydra budding), 7.5 (Bryophyllum leaf margin buds), and 7.6 (Rhizopus hyphae, sporangia & spores)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-01",
+          "title": "Session 2: Sexual Reproduction, Meiosis & Flowering Plants",
+          "description": "Explain why sexual reproduction speeds up beneficial variations without doubling DNA via meiosis, and master flower structure, pollination, pollen-tube fertilisation, fruit/seed formation, and dicot seed germination (Figs. 7.7–7.9, Activity 7.7).",
+          "subtopics": [
+            "Why sexual reproduction generates greater variation + role of meiosis in halving chromosome number",
+            "Motile male gamete vs food-storing female gamete",
+            "Flower anatomy: sepals, petals, stamen (anther + filament), pistil/carpel (stigma, style, ovary + ovules) (Fig. 7.7); unisexual vs bisexual",
+            "Self-pollination vs cross-pollination; pollen tube germination & fertilisation (Fig. 7.8)",
+            "Post-fertilisation changes (ovule → seed, ovary → fruit) & dicot seed embryo parts (plumule, radicle, cotyledon — Activity 7.7, Fig. 7.9)"
+          ],
+          "key_concepts": [
+            "Meiosis & Chromosomal Stability in Sexual Reproduction",
+            "Longitudinal Flower Structure, Pollination & Pollen-Tube Fertilisation",
+            "Post-Fertilisation Fate & Dicot Seed Germination (Activity 7.7)"
+          ],
+          "success_criteria": "Can draw and label both Fig. 7.7 (L.S. of flower) and Fig. 7.8 (pollen germination on stigma), distinguish unisexual vs bisexual flowers with examples, and identify plumule, radicle, and cotyledons.",
+          "common_misconceptions": [
+            "Confusing plumule (future SHOOT) and radicle (future ROOT) — mnemonic: R for Radicle = R for Root!",
+            "Mixing up which floral part becomes the seed (OVULE) vs the fruit (OVARY)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Meiosis",
+              "definition": "A specialised cell division in reproductive organs that halves the chromosome number and DNA content in germ-cells (gametes) so fertilisation restores the species' normal chromosome count.",
+              "si_units": ""
+            },
+            {
+              "concept": "Self-Pollination & Cross-Pollination",
+              "definition": "Transfer of pollen from stamen to stigma of the same flower is self-pollination; transfer from one flower to another (via wind, water, or animals) is cross-pollination.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Figures 7.7–7.9 & Activity 7.7 (Sexual Reproduction in Angiosperms)",
+              "problem": "Trace the complete sequence from pollination to seedling germination in a bisexual flowering plant and identify the parts observed in soaked Bengal gram (Activity 7.7).",
+              "given": "Bisexual flower (e.g., Hibiscus/mustard) and soaked Bengal gram (chana) seeds.",
+              "formula": "Pollination → Pollen tube growth (chemotropism) → Fertilisation → Zygote → Embryo → Seed + Fruit → Germination.",
+              "substitution": "Stamen (anther) → Stigma → Style → Ovary (ovule).",
+              "calculation": "Step 1 (Pollination): Yellowish pollen grains from anther land on the sticky stigma.\nStep 2 (Pollen tube & Fertilisation): A pollen tube grows out of the pollen grain down through the style into the ovary, delivering the male germ-cell to fuse with the female egg cell inside an ovule → forms zygote.\nStep 3 (Post-fertilisation): Zygote divides to form embryo inside ovule; ovule develops a tough coat to become a SEED; ovary ripens rapidly into a FRUIT; petals/sepals/stamens/style/stigma shrivel and fall off.\nStep 4 (Activity 7.7 — Dicot seed): Splitting soaked chana reveals two Cotyledons (food store), Plumule (future shoot), and Radicle (future root).",
+              "finalAnswer": "Anther → Stigma → Pollen tube → Ovule fertilisation → Seed (cotyledon, plumule, radicle) + Fruit.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Longitudinal Flower Structure, Pollination & Pollen-Tube Fertilisation",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "diagram",
+                  "question": "Draw a neat labelled diagram of the longitudinal section of a flower and of pollen germination on stigma."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Longitudinal Flower Structure, Pollination & Pollen-Tube Fertilisation",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "longitudinal section of flower pollen germination NCERT figure 7.7 7.8",
+              "search_video_query": "sexual reproduction in flowering plants pollination fertilisation class 10",
+              "diagram_type": "image",
+              "what_to_make": "Side-by-side labeled diagrams of Fig. 7.7 (Sepal, Petal, Stamen = Anther + Filament, Pistil = Stigma + Style + Ovary) and Fig. 7.8 (Pollen grain, Stigma, Pollen tube, Male germ-cell, Ovary, Female germ-cell)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-02",
+          "title": "Session 3: Human Reproductive Systems, Embryonic Nourishment & Reproductive Health",
+          "description": "Map puberty changes and the complete anatomy/physiology of human male and female reproductive systems (Figs. 7.10–7.11), explain implantation, placenta, and menstruation, and evaluate STD prevention and all four contraceptive categories.",
+          "subtopics": [
+            "Adolescence & puberty (common vs boy-specific vs girl-specific changes)",
+            "Male reproductive system (Fig. 7.10): scrotum, testes (sperm + testosterone), vas deferens, seminal vesicles, prostate, urethra, penis",
+            "Female reproductive system (Fig. 7.11): ovaries, oviduct/Fallopian tube (site of fertilisation), uterus (implantation), cervix, vagina",
+            "Embryo → foetus (~9 months), Placenta structure & function, and Menstruation when egg is unfertilised",
+            "Reproductive health: STDs (bacterial vs viral), 4 contraceptive methods, and ban on prenatal sex determination"
+          ],
+          "key_concepts": [
+            "Male & Female Reproductive Anatomy and Exact Organ Functions",
+            "Fertilisation in Oviduct, Placental Exchange & Menstrual Cycle",
+            "STD Classification & Four Contraceptive Categories"
+          ],
+          "success_criteria": "Can label Figs. 7.10 & 7.11 accurately, state the exact site of fertilisation (oviduct) vs implantation (uterus), explain placenta villi and menstruation, and compare all four contraceptive methods including STD protection.",
+          "common_misconceptions": [
+            "Saying fertilisation occurs in the uterus (fertilisation occurs in the OVIDUCT / FALLOPIAN TUBE; implantation & development occur in the UTERUS!).",
+            "Thinking oral pills or Copper-T protect against STDs (ONLY mechanical barrier condoms help prevent STDs!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Placenta",
+              "definition": "A special disc-shaped tissue embedded in the uterine wall containing embryonic villi surrounded by maternal blood spaces, providing a large surface area to supply glucose and O₂ to the embryo and remove its wastes.",
+              "si_units": ""
+            },
+            {
+              "concept": "Menstruation",
+              "definition": "The roughly monthly shedding of the thickened, blood-rich uterine lining along with blood and mucus through the vagina (lasting 2–8 days) when the released egg is not fertilised.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Section 7.3.3(d) & Exercise Q8 (Contraceptive Methods & Reproductive Health)",
+              "problem": "Classify the four categories of contraceptive methods with examples, mechanism of action, side-effects/limitations, and STD protection status.",
+              "given": "Contraceptive categories: Mechanical barrier, Hormonal, IUCD, Surgical.",
+              "formula": "Match each method to how it prevents sperm–egg fusion or implantation.",
+              "substitution": "Condoms, oral pills, Copper-T/loop, vasectomy/tubectomy.",
+              "calculation": "Step 1 (Mechanical Barrier — Condoms / vaginal coverings): Physically prevent sperm from reaching the egg; ONLY method that also helps prevent bacterial (gonorrhoea, syphilis) and viral (warts, HIV-AIDS) STDs.\nStep 2 (Hormonal — Oral pills): Alter hormonal balance so ovaries do NOT release eggs (prevent ovulation); can cause hormonal side-effects; no STD protection.\nStep 3 (IUCD — Loop / Copper-T): Placed in uterus to prevent pregnancy/implantation; may cause uterine irritation; no STD protection.\nStep 4 (Surgical — Blocking vas deferens in males or fallopian tubes in females): Prevents sperm/egg transfer permanently; safe long-term but surgery risks infection if done improperly; no STD protection.",
+              "finalAnswer": "Four contraceptive categories contrasted; condoms uniquely offer dual pregnancy + STD protection.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Male & Female Reproductive Anatomy and Exact Organ Functions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "conceptual",
+                  "question": "What are the functions performed by the testis in human beings? Why is the urethra called a common passage in males?"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "STD Classification & Four Contraceptive Categories",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "conceptual",
+                  "question": "What are the different methods of contraception, and what are the reasons for adopting contraceptive methods?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Male & Female Reproductive Anatomy and Exact Organ Functions",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "human male and female reproductive system NCERT figure 7.10 7.11",
+              "search_video_query": "human reproductive system class 10 NCERT animation",
+              "diagram_type": "image",
+              "what_to_make": "Clean labeled diagrams of Fig. 7.10 (Testis, Scrotum, Vas deferens, Seminal vesicle, Prostate gland, Urethra, Penis) and Fig. 7.11 (Ovary, Oviduct/Fallopian tube, Uterus, Cervix, Vagina)."
+            },
+            {
+              "concept_title": "STD Classification & Four Contraceptive Categories",
+              "preferred_tool": "draw_table",
+              "search_image_query": "contraceptive methods comparison table class 10",
+              "search_video_query": "reproductive health and contraceptive methods class 10",
+              "diagram_type": "table",
+              "what_to_make": "4-row comparison table: Category (Barrier, Hormonal, IUCD, Surgical), Examples, Mechanism, Possible Side-Effects, Protects Against STDs? (Yes only for Barrier Condoms)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

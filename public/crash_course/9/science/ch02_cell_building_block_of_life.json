@@ -1,0 +1,512 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Science",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Cell: The Building Block of Life",
+      "session_count": 3,
+      "ncert_pdf_filename": "iesc102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Microscopy, Magnification & Cell Size",
+          "Fluid-Mosaic Plasma Membrane & Osmosis",
+          "Cell Wall vs Animal Cell Plasmolysis",
+          "Prokaryotic vs Eukaryotic Cells",
+          "Cell Organelles (Nucleus, ER, Golgi, Lysosomes, Mitochondria, Plastids, Vacuoles)",
+          "Mitosis vs Meiosis, Cell Theory & Contact Inhibition"
+        ],
+        "summary_60s": [
+          "Limit of resolution of unaided human eye = 0.1 mm (at 25 cm); Total magnification = Eyepiece × Objective; Cell size (µm) = Field diameter (µm) ÷ Number of cells along diameter; Electron microscopes resolve down to nanometre scale (1 mm = 1000 µm).",
+          "Cell membrane (7–10 nm lipid bilayer + gatekeeper proteins, Fluid-Mosaic Model) is SELECTIVELY PERMEABLE, controlling osmosis (water moves from dilute/hypotonic → concentrated/hypertonic); rigid cellulose Cell Wall is FREELY PERMEABLE and prevents plant cells from bursting or shrinking externally.",
+          "Prokaryotes (1–10 µm, e.g., bacteria) have a naked nucleoid and NO membrane-bound organelles; Eukaryotes (10–100 µm, plants/animals) have a double-membrane nucleus and specialised membrane-bound organelles.",
+          "Organelle assembly line: Nucleus (DNA/chromosomes, nucleolus makes ribosomal subunits) → Ribosomes/RER (proteins) & SER (lipids/hormones) → Golgi apparatus (modifies/packages into vesicles/lysosomes) → Lysosomes (digest waste) → Mitochondria (cristae, ATP powerhouse) & Plastids (chloroplasts, chromoplasts, leucoplasts).",
+          "Both Mitochondria and Plastids are double-membrane organelles with their OWN DNA and ribosomes (bacterial evolutionary origin); mature human RBCs are enucleate (lifespan ~120 days) to pack more haemoglobin.",
+          "Classical Cell Theory (Schleiden 1838, Schwann 1839, Virchow 1855): all living beings are made of cells, cell is structural/functional unit, all cells arise from pre-existing cells. Mitosis → 2 identical diploid cells (growth/repair); Meiosis → 4 haploid gametes (variation). Loss of contact inhibition causes uncontrolled cancer tumours."
+        ],
+        "flashcards": [
+          {
+            "front": "What happens to an animal cell (RBC/cheek cell) in Hypotonic, Isotonic, and Hypertonic solutions?",
+            "back": "Hypotonic (dilute outside): water enters → cell swells (may burst). Isotonic (equal): no net change. Hypertonic (concentrated salt/sugar outside): water leaves → cell shrinks.",
+            "tag": "Osmosis Mastery"
+          },
+          {
+            "front": "Why does water NOT enter the hollowed boiled potato cup (Cup D) even with sugar inside?",
+            "back": "Boiling kills the cells and destroys the selective permeability of their plasma membranes, so osmosis cannot occur!",
+            "tag": "Classic Lab Q10"
+          },
+          {
+            "front": "How do the three types of plastids (Chloroplast, Chromoplast, Leucoplast) differ?",
+            "back": "Chloroplast: green chlorophyll for photosynthesis (stroma + discs). Chromoplast: yellow/orange/red pigments in flowers/fruits for pollinators/dispersal. Leucoplast: colourless storage of starch/oils/proteins (present even in underground roots like potato/taro!).",
+            "tag": "Plastid Trap"
+          },
+          {
+            "front": "Which two eukaryotic organelles outside the nucleus possess their own DNA and ribosomes?",
+            "back": "Mitochondria and Plastids (Chloroplasts), allowing them to make some of their own proteins.",
+            "tag": "Board Favorite"
+          },
+          {
+            "front": "Trace the synthesis and transport pathway of plasma membrane lipids and proteins.",
+            "back": "Proteins on RER + Lipids on SER → transported to Golgi apparatus (modified, sorted, packaged into vesicles) → vesicles fuse with plasma membrane.",
+            "tag": "Factory Pathway"
+          },
+          {
+            "front": "Compare Mitosis vs Meiosis (number of divisions, daughter cells, chromosome count, site).",
+            "back": "Mitosis: 1 division → 2 genetically identical daughter cells (same chromosomes); body cells (growth/repair). Meiosis: 2 divisions → 4 genetically varied gametes (HALF chromosomes); testes/ovaries/anthers.",
+            "tag": "Cell Division"
+          },
+          {
+            "front": "How does adding heavy salt/sugar to amla and lemons preserve pickles and murabbas?",
+            "back": "Creates a hypertonic medium that draws water out of spoilage bacteria/fungi by osmosis, dehydrating and preventing their growth.",
+            "tag": "Real-Life Case Q16"
+          },
+          {
+            "front": "What is Contact Inhibition, and what happens when animal cells lose it?",
+            "back": "Normal animal cells stop dividing upon touching neighbouring cells. Losing contact inhibition leads to uncontrolled cell division and tumour (cancer) formation.",
+            "tag": "New NCERT Concept"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A microscope has 10X eyepiece and 40X objective. Field diameter is 2 mm and 20 cells span it. Find total magnification and estimated size of 1 cell in µm.",
+            "answer": "Magnification = 10 × 40 = 400X. Field = 2000 µm → cell size = 2000 ÷ 20 = 100 µm.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Magnification = 400X (0.5m)",
+              "2000 µm ÷ 20 = 100 µm (0.5m)"
+            ]
+          },
+          {
+            "question": "Differentiate cell membrane and cell wall on the basis of permeability and composition.",
+            "answer": "Cell membrane: selectively permeable, made of lipid bilayer + proteins. Cell wall: freely permeable, rigid, made of cellulose in plants.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Selectively permeable vs permeable (0.5m)",
+              "Lipids+proteins vs cellulose (0.5m)"
+            ]
+          },
+          {
+            "question": "Renu says plant roots contain plastids; Rohit says roots lack plastids since they don't photosynthesise. Who is right?",
+            "answer": "Renu is right — roots contain colourless leucoplasts to store starch and nutrients (not chloroplasts).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identifies Renu as correct (0.5m)",
+              "Names leucoplasts for food/starch storage (0.5m)"
+            ]
+          },
+          {
+            "question": "What happens if all mitochondria are removed from a eukaryotic cell?",
+            "answer": "Cellular respiration halts, no ATP energy currency is produced, and all energy-requiring cellular activities stop, leading to cell death.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "No ATP / cellular respiration (0.5m)",
+              "Metabolic activities cease / cell dies (0.5m)"
+            ]
+          },
+          {
+            "question": "What would happen if human gametes were formed by mitosis instead of meiosis?",
+            "answer": "Each gamete would have full (double) chromosome count; upon fertilisation, chromosome number would double every generation (46 → 92 → 184), causing severe abnormalities.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Chromosome number would not halve (0.5m)",
+              "Doubles every generation after fertilisation (0.5m)"
+            ]
+          },
+          {
+            "question": "Why are mature human RBCs enucleate (without a nucleus), and what trade-off does this cause?",
+            "answer": "Provides maximum space for haemoglobin to carry O₂; trade-off: cannot repair or divide, so lifespan is only ~120 days.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "More space for haemoglobin / O₂ transport (0.5m)",
+              "Cannot divide/repair → ~120-day lifespan (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-17",
+          "title": "Session 1: Microscopy, Cell Membrane (Fluid-Mosaic), Osmosis & Cell Wall",
+          "description": "Exploring the origin of cells (Puga Valley thermophiles), light vs electron microscopy, estimating cell size (Activity 2.1), fluid-mosaic membrane structure, osmosis (Activity 2.2), and plant cell wall vs animal cheek cell behaviour (Activity 2.3).",
+          "subtopics": [
+            "Origin of Life (Puga Valley Thermophiles), Unicellular vs Multicellular Hierarchy",
+            "2.1 Microscopy: 0.1 mm Eye Resolution, Hooke (1665), Light vs Electron Microscopes & Activity 2.1",
+            "2.2.1 Cell Membrane: Fluid-Mosaic Lipid Bilayer, Diffusion vs Osmosis, Hypo/Iso/Hypertonic Solutions",
+            "2.2.2 Rigid Cellulose Cell Wall & Activity 2.3 (Onion/Rhoeo Leaf vs Cheek Cells in 20% Sugar)"
+          ],
+          "key_concepts": [
+            "Microscopy, Total Magnification & Cell Size Estimation (Activity 2.1)",
+            "Fluid-Mosaic Plasma Membrane, Diffusion & Osmosis (Activity 2.2)",
+            "Cell Wall vs Animal Membrane in Hypertonic Solution (Activity 2.3)"
+          ],
+          "success_criteria": "Student calculates microscope magnification and cell size in µm, explains why potato/carrots swell in plain water and shrink in 20% salt/sugar, and contrasts plant vs animal cell responses to hypertonic solutions.",
+          "common_misconceptions": [
+            "Confusing diffusion (net movement of ANY particle without needing a membrane) with osmosis (movement specifically of WATER across a selectively permeable membrane).",
+            "Thinking salt/sugar molecules enter the potato cells to make them shrink (water leaves the cells instead!).",
+            "Thinking the plant cell wall is selectively permeable (the cell wall is freely permeable; the inner plasma membrane is selectively permeable)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Osmosis",
+              "definition": "The net movement of water molecules across a selectively permeable membrane from a region of lower solute concentration (dilute) to a region of higher solute concentration (concentrated).",
+              "si_units": ""
+            },
+            {
+              "concept": "Limit of Resolution (Human Eye)",
+              "definition": "The minimum separation (about 0.1 mm at 25 cm near point) at which two nearby points can still be perceived as distinct by the unaided human eye.",
+              "si_units": "mm"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Activity 2.1 (Estimating Size of an Onion Peel Cell & Magnification)",
+              "problem": "Through a light microscope with 10X eyepiece and 10X objective, a ruler shows a circular field of view diameter of 5 mm. Twenty-five onion peel cells fit end-to-end across this diameter. Find (a) total magnification and (b) estimated size of one onion cell in µm.",
+              "given": "Eyepiece = 10X, Objective = 10X; Field diameter = 5 mm = 5 × 1000 µm = 5000 µm; Cell count = 25.",
+              "formula": "Total Magnification = Eyepiece × Objective; Cell size = Field diameter (µm) ÷ Number of cells along diameter.",
+              "substitution": "Magnification = 10 × 10; Cell size = 5000 µm ÷ 25.",
+              "calculation": "Total magnification = 100X. Estimated size of 1 onion cell = 5000 ÷ 25 = 200 µm.",
+              "finalAnswer": "Magnification = 100X; Cell size = 200 µm",
+              "unit": "µm",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Show optical multiplication 10× eyepiece × 10× objective = 100× total magnification and 5000 µm field-of-view divided across 25 onion cells = 200 µm each.",
+                "diagram_prompt": "Compound microscope optical path & circular field-of-view diagram dividing 5000 µm diameter across 25 aligned onion epidermal cells yielding 200 µm per cell at 100X."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Activity 2.2 (Potato Osmosis Experiment — Beaker A vs Beaker B)",
+              "problem": "Two equal potato pieces are weighed and placed for 1 hour in Beaker A (plain water) and Beaker B (20% salt/sugar solution). Predict and explain weight and size changes.",
+              "given": "Beaker A = hypotonic (plain water); Beaker B = hypertonic (20% salt/sugar solution); potato cells have selectively permeable plasma membranes.",
+              "formula": "Water flows by osmosis from lower solute (more water) → higher solute (less water).",
+              "substitution": "Beaker A: outside water concentration > inside cell sap → water enters cells. Beaker B: outside salt/sugar concentration > inside cell sap → water exits cells.",
+              "calculation": "Beaker A: potato swells, becomes stiff/crunchy, final mass > initial mass. Beaker B: potato shrinks, becomes limp/rubbery, final mass < initial mass.",
+              "finalAnswer": "Beaker A swells (mass increases); Beaker B shrinks (mass decreases).",
+              "unit": "g",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Contrast endosmosis in Beaker A (hypotonic water enters potato cells) against exosmosis in Beaker B (hypertonic water exits cell).",
+                "diagram_prompt": "Side-by-side potato osmosis beakers: Beaker A (Plain hypotonic water → inward water arrows → swollen firm potato) vs Beaker B (20% salt/sugar hypertonic → outward water arrows → shrunken limp potato)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Microscopy, Total Magnification & Cell Size Estimation (Activity 2.1)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 9,
+                  "type": "conceptual",
+                  "question": "Why can ribosomes (20 nm) and viruses (100 nm) be seen only with an electron microscope and not a school light microscope? Refer to the logarithmic size scale in Fig. 2.1."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Fluid-Mosaic Plasma Membrane, Diffusion & Osmosis (Activity 2.2)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 26,
+                  "type": "competency",
+                  "question": "Explain the four-potato-cup osmosis experiment (Cup A empty, Cup B sugar, Cup C salt, Cup D boiled potato + sugar): why does water gather in B and C, why is Cup A needed, and why does water NOT gather in A and D? (Exercise Q10)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Cell Wall vs Animal Membrane in Hypertonic Solution (Activity 2.3)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "diagram",
+                  "question": "Compare onion/Rhoeo leaf cells (stained with safranin) and human cheek cells (stained with methylene blue) before and after adding 20% sugar solution (Fig. 2.8–2.9)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Microscopy, Total Magnification & Cell Size Estimation (Activity 2.1)",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "compound light microscope labeled parts diagram",
+              "search_video_query": "animated short video how light microscope works",
+              "diagram_type": "image",
+              "what_to_make": "Labeled compound microscope (eyepiece, body tube, objective lens, coarse/fine adjustment knobs, stage, mirror) paired with logarithmic size bar from atoms (0.1 nm) → viruses (100 nm) → cells (10–100 µm) → eye limit (0.1 mm)."
+            },
+            {
+              "concept_title": "Fluid-Mosaic Plasma Membrane, Diffusion & Osmosis (Activity 2.2)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "fluid mosaic lipid bilayer osmosis tonicity",
+              "search_video_query": "animated short video osmosis hypotonic hypertonic isotonic",
+              "diagram_type": "table",
+              "what_to_make": "3-row tonicity visual table (Fig. 2.6) showing RBCs in Isotonic (no net water shift), Hypotonic (water in → swells), and Hypertonic (water out → shrinks), alongside Fig. 2.7 lipid bilayer with embedded gatekeeper proteins."
+            },
+            {
+              "concept_title": "Cell Wall vs Animal Membrane in Hypertonic Solution (Activity 2.3)",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "plasmolysis plant cell versus cheek cell",
+              "search_video_query": "animated short video plasmolysis plant cell wall",
+              "diagram_type": "image",
+              "what_to_make": "Side-by-side comparison of Rhoeo leaf cell in 20% sugar (outer cellulose wall stays rectangular while inner plasma membrane pulls away) vs human cheek cell (entire cell shrivels irregularly without a wall)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-18",
+          "title": "Session 2: Prokaryotes vs Eukaryotes & The Living Cell Factory (Organelles)",
+          "description": "Contrasting prokaryotic bacteria against eukaryotic plant and animal cells (Tables 2.1–2.2) and mapping every organelle's structure-function link inside the coordinated cellular factory.",
+          "subtopics": [
+            "2.3 Prokaryotic vs Eukaryotic Cells (Nucleoid vs True Nucleus, Acellular Viruses/Viroids/Prions)",
+            "Nucleus (Nuclear Pores, Nucleolus, Chromatin → Chromosomes → DNA → Genes, Enucleate RBCs)",
+            "Endomembrane Factory: Ribosomes, RER vs SER, Golgi Apparatus (Camillo Golgi) & Lysosomes",
+            "Energy & Storage Organelles: Mitochondria (Cristae, ATP), Plastids (Chloro/Chromo/Leucoplasts) & Central Vacuole"
+          ],
+          "key_concepts": [
+            "Prokaryotic vs Eukaryotic & Plant vs Animal Cell Architecture",
+            "Nucleus, DNA Packaging & Protein-Lipid Secretion Pathway (ER → Golgi → Lysosome)",
+            "Mitochondria (ATP), Plastids (3 Types) & Plant Central Vacuole"
+          ],
+          "success_criteria": "Student classifies bacterial, plant, and animal cell features cleanly, traces proteins/lipids from RER/SER through Golgi to plasma membrane, and links structural features (cristae, stroma, large sap vacuole) directly to function.",
+          "common_misconceptions": [
+            "Assuming bacteria have mitochondria or a nuclear membrane (prokaryotes have ribosomes and a naked nucleoid, but ZERO membrane-bound organelles).",
+            "Thinking only chloroplasts are plastids (chromoplasts give flower/fruit colours and leucoplasts store starch/oils/proteins in roots).",
+            "Assuming SER synthesises cellulose (SER synthesises lipids and hormones; cellulose cell wall is NOT an SER lipid product — Exercise Q11 trap!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Prokaryotic vs Eukaryotic Cell",
+              "definition": "Prokaryotic cells (1–10 µm) lack a nuclear membrane (DNA lies in a nucleoid) and membrane-bound organelles; eukaryotic cells (10–100 µm) possess a true membrane-bound nucleus and specialised membrane-bound organelles.",
+              "si_units": "µm"
+            },
+            {
+              "concept": "ATP (Adenosine Triphosphate)",
+              "definition": "The chemical energy currency generated inside mitochondria during cellular respiration and spent to drive cellular activities.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Section 2.3.1 & Exercise Q14 (Membrane Biogenesis Pathway)",
+              "problem": "Trace how proteins and lipids required to build or repair the plasma membrane are manufactured, processed, and delivered.",
+              "given": "Plasma membrane consists of a lipid bilayer with embedded proteins.",
+              "formula": "DNA instruction (Nucleus) → Synthesis (RER/SER) → Modification & Packaging (Golgi) → Vesicle transport → Fusion with plasma membrane.",
+              "substitution": "Ribosomes on RER synthesise membrane proteins; SER synthesises membrane lipids.",
+              "calculation": "Both proteins and lipids move from ER to the stacked sacs of the Golgi apparatus, where they are modified, sorted, and packed into membrane-bound vesicles that travel to and fuse with the plasma membrane.",
+              "finalAnswer": "RER (proteins) + SER (lipids) → Golgi apparatus (packaging into vesicles) → Plasma membrane.",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Trace intracellular membrane-biogenesis pathway from Rough & Smooth ER through Golgi cisternae to the plasma membrane.",
+                "diagram_prompt": "Cell endomembrane pathway diagram: Nucleus → Rough ER (proteins) + Smooth ER (lipids) → Transport vesicles → Golgi apparatus (sorting/packaging) → Secretory vesicle → Plasma membrane."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Prokaryotic vs Eukaryotic & Plant vs Animal Cell Architecture",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 26,
+                  "type": "conceptual",
+                  "question": "Complete the presence/absence comparison for Chromosome, Nucleus, Mitochondria, Golgi complex, and Chromoplasts in bacterial vs animal cells (Exercise Q9)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Nucleus, DNA Packaging & Protein-Lipid Secretion Pathway (ER → Golgi → Lysosome)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 25,
+                  "type": "diagram",
+                  "question": "In Fig. 2.20, identify labelled parts (a) to (g) (mitochondrion, nucleus, Golgi body, chloroplast, cell wall, cell membrane, vacuole) and match each to its function (Exercise Q3)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Mitochondria (ATP), Plastids (3 Types) & Plant Central Vacuole",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 25,
+                  "type": "conceptual",
+                  "question": "Compare mitochondria and chloroplasts structurally and functionally (Exercise Q6), and explain why a cell has many small mitochondria instead of one giant mitochondrion (surface area — Pause and Ponder Q6)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Prokaryotic vs Eukaryotic & Plant vs Animal Cell Architecture",
+              "preferred_tool": "draw_table",
+              "search_image_query": "bacterial plant animal cell comparison table",
+              "search_video_query": "animated short video prokaryotic vs eukaryotic cell",
+              "diagram_type": "table",
+              "what_to_make": "Master comparison matrix merging Tables 2.1 & 2.2: Size, Nucleus/Nucleoid, Cell Wall, Ribosomes, Membrane-Bound Organelles, Plastids, Central Vacuole across Bacteria, Plant, and Animal cells."
+            },
+            {
+              "concept_title": "Nucleus, DNA Packaging & Protein-Lipid Secretion Pathway (ER → Golgi → Lysosome)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "endoplasmic reticulum golgi apparatus vesicles pathway",
+              "search_video_query": "animated short video protein transport er golgi",
+              "diagram_type": "flowchart",
+              "what_to_make": "Factory pipeline flowchart (Fig. 2.13): Nucleus (DNA → ribosomal subunits from nucleolus) → RER (proteins) & SER (lipids/hormones) → Golgi Apparatus (modify, sort, package) → Secretory Vesicles (plasma membrane) & Lysosomes (clean-up)."
+            },
+            {
+              "concept_title": "Mitochondria (ATP), Plastids (3 Types) & Plant Central Vacuole",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "mitochondrion cristae chloroplast stroma labeled diagram",
+              "search_video_query": "animated short video mitochondria and chloroplast structure",
+              "diagram_type": "image",
+              "what_to_make": "Side-by-side cutaway diagrams (Figs. 2.14–2.15): Mitochondrion (outer smooth membrane, folded inner cristae, circular DNA, ribosomes) vs Chloroplast (double membrane, semi-fluid stroma, chlorophyll-bearing stacked discs, DNA, ribosomes)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-19",
+          "title": "Session 3: Cell Division (Mitosis & Meiosis), Cell Theory, Cancer & Competency Cases",
+          "description": "Examining actively dividing onion root tip cells (Activity 2.5), comparing mitosis vs meiosis, stating Classical Cell Theory, understanding contact inhibition, PCD, totipotency, and solving high-yield end-of-chapter cases.",
+          "subtopics": [
+            "2.4 Onion Root Tip Squash (Activity 2.5) & Why Cells Divide",
+            "2.4.1 Mitosis (2 Identical Daughter Cells) vs Meiosis (4 Haploid Gametes, Variation)",
+            "2.5 Classical Cell Theory (Schleiden, Schwann, Virchow), Totipotency (Haberlandt) & Arun Kumar Sharma",
+            "2.5.1 Controlled Cell Lifespan, Contact Inhibition, Programmed Cell Death (PCD) & Cancer Tumours"
+          ],
+          "key_concepts": [
+            "Mitosis vs Meiosis: Chromosome Number & Biological Role",
+            "Classical Cell Theory, Totipotency & Synthetic Biology (Venter)",
+            "Contact Inhibition, Programmed Cell Death (PCD) & Agro-Processing Osmosis Case"
+          ],
+          "success_criteria": "Student contrasts mitosis and meiosis cleanly, explains consequences of division errors (tumours vs genetic disorders), states all three Cell Theory tenets, and applies osmosis to food preservation.",
+          "common_misconceptions": [
+            "Thinking plants show contact inhibition like animals (plants have rigid cell walls and do NOT show contact inhibition, following a different growth pattern).",
+            "Confusing mitosis (1 division → 2 identical cells, same chromosome count) with meiosis (2 divisions → 4 varied cells, half chromosome count)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Cell Theory",
+              "definition": "The unifying biological principle (Schleiden, Schwann, Virchow): (1) all living organisms consist of one or more cells; (2) the cell is the basic structural and functional unit of life; (3) all cells arise from pre-existing cells.",
+              "si_units": ""
+            },
+            {
+              "concept": "Contact Inhibition",
+              "definition": "The regulatory property of normal animal cells by which cell division stops once cells come into contact with neighbouring cells; loss of this control produces cancerous tumours.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 27,
+              "exact_heading": "Exercise Q16 (Case Study — Deepa's Amla & Lemon Pickles/Murabba)",
+              "problem": "Farmer Deepa preserves excess amla and lemons by adding high concentrations of salt, sugar, or jaggery. Identify the scientific principle and explain how it prevents microbial spoilage.",
+              "given": "Fruits + high-concentration salt/sugar/jaggery solution stored in sealed glass bottles.",
+              "formula": "Osmosis in a hypertonic external medium draws intracellular water out of living cells.",
+              "substitution": "External solute concentration (salt/sugar) >> internal solute concentration of spoilage bacteria and fungi.",
+              "calculation": "Water rapidly exits bacterial and fungal cells across their plasma membranes by osmosis, dehydrating them so they cannot metabolise, grow, or multiply — extending shelf life without wastage.",
+              "finalAnswer": "Principle: Osmosis (hypertonic medium dehydrates spoilage microbes).",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Illustrate exosmosis across bacterial cell membrane in concentrated salt pickle or sugar jam preventing microbial spoilage.",
+                "diagram_prompt": "Bacterial cell immersed in hypertonic salt/sugar solution with outward water-loss arrows across semipermeable membrane causing plasmolysis/dehydration."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Mitosis vs Meiosis: Chromosome Number & Biological Role",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 22,
+                  "type": "competency",
+                  "question": "If human skin cells divided by meiosis instead of mitosis, what would happen to a healing cut (Pause and Ponder Q7)? Conversely, what would happen if gametes formed by mitosis (Exercise Q15)?"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Classical Cell Theory, Totipotency & Synthetic Biology (Venter)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 23,
+                  "type": "conceptual",
+                  "question": "State the three postulates of Classical Cell Theory with their contributors (1838, 1839, 1855), and explain Haberlandt's concept of totipotency."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Contact Inhibition, Programmed Cell Death (PCD) & Agro-Processing Osmosis Case",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 26,
+                  "type": "conceptual",
+                  "question": "Which phenomenon inhibits tumour formation in humans? Can plants develop tumours? Explain. Also state the role of Programmed Cell Death (PCD) in finger formation. (Exercise Q13)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Mitosis vs Meiosis: Chromosome Number & Biological Role",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "mitosis versus meiosis chromosome division diagram",
+              "search_video_query": "animated short video mitosis vs meiosis class 9",
+              "diagram_type": "flowchart",
+              "what_to_make": "Side-by-side branching diagrams (Figs. 2.18–2.19): Mitosis (1 parent 2n → 1 division → 2 identical 2n cells) vs Meiosis (1 parent 2n → Division I halving → Division II → 4 varied n gametes)."
+            },
+            {
+              "concept_title": "Classical Cell Theory, Totipotency & Synthetic Biology (Venter)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "cell theory timeline scientists discovery table",
+              "search_video_query": "animated short video history of cell theory",
+              "diagram_type": "table",
+              "what_to_make": "Timeline table: 1665 Hooke (cork cells), 1838 Schleiden (all plants), 1839 Schwann (all animals), 1855 Virchow (pre-existing cells), 1902 Haberlandt (totipotency), 2010 Venter (synthetic DNA in Mycoplasma)."
+            },
+            {
+              "concept_title": "Contact Inhibition, Programmed Cell Death (PCD) & Agro-Processing Osmosis Case",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "contact inhibition normal versus cancer cells",
+              "search_video_query": "animated short video contact inhibition cancer cells",
+              "diagram_type": "shape",
+              "what_to_make": "Two petri dishes: Left shows normal animal cells forming a single neat monolayer and halting upon contact (contact inhibition); Right shows cancer cells piling uncontrollably into a multi-layered tumour mass."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

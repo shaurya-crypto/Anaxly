@@ -1,0 +1,789 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 12,
+      "chapter_title": "Quadrilaterals",
+      "session_count": 3,
+      "ncert_pdf_filename": "iemh204.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-19",
+          "2027-01-19",
+          "2027-01-20"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Convex vs Non-Convex 4-gons",
+          "Parallelogram Theorems & Converses (Theorems 1–5)",
+          "Midpoint Theorem & Converse (Theorems 6–7)",
+          "Centroid Theorem 2:1 Ratio (Theorem 8)",
+          "Varignon Parallelogram (Theorem 9)",
+          "Plane Tiling with Any 4-gon"
+        ],
+        "summary_60s": [
+          "A quadrilateral ABCD is convex if all internal angles are < 180°, equivalently its diagonals AC and BD intersect internally.",
+          "Four Converse Tests prove a 4-gon is a parallelogram: (1) opposite sides equal (SSS), (2) opposite angles equal (sum 360° → co-interior 180°), (3) diagonals bisect each other (SAS), or (4) one pair of opposite sides equal and parallel (ASA).",
+          "Midpoint Theorem (Th. 6): Segment PQ joining midpoints of AB and AC satisfies PQ ∥ BC and PQ = BC ÷ 2. Converse (Th. 7): Line through midpoint P of AB parallel to BC bisects AC.",
+          "Centroid Theorem (Th. 8): All three medians of △ABC are concurrent at centroid M, which divides every median in ratio 2 : 1 (longer part toward vertex).",
+          "Varignon's Theorem (Th. 9): Joining midpoints P, Q, R, S of ANY quadrilateral (even non-convex or self-intersecting) always forms a parallelogram PQRS.",
+          "ANY 4-gon tiles the plane without gaps or overlaps (since ∠1 + ∠2 + ∠3 + ∠4 = 360°), constructible via 180° rotations around edge midpoints or a Varignon parallelogram grid."
+        ],
+        "flashcards": [
+          {
+            "front": "What are the two equivalent ways to identify a convex quadrilateral?",
+            "back": "(1) Every internal angle is strictly less than 180°, OR (2) Its two diagonals intersect each other.",
+            "tag": "Core Concept"
+          },
+          {
+            "front": "Why is ABCD a valid name for a quadrilateral, while ACBD is NOT?",
+            "back": "Vertices must be listed in cyclic order around the boundary (8 valid names: ABCD, BCDA, CDAB, DABC, DCBA, ADCB, BADC, CBAD). Listing ACBD swaps sides with diagonals.",
+            "tag": "Naming Trap"
+          },
+          {
+            "front": "State the Equal Parallel Sides Test (Theorem 5) for a parallelogram.",
+            "back": "If ONE pair of opposite sides of a quadrilateral is both equal in length and parallel (e.g., AB ∥ DC and AB = DC), then the quadrilateral is a parallelogram.",
+            "tag": "High-Yield Theorem"
+          },
+          {
+            "front": "What shape is formed by the four angle bisectors of a non-rhombus parallelogram ABCD (AB ≠ BC)?",
+            "back": "A rectangle (adjacent angles of parallelogram sum to 180°, so halves sum to 90°; if AB = BC, all four bisectors meet at a single point!).",
+            "tag": "Exam Favorite"
+          },
+          {
+            "front": "How does the second proof of Theorem 7 (Converse of Midpoint Theorem) avoid repeating triangle congruence?",
+            "back": "Let M be the true midpoint of AC; by Midpoint Theorem PM ∥ BC. Since only ONE unique line through P is parallel to BC, line PM must coincide with line PQ → M = Q.",
+            "tag": "Smart Proof"
+          },
+          {
+            "front": "What condition on the diagonals AC and BD of quadrilateral ABCD makes its Varignon parallelogram PQRS a (a) rhombus, (b) square?",
+            "back": "(a) AC = BD makes PQRS a rhombus (so PR ⊥ QS). (b) AC = BD AND AC ⊥ BD makes PQRS a square.",
+            "tag": "Varignon Extension"
+          },
+          {
+            "front": "State the Trapezium Midpoint Theorem for AB ∥ DC with E, F midpoints of AD, BC.",
+            "back": "EF ∥ AB ∥ DC and EF = (AB + CD) ÷ 2.",
+            "tag": "Formula"
+          },
+          {
+            "front": "Why can't regular pentagons tile the plane, whereas ANY irregular 4-gon can?",
+            "back": "Each angle of a regular pentagon is 108°, and 360° ÷ 108° = 3.33... is not an integer (leaves a 36° gap). In any 4-gon, ∠1 + ∠2 + ∠3 + ∠4 = 360° exactly.",
+            "tag": "Tiling Logic"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If the diagonals of a quadrilateral are equal in length, must it be a rectangle? If No, what extra condition makes it Yes?",
+            "answer": "No (e.g., an isosceles trapezium or kite can have equal diagonals). Extra condition: diagonals must also bisect each other (i.e., it must be a parallelogram).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "States No with counterexample (0.5m)",
+              "Adds 'diagonals bisect each other' / 'is a parallelogram' (0.5m)"
+            ]
+          },
+          {
+            "question": "In △ABC, median CP has length 15 cm and M is the centroid. Find CM and MP.",
+            "answer": "CM : MP = 2 : 1 → CM = (2 ÷ 3) × 15 = 10 cm, MP = (1 ÷ 3) × 15 = 5 cm.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Uses Centroid 2 : 1 ratio (0.5m)",
+              "CM = 10 cm, MP = 5 cm (0.5m)"
+            ]
+          },
+          {
+            "question": "In trapezium ABCD (AB ∥ DC), AB = 8 cm and DC = 14 cm. Find the length of segment EF joining midpoints of non-parallel sides AD and BC.",
+            "answer": "EF = (AB + DC) ÷ 2 = (8 + 14) ÷ 2 = 11 cm.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "States EF = (AB + DC) ÷ 2 (0.5m)",
+              "Computes 11 cm (0.5m)"
+            ]
+          },
+          {
+            "question": "How many diagonals does a 7-gon (heptagon) have? State the general n-gon formula.",
+            "answer": "Formula: n(n − 3) ÷ 2. For n = 7: 7 × 4 ÷ 2 = 14 diagonals.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Formula n(n − 3) ÷ 2 (0.5m)",
+              "Substitutes n = 7 → 14 diagonals (0.5m)"
+            ]
+          },
+          {
+            "question": "In quadrilateral ABCD, P, Q, R, S are midpoints of AB, BC, CD, DA. If diagonals AC = 12 cm and BD = 16 cm, find the perimeter of Varignon parallelogram PQRS.",
+            "answer": "PQ = SR = AC ÷ 2 = 6 cm; QR = PS = BD ÷ 2 = 8 cm. Perimeter = 2(6 + 8) = 28 cm.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Applies Midpoint Theorem: sides are 6 cm and 8 cm (0.5m)",
+              "Perimeter = 28 cm (0.5m)"
+            ]
+          },
+          {
+            "question": "Can a quadrilateral have side lengths 2, 5, 11, and 100? What is the valid range for the 4th side d?",
+            "answer": "No (100 > 2 + 5 + 11 = 18). For a 4-gon, each side must be less than the sum of the other three: 11 < 2 + 5 + d → d > 4, and d < 2 + 5 + 11 = 18, so 4 < d < 18.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "States No since 100 ≥ 18 (0.5m)",
+              "Derives 4 < d < 18 (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-19",
+          "title": "Session 1: Precise Definition of 4-gons, Convexity & Parallelogram Theorems 1–5",
+          "description": "Establishing the rigorous planar definition of a quadrilateral, classifying convex vs non-convex vs self-intersecting 4-gons, and proving all four converse tests for parallelograms.",
+          "subtopics": [
+            "12.1 Precise Definition of a Quadrilateral (NOPE, SILY, DART, CUTS, OPENS, BENT)",
+            "Convex vs Non-Convex 4-gons & Mechanical 4-Bar Linkages",
+            "12.2 Theorem 1: Properties of a Parallelogram (ASA & Co-Interior Proofs)",
+            "Theorems 2, 3, 4, 5: Four Converse Tests for a Parallelogram"
+          ],
+          "key_concepts": [
+            "Rigorous Classification of 4-gons & Convexity Tests",
+            "Theorem 1: Core Properties of a Parallelogram",
+            "Theorems 2–4: Backward-Retracing Proofs of Parallelogram Converses",
+            "Theorem 5 (Equal Parallel Sides Test) & Special Parallelograms"
+          ],
+          "success_criteria": "Student distinguishes convex, non-convex, self-intersecting, and skew 4-gons, and proves all four converse tests for parallelograms (Theorems 2–5) using SSS, SAS, ASA, and co-interior angle rules.",
+          "common_misconceptions": [
+            "Assuming that having one pair of opposite sides parallel and the OTHER pair equal (like an isosceles trapezium) makes a parallelogram — Theorem 5 requires the SAME pair to be both equal and parallel.",
+            "Believing 'a rhombus with perpendicular diagonals is a square' is true (False — EVERY rhombus already has perpendicular diagonals; equal diagonals or a 90° angle is needed for a square)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Quadrilateral (Definition 1)",
+              "definition": "For four distinct points A, B, C, D in a plane, the union of segments AB, BC, CD, and DA such that every point on them other than A, B, C, D lies on exactly one of the four segments.",
+              "si_units": ""
+            },
+            {
+              "concept": "Convex Quadrilateral",
+              "definition": "A planar non-self-intersecting quadrilateral whose four internal angles are all strictly less than 180° (equivalently, its diagonals intersect).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 58,
+              "exact_heading": "Theorem 2 (Converse of Opposite Sides Property)",
+              "problem": "Prove that if the opposite sides of a quadrilateral ABCD are equal in length (AB = DC and AD = BC), then ABCD is a parallelogram.",
+              "given": "Quadrilateral ABCD with AB = DC and AD = BC; draw diagonal AC.",
+              "formula": "SSS Triangle Congruence + Converse of Alternate Interior Angles Theorem.",
+              "substitution": "In △ACD and △CAB: AD = CB (given), CD = AB (given), AC = CA (common side).",
+              "calculation": "By SSS congruence, △ACD ≅ △CAB. By CPCT: ∠DCA = ∠BAC (alternate interior angles for AB, DC with transversal AC) → AB ∥ DC; and ∠DAC = ∠BCA (alternate interior angles for AD, BC with transversal AC) → AD ∥ BC. Both pairs of opposite sides are parallel.",
+              "finalAnswer": "ABCD is a parallelogram.",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot parallelogram ABCD with opposite sides equal and diagonal AC creating congruent triangles △ACD ≅ △CAB by SSS.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [5, 0], [6, 3], [1, 3]], "color": "#38bdf8", "label": "Parallelogram ABCD" }
+                  ],
+                  "segments": [
+                    { "from": [0, 0], "to": [6, 3], "color": "#f59e0b", "label": "Diagonal AC" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "A" },
+                    { "x": 5, "y": 0, "label": "B" },
+                    { "x": 6, "y": 3, "label": "C" },
+                    { "x": 1, "y": 3, "label": "D" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 58,
+              "exact_heading": "Theorem 3 (Converse of Opposite Angles Property)",
+              "problem": "Prove that if the opposite angles of quadrilateral ABCD are equal (∠A = ∠C and ∠B = ∠D), then ABCD is a parallelogram.",
+              "given": "Quadrilateral ABCD with ∠A = ∠C = x and ∠B = ∠D = y.",
+              "formula": "Angle sum of a quadrilateral = 360°; Co-interior angles summing to 180° imply parallel lines.",
+              "substitution": "x + y + x + y = 360° → 2(x + y) = 360°.",
+              "calculation": "Dividing by 2 gives x + y = 180°, so ∠A + ∠B = 180° and ∠B + ∠C = 180°. Taking AB as transversal for AD and BC, ∠A + ∠B = 180° → AD ∥ BC. Taking BC as transversal for AB and DC, ∠B + ∠C = 180° → AB ∥ DC.",
+              "finalAnswer": "ABCD is a parallelogram.",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot parallelogram ABCD marking equal opposite angle pairs (∠A = ∠C = x, ∠B = ∠D = y) whose adjacent sum x + y = 180° proves AD ∥ BC and AB ∥ DC.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [5, 0], [6, 3], [1, 3]], "color": "#22c55e", "label": "ABCD (x + y = 180°)" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "A (x)" },
+                    { "x": 5, "y": 0, "label": "B (y)" },
+                    { "x": 6, "y": 3, "label": "C (x)" },
+                    { "x": 1, "y": 3, "label": "D (y)" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 59,
+              "exact_heading": "Theorem 5 (Equal Parallel Sides Test)",
+              "problem": "Prove that a quadrilateral ABCD with one pair of opposite sides equal and parallel (AB ∥ DC and AB = DC) is a parallelogram.",
+              "given": "Quadrilateral ABCD with AB ∥ DC and AB = DC; diagonals AC and BD intersect at E.",
+              "formula": "Alternate interior angles + ASA Congruence + Theorem 4 (diagonals bisecting each other).",
+              "substitution": "In △EAB and △ECD: ∠EAB = ∠ECD (alternate interior, AB ∥ DC), AB = CD (given), ∠EBA = ∠EDC (alternate interior, AB ∥ DC).",
+              "calculation": "By ASA congruence, △EAB ≅ △ECD. By CPCT, EA = EC and EB = ED, so diagonals AC and BD bisect each other at E. By Theorem 4, ABCD is a parallelogram.",
+              "finalAnswer": "ABCD is a parallelogram.",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot diagonals AC and BD intersecting at E(3, 1.5) where ASA congruence △EAB ≅ △ECD proves EA = EC and EB = ED.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [5, 0], [6, 3], [1, 3]], "color": "#38bdf8", "label": "ABCD" }
+                  ],
+                  "segments": [
+                    { "from": [0, 0], "to": [6, 3], "color": "#ef4444", "label": "EA = EC" },
+                    { "from": [5, 0], "to": [1, 3], "color": "#22c55e", "label": "EB = ED" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "A" },
+                    { "x": 5, "y": 0, "label": "B" },
+                    { "x": 6, "y": 3, "label": "C" },
+                    { "x": 1, "y": 3, "label": "D" },
+                    { "x": 3, "y": 1.5, "label": "E (Midpoint)" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Rigorous Classification of 4-gons & Convexity Tests",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 56,
+                  "type": "reasoning",
+                  "question": "In quadrilateral ABCD, if AB ∥ DC, can ABCD be non-convex? What if instead AB = CD? What if instead ∠A = ∠C? (Exercise Set 12.1, Q3)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Theorem 1: Core Properties of a Parallelogram",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 60,
+                  "type": "proof",
+                  "question": "The diagonal AC of a parallelogram ABCD bisects ∠A. Show that it also bisects ∠C and that ABCD is a rhombus. (Exercise Set 12.2, Q2)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Theorems 2–4: Backward-Retracing Proofs of Parallelogram Converses",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 59,
+                  "type": "proof",
+                  "question": "Prove Theorem 4: If the diagonals AC and BD of quadrilateral ABCD bisect each other at E, then ABCD is a parallelogram (using SAS congruence)."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Theorem 5 (Equal Parallel Sides Test) & Special Parallelograms",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 60,
+                  "type": "proof",
+                  "question": "Let ABCD be a parallelogram with AB ≠ BC. Show that the pairwise intersections of its four angle bisectors form a rectangle (Fig. 12.11). Why is AB ≠ BC required? (Exercise Set 12.2, Q4)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Rigorous Classification of 4-gons & Convexity Tests",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "convex non convex quadrilateral diagonals diagram",
+              "search_video_query": "convex vs concave quadrilaterals class 9 ncert",
+              "diagram_type": "geometry_comparison",
+              "what_to_make": "Draw Fig. 12.4–12.5 side-by-side: Convex ABCD (all angles < 180°, dashed diagonals AC & BD intersecting inside) vs Non-convex DART (reflex ∠D > 180°, dashed diagonal AT outside and DR inside, not intersecting), plus Venn diagram of 4-gons."
+            },
+            {
+              "concept_title": "Theorem 1: Core Properties of a Parallelogram",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "parallelogram properties angles diagonals proof diagram",
+              "search_video_query": "properties of parallelogram theorems class 9",
+              "diagram_type": "geometry_proof_diagram",
+              "what_to_make": "Three-panel parallelogram ABCD (Fig. 12.6): (a) diagonal AC with alternate interior angle arcs for ASA; (b) angles x, 180° − x, x, 180° − x; (c) both diagonals meeting at E with tick marks EA = EC, EB = ED."
+            },
+            {
+              "concept_title": "Theorems 2–4: Backward-Retracing Proofs of Parallelogram Converses",
+              "preferred_tool": "draw_table",
+              "search_image_query": "parallelogram converse tests congruence proof table",
+              "search_video_query": "four ways to prove a parallelogram class 9",
+              "diagram_type": "theorem_summary_table",
+              "what_to_make": "Table summarizing Theorems 2, 3, 4, 5: Given Condition, Key Congruence/Tool (SSS, Angle Sum 360°, SAS, ASA), Intermediate Deduction, Conclusion (AB ∥ DC & AD ∥ BC)."
+            },
+            {
+              "concept_title": "Theorem 5 (Equal Parallel Sides Test) & Special Parallelograms",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "angle bisectors of parallelogram form rectangle",
+              "search_video_query": "angle bisectors of parallelogram form rectangle proof",
+              "diagram_type": "geometry_proof_diagram",
+              "what_to_make": "Draw Fig. 12.11: Parallelogram ABCD (AB > BC) with all four interior angle bisectors drawn, intersecting at P, Q, R, S and clearly marking 90° right-angle boxes at P, Q, R, S."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-19",
+          "title": "Session 2: Midpoint Theorem, Converse, Centroid Theorem & Varignon's Theorem",
+          "description": "Mastering the three geometric powerhouses built from parallelograms: the Midpoint Theorem and its Converse, the 2:1 Centroid Theorem for triangle medians, and Varignon's parallelogram.",
+          "subtopics": [
+            "12.3 Real-World Parallelogram Linkages (Watt Linkage & Pantograph)",
+            "12.3.1 Theorem 6 (Midpoint Theorem) & Theorem 7 (Converse — Two Proofs)",
+            "12.3.2 Theorem 8 (Centroid Theorem: Concurrency & 2 : 1 Ratio)",
+            "Theorem 9 (Varignon's Theorem: Midpoints of Any Quadrilateral)"
+          ],
+          "key_concepts": [
+            "Theorem 6: Midpoint Theorem & Auxiliary Parallel Construction",
+            "Theorem 7: Converse of Midpoint Theorem (Two Proofs)",
+            "Theorem 8: Centroid Theorem (Concurrency & 2 : 1 Division)",
+            "Theorem 9: Varignon Parallelogram & Midpoint Quadrilaterals"
+          ],
+          "success_criteria": "Student reproduces the auxiliary-line proof of Theorem 6, both proofs of Theorem 7, the bisecting-median proof of Theorem 8, and applies Varignon's theorem to identify rectangles, rhombi, and squares.",
+          "common_misconceptions": [
+            "Thinking the Midpoint Theorem only gives PQ ∥ BC and forgetting PQ = BC ÷ 2.",
+            "In Centroid Theorem, reversing the 2 : 1 ratio (putting the longer part toward the side midpoint instead of the vertex).",
+            "Thinking Theorem 9 (Varignon's Theorem) only works for convex quadrilaterals — the Midpoint Theorem on diagonals AC and BD works even for non-convex and self-intersecting 4-gons!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Midpoint Theorem (Theorem 6)",
+              "definition": "The line segment joining the midpoints of any two sides of a triangle is parallel to the third side and equal to half its length.",
+              "si_units": ""
+            },
+            {
+              "concept": "Centroid of a Triangle (Theorem 8)",
+              "definition": "The unique point of concurrence of all three medians of a triangle, dividing each median in the ratio 2 : 1 with the longer segment adjacent to the vertex.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 62,
+              "exact_heading": "Theorem 6 (Midpoint Theorem Proof)",
+              "problem": "In △ABC, P and Q are midpoints of AB and AC respectively. Prove that PQ ∥ BC and PQ = BC ÷ 2.",
+              "given": "AP = PB and AQ = QC in △ABC.",
+              "formula": "Construct line l through C parallel to BA meeting extended PQ at R; use AAS congruence and Theorem 5.",
+              "substitution": "In △APQ and △CRQ: AQ = CQ (given), ∠AQP = ∠CQR (vertically opposite), ∠APQ = ∠CRQ (alternate interior, AP ∥ RC).",
+              "calculation": "By AAS, △APQ ≅ △CRQ → PQ = QR and CR = AP. Since AP = BP, CR = BP, and by construction CR ∥ BP. By Theorem 5 (equal parallel sides test), BCRP is a parallelogram. Thus PR ∥ BC (so PQ ∥ BC) and PR = BC → 2PQ = BC → PQ = BC ÷ 2.",
+              "finalAnswer": "PQ ∥ BC and PQ = BC ÷ 2",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot △ABC with midpoints P(1, 3) of AB and Q(4, 3) of AC demonstrating Mid-Point Theorem PQ ∥ BC and PQ = BC ÷ 2.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[2, 6], [0, 0], [6, 0]], "color": "#38bdf8", "label": "△ABC" }
+                  ],
+                  "segments": [
+                    { "from": [1, 3], "to": [4, 3], "color": "#ef4444", "label": "PQ = 3 (BC ÷ 2)" },
+                    { "from": [0, 0], "to": [6, 0], "color": "#22c55e", "label": "BC = 6" }
+                  ],
+                  "points": [
+                    { "x": 2, "y": 6, "label": "A" },
+                    { "x": 0, "y": 0, "label": "B" },
+                    { "x": 6, "y": 0, "label": "C" },
+                    { "x": 1, "y": 3, "label": "P" },
+                    { "x": 4, "y": 3, "label": "Q" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 65,
+              "exact_heading": "Theorem 8 (Centroid Theorem Proof)",
+              "problem": "Prove that the three medians AR, BQ, and CP of △ABC are concurrent at a single point M that divides each median in the ratio 2 : 1.",
+              "given": "P, Q, R are midpoints of AB, AC, BC; medians CP and BQ intersect at M.",
+              "formula": "Let X, Y be midpoints of BM, CM. Apply Midpoint Theorem (Th. 6) to △ABC and △MBC, then ASA congruence.",
+              "substitution": "In △ABC: PQ ∥ BC and PQ = BC ÷ 2. In △MBC: XY ∥ BC and XY = BC ÷ 2.",
+              "calculation": "Hence PQ ∥ XY and PQ = XY. In △MPQ and △MYX: ∠MPQ = ∠MYX and ∠MQP = ∠MXY (alternate interior, PQ ∥ XY) and PQ = XY → △MPQ ≅ △MYX by ASA. Thus MQ = MX = XB (since X bisects BM) and MP = MY = YC (since Y bisects CM), giving BM : MQ = 2 : 1 and CM : MP = 2 : 1. Repeating for medians AR and BQ meeting at N gives BN : NQ = 2 : 1, so N = M (unique 2 : 1 division point on BQ).",
+              "finalAnswer": "All three medians concur at M with AM : MR = BM : MQ = CM : MP = 2 : 1.",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot △ABC with midpoints P, Q, R and medians AP, BQ, CR concurring at centroid M(2, 2) in 2 : 1 ratio.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 6], [0, 0], [6, 0]], "color": "#38bdf8", "label": "△ABC" }
+                  ],
+                  "segments": [
+                    { "from": [0, 6], "to": [3, 0], "color": "#f59e0b", "label": "Median" },
+                    { "from": [0, 0], "to": [3, 3], "color": "#22c55e" },
+                    { "from": [6, 0], "to": [0, 3], "color": "#ef4444" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 6, "label": "A" },
+                    { "x": 0, "y": 0, "label": "B" },
+                    { "x": 6, "y": 0, "label": "C" },
+                    { "x": 2, "y": 2, "label": "Centroid M (2:1)" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 67,
+              "exact_heading": "Theorem 9 (Varignon's Theorem Proof)",
+              "problem": "Let P, Q, R, S be the midpoints of sides AB, BC, CD, DA of quadrilateral ABCD. Prove that PQRS is a parallelogram.",
+              "given": "Quadrilateral ABCD with diagonals AC and BD; P, Q, R, S midpoints of AB, BC, CD, DA.",
+              "formula": "Apply Midpoint Theorem (Th. 6) to △ABC, △ADC, △BCD, and △BAD.",
+              "substitution": "In △ABC: PQ ∥ AC and PQ = AC ÷ 2. In △ADC: SR ∥ AC and SR = AC ÷ 2.",
+              "calculation": "Since both PQ and SR are parallel to AC, PQ ∥ SR. Similarly, applying Midpoint Theorem in △BCD and △BAD gives QR ∥ BD and PS ∥ BD, so QR ∥ PS. Both pairs of opposite sides of PQRS are parallel.",
+              "finalAnswer": "PQRS is a parallelogram (Varignon parallelogram).",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot general quadrilateral ABCD and inner Varignon midpoint quadrilateral PQRS using Mid-Point Theorem on both diagonals.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [6, 1], [5, 5], [1, 4]], "color": "#38bdf8", "label": "Outer Quad ABCD" },
+                    { "points": [[3, 0.5], [5.5, 3], [3, 4.5], [0.5, 2]], "color": "#22c55e", "label": "Inner Parallelogram PQRS" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "A" },
+                    { "x": 6, "y": 1, "label": "B" },
+                    { "x": 5, "y": 5, "label": "C" },
+                    { "x": 1, "y": 4, "label": "D" },
+                    { "x": 3, "y": 0.5, "label": "P" },
+                    { "x": 5.5, "y": 3, "label": "Q" },
+                    { "x": 3, "y": 4.5, "label": "R" },
+                    { "x": 0.5, "y": 2, "label": "S" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Theorem 6: Midpoint Theorem & Auxiliary Parallel Construction",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 67,
+                  "type": "proof",
+                  "question": "If P, Q, R are midpoints of sides AB, AC, BC of △ABC, prove △PQR is congruent to △QPA and two other corner triangles, and explain how to reconstruct △ABC from △PQR alone. (Exercise Set 12.3, Q1)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Theorem 7: Converse of Midpoint Theorem (Two Proofs)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 68,
+                  "type": "proof",
+                  "question": "In △ABC, M and N are midpoints of AB and AC. D is any point on BC. Prove that MN bisects AD. (Exercise Set 12.3, Q2)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Theorem 8: Centroid Theorem (Concurrency & 2 : 1 Division)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 66,
+                  "type": "proof",
+                  "question": "Complete the alternate proof of the Centroid Theorem (Fig. 12.20) by extending AM to S such that AM = MS and proving BSCM is a parallelogram."
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Theorem 9: Varignon Parallelogram & Midpoint Quadrilaterals",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 68,
+                  "type": "proof",
+                  "question": "For midpoints P, Q, R, S of quadrilateral ABCD: (i) show PR and QS bisect each other; (ii) show that if AC = BD then PR ⊥ QS (and check the converse); (iii) show PQRS is a square iff AC = BD and AC ⊥ BD. (Exercise Set 12.3, Q4 & Q5(iii))"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Theorem 6: Midpoint Theorem & Auxiliary Parallel Construction",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "midpoint theorem triangle parallel line proof",
+              "search_video_query": "midpoint theorem proof class 9 ncert",
+              "diagram_type": "geometry_proof_diagram",
+              "what_to_make": "Draw Fig. 12.14: △ABC with midpoints P on AB, Q on AC, extended line PQ meeting auxiliary line l through C (parallel to AB) at R, with equal tick marks AP = PB, AQ = QC, PQ = QR, and parallel arrows on AB ∥ CR and PR ∥ BC."
+            },
+            {
+              "concept_title": "Theorem 7: Converse of Midpoint Theorem (Two Proofs)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "converse of midpoint theorem triangle diagram",
+              "search_video_query": "converse of midpoint theorem proof class 9",
+              "diagram_type": "geometry_proof_diagram",
+              "what_to_make": "Draw Fig. 12.15–12.16: △ABC with midpoint P on AB, parallel ray through P (double arrows PQ ∥ BC) meeting AC at Q, and dashed parallel line CR showing BCRP is a parallelogram so AQ = QC."
+            },
+            {
+              "concept_title": "Theorem 8: Centroid Theorem (Concurrency & 2 : 1 Division)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "centroid theorem triangle medians ratio proof",
+              "search_video_query": "centroid divides median in ratio 2 to 1 proof",
+              "diagram_type": "geometry_proof_diagram",
+              "what_to_make": "Draw Fig. 12.18: △ABC with medians BQ and CP intersecting at M, midpoints X of BM and Y of CM, dashed parallel segments PQ and XY (both ∥ BC and = BC ÷ 2), highlighting BX = XM = MQ and CY = YM = MP."
+            },
+            {
+              "concept_title": "Theorem 9: Varignon Parallelogram & Midpoint Quadrilaterals",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "varignon parallelogram midpoints of quadrilateral diagram",
+              "search_video_query": "varignon theorem midpoints of quadrilateral form parallelogram",
+              "diagram_type": "geometry_proof_diagram",
+              "what_to_make": "Draw Fig. 12.21: Irregular quadrilateral ABCD with dashed diagonals AC and BD, midpoints P, Q, R, S connected to form highlighted inner parallelogram PQRS with parallel arrows PQ ∥ AC ∥ SR and QR ∥ BD ∥ PS."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-20",
+          "title": "Session 3: Plane Tiling with 4-gons & High-Yield End-of-Chapter Proof Mastery",
+          "description": "Constructing plane tilings from any arbitrary 4-gon via 180° midpoint rotations and Varignon grids, and mastering high-yield end-of-chapter proof and numerical challenges.",
+          "subtopics": [
+            "12.4 Tiling the Plane Using Any 4-gon (Method 1: 180° Edge-Midpoint Rotation; Method 2: Varignon Grid)",
+            "Why Regular Pentagons Cannot Tile & Aperiodic 'Hat' Tilings / Quasicrystals",
+            "Trapezium Midpoint Theorem & Diagonal-Trisection Proofs",
+            "Polygon Formulas (Diagonals & Angle Sum) & Shaded-Square Challenge (Q24)"
+          ],
+          "key_concepts": [
+            "Tiling the Plane with Any 4-gon (Rotation & Varignon Methods)",
+            "Trapezium Midpoint Theorem & Area Ratio Problems",
+            "High-Yield Proofs: Diagonal Trisection, APCQ & Ruled-Line Bisection",
+            "Polygon Diagonals, Angle Sum & Rational Proportionality Preview"
+          ],
+          "success_criteria": "Student explains why any 4-gon tiles the plane (360° vertex sum), proves the Trapezium Midpoint Theorem and diagonal-trisection theorem, and derives n-gon diagonal and angle-sum formulas.",
+          "common_misconceptions": [
+            "Thinking only parallelograms or regular polygons can tile the plane (EVERY 4-gon, even non-convex DART, tiles the plane!).",
+            "In End-of-Chapter Q9 (trapezium AD = 3, BC = 5 split by midline EF = 4), assuming the two sub-trapezia have equal areas — they have equal heights h/2, so their area ratio is (3 + 4) : (4 + 5) = 7 : 9."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Tiling (Tessellation) of the Plane",
+              "definition": "Covering the entire two-dimensional plane using congruent copies of one or more shapes with zero gaps and zero overlaps, requiring angles around every vertex to sum to 360°.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 77,
+              "exact_heading": "End-of-Chapter Exercise — Q7 & Q9 (Trapezium Midpoint Theorem & Area Ratio)",
+              "problem": "In trapezium ABCD with parallel sides AD = 3 cm and BC = 5 cm, E and F are midpoints of AB and DC. Show EF ∥ AD ∥ BC, find EF, and compute the ratio Area(AEFD) : Area(EBCF).",
+              "given": "Trapezium ABCD with AD ∥ BC, AD = 3 cm, BC = 5 cm; E midpoint of AB, F midpoint of DC.",
+              "formula": "Join diagonal BD intersecting EF at M. Apply Midpoint Theorem in △ABD and △BCD; Area of trapezium = (1 ÷ 2) × (sum of parallel sides) × height.",
+              "substitution": "EF ∥ AD ∥ BC and EF = EM + MF = (AD ÷ 2) + (BC ÷ 2) = (3 + 5) ÷ 2 = 4 cm. Let total height between AD and BC be h; since E is midpoint of AB, each sub-trapezium has height h ÷ 2.",
+              "calculation": "Area(AEFD) = (1 ÷ 2) × (AD + EF) × (h ÷ 2) = (1 ÷ 4)(3 + 4)h = (7 ÷ 4)h. Area(EBCF) = (1 ÷ 2) × (EF + BC) × (h ÷ 2) = (1 ÷ 4)(4 + 5)h = (9 ÷ 4)h. Ratio = (7 ÷ 4)h : (9 ÷ 4)h = 7 : 9.",
+              "finalAnswer": "EF = 4 cm; Area(AEFD) : Area(EBCF) = 7 : 9",
+              "unit": "cm",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot trapezium ABCD (top AD = 3, bottom BC = 5) split by midline EF = 4 into top and bottom sub-trapezia in area ratio 7 : 9.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [5, 0], [4, 4], [1, 4]], "color": "#38bdf8", "label": "Trapezium ABCD" }
+                  ],
+                  "segments": [
+                    { "from": [0.5, 2], "to": [4.5, 2], "color": "#ef4444", "label": "Midline EF = 4 cm" }
+                  ],
+                  "points": [
+                    { "x": 1, "y": 4, "label": "A" },
+                    { "x": 4, "y": 4, "label": "D" },
+                    { "x": 0, "y": 0, "label": "B" },
+                    { "x": 5, "y": 0, "label": "C" },
+                    { "x": 0.5, "y": 2, "label": "E" },
+                    { "x": 4.5, "y": 2, "label": "F" }
+                  ],
+                  "texts": [
+                    { "x": 2.5, "y": 3, "text": "Top Area = 7 parts" },
+                    { "x": 2.5, "y": 1, "text": "Bottom Area = 9 parts" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 79,
+              "exact_heading": "End-of-Chapter Exercise — Q12(i) (Trisecting Diagonal AC)",
+              "problem": "In parallelogram ABCD, M and N are midpoints of AB and CD respectively. Prove that segments DM and BN trisect diagonal AC.",
+              "given": "Parallelogram ABCD; AM = MB = AB ÷ 2, DN = NC = CD ÷ 2; DM and BN meet AC at P and Q.",
+              "formula": "Theorem 5 (Equal Parallel Sides Test) + Theorem 7 (Converse of Midpoint Theorem).",
+              "substitution": "Since AB ∥ CD and AB = CD, MB ∥ DN and MB = AB ÷ 2 = CD ÷ 2 = DN.",
+              "calculation": "By Theorem 5, MBND is a parallelogram → DM ∥ NB (so PM ∥ QB and PN ∥ DQ). In △ABQ: M is midpoint of AB and MP ∥ BQ → by Theorem 7, P is midpoint of AQ → AP = PQ. In △CDP: N is midpoint of CD and NQ ∥ DP → by Theorem 7, Q is midpoint of CP → PQ = QC. Thus AP = PQ = QC.",
+              "finalAnswer": "AP = PQ = QC (DM and BN trisect diagonal AC).",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot parallelogram ABCD with midpoint segments DM and BN trisecting diagonal AC at P and Q into equal thirds.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [6, 0], [8, 4], [2, 4]], "color": "#38bdf8", "label": "ABCD" }
+                  ],
+                  "segments": [
+                    { "from": [0, 0], "to": [8, 4], "color": "#f59e0b", "label": "Diagonal AC (AP = PQ = QC)" },
+                    { "from": [2, 4], "to": [3, 0], "color": "#22c55e", "label": "DM" },
+                    { "from": [6, 0], "to": [5, 4], "color": "#ef4444", "label": "BN" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "A" },
+                    { "x": 6, "y": 0, "label": "B" },
+                    { "x": 8, "y": 4, "label": "C" },
+                    { "x": 2, "y": 4, "label": "D" },
+                    { "x": 2.67, "y": 1.33, "label": "P (1/3)" },
+                    { "x": 5.33, "y": 2.67, "label": "Q (2/3)" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 75,
+              "exact_heading": "End-of-Chapter Exercise — Q4 (Parallelogram APCQ on Diagonal BD)",
+              "problem": "In parallelogram ABCD, points P and Q lie on diagonal BD such that DP = BQ (Fig. 12.34). Prove that APCQ is a parallelogram.",
+              "given": "Parallelogram ABCD; P, Q on diagonal BD with DP = BQ.",
+              "formula": "Theorem 1(c) (diagonals of parallelogram bisect each other) + Theorem 4 (converse).",
+              "substitution": "Let diagonals AC and BD intersect at O. By Theorem 1(c), OA = OC and OB = OD.",
+              "calculation": "Subtracting equal segments DP = BQ from OD = OB gives OD − DP = OB − BQ → OP = OQ. In quadrilateral APCQ, diagonals AC and PQ intersect at O with OA = OC and OP = OQ. Thus diagonals bisect each other. By Theorem 4, APCQ is a parallelogram.",
+              "finalAnswer": "APCQ is a parallelogram.",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot outer parallelogram ABCD with inner APCQ formed by marking DP = BQ along diagonal BD.",
+                "mafs_graph_config": {
+                  "polygons": [
+                    { "points": [[0, 0], [6, 0], [8, 4], [2, 4]], "color": "#38bdf8", "label": "Outer ABCD" },
+                    { "points": [[0, 0], [4.67, 1.33], [8, 4], [3.33, 2.67]], "color": "#22c55e", "label": "Inner APCQ" }
+                  ],
+                  "segments": [
+                    { "from": [6, 0], "to": [2, 4], "color": "#f59e0b", "label": "Diagonal BD" }
+                  ],
+                  "points": [
+                    { "x": 0, "y": 0, "label": "A" },
+                    { "x": 6, "y": 0, "label": "B" },
+                    { "x": 8, "y": 4, "label": "C" },
+                    { "x": 2, "y": 4, "label": "D" },
+                    { "x": 3.33, "y": 2.67, "label": "P" },
+                    { "x": 4.67, "y": 1.33, "label": "Q" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Tiling the Plane with Any 4-gon (Rotation & Varignon Methods)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 74,
+                  "type": "proof",
+                  "question": "Justify why the plane cannot be tiled with a regular pentagon, and show how to tile the plane with a non-convex 4-gon DART. (Exercise Set 12.4, Q1–Q2)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Trapezium Midpoint Theorem & Area Ratio Problems",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 68,
+                  "type": "proof",
+                  "question": "In trapezium ABCD (AB ∥ DC, AB ≠ CD), G and H are midpoints of diagonals AC and BD. Prove that GH ∥ AB. (Exercise Set 12.3, Q3)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "High-Yield Proofs: Diagonal Trisection, APCQ & Ruled-Line Bisection",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 77,
+                  "type": "proof",
+                  "question": "Diagonals AC and BD of parallelogram ABCD meet at O. A line through O meets AB at P and CD at Q (Fig. 12.37). Show O is the midpoint of PQ. (End-of-Chapter Q8)"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Polygon Diagonals, Angle Sum & Rational Proportionality Preview",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 81,
+                  "type": "derivation",
+                  "question": "Derive and justify general formulas in terms of n for (a) number of diagonals of an n-gon (Q20 Challenge), and (b) sum of internal angles of an n-gon (Q21 Challenge). Also find what fraction of the square is shaded in Fig. 12.43 (Q24 Challenge)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Tiling the Plane with Any 4-gon (Rotation & Varignon Methods)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "irregular quadrilateral plane tiling 180 rotation",
+              "search_video_query": "tiling the plane with any quadrilateral animation",
+              "diagram_type": "tessellation_diagram",
+              "what_to_make": "Draw Fig. 12.28–12.31: Irregular 4-gon SOME with angles 1, 2, 3, 4 rotated 180° around edge midpoints so angles 1, 2, 3, 4 meet around every vertex (sum 360°), overlaid with dashed white Varignon parallelogram grid."
+            },
+            {
+              "concept_title": "Trapezium Midpoint Theorem & Area Ratio Problems",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "trapezium midline segment area ratio diagram",
+              "search_video_query": "trapezium midpoint theorem proof class 9",
+              "diagram_type": "geometry_diagram",
+              "what_to_make": "Draw Fig. 12.38: Trapezium ABCD with top AD = 3 cm, midline EF = 4 cm, bottom BC = 5 cm, green top region AEFD (7 parts) and orange bottom region EBCF (9 parts), plus dashed diagonal BD through midpoint M."
+            },
+            {
+              "concept_title": "High-Yield Proofs: Diagonal Trisection, APCQ & Ruled-Line Bisection",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "parallelogram diagonal trisected by midpoint segments",
+              "search_video_query": "prove segments from midpoints trisect diagonal parallelogram",
+              "diagram_type": "geometry_proof_diagram",
+              "what_to_make": "Draw Fig. 12.40: Parallelogram ABCD with midpoints M of AB and N of CD, segments DM and BN intersecting diagonal AC at P and Q with triple equal tick marks AP = PQ = QC."
+            },
+            {
+              "concept_title": "Polygon Diagonals, Angle Sum & Rational Proportionality Preview",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "square midpoints joined inner shaded square",
+              "search_video_query": "fraction of square shaded midpoint segments proof",
+              "diagram_type": "geometry_puzzle_diagram",
+              "what_to_make": "Draw Fig. 12.43: Large square with each vertex joined to the midpoint of an opposite side in cyclic order, forming 4 outer corner triangles and 4 trapezoids around the central shaded square (= 1 ÷ 5 of total area)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

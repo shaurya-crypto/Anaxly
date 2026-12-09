@@ -5,9 +5,12 @@ type DashCardTone = 'surface' | 'soft' | 'primary'
 type DashCardSize = 'sm' | 'md' | 'lg'
 
 const toneClasses: Record<DashCardTone, string> = {
-  surface: 'bg-surface border-border-subtle text-ink-primary shadow-soft',
-  soft: 'bg-canvas-soft border-border-subtle text-ink-primary',
-  primary: 'bg-accent-primary border-accent-primary text-on-primary shadow-card',
+  surface:
+    'bg-surface border-border-subtle text-ink-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.72),0_1px_2px_rgba(31,56,82,0.05),0_8px_24px_-16px_rgba(31,56,82,0.08)]',
+  soft:
+    'bg-canvas-soft/90 border-border-subtle text-ink-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]',
+  primary:
+    'bg-accent-primary border-accent-primary text-on-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_14px_32px_-14px_rgba(31,56,82,0.42)]',
 }
 
 const sizeClasses: Record<DashCardSize, string> = {
@@ -44,16 +47,24 @@ interface StatTileProps extends React.HTMLAttributes<HTMLDivElement> {
 /** Single metric: label, value with optional unit, and a one-line hint. */
 export function StatTile({ label, value, unit, hint, icon, className, ...props }: StatTileProps) {
   return (
-    <DashCard tone="soft" size="sm" className={cn('flex flex-col gap-2', className)} {...props}>
-      <div className="flex items-center justify-between gap-2 text-sm text-ink-muted">
+    <DashCard
+      tone="soft"
+      size="sm"
+      className={cn(
+        'flex flex-col gap-2 transition-[border-color,background-color] duration-150 hover:border-border-strong/80 hover:bg-canvas-soft',
+        className
+      )}
+      {...props}
+    >
+      <div className="flex items-center justify-between gap-2 text-xs font-medium tracking-wide text-ink-muted">
         <span>{label}</span>
         {icon}
       </div>
       <div className="flex items-baseline gap-1.5">
-        <span className="text-3xl font-semibold tabular-nums leading-none text-ink-primary">{value}</span>
-        {unit && <span className="text-sm text-ink-muted">{unit}</span>}
+        <span className="text-3xl font-semibold tracking-tight tabular-nums leading-none text-ink-primary">{value}</span>
+        {unit && <span className="text-sm font-medium text-ink-muted">{unit}</span>}
       </div>
-      {hint && <p className="text-xs text-ink-secondary">{hint}</p>}
+      {hint && <p className="text-xs leading-relaxed text-ink-secondary">{hint}</p>}
     </DashCard>
   )
 }
@@ -76,10 +87,10 @@ export function SectionHeader({
   ...props
 }: SectionHeaderProps) {
   return (
-    <div className={cn('flex flex-wrap items-start justify-between gap-3', className)} {...props}>
+    <div className={cn('flex flex-wrap items-end justify-between gap-3', className)} {...props}>
       <div className="min-w-0 space-y-1">
-        <Heading className="font-editorial text-2xl leading-tight text-ink-primary">{title}</Heading>
-        {description && <p className="max-w-prose text-sm text-ink-secondary">{description}</p>}
+        <Heading className="font-editorial text-2xl tracking-[-0.015em] leading-tight text-ink-primary">{title}</Heading>
+        {description && <p className="max-w-prose text-sm leading-relaxed text-ink-secondary">{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>

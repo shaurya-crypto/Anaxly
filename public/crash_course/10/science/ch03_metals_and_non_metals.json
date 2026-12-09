@@ -1,0 +1,443 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 10",
+      "subject": "Science",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Metals and Non-metals",
+      "session_count": 3,
+      "ncert_pdf_filename": "jesc103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Physical Property Exceptions (Hg, Br, Ga/Cs, I₂, Graphite, Alkali Metals)",
+          "Amphoteric Oxides (Al₂O₃, ZnO) & Reactivity Series",
+          "Reactions with Water/Steam & HNO₃ Exception",
+          "Ionic Bonding (NaCl, MgCl₂, Na₂O, MgO) & Properties",
+          "Metallurgy Flowchart (Roasting, Calcination, Thermit, Electrolysis)",
+          "Electrolytic Refining of Copper, Corrosion (Activity 3.14) & Alloys"
+        ],
+        "summary_60s": [
+          "Key physical exceptions: Mercury (only liquid metal), Bromine (only liquid non-metal), Gallium & Caesium (melt on palm), Iodine (lustrous non-metal), Diamond (hardest, high MP), Graphite (conducting non-metal), Li/Na/K (soft, cut with knife).",
+          "Chemical properties: Metal oxides are basic, except amphoteric Al₂O₃ & ZnO (react with both HCl and NaOH). Water reactivity: K/Na (cold, violent fire), Ca (cold, floats), Mg (hot, floats), Al/Zn/Fe (steam only → metal oxide + H₂), Pb/Cu/Ag/Au (none).",
+          "Nitric acid (HNO₃) oxidises evolved H₂ to H₂O and reduces to N₂O/NO/NO₂; ONLY Mg and Mn evolve H₂ with very dilute HNO₃. Aqua regia = 3 : 1 conc. HCl : conc. HNO₃ (dissolves gold & platinum).",
+          "Ionic compounds form by complete electron transfer from metal to non-metal (NaCl, MgCl₂, Na₂O, MgO): hard brittle solids, high MP/BP (strong electrostatic forces), water-soluble, conduct electricity ONLY in molten or aqueous state (free ions).",
+          "Metallurgy by reactivity: Low (HgS, Cu₂S → roast + heat/auto-reduce); Medium (ZnS roasted in excess air, ZnCO₃ calcined in limited air → reduce oxide with C or Al thermit Fe₂O₃ + 2Al → 2Fe(l) + Al₂O₃ + Heat); High (K–Al → electrolysis of molten chloride/oxide).",
+          "Electrolytic refining (Cu): Impure metal = Anode (+), thin pure strip = Cathode (−), acidified CuSO₄ = Electrolyte, insoluble impurities = Anode mud. Rusting needs BOTH air (O₂) and moisture (Activity 3.14); prevented by galvanisation (Zn coat) and alloying."
+        ],
+        "flashcards": [
+          {
+            "front": "Why do calcium (cold water) and magnesium (hot water) float during reaction with water?",
+            "back": "Bubbles of evolved hydrogen gas (H₂) stick to the surface of the metal piece, making it buoyant and causing it to float.",
+            "tag": "Activity 3.10 Reason"
+          },
+          {
+            "front": "Write BOTH equations proving Al₂O₃ is an amphoteric oxide.",
+            "back": "With acid: Al₂O₃(s) + 6HCl(aq) → 2AlCl₃(aq) + 3H₂O(l). With base: Al₂O₃(s) + 2NaOH(aq) → 2NaAlO₂(aq) [sodium aluminate] + H₂O(l).",
+            "tag": "Guaranteed Board Q"
+          },
+          {
+            "front": "Why is hydrogen gas generally NOT evolved when metals react with HNO₃, and which two metals are exceptions?",
+            "back": "HNO₃ is a strong oxidising agent that oxidises H₂ into H₂O while getting reduced to nitrogen oxides (N₂O, NO, NO₂). Exceptions: Magnesium (Mg) and Manganese (Mn) with very dilute HNO₃.",
+            "tag": "Acid Exception"
+          },
+          {
+            "front": "Why do ionic compounds conduct electricity in molten/aqueous state but NOT in the solid state?",
+            "back": "In solid state, oppositely charged ions are locked in a rigid crystal lattice by strong electrostatic forces and cannot move. Melting or dissolving in water frees the ions to migrate toward opposite electrodes.",
+            "tag": "Ionic Property"
+          },
+          {
+            "front": "State the exact difference between Roasting and Calcination with one balanced zinc-ore equation each.",
+            "back": "Roasting heats SULPHIDE ores strongly in EXCESS air: 2ZnS + 3O₂ → 2ZnO + 2SO₂. Calcination heats CARBONATE ores strongly in LIMITED air: ZnCO₃ → ZnO + CO₂.",
+            "tag": "Metallurgy Core"
+          },
+          {
+            "front": "Why can carbon NOT reduce Na₂O, MgO, CaO, or Al₂O₃ to metals?",
+            "back": "Highly reactive metals at the top of the activity series have a greater affinity for oxygen than carbon does; therefore they must be extracted by electrolytic reduction of molten salts/oxides.",
+            "tag": "Top-Series Extraction"
+          },
+          {
+            "front": "What is the Thermit reaction and its practical application?",
+            "back": "Fe₂O₃(s) + 2Al(s) → 2Fe(l) + Al₂O₃(s) + Heat. Highly exothermic displacement producing molten iron, used to weld railway tracks and cracked machine parts.",
+            "tag": "Application Staple"
+          },
+          {
+            "front": "List the exact compositions of Stainless Steel, Brass, Bronze, Solder, and 22-carat Gold.",
+            "back": "Stainless steel: Fe + Ni + Cr (+ C); Brass: Cu + Zn; Bronze: Cu + Sn; Solder: Pb + Sn (low MP for welding wires); 22-carat gold: 22 parts Au + 2 parts Cu or Ag.",
+            "tag": "Alloy Memory Card"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why are sodium and potassium stored immersed in kerosene oil?",
+            "answer": "They react violently with atmospheric oxygen and moisture, catching fire spontaneously; kerosene cuts off contact with air and moisture.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Vigorous reaction with O₂/moisture causing fire",
+              "Kerosene prevents air/moisture contact"
+            ]
+          },
+          {
+            "question": "Show the formation of Na₂O and MgO by electron transfer and identify their ions.",
+            "answer": "2 Na(2,8,1) transfer 1 e⁻ each to O(2,6) → (Na⁺)₂[O²⁻] (ions: Na⁺, O²⁻). Mg(2,8,2) transfers 2 e⁻ to O(2,6) → (Mg²⁺)[O²⁻] (ions: Mg²⁺, O²⁻).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Electron-dot transfer for both",
+              "Correct ions Na⁺, Mg²⁺, O²⁻"
+            ]
+          },
+          {
+            "question": "Why are carbonate and sulphide ores converted into oxides before reduction?",
+            "answer": "It is much easier and more economical to reduce a metal oxide to the free metal (using carbon or displacement) than to reduce metal sulphides or carbonates directly.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Oxides are easier to reduce than sulphides/carbonates"
+            ]
+          },
+          {
+            "question": "A fake goldsmith dipped old gold bangles in a solution that made them sparkle but drastically reduced their weight. Identify the solution.",
+            "answer": "Aqua regia — a freshly prepared 3 : 1 mixture of concentrated HCl and concentrated HNO₃, which dissolves the outer layer of gold.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Name Aqua regia",
+              "State 3 : 1 conc. HCl : conc. HNO₃ dissolving gold"
+            ]
+          },
+          {
+            "question": "In electrolytic refining of copper, specify anode, cathode, electrolyte, and anode mud.",
+            "answer": "Anode (+): thick block of impure Cu; Cathode (−): thin strip of pure Cu; Electrolyte: acidified CuSO₄(aq); Anode mud: insoluble impurities settling under anode.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Impure Cu anode, pure Cu cathode",
+              "Acidified CuSO₄ electrolyte + anode mud"
+            ]
+          },
+          {
+            "question": "Why is copper (not steel) used to make hot water tanks?",
+            "answer": "Copper does not react with cold water, hot water, or steam, whereas iron in steel reacts with steam to form Fe₃O₄ and H₂, corroding the tank.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Cu does not react with hot water/steam",
+              "Fe in steel reacts with steam"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-20",
+          "title": "Session 1: Physical Exceptions, Chemical Properties & Reactivity Series",
+          "description": "Contrast physical properties of metals and non-metals focusing on exam-tested exceptions (Activities 3.1–3.8), and systematise metal reactions with oxygen, water/steam, dilute acids, and metal salt solutions to build the Reactivity Series (Activities 3.9–3.12).",
+          "subtopics": [
+            "Physical properties & exceptions (Hg, Br, Ga, Cs, I₂, diamond, graphite, Li/Na/K)",
+            "Metals + O₂, amphoteric oxides (Al₂O₃, ZnO), water-soluble oxides (Na₂O, K₂O), anodising (Activity 3.9)",
+            "Metals + cold water, hot water, and steam (Activity 3.10 & Fig. 3.3)",
+            "Metals + dilute HCl (Mg > Al > Zn > Fe; Cu none), HNO₃ exception, aqua regia (Activity 3.11)",
+            "Metal + salt solution displacement & Table 3.2 Reactivity Series (Activity 3.12)"
+          ],
+          "key_concepts": [
+            "Physical Property Exceptions vs Reliable Chemical Classification",
+            "Amphoteric Oxides & Tiered Water/Steam Reactivity",
+            "Displacement Evidence & The Reactivity Series (K to Au)"
+          ],
+          "success_criteria": "Can answer any exception-based MCQ, write balanced equations for amphoteric oxides and steam reactions, and deduce unknown metal reactivity order from displacement tables.",
+          "common_misconceptions": [
+            "Thinking iron forms Fe₂O₃ with steam (it forms mixed oxide Fe₃O₄: 3Fe + 4H₂O(g) → Fe₃O₄ + 4H₂!).",
+            "Forgetting that non-metal oxides like SO₂ dissolve in water to turn moist blue litmus red (Exercise Q9), whereas dry SO₂ has no effect on dry litmus.",
+            "Thinking copper reacts with dilute HCl to give H₂ (Cu lies BELOW hydrogen in the activity series → no reaction)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Malleability & Ductility",
+              "definition": "Malleability is the ability of metals to be beaten into thin sheets; ductility is the ability of metals to be drawn into thin wires (gold is the most malleable and ductile).",
+              "si_units": ""
+            },
+            {
+              "concept": "Amphoteric Oxides",
+              "definition": "Metal oxides such as Al₂O₃ and ZnO that react with both acids and bases to produce salts and water.",
+              "si_units": ""
+            },
+            {
+              "concept": "Reactivity Series",
+              "definition": "A vertical list of metals arranged in decreasing order of their chemical reactivity: K > Na > Ca > Mg > Al > Zn > Fe > Pb > [H] > Cu > Hg > Ag > Au.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Activity 3.10 & Section 3.2.2 (Action of Water & Steam on Metals)",
+              "problem": "Write balanced chemical equations with state symbols and key observations for the reaction of K, Ca, Mg, Al, and Fe with water/steam.",
+              "given": "Metals K, Ca (cold water), Mg (hot water), Al and Fe (steam over heated metal sample in Fig. 3.3).",
+              "formula": "Active metal + liquid water → Metal hydroxide + H₂(g); Medium metal + steam → Metal oxide + H₂(g).",
+              "substitution": "Match each metal to its required water state (cold / hot / steam).",
+              "calculation": "Step 1 (Cold water, violent + fire): 2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g) + Heat (H₂ ignites immediately).\nStep 2 (Cold water, less violent, floats): Ca(s) + 2H₂O(l) → Ca(OH)₂(aq) + H₂(g) (H₂ bubbles lift Ca).\nStep 3 (Hot water, floats): Mg(s) + 2H₂O(l) → Mg(OH)₂(aq) + H₂(g).\nStep 4 (Steam only — Fig. 3.3 glass wool soaked in water heated): 2Al(s) + 3H₂O(g) → Al₂O₃(s) + 3H₂(g) and 3Fe(s) + 4H₂O(g) → Fe₃O₄(s) + 4H₂(g).\nStep 5 (No reaction): Pb, Cu, Ag, Au do not react even with steam.",
+              "finalAnswer": "Tiered reactivity: K, Na (cold/fire) > Ca (cold/floats) > Mg (hot/floats) > Al, Zn, Fe (steam → oxide) > Pb, Cu, Ag, Au (none).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Intext Question 3 (Reactivity Deduction Table)",
+              "problem": "Four metals A, B, C, D are tested in FeSO₄, CuSO₄, ZnSO₄, and AgNO₃: A displaces Cu (not Fe); B displaces Fe (not Zn); C displaces only Ag; D displaces none. Find (i) most reactive metal, (ii) B + CuSO₄ observation, (iii) decreasing reactivity order.",
+              "given": "Displacement outcomes for A, B, C, D against Zn > Fe > Cu > Ag.",
+              "formula": "If metal X displaces Y from salt solution, then X > Y in reactivity.",
+              "substitution": "Compare each metal against reference series Zn > Fe > Cu > Ag.",
+              "calculation": "Step 1: B displaces Fe but not Zn → Zn > B > Fe.\nStep 2: A displaces Cu but not Fe → Fe > A > Cu.\nStep 3: C displaces Ag but not Cu → Cu > C > Ag.\nStep 4: D displaces none (not even Ag) → Ag > D.\nStep 5: Combine order: B > A > C > D → (i) Most reactive is B.\nStep 6: (ii) Since B > Fe > Cu, adding B to blue CuSO₄(aq) displaces Cu: blue colour fades and reddish-brown copper deposits on B.",
+              "finalAnswer": "(i) B; (ii) Blue colour fades, reddish-brown Cu deposits; (iii) B > A > C > D.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Physical Property Exceptions vs Reliable Chemical Classification",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "competency",
+                  "question": "Pratyush heated sulphur powder on a spatula and collected the evolved gas in an inverted test tube. State its action on (i) dry litmus paper and (ii) moist litmus paper, and write the balanced equation."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Amphoteric Oxides & Tiered Water/Steam Reactivity",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 20,
+                  "type": "conceptual",
+                  "question": "What are amphoteric oxides? Give two examples and write balanced equations for one of them reacting with HCl and NaOH."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Displacement Evidence & The Reactivity Series (K to Au)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "reactivity series metals water acid extraction table",
+              "search_video_query": "reactivity series of metals class 10 trick",
+              "diagram_type": "table",
+              "what_to_make": "Vertical Reactivity Series Table (Table 3.2: K, Na, Ca, Mg, Al, Zn, Fe, Pb, [H], Cu, Hg, Ag, Au) with side columns showing Reaction with Water, Reaction with Dilute HCl, and Metallurgical Extraction Method."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-21",
+          "title": "Session 2: Ionic Bonding (Electron-Dot Transfer) & Properties of Ionic Compounds",
+          "description": "Draw Lewis electron-dot transfers for ionic compounds (NaCl, MgCl₂, Na₂O, MgO) from valence shell configurations (Table 3.3), and explain all four physical properties of ionic solids via strong electrostatic inter-ionic forces (Activity 3.13).",
+          "subtopics": [
+            "Valence shell configurations of metals & non-metals (Table 3.3)",
+            "Formation of cations (Na⁺, Mg²⁺) and anions (Cl⁻, O²⁻) to achieve noble-gas octet",
+            "Electron-dot transfer diagrams for NaCl, MgCl₂, Na₂O, and MgO (Figs. 3.5–3.6)",
+            "Properties of ionic compounds: hard & brittle, high MP/BP (Table 3.4), water solubility, molten/aqueous conductivity (Activity 3.13, Figs. 3.7–3.8)"
+          ],
+          "key_concepts": [
+            "Octet Completion via Electron Transfer (Metal → Non-metal)",
+            "Electron-Dot Structures of NaCl, MgCl₂, Na₂O, and MgO",
+            "Structure–Property Links of Ionic Solids (MP/BP, Brittleness, Conductivity)"
+          ],
+          "success_criteria": "Can draw clean electron-dot transfer equations for any Class 10 ionic salt and explain high MP, solubility, and molten/aqueous vs solid conductivity concisely.",
+          "common_misconceptions": [
+            "Drawing shared electron pairs (covalent circles) instead of electron transfer arrows and square-bracketed charged ions for NaCl or MgCl₂.",
+            "Writing Na₂O as sharing 1 electron instead of showing TWO Na atoms each donating 1 e⁻ to ONE O atom.",
+            "Claiming ionic compounds conduct electricity in the solid state."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Ionic (Electrovalent) Compounds",
+              "definition": "Compounds formed by the complete transfer of electrons from a metal atom to a non-metal atom, held together as aggregates of oppositely charged ions by strong electrostatic forces of attraction.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Figures 3.5–3.6 & Intext Q1 (Electron Transfer Formation)",
+              "problem": "Show the formation of (a) magnesium chloride (MgCl₂) and (b) sodium oxide (Na₂O) by transfer of electrons, and name the cations and anions present.",
+              "given": "Atomic numbers: Mg = 12 (2, 8, 2); Cl = 17 (2, 8, 7); Na = 11 (2, 8, 1); O = 8 (2, 6).",
+              "formula": "Metal loses valence e⁻ → cation; Non-metal gains e⁻ to reach octet (8) → anion.",
+              "substitution": "Mg needs to lose 2 e⁻ (needs two Cl atoms); O needs to gain 2 e⁻ (needs two Na atoms).",
+              "calculation": "Part (a) MgCl₂:\nStep 1: Mg (2, 8, 2) → Mg²⁺ (2, 8) + 2e⁻.\nStep 2: 2Cl (2, 8, 7) + 2e⁻ → 2Cl⁻ (2, 8, 8).\nStep 3: Electron transfer yields (Mg²⁺)[Cl⁻]₂; cation = Mg²⁺, anion = Cl⁻.\nPart (b) Na₂O:\nStep 1: 2Na (2, 8, 1) → 2Na⁺ (2, 8) + 2e⁻.\nStep 2: O (2, 6) + 2e⁻ → O²⁻ (2, 8).\nStep 3: Electron transfer yields (Na⁺)₂[O²⁻]; cation = Na⁺, anion = O²⁻.",
+              "finalAnswer": "MgCl₂: Mg²⁺ & Cl⁻; Na₂O: Na⁺ & O²⁻",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 2,
+              "concept_title": "Structure–Property Links of Ionic Solids (MP/BP, Brittleness, Conductivity)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 13,
+                  "type": "conceptual",
+                  "question": "Why do ionic compounds have high melting points and conduct electricity in molten/aqueous states but not in the solid state?"
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 20,
+                  "type": "competency",
+                  "question": "An element reacts with oxygen to give a high-melting-point compound that is soluble in water. Identify the likely element among calcium, carbon, silicon, and iron, and justify."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Electron-Dot Structures of NaCl, MgCl₂, Na₂O, and MgO",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "formation of NaCl and MgCl2 electron transfer NCERT",
+              "search_video_query": "formation of ionic compounds class 10",
+              "diagram_type": "image",
+              "what_to_make": "Side-by-side electron-dot transfer diagrams (Figs. 3.5 & 3.6) showing curved arrows transferring valence electrons from Na → Cl (giving Na⁺[Cl]⁻) and Mg → two Cl atoms (giving Mg²⁺[Cl]⁻₂)."
+            },
+            {
+              "concept_title": "Structure–Property Links of Ionic Solids (MP/BP, Brittleness, Conductivity)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "ionic vs covalent compounds properties comparison table",
+              "search_video_query": "properties of ionic compounds class 10",
+              "diagram_type": "table",
+              "what_to_make": "4-property summary table for Ionic Compounds (Physical state, MP/BP with Table 3.4 CaO 2850 K / NaCl 1074 K, Solubility in water vs kerosene, Electrical conductivity in solid/molten/aqueous) paired with electrostatic-force explanations."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-22",
+          "title": "Session 3: Metallurgy (Extraction & Refining), Corrosion & Alloys",
+          "description": "Follow the complete NCERT metallurgy flowchart (Fig. 3.10) across low-, medium-, and high-reactivity metals, master electrolytic refining of copper (Fig. 3.12), prove rusting requirements (Activity 3.14), and recall key alloys.",
+          "subtopics": [
+            "Minerals, ores, gangue & enrichment of ores",
+            "Extracting low-reactivity metals: cinnabar (HgS → HgO → Hg) and copper glance (Cu₂S → Cu₂O → Cu)",
+            "Extracting medium-reactivity metals: roasting (ZnS), calcination (ZnCO₃), carbon reduction, and thermit reaction (Fe₂O₃ + 2Al)",
+            "Extracting high-reactivity metals: electrolytic reduction of molten NaCl (cathode/anode half-reactions)",
+            "Electrolytic refining of copper (Fig. 3.12), corrosion experiments (Activity 3.14), galvanisation & alloys"
+          ],
+          "key_concepts": [
+            "Reactivity-Based Metallurgy Flowchart (Low, Medium, High)",
+            "Electrolytic Reduction vs Electrolytic Refining of Copper",
+            "Rusting Conditions (Activity 3.14), Galvanisation & Industrial Alloys"
+          ],
+          "success_criteria": "Can map any ore to its exact extraction sequence with balanced equations, draw/label electrolytic refining of copper, and explain Activity 3.14 and why galvanised iron resists rust even when scratched.",
+          "common_misconceptions": [
+            "Reversing electrodes in electrolytic refining (IMPURE copper MUST be the ANODE so it dissolves; PURE copper MUST be the CATHODE so pure Cu deposits on it!).",
+            "Writing electrolysis of AQUEOUS NaCl instead of MOLTEN NaCl to extract sodium metal (aqueous NaCl yields NaOH + H₂ + Cl₂, not Na metal!).",
+            "Confusing calcination (limited air, carbonates) with roasting (excess air, sulphides)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Mineral, Ore & Gangue",
+              "definition": "Minerals are naturally occurring elements/compounds in Earth's crust; ores are minerals from which a metal can be profitably extracted; gangue is earthly impurity (soil, sand) mixed with ores.",
+              "si_units": ""
+            },
+            {
+              "concept": "Roasting & Calcination",
+              "definition": "Roasting converts sulphide ores into oxides by strong heating in excess air; calcination converts carbonate ores into oxides by strong heating in limited air.",
+              "si_units": ""
+            },
+            {
+              "concept": "Alloy & Amalgam",
+              "definition": "An alloy is a homogeneous mixture of two or more metals, or a metal and a non-metal; an alloy with mercury as one component is called an amalgam.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Sections 3.4.3–3.4.5: Complete Extraction Equations Across All 3 Tiers",
+              "problem": "Write balanced equations for extracting (i) Hg from HgS, (ii) Cu from Cu₂S, (iii) Zn from ZnS and ZnCO₃, (iv) molten Fe via Thermit reaction, and (v) Na from molten NaCl.",
+              "given": "Ores: cinnabar (HgS), copper glance (Cu₂S), zinc blende (ZnS), calamine (ZnCO₃), haematite (Fe₂O₃), molten NaCl.",
+              "formula": "Low: roast + heat/auto-reduce; Medium: roast/calcine → reduce with C or Al; High: molten electrolysis.",
+              "substitution": "Apply tier-appropriate method for each metal.",
+              "calculation": "Step 1 (Low — Hg): 2HgS(s) + 3O₂(g) → 2HgO(s) + 2SO₂(g) (Heat); 2HgO(s) → 2Hg(l) + O₂(g) (Heat).\nStep 2 (Low — Cu): 2Cu₂S(s) + 3O₂(g) → 2Cu₂O(s) + 2SO₂(g) (Heat); 2Cu₂O(s) + Cu₂S(s) → 6Cu(s) + SO₂(g) (Heat).\nStep 3 (Medium — Zn): Roasting 2ZnS(s) + 3O₂(g) → 2ZnO(s) + 2SO₂(g); Calcination ZnCO₃(s) → ZnO(s) + CO₂(g); Reduction ZnO(s) + C(s) → Zn(s) + CO(g).\nStep 4 (Medium — Thermit): Fe₂O₃(s) + 2Al(s) → 2Fe(l) + Al₂O₃(s) + Heat.\nStep 5 (High — Na from molten NaCl): Cathode (−): Na⁺ + e⁻ → Na; Anode (+): 2Cl⁻ → Cl₂ + 2e⁻.",
+              "finalAnswer": "All three reactivity tiers mapped with exact balanced equations.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Activity 3.14 (Conditions for Rusting of Iron, Fig. 3.13)",
+              "problem": "Explain Apparatus → Observation → Inference for the three-test-tube rusting experiment (A, B, C).",
+              "given": "Three corked test tubes containing clean iron nails: A (water + air), B (boiled distilled water + oil layer), C (anhydrous CaCl₂ + dry air).",
+              "formula": "Controlled-variable experiment isolating O₂ (air) and H₂O (moisture).",
+              "substitution": "Tube A: Air + Water; Tube B: Water only (boiling removes dissolved O₂, oil blocks re-entry); Tube C: Air only (CaCl₂ absorbs moisture).",
+              "calculation": "Step 1 (Observation after a few days): Nails in test tube A develop reddish-brown flaky rust; nails in B and C remain unrusted.\nStep 2 (Comparison A vs B): Proves oxygen/air is essential for rusting.\nStep 3 (Comparison A vs C): Proves water/moisture is essential for rusting.\nStep 4 (Inference): Both air (oxygen) AND water (moisture) are simultaneously necessary for iron to rust.",
+              "finalAnswer": "Rusting occurs only in tube A, proving both air and moisture are necessary.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 1,
+              "concept_title": "Electrolytic Reduction vs Electrolytic Refining of Copper",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "diagram",
+                  "question": "In the electrolytic refining of a metal M, what would you take as the anode, cathode, and electrolyte? Explain what happens to soluble and insoluble impurities."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Rusting Conditions (Activity 3.14), Galvanisation & Industrial Alloys",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "conceptual",
+                  "question": "Why are tarnished copper vessels effectively cleaned with lemon or tamarind juice?"
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 20,
+                  "type": "conceptual",
+                  "question": "Why are food cans coated with tin and not with zinc? Why is pure 24-carat gold alloyed for jewellery?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Reactivity-Based Metallurgy Flowchart (Low, Medium, High)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "extraction of metals from ores flowchart NCERT figure 3.10",
+              "search_video_query": "metallurgy extraction of metals class 10",
+              "diagram_type": "flowchart",
+              "what_to_make": "Complete 3-branch NCERT Fig. 3.10 flowchart from Ore → Concentration → [High: Molten electrolysis → Pure metal] | [Medium: Carbonate→Calcination & Sulphide→Roasting → Metal oxide → Carbon/Al reduction → Refining] | [Low: Sulphide→Roasting → Metal → Refining]."
+            },
+            {
+              "concept_title": "Electrolytic Reduction vs Electrolytic Refining of Copper",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "electrolytic refining of copper diagram NCERT figure 3.12",
+              "search_video_query": "electrolytic refining of copper class 10",
+              "diagram_type": "image",
+              "what_to_make": "Labeled diagram of Fig. 3.12 showing battery, key, thick impure Cu anode (+), thin pure Cu cathode (−), acidified CuSO₄ tank, Cu²⁺ migration arrows, and brown anode mud at bottom beneath anode."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

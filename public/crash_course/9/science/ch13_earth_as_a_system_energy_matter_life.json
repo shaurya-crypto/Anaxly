@@ -1,0 +1,377 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Science",
+      "term": "Final-Term",
+      "chapter_number": 13,
+      "chapter_title": "Earth as a System: Energy, Matter, and Life",
+      "session_count": 2,
+      "ncert_pdf_filename": "iesc113.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-27",
+          "2027-01-28"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Five Interacting Earth Spheres",
+          "EM Spectrum, Solar Constant (1.4 kW m⁻²) & Albedo",
+          "Troposphere vs Stratosphere, Ozone & Greenhouse Effect",
+          "Local Winds (Valley/Mountain), Planetary Winds & Ocean Gyres",
+          "Biogeochemical Cycles (Water, Carbon/Keeling Curve, Nitrogen, Oxygen)",
+          "Human Impact (Acidification, Eutrophication, Smog, Mission LiFE)"
+        ],
+        "summary_60s": [
+          "Earth operates as one coupled system of 5 spheres: Geosphere (rocks/soil), Hydrosphere (liquid water), Cryosphere (ice/glaciers), Atmosphere (78% N₂, 21% O₂), and Biosphere (all life) — disturbing one cascades across all others (e.g., warmer Arabian Sea → erratic southwest monsoon → floods/droughts).",
+          "Solar radiation travels as EM waves at c = 3 × 10⁸ m s⁻¹ (99% UV + Visible + IR); Solar constant at top of atmosphere ≈ 1.4 kW m⁻² (1400 J s⁻¹ m⁻²), surface clear-sky insolation ≈ 1 kW m⁻² (mapped by Anna Mani; 1 m² × 1 h = 3.6 × 10⁶ J = 1 kWh electrical unit).",
+          "Albedo = reflected fraction of sunlight: high for snow (0.80–0.90) & ice (0.50–0.70, stays cool) vs low for black soil & ocean (absorbs heat); concrete/asphalt re-radiation drives the Urban Heat Island effect. Earth's spherical shape & axial tilt heat the equator more than poles.",
+          "Troposphere (0–12 km, cools ~6.5°C/km) hosts ALL weather; Stratosphere (12–50 km, warms with height) holds protective UV-blocking Ozone (measured by K.R. Ramanathan; recovered via Montreal Protocol banning CFCs). Greenhouse gases (CO₂, CH₄, H₂O vapour) trap outgoing IR heat.",
+          "Uneven heating drives Valley breeze (day, upslope) vs Mountain breeze (night, downslope), Planetary pressure belts (0° low, 30° high, 60° low, 90° high; deflected right in N-Hemisphere, left in S-Hemisphere), and Ocean Gyres (clockwise N, counter-clockwise S; warm Gulf Stream/North Atlantic Drift keeps European ports ice-free).",
+          "Four Biogeochemical Cycles: Water, Carbon (fast photosynthesis/respiration vs slow fossil fuels; 71% in oceans; Keeling Curve rose 35% from 315 → 420 ppm since 1960), Nitrogen (Fixation by Rhizobium/Azotobacter/lightning/Haber-Bosch → Nitrification Nitrosomonas/Nitrobacter → Assimilation → Ammonification → Denitrification Pseudomonas), and Oxygen. Excess CO₂ acidifies oceans; excess fertiliser causes Eutrophication (algal blooms); vehicular emissions form harmful ground-level ozone/smog."
+        ],
+        "flashcards": [
+          {
+            "front": "How is Greenhouse Warming actually powered (Exercise Q2)?",
+            "back": "Sunlight warms Earth's surface → the surface RE-RADIATES outgoing infrared (IR) heat → greenhouse gases (CO₂, CH₄, H₂O vapour) absorb and trap this outgoing IR, keeping Earth warm!",
+            "tag": "Core Mechanism"
+          },
+          {
+            "front": "Compare the Troposphere (0–12 km) and Stratosphere (12–50 km) on temperature trend and role.",
+            "back": "Troposphere: temperature DECREASES (~6.5°C/km), rising warm air drives ALL weather. Stratosphere: ozone absorbs UV so temperature INCREASES with height, calming vertical mixing and keeping weather below.",
+            "tag": "Table 13.2"
+          },
+          {
+            "front": "Contrast Valley Breeze (day) vs Mountain Breeze (night) — and compare a grassy vs barren rocky mountain (Exercise Q5).",
+            "back": "Day: sunlit slopes warm faster → air rises → Valley breeze blows UP-slope. Night: slopes cool faster → dense cold air sinks DOWN-slope (Mountain breeze). Barren rock heats & cools faster than grass, producing stronger/colder night mountain breezes!",
+            "tag": "Local Winds"
+          },
+          {
+            "front": "How does Earth's rotation deflect planetary winds and ocean gyres in the Northern vs Southern Hemispheres?",
+            "back": "Northern Hemisphere: winds deflect RIGHT; ocean gyres spin CLOCKWISE. Southern Hemisphere: winds deflect LEFT; ocean gyres spin COUNTER-CLOCKWISE.",
+            "tag": "Global Circulation"
+          },
+          {
+            "front": "Name the exact bacteria for each step of the Nitrogen Cycle (Fig. 13.15).",
+            "back": "Nitrogen Fixation: Rhizobium (legume nodules) & Azotobacter (soil) → NH₃. Nitrification: Nitrosomonas (NH₃ → NO₂⁻) & Nitrobacter (NO₂⁻ → NO₃⁻). Denitrification: Pseudomonas (NO₃⁻ → N₂ gas).",
+            "tag": "Board Favorite"
+          },
+          {
+            "front": "What is the Keeling Curve (Fig. 13.14), and why does it show a yearly sawtooth zigzag?",
+            "back": "It tracks atmospheric CO₂ rising ~35% from 315 ppm (1960) to 420 ppm (2025). The yearly sawtooth dips occur each Northern Hemisphere summer when plant growth absorbs extra CO₂!",
+            "tag": "Graph Interpretation"
+          },
+          {
+            "front": "Why is Stratospheric Ozone 'good' while Ground-Level Ozone is 'harmful'?",
+            "back": "Stratospheric ozone (12–50 km) shields Earth from cancer-causing solar UV rays; ground-level ozone forms from sunlight + vehicle exhaust (smog) and harms human lungs and health.",
+            "tag": "Ozone Paradox"
+          },
+          {
+            "front": "What is Eutrophication, and what causes it?",
+            "back": "Excess nitrogen/nitrate fertilisers wash from farms into rivers/lakes, triggering explosive algal blooms that deplete dissolved oxygen and kill aquatic fish.",
+            "tag": "Human Impact"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Calculate the solar energy received by a 1 m² surface in 1 hour at clear-sky insolation 1 kW m⁻².",
+            "answer": "E = 1000 J s⁻¹ m⁻² × 1 m² × 3600 s = 3.6 × 10⁶ J (= 1 kWh, one household electricity unit).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Converts 1 kW = 1000 W & 1 h = 3600 s (0.5m)",
+              "3.6 × 10⁶ J (0.5m)"
+            ]
+          },
+          {
+            "question": "Snow has albedo 0.80–0.90 while ocean water has low albedo. What happens to polar warming when snow/ice melts to expose dark ocean?",
+            "answer": "Reflectivity (albedo) drops sharply, so dark ocean water absorbs far more solar radiation, accelerating warming and further melting.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Lower albedo reflects less sunlight (0.5m)",
+              "Higher absorption amplifies warming (0.5m)"
+            ]
+          },
+          {
+            "question": "How does the warm Gulf Stream / North Atlantic Drift benefit northwestern Europe?",
+            "answer": "Transports warm equatorial water poleward across the Atlantic, moderating winter temperatures and keeping high-latitude European ports ice-free for trade.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Carries equatorial heat poleward (0.5m)",
+              "Keeps ports ice-free / moderates climate (0.5m)"
+            ]
+          },
+          {
+            "question": "Why is excess atmospheric CO₂ dangerous even though green plants need CO₂ for photosynthesis?",
+            "answer": "Excess CO₂ intensifies greenhouse heat trapping (global warming, glacier melt, sea-level rise, erratic monsoons) AND dissolves into oceans causing acidification that harms plankton and coral reefs.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Intensifies global warming / extreme weather (0.5m)",
+              "Ocean acidification threatening marine life (0.5m)"
+            ]
+          },
+          {
+            "question": "Contrast the Montreal Protocol with the Kyoto Protocol / Paris Agreement as noted in Chapter 13.",
+            "answer": "Montreal Protocol successfully phased out CFCs, starting ozone-layer recovery; Kyoto Protocol & Paris Agreement aimed to cut CO₂ emissions but have been less successful so far.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Montreal Protocol: CFCs phased out → ozone recovering (0.5m)",
+              "Kyoto/Paris: CO₂ cuts less successful so far (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-27",
+          "title": "Session 1: Five Earth Spheres, Solar EM Spectrum, Albedo, Atmosphere, Winds & Ocean Currents",
+          "description": "Linking Geosphere, Hydrosphere, Cryosphere, Atmosphere, and Biosphere (Activity 13.1), quantifying solar insolation (Example 13.1, Anna Mani) and surface albedo, contrasting Troposphere vs Stratosphere, and explaining local/planetary winds and ocean gyres.",
+          "subtopics": [
+            "Earth's 5 Interacting Spheres (Activity 13.1) & Cascade Effects (Warmer Arabian Sea, Melting Glaciers)",
+            "13.1 EM Spectrum (UV/Visible/IR = 99%), Solar Constant (1.4 kW m⁻²), Clear-Sky Insolation (1 kW m⁻², Anna Mani) & Albedo (Table 13.1, Urban Heat Island)",
+            "13.1.2–13.1.3 Spherical Shape/Latitude/Tilt, Troposphere vs Stratosphere (Table 13.2, K.R. Ramanathan), Ozone Hole & Greenhouse Effect",
+            "13.2 Local Winds (Valley/Mountain Breezes), Planetary Pressure Belts (0°/30°/60°/90°) & Ocean Currents/Gyres (Gulf Stream, IITM Pune)"
+          ],
+          "key_concepts": [
+            "Five Coupled Earth Spheres, Solar Constant & Surface Albedo",
+            "Atmospheric Layers (Troposphere vs Stratosphere), Ozone & Greenhouse Effect",
+            "Uneven Heating Driving Local Winds, Planetary Belts & Ocean Gyres"
+          ],
+          "success_criteria": "Student traces cross-sphere ripple effects, computes solar energy per m² per hour, explains why weather stays in the troposphere, and maps global wind belts and ocean gyres accurately.",
+          "common_misconceptions": [
+            "Thinking greenhouse gases directly absorb incoming sunlight to warm Earth (Earth's surface absorbs sunlight first, then re-radiates INFRARED heat which greenhouse gases trap — Exercise Q2!).",
+            "Thinking Venus is hotter than Mercury because it is closer to the Sun (Mercury is closer; Venus is hotter due to an uncontrolled greenhouse atmosphere!).",
+            "Mixing up Valley breeze (blows FROM valley UP-slope during daytime) with Mountain breeze (blows FROM mountain DOWN-slope at night)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Solar Constant & Albedo",
+              "definition": "The solar constant (~1.4 kW m⁻² or 1400 J s⁻¹ m⁻²) is average solar energy received per second per m² perpendicular to rays at the top of Earth's atmosphere; albedo is the fraction of incoming solar radiation reflected by a surface (snow 0.80–0.90).",
+              "si_units": "kW m⁻² (J s⁻¹ m⁻²); dimensionless"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 255,
+              "exact_heading": "Example 13.1 (Hourly Clear-Sky Solar Energy on 1 m²)",
+              "problem": "Calculate the solar energy received by a 1 m² area in 1 hour when surface insolation is 1 kW m⁻², and relate it to a household electricity unit.",
+              "given": "Insolation I = 1 kW m⁻² = 1000 J s⁻¹ m⁻²; Area A = 1 m²; Time t = 1 h = 3600 s.",
+              "formula": "E = Intensity × Area × Time.",
+              "substitution": "E = 1000 J s⁻¹ m⁻² × 1 m² × 3600 s.",
+              "calculation": "E = 36,00,000 J = 3.6 × 10⁶ J (= 1 kWh = 1 commercial unit on a home electricity bill; roughly enough energy to melt 5 kg of ice and heat the resulting water to 100°C!).",
+              "finalAnswer": "3.6 × 10⁶ (1 kWh)",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot cumulative clear-sky solar energy E(t) = 1000 × t (watts × seconds, shown in kJ) reaching 3,600 kJ (3.6 × 10⁶ J = 1 kWh) over 60 minutes.",
+                "mafs_graph_config": {
+                  "formula": "60 * x",
+                  "points": [
+                    { "x": 0, "y": 0, "label": "0 min (0 kJ)" },
+                    { "x": 30, "y": 1800, "label": "30 min (1800 kJ)" },
+                    { "x": 60, "y": 3600, "label": "60 min (3600 kJ = 1 kWh)" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Five Coupled Earth Spheres, Solar Constant & Surface Albedo",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 267,
+                  "type": "competency",
+                  "question": "Explain how albedo controls surface temperature and why cities suffer the Urban Heat Island effect (Fig. 13.6), and predict how solar radiation and temperatures would differ if Earth were a flat disc instead of a sphere (Exercise Q4 & Q12)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Atmospheric Layers (Troposphere vs Stratosphere), Ozone & Greenhouse Effect",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 267,
+                  "type": "conceptual",
+                  "question": "Which atmospheric layer hosts storms and rain and why does vertical air mixing stop at the stratosphere (Exercise Q6)? Also explain how Earth loses heat to space and why atmospheric insulation is vital (Exercise Q11 & Q14)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Uneven Heating Driving Local Winds, Planetary Belts & Ocean Gyres",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 267,
+                  "type": "conceptual",
+                  "question": "Compare daytime valley breeze vs nighttime mountain breeze on a grassy mountain versus a barren rocky mountain (Exercise Q5), and trace how warm equatorial surface water circulates poleward and returns at depth (Pause and Ponder Q3)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Five Coupled Earth Spheres, Solar Constant & Surface Albedo",
+              "preferred_tool": "draw_table",
+              "search_image_query": "electromagnetic spectrum solar radiation albedo table",
+              "search_video_query": "animated short video solar radiation albedo earth spheres",
+              "diagram_type": "table",
+              "what_to_make": "Two-tier reference card: Top displays EM Spectrum (Fig. 13.2: Gamma → X-ray → UV [ozone] → Visible [photosynthesis] → IR [heat] → Microwave → Radio); Bottom lists Table 13.1 Albedos (Snow 0.85, Ice 0.60, Rock 0.28, Black soil/Ocean low)."
+            },
+            {
+              "concept_title": "Atmospheric Layers (Troposphere vs Stratosphere), Ozone & Greenhouse Effect",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "layers of earth atmosphere troposphere stratosphere",
+              "search_video_query": "animated short video layers atmosphere greenhouse effect",
+              "diagram_type": "image",
+              "what_to_make": "Vertical atmospheric profile (Fig. 13.7): Troposphere (0–12 km, Everest, clouds, −6.5°C/km) → Stratosphere (12–50 km, ozone UV shield, temperature rises) → Mesosphere → Thermosphere → Exosphere (100 km space boundary)."
+            },
+            {
+              "concept_title": "Uneven Heating Driving Local Winds, Planetary Belts & Ocean Gyres",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "planetary wind belts ocean gyres gulf",
+              "search_video_query": "animated short video global winds ocean currents gyres",
+              "diagram_type": "image",
+              "what_to_make": "Globe diagram (Figs. 13.9–13.10): 0° Equatorial Low (rising warm air) → 30° Sub-Tropical High (sinking) → 60° Sub-Polar Low → 90° Polar High, paired with clockwise Northern & counter-clockwise Southern Ocean Gyres + Gulf Stream."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-28",
+          "title": "Session 2: Biogeochemical Cycles (Water, Carbon, Nitrogen, Oxygen) & Human Impact",
+          "description": "Tracing matter recycling across biotic and abiotic spheres through the Water, Carbon (fast vs slow, Keeling Curve), Nitrogen (bacterial steps & Haber-Bosch), and Oxygen cycles, and analysing human disruptions and sustainability solutions.",
+          "subtopics": [
+            "13.3.1 Water Cycle (Evaporation, Transpiration, Condensation, Precipitation, Infiltration, Runoff) & Climate Disruptions",
+            "13.3.2 Carbon Cycle (Fast Biological vs Slow Fossil/Oceanic 71%, Keeling Curve 315 → 420 ppm)",
+            "13.3.3–13.3.4 Nitrogen Cycle (Fixation, Nitrification, Assimilation, Ammonification, Denitrification, Haber-Bosch) & Oxygen Cycle",
+            "13.4 Human Disruptions (Ocean Acidification, Eutrophication, Deforestation, Smog/Ground Ozone) & Global/Local Solutions (Montreal Protocol, Mission LiFE)"
+          ],
+          "key_concepts": [
+            "Water Cycle & Carbon Cycle (Fast vs Slow & Keeling Curve)",
+            "Nitrogen Cycle (Microbial Steps & Haber-Bosch) & Oxygen Cycle",
+            "Human Disruptions Across Spheres & Sustainable Mitigation (Mission LiFE)"
+          ],
+          "success_criteria": "Student diagrams all 4 biogeochemical cycles with exact biological/microbial actors, reads the Keeling Curve trend and seasonal sawtooth, and traces cascading impacts of fossil fuels, fertilisers, and deforestation.",
+          "common_misconceptions": [
+            "Thinking plants can absorb atmospheric N₂ gas directly through stomata (N₂ is inert and MUST be fixed into ammonia/nitrates by Rhizobium/Azotobacter, lightning, or Haber-Bosch first!).",
+            "Assuming the atmosphere holds most of Earth's carbon (atmosphere holds only ~1% of global carbon; OCEANS hold 71%!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Biogeochemical Cycle",
+              "definition": "The continuous cyclic movement of essential matter (water, carbon, nitrogen, oxygen) and energy between abiotic (air, water, rock) and biotic (living) components of Earth's spheres.",
+              "si_units": ""
+            },
+            {
+              "concept": "Eutrophication",
+              "definition": "Nutrient enrichment of rivers and lakes caused by excess agricultural nitrate/fertiliser runoff, triggering explosive algal blooms that deplete dissolved oxygen and kill aquatic life.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 263,
+              "exact_heading": "Fig. 13.14 (Interpreting the Keeling Curve: 1960–2025 Atmospheric CO₂)",
+              "problem": "From Fig. 13.14, atmospheric CO₂ climbed from 315 ppm in 1960 to 420 ppm in 2025. Compute the percentage rise and explain both the upward trend and the annual sawtooth pattern.",
+              "given": "CO₂(1960) = 315 ppm; CO₂(2025) = 420 ppm (ppm = parts per million).",
+              "formula": "Percentage increase = ((Final − Initial) ÷ Initial) × 100.",
+              "substitution": "% rise = ((420 − 315) ÷ 315) × 100 = (105 ÷ 315) × 100.",
+              "calculation": "105 ÷ 315 = 1 ÷ 3 ≈ 33.3% (about 35% as cited in textbook). Upward trend = rapid burning of fossil fuels + deforestation saturating sinks; Annual sawtooth dip = seasonal spring/summer plant growth in the Northern Hemisphere absorbing CO₂.",
+              "finalAnswer": "≈ 33–35% rise; fossil fuels drive upward trend, seasonal Northern Hemisphere photosynthesis drives sawtooth dips.",
+              "unit": "ppm / %",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot Keeling Curve upward atmospheric CO₂ rise from (1960, 315 ppm) to (2025, 420 ppm) illustrating the ~33–35% multi-decade climb.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "1960 CO₂ (315 ppm)", "value": 315, "color": "#38bdf8" },
+                    { "label": "1990 CO₂ (~354 ppm)", "value": 354, "color": "#f59e0b" },
+                    { "label": "2025 CO₂ (420 ppm)", "value": 420, "color": "#ef4444" }
+                  ],
+                  "texts": [
+                    { "x": 2, "y": 445, "text": "+105 ppm (+33.3% rise) from fossil fuels + annual plant sawtooth" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Water Cycle & Carbon Cycle (Fast vs Slow & Keeling Curve)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 267,
+                  "type": "conceptual",
+                  "question": "Explain how climate change disrupts the water cycle (heavy rainfall runoff → soil erosion & lower groundwater recharge — Exercise Q3) and trace how carbon fixed by plants returns to the atmosphere (Exercise Q9)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Nitrogen Cycle (Microbial Steps & Haber-Bosch) & Oxygen Cycle",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 267,
+                  "type": "diagram",
+                  "question": "Explain all 5 steps of the Nitrogen Cycle naming the bacteria involved and what would happen to proteins/DNA if nitrogen cycling stopped (Exercise Q7), plus how photosynthesis balances respiration and combustion in the Oxygen Cycle."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Human Disruptions Across Spheres & Sustainable Mitigation (Mission LiFE)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 267,
+                  "type": "competency",
+                  "question": "Analyse the multi-sphere impacts of (a) deforestation on O₂/CO₂ cycles, local rainfall, albedo, soil, and biodiversity (Exercise Q8) and (b) rising atmospheric temperature on cryosphere, hydrosphere, and biosphere (Exercise Q13)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Water Cycle & Carbon Cycle (Fast vs Slow & Keeling Curve)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "keeling curve atmospheric co2 carbon cycle",
+              "search_video_query": "animated short video water cycle and carbon cycle",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 13.14 Keeling Curve rising from (1960, 315 ppm) to (2025, 420 ppm) with annual sawtooth oscillations, paired with Fig. 13.13 fast (photosynthesis/respiration) vs slow (fossil fuels/ocean 71%) carbon arrows."
+            },
+            {
+              "concept_title": "Nitrogen Cycle (Microbial Steps & Haber-Bosch) & Oxygen Cycle",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "nitrogen cycle fixation nitrification denitrification flowchart",
+              "search_video_query": "animated short video nitrogen cycle bacteria class 9",
+              "diagram_type": "flowchart",
+              "what_to_make": "Cycle diagram (Fig. 13.15): Atmospheric N₂ → Fixation (Rhizobium/Azotobacter/Lightning/Haber-Bosch) → Ammonia (NH₃) → Nitrification (Nitrosomonas → NO₂⁻; Nitrobacter → NO₃⁻) → Plant Assimilation → Consumers → Decomposers (Ammonification) & Pseudomonas (Denitrification → N₂)."
+            },
+            {
+              "concept_title": "Human Disruptions Across Spheres & Sustainable Mitigation (Mission LiFE)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "human impact ocean acidification eutrophication smog",
+              "search_video_query": "animated short video eutrophication ocean acidification mission life",
+              "diagram_type": "table",
+              "what_to_make": "Cause → Sphere Disrupted → Consequence → Mitigation table covering Fossil Fuels (CO₂ warming + ocean acidification), Excess Fertilisers (eutrophication/algal bloom), Deforestation (erosion/rainfall drop), CFCs (ozone hole → Montreal Protocol), and Vehicle Exhaust (ground ozone/smog → solar/Mission LiFE)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

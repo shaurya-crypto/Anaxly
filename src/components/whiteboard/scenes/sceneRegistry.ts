@@ -30,7 +30,8 @@ export const SCENE_METADATA_REGISTRY: Record<VisualizationSceneType, Visualizati
       },
       dimension1: {
         name: 'dimension1',
-        label: 'Length / Radius',
+        // Geometry3DScene draws round solids with radius = dimension1 / 2, so this is a diameter.
+        label: 'Length / Diameter',
         type: 'number',
         min: 1,
         max: 6,

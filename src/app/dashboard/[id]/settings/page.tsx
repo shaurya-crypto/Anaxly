@@ -3,6 +3,7 @@ import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import { SettingsView } from '@/components/settings/SettingsView'
 import { getCachedUserProfile, getCachedActiveStudyPlan } from '@/lib/cache/dataCache'
+import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,10 +23,11 @@ export default async function SettingsPage({
     redirect('/login')
   }
 
-  // Fetch cached student profile and study plan in parallel
-  const [profile, studyPlan] = await Promise.all([
+  // Fetch cached student profile, study plan, and waitlist entitlement in parallel
+  const [profile, studyPlan, entitlement] = await Promise.all([
     getCachedUserProfile(supabase, user.id),
     getCachedActiveStudyPlan(supabase, user.id),
+    getWaitlistEntitlementForEmail(user.email),
   ])
 
   return (
@@ -40,6 +42,7 @@ export default async function SettingsPage({
         }}
         profile={profile || {}}
         studyPlan={studyPlan}
+        lockedClassLevel={entitlement.lockedClassLevel}
       />
     </Suspense>
   )

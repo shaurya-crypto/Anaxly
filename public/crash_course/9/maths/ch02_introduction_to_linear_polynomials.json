@@ -1,0 +1,618 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Introduction to Linear Polynomials",
+      "session_count": 3,
+      "ncert_pdf_filename": "iemh102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Univariate Polynomials & Degree",
+          "Linear Patterns & Input-Output Functions",
+          "Linear Growth vs Linear Decay",
+          "Slope & y-Intercept (y = ax + b)",
+          "Parallel Lines",
+          "CG-3 / C-3.2 / CG-9"
+        ],
+        "summary_60s": [
+          "A univariate polynomial contains one variable and whole-number powers; its degree is the highest power (0 = constant, 1 = linear, 2 = quadratic, 3 = cubic).",
+          "A linear polynomial p(x) = ax + b (a ≠ 0) acts as an input-output function whose consecutive outputs at integer inputs differ by the constant a.",
+          "Linear growth increases by a fixed amount per equal interval (positive slope a > 0); linear decay decreases by a fixed amount per equal interval (negative slope a < 0).",
+          "Given two points (x₁, y₁) and (x₂, y₂) on y = ax + b, solve the two linear equations for slope a and y-intercept b.",
+          "In y = ax + b, the line cuts the y-axis at (0, b) (y-intercept = b) and passes through the origin (0, 0) when b = 0.",
+          "Lines with the same slope a and different y-intercepts b are parallel; increasing |a| makes the line steeper."
+        ],
+        "flashcards": [
+          {
+            "front": "What is the degree of a non-zero constant polynomial like −9?",
+            "back": "Degree 0, because −9 = −9x⁰.",
+            "tag": "Polynomial Degree"
+          },
+          {
+            "front": "What is the coefficient of z in 4z³ + 5z² − 11?",
+            "back": "0, because the z term is missing (0z).",
+            "tag": "Coefficient Trap"
+          },
+          {
+            "front": "How do you identify a linear pattern from a sequence of numbers?",
+            "back": "The difference between every pair of consecutive terms is constant.",
+            "tag": "Linear Pattern"
+          },
+          {
+            "front": "In y = ax + b, what do a and b represent geometrically?",
+            "back": "a is the slope (steepness & rate of change); b is the y-intercept where the line crosses the y-axis at (0, b).",
+            "tag": "Slope & Intercept"
+          },
+          {
+            "front": "How can you tell from equations alone that two lines are parallel?",
+            "back": "Rewrite both in y = ax + b form; if they have equal slope a and different y-intercepts b, they are parallel.",
+            "tag": "Parallel Lines"
+          },
+          {
+            "front": "How do the graphs of y = 2x, y = x, and y = (1 ÷ 2)x compare?",
+            "back": "All pass through (0, 0) in Q1 & Q3; y = 2x (a > 1) is steeper than y = x, while y = (1 ÷ 2)x (0 < a < 1) is less steep.",
+            "tag": "Slope Steepness"
+          },
+          {
+            "front": "How do you verify whether a point (7, 15) lies on the line y = 2x + 1?",
+            "back": "Substitute x = 7 into 2x + 1: 2(7) + 1 = 15 = y, so (7, 15) lies on the line.",
+            "tag": "Point Verification"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the coefficient of x² and the constant term in x⁴ − 3x³ + 6x² − 2x + 7.",
+            "answer": "Coefficient of x² = 6; constant term = 7",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Coefficient of x² is +6 (0.5m)",
+              "Constant term is +7 (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate the linear polynomial p(x) = 5x − 3 at x = −1 and x = 2.",
+            "answer": "p(−1) = −8; p(2) = 7",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "p(−1) = 5(−1) − 3 = −5 − 3 = −8 (0.5m)",
+              "p(2) = 5(2) − 3 = 10 − 3 = 7 (0.5m)"
+            ]
+          },
+          {
+            "question": "Identify the slope and y-intercept of 2y = 4x + 7 and check if it is parallel to 3y = 6x − 11.",
+            "answer": "Slope = 2, y-intercept = 7 ÷ 2; Yes, parallel",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "y = 2x + 7 ÷ 2 gives slope 2 and y-intercept 7 ÷ 2 (0.5m)",
+              "3y = 6x − 11 → y = 2x − 11 ÷ 3 also has slope 2 with different intercept, so parallel (0.5m)"
+            ]
+          },
+          {
+            "question": "A prepaid balance of ₹600 reduces by ₹15 per day. Write b(x) and find after how many days the balance runs out.",
+            "answer": "b(x) = 600 − 15x; 40 days",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Linear decay model b(x) = 600 − 15x (0.5m)",
+              "600 − 15x = 0 → x = 600 ÷ 15 = 40 days (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the linear polynomial p(x) = ax + b whose graph passes through (1, 5) and (3, 11).",
+            "answer": "p(x) = 3x + 2",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "a + b = 5 and 3a + b = 11 → 2a = 6 → a = 3 (0.5m)",
+              "b = 5 − 3 = 2 → p(x) = 3x + 2 (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2026-12-17",
+          "title": "Session 1: Algebraic Expressions, Univariate Polynomials & Linear Equations",
+          "description": "Building algebraic expressions from contexts, classifying univariate polynomials by degree, evaluating polynomials as input-output functions, and solving linear equations in one variable.",
+          "subtopics": [
+            "2.1 Algebraic Expressions: Terms, Variables, Coefficients & Constants",
+            "Univariate Polynomials & Degree Classification (Constant, Linear, Quadratic, Cubic)",
+            "2.2 Linear Polynomials as Input-Output Functions & Linear Equations"
+          ],
+          "key_concepts": [
+            "Terms, Variables, Coefficients & Univariate Polynomials",
+            "Degree Classification of Polynomials (0, 1, 2, 3)",
+            "Linear Polynomials as Input-Output Functions & Linear Equations"
+          ],
+          "success_criteria": "Student identifies terms, coefficients, and degree of any univariate polynomial, evaluates p(x) at integer/negative inputs, and solves word problems via linear equations (CG-3, C-3.2).",
+          "common_misconceptions": [
+            "Dropping the minus sign when stating a coefficient or constant term (e.g., stating 10 instead of −10 in 9x³ + 5x² − 8x − 10).",
+            "Confusing the number of terms with the degree of a polynomial.",
+            "Thinking a missing variable term like z in 4z³ + 5z² − 11 has coefficient 1 instead of 0."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Univariate Polynomial & Degree",
+              "definition": "An algebraic expression in one variable with whole-number powers; its degree is the highest power of the variable present.",
+              "si_units": ""
+            },
+            {
+              "concept": "Linear Polynomial & Linear Equation",
+              "definition": "A polynomial of degree 1 (ax + b, a ≠ 0) is a linear polynomial; equating it to a constant yields a linear equation.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Example 2 & Example 3",
+              "problem": "(a) A garden of length l m and width w m has wire fencing along length (₹100 per m), wooden fencing along width (₹80 per m), and seeds throughout (₹50 per sq. m). Write total cost. (b) A 20 cm wire is bent into a rectangle of length x cm. Write its area as a polynomial in x and evaluate at x = 6 cm.",
+              "given": "(a) Perimeter sides 2l and 2w, area lw; (b) Perimeter = 20 cm, length = x cm.",
+              "formula": "Perimeter = 2(l + w); Area = l × w.",
+              "substitution": "(a) Cost = 2l × 100 + 2w × 80 + 50 × l × w; (b) Half-perimeter = 10 cm → width = 10 − x → Area = x(10 − x).",
+              "calculation": "(a) Total cost = 200l + 160w + 50lw (two-variable expression). (b) Area = 10x − x² (univariate quadratic polynomial of degree 2). At x = 6: Area = 10(6) − 6² = 60 − 36 = 24.",
+              "finalAnswer": "(a) ₹(200l + 160w + 50lw); (b) 10x − x², value = 24 cm² at x = 6 cm",
+              "unit": "cm²",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Rectangle Area A(x) = 10x − x² (20 cm Wire)",
+                "formula": "10*x - x^2",
+                "points": "A(6, 24), Vertex(5, 25), (0, 0), (10, 0)",
+                "domain": "[0, 10]",
+                "range": "[0, 28]",
+                "what": "Plot area polynomial y = 10x − x² for x ∈ [0, 10], marking (6, 24) and maximum area (5, 25) when the wire forms a 5 cm × 5 cm square."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 20,
+              "exact_heading": "Example 6",
+              "problem": "The sum of two numbers is 64. One of the numbers is 10 more than the other. Find both numbers.",
+              "given": "Smaller number = x, larger number = x + 10, sum = 64.",
+              "formula": "x + (x + 10) = 64",
+              "substitution": "2x + 10 = 64",
+              "calculation": "Subtract 10 from both sides: 2x = 64 − 10 = 54. Divide by 2: x = 54 ÷ 2 = 27. Larger number = 27 + 10 = 37.",
+              "finalAnswer": "27 and 37",
+              "unit": "",
+              "visual_cue": {
+                "tool": "draw_shape",
+                "title": "Bar Model for Two Numbers (x and x + 10 = 64)",
+                "shape": "rectangle",
+                "what": "Draw bar diagram: top bar length x, bottom bar length x plus +10 extension, total bracket = 64 → 2x = 54 → x = 27 and 37."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Exercise Set 2.2 (Q5)",
+              "problem": "Ruby has 3 times as many two-rupee coins as five-rupee coins. If she has ₹88 in total, find the number of coins of each type.",
+              "given": "Let number of ₹5 coins = x; number of ₹2 coins = 3x; total value = ₹88.",
+              "formula": "5(x) + 2(3x) = 88",
+              "substitution": "5x + 6x = 88",
+              "calculation": "11x = 88 → x = 88 ÷ 11 = 8 five-rupee coins. Number of two-rupee coins = 3 × 8 = 24.",
+              "finalAnswer": "8 five-rupee coins and 24 two-rupee coins",
+              "unit": "coins",
+              "visual_cue": {
+                "tool": "render_svg_diagram",
+                "title": "Coin Value Balance Model (₹5 × x + ₹2 × 3x = ₹88)",
+                "what": "Schematic showing x ₹5-coins (5x) paired with 3x ₹2-coins (6x) summing to 11x = ₹88 → x = 8 (₹40) + 24 (₹48)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Terms, Variables, Coefficients & Univariate Polynomials",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 19,
+                  "type": "conceptual",
+                  "question": "Find the coefficient of z in 4z³ + 5z² − 11 and the constant term of 9x³ + 5x² − 8x − 10."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Degree Classification of Polynomials (0, 1, 2, 3)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 18,
+                  "type": "conceptual",
+                  "question": "Find the degree and classify each polynomial: (i) 2x² − 5x + 3, (ii) y³ + 2y − 1, (iii) −9, (iv) 4z − 3."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Linear Polynomials as Input-Output Functions & Linear Equations",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 21,
+                  "type": "numerical",
+                  "question": "If the length of a rectangle is 3 cm more than twice its width and its perimeter is 24 cm, find its dimensions."
+                },
+                {
+                  "source": "textbook",
+                  "pdf_page": 37,
+                  "type": "numerical",
+                  "question": "The digits of a two-digit number differ by 3. Interchanging the digits and adding the resulting number to the original gives 143. Find both possible numbers."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Terms, Variables, Coefficients & Univariate Polynomials",
+              "preferred_tool": "draw_table",
+              "search_image_query": "polynomial terms coefficients constant table",
+              "search_video_query": "terms coefficients degree of polynomial class 9",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Create a 5-column breakdown table [Expression, Variable(s), Terms, Coefficients, Constant Term] for 4x + 5y + 3, 200l + 160w + 50lw, 10x − x², and 5y³ + y² + 2y − 1."
+            },
+            {
+              "concept_title": "Degree Classification of Polynomials (0, 1, 2, 3)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "types of polynomials by degree chart",
+              "search_video_query": "linear quadratic cubic constant polynomials class 9",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Create a 4-column classification table [Degree, Polynomial Type, Textbook Example, General Form] covering Degree 0 (Constant: 8 = 8x⁰), Degree 1 (Linear: 3z + 7), Degree 2 (Quadratic: x² + 5x + 1), Degree 3 (Cubic: 5y³ + y² + 2y − 1)."
+            },
+            {
+              "concept_title": "Linear Polynomials as Input-Output Functions & Linear Equations",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "linear function input output machine diagram",
+              "search_video_query": "input output machine linear function algebra",
+              "diagram_type": "chalkboard_flowchart",
+              "what_to_make": "Draw an input-output machine diagram matching Fig. 2.3: Input box [x = 4] → Process box [y = 2x + 3] → Output box [y = 11], alongside a second branch [x = −6] → [y = 2(−6) + 3] → [y = −9]."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2026-12-18",
+          "title": "Session 2: Exploring Linear Patterns, Linear Growth & Linear Decay",
+          "description": "Deriving nth-stage linear expressions from geometric tile patterns and real-world fare/savings problems, and distinguishing linear growth from linear decay.",
+          "subtopics": [
+            "2.3 Exploring Linear Patterns (Square Tiles, Pocket Money, Auto Fare)",
+            "2.4 Modelling Linear Growth & Linear Decay"
+          ],
+          "key_concepts": [
+            "Constant First-Difference Test & nth-Stage Linear Rule",
+            "Piecewise & Offset Linear Models (Auto-Rickshaw Fare)",
+            "Linear Growth vs Linear Decay Models"
+          ],
+          "success_criteria": "Student builds tables of values from visual or verbal contexts, derives linear formulas like 2n − 1 and 15n − 5, and distinguishes constant-rate growth from decay (CG-3, C-3.2, CG-9).",
+          "common_misconceptions": [
+            "Forgetting to subtract the initial included distance (n − 2) in tiered fare problems like Example 8.",
+            "Confusing initial value (at t = 0) with the term at n = 1 when writing a growth/decay formula.",
+            "Writing a positive rate instead of a negative rate for linear decay."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Linear Pattern",
+              "definition": "A sequence of numbers where the difference between any two consecutive terms is constant; its nth term is a degree-1 polynomial in n.",
+              "si_units": ""
+            },
+            {
+              "concept": "Linear Growth and Linear Decay",
+              "definition": "Linear growth increases by a fixed amount over equal intervals (a > 0); linear decay decreases by a fixed amount over equal intervals (a < 0).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Section 2.3 & Example 7",
+              "problem": "(a) In the growing square-tile pattern 1, 3, 5, 7, ..., find the number of tiles at Stage 15 and which stage has 47 tiles. (b) Bela starts with ₹100 and spends ₹5 daily. After how many days is she left with ₹40?",
+              "given": "(a) Tile formula T(n) = 2n − 1; (b) Initial amount = ₹100, daily spend = ₹5, remaining = ₹40.",
+              "formula": "(a) T(n) = 2n − 1; (b) Amount left A(n) = 100 − 5n.",
+              "substitution": "(a) T(15) = 2(15) − 1; 2n − 1 = 47. (b) 100 − 5n = 40.",
+              "calculation": "(a) T(15) = 30 − 1 = 29 tiles. For 47 tiles: 2n = 48 → n = 24th stage. (b) 5n = 100 − 40 = 60 → n = 60 ÷ 5 = 12 days.",
+              "finalAnswer": "(a) 29 tiles at Stage 15; Stage 24 has 47 tiles. (b) 12 days",
+              "unit": "",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Tile Growth T(n) = 2n − 1 vs Savings Decay A(n) = 100 − 5n",
+                "formulas": [
+                  "2*x - 1",
+                  "100 - 5*x"
+                ],
+                "points": "Stage 15(15, 29), Decay Day 12(12, 40)",
+                "what": "Plot T(x) = 2x − 1 (marked at (15, 29)) and Bela's spending A(x) = 100 − 5x (marked at (12, 40))."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 23,
+              "exact_heading": "Example 8",
+              "problem": "An auto-rickshaw charges ₹25 for the first 2 km and ₹15 per km thereafter. Write the fare formula for n km (n ≥ 2), find the fare for 10 km, and find the distance for a ₹130 fare.",
+              "given": "Base fare = ₹25 for initial 2 km; extra rate = ₹15 per km beyond 2 km.",
+              "formula": "Fare(n) = 25 + 15(n − 2) for n ≥ 2.",
+              "substitution": "Simplify: 25 + 15n − 30 = 15n − 5. For n = 10: 15(10) − 5. For Fare = 130: 15n − 5 = 130.",
+              "calculation": "For 10 km: 150 − 5 = ₹145. For ₹130: 15n = 135 → n = 135 ÷ 15 = 9 km.",
+              "finalAnswer": "Fare = 15n − 5 (n ≥ 2); ₹145 for 10 km; 9 km for ₹130",
+              "unit": "₹ / km",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Auto-Rickshaw Fare Graph (Base ₹25 up to 2 km, then ₹15/km)",
+                "points": "(0, 25), (2, 25), (9, 130), (10, 145)",
+                "segments": [
+                  "{\"start\":[0,25],\"end\":[2,25],\"label\":\"Base ₹25\"}",
+                  "{\"start\":[2,25],\"end\":[10,145],\"label\":\"Fare = 15n − 5\"}"
+                ],
+                "what": "Plot flat base segment ₹25 for 0–2 km followed by rising ray from (2, 25) through (9, 130) and (10, 145)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 24,
+              "exact_heading": "Example 9 & Example 10",
+              "problem": "(a) Journey cost C(d) = 100 + 60d (₹). Find the cost for 15 km and distance for ₹700. (b) Water height in a tank is h(t) = 3 − 0.5t metres after t months. Find the height after 5 months and when the tank empties.",
+              "given": "(a) C(d) = 100 + 60d (linear growth); (b) h(t) = 3 − 0.5t (linear decay).",
+              "formula": "Substitute given values directly and solve the resulting linear equations.",
+              "substitution": "(a) C(15) = 100 + 60(15); 100 + 60d = 700. (b) h(5) = 3 − 0.5(5); 3 − 0.5t = 0.",
+              "calculation": "(a) C(15) = 100 + 900 = ₹1000. For ₹700: 60d = 600 → d = 10 km. (b) h(5) = 3 − 2.5 = 0.5 m. Empty when 0.5t = 3 → t = 6 months.",
+              "finalAnswer": "(a) ₹1000 for 15 km, 10 km for ₹700; (b) 0.5 m after 5 months, empty at 6 months",
+              "unit": "₹ / m",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Linear Decay Tank h(t) = 3 − 0.5t",
+                "formula": "3 - 0.5*x",
+                "points": "(0, 3), (5, 0.5), (6, 0)",
+                "domain": "[0, 7]",
+                "range": "[0, 4]",
+                "what": "Plot tank water height h(t) = 3 − 0.5t from (0, 3) through (5, 0.5) to empty intercept (6, 0)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Constant First-Difference Test & nth-Stage Linear Rule",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 38,
+                  "type": "application",
+                  "question": "In a growing pattern of matchstick hexagons sharing one side at each step (6, 11, 16, ...), find the rule for Stage n, matchsticks for Stage 15, and check if 200 matchsticks can form a stage."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Piecewise & Offset Linear Models (Auto-Rickshaw Fare)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 23,
+                  "type": "numerical",
+                  "question": "A student has ₹500 in her savings account and adds ₹150 every month as pocket money. Write a linear expression for the amount after n months."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Linear Growth vs Linear Decay Models",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 25,
+                  "type": "numerical",
+                  "question": "A mobile phone bought for ₹10,000 depreciates by ₹800 every year. Write the value expression v(t), find its value after 3 years, and explain why it represents linear decay."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Constant First-Difference Test & nth-Stage Linear Rule",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "growing square tile pattern stages 1 to 4",
+              "search_video_query": "linear number patterns growing tile stages algebra",
+              "diagram_type": "chalkboard_shape",
+              "what_to_make": "Draw Fig. 2.4 showing Stage 1 (1 square), Stage 2 (3 squares in L-shape), Stage 3 (5 squares), Stage 4 (7 squares), with +2 arrows between stages and label Stage n → 2n − 1 tiles."
+            },
+            {
+              "concept_title": "Piecewise & Offset Linear Models (Auto-Rickshaw Fare)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "auto rickshaw linear fare distance table",
+              "search_video_query": "word problems linear polynomials class 9",
+              "diagram_type": "chalkboard_table",
+              "what_to_make": "Draw table from Example 8 with columns [Distance (km): 1, 2, 3, 4, 5, 6, n (n ≥ 2)] and [Fare (₹): 25, 25, 40, 55, 70, 85, 15n − 5], highlighting constant +15 step from km 2 onward."
+            },
+            {
+              "concept_title": "Linear Growth vs Linear Decay Models",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "linear growth positive slope decay negative slope",
+              "search_video_query": "linear growth and linear decay graph class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot two side-by-side rays in Q1: Growth line C(d) = 100 + 60d through (0, 100) and (5, 400) rising upward, and Decay line h(t) = 3 − 0.5t through (0, 3) and (6, 0) sloping downward."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2026-12-19",
+          "title": "Session 3: Linear Relationships y = ax + b, Graphing Lines, Slope & Parallel Lines",
+          "description": "Determining y = ax + b from two points, plotting linear equations, interpreting slope a (steepness and sign) and y-intercept b, and recognising parallel lines.",
+          "subtopics": [
+            "2.5 Finding Linear Relationships y = ax + b from Two Data Points",
+            "2.6 Visualising Linear Relationships on the Cartesian Plane",
+            "Role of Slope (a), y-Intercept (b) & Parallel Lines"
+          ],
+          "key_concepts": [
+            "Determining y = ax + b from Two Given Points",
+            "Graphing y = ax: Origin Lines, Positive/Negative Slopes & Steepness",
+            "Slope-Intercept Form y = ax + b, Intercepts & Parallel Lines"
+          ],
+          "success_criteria": "Student determines y = ax + b from real-world pairs (telecom, Celsius-Fahrenheit), plots lines accurately using 2+ points, reads slope and y-intercept, and identifies parallel lines (C-3.2, CG-9).",
+          "common_misconceptions": [
+            "Reading the coefficient of x as the slope before isolating y (e.g., calling slope 6 in 3y = 6x − 11 instead of dividing by 3 to get slope 2).",
+            "Confusing the y-intercept (0, b) with the x-intercept (−b ÷ a, 0).",
+            "Thinking a negative slope means the line cannot pass through Quadrant I."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Slope and y-Intercept of y = ax + b",
+              "definition": "In y = ax + b, a is the slope (constant rate of change) and b is the y-intercept where the line crosses the y-axis at (0, b).",
+              "si_units": ""
+            },
+            {
+              "concept": "Parallel Lines Criterion",
+              "definition": "Two distinct lines y = ax + b₁ and y = ax + b₂ with equal slope a and different y-intercepts (b₁ ≠ b₂) are parallel.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 26,
+              "exact_heading": "Example 11",
+              "problem": "A telecom bill y (₹) depends on data x (GB) as y = ax + b. When x = 10 GB, y = ₹350; when x = 20 GB, y = ₹550. Find a, b, and interpret them.",
+              "given": "(10, 350) and (20, 550) satisfy y = ax + b.",
+              "formula": "Substitute both points into y = ax + b to form two equations.",
+              "substitution": "350 = 10a + b (Eq. 1) and 550 = 20a + b (Eq. 2).",
+              "calculation": "From Eq. 1, b = 350 − 10a. Substitute into Eq. 2: 550 = 20a + (350 − 10a) → 550 = 10a + 350 → 10a = 200 → a = 20. Then b = 350 − 10(20) = 150. Equation: y = 20x + 150 (₹20 per GB variable charge + ₹150 fixed monthly fee).",
+              "finalAnswer": "a = 20, b = 150; y = 20x + 150",
+              "unit": "₹",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Telecom Bill y = 20x + 150 Through (10, 350) & (20, 550)",
+                "formula": "20*x + 150",
+                "points": "(0, 150), (10, 350), (20, 550)",
+                "domain": "[0, 25]",
+                "range": "[0, 650]",
+                "what": "Plot y = 20x + 150 passing through y-intercept (0, 150) (fixed fee) and data points (10, 350), (20, 550)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 27,
+              "exact_heading": "Exercise Set 2.5 (Q3)",
+              "problem": "Given °C = a(°F) + b, where ice melts at 0 °C (32 °F) and water boils at 100 °C (212 °F), find a and b.",
+              "given": "Points (F, C) = (32, 0) and (212, 100).",
+              "formula": "C = aF + b",
+              "substitution": "0 = 32a + b (Eq. 1) and 100 = 212a + b (Eq. 2).",
+              "calculation": "Subtract Eq. 1 from Eq. 2: 100 = 180a → a = 100 ÷ 180 = 5 ÷ 9. Substitute into Eq. 1: b = −32 × (5 ÷ 9) = −160 ÷ 9. Thus °C = (5 ÷ 9)°F − 160 ÷ 9 = (5 ÷ 9)(°F − 32).",
+              "finalAnswer": "a = 5 ÷ 9, b = −160 ÷ 9",
+              "unit": "",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "°C vs °F Linear Conversion C = (5÷9)F − 160÷9",
+                "formula": "(5/9)*x - (160/9)",
+                "points": "(32, 0), (212, 100), (-40, -40)",
+                "domain": "[-60, 230]",
+                "range": "[-60, 120]",
+                "what": "Plot C = (5÷9)F − 160÷9 passing through ice point (32, 0) and boiling point (212, 100)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 39,
+              "exact_heading": "End-of-Chapter Exercises (Q13)",
+              "problem": "Linear polynomial p(x) passes through (2, 3) and (6, 11). Another linear polynomial q(x) is parallel to p(x) and passes through (4, −1). Find p(x), q(x), and where each meets the x-axis.",
+              "given": "p(2) = 3, p(6) = 11; q(x) parallel to p(x) and q(4) = −1.",
+              "formula": "p(x) = ax + b; parallel line q(x) = ax + d has identical slope a; x-intercept occurs where y = 0.",
+              "substitution": "For p(x): 2a + b = 3 and 6a + b = 11. For q(x): −1 = a(4) + d.",
+              "calculation": "Subtracting equations for p(x): 4a = 8 → a = 2. Then 2(2) + b = 3 → b = −1, so p(x) = 2x − 1. For q(x), slope = 2: −1 = 2(4) + d → d = −9, so q(x) = 2x − 9. x-intercept of p(x): 2x − 1 = 0 → (1 ÷ 2, 0). x-intercept of q(x): 2x − 9 = 0 → (9 ÷ 2, 0).",
+              "finalAnswer": "p(x) = 2x − 1 (x-axis at (0.5, 0)); q(x) = 2x − 9 (x-axis at (4.5, 0))",
+              "unit": "",
+              "visual_cue": {
+                "tool": "plot_mathematical_graph",
+                "title": "Parallel Lines p(x) = 2x − 1 and q(x) = 2x − 9",
+                "formulas": [
+                  "2*x - 1",
+                  "2*x - 9"
+                ],
+                "points": "(2, 3), (6, 11), (0.5, 0), (4, -1), (4.5, 0)",
+                "what": "Plot parallel lines y = 2x − 1 and y = 2x − 9 (both slope 2), marking (2, 3), (6, 11), (4, −1) and x-intercepts (0.5, 0) & (4.5, 0)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Determining y = ax + b from Two Given Points",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 38,
+                  "type": "numerical",
+                  "question": "Linear polynomials p(x) = ax + b and q(x) = cx + d satisfy p(0) = 5, p(x) − q(x) cuts the x-axis at (3, 0), and p(x) + q(x) = 6x + 4 for all real x. Find p(x) and q(x)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Graphing y = ax: Origin Lines, Positive/Negative Slopes & Steepness",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 39,
+                  "type": "conceptual",
+                  "question": "What do all linear functions of the form f(x) = ax have in common, and how does the graph change when a changes from positive to negative?"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Slope-Intercept Form y = ax + b, Intercepts & Parallel Lines",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 37,
+                  "type": "numerical",
+                  "question": "Identify the slope, y-intercept, and y-axis intersection point for: (i) y = −3x + 4, (ii) 2y = 4x + 7, (iii) 5y = 6x − 10, (iv) 3y = 6x − 11. Which two lines are parallel?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Determining y = ax + b from Two Given Points",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "line through two points cartesian graph",
+              "search_video_query": "finding equation of line from two points class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot straight line y = 2x + 1 (Fig. 2.5) passing through A(0, 1), (1, 3), and B(3, 7) with labeled coordinates and rise/run triangle showing slope = 2."
+            },
+            {
+              "concept_title": "Graphing y = ax: Origin Lines, Positive/Negative Slopes & Steepness",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "lines through origin comparing slopes graph",
+              "search_video_query": "slope of line y equals ax steepness graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot y = 2x, y = x, and y = (1 ÷ 2)x on one coordinate plane (Fig. 2.9, x: −6 to 6, y: −4 to 4) all intersecting at (0, 0), and separately y = −3x, y = −x, y = (−1 ÷ 3)x (Fig. 2.11)."
+            },
+            {
+              "concept_title": "Slope-Intercept Form y = ax + b, Intercepts & Parallel Lines",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "parallel lines same slope different y intercept",
+              "search_video_query": "parallel lines slope and y intercept class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot three parallel lines y = 2x − 1, y = 2x + 1, and y = 2x + 5 on the same axes (Fig. 2.13, x: −6 to 6, y: −3 to 6), highlighting y-intercepts (0, −1), (0, 1), and (0, 5)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

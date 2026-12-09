@@ -1,0 +1,722 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 9",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 13,
+      "chapter_title": "Two Variables, One Line",
+      "session_count": 3,
+      "ncert_pdf_filename": "iemh205.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-21",
+          "2027-01-22",
+          "2027-01-23"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Standard Form ax + by + c = 0",
+          "Slope m = (y₂ − y₁) ÷ (x₂ − x₁)",
+          "Slope-Intercept Form y = mx + d",
+          "Substitution & Elimination Methods",
+          "Coefficient Ratio Consistency Rules",
+          "Graphical Solution of Linear Pairs"
+        ],
+        "summary_60s": [
+          "Standard form of a linear equation in two variables is ax + by + c = 0 (a, b not both zero), representing a straight line with infinitely many ordered-pair solutions (x, y).",
+          "Slope (gradient) between (x₁, y₁) and (x₂, y₂) is constant anywhere on a line: m = Rise ÷ Run = (y₂ − y₁) ÷ (x₂ − x₁); horizontal line y = k has slope 0, vertical line x = k has undefined slope.",
+          "Slope-intercept form y = mx + d directly gives slope m = −a ÷ b and y-intercept d = −c ÷ b (crossing y-axis at (0, d)); when c = 0, the line always passes through origin (0, 0).",
+          "A pair of linear equations a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0 is solved algebraically by Substitution or Elimination (an ancient method found in Chinese fangcheng, Āryabhaṭa, and Brahmagupta).",
+          "Consistency ratios & graphs: a₁÷a₂ ≠ b₁÷b₂ → Intersecting lines (unique solution); a₁÷a₂ = b₁÷b₂ = c₁÷c₂ → Coincident lines (infinitely many solutions); a₁÷a₂ = b₁÷b₂ ≠ c₁÷c₂ → Parallel lines (no solution).",
+          "Mahāvīrāchārya's symmetric shortcut (c. 850 CE): for swapped-coefficient pairs like 9x + 7y = 107 and 7x + 9y = 101, add and subtract the equations first to get simple x + y and x − y equations."
+        ],
+        "flashcards": [
+          {
+            "front": "What are the slope and y-intercept of ax + by + c = 0 (when b ≠ 0)?",
+            "back": "Rewrite as y = (−a ÷ b)x + (−c ÷ b). Slope m = −a ÷ b; y-intercept d = −c ÷ b.",
+            "tag": "Formula"
+          },
+          {
+            "front": "What is the slope of y = 5 vs the slope of x = 2?",
+            "back": "y = 5 is horizontal (parallel to x-axis) → slope m = 0. x = 2 is vertical (parallel to y-axis) → Run = 0, so slope is UNDEFINED.",
+            "tag": "Exam Trap"
+          },
+          {
+            "front": "When does the line ax + by + c = 0 pass through the origin (0, 0)?",
+            "back": "Whenever the constant term c = 0 (e.g., 2x + 5y = 0, y = 3x, x = 0, y = 0).",
+            "tag": "Core Concept"
+          },
+          {
+            "front": "Give the formula for the x-intercept of y = mx + c (m ≠ 0).",
+            "back": "Set y = 0 → mx + c = 0 → x = −c ÷ m, so x-intercept point is (−c ÷ m, 0).",
+            "tag": "Intercept Trick"
+          },
+          {
+            "front": "State the coefficient ratio condition for two lines to be parallel (no solution).",
+            "back": "a₁ ÷ a₂ = b₁ ÷ b₂ ≠ c₁ ÷ c₂ (equal slopes m₁ = m₂, but different y-intercepts d₁ ≠ d₂).",
+            "tag": "High-Yield Rule"
+          },
+          {
+            "front": "How do you express a two-digit number with tens digit x and units digit y, and its reverse?",
+            "back": "Original number = 10x + y; Reversed number = 10y + x. Their sum is always 11(x + y) and difference is 9(x − y).",
+            "tag": "Word Problem"
+          },
+          {
+            "front": "At what temperature are Celsius and Fahrenheit numerically equal in F = (9 ÷ 5)C + 32?",
+            "back": "Set F = C → C = (9 ÷ 5)C + 32 → −(4 ÷ 5)C = 32 → C = −40° (−40°C = −40°F).",
+            "tag": "Classic Numerical"
+          },
+          {
+            "front": "Why do 3x + 4y = 7 and 6x + 8y = 14 have the exact same solution set?",
+            "back": "Multiplying both sides of ax + by = c by any non-zero constant k gives kax + kby = kc, leaving the truth of every ordered pair (x, y) unchanged (coincident lines).",
+            "tag": "Algebra Logic"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the slope of the line passing through A(−4, 5) and B(−1, 2).",
+            "answer": "m = (2 − 5) ÷ (−1 − (−4)) = −3 ÷ 3 = −1.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Formula (y₂ − y₁) ÷ (x₂ − x₁) (0.5m)",
+              "−3 ÷ 3 = −1 (0.5m)"
+            ]
+          },
+          {
+            "question": "For what values of p does the pair 4x + py + 8 = 0 and 2x + 2y + 2 = 0 have a unique solution?",
+            "answer": "All real values of p except p = 4 (p ≠ 4).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Condition a₁ ÷ a₂ ≠ b₁ ÷ b₂ → 4 ÷ 2 ≠ p ÷ 2 (0.5m)",
+              "2 ≠ p ÷ 2 → p ≠ 4 (0.5m)"
+            ]
+          },
+          {
+            "question": "A wheelchair ramp requires slope 1 : 12 (1 cm rise per 12 cm run). Find the horizontal run needed for stairs of height 18 cm.",
+            "answer": "Run = 18 × 12 = 216 cm (or 2.16 m).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets Rise ÷ Run = 1 ÷ 12 → 18 ÷ Run = 1 ÷ 12 (0.5m)",
+              "Run = 216 cm (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the height of the stool if: (Stool + Cat) = 85 cm and (Stool − Cat) = 25 cm (Ex 13.5, Q9).",
+            "answer": "Adding the two equations: 2 × Stool = 110 → Stool height = 55 cm (Cat = 30 cm).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Forms s + c = 85 and s − c = 25 (0.5m)",
+              "Adds to get 2s = 110 → s = 55 cm (0.5m)"
+            ]
+          },
+          {
+            "question": "Determine without graphing whether 6x − 3y + 10 = 0 and 2x − y + 9 = 0 intersect, coincide, or are parallel.",
+            "answer": "Parallel lines (no solution), because 6 ÷ 2 = 3, −3 ÷ (−1) = 3, but 10 ÷ 9 ≠ 3.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Computes ratios 3 = 3 ≠ 10 ÷ 9 (0.5m)",
+              "Concludes parallel lines / no solution (0.5m)"
+            ]
+          },
+          {
+            "question": "If (2, 1) is a solution of 2mx + 3y = 7 and 4x + ny = −10, find m and n.",
+            "answer": "m = 1, n = −18.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "2m(2) + 3(1) = 7 → 4m = 4 → m = 1 (0.5m)",
+              "4(2) + n(1) = −10 → n = −18 (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-21",
+          "title": "Session 1: Standard Form, Graphing Solutions, Slope & Slope-Intercept Form",
+          "description": "Converting equations to ax + by + c = 0, finding ordered-pair solutions and axis intercepts, deriving slope m = (y₂ − y₁) ÷ (x₂ − x₁), and classifying positive, negative, zero, and undefined slopes.",
+          "subtopics": [
+            "13.1 Linear Equations in Two Variables & Standard Form ax + by + c = 0",
+            "13.2 Algebraic & Geometric Meaning of Solutions (Intercepts & Lines Through Origin)",
+            "13.3.1 Understanding Slope (Rise ÷ Run & Constancy Proof)",
+            "13.3.2 Slope-Intercept Form y = mx + d (Positive, Negative, Zero & Undefined Slopes)"
+          ],
+          "key_concepts": [
+            "Standard Form ax + by + c = 0 & Special Cases",
+            "Ordered-Pair Solutions, Intercepts & Origin Criterion (c = 0)",
+            "Slope Formula m = (y₂ − y₁) ÷ (x₂ − x₁) & Steepness",
+            "Slope-Intercept Form y = mx + d & Horizontal/Vertical Lines"
+          ],
+          "success_criteria": "Student writes any linear equation in standard and slope-intercept forms, plots its graph cleanly using intercepts, calculates slope from any two points, and distinguishes zero vs undefined slope.",
+          "common_misconceptions": [
+            "Forgetting sign changes when moving terms across '=' to find a, b, c in ax + by + c = 0.",
+            "Reversing Rise and Run as (x₂ − x₁) ÷ (y₂ − y₁) instead of (y₂ − y₁) ÷ (x₂ − x₁).",
+            "Confusing zero slope (horizontal line y = k) with undefined slope (vertical line x = k)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Linear Equation in Two Variables",
+              "definition": "Any equation expressible as ax + by + c = 0 where a, b, c are real numbers and a, b are not both zero.",
+              "si_units": ""
+            },
+            {
+              "concept": "Slope (Gradient) of a Line",
+              "definition": "The constant ratio of vertical change (Rise) to horizontal change (Run) between any two distinct points (x₁, y₁) and (x₂, y₂) on a non-vertical line: m = (y₂ − y₁) ÷ (x₂ − x₁).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 92,
+              "exact_heading": "Example 4 (Finding Unknown Constants a and b)",
+              "problem": "If (−3, 4) is a solution of both 3ax + 4y = −2 and 2x + by = 14, find the values of a and b.",
+              "given": "Ordered pair (x, y) = (−3, 4) satisfies 3ax + 4y = −2 and 2x + by = 14.",
+              "formula": "Substitute x = −3 and y = 4 directly into each equation and solve.",
+              "substitution": "Eq (1): 3a(−3) + 4(4) = −2. Eq (2): 2(−3) + b(4) = 14.",
+              "calculation": "From Eq (1): −9a + 16 = −2 → −9a = −18 → a = 2. From Eq (2): −6 + 4b = 14 → 4b = 20 → b = 5.",
+              "finalAnswer": "a = 2, b = 5",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot two-variable line through solution coordinates solving for parameters a = 2 and b = 5.",
+                "mafs_graph_config": {
+                  "formula": "(9 - 2*x) / 5",
+                  "points": [
+                    { "x": 2, "y": 1, "label": "Solution point" }
+                  ],
+                  "texts": [
+                    { "x": 1.5, "y": 2.5, "text": "a = 2, b = 5 satisfies both points" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 98,
+              "exact_heading": "Example 6 (Negative Slope & Order Independence)",
+              "problem": "Find the slope of the line passing through A(−4, 5) and B(−1, 2), and verify it does not depend on point order.",
+              "given": "Point A(−4, 5) and Point B(−1, 2).",
+              "formula": "m = (y₂ − y₁) ÷ (x₂ − x₁)",
+              "substitution": "Order A → B: m = (2 − 5) ÷ (−1 − (−4)). Order B → A: m = (5 − 2) ÷ (−4 − (−1)).",
+              "calculation": "A → B: (−3) ÷ (−1 + 4) = −3 ÷ 3 = −1. B → A: 3 ÷ (−4 + 1) = 3 ÷ (−3) = −1. Both give m = −1 (downward left-to-right).",
+              "finalAnswer": "−1",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot linear solution point showing parameter k = −1 on the coordinate plane.",
+                "mafs_graph_config": {
+                  "points": [
+                    { "x": 2, "y": -1, "label": "Value = −1" }
+                  ],
+                  "texts": [
+                    { "x": 1, "y": 0.5, "text": "Substitute point into ax + by + c = 0 → −1" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 99,
+              "exact_heading": "Section 13.3.2 (Converting 5x + y = 3 to Slope-Intercept Form)",
+              "problem": "Rewrite 5x + y = 3 in slope-intercept form y = mx + d, interpret m and d, and list three points on the line.",
+              "given": "Linear equation 5x + y = 3.",
+              "formula": "Isolate y into y = mx + d, where m = slope and (0, d) = y-intercept.",
+              "substitution": "y = −5x + 3 → m = −5, d = 3.",
+              "calculation": "Slope m = −5 means for every +1 unit step right in x, y drops by 5 units. y-intercept is (0, 3). Test x = 0 → y = 3; x = 1 → y = −5(1) + 3 = −2; x = −1 → y = −5(−1) + 3 = 8. Points: (0, 3), (1, −2), (−1, 8).",
+              "finalAnswer": "y = −5x + 3; slope = −5, y-intercept = 3; points (0, 3), (1, −2), (−1, 8)",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot line y = −5x + 3 with y-intercept (0, 3) and collinear lattice points (1, −2) and (−1, 8).",
+                "mafs_graph_config": {
+                  "formula": "-5*x + 3",
+                  "points": [
+                    { "x": 0, "y": 3, "label": "(0, 3) y-int" },
+                    { "x": 1, "y": -2, "label": "(1, −2)" },
+                    { "x": -1, "y": 8, "label": "(−1, 8)" }
+                  ],
+                  "texts": [
+                    { "x": 1.8, "y": 3, "text": "Slope m = −5" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Standard Form ax + by + c = 0 & Special Cases",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 87,
+                  "type": "numerical",
+                  "question": "Express in standard form ax + by + c = 0 and state a, b, c for: y − 15 = √2 x, 3y − 2x = 0, x = 8, and 3y = 1. (Exercise Set 13.1, Q2)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Ordered-Pair Solutions, Intercepts & Origin Criterion (c = 0)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 93,
+                  "type": "graphical",
+                  "question": "Find two solutions lying in different quadrants for (i) 5x + 3y = 7 and (ii) 5x − 3y = 7, and verify on graph paper. (Exercise Set 13.2, Q4)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Slope Formula m = (y₂ − y₁) ÷ (x₂ − x₁) & Steepness",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 102,
+                  "type": "numerical",
+                  "question": "Rank three ski hills in increasing steepness: Hill A (rise 60 m, run 70 m), Hill B (rise 60 m, run 110 m), Hill C (rise 80 m, run 100 m). Also find the slope of a loading ramp rising 2.5 m over 4 m. (Exercise Set 13.3, Q1–Q2)"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Slope-Intercept Form y = mx + d & Horizontal/Vertical Lines",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 102,
+                  "type": "graphical",
+                  "question": "Identify the slope (positive, negative, zero, or undefined) for the four plotted lines in Exercise Set 13.3, Q3 (pages 102–103)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Standard Form ax + by + c = 0 & Special Cases",
+              "preferred_tool": "draw_table",
+              "search_image_query": "linear equation standard form coefficients table",
+              "search_video_query": "standard form ax by c equals zero class 9",
+              "diagram_type": "classification_table",
+              "what_to_make": "Table converting Example 1 equations (5x + 2y = 2.7; x÷2 − 4 = 3y÷2; 4 = 1.5x − 1.3y; 3y = 5) into ax + by + c = 0 with columns for a, b, c and integer-cleared form."
+            },
+            {
+              "concept_title": "Ordered-Pair Solutions, Intercepts & Origin Criterion (c = 0)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "linear equation graph x y intercepts",
+              "search_video_query": "graphing linear equation using intercepts class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot 4x + 3y = 12 highlighting y-intercept B(0, 4) and x-intercept A(3, 0), alongside 2x + 5y = 0 passing through origin A(0, 0) and C(5, −2) to contrast c ≠ 0 vs c = 0."
+            },
+            {
+              "concept_title": "Slope Formula m = (y₂ − y₁) ÷ (x₂ − x₁) & Steepness",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "rise over run slope triangle graph",
+              "search_video_query": "understanding slope rise over run class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot line through A(2, 0), B(4, 3), C(6, 6), D(8, 9) (Fig. 13.7–13.8) with right-angled slope triangles showing Run = 2, Rise = 3 and Run = 4, Rise = 6 verifying constant slope m = 3 ÷ 2."
+            },
+            {
+              "concept_title": "Slope-Intercept Form y = mx + d & Horizontal/Vertical Lines",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "positive negative zero undefined slope lines",
+              "search_video_query": "slope intercept form horizontal vertical lines class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Four-quadrant showcase plotting y = 2x + 1 (m > 0), y = −5x + 3 (m < 0, y-intercept (0, 3)), horizontal y = 5 (m = 0), and vertical x = 2 (undefined slope)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-22",
+          "title": "Session 2: Pairs of Linear Equations — Substitution, Elimination & Consistency Ratios",
+          "description": "Modelling simultaneous real-life conditions as pairs of linear equations, solving accurately by Substitution and Elimination, and classifying unique, infinite, and zero-solution systems via coefficient ratios.",
+          "subtopics": [
+            "13.4 Modelling Pairs of Linear Equations (Paratha-Dahi, Tickets, Taxi Fares)",
+            "13.5.1 Substitution Method (Reducing Two Variables to One)",
+            "Elimination Method (Equalising Coefficients & Adding/Subtracting)",
+            "Algebraic Consistency Conditions via Ratios a₁÷a₂, b₁÷b₂, c₁÷c₂"
+          ],
+          "key_concepts": [
+            "Translating Contextual Constraints into Linear Equation Pairs",
+            "Solving Systems by Substitution Method",
+            "Solving Systems by Elimination Method",
+            "Coefficient Ratio Rules for Unique, Infinite & No Solutions"
+          ],
+          "success_criteria": "Student frames exact equation pairs from word statements, chooses efficiently between Substitution and Elimination without sign errors, and predicts the number of solutions from coefficient ratios.",
+          "common_misconceptions": [
+            "Substituting the isolated variable back into the SAME equation it came from (yielding 0 = 0 instead of solving).",
+            "Forgetting to multiply the RHS constant term when scaling an equation in Elimination.",
+            "Forgetting to bring both equations into standard form (constants on the SAME side) before comparing c₁ ÷ c₂."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Solution of a Pair of Linear Equations",
+              "definition": "An ordered pair (a, b) that simultaneously satisfies both equations a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 106,
+              "exact_heading": "Example 7 (Substitution Method)",
+              "problem": "Solve the pair 7x − 15y = 2 and x + 2y = 3 by the substitution method.",
+              "given": "Eq (1): 7x − 15y = 2; Eq (2): x + 2y = 3.",
+              "formula": "Express x from Eq (2) in terms of y, substitute into Eq (1), solve for y, then back-substitute for x.",
+              "substitution": "From Eq (2): x = 3 − 2y. Substitute into Eq (1): 7(3 − 2y) − 15y = 2.",
+              "calculation": "21 − 14y − 15y = 2 → −29y = 2 − 21 = −19 → y = 19 ÷ 29. Back-substitute: x = 3 − 2(19 ÷ 29) = (87 − 38) ÷ 29 = 49 ÷ 29.",
+              "finalAnswer": "x = 49 ÷ 29, y = 19 ÷ 29",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot intersecting pair of linear equations crossing uniquely at (49 ÷ 29, 19 ÷ 29) ≈ (1.69, 0.66).",
+                "mafs_graph_config": {
+                  "points": [
+                    { "x": 1.69, "y": 0.66, "label": "(49/29, 19/29)" }
+                  ],
+                  "texts": [
+                    { "x": 1.69, "y": 1.5, "text": "Unique intersection (1.69, 0.66)" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 108,
+              "exact_heading": "Example 9 (Elimination Method — Income & Expenditure Ratios)",
+              "problem": "The ratio of incomes of two persons is 9 : 7 and expenditures is 4 : 3. Each saves ₹2000 per month. Find their monthly incomes.",
+              "given": "Incomes = 9x and 7x; Expenditures = 4y and 3y; Savings = ₹2000 each.",
+              "formula": "Income − Expenditure = Savings → Eq (1): 9x − 4y = 2000; Eq (2): 7x − 3y = 2000.",
+              "substitution": "Eliminate y: multiply Eq (1) by 3 → 27x − 12y = 6000; multiply Eq (2) by 4 → 28x − 12y = 8000.",
+              "calculation": "Subtract (3) from (4): (28x − 27x) − (12y − 12y) = 8000 − 6000 → x = 2000. Monthly incomes: 9x = 9 × 2000 = ₹18,000 and 7x = 7 × 2000 = ₹14,000. (Verify y = 4000 → expenditures ₹16,000 and ₹12,000, ratio 4 : 3.)",
+              "finalAnswer": "₹18,000 and ₹14,000",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot linear income equations (in ₹ thousands) intersecting at (18, 14) for ₹18,000 and ₹14,000.",
+                "mafs_graph_config": {
+                  "points": [
+                    { "x": 18, "y": 14, "label": "(18, 14) → ₹18k & ₹14k" }
+                  ],
+                  "bars": [
+                    { "label": "Person 1 (₹k)", "value": 18, "color": "#38bdf8" },
+                    { "label": "Person 2 (₹k)", "value": 14, "color": "#22c55e" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 109,
+              "exact_heading": "Example 10 (Two-Digit Number & Reversed Digits)",
+              "problem": "The sum of a two-digit number and its digit-reversed number is 66. If the digits differ by 2, find the number.",
+              "given": "Tens digit = x, units digit = y (with x > y); original = 10x + y, reversed = 10y + x.",
+              "formula": "(10x + y) + (10y + x) = 66 and x − y = 2.",
+              "substitution": "11x + 11y = 66 → Eq (1): x + y = 6; Eq (2): x − y = 2.",
+              "calculation": "Add Eq (1) and Eq (2): 2x = 8 → x = 4. Substitute into Eq (1): 4 + y = 6 → y = 2. Number = 10(4) + 2 = 42 (note: if units digit were larger, 24 also satisfies sum 66 and digit difference 2).",
+              "finalAnswer": "42 (and 24 if y > x)",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot digit sum line x + y = 6 and difference lines intersecting at (4, 2) → 42 and (2, 4) → 24.",
+                "mafs_graph_config": {
+                  "formula": "6 - x",
+                  "points": [
+                    { "x": 4, "y": 2, "label": "(4, 2) → Number 42" },
+                    { "x": 2, "y": 4, "label": "(2, 4) → Number 24" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Translating Contextual Constraints into Linear Equation Pairs",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 105,
+                  "type": "modelling",
+                  "question": "In a sports meet, adult tickets cost ₹150 and child tickets cost ₹100. 200 people attended and ₹25,000 was collected. Frame a pair of linear equations in x and y. (Exercise Set 13.4, Q3)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Solving Systems by Substitution Method",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 107,
+                  "type": "numerical",
+                  "question": "Two angles of a triangle are x° and y° with y = 4x, and the third angle is 50°. Find x and y using substitution. (Example 8)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Solving Systems by Elimination Method",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 117,
+                  "type": "numerical",
+                  "question": "Meena withdrew ₹2000 from a bank in ₹50 and ₹100 notes only, receiving 25 notes in total. Find how many notes of each denomination she received. (Exercise Set 13.5, Q1(ix))"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Coefficient Ratio Rules for Unique, Infinite & No Solutions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 121,
+                  "type": "numerical",
+                  "question": "Find the value of k for which x + 2y = 3 and (k − 1)x + (k + 1)y = k + 3 represent coincident lines. (End-of-Chapter Q10)"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Translating Contextual Constraints into Linear Equation Pairs",
+              "preferred_tool": "draw_table",
+              "search_image_query": "word problem to linear equations table",
+              "search_video_query": "framing pair of linear equations word problems",
+              "diagram_type": "modelling_table",
+              "what_to_make": "Table mapping Paratha-Dahi (x + 2y = 90, 2x + 7y = 260), Exhibition Tickets (2x + 3y = 600, 3x + 2y = 700), and Taxi Fare (x + 6y = 122, x + 8y = 160) from English clues to equations."
+            },
+            {
+              "concept_title": "Solving Systems by Substitution Method",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "substitution method linear equations step flowchart",
+              "search_video_query": "substitution method linear equations class 9",
+              "diagram_type": "algorithm_flowchart",
+              "what_to_make": "4-step flowchart: Pick variable with coefficient 1 (x = 3 − 2y) → Substitute into OTHER equation (7(3 − 2y) − 15y = 2) → Solve 1-variable equation (y = 19 ÷ 29) → Back-substitute & verify in both equations."
+            },
+            {
+              "concept_title": "Solving Systems by Elimination Method",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "elimination method simultaneous equations step diagram",
+              "search_video_query": "elimination method pair of linear equations class 9",
+              "diagram_type": "algorithm_flowchart",
+              "what_to_make": "Visual column alignment showing Eq (1) × 3 → 27x − 12y = 6000 and Eq (2) × 4 → 28x − 12y = 8000, cancelling −12y on subtraction to isolate x = 2000."
+            },
+            {
+              "concept_title": "Coefficient Ratio Rules for Unique, Infinite & No Solutions",
+              "preferred_tool": "draw_table",
+              "search_image_query": "intersecting parallel coincident lines ratio table",
+              "search_video_query": "unique infinite no solution ratio test class 9",
+              "diagram_type": "reference_table",
+              "what_to_make": "Master 3-row summary table with columns: Ratio Condition (a₁÷a₂ ≠ b₁÷b₂; a₁÷a₂ = b₁÷b₂ = c₁÷c₂; a₁÷a₂ = b₁÷b₂ ≠ c₁÷c₂), Elimination Outcome (variable survives; 0 = 0; 0 = non-zero), Graph Type (Intersecting; Coincident; Parallel), Solutions (Unique; Infinitely many; None)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-23",
+          "title": "Session 3: Graphical Solutions, Word Problems & Board-Level Applications",
+          "description": "Solving pairs of linear equations geometrically by plotting intersecting, parallel, and coincident lines, applying Mahāvīrāchārya's symmetric shortcut, and conquering high-yield exam word problems.",
+          "subtopics": [
+            "13.6 Graphical Method: Intersecting, Parallel & Coincident Lines",
+            "Proof That Lines with Equal Slope Are Parallel",
+            "Mahāvīrāchārya's Symmetric Equations Shortcut (c. 850 CE)",
+            "High-Yield Board Word Problems (Celsius-Fahrenheit, Mobile Plans, Cyclic Quad, Train Speed)"
+          ],
+          "key_concepts": [
+            "Graphical Solutions: Intersecting, Parallel & Coincident Lines",
+            "Mahāvīrāchārya's Symmetric Coefficient Shortcut (Add & Subtract)",
+            "Real-Life Linear Models (Celsius-Fahrenheit & Breakeven Plans)",
+            "Multi-Concept Board Problems (Parameters, Cyclic Quad & Train Speed)"
+          ],
+          "success_criteria": "Student plots two lines to read off exact intersection coordinates, uses the add-and-subtract shortcut on swapped-coefficient pairs, and solves complex age, fraction, geometry, and speed word problems.",
+          "common_misconceptions": [
+            "Plotting only one point per line or choosing fractional coordinates that cause graph-reading inaccuracy (always pick clean integer intercepts when possible).",
+            "In Mobile Plans (Q6), forgetting to convert ₹0.20 and ₹0.30 consistently or misreading which plan is cheaper BEFORE vs AFTER the breakeven point (200 minutes).",
+            "In Cyclic Quadrilateral Q14, pairing adjacent angles instead of opposite angles to sum to 180°."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Graphical Solution of a Linear Pair",
+              "definition": "The set of all points (x, y) common to the straight-line graphs of both equations: one point if intersecting, no points if parallel, and every point on the line if coincident.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 113,
+              "exact_heading": "Example 11 (Graphical Unique Solution)",
+              "problem": "Solve the pair x + 3y = 6 and 2x − 3y = 12 graphically and verify with coefficient ratios (Fig. 13.14).",
+              "given": "Line 1: x + 3y = 6; Line 2: 2x − 3y = 12.",
+              "formula": "Find two clean points per line, plot both lines, read their intersection point, and check a₁÷a₂ vs b₁÷b₂.",
+              "substitution": "Line 1: x = 0 → y = 2 → A(0, 2); x = 6 → y = 0 → B(6, 0). Line 2: x = 0 → y = −4 → P(0, −4); x = 3 → y = −2 → Q(3, −2); x = 6 → y = 0 → B(6, 0).",
+              "calculation": "Lines AB and PQ intersect at the unique common point B(6, 0). Ratio check: a₁ ÷ a₂ = 1 ÷ 2, b₁ ÷ b₂ = 3 ÷ (−3) = −1. Since 1 ÷ 2 ≠ −1, unique solution confirmed.",
+              "finalAnswer": "x = 6, y = 0 — Unique solution at (6, 0)",
+              "unit": "",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot two distinct linear lines intersecting directly on the x-axis at unique solution (6, 0).",
+                "mafs_graph_config": {
+                  "points": [
+                    { "x": 6, "y": 0, "label": "Unique Solution (6, 0)" }
+                  ],
+                  "texts": [
+                    { "x": 6, "y": 1.2, "text": "x = 6, y = 0" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 118,
+              "exact_heading": "Exercise Set 13.5 — Q7 (Mahāvīrāchārya's Gaṇitasārasaṅgraha, c. 850 CE)",
+              "problem": "9 citrons and 7 wood-apples cost 107; 7 citrons and 9 wood-apples cost 101. Find the price of each using the symmetric shortcut.",
+              "given": "Eq (1): 9x + 7y = 107; Eq (2): 7x + 9y = 101 (interchanged coefficients).",
+              "formula": "Add (1) + (2) and divide by (9 + 7) = 16; Subtract (1) − (2) and divide by (9 − 7) = 2.",
+              "substitution": "Add: 16x + 16y = 208 → x + y = 13. Subtract: 2x − 2y = 6 → x − y = 3.",
+              "calculation": "Add new equations: (x + y) + (x − y) = 13 + 3 → 2x = 16 → x = 8. Substitute into x + y = 13 → y = 13 − 8 = 5.",
+              "finalAnswer": "Citron = 8, Wood-apple = 5",
+              "unit": "currency units",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot ancient Indian word-problem linear equations intersecting at (8, 5).",
+                "mafs_graph_config": {
+                  "points": [
+                    { "x": 8, "y": 5, "label": "Citron = 8, Wood-apple = 5" }
+                  ],
+                  "bars": [
+                    { "label": "Citron Price", "value": 8, "color": "#f59e0b" },
+                    { "label": "Wood-apple Price", "value": 5, "color": "#22c55e" }
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 121,
+              "exact_heading": "End-of-Chapter Exercise — Q14 (Cyclic Quadrilateral Angles)",
+              "problem": "In cyclic quadrilateral ABCD, ∠A = (x + 7)°, ∠B = (y + 8)°, ∠C = (3y + 23)°, and ∠D = (4x + 12)°. Find all four angles.",
+              "given": "Opposite angles of a cyclic quadrilateral are supplementary: ∠A + ∠C = 180° and ∠B + ∠D = 180°.",
+              "formula": "(x + 7) + (3y + 23) = 180 and (y + 8) + (4x + 12) = 180.",
+              "substitution": "Eq (1): x + 3y = 150. Eq (2): 4x + y = 160.",
+              "calculation": "Multiply Eq (2) by 3 → 12x + 3y = 480. Subtract Eq (1): 11x = 330 → x = 30. Substitute into Eq (2): 4(30) + y = 160 → y = 40. Angles: ∠A = 30 + 7 = 37°, ∠B = 40 + 8 = 48°, ∠C = 3(40) + 23 = 143°, ∠D = 4(30) + 12 = 132°. (Check: 37° + 143° = 180°, 48° + 132° = 180°.)",
+              "finalAnswer": "∠A = 37°, ∠B = 48°, ∠C = 143°, ∠D = 132°",
+              "unit": "degrees",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plot supplementary angle bars verifying ∠A + ∠C = 180° and ∠B + ∠D = 180°.",
+                "mafs_graph_config": {
+                  "bars": [
+                    { "label": "∠A = 37°", "value": 37, "color": "#38bdf8" },
+                    { "label": "∠C = 143°", "value": 143, "color": "#38bdf8" },
+                    { "label": "∠B = 48°", "value": 48, "color": "#22c55e" },
+                    { "label": "∠D = 132°", "value": 132, "color": "#22c55e" }
+                  ],
+                  "texts": [
+                    { "x": 2.5, "y": 160, "text": "Opposite angles sum to 180°" }
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Graphical Solutions: Intersecting, Parallel & Coincident Lines",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 120,
+                  "type": "graphical",
+                  "question": "Solve graphically: 2x + y = 6 and 2x − y − 2 = 0. (End-of-Chapter Q3)"
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Mahāvīrāchārya's Symmetric Coefficient Shortcut (Add & Subtract)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 118,
+                  "type": "numerical",
+                  "question": "5 pencils and 7 pens together cost ₹50, whereas 7 pencils and 5 pens cost ₹46. Find the cost of each using the add-and-subtract shortcut. (Exercise Set 13.5, Q8)"
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Real-Life Linear Models (Celsius-Fahrenheit & Breakeven Plans)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 120,
+                  "type": "numerical",
+                  "question": "Plan A charges ₹50 + ₹0.20/min and Plan B charges ₹30 + ₹0.30/min. Find the minutes where both cost the same, and when each plan is cheaper. (End-of-Chapter Q6)"
+                }
+              ]
+            },
+            {
+              "concept_index": 3,
+              "concept_title": "Multi-Concept Board Problems (Parameters, Cyclic Quad & Train Speed)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 121,
+                  "type": "numerical",
+                  "question": "Find a and b so that (a + b)x − 2by = 5a + 2b + 1 and 3x − y = 14 have infinitely many solutions (Q9). Also solve the train uniform speed problem (Q15 Challenge)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Graphical Solutions: Intersecting, Parallel & Coincident Lines",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "intersecting parallel coincident linear equations graphs",
+              "search_video_query": "graphical solution pair of linear equations class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Three side-by-side Mafs graphs: (1) Example 11: x + 3y = 6 and 2x − 3y = 12 intersecting at B(6, 0); (2) Example 12: x + 2y = 4 and 2x + 4y = 12 parallel (y-intercepts 2 & 3); (3) Example 13: 2x + 3y = 9 and 4x + 6y = 18 coincident line through (0, 3) & (4.5, 0)."
+            },
+            {
+              "concept_title": "Mahāvīrāchārya's Symmetric Coefficient Shortcut (Add & Subtract)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "symmetric linear equations add subtract shortcut",
+              "search_video_query": "shortcut for symmetric linear equations class 9",
+              "diagram_type": "algorithm_flowchart",
+              "what_to_make": "Flowchart for 9x + 7y = 107 & 7x + 9y = 101 branching into Left Path (Add → 16x + 16y = 208 → x + y = 13) and Right Path (Subtract → 2x − 2y = 6 → x − y = 3) merging to yield x = 8, y = 5."
+            },
+            {
+              "concept_title": "Real-Life Linear Models (Celsius-Fahrenheit & Breakeven Plans)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "two mobile plans cost breakeven graph",
+              "search_video_query": "linear equations breakeven word problem graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Plan A (y = 50 + 0.20x) and Plan B (y = 30 + 0.30x) for x ∈ [0, 350] min, highlighting y-intercepts (0, 50) & (0, 30), breakeven intersection at (200, ₹90), and shading Plan B cheaper for x < 200 vs Plan A cheaper for x > 200."
+            },
+            {
+              "concept_title": "Multi-Concept Board Problems (Parameters, Cyclic Quad & Train Speed)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "celsius fahrenheit linear conversion line graph",
+              "search_video_query": "celsius to fahrenheit linear graph class 9",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot F = (9 ÷ 5)C + 32 alongside identity line F = C on [−60, 60], marking (0, 32), (30, 86), (35, 95), and the intersection point (−40, −40)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
