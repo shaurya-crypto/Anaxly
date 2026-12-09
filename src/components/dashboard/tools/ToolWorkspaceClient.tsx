@@ -36,6 +36,10 @@ import {
 } from '@/lib/tools/sketchPadRenderer'
 import { isMermaidSyntax, nodesEdgesToMermaid, renderMermaidToSvg } from '@/lib/mermaidRenderer'
 
+
+/** UI label for a subject key: catalog keys stay 'Maths', screens say 'Mathematics'. */
+const subjectLabel = (s?: string | null) => (s && /^maths?$/i.test(s.trim()) ? 'Mathematics' : s || '')
+
 export interface ToolChapterOption {
   id: string
   subject: string
@@ -283,7 +287,7 @@ export function ToolWorkspaceClient({
           title:
             toolSlug === 'mock-test'
               ? (opts?.customScope || tool.shortLabel).slice(0, 56)
-              : `${selectedSubject}: ${(opts?.customScope || activeChapter?.title || tool.shortLabel).slice(0, 48)}`,
+              : `${subjectLabel(selectedSubject)}: ${(opts?.customScope || activeChapter?.title || tool.shortLabel).slice(0, 48)}`,
           chapterTitle: activeChapter?.title,
           subject: selectedSubject,
           createdAt: new Date().toISOString(),
@@ -507,7 +511,7 @@ export function ToolWorkspaceClient({
                 >
                   {subjects.map((s) => (
                     <option key={s} value={s}>
-                      {s}
+                      {subjectLabel(s)}
                     </option>
                   ))}
                 </select>
@@ -655,7 +659,7 @@ export function ToolWorkspaceClient({
                       : 'border-border-subtle bg-surface text-ink-secondary hover:bg-canvas-soft'
                   }`}
                 >
-                  {item.title}
+                  {item.title.replace(/^Maths:/, 'Mathematics:')}
                 </button>
               )
             })}
@@ -696,7 +700,7 @@ export function ToolWorkspaceClient({
               <p className="text-sm leading-relaxed text-ink-secondary">
                 {tool.description}{' '}
                 {tool.requiresChapter && activeChapter
-                  ? `Selected: ${selectedSubject} — ${activeChapter.title}.`
+                  ? `Selected: ${subjectLabel(selectedSubject)} — ${activeChapter.title}.`
                   : ''}
               </p>
               <p className="text-xs text-ink-muted">
@@ -1563,7 +1567,7 @@ function PracticePaperPipelineStudio({
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-4">
                 <div>
                   <h2 className="font-editorial text-2xl text-ink-primary">
-                    {data.subject}: {data.chapterTitle} — Practice Paper
+                    {subjectLabel(data.subject)}: {data.chapterTitle} — Practice Paper
                   </h2>
                   <p className="text-sm text-ink-secondary tabular-nums">
                     Maximum Marks: {paperMarks || data.totalMarks || 40} · Time Allowed: {data.durationMinutes || 90} Minutes

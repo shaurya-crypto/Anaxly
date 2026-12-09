@@ -280,7 +280,7 @@ function ToolCard({
       {latestSaved && (
         <div className="flex items-center justify-between gap-2 border-t border-border-subtle bg-canvas-soft/60 px-5 py-2.5 text-xs">
           <span className="truncate text-ink-secondary">
-            Recent: <span className="font-medium text-ink-primary">{latestSaved.title}</span>
+            Recent: <span className="font-medium text-ink-primary">{latestSaved.title.replace(/^Maths:/, 'Mathematics:')}</span>
           </span>
           <Link
             href={getToolHref(userId, tool.slug, latestSaved.id)}
