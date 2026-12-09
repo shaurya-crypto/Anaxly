@@ -28,7 +28,7 @@
           "A point P(x, y) is uniquely located by its perpendicular distance x from the y-axis (x-coordinate) and y from the x-axis (y-coordinate); origin is O(0, 0).",
           "Quadrant signs: Q1 (+, +), Q2 (−, +), Q3 (−, −), Q4 (+, −). Points on the x-axis have form (x, 0) and on the y-axis have form (0, y).",
           "Ordered pair rule: (x, y) = (y, x) if and only if x = y; otherwise (x, y) ≠ (y, x).",
-          "Horizontal distance between (x₁, y) and (x₂, y) is |x₂ − x₁|; vertical distance between (x, y₁) and (x, y₂) is |y₂ − y₁|.",
+          "Always start from the distance formula d = √[(x₂ − x₁)² + (y₂ − y₁)²]. Horizontal points (x₁, y) and (x₂, y): d = √[(x₂ − x₁)² + 0²] = √(x₂ − x₁)² = |x₂ − x₁| units; vertical points (x, y₁) and (x, y₂): d = √[0² + (y₂ − y₁)²] = |y₂ − y₁| units.",
           "Distance between any two points (x₁, y₁) and (x₂, y₂) via Baudhāyana-Pythagoras Theorem is √[(x₂ − x₁)² + (y₂ − y₁)²]; reflection in either axis preserves all side lengths.",
           "Midpoint M of segment joining S(x₁, y₁) and T(x₂, y₂) is ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2); three points A, B, C are collinear if AB + BC = AC."
         ],
@@ -153,7 +153,7 @@
             },
             {
               "concept": "Axis-Parallel Distance Property",
-              "definition": "Distance between (x₁, y) and (x₂, y) is |x₂ − x₁|; distance between (x, y₁) and (x, y₂) is |y₂ − y₁|.",
+              "definition": "Distance between (x₁, y) and (x₂, y): d = √[(x₂ − x₁)² + (y − y)²] = √[(x₂ − x₁)² + 0²] = |x₂ − x₁| units; between (x, y₁) and (x, y₂): d = √[(x − x)² + (y₂ − y₁)²] = √[0² + (y₂ − y₁)²] = |y₂ − y₁| units.",
               "si_units": "units"
             }
           ],
