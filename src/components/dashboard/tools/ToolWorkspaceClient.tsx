@@ -26,6 +26,7 @@ import {
   getToolTokenPricing,
 } from '@/lib/tokens/tokenPricing'
 import { TokenBalancePill } from '../tokens/TokenBalancePill'
+import { AppSideNav } from '../AppSideNav'
 import {
   drawSketchStrokesOnCanvas,
   PaperTheme,
@@ -234,6 +235,8 @@ export function ToolWorkspaceClient({
   const sketchLaunchHandlerRef = useRef<(() => Promise<void>) | null>(null)
 
   // Tool-specific options
+  const [navOpen, setNavOpen] = useState(false)
+  const [chapterMissing, setChapterMissing] = useState(false)
   const [questionType, setQuestionType] = useState('Mixed Board Pattern')
   const [questionCount, setQuestionCount] = useState(6)
   const [flashcardFocus, setFlashcardFocus] = useState('')
@@ -251,6 +254,12 @@ export function ToolWorkspaceClient({
   const generateContent = useCallback(
     async (opts?: { forceNew?: boolean; customScope?: string }) => {
       if (toolSlug === '3d-models' || toolSlug === 'sketch-pad') return
+      if (tool.requiresChapter && !activeChapter) {
+        setChapterMissing(true)
+        document.getElementById('tool-chapter-select')?.focus()
+        return
+      }
+      setChapterMissing(false)
       setLoading(true)
       setError(null)
       setInsufficientTokensInfo(null)
@@ -464,10 +473,20 @@ export function ToolWorkspaceClient({
   return (
     <FigureScopeContext.Provider value={{ classLevel: classLevel || 'Class 9', subject: selectedSubject }}>
     <div className="min-h-screen bg-canvas botanical-pattern text-ink-primary">
+      <AppSideNav userId={userId} activeId="tools" mobileOpen={navOpen} onMobileClose={() => setNavOpen(false)} />
+      <div className="md:pl-64">
       {/* Top Tool Bar */}
       <header className="sticky top-0 z-30 border-b border-border-subtle bg-canvas/92 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setNavOpen(true)}
+              aria-label="Open navigation menu"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border-subtle bg-surface text-ink-secondary hover:bg-canvas-soft hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm md:hidden"
+            >
+              <span aria-hidden="true" className="material-symbols-outlined">menu</span>
+            </button>
             <Link
               href={`/dashboard/${userId}/tools`}
               className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface text-ink-secondary transition-[background-color,color,border-color,transform] hover:border-border-strong hover:bg-canvas-soft hover:text-ink-primary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
@@ -485,7 +504,7 @@ export function ToolWorkspaceClient({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex w-full min-w-0 flex-wrap items-center gap-2.5 sm:w-auto">
             <TokenBalancePill userId={userId} initialBalance={initialTokenBalance} />
             {/* Sketch pad has its own "Teach this sketch live" button (with a loading state) in its toolbar. */}
             {toolSlug === 'sketch-pad' ? null : (
@@ -508,7 +527,7 @@ export function ToolWorkspaceClient({
                 const nextSlug = e.target.value as CanonicalToolSlug
                 router.push(getToolHref(userId, nextSlug))
               }}
-              className="h-10 cursor-pointer rounded-lg border border-border-subtle bg-surface px-3 text-sm font-medium text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+              className="h-10 min-w-0 max-w-full flex-1 cursor-pointer rounded-lg border border-border-subtle bg-surface px-3 text-sm font-medium text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm sm:flex-none"
             >
               {STUDY_TOOLS_CATALOG.map((t) => (
                 <option key={t.slug} value={t.slug}>
@@ -543,27 +562,38 @@ export function ToolWorkspaceClient({
                 </select>
               </div>
 
-              <div className="min-w-[260px] flex-1 space-y-1">
+              <div className="min-w-0 basis-full space-y-1 sm:min-w-[260px] sm:basis-0 sm:flex-1">
                 <label htmlFor="tool-chapter-select" className="block text-xs font-medium text-ink-secondary">
                   Selected chapter
                 </label>
                 <select
                   id="tool-chapter-select"
                   value={selectedChapterId}
-                  onChange={(e) => setSelectedChapterId(e.target.value)}
+                  onChange={(e) => {
+                    setSelectedChapterId(e.target.value)
+                    setChapterMissing(false)
+                  }}
+                  aria-invalid={chapterMissing || undefined}
+                  aria-describedby={chapterMissing ? 'tool-chapter-error' : undefined}
                   className="h-10 w-full cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
                 >
+                  {subjectChapters.length === 0 && <option value="">No chapters available for this subject</option>}
                   {subjectChapters.map((ch) => (
                     <option key={ch.id} value={ch.id}>
                       {ch.title}
                     </option>
                   ))}
                 </select>
+                {chapterMissing && (
+                  <p id="tool-chapter-error" className="text-xs text-destructive">
+                    Pick a chapter first: the {tool.shortLabel.toLowerCase()} is built from it.
+                  </p>
+                )}
               </div>
 
               {toolSlug === 'flashcards' && (
                 <>
-                  <div className="min-w-[200px] flex-1 space-y-1">
+                  <div className="min-w-0 basis-full space-y-1 sm:min-w-[200px] sm:basis-0 sm:flex-1">
                     <label htmlFor="fc-focus-input" className="block text-xs font-medium text-ink-secondary">
                       Custom deck focus (optional)
                     </label>
@@ -711,8 +741,11 @@ export function ToolWorkspaceClient({
         )}
 
         {error && (
-          <DashCard tone="soft" size="sm" className="border-destructive/40 text-sm text-destructive" role="alert">
-            {error}
+          <DashCard tone="soft" size="sm" className="flex flex-wrap items-center justify-between gap-3 border-destructive/40 text-sm text-destructive" role="alert">
+            <span>{error} Your settings are kept.</span>
+            <button type="button" onClick={() => generateContent({ forceNew: true })} className={btnGhost}>
+              Try again
+            </button>
           </DashCard>
         )}
 
@@ -923,6 +956,7 @@ export function ToolWorkspaceClient({
           />
         )}
       </main>
+      </div>
     </div>
     </FigureScopeContext.Provider>
   )
@@ -1870,6 +1904,14 @@ function Interactive3DModelsStudio({
 /* ============================================================================
  * 6. FLASH CARDS STUDIO (Spring 3D Flip + Active Recall Confidence)
  * ============================================================================ */
+type FlashRating = 'again' | 'hard' | 'good' | 'easy'
+const FLASH_RATINGS: Array<{ id: FlashRating; label: string; key: string; className: string }> = [
+  { id: 'again', label: 'Again', key: '1', className: 'border border-border-subtle bg-surface text-ink-primary hover:bg-canvas-soft' },
+  { id: 'hard', label: 'Hard', key: '2', className: 'border border-accent-warm/40 bg-accent-warm-soft/60 text-ink-primary hover:bg-accent-warm-soft' },
+  { id: 'good', label: 'Good', key: '3', className: 'bg-secondary text-white hover:opacity-95' },
+  { id: 'easy', label: 'Easy', key: '4', className: 'bg-accent-sage text-white hover:opacity-95' },
+]
+
 function FlashcardsDeckStudio({
   data,
   loading,
@@ -1882,7 +1924,8 @@ function FlashcardsDeckStudio({
   const cards: Array<{ front: string; back: string; tag?: string }> = data?.cards || []
   const [index, setIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
-  const [ratings, setRatings] = useState<Record<number, 'again' | 'good' | 'easy'>>({})
+  const [ratings, setRatings] = useState<Record<number, FlashRating>>({})
+  const rateKeyRef = useRef<((key: string) => void) | null>(null)
 
   useEffect(() => {
     setIndex(0)
@@ -1898,6 +1941,8 @@ function FlashcardsDeckStudio({
       if (e.key === ' ') {
         e.preventDefault()
         setFlipped((f) => !f)
+      } else if (['1', '2', '3', '4'].includes(e.key)) {
+        rateKeyRef.current?.(e.key)
       } else if (e.key === 'ArrowRight' && cards.length > 0) {
         setFlipped(false)
         setIndex((i) => (i + 1) % cards.length)
@@ -1923,10 +1968,10 @@ function FlashcardsDeckStudio({
 
   const ratingValues = Object.values(ratings)
   const knownCount = ratingValues.filter((r) => r === 'good' || r === 'easy').length
-  const reviewIdx = cards.map((_, i) => i).filter((i) => ratings[i] === 'again')
+  const reviewIdx = cards.map((_, i) => i).filter((i) => ratings[i] === 'again' || ratings[i] === 'hard')
   const deckDone = ratingValues.length >= cards.length
 
-  const rateAndAdvance = (rating: 'again' | 'good' | 'easy') => {
+  const rateAndAdvance = (rating: FlashRating) => {
     const nextRatings = { ...ratings, [index]: rating }
     setRatings(nextRatings)
     setFlipped(false)
@@ -1938,6 +1983,13 @@ function FlashcardsDeckStudio({
         return
       }
     }
+  }
+
+  // Number keys 1–4 rate the card, only once its answer is showing.
+  rateKeyRef.current = (key: string) => {
+    if (!flipped) return
+    const r = FLASH_RATINGS.find((x) => x.key === key)
+    if (r) rateAndAdvance(r.id)
   }
 
   return (
@@ -2037,7 +2089,7 @@ function FlashcardsDeckStudio({
             <p className="my-6 text-lg font-medium leading-relaxed text-ink-primary">
               {current.back}
             </p>
-            <span className="text-xs text-ink-secondary">Rate your recall below</span>
+            <span className="text-xs text-ink-secondary">Rate your recall below · keys 1–4</span>
           </div>
         </motion.button>
       </div>
@@ -2067,29 +2119,27 @@ function FlashcardsDeckStudio({
           </button>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => rateAndAdvance('again')}
-            className="cursor-pointer rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-xs font-medium text-ink-secondary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-          >
-            Needs review
+        {flipped ? (
+          <div className="grid w-full grid-cols-4 gap-2 sm:w-auto" role="group" aria-label="How well did you recall this card?">
+            {FLASH_RATINGS.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => rateAndAdvance(r.id)}
+                aria-keyshortcuts={r.key}
+                className={`min-h-11 cursor-pointer rounded-lg px-3.5 text-sm font-medium transition-[opacity,background-color] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${r.className}`}
+              >
+                {r.label}
+                <span className="ml-1.5 hidden text-[11px] opacity-70 sm:inline">{r.key}</span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <button type="button" onClick={() => setFlipped(true)} className={btnPrimary + ' min-h-11'}>
+            Show answer
+            <span className="ml-1.5 hidden text-[11px] opacity-70 sm:inline">Space</span>
           </button>
-          <button
-            type="button"
-            onClick={() => rateAndAdvance('good')}
-            className="cursor-pointer rounded-lg bg-secondary px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-          >
-            Got it
-          </button>
-          <button
-            type="button"
-            onClick={() => rateAndAdvance('easy')}
-            className="cursor-pointer rounded-lg bg-accent-sage px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-          >
-            Easy
-          </button>
-        </div>
+        )}
       </div>
     </div>
   )
