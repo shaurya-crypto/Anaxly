@@ -123,6 +123,7 @@ export function ScheduleView({
   const [aiOpen, setAiOpen] = useState(false)
   const [examOpen, setExamOpen] = useState(false)
   const detailRef = useRef<HTMLElement | null>(null)
+  const [calendarMode, setCalendarMode] = useState<'month' | 'list'>('month')
 
   const crashDays = useMemo(() => getCrashCourseDays(classLevel), [classLevel])
   const crashDayByDate = useMemo(() => {
@@ -233,6 +234,10 @@ export function ScheduleView({
 
   const handleSelectDate = (iso: string) => {
     setSelected(iso)
+    // Phones show only dots in the grid: bring the day's full plan into view.
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches) {
+      requestAnimationFrame(() => detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+    }
     const clickedDate = fromISODate(iso)
     if (
       clickedDate.getMonth() !== month.getMonth() ||
@@ -283,7 +288,7 @@ export function ScheduleView({
       {/* Missed custom/main timetable tasks banner (never shifts fixed Crash Course days) */}
       {missedCustomTasks.length > 0 && (
         <DashCard tone="soft" size="md" className="flex flex-col gap-4 border-accent-warm/40 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-start gap-3">
+          <div className="flex min-w-0 flex-1 items-start gap-3">
             <span aria-hidden="true" className="material-symbols-outlined mt-0.5 text-2xl text-accent-warm">event_busy</span>
             <div>
               <p className="font-semibold text-ink-primary">
@@ -310,59 +315,30 @@ export function ScheduleView({
 
       {/* ================================================= Unified Calendar + Timetable Controls */}
       <section aria-labelledby="cal-controls" className="space-y-4">
-        <div id="cal-controls" className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div id="cal-controls" className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between">
+          {/* Month navigation: prev · label · next · Today, kept together */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-lg border border-border-subtle bg-surface p-0.5">
+            <div className="flex items-center gap-1">
               <button
                 type="button"
-                onClick={() => {
-                  setMonth(new Date(2026, 11, 1))
-                  if (!selected.startsWith('2026-12')) setSelected(CRASH_COURSE_START_ISO)
-                }}
-                className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                  month.getFullYear() === 2026 && month.getMonth() === 11
-                    ? 'bg-primary text-white'
-                    : 'text-ink-secondary hover:text-ink-primary'
-                }`}
+                className={btnGhost + ' w-11 justify-center px-0'}
+                aria-label="Previous month"
+                onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}
               >
-                Dec 2026
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">chevron_left</span>
               </button>
+              <h2 className="min-w-32 text-center text-base font-semibold text-ink-primary tabular-nums" suppressHydrationWarning>
+                {monthLabel}
+              </h2>
               <button
                 type="button"
-                onClick={() => {
-                  setMonth(new Date(2027, 0, 1))
-                  if (!selected.startsWith('2027-01')) setSelected('2027-01-01')
-                }}
-                className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                  month.getFullYear() === 2027 && month.getMonth() === 0
-                    ? 'bg-primary text-white'
-                    : 'text-ink-secondary hover:text-ink-primary'
-                }`}
+                className={btnGhost + ' w-11 justify-center px-0'}
+                aria-label="Next month"
+                onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}
               >
-                Jan 2027
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">chevron_right</span>
               </button>
             </div>
-
-            <button
-              type="button"
-              className={btnGhost}
-              aria-label="Previous month"
-              onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-lg">chevron_left</span>
-            </button>
-            <span className="min-w-36 text-center text-sm font-semibold text-ink-primary tabular-nums" suppressHydrationWarning>
-              {monthLabel}
-            </span>
-            <button
-              type="button"
-              className={btnGhost}
-              aria-label="Next month"
-              onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-lg">chevron_right</span>
-            </button>
-
             <button
               type="button"
               className={btnGhost}
@@ -374,12 +350,52 @@ export function ScheduleView({
             >
               Today
             </button>
-          </div>
-
-          {/* Timetable & Schedule Maker Controls — Coming soon */}
-          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-lg border border-border-subtle bg-surface p-0.5" role="group" aria-label="Calendar view">
+              {(['month', 'list'] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  aria-pressed={calendarMode === m}
+                  onClick={() => setCalendarMode(m)}
+                  className={`inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                    calendarMode === m ? 'bg-primary text-white' : 'text-ink-secondary hover:text-ink-primary'
+                  }`}
+                >
+                  <span aria-hidden="true" className="material-symbols-outlined text-base">{m === 'month' ? 'calendar_month' : 'event_note'}</span>
+                  {m === 'month' ? 'Month' : 'List'}
+                </button>
+              ))}
+            </div>
+            <div className="inline-flex rounded-lg border border-border-subtle bg-surface p-0.5" role="group" aria-label="Crash course months">
+              <button
+                type="button"
+                onClick={() => {
+                  setMonth(new Date(2026, 11, 1))
+                  if (!selected.startsWith('2026-12')) setSelected(CRASH_COURSE_START_ISO)
+                }}
+                aria-pressed={month.getFullYear() === 2026 && month.getMonth() === 11}
+                className={`min-h-9 cursor-pointer rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                  month.getFullYear() === 2026 && month.getMonth() === 11 ? 'bg-primary text-white' : 'text-ink-secondary hover:text-ink-primary'
+                }`}
+              >
+                Dec 2026
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMonth(new Date(2027, 0, 1))
+                  if (!selected.startsWith('2027-01')) setSelected('2027-01-01')
+                }}
+                aria-pressed={month.getFullYear() === 2027 && month.getMonth() === 0}
+                className={`min-h-9 cursor-pointer rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                  month.getFullYear() === 2027 && month.getMonth() === 0 ? 'bg-primary text-white' : 'text-ink-secondary hover:text-ink-primary'
+                }`}
+              >
+                Jan 2027
+              </button>
+            </div>
             {syncStatus !== 'idle' && (
-              <span className="mr-1 inline-flex items-center gap-1 text-xs text-ink-muted">
+              <span role="status" className="inline-flex items-center gap-1 text-xs text-ink-muted">
                 <span
                   aria-hidden="true"
                   className={`material-symbols-outlined text-sm ${
@@ -395,63 +411,112 @@ export function ScheduleView({
                 <span>{syncStatus === 'saving' ? 'Saving' : syncStatus === 'synced' ? 'Saved' : 'Offline'}</span>
               </span>
             )}
-            <button
-              type="button"
-              disabled={TIMETABLE_COMING_SOON}
-              aria-disabled="true"
-              title="Exam dates — Coming soon"
-              onClick={() => {
-                if (!TIMETABLE_COMING_SOON) setExamOpen(true)
-              }}
-              className="relative inline-flex min-h-10 cursor-not-allowed items-center gap-2 overflow-hidden rounded-lg border border-border-subtle bg-surface/80 px-3.5 py-2 text-sm font-medium text-ink-muted"
-            >
-              <span className="inline-flex items-center gap-1.5 blur-[1.5px] opacity-60">
-                <span aria-hidden="true" className="material-symbols-outlined text-lg">event_upcoming</span>
-                <span>Exam dates</span>
-              </span>
-              <span className="relative z-10 rounded-md border border-border-subtle bg-surface/90 px-2 py-0.5 text-[11px] font-medium text-ink-primary backdrop-blur-sm">
-                Coming soon
-              </span>
-            </button>
-            <button
-              type="button"
-              disabled={TIMETABLE_COMING_SOON}
-              aria-disabled="true"
-              title="Add task — Coming soon"
-              onClick={() => {
-                if (!TIMETABLE_COMING_SOON) setEditing(newCustomTask())
-              }}
-              className="relative inline-flex min-h-10 cursor-not-allowed items-center gap-2 overflow-hidden rounded-lg border border-border-subtle bg-surface/80 px-3.5 py-2 text-sm font-medium text-ink-muted"
-            >
-              <span className="inline-flex items-center gap-1.5 blur-[1.5px] opacity-60">
-                <span aria-hidden="true" className="material-symbols-outlined text-lg">add</span>
-                <span>Add task</span>
-              </span>
-              <span className="relative z-10 rounded-md border border-border-subtle bg-surface/90 px-2 py-0.5 text-[11px] font-medium text-ink-primary backdrop-blur-sm">
-                Coming soon
-              </span>
-            </button>
-            <button
-              type="button"
-              disabled={TIMETABLE_COMING_SOON}
-              aria-disabled="true"
-              title="Timetable maker — Coming soon"
-              onClick={() => {
-                if (!TIMETABLE_COMING_SOON) setAiOpen(true)
-              }}
-              className="relative inline-flex min-h-10 cursor-not-allowed items-center gap-2 overflow-hidden rounded-lg border border-primary/25 bg-primary/80 px-4 py-2 text-sm font-medium text-white"
-            >
-              <span className="inline-flex items-center gap-1.5 blur-[1.5px] opacity-65">
-                <span aria-hidden="true" className="material-symbols-outlined text-lg">auto_awesome</span>
-                <span>Timetable maker</span>
-              </span>
-              <span className="relative z-10 rounded-md border border-white/30 bg-white/20 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
-                Coming soon
-              </span>
-            </button>
           </div>
+
+          {/* Planner actions. Not built yet: shown quiet and disabled, never as primary buttons. */}
+          {TIMETABLE_COMING_SOON ? (
+            <>
+            <p className="text-xs text-ink-muted sm:hidden">Exam dates, Add task and Timetable maker are coming soon.</p>
+            <div className="hidden flex-wrap items-center gap-2 sm:flex" aria-label="Planner tools (coming soon)">
+              {([
+                ['Exam dates', 'event_upcoming'],
+                ['Add task', 'add'],
+                ['Timetable maker', 'auto_awesome'],
+              ] as const).map(([label, icon]) => (
+              <button
+                key={label}
+                type="button"
+                disabled
+                title={`${label} — coming soon`}
+                className="inline-flex min-h-10 cursor-not-allowed items-center gap-1.5 rounded-lg border border-dashed border-border-subtle px-3 text-sm text-ink-muted"
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">{icon}</span>
+                <span>{label}</span>
+                <span className="rounded bg-canvas-soft px-1.5 py-0.5 text-[11px] font-medium">Soon</span>
+              </button>
+              ))}
+            </div>
+            </>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" className={btnGhost} onClick={() => setExamOpen(true)}>
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">event_upcoming</span>
+                Exam dates
+              </button>
+              <button type="button" className={btnGhost} onClick={() => setEditing(newCustomTask())}>
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">add</span>
+                Add task
+              </button>
+              <button
+                type="button"
+                onClick={() => setAiOpen(true)}
+                className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">auto_awesome</span>
+                Timetable maker
+              </button>
+            </div>
+          )}
         </div>
 
+        {calendarMode === 'list' ? (
+          <DashCard size="md" className="p-2 sm:p-3">
+            {(() => {
+              const rows = grid.filter((c) => c.inMonth && ((tasksByDate[c.iso] || []).length > 0 || crashDayByDate.get(c.iso)))
+              if (rows.length === 0) {
+                return (
+                  <p className="px-3 py-10 text-center text-sm text-ink-muted">
+                    Nothing planned in {monthLabel}. Use the arrows to see another month.
+                  </p>
+                )
+              }
+              return (
+                <ul className="divide-y divide-border-subtle">
+                  {rows.map((cell) => {
+                    const ccDay = crashDayByDate.get(cell.iso) || null
+                    const tasks = tasksByDate[cell.iso] || []
+                    const done = tasks.filter((t) => t.done).length
+                    const isSel = cell.iso === selected
+                    const summary =
+                      ccDay?.type === 'holiday'
+                        ? ccDay.holidayTitle
+                        : ccDay?.type === 'mock'
+                        ? `3-hr Sunday mock · ${ccDay.mockScope}`
+                        : tasks.map((t) => t.title.replace(/^([A-Za-z]+)\s–\s/, '$1: ')).join(' · ')
+                    return (
+                      <li key={cell.iso}>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectDate(cell.iso)}
+                          aria-pressed={isSel}
+                          className={`flex min-h-14 w-full cursor-pointer items-start gap-3 rounded-lg px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                            isSel ? 'bg-primary/8 ring-1 ring-primary' : 'hover:bg-canvas-soft'
+                          }`}
+                        >
+                          <span className={`flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-lg text-sm font-semibold tabular-nums ${cell.iso === today ? 'bg-primary text-white' : 'bg-canvas-soft text-ink-primary'}`}>
+                            {cell.day}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-sm font-medium text-ink-primary" suppressHydrationWarning>
+                              {formatDayHeading(cell.iso)}
+                              {ccDay ? <span className="ml-2 text-xs font-normal text-ink-muted">Day {ccDay.dayNumber}</span> : null}
+                            </span>
+                            <span className="mt-0.5 line-clamp-2 text-xs text-ink-secondary">{summary}</span>
+                          </span>
+                          {tasks.length > 0 && (
+                            <span className={`shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium tabular-nums ${done === tasks.length ? 'bg-accent-sage text-white' : 'bg-canvas-soft text-ink-secondary'}`}>
+                              {done}/{tasks.length}
+                            </span>
+                          )}
+                        </button>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )
+            })()}
+          </DashCard>
+        ) : (
         <DashCard size="md" className="p-3 sm:p-5">
           <div className="grid grid-cols-7 gap-1.5 pb-2 text-center text-xs font-medium text-ink-muted">
             {WEEKDAYS.map((d) => (
@@ -538,14 +603,18 @@ export function ScheduleView({
                   {/* Body summary */}
                   <div className="w-full space-y-1">
                     {isHoliday && ccDay ? (
-                      <span className="block truncate rounded-md bg-surface/80 px-1.5 py-0.5 text-[11px] font-medium text-ink-secondary">
-                        {ccDay.holidayTitle}
-                      </span>
+                      <>
+                        <span className="hidden truncate rounded-md bg-surface/80 px-1.5 py-0.5 text-[11px] font-medium text-ink-secondary sm:block">
+                          {ccDay.holidayTitle}
+                        </span>
+                        <span className="block text-[10px] font-medium text-ink-muted sm:hidden">Off</span>
+                      </>
                     ) : isMockDay && ccDay ? (
                       <div className="space-y-0.5">
-                        <span className="block truncate rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-medium text-white">
+                        <span className="hidden truncate rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-medium text-white sm:block">
                           3-hr Sunday mock
                         </span>
+                        <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-primary text-white sm:hidden" title="3-hr Sunday mock"><span aria-hidden="true" className="material-symbols-outlined text-[14px] leading-none">quiz</span></span>
                         <span className="hidden truncate text-[10px] text-ink-secondary sm:block">
                           {ccDay.mockScope}
                         </span>
@@ -610,6 +679,7 @@ export function ScheduleView({
             </span>
           </div>
         </DashCard>
+        )}
       </section>
 
       {/* ================================================= Selected Date Plan Breakdown */}
@@ -753,7 +823,7 @@ export function ScheduleView({
                                 t.done ? 'border-accent-sage/40 bg-accent-sage-soft/35' : ''
                               }`}
                             >
-                              <div className="flex items-start gap-3">
+                              <div className="flex min-w-0 flex-1 items-start gap-3">
                                 <button
                                   type="button"
                                   onClick={() => toggleDone(t.id)}
@@ -854,7 +924,7 @@ export function ScheduleView({
                                 t.done ? 'border-accent-sage/40 bg-accent-sage-soft/35' : ''
                               }`}
                             >
-                              <div className="flex items-start gap-3">
+                              <div className="flex min-w-0 flex-1 items-start gap-3">
                                 <button
                                   type="button"
                                   onClick={() => toggleDone(t.id)}
@@ -931,7 +1001,7 @@ export function ScheduleView({
                           size="sm"
                           className={`flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between ${t.done ? 'opacity-75' : ''}`}
                         >
-                          <div className="flex items-start gap-3">
+                          <div className="flex min-w-0 flex-1 items-start gap-3">
                             <button
                               type="button"
                               onClick={() => toggleDone(t.id)}

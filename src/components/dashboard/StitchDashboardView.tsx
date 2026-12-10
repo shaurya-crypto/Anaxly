@@ -786,19 +786,19 @@ export function StitchDashboardView({
                   {view === 'home' ? todayFormatted : VIEW_META[view].subtitle}
                 </p>
               )}
-              <h1 className="truncate font-editorial text-2xl leading-tight text-ink-primary" suppressHydrationWarning>
+              <h1 className="truncate font-editorial text-xl leading-tight text-ink-primary sm:text-2xl" suppressHydrationWarning>
                 {view === 'home' ? `${greeting}, ${firstName}` : VIEW_META[view].title}
               </h1>
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <TokenBalancePill
               userId={user.id}
               initialBalance={profile.token_balance}
               onSelect={() => goToView('tokens')}
             />
-            <div className="relative">
+            <div className="relative max-[379px]:hidden">
               <button
                 type="button"
                 onClick={() => setLiveModalOpen(true)}
@@ -828,7 +828,7 @@ export function StitchDashboardView({
 {/* ======================================================================= */}
         {/* DASHBOARD CORE CANVAS (DISCOVER → LEARN → PRACTICE → REVIEW LOOP)       */}
         {/* ======================================================================= */}
-        <main className="flex-1 px-6 sm:px-10 lg:px-12 py-8 max-w-[1536px] w-full mx-auto space-y-10">
+        <main className="flex-1 px-4 sm:px-10 lg:px-12 py-8 max-w-[1536px] w-full mx-auto space-y-10">
           
           {(view === 'home') && (<>
           {/* SECTION 1: CRASH COURSE HERO CARD (Deep Primary + Today's Completion Ring) */}
