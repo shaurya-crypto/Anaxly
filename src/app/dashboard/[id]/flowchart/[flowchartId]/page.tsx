@@ -33,16 +33,17 @@ export default async function FlowchartArtifactPage({
     const subjectHint = String(row?.subject || '').toLowerCase()
     const { data: currs } = await supabase
       .from('curriculums')
-      .select('id, title, category')
-      .eq('user_id', user.id)
+      .select('id, title, category, course_mode')
+      .or(`user_id.eq.${user.id},is_published.eq.true`)
       .order('order_index', { ascending: true })
-      .limit(20)
+      .limit(60)
 
+    const cleanHint = chapterHint.replace(/^ch(?:apter)?\.?\s*\d+[:.\-\s]*/i, '').slice(0, 20)
     const matchedCurr =
       (currs || []).find(
         (c: any) =>
-          chapterHint &&
-          String(c.title || '').toLowerCase().includes(chapterHint.replace(/^chapter\s*\d+[:.\-\s]*/i, '').slice(0, 18))
+          cleanHint &&
+          String(c.title || '').toLowerCase().includes(cleanHint)
       ) ||
       (currs || []).find((c: any) => subjectHint && String(c.category || '').toLowerCase().includes(subjectHint.slice(0, 4))) ||
       (currs || [])[0]

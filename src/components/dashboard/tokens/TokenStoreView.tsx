@@ -282,14 +282,14 @@ export function TokenStoreView({
               <div className="space-y-2.5">
                 <h2
                   id="token-store-heading"
-                  className="font-editorial text-3xl leading-[1.1] text-white md:text-5xl"
+                  className="font-editorial text-3xl leading-[1.1] text-white md:text-4xl"
                 >
                   Pay only for what tools cost to run
                 </h2>
               </div>
 
               {userId ? (
-                <div className="inline-flex flex-wrap items-center gap-4 rounded-xl border border-white/20 bg-white/10 px-4 py-3">
+                <div className="inline-flex min-w-[365px] flex-wrap items-center gap-4 rounded-xl border border-white/20 bg-white/10 px-5 py-4">
                   <div>
                     <p className="text-xs text-white/75">Available token balance</p>
                     <p className="font-editorial text-3xl font-semibold tabular-nums leading-tight text-white">

@@ -318,7 +318,17 @@ export async function renderMermaidToSvg(rawInput: string): Promise<{
   }
 
   const renderId = `mmd_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
-  const { svg: rawSvg } = await mermaid.render(renderId, code)
-  const { svg, width, height } = normalizeMermaidSvgDimensions(rawSvg)
-  return { svg, width, height, diagramKind, code }
+  try {
+    const { svg: rawSvg } = await mermaid.render(renderId, code)
+    const { svg, width, height } = normalizeMermaidSvgDimensions(rawSvg)
+    return { svg, width, height, diagramKind, code }
+  } catch (err) {
+    // Mermaid injects an error SVG/div into document.body before throwing; clean it up so it never leaks onto the page
+    try {
+      document.getElementById(renderId)?.remove()
+      document.getElementById(`d${renderId}`)?.remove()
+      document.querySelectorAll('body > [id^="dmmd_"]').forEach((el) => el.remove())
+    } catch {}
+    throw err
+  }
 }

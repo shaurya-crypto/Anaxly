@@ -44,7 +44,10 @@ export async function GET(req: NextRequest) {
     if (!data) {
       return NextResponse.json({ error: 'Not found' }, { status: 404 })
     }
-    return NextResponse.json({ artifact: mapRowToArtifact(data), meta: data })
+    return NextResponse.json(
+      { artifact: mapRowToArtifact(data), meta: data },
+      { headers: { 'Cache-Control': 'no-store' } }
+    )
   }
 
   let query = supabase
@@ -65,7 +68,7 @@ export async function GET(req: NextRequest) {
   }
 
   const artifacts = (data || []).map(mapRowToArtifact)
-  return NextResponse.json({ artifacts })
+  return NextResponse.json({ artifacts }, { headers: { 'Cache-Control': 'no-store' } })
 }
 
 export async function POST(req: NextRequest) {

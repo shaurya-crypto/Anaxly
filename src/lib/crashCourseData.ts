@@ -85,6 +85,43 @@ function readCrashCourseFilesInDir(folderPath: string): string[] {
   return individual.length > 0 ? individual : allJson
 }
 
+const crashCourseIndexCache = new Map<
+  string,
+  Array<{ sub: string; file: string; isCombined: boolean; ch: CrashCourseChapterJson }>
+>()
+const crashCourseMatchCache = new Map<string, CrashCourseChapterJson | null>()
+
+function loadCrashCourseClassIndex(classFolder: string) {
+  const cached = crashCourseIndexCache.get(classFolder)
+  if (cached) return cached
+
+  const baseDir = path.join(process.cwd(), 'public', 'crash_course', classFolder)
+  const subDirs = getCrashCourseSubdirs(classFolder)
+  const entries: Array<{ sub: string; file: string; isCombined: boolean; ch: CrashCourseChapterJson }> = []
+
+  for (const sub of subDirs) {
+    const folderPath = path.join(baseDir, sub)
+    const files = readCrashCourseFilesInDir(folderPath)
+    for (const f of files) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(path.join(folderPath, f), 'utf8'))
+        const isCombined = Array.isArray(parsed?.chapters)
+        const chapterList: CrashCourseChapterJson[] = isCombined
+          ? parsed.chapters
+          : parsed
+          ? [parsed]
+          : []
+        for (const ch of chapterList) {
+          if (ch) entries.push({ sub, file: f, isCombined, ch })
+        }
+      } catch {}
+    }
+  }
+
+  crashCourseIndexCache.set(classFolder, entries)
+  return entries
+}
+
 export function findMatchingCrashCourseJson(
   classLevel: string,
   subject: string,
@@ -93,9 +130,17 @@ export function findMatchingCrashCourseJson(
   try {
     const classNumMatch = (classLevel || '').match(/\d+/)
     const classFolder = classNumMatch ? classNumMatch[0] : '9'
-    const baseDir = path.join(process.cwd(), 'public', 'crash_course', classFolder)
-    const subDirs = getCrashCourseSubdirs(classFolder)
-    if (!subDirs.length) return null
+    const normalizedSubj = (subject || '').toLowerCase()
+    const matchKey = `${classFolder}::${normalizedSubj}::${(chapterTitle || '').toLowerCase().trim()}`
+    if (crashCourseMatchCache.has(matchKey)) {
+      return crashCourseMatchCache.get(matchKey) ?? null
+    }
+
+    const index = loadCrashCourseClassIndex(classFolder)
+    if (!index.length) {
+      crashCourseMatchCache.set(matchKey, null)
+      return null
+    }
 
     const targetTokens = `${subject} ${chapterTitle}`
       .toLowerCase()
@@ -106,7 +151,6 @@ export function findMatchingCrashCourseJson(
     const chNumMatch = chapterTitle.match(/ch(?:apter)?\s*0?(\d+)/i)
     const targetChNum = chNumMatch ? Number(chNumMatch[1]) : null
 
-    const normalizedSubj = (subject || '').toLowerCase()
     const isRequestedMath = normalizedSubj.includes('math') || normalizedSubj.includes('ganit')
     const isRequestedSci =
       normalizedSubj.includes('sci') ||
@@ -117,59 +161,46 @@ export function findMatchingCrashCourseJson(
     let bestDoc: CrashCourseChapterJson | null = null
     let bestScore = 0
 
-    for (const sub of subDirs) {
-      const folderPath = path.join(baseDir, sub)
-      const files = readCrashCourseFilesInDir(folderPath)
-      for (const f of files) {
-        try {
-          const parsed = JSON.parse(fs.readFileSync(path.join(folderPath, f), 'utf8'))
-          const chapterList: CrashCourseChapterJson[] = Array.isArray(parsed?.chapters)
-            ? parsed.chapters
-            : parsed
-            ? [parsed]
-            : []
+    for (const { sub, file: f, isCombined, ch } of index) {
+      const chSubj = (ch.subject || sub || '').toLowerCase()
+      const chIsMath = chSubj.includes('math') || chSubj.includes('ganit')
+      const chIsSci =
+        chSubj.includes('sci') ||
+        chSubj.includes('phys') ||
+        chSubj.includes('chem') ||
+        chSubj.includes('bio')
 
-          for (const ch of chapterList) {
-            if (!ch) continue
-            const chSubj = (ch.subject || sub || '').toLowerCase()
-            const chIsMath = chSubj.includes('math') || chSubj.includes('ganit')
-            const chIsSci =
-              chSubj.includes('sci') ||
-              chSubj.includes('phys') ||
-              chSubj.includes('chem') ||
-              chSubj.includes('bio')
+      if (isRequestedMath && chIsSci) continue
+      if (isRequestedSci && chIsMath) continue
+      if (targetChNum !== null && typeof ch.chapter_number === 'number' && ch.chapter_number !== targetChNum) {
+        continue
+      }
 
-            if (isRequestedMath && chIsSci) continue
-            if (isRequestedSci && chIsMath) continue
-            if (targetChNum !== null && typeof ch.chapter_number === 'number' && ch.chapter_number !== targetChNum) {
-              continue
-            }
+      const moduleHay = (ch.modules || [])
+        .map((m) => `${m.title || ''} ${(m.subtopics || []).join(' ')}`)
+        .join(' ')
+      const hay = `${ch.subject || sub} ${ch.chapter_title || ''} ${moduleHay}`.toLowerCase()
+      let chapterScore = 0
+      for (const tok of targetTokens) {
+        if (tok === normalizedSubj || tok.startsWith(normalizedSubj.slice(0, 4))) continue
+        if (hay.includes(tok)) chapterScore += 3
+      }
+      if (targetChNum !== null && ch.chapter_number === targetChNum) chapterScore += 8
+      if (chapterScore < 3) continue
 
-            const moduleHay = (ch.modules || [])
-              .map((m) => `${m.title || ''} ${(m.subtopics || []).join(' ')}`)
-              .join(' ')
-            const hay = `${ch.subject || sub} ${ch.chapter_title || ''} ${moduleHay}`.toLowerCase()
-            let chapterScore = 0
-            for (const tok of targetTokens) {
-              if (tok === normalizedSubj || tok.startsWith(normalizedSubj.slice(0, 4))) continue
-              if (hay.includes(tok)) chapterScore += 3
-            }
-            if (targetChNum !== null && ch.chapter_number === targetChNum) chapterScore += 8
-            if (chapterScore < 3) continue
+      let score = chapterScore
+      if (subject && `${ch.subject || sub} ${ch.chapter_title || ''}`.toLowerCase().includes(normalizedSubj.slice(0, 4))) score += 4
+      if (!isCombined && f.toLowerCase().includes('ch')) score += 1
 
-            let score = chapterScore
-            if (subject && `${ch.subject || sub} ${ch.chapter_title || ''}`.toLowerCase().includes(normalizedSubj.slice(0, 4))) score += 4
-            if (!Array.isArray(parsed?.chapters) && f.toLowerCase().includes('ch')) score += 1
-
-            if (score > bestScore) {
-              bestScore = score
-              bestDoc = ch
-            }
-          }
-        } catch {}
+      if (score > bestScore) {
+        bestScore = score
+        bestDoc = ch
       }
     }
-    return bestScore >= 4 ? bestDoc : null
+
+    const result = bestScore >= 4 ? bestDoc : null
+    crashCourseMatchCache.set(matchKey, result)
+    return result
   } catch {
     return null
   }

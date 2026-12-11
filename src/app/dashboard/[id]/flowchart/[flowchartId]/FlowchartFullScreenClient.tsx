@@ -66,6 +66,37 @@ export function FlowchartFullScreenClient({
   const [animating, setAnimating] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(true)
   const dragStartRef = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null)
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const zoomRef = useRef(zoom)
+  const panRef = useRef(pan)
+  zoomRef.current = zoom
+  panRef.current = pan
+
+  useEffect(() => {
+    const el = viewportRef.current
+    if (!el) return
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const rect = el.getBoundingClientRect()
+      const cx = e.clientX - rect.left - rect.width / 2
+      const cy = e.clientY - rect.top - rect.height / 2
+
+      const prevZoom = zoomRef.current
+      const factor = Math.exp(-e.deltaY * 0.0018)
+      const nextZoom = Math.min(4, Math.max(0.25, Number((prevZoom * factor).toFixed(3))))
+      if (nextZoom === prevZoom) return
+
+      const ratio = nextZoom / prevZoom
+      const prevPan = panRef.current
+      setZoom(nextZoom)
+      setPan({
+        x: cx - (cx - prevPan.x) * ratio,
+        y: cy - (cy - prevPan.y) * ratio,
+      })
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  }, [])
 
   useEffect(() => {
     if (!artifact) {
@@ -282,16 +313,10 @@ export function FlowchartFullScreenClient({
       {/* Main Full-Screen Canvas + Side Notes */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <div
+          ref={viewportRef}
           className={`relative flex-1 overflow-hidden bg-white select-none ${
             dragging ? 'cursor-grabbing' : 'cursor-grab'
           }`}
-          onWheel={(e) => {
-            if (e.ctrlKey || Math.abs(e.deltaY) > 0) {
-              e.preventDefault()
-              const delta = e.deltaY < 0 ? 0.08 : -0.08
-              setZoom((z) => Math.min(2.6, Math.max(0.35, Number((z + delta).toFixed(2)))))
-            }
-          }}
           onPointerDown={(e) => {
             setDragging(true)
             dragStartRef.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y }
@@ -315,8 +340,10 @@ export function FlowchartFullScreenClient({
           <div
             className="flex h-full w-full items-center justify-center p-8"
             style={{
-              transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+              transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
               transformOrigin: 'center center',
+              transition: dragging ? 'none' : 'transform 140ms cubic-bezier(0.22, 1, 0.36, 1)',
+              willChange: 'transform',
             }}
           >
             {renderError ? (

@@ -5,8 +5,16 @@ import {
   type CrashCourseChapterJson,
 } from '@/lib/crashCourseData'
 import { getCrashCourseDays } from '@/lib/schedule/crashCourseSchedule'
+import { InMemoryTTLStore } from '@/lib/cache/dataCache'
 
 export const dynamic = 'force-dynamic'
+
+const crashCourseContextStore = new InMemoryTTLStore(10 * 60 * 1000, {
+  ttlMs: 10 * 60 * 1000,
+  swrMs: 20 * 60 * 1000,
+  prefix: 'cc_ctx_',
+  persistToSessionStorage: false,
+})
 
 function normalizeDbCategory(subject: string): string {
   const s = String(subject || '').trim().toLowerCase()
@@ -187,24 +195,34 @@ export async function GET(req: Request) {
 
     let chapterData: CrashCourseChapterJson | null = null
     if (curriculumId || chapterToMatch) {
-      chapterData = await fetchCrashCourseChapterFromDb(supabase, {
-        classLevel,
-        subject,
-        chapterToMatch,
-        curriculumId,
-      })
+      const cacheKey = `${classLevel}::${normalizeDbCategory(subject)}::${chapterToMatch.toLowerCase()}::${curriculumId || ''}`
+      chapterData = await crashCourseContextStore.getOrSet(cacheKey, () =>
+        fetchCrashCourseChapterFromDb(supabase, {
+          classLevel,
+          subject,
+          chapterToMatch,
+          curriculumId,
+        })
+      )
     }
 
     if (!chapterData && chapterToMatch) {
       chapterData = findMatchingCrashCourseJson(classLevel, subject, chapterToMatch)
     }
 
-    return NextResponse.json({
-      success: true,
-      source: chapterData ? (curriculumId || chapterToMatch ? 'db_or_json' : 'json') : 'none',
-      daySpec,
-      chapterData,
-    })
+    return NextResponse.json(
+      {
+        success: true,
+        source: chapterData ? (curriculumId || chapterToMatch ? 'db_or_json' : 'json') : 'none',
+        daySpec,
+        chapterData,
+      },
+      {
+        headers: {
+          'Cache-Control': 'private, max-age=120, stale-while-revalidate=300',
+        },
+      }
+    )
   } catch (err: any) {
     console.warn('[CrashCourse Context API] Error:', err?.message || err)
     return NextResponse.json({ success: false, daySpec: null, chapterData: null }, { status: 500 })

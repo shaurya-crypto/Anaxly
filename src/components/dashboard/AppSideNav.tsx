@@ -1,10 +1,12 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { DashboardNav, NavItem } from './DashboardNav'
 import { isMainCourseLaunched } from '@/lib/programAccess'
+import { STUDY_TOOLS_CATALOG, getToolHref } from '@/lib/tools/toolsCatalog'
 
 /**
  * Dashboard side navigation for pages that live outside StitchDashboardView
@@ -23,17 +25,69 @@ export function AppSideNav({
   onMobileClose: () => void
 }) {
   const router = useRouter()
+  const pathname = usePathname()
+  const prefersReducedMotion = useReducedMotion()
+  const [toolsExpanded, setToolsExpanded] = useState(activeId === 'tools')
   const go = (path: string) => () => router.push(`/dashboard/${userId}${path}`)
 
-  const items: NavItem[] = [
+  const itemsBeforeAndTools: NavItem[] = [
     { id: 'home', label: 'Home', icon: 'home', onSelect: go('') },
     { id: 'syllabus', label: 'Syllabus', icon: 'menu_book', comingSoon: !isMainCourseLaunched(), onSelect: go('/syllabus') },
     { id: 'schedule', label: 'Schedule', icon: 'calendar_month', onSelect: go('/schedule') },
     { id: 'practice', label: 'Practice', icon: 'edit_note', onSelect: go('/practice') },
-    { id: 'tools', label: 'Tools', icon: 'widgets', onSelect: go('/tools') },
+    {
+      id: 'tools',
+      label: 'Tools',
+      icon: 'widgets',
+      onSelect: () => {
+        setToolsExpanded((prev) => !prev)
+      },
+    },
+  ]
+
+  const itemsAfterTools: NavItem[] = [
     { id: 'tokens', label: 'Tokens', icon: 'toll', onSelect: go('/tokens') },
     { id: 'progress', label: 'Progress', icon: 'insights', onSelect: go('/progress') },
   ]
+
+  const toolsSubNav = (
+    <AnimatePresence initial={false}>
+      {toolsExpanded && (
+        <motion.div
+          key="tools-subnav"
+          initial={prefersReducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
+          animate={{ height: 'auto', opacity: 1 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+          transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className="overflow-hidden"
+        >
+          <div className="mt-1.5 space-y-0.5 border-l border-border-subtle pl-3">
+            {STUDY_TOOLS_CATALOG.filter((t) => !t.comingSoon).map((t) => {
+              const href = getToolHref(userId, t.slug)
+              const isCurrent = pathname?.includes(`/tool/${t.slug}`)
+              return (
+                <Link
+                  key={t.slug}
+                  href={href}
+                  onClick={onMobileClose}
+                  className={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                    isCurrent
+                      ? 'bg-primary text-white'
+                      : 'text-ink-secondary hover:bg-canvas-soft hover:text-ink-primary'
+                  }`}
+                >
+                  <span aria-hidden="true" className="material-symbols-outlined text-base">
+                    {t.icon}
+                  </span>
+                  <span className="truncate">{t.shortLabel}</span>
+                </Link>
+              )
+            })}
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
 
   const settingsLink = (onClick?: () => void) => (
     <div className="border-t border-border-subtle pt-4">
@@ -61,7 +115,11 @@ export function AppSideNav({
             </div>
             <p className="font-editorial text-2xl leading-none text-ink-primary">Anaxly</p>
           </Link>
-          <DashboardNav items={items} activeId={activeId} ariaLabel="Main navigation" />
+          <div className="space-y-1 overflow-y-auto pr-1">
+            <DashboardNav items={itemsBeforeAndTools} activeId={activeId} ariaLabel="Main navigation" />
+            {toolsSubNav}
+            <DashboardNav items={itemsAfterTools} activeId={activeId} ariaLabel="Secondary navigation" />
+          </div>
         </div>
         {settingsLink()}
       </aside>
@@ -95,17 +153,31 @@ export function AppSideNav({
               <span aria-hidden="true" className="material-symbols-outlined">close</span>
             </button>
           </div>
-          <DashboardNav
-            ariaLabel="Mobile navigation"
-            activeId={activeId}
-            items={items.map((item) => ({
-              ...item,
-              onSelect: () => {
-                item.onSelect()
-                onMobileClose()
-              },
-            }))}
-          />
+          <div className="space-y-1 overflow-y-auto">
+            <DashboardNav
+              ariaLabel="Mobile navigation"
+              activeId={activeId}
+              items={itemsBeforeAndTools.map((item) => ({
+                ...item,
+                onSelect: () => {
+                  item.onSelect()
+                  if (item.id !== 'tools') onMobileClose()
+                },
+              }))}
+            />
+            {toolsSubNav}
+            <DashboardNav
+              ariaLabel="Mobile secondary navigation"
+              activeId={activeId}
+              items={itemsAfterTools.map((item) => ({
+                ...item,
+                onSelect: () => {
+                  item.onSelect()
+                  onMobileClose()
+                },
+              }))}
+            />
+          </div>
         </div>
         {settingsLink(onMobileClose)}
       </aside>

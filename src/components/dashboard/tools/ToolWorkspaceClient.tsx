@@ -28,6 +28,7 @@ import {
 } from '@/lib/tokens/tokenPricing'
 import { TokenBalancePill } from '../tokens/TokenBalancePill'
 import { AppSideNav } from '../AppSideNav'
+import { AnimatedSelect } from '@/components/ui/AnimatedSelect'
 import {
   drawSketchStrokesOnCanvas,
   PaperTheme,
@@ -84,6 +85,7 @@ function buildCrashCourseChapterCatalog(
 ): ToolChapterOption[] {
   const days = getCrashCourseDays(classLevel)
   const seen = new Set<string>()
+  const usedIds = new Set<string>()
   const list: ToolChapterOption[] = []
 
   for (const day of days) {
@@ -117,8 +119,11 @@ function buildCrashCourseChapterCatalog(
       }
 
       const sameSubjectFallback = dbOptions.find((opt) => subjectsCompatible(opt.subject || '', s.subject))
+      const rawId = matchedDb?.id || `cc-${list.length + 1}`
+      const uniqueId = usedIds.has(rawId) ? `${rawId}::cc-${list.length + 1}` : rawId
+      usedIds.add(uniqueId)
       list.push({
-        id: matchedDb?.id || `cc-${list.length + 1}`,
+        id: uniqueId,
         subject: s.subject,
         title: s.chapterLabel,
         moduleId: matchedDb?.moduleId || sameSubjectFallback?.moduleId || null,
@@ -130,8 +135,9 @@ function buildCrashCourseChapterCatalog(
 
   for (const opt of dbOptions) {
     const key = `${opt.subject}::${opt.title}`
-    if (!seen.has(key)) {
+    if (!seen.has(key) && !usedIds.has(opt.id)) {
       seen.add(key)
+      usedIds.add(opt.id)
       list.push(opt)
     }
   }
@@ -540,9 +546,6 @@ export function ToolWorkspaceClient({
               <span aria-hidden="true" className="material-symbols-outlined text-xl">arrow_back</span>
             </Link>
             <div className="min-w-0">
-              <p className="truncate text-xs tabular-nums text-ink-muted">
-                {tool.metaLabel}
-              </p>
               <h1 className="truncate font-editorial text-xl leading-tight text-ink-primary sm:text-2xl">
                 {tool.title}
               </h1>
@@ -559,27 +562,8 @@ export function ToolWorkspaceClient({
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-lg text-primary">record_voice_over</span>
                 <span className="hidden sm:inline">Explain live</span>
-                <span className="text-xs text-ink-muted tabular-nums">{toolPricing.liveTokensPerMin} token/min</span>
               </Link>
             )}
-            <label htmlFor="tool-quick-switcher" className="sr-only">
-              Switch study tool
-            </label>
-            <select
-              id="tool-quick-switcher"
-              value={toolSlug}
-              onChange={(e) => {
-                const nextSlug = e.target.value as CanonicalToolSlug
-                router.push(getToolHref(userId, nextSlug))
-              }}
-              className="h-10 min-w-0 max-w-full flex-1 cursor-pointer rounded-lg border border-border-subtle bg-surface px-3 text-sm font-medium text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm sm:flex-none"
-            >
-              {STUDY_TOOLS_CATALOG.filter((t) => !t.comingSoon || t.slug === toolSlug).map((t) => (
-                <option key={t.slug} value={t.slug}>
-                  {t.title}
-                </option>
-              ))}
-            </select>
           </div>
         </div>
       </header>
@@ -593,42 +577,31 @@ export function ToolWorkspaceClient({
                 <label htmlFor="tool-subject-select" className="block text-xs font-medium text-ink-secondary">
                   Subject
                 </label>
-                <select
+                <AnimatedSelect
                   id="tool-subject-select"
                   value={selectedSubject}
-                  onChange={(e) => setSelectedSubject(e.target.value)}
-                  className="h-10 min-w-[140px] cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                >
-                  {subjects.map((s) => (
-                    <option key={s} value={s}>
-                      {subjectLabel(s)}
-                    </option>
-                  ))}
-                </select>
+                  onChange={setSelectedSubject}
+                  className="min-w-[155px]"
+                  options={subjects.map((s) => ({ value: s, label: subjectLabel(s) }))}
+                />
               </div>
 
               <div className="min-w-0 basis-full space-y-1 sm:min-w-[260px] sm:basis-0 sm:flex-1">
                 <label htmlFor="tool-chapter-select" className="block text-xs font-medium text-ink-secondary">
                   Selected chapter
                 </label>
-                <select
+                <AnimatedSelect
                   id="tool-chapter-select"
                   value={selectedChapterId}
-                  onChange={(e) => {
-                    setSelectedChapterId(e.target.value)
+                  onChange={(val) => {
+                    setSelectedChapterId(val)
                     setChapterMissing(false)
                   }}
                   aria-invalid={chapterMissing || undefined}
                   aria-describedby={chapterMissing ? 'tool-chapter-error' : undefined}
-                  className="h-10 w-full cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                >
-                  {subjectChapters.length === 0 && <option value="">No chapters available for this subject</option>}
-                  {subjectChapters.map((ch) => (
-                    <option key={ch.id} value={ch.id}>
-                      {ch.title}
-                    </option>
-                  ))}
-                </select>
+                  placeholder="No chapters available for this subject"
+                  options={subjectChapters.map((ch) => ({ value: ch.id, label: ch.title }))}
+                />
                 {chapterMissing && (
                   <p id="tool-chapter-error" className="text-xs text-destructive">
                     Pick a chapter first: the {tool.shortLabel.toLowerCase()} is built from it.
@@ -641,16 +614,17 @@ export function ToolWorkspaceClient({
                   <label htmlFor="fc-complexity-select" className="block text-xs font-medium text-ink-secondary">
                     Flowchart complexity
                   </label>
-                  <select
+                  <AnimatedSelect
                     id="fc-complexity-select"
                     value={flowchartComplexity}
-                    onChange={(e) => setFlowchartComplexity(e.target.value as any)}
-                    className="h-10 cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                  >
-                    <option value="simple">Simple (core backbone)</option>
-                    <option value="medium">Medium (balanced board)</option>
-                    <option value="detailed">Detailed (all subtopics &amp; formulas)</option>
-                  </select>
+                    onChange={(v) => setFlowchartComplexity(v as any)}
+                    className="min-w-[210px]"
+                    options={[
+                      { value: 'simple', label: 'Simple (core backbone)' },
+                      { value: 'medium', label: 'Medium (balanced board)' },
+                      { value: 'detailed', label: 'Detailed (all subtopics & formulas)' },
+                    ]}
+                  />
                 </div>
               )}
 
@@ -660,34 +634,30 @@ export function ToolWorkspaceClient({
                     <label htmlFor="pp-difficulty-select" className="block text-xs font-medium text-ink-secondary">
                       Difficulty
                     </label>
-                    <select
+                    <AnimatedSelect
                       id="pp-difficulty-select"
                       value={paperDifficulty}
-                      onChange={(e) => setPaperDifficulty(e.target.value as any)}
-                      className="h-10 cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                    >
-                      <option value="Board Exam Mix">Board exam mix</option>
-                      <option value="Easy">Easy (foundational)</option>
-                      <option value="Medium">Medium (standard CBSE)</option>
-                      <option value="Hard">Hard (competency &amp; HOTS)</option>
-                    </select>
+                      onChange={(v) => setPaperDifficulty(v as any)}
+                      className="min-w-[190px]"
+                      options={[
+                        { value: 'Board Exam Mix', label: 'Board exam mix' },
+                        { value: 'Easy', label: 'Easy (foundational)' },
+                        { value: 'Medium', label: 'Medium (standard CBSE)' },
+                        { value: 'Hard', label: 'Hard (competency & HOTS)' },
+                      ]}
+                    />
                   </div>
                   <div className="space-y-1">
                     <label htmlFor="pp-count-select" className="block text-xs font-medium text-ink-secondary">
                       Paper size
                     </label>
-                    <select
+                    <AnimatedSelect
                       id="pp-count-select"
-                      value={paperQuestionCount}
-                      onChange={(e) => setPaperQuestionCount(Number(e.target.value))}
-                      className="h-10 cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm tabular-nums text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                    >
-                      {[8, 12, 16, 20].map((n) => (
-                        <option key={n} value={n}>
-                          {n} questions
-                        </option>
-                      ))}
-                    </select>
+                      value={String(paperQuestionCount)}
+                      onChange={(v) => setPaperQuestionCount(Number(v))}
+                      className="min-w-[130px]"
+                      options={[8, 12, 16, 20].map((n) => ({ value: String(n), label: `${n} questions` }))}
+                    />
                   </div>
                 </>
               )}
@@ -711,33 +681,29 @@ export function ToolWorkspaceClient({
                     <label htmlFor="fc-detail-select" className="block text-xs font-medium text-ink-secondary">
                       Detailing
                     </label>
-                    <select
+                    <AnimatedSelect
                       id="fc-detail-select"
                       value={flashcardDetailing}
-                      onChange={(e) => setFlashcardDetailing(e.target.value as any)}
-                      className="h-10 cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                    >
-                      <option value="crisp">Crisp (1-line recall)</option>
-                      <option value="standard">Standard (balanced)</option>
-                      <option value="deep">Deep (proofs &amp; conditions)</option>
-                    </select>
+                      onChange={(v) => setFlashcardDetailing(v as any)}
+                      className="min-w-[180px]"
+                      options={[
+                        { value: 'crisp', label: 'Crisp (1-line recall)' },
+                        { value: 'standard', label: 'Standard (balanced)' },
+                        { value: 'deep', label: 'Deep (proofs & conditions)' },
+                      ]}
+                    />
                   </div>
                   <div className="space-y-1">
                     <label htmlFor="fc-count-select" className="block text-xs font-medium text-ink-secondary">
                       Number of cards
                     </label>
-                    <select
+                    <AnimatedSelect
                       id="fc-count-select"
-                      value={flashcardCount}
-                      onChange={(e) => setFlashcardCount(Number(e.target.value))}
-                      className="h-10 cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm tabular-nums text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                    >
-                      {[8, 12, 16, 20, 25].map((n) => (
-                        <option key={n} value={n}>
-                          {n} cards
-                        </option>
-                      ))}
-                    </select>
+                      value={String(flashcardCount)}
+                      onChange={(v) => setFlashcardCount(Number(v))}
+                      className="min-w-[120px]"
+                      options={[8, 12, 16, 20, 25].map((n) => ({ value: String(n), label: `${n} cards` }))}
+                    />
                   </div>
                 </>
               )}
@@ -748,33 +714,29 @@ export function ToolWorkspaceClient({
                     <label htmlFor="qp-detail-select" className="block text-xs font-medium text-ink-secondary">
                       Detailing
                     </label>
-                    <select
+                    <AnimatedSelect
                       id="qp-detail-select"
                       value={quickCardDetailing}
-                      onChange={(e) => setQuickCardDetailing(e.target.value as any)}
-                      className="h-10 cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                    >
-                      <option value="rapid">Rapid (1m &amp; traps)</option>
-                      <option value="standard">Standard (2m &amp; concepts)</option>
-                      <option value="deep">Deep (numericals &amp; steps)</option>
-                    </select>
+                      onChange={(v) => setQuickCardDetailing(v as any)}
+                      className="min-w-[190px]"
+                      options={[
+                        { value: 'rapid', label: 'Rapid (1m & traps)' },
+                        { value: 'standard', label: 'Standard (2m & concepts)' },
+                        { value: 'deep', label: 'Deep (numericals & steps)' },
+                      ]}
+                    />
                   </div>
                   <div className="space-y-1">
                     <label htmlFor="qp-count-select" className="block text-xs font-medium text-ink-secondary">
                       Number of cards
                     </label>
-                    <select
+                    <AnimatedSelect
                       id="qp-count-select"
-                      value={quickCardCount}
-                      onChange={(e) => setQuickCardCount(Number(e.target.value))}
-                      className="h-10 cursor-pointer rounded-lg border border-border-subtle bg-canvas px-3 text-sm tabular-nums text-ink-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                    >
-                      {[8, 12, 16, 20].map((n) => (
-                        <option key={n} value={n}>
-                          {n} questions
-                        </option>
-                      ))}
-                    </select>
+                      value={String(quickCardCount)}
+                      onChange={(v) => setQuickCardCount(Number(v))}
+                      className="min-w-[130px]"
+                      options={[8, 12, 16, 20].map((n) => ({ value: String(n), label: `${n} questions` }))}
+                    />
                   </div>
                 </>
               )}
@@ -984,34 +946,6 @@ export function ToolWorkspaceClient({
             </div>
           </DashCard>
         )}
-
-        {/* Quick Open Dedicated Page Banner for newly generated Flowchart / Paper / Cards */}
-        {!loading &&
-          data &&
-          activeArtifactId &&
-          (toolSlug === 'chapter-flowcharts' ||
-            toolSlug === 'practice-paper' ||
-            toolSlug === 'flashcards' ||
-            toolSlug === 'quick-practice-cards') && (
-            <DashCard tone="soft" size="sm" className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm font-medium text-ink-primary">
-                Saved to your library. Open in dedicated full view for the complete study workspace.
-              </p>
-              <Link
-                href={getArtifactOpenHref(userId, toolSlug, activeArtifactId)}
-                className={btnPrimary}
-              >
-                <span aria-hidden="true" className="material-symbols-outlined text-lg">open_in_new</span>
-                <span>
-                  {toolSlug === 'chapter-flowcharts'
-                    ? 'Open full-screen flowchart'
-                    : toolSlug === 'practice-paper'
-                    ? 'Open untimed exam paper'
-                    : 'Open card deck'}
-                </span>
-              </Link>
-            </DashCard>
-          )}
 
         {!loading && data?._sampleMode && (
           <DashCard tone="soft" size="sm" role="status" className="flex flex-wrap items-center justify-between gap-3 border-accent-warm-border bg-accent-warm-soft">
@@ -1472,7 +1406,21 @@ ${mermaidSource}`
         if (active) setMermaidSvg(res.svg)
       })
       .catch((err) => {
-        if (active) setMermaidError(err?.message || 'Unable to render Mermaid flowchart')
+        if (!active) return
+        if (nodes.length > 0) {
+          renderMermaidToSvg(nodesEdgesToMermaid(nodes, edges))
+            .then((res2) => {
+              if (active) {
+                setMermaidSvg(res2.svg)
+                setMermaidError(null)
+              }
+            })
+            .catch(() => {
+              if (active) setMermaidError(err?.message || 'Unable to render Mermaid flowchart')
+            })
+        } else {
+          setMermaidError(err?.message || 'Unable to render Mermaid flowchart')
+        }
       })
     return () => {
       active = false
