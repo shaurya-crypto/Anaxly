@@ -1,3 +1,4 @@
+import { PrefsRuntime } from '@/components/settings/PrefsRuntime';
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { MascotLazy } from "@/components/mascot/MascotLazy";
@@ -78,6 +79,7 @@ export default function RootLayout({
         className="font-sans bg-canvas min-h-[100dvh] flex flex-col antialiased selection:bg-primary-fixed selection:text-ink-primary"
       >
         {children}
+        <PrefsRuntime />
         <MascotLazy />
         <Analytics />
       </body>

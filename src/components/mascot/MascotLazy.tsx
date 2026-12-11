@@ -2,12 +2,26 @@
 
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
+import { PREFS_CHANGE_EVENT, readLocalPrefs, type LocalPrefs } from '@/lib/localPrefs'
 
 const Mascot = dynamic(() => import('./Mascot').then((m) => m.Mascot), { ssr: false })
 
 /** Mounts the mascot only once the browser is idle so it never delays the first paint. */
 export function MascotLazy() {
   const [ready, setReady] = useState(false)
+  // Settings → Teaching style → "Sobi companion" turns the mascot off app-wide.
+  const [enabled, setEnabled] = useState(true)
+  useEffect(() => {
+    setEnabled(readLocalPrefs().mascot)
+    const onChange = (e: Event) => setEnabled(((e as CustomEvent<LocalPrefs>).detail || readLocalPrefs()).mascot)
+    const onStorage = () => setEnabled(readLocalPrefs().mascot)
+    window.addEventListener(PREFS_CHANGE_EVENT, onChange)
+    window.addEventListener('storage', onStorage)
+    return () => {
+      window.removeEventListener(PREFS_CHANGE_EVENT, onChange)
+      window.removeEventListener('storage', onStorage)
+    }
+  }, [])
   useEffect(() => {
     const w = window as any
     // Queue guidance events until the mascot mounts; it replays them on mount.
@@ -22,5 +36,5 @@ export function MascotLazy() {
     const t = setTimeout(() => { stopCapture(); setReady(true) }, 600)
     return () => { stopCapture(); clearTimeout(t) }
   }, [])
-  return ready ? <Mascot /> : null
+  return ready && enabled ? <Mascot /> : null
 }

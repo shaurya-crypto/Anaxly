@@ -60,6 +60,8 @@ export interface StudentProfilePromptContext {
   strongSubjects?: string[]
   weakSubjects?: string[]
   memories?: string[]
+  /** Device preferences from Settings (note density, hint level). */
+  preferenceLines?: string[]
 }
 
 export interface CrashCoursePromptContext {
@@ -233,6 +235,7 @@ export function formatStudentProfileBlock(profile?: StudentProfilePromptContext 
     `- Chalkboard Study Medium: ${profile.studyMedium || 'English'} Medium`,
     profile.learningPace ? `- Learning Pace: ${profile.learningPace}` : '',
     profile.learningStyle ? `- Teaching Style Preference: ${profile.learningStyle}` : '',
+    ...(profile.preferenceLines || []),
     profile.careerAspiration ? `- Career Aspiration Hook: ${profile.careerAspiration} (weave occasional motivating real-world links naturally)` : '',
     profile.favoriteSubject ? `- Favorite Subject Anchor: ${profile.favoriteSubject} (use analogies from ${profile.favoriteSubject} when clarifying hard steps)` : '',
     profile.strongSubjects?.length ? `- Strong Subjects: ${profile.strongSubjects.join(', ')}` : '',

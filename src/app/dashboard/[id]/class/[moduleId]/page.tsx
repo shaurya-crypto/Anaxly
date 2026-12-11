@@ -1,5 +1,6 @@
 'use client'
 
+import { readLocalPrefs, prefsPromptLines, LAST_STUDY_DAY_KEY, localDayKey } from '@/lib/localPrefs'
 import React, { useEffect, useState, useRef, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { useGeminiLive } from '@/hooks/useGeminiLive'
@@ -2523,6 +2524,11 @@ CRITICAL DIRECTIVE:
   // Meet-style classroom UI state
   const camera = useCameraPreview()
   const [captionsOn, setCaptionsOn] = useState(true)
+  // Settings: live-captions default, plus mark today as a study day (streak alert).
+  useEffect(() => {
+    setCaptionsOn(readLocalPrefs().captions)
+    try { localStorage.setItem(LAST_STUDY_DAY_KEY, localDayKey()) } catch {}
+  }, [])
   const [sidePanel, setSidePanel] = useState<'chat' | 'concepts' | null>(null)
   const [chatDraft, setChatDraft] = useState('')
   const [elapsedSec, setElapsedSec] = useState(0)
@@ -5661,6 +5667,7 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
       strongSubjects: studentStrongSubjects,
       weakSubjects: studentWeakSubjects,
       memories: (userMemories || []).map((m: any) => m.memory_text || m.content).filter(Boolean),
+      preferenceLines: prefsPromptLines(readLocalPrefs()),
     }
 
     const isCrashCourseActive =
