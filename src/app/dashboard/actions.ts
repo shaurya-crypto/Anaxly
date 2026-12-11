@@ -13,6 +13,7 @@ import {
   invalidateStudyPlanCache,
 } from '@/lib/cache/dataCache'
 import { isSchemaError } from '@/lib/utils'
+import { isValidEmail, notifyParentOfScore, type ParentAlertMode } from '@/lib/parent/parentNotifications'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 
 export async function signOutAction() {
@@ -244,11 +245,34 @@ export async function completeCapsuleAction(payload: {
     }
   }
 
+  // 4. Parent / guardian score email (if the student turned it on in Settings → Parent updates).
+  let parentNotified: 'sent' | 'failed' | 'skipped' = 'skipped'
+  try {
+    const { data: parentProfile } = await supabase
+      .from('profiles')
+      .select('full_name, parent_name, parent_email, parent_alert_mode, parent_low_score_threshold')
+      .eq('id', user.id)
+      .single()
+    if (parentProfile?.parent_email && parentProfile.parent_alert_mode && parentProfile.parent_alert_mode !== 'off') {
+      parentNotified = await notifyParentOfScore({
+        userId: user.id,
+        studentName: parentProfile.full_name?.trim()?.split(' ')[0] || 'Your child',
+        settings: parentProfile,
+        moduleId,
+        moduleTitle: currentMod?.title || 'Mastery quiz',
+        score: Math.round(score),
+      })
+    }
+  } catch (e: any) {
+    // Columns missing (migration not applied) or mail failure must never block progress.
+    console.warn('[Actions] Parent notification skipped:', e?.message || e)
+  }
+
   invalidateUserProgressCache(user.id)
   invalidateUserProfileCache(user.id)
   revalidatePath(`/dashboard/${user.id}`)
   revalidatePath(`/dashboard/${user.id}/progress`)
-  return { success: true, nextModuleId, completedChaptersCount: totalDoneChapters }
+  return { success: true, nextModuleId, completedChaptersCount: totalDoneChapters, parentNotified }
 }
 
 export async function saveBoardNotesAction(payload: {
@@ -463,7 +487,8 @@ export async function updateTeachingStyleAction(payload: {
 }
 
 export async function updateGeneralSettingsAction(payload: {
-  preferredTeacherVoice: string
+  preferredTeacherVoice?: string
+  preferredLanguage?: string
 }) {
   const supabase = await createClient()
   const {
@@ -477,7 +502,10 @@ export async function updateGeneralSettingsAction(payload: {
   const { error } = await supabase
     .from('profiles')
     .update({
-      preferred_teacher_voice: payload.preferredTeacherVoice,
+      ...(payload.preferredTeacherVoice ? { preferred_teacher_voice: payload.preferredTeacherVoice } : {}),
+      ...(payload.preferredLanguage && ['English', 'Hinglish', 'Hindi'].includes(payload.preferredLanguage)
+        ? { preferred_language: payload.preferredLanguage }
+        : {}),
       updated_at: new Date().toISOString(),
     })
     .eq('id', user.id)
@@ -598,4 +626,85 @@ export async function exportMyDataAction() {
       enrollments: enrollments.data ?? [],
     },
   }
+}
+
+export async function updateParentSettingsAction(payload: {
+  parentName: string
+  parentEmail: string
+  alertMode: ParentAlertMode
+  lowScoreThreshold: number
+}) {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized' }
+
+  const parentEmail = (payload.parentEmail || '').trim().toLowerCase()
+  const alertMode: ParentAlertMode = ['off', 'every', 'low'].includes(payload.alertMode) ? payload.alertMode : 'off'
+  if (parentEmail && !isValidEmail(parentEmail)) return { error: 'Enter a valid parent email address' }
+  if (alertMode !== 'off' && !parentEmail) return { error: "Add a parent's email to turn on score emails" }
+  if (parentEmail && user.email && parentEmail === user.email.toLowerCase()) {
+    return { error: "Use your parent's email, not your own" }
+  }
+  const threshold = Math.min(100, Math.max(1, Math.round(Number(payload.lowScoreThreshold) || 60)))
+
+  const { error } = await supabase
+    .from('profiles')
+    .update({
+      parent_name: (payload.parentName || '').trim().slice(0, 80) || null,
+      parent_email: parentEmail || null,
+      parent_alert_mode: alertMode,
+      parent_low_score_threshold: threshold,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', user.id)
+  if (error) {
+    return { error: isSchemaError(error) ? 'Parent updates are not set up on the database yet (migration pending)' : error.message }
+  }
+  invalidateUserProfileCache(user.id)
+  revalidatePath(`/dashboard/${user.id}/settings`)
+  return { success: true }
+}
+
+export async function sendParentTestEmailAction() {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized' }
+
+  const { data: p, error } = await supabase
+    .from('profiles')
+    .select('full_name, parent_name, parent_email, parent_alert_mode, parent_low_score_threshold')
+    .eq('id', user.id)
+    .single()
+  if (error || !p?.parent_email) return { error: "Save a parent's email first" }
+
+  const status = await notifyParentOfScore({
+    userId: user.id,
+    studentName: p.full_name?.trim()?.split(' ')[0] || 'Your child',
+    settings: p,
+    moduleTitle: 'Sample quiz (test email)',
+    score: 80,
+    isTest: true,
+  })
+  if (status !== 'sent') return { error: 'Email could not be sent. Check the mail provider settings on the server.' }
+  return { success: true }
+}
+
+export async function getParentNotificationLogAction() {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized', items: [] as any[] }
+  const { data, error } = await supabase
+    .from('parent_notifications')
+    .select('id, kind, module_title, score, sent_to, status, created_at')
+    .eq('user_id', user.id)
+    .order('created_at', { ascending: false })
+    .limit(10)
+  if (error) return { items: [] as any[] }
+  return { items: data || [] }
 }

@@ -19,12 +19,18 @@ import {
   signOutEverywhereAction,
   switchAccountAction,
   exportMyDataAction,
+  updateParentSettingsAction,
+  sendParentTestEmailAction,
+  getParentNotificationLogAction,
 } from '@/app/dashboard/actions'
 import {
   VOICE_OPTIONS,
   resolveAvatarIdForVoice,
   resolveDefaultVoiceForAvatar,
 } from '@/lib/voiceAndLanguageConfig'
+import {
+  DEFAULT_PREFS, LOCAL_PREFS_KEY, TUTOR_SPEED_KEY, applyAppearance, readLocalPrefs, readTutorSpeed, writeLocalPrefs, type LocalPrefs,
+} from '@/lib/localPrefs'
 
 
 export interface PrebuiltAvatar {
@@ -119,68 +125,6 @@ export const CLASS_LEVEL_OPTIONS = [
   { id: 'class_12', label: 'Class 12' },
 ]
 
-// ---------------------------------------------------------------------------
-// Local (device) preferences — things the server profile has no column for.
-// ---------------------------------------------------------------------------
-export const LOCAL_PREFS_KEY = 'anaxly_prefs'
-
-export interface LocalPrefs {
-  speechRate: string
-  autoListen: boolean
-  captions: boolean
-  soundEffects: boolean
-  noteDensity: string
-  hintLevel: string
-  language: string
-  reminders: boolean
-  reminderTime: string
-  streakAlerts: boolean
-  weeklyReport: boolean
-  productNews: boolean
-  textSize: 'sm' | 'md' | 'lg'
-  reduceMotion: boolean
-  highContrast: boolean
-  dyslexiaFont: boolean
-  mascot: boolean
-}
-
-const DEFAULT_PREFS: LocalPrefs = {
-  speechRate: '1.0',
-  autoListen: true,
-  captions: true,
-  soundEffects: true,
-  noteDensity: 'topper_detailed',
-  hintLevel: 'balanced',
-  language: 'en-IN',
-  reminders: false,
-  reminderTime: '18:00',
-  streakAlerts: true,
-  weeklyReport: true,
-  productNews: false,
-  textSize: 'md',
-  reduceMotion: false,
-  highContrast: false,
-  dyslexiaFont: false,
-  mascot: true,
-}
-
-export function readLocalPrefs(): LocalPrefs {
-  try {
-    const raw = localStorage.getItem(LOCAL_PREFS_KEY)
-    return raw ? { ...DEFAULT_PREFS, ...JSON.parse(raw) } : DEFAULT_PREFS
-  } catch {
-    return DEFAULT_PREFS
-  }
-}
-
-function applyAppearance(p: LocalPrefs) {
-  const root = document.documentElement
-  root.style.fontSize = p.textSize === 'sm' ? '15px' : p.textSize === 'lg' ? '17.5px' : ''
-  root.classList.toggle('reduce-motion', p.reduceMotion)
-  root.classList.toggle('high-contrast', p.highContrast)
-  root.classList.toggle('dyslexia-font', p.dyslexiaFont)
-}
-
 interface SettingsViewProps {
   user: { id: string; email?: string; createdAt?: string; lastSignIn?: string; provider?: string }
   profile: any
@@ -195,6 +139,7 @@ type TabType =
   | 'teaching'
   | 'goals'
   | 'notifications'
+  | 'parent'
   | 'appearance'
   | 'privacy'
   | 'shortcuts'
@@ -205,6 +150,7 @@ const TABS: { id: TabType; label: string; icon: React.ElementType; group: string
   { id: 'avatars', label: 'Tutor avatar', icon: Sparkles, group: 'Classroom', desc: 'Choose who teaches you live.' },
   { id: 'audio', label: 'Voice & audio', icon: Volume2, group: 'Classroom', desc: 'Voice, speed, listening and captions.' },
   { id: 'teaching', label: 'Teaching style', icon: GraduationCap, group: 'Classroom', desc: 'Method, pacing, hints and notes.' },
+  { id: 'parent', label: 'Parent updates', icon: Users, group: 'App', desc: 'Email a parent your quiz scores.' },
   { id: 'notifications', label: 'Notifications', icon: Bell, group: 'App', desc: 'Reminders, streaks and reports.' },
   { id: 'appearance', label: 'Appearance', icon: Palette, group: 'App', desc: 'Text size, motion and accessibility.' },
   { id: 'shortcuts', label: 'Shortcuts', icon: Keyboard, group: 'App', desc: 'Keyboard shortcuts in the classroom.' },
@@ -355,12 +301,24 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
   const [examDate, setExamDate] = useState<string>(studyPlan?.target_exam_date?.slice(0, 10) || '')
   const [dailyMinutes, setDailyMinutes] = useState<number>(studyPlan?.daily_study_minutes || 45)
   const [deleteConfirm, setDeleteConfirm] = useState('')
+  const [lessonLanguage, setLessonLanguage] = useState<string>(
+    ['English', 'Hinglish', 'Hindi'].includes(profile?.preferred_language) ? profile.preferred_language : 'English'
+  )
+  const [tutorSpeed, setTutorSpeed] = useState<string>('1')
+  // Parent / guardian score emails (saved to the account)
+  const [parentName, setParentName] = useState<string>(profile?.parent_name || '')
+  const [parentEmail, setParentEmail] = useState<string>(profile?.parent_email || '')
+  const [parentMode, setParentMode] = useState<'off' | 'every' | 'low'>(profile?.parent_alert_mode || 'off')
+  const [parentThreshold, setParentThreshold] = useState<number>(profile?.parent_low_score_threshold || 60)
+  const [parentSaved, setParentSaved] = useState<boolean>(Boolean(profile?.parent_email))
+  const [parentLog, setParentLog] = useState<any[] | null>(null)
 
   // Device-local
   const [prefs, setPrefs] = useState<LocalPrefs>(DEFAULT_PREFS)
   useEffect(() => {
     const p = readLocalPrefs()
     setPrefs(p)
+    setTutorSpeed(String(readTutorSpeed()))
     applyAppearance(p)
     try {
       const storedFaceId = localStorage.getItem('ai_tutor_selected_face_id')
@@ -371,9 +329,7 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
   const setPref = <K extends keyof LocalPrefs>(key: K, value: LocalPrefs[K]) => {
     setPrefs((prev) => {
       const next = { ...prev, [key]: value }
-      try {
-        localStorage.setItem(LOCAL_PREFS_KEY, JSON.stringify(next))
-      } catch {}
+      writeLocalPrefs(next)
       applyAppearance(next)
       return next
     })
@@ -383,6 +339,12 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
   useEffect(() => {
     if (paramTab && TABS.some((t) => t.id === paramTab)) setActiveTab(paramTab)
   }, [paramTab])
+
+  const loadParentLog = () => getParentNotificationLogAction().then((r) => setParentLog(r.items || [])).catch(() => setParentLog([]))
+  useEffect(() => {
+    if (activeTab === 'parent' && parentLog === null) loadParentLog()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab])
 
   const flash = (type: 'success' | 'error', message: string) => {
     setToast({ type, message })
@@ -423,7 +385,7 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
 
   const handleSelectAvatar = async (avatar: PrebuiltAvatar) => {
     setSelectedAvatarId(avatar.id)
-    const matchedVoice = resolveDefaultVoiceForAvatar(avatar.id, prefs.language)
+    const matchedVoice = resolveDefaultVoiceForAvatar(avatar.id, lessonLanguage)
     setPreferredVoice(matchedVoice)
     try {
       localStorage.setItem('ai_tutor_selected_face_id', avatar.id)
@@ -466,10 +428,12 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
     }
   }
 
-  const requestNotifications = async () => {
+  /** Turning a reminder on needs browser permission first; turning it off never does. */
+  const setNotifyPref = async (key: 'reminders' | 'streakAlerts' | 'weeklyReport', on: boolean) => {
+    if (!on) return setPref(key, false)
     if (!('Notification' in window)) return flash('error', 'This browser does not support notifications')
-    const perm = await Notification.requestPermission()
-    if (perm === 'granted') setPref('reminders', true)
+    const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission()
+    if (perm === 'granted') setPref(key, true)
     else flash('error', 'Notifications are blocked in your browser settings')
   }
 
@@ -896,21 +860,33 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
                     ))}
                   </div>
                 </Section>
-                <Section title="Listening & playback" desc="Stored on this device.">
-                  <Row label="Speaking speed">
-                    <Segmented value={prefs.speechRate} onChange={(v) => setPref('speechRate', v)} options={[{ id: '0.9', label: '0.9×' }, { id: '1.0', label: '1×' }, { id: '1.15', label: '1.15×' }, { id: '1.3', label: '1.3×' }]} />
+                <Section title="Listening & playback" desc="Used in every live class.">
+                  <Row label="Speaking speed" desc="Same as the speed control inside class. Stored on this device.">
+                    <Segmented
+                      value={tutorSpeed}
+                      onChange={(v) => {
+                        setTutorSpeed(v)
+                        try { localStorage.setItem(TUTOR_SPEED_KEY, v) } catch {}
+                        flash('success', 'Saved on this device')
+                      }}
+                      options={[{ id: '0.85', label: '0.85×' }, { id: '1', label: '1×' }, { id: '1.15', label: '1.15×' }, { id: '1.25', label: '1.25×' }]}
+                    />
                   </Row>
-                  <Row label="Lesson language" desc="Language the tutor leans towards when explaining.">
-                    <Segmented value={prefs.language} onChange={(v) => setPref('language', v)} options={[{ id: 'en-IN', label: 'English' }, { id: 'hinglish', label: 'Hinglish' }, { id: 'hi-IN', label: 'Hindi' }]} />
+                  <Row label="Lesson language" desc="Language the tutor speaks in class. Saved to your account.">
+                    <Segmented
+                      value={lessonLanguage}
+                      onChange={(v) => {
+                        const prev = lessonLanguage
+                        setLessonLanguage(v)
+                        run('lang', () => updateGeneralSettingsAction({ preferredLanguage: v }), 'Lesson language saved').then((res) => {
+                          if (!res || res.error) setLessonLanguage(prev)
+                        })
+                      }}
+                      options={[{ id: 'English', label: 'English' }, { id: 'Hinglish', label: 'Hinglish' }, { id: 'Hindi', label: 'Hindi' }]}
+                    />
                   </Row>
-                  <Row label="Auto-listen" desc="Detects when you start speaking and pauses the tutor.">
-                    <Toggle label="Auto-listen" checked={prefs.autoListen} onChange={(v) => setPref('autoListen', v)} />
-                  </Row>
-                  <Row label="Live captions" desc="Show a transcript of what the tutor says.">
+                  <Row label="Live captions" desc="Show what the tutor says when a class starts. You can still toggle it in class.">
                     <Toggle label="Live captions" checked={prefs.captions} onChange={(v) => setPref('captions', v)} />
-                  </Row>
-                  <Row label="Sound effects" desc="Subtle chimes for correct answers and page turns.">
-                    <Toggle label="Sound effects" checked={prefs.soundEffects} onChange={(v) => setPref('soundEffects', v)} />
                   </Row>
                 </Section>
               </>
@@ -942,12 +918,12 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
                     <Segmented value={preferredPacing} onChange={setPreferredPacing} options={[{ id: 'slow', label: 'Relaxed' }, { id: 'normal', label: 'Normal' }, { id: 'fast', label: 'Fast' }]} />
                   </Row>
                 </Section>
-                <Section title="Notes & hints" desc="Stored on this device.">
+                <Section title="Notes & hints" desc="Stored on this device and sent to the tutor at the start of each class.">
                   <Row label="Chalkboard notes" desc="Full worked layout or key points only.">
-                    <Segmented value={prefs.noteDensity} onChange={(v) => setPref('noteDensity', v)} options={[{ id: 'topper_detailed', label: 'Detailed' }, { id: 'summary_keypoints', label: 'Key points' }]} />
+                    <Segmented value={prefs.noteDensity} onChange={(v) => setPref('noteDensity', v as LocalPrefs['noteDensity'])} options={[{ id: 'topper_detailed', label: 'Detailed' }, { id: 'summary_keypoints', label: 'Key points' }]} />
                   </Row>
                   <Row label="Hints" desc="How much help you get before the answer is revealed.">
-                    <Segmented value={prefs.hintLevel} onChange={(v) => setPref('hintLevel', v)} options={[{ id: 'minimal', label: 'Minimal' }, { id: 'balanced', label: 'Balanced' }, { id: 'generous', label: 'Generous' }]} />
+                    <Segmented value={prefs.hintLevel} onChange={(v) => setPref('hintLevel', v as LocalPrefs['hintLevel'])} options={[{ id: 'minimal', label: 'Minimal' }, { id: 'balanced', label: 'Balanced' }, { id: 'generous', label: 'Generous' }]} />
                   </Row>
                   <Row label="Sobi companion" desc="Show the mascot with tips around the app.">
                     <Toggle label="Sobi companion" checked={prefs.mascot} onChange={(v) => setPref('mascot', v)} />
@@ -956,23 +932,107 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
               </>
             )}
 
+            {/* PARENT UPDATES */}
+            {activeTab === 'parent' && (
+              <>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    run(
+                      'parent',
+                      () => updateParentSettingsAction({ parentName, parentEmail, alertMode: parentMode, lowScoreThreshold: parentThreshold }),
+                      parentMode === 'off' ? 'Parent details saved · emails off' : 'Parent updates saved'
+                    ).then((r) => {
+                      if (r && !r.error) setParentSaved(Boolean(parentEmail.trim()))
+                    })
+                  }}
+                >
+                  <Section
+                    title="Parent or guardian"
+                    desc="Saved to your account. We email them after each mastery quiz you finish."
+                    action={
+                      <button type="submit" disabled={busy === 'parent'} className={primaryBtn}>
+                        {busy === 'parent' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} Save
+                      </button>
+                    }
+                  >
+                    <div className="grid gap-4 px-5 py-5 sm:grid-cols-2 sm:px-6">
+                      <label className="block">
+                        <span className="mb-1.5 block text-xs font-medium text-ink-secondary">Parent's name</span>
+                        <input className={inputClass} value={parentName} maxLength={80} onChange={(e) => setParentName(e.target.value)} placeholder="e.g. Mrs. Sharma" />
+                      </label>
+                      <label className="block">
+                        <span className="mb-1.5 block text-xs font-medium text-ink-secondary">Parent's email</span>
+                        <div className="relative">
+                          <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-hairline" />
+                          <input type="email" className={`${inputClass} pl-9`} value={parentEmail} onChange={(e) => setParentEmail(e.target.value)} placeholder="parent@example.com" />
+                        </div>
+                      </label>
+                    </div>
+                    <Row label="Send score emails" desc={parentMode === 'low' ? `Only when a score is below ${parentThreshold}%.` : parentMode === 'every' ? 'After every mastery quiz.' : 'Emails are off.'}>
+                      <Segmented value={parentMode} onChange={setParentMode} options={[{ id: 'off', label: 'Off' }, { id: 'every', label: 'Every score' }, { id: 'low', label: 'Low scores' }]} />
+                    </Row>
+                    {parentMode === 'low' && (
+                      <Row label="Low score means below" desc="Pick the cut-off for an alert.">
+                        <Segmented
+                          value={String(parentThreshold)}
+                          onChange={(v) => setParentThreshold(Number(v))}
+                          options={[{ id: '40', label: '40%' }, { id: '50', label: '50%' }, { id: '60', label: '60%' }, { id: '70', label: '70%' }]}
+                        />
+                      </Row>
+                    )}
+                    <Row label="Send a test email" desc={parentSaved ? 'Sends a sample score email to the saved address.' : 'Save an email first.'}>
+                      <button
+                        type="button"
+                        disabled={!parentSaved || busy === 'parentTest'}
+                        onClick={() => run('parentTest', () => sendParentTestEmailAction(), 'Test email sent').then(() => loadParentLog())}
+                        className={ghostBtn}
+                      >
+                        {busy === 'parentTest' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />} Send test
+                      </button>
+                    </Row>
+                  </Section>
+                </form>
+                <Section title="Recently sent" desc="The last 10 emails sent to your parent. Each email has a link they can use to stop them.">
+                  <div className="px-5 py-4 sm:px-6">
+                    {parentLog === null ? (
+                      <p className="text-sm text-ink-muted">Loading…</p>
+                    ) : parentLog.length === 0 ? (
+                      <p className="text-sm text-ink-muted">Nothing sent yet.</p>
+                    ) : (
+                      <ul className="divide-y divide-border-subtle">
+                        {parentLog.map((n) => (
+                          <li key={n.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
+                            <div className="min-w-0">
+                              <p className="truncate text-ink-primary">{n.kind === 'test' ? 'Test email' : n.module_title || 'Quiz'}{typeof n.score === 'number' ? ` · ${n.score}%` : ''}</p>
+                              <p className="text-xs text-ink-muted">{new Date(n.created_at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })} · {n.sent_to}</p>
+                            </div>
+                            <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${n.status === 'sent' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
+                              {n.status === 'sent' ? 'Sent' : 'Failed'}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </Section>
+              </>
+            )}
+
             {/* NOTIFICATIONS */}
             {activeTab === 'notifications' && (
-              <Section title="Reminders" desc="Stored on this device.">
+              <Section title="Reminders" desc="Browser notifications on this device, shown while Anaxly is open in a tab.">
                 <Row label="Daily study reminder" desc="A browser notification at your chosen time.">
                   <div className="flex items-center gap-3">
                     {prefs.reminders && <input type="time" value={prefs.reminderTime} onChange={(e) => setPref('reminderTime', e.target.value)} className={`${inputClass} w-32 py-1.5`} />}
-                    <Toggle label="Daily study reminder" checked={prefs.reminders} onChange={(v) => (v ? requestNotifications() : setPref('reminders', false))} />
+                    <Toggle label="Daily study reminder" checked={prefs.reminders} onChange={(v) => setNotifyPref('reminders', v)} />
                   </div>
                 </Row>
-                <Row label="Streak alerts" desc="Nudge me before I lose my streak.">
-                  <Toggle label="Streak alerts" checked={prefs.streakAlerts} onChange={(v) => setPref('streakAlerts', v)} />
+                <Row label="Streak alerts" desc="At 8 pm if you haven't opened a class today.">
+                  <Toggle label="Streak alerts" checked={prefs.streakAlerts} onChange={(v) => setNotifyPref('streakAlerts', v)} />
                 </Row>
-                <Row label="Weekly progress report" desc="Summary of chapters, minutes and weak concepts.">
-                  <Toggle label="Weekly report" checked={prefs.weeklyReport} onChange={(v) => setPref('weeklyReport', v)} />
-                </Row>
-                <Row label="Product updates" desc="New chapters, features and tips.">
-                  <Toggle label="Product updates" checked={prefs.productNews} onChange={(v) => setPref('productNews', v)} />
+                <Row label="Weekly progress report" desc="Sunday 6 pm: a link to your progress page.">
+                  <Toggle label="Weekly report" checked={prefs.weeklyReport} onChange={(v) => setNotifyPref('weeklyReport', v)} />
                 </Row>
               </Section>
             )}
