@@ -1,0 +1,495 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics",
+      "term": "Final-Term",
+      "chapter_number": 5,
+      "chapter_title": "Measures of Central Tendency",
+      "session_count": 3,
+      "ncert_pdf_filename": "kest105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Arithmetic Mean: Direct, Assumed Mean & Step-Deviation Methods",
+          "Missing Frequency & Cumulative ('More than' / 'Less than') Conversions",
+          "Weighted Arithmetic Mean & Properties of Arithmetic Mean (Σ(X − x̄) = 0)",
+          "Median for Ungrouped, Discrete & Continuous Series (Inclusive to Exclusive)",
+          "Quartiles (Q₁, Q₂, Q₃) & Percentiles (P₅₀ = Median)",
+          "Mode in Continuous Series (Mo = L + (D₁ ÷ (D₁ + D₂)) × h) & Relative Position (Me, Mi, Mo)"
+        ],
+        "summary_60s": "Measures of central tendency summarise an entire dataset into a single representative average. Arithmetic Mean (x̄) uses every observation via Direct (ΣX ÷ N or Σfm ÷ Σf), Assumed Mean (A + Σfd ÷ Σf), and Step-Deviation (A + (Σfd' ÷ Σf) × c) methods, has Σ(X − x̄) = 0, and is pulled by extreme values. Weighted Mean (ΣWX ÷ ΣW) weights items by importance. Median (Mi) is the middle positional value unaffected by extremes: (N + 1) ÷ 2th item in ungrouped/discrete series, and L + ((N ÷ 2 − c.f.) ÷ f) × h in continuous series. Quartiles (Q₁, Q₂, Q₃) split ordered data into four equal parts. Mode (Mo) is the most frequent value, computed in equal-width exclusive continuous series as L + (D₁ ÷ (D₁ + D₂)) × h. Median always lies between Mean and Mode (Me > Mi > Mo or Me < Mi < Mo).",
+        "exam_blitz_questions": [
+          {
+            "question": "Write the Step-Deviation formula for Arithmetic Mean in a continuous series and state the meaning of each symbol.",
+            "answer": "x̄ = A + (Σfd' ÷ Σf) × c, where A is the assumed mean, d' = (m − A) ÷ c, m is the mid-point of each class interval, c is the common factor, f is the frequency of each class, and Σf is the total frequency.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for exact formula; 1 mark for defining A, d', m, f, and c."
+          },
+          {
+            "question": "State the two key properties of Arithmetic Mean highlighted in NCERT.",
+            "answer": "(1) The algebraic sum of deviations of items from the arithmetic mean is always zero: Σ(X − x̄) = 0. (2) Arithmetic mean is unduly affected by extreme values (outliers), as any very large or very small observation pushes it up or down.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Σ(X − x̄) = 0; 1 mark for sensitivity to extreme values."
+          },
+          {
+            "question": "In a continuous series, why do we locate N ÷ 2th item instead of (N + 1) ÷ 2th item for Median, and what adjustment is needed for unequal class intervals?",
+            "answer": "In a continuous series, individual values lose their separate identity within class intervals, so the median class is located where N ÷ 2th item lies. No adjustment is required for unequal class intervals when computing the Median.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for N ÷ 2th item rule; 1 mark for stating no adjustment is needed for unequal class intervals."
+          },
+          {
+            "question": "What are the two essential conditions for applying the continuous-series Mode formula Mo = L + (D₁ ÷ (D₁ + D₂)) × h?",
+            "answer": "The class intervals must be equal in magnitude and the series must be exclusive (not inclusive or cumulative; if mid-points are given, class intervals must be obtained first).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for equal class intervals; 1 mark for exclusive series requirement."
+          },
+          {
+            "question": "Which average is most suitable for: (a) open-ended frequency distributions, (b) qualitative data like intelligence, and (c) readymade garment sizes?",
+            "answer": "(a) Median (or Mode, as open-ended distributions do not block positional/modal calculation), (b) Median, and (c) Mode (most frequently demanded size).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark each for (a), (b), and (c)."
+          },
+          {
+            "question": "How is a 'More than' cumulative frequency distribution converted into an ordinary continuous series before finding Arithmetic Mean?",
+            "answer": "Form class intervals using consecutive lower limits (e.g., 75–85, 85–95) and obtain each class frequency by subtracting the next 'More than' cumulative frequency from the current one (fᵢ = cfᵢ − cfᵢ₊₁).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for forming class intervals; 1 mark for fᵢ = cfᵢ − cfᵢ₊₁."
+          },
+          {
+            "question": "Distinguish between Q₁, Q₂, and Q₃ in terms of the percentage of observations below and above each quartile.",
+            "answer": "Q₁ (lower quartile) has 25% of items below it and 75% above it; Q₂ (median) has 50% below and 50% above it; Q₃ (upper quartile) has 75% below and 25% above it. Thus, Q₁ and Q₃ bound the central 50% of the data.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for Q₁ and Q₃ splits; 1 mark for Q₂ = Median and central 50% interpretation."
+          },
+          {
+            "question": "State the relative position rule connecting Arithmetic Mean (Me), Median (Mi), and Mode (Mo).",
+            "answer": "Either Me > Mi > Mo or Me < Mi < Mo (with suffixes occurring in alphabetical order). In both cases, the Median always lies between the Arithmetic Mean and the Mode.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for inequalities Me > Mi > Mo or Me < Mi < Mo; 1 mark for Median lying between Mean and Mode."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1",
+          "title": "Arithmetic Mean (Direct, Assumed Mean, Step-Deviation) & Weighted Mean",
+          "description": "Covers the purpose of measures of central tendency, calculation of Arithmetic Mean for ungrouped, discrete, and continuous series using Direct, Assumed Mean, and Step-Deviation methods, conversion of 'More than' cumulative series, missing frequency problems, properties of Arithmetic Mean, and Weighted Arithmetic Mean.",
+          "estimated_minutes": 60,
+          "key_concepts": [
+            "A measure of central tendency summarises an entire dataset into a single typical or representative value; the three most commonly used averages in NCERT are Arithmetic Mean, Median, and Mode.",
+            "Arithmetic Mean (x̄) for ungrouped data: Direct Method x̄ = ΣX ÷ N; Assumed Mean Method x̄ = A + Σd ÷ N where d = X − A; Step-Deviation Method x̄ = A + (Σd' ÷ N) × c where d' = (X − A) ÷ c.",
+            "For discrete series: Direct x̄ = ΣfX ÷ Σf; Assumed Mean x̄ = A + Σfd ÷ Σf; Step-Deviation x̄ = A + (Σfd' ÷ Σf) × c.",
+            "For continuous series (exclusive, inclusive, or unequal intervals): take mid-point m = (Lower limit + Upper limit) ÷ 2 for each class and apply the discrete formulas using m in place of X.",
+            "Two key properties of Arithmetic Mean: (i) Σ(X − x̄) = 0, and (ii) Arithmetic Mean is affected by extreme values (outliers).",
+            "Weighted Arithmetic Mean assigns weights W to items by importance: x̄w = Σ(W × X) ÷ ΣW."
+          ],
+          "subtopics": [
+            "5.1 Introduction & Need for Measures of Central Tendency",
+            "5.2 Arithmetic Mean for Ungrouped Data (Direct, Assumed Mean, Step-Deviation)",
+            "5.2 Arithmetic Mean for Grouped Data (Discrete & Continuous Series)",
+            "5.2 Properties of Arithmetic Mean & Missing Frequency Problems",
+            "5.2 Weighted Arithmetic Mean"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Measures of Central Tendency",
+              "definition": "A numerical method to summarise a whole set of data into a single typical or representative value so that this single value can represent the entire data.",
+              "si_units": "Same unit as the variable (e.g., ₹, kg, marks, acres)"
+            },
+            {
+              "concept": "Arithmetic Mean (x̄)",
+              "definition": "The sum of the values of all observations divided by the total number of observations, denoted by x̄ = ΣX ÷ N.",
+              "si_units": "Same unit as the variable X"
+            },
+            {
+              "concept": "Assumed Mean Method",
+              "definition": "A shortcut method where an arbitrary centrally located value A is chosen, deviations d = X − A (or m − A) are summed, and x̄ = A + Σd ÷ N (or A + Σfd ÷ Σf).",
+              "si_units": "Same unit as the variable X"
+            },
+            {
+              "concept": "Step-Deviation Method",
+              "definition": "A further simplified method where deviations are divided by a common factor c so d' = (X − A) ÷ c, and x̄ = A + (Σfd' ÷ Σf) × c.",
+              "si_units": "Same unit as the variable X"
+            },
+            {
+              "concept": "Weighted Arithmetic Mean (x̄w)",
+              "definition": "An average obtained when different items are assigned weights W according to their relative importance: x̄w = ΣWX ÷ ΣW.",
+              "si_units": "Same unit as the variable X"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking the Assumed Mean A must be an existing value in the dataset: NCERT explicitly states any value—whether existing in the data or not—can be taken as A, though a centrally located value simplifies arithmetic.",
+            "Forgetting to multiply by the common factor c in the Step-Deviation formula: omitting × c at the end of x̄ = A + (Σfd' ÷ Σf) × c yields a wrong answer whenever c ≠ 1.",
+            "Using cumulative frequencies directly as class frequencies in 'More than' or 'Less than' tables: you must first convert cumulative frequencies into ordinary class frequencies before computing Σfm.",
+            "Assuming unequal class intervals prevent calculation of Arithmetic Mean: in continuous series, whether intervals are exclusive, inclusive, or unequal, you simply use each class's own mid-point m."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 1 (Ungrouped Direct Method)",
+              "pdf_page": 3,
+              "exact_heading": "Example 1",
+              "problem": "Calculate Arithmetic Mean from the data showing marks of students in a class in an economics test: 40, 50, 55, 78, 58.",
+              "given": "Observations X: 40, 50, 55, 78, 58; Number of observations N = 5.",
+              "formula": "x̄ = ΣX ÷ N",
+              "substitution": "x̄ = (40 + 50 + 55 + 78 + 58) ÷ 5",
+              "calculation": "ΣX = 281; x̄ = 281 ÷ 5 = 56.2",
+              "finalAnswer": "56.2 marks",
+              "unit": "marks",
+              "visual_cue": "Sum all 5 scores first to get 281, then divide by N = 5."
+            },
+            {
+              "source": "NCERT Example 2 (Assumed Mean & Step-Deviation)",
+              "pdf_page": 4,
+              "exact_heading": "Example 2",
+              "problem": "Compute mean weekly family income (in ₹) for 10 families: 850, 700, 100, 750, 5000, 80, 420, 2500, 400, 360 using Assumed Mean and Step-Deviation methods.",
+              "given": "N = 10; Let Assumed Mean A = 850; Common factor c = 10.",
+              "formula": "Assumed Mean: x̄ = A + Σd ÷ N; Step-Deviation: x̄ = A + (Σd' ÷ N) × c where d = X − A and d' = (X − A) ÷ c",
+              "substitution": "d values: 0, −150, −750, −100, +4150, −770, −430, +1650, −450, −490 → Σd = +2,660; d' values: 0, −15, −75, −10, +415, −77, −43, +165, −45, −49 → Σd' = +266",
+              "calculation": "Assumed Mean: x̄ = 850 + (2,660 ÷ 10) = 850 + 266 = 1,116; Step-Deviation: x̄ = 850 + (266 ÷ 10) × 10 = 850 + 266 = 1,116",
+              "finalAnswer": "₹ 1,116",
+              "unit": "₹ (Indian Rupees)",
+              "visual_cue": "Both Assumed Mean and Step-Deviation give the exact same ₹ 1,116 as the Direct Method (11,160 ÷ 10)."
+            },
+            {
+              "source": "NCERT Example 3 (Discrete Series Direct & Step-Deviation)",
+              "pdf_page": 5,
+              "exact_heading": "Example 3",
+              "problem": "Plots in a housing colony come in three sizes: 100 sq. metre (200 plots), 200 sq. metre (50 plots), and 300 sq. metre (10 plots). Find the mean plot size.",
+              "given": "X: 100, 200, 300; f: 200, 50, 10; Σf = 260.",
+              "formula": "Direct: x̄ = ΣfX ÷ Σf; Step-Deviation: x̄ = A + (Σfd' ÷ Σf) × c",
+              "substitution": "Direct: ΣfX = (100 × 200) + (200 × 50) + (300 × 10) = 20,000 + 10,000 + 3,000 = 33,000; Step-Deviation (A = 200, c = 100): fd' = (200 × −1) + (50 × 0) + (10 × 1) = −190",
+              "calculation": "Direct: x̄ = 33,000 ÷ 260 = 126.92; Step-Deviation: x̄ = 200 + (−190 ÷ 260) × 100 = 200 − 73.08 = 126.92",
+              "finalAnswer": "126.92 sq. metre",
+              "unit": "sq. metre",
+              "visual_cue": "In discrete series, always multiply each deviation by its frequency f before summing."
+            },
+            {
+              "source": "NCERT Example 4 (Continuous Series Direct & Step-Deviation)",
+              "pdf_page": 6,
+              "exact_heading": "Example 4",
+              "problem": "Calculate average marks of students: 0–10 (5), 10–20 (12), 20–30 (15), 30–40 (25), 40–50 (8), 50–60 (3), 60–70 (2) using (a) Direct method and (b) Step-deviation method.",
+              "given": "Mid-points m: 5, 15, 25, 35, 45, 55, 65; Frequencies f: 5, 12, 15, 25, 8, 3, 2; Σf = 70.",
+              "formula": "Direct: x̄ = Σfm ÷ Σf; Step-Deviation: x̄ = A + (Σfd' ÷ Σf) × c",
+              "substitution": "Direct: Σfm = 25 + 180 + 375 + 875 + 360 + 165 + 130 = 2,110; Step-Deviation (A = 35, c = 10): fd' = −15, −24, −15, 0, +8, +6, +6 → Σfd' = −34",
+              "calculation": "Direct: x̄ = 2,110 ÷ 70 = 30.14; Step-Deviation: x̄ = 35 + (−34 ÷ 70) × 10 = 35 − 4.86 = 30.14",
+              "finalAnswer": "30.14 marks",
+              "unit": "marks",
+              "visual_cue": "Mid-point m = (lower limit + upper limit) ÷ 2 converts any continuous interval into a discrete value."
+            },
+            {
+              "source": "NCERT Back Exercise Q4(a) (Missing Frequency)",
+              "pdf_page": 15,
+              "exact_heading": "EXERCISES — Question 4",
+              "problem": "If the arithmetic mean of profit per retail shop (in ₹) is 28, find the missing frequency for 30–40: 0–10 (12), 10–20 (18), 20–30 (27), 30–40 (f₄), 40–50 (17), 50–60 (6).",
+              "given": "x̄ = 28; m: 5, 15, 25, 35, 45, 55; f: 12, 18, 27, f₄, 17, 6.",
+              "formula": "x̄ = Σfm ÷ Σf",
+              "substitution": "Σf = 80 + f₄; Σfm = (12 × 5) + (18 × 15) + (27 × 25) + 35f₄ + (17 × 45) + (6 × 55) = 2,100 + 35f₄; 28 = (2,100 + 35f₄) ÷ (80 + f₄)",
+              "calculation": "28(80 + f₄) = 2,100 + 35f₄ → 2,240 + 28f₄ = 2,100 + 35f₄ → 140 = 7f₄ → f₄ = 20",
+              "finalAnswer": "Missing frequency = 20 retail shops",
+              "unit": "retail shops",
+              "visual_cue": "Express both Σf and Σfm in terms of the unknown frequency f₄, then cross-multiply."
+            },
+            {
+              "source": "NCERT Back Exercise Q6 ('More than' Cumulative Series)",
+              "pdf_page": 15,
+              "exact_heading": "EXERCISES — Question 6",
+              "problem": "Calculate the arithmetic mean of daily income (in ₹) of 150 families: More than 75 (150), More than 85 (140), More than 95 (115), More than 105 (95), More than 115 (70), More than 125 (60), More than 135 (40), More than 145 (25).",
+              "given": "Converted exclusive intervals & frequencies: 75–85 (10), 85–95 (25), 95–105 (20), 105–115 (25), 115–125 (10), 125–135 (20), 135–145 (15), 145–155 (25); Σf = 150.",
+              "formula": "x̄ = Σfm ÷ Σf",
+              "substitution": "m: 80, 90, 100, 110, 120, 130, 140, 150; Σfm = 800 + 2,250 + 2,000 + 2,750 + 1,200 + 2,600 + 2,100 + 3,750 = 17,450",
+              "calculation": "x̄ = 17,450 ÷ 150 = 116.33 ≈ 116.3",
+              "finalAnswer": "₹ 116.3",
+              "unit": "₹ (Indian Rupees)",
+              "visual_cue": "For 'More than' distributions, subtract consecutive cumulative frequencies downwards to get class frequencies."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "A data set has values 4, 6, 8, 10, 12. Verify that Σ(X − x̄) = 0, and explain what happens to the mean if 12 is replaced by 96.",
+              "answer": "Mean x̄ = (4 + 6 + 8 + 10 + 12) ÷ 5 = 40 ÷ 5 = 8. Deviations (X − x̄) are −4, −2, 0, +2, +4, whose sum is 0. If 12 is replaced by 96, the sum rises from 40 to 124 and the mean jumps from 8 to 24.8, demonstrating that Arithmetic Mean is heavily pulled by extreme values.",
+              "marking_key": "1.5 marks for verifying Σ(X − x̄) = 0; 1.5 marks for computing new mean 24.8 and stating sensitivity to extreme values."
+            },
+            {
+              "question": "Why is Weighted Arithmetic Mean preferred over simple Arithmetic Mean when measuring price changes of household commodities like mangoes and potatoes?",
+              "answer": "Simple Arithmetic Mean gives equal importance to every commodity, whereas consumers spend a much larger share of their budget on staples like potatoes than on mangoes. Weighted Arithmetic Mean assigns budget shares (W₁, W₂) as weights so the average accurately reflects the impact on the household budget.",
+              "marking_key": "1 mark for limitation of simple mean; 2 marks for explaining budget-share weighting."
+            },
+            {
+              "question": "Calculate the Arithmetic Mean of daily income of 10 workers (NCERT Exercise Q5): ₹ 120, 150, 180, 200, 250, 300, 220, 350, 370, 260.",
+              "answer": "ΣX = 120 + 150 + 180 + 200 + 250 + 300 + 220 + 350 + 370 + 260 = ₹ 2,400. Number of workers N = 10. Arithmetic Mean x̄ = ΣX ÷ N = 2,400 ÷ 10 = ₹ 240.",
+              "marking_key": "1 mark for ΣX = 2,400; 1 mark for formula and x̄ = ₹ 240."
+            }
+          ],
+          "success_criteria": [
+            "Compute Arithmetic Mean accurately for ungrouped, discrete, and continuous series using Direct, Assumed Mean, and Step-Deviation methods.",
+            "Convert 'More than' cumulative distributions into ordinary exclusive class intervals before calculating the mean.",
+            "Solve missing frequency problems using x̄ = Σfm ÷ Σf.",
+            "Explain and verify Σ(X − x̄) = 0, extreme-value sensitivity, and Weighted Arithmetic Mean."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2",
+          "title": "Median, Quartiles & Percentiles (Positional Averages)",
+          "description": "Covers positional averages: Median for ungrouped (odd and even N), discrete, and continuous series (including inclusive-to-exclusive boundary adjustment and open-ended distributions), Quartiles (Q₁, Q₂, Q₃), and Percentiles (P₁ to P₉₉).",
+          "estimated_minutes": 60,
+          "key_concepts": [
+            "Median (Mi) is the positional value that divides an ordered distribution into two equal parts: 50% of values are less than or equal to it and 50% are greater than or equal to it.",
+            "Because Median depends on position rather than magnitude of extremes, it remains unaffected by outliers and can be computed in open-ended distributions.",
+            "For ungrouped and discrete series, arrange data in ascending (or descending) order and locate the size of (N + 1) ÷ 2th item; for even N in ungrouped data, take the arithmetic mean of the two middle items.",
+            "For continuous series, locate the median class using N ÷ 2th item and apply M = L + ((N ÷ 2 − c.f.) ÷ f) × h; no adjustment is needed for unequal class intervals, though inclusive intervals must be converted to continuous boundaries.",
+            "Quartiles divide ordered data into four equal parts: Q₁ = size of (N + 1) ÷ 4th item (25% below), Q₂ = Median (50% below), Q₃ = size of 3(N + 1) ÷ 4th item (75% below); in continuous series, use N ÷ 4 and 3N ÷ 4 with the interpolation formula.",
+            "Percentiles (P₁, P₂, ..., P₉₉) divide the distribution into 100 equal parts, with P₅₀ equal to the Median."
+          ],
+          "subtopics": [
+            "5.3 Meaning & Properties of Median (Positional Average)",
+            "5.3 Median for Ungrouped & Discrete Series",
+            "5.3 Median for Continuous Series (Descending, Open-Ended & Inclusive Series)",
+            "5.3 Quartiles (Q₁, Q₂, Q₃) & Percentiles (P₁ to P₉₉)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Median",
+              "definition": "The positional value of the variable which divides the distribution into two equal parts, one comprising all values greater than or equal to the median and the other comprising all values less than or equal to it.",
+              "si_units": "Same unit as the variable"
+            },
+            {
+              "concept": "Quartiles (Q₁, Q₂, Q₃)",
+              "definition": "Positional measures that divide an ordered distribution into four equal parts: Q₁ (lower quartile, 25% below), Q₂ (median, 50% below), and Q₃ (upper quartile, 75% below).",
+              "si_units": "Same unit as the variable"
+            },
+            {
+              "concept": "Percentiles (P₁ to P₉₉)",
+              "definition": "The 99 dividing positions that split an ordered distribution into 100 equal parts, where P₅₀ is the median value.",
+              "si_units": "Same unit as the variable"
+            }
+          ],
+          "common_misconceptions": [
+            "Computing Median without sorting ungrouped data first: you must always arrange observations in ascending (or descending) order before locating (N + 1) ÷ 2th item.",
+            "Using (N + 1) ÷ 2 instead of N ÷ 2 in continuous series: NCERT specifies N ÷ 2th item to locate the median class in continuous distributions.",
+            "Using the cumulative frequency of the median class itself as c.f. in the formula: c.f. in M = L + ((N ÷ 2 − c.f.) ÷ f) × h is strictly the cumulative frequency of the class preceding the median class.",
+            "Forgetting to convert inclusive class intervals (like 10–14, 15–19) to continuous boundaries (9.5–14.5, 14.5–19.5) before applying L and h in the Median or Quartile formula."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 5 & Example 6 (Ungrouped Median — Odd & Even N)",
+              "pdf_page": 7,
+              "exact_heading": "Example 5 & Example 6",
+              "problem": "(a) Find median of 5, 7, 6, 1, 8, 10, 12, 4, 3. (b) Find median marks of 20 students: 25, 72, 28, 65, 29, 60, 30, 54, 32, 53, 33, 52, 35, 51, 42, 48, 45, 47, 46, 33.",
+              "given": "(a) N = 9 (odd); (b) N = 20 (even).",
+              "formula": "Median = size of (N + 1) ÷ 2th item",
+              "substitution": "(a) Ordered: 1, 3, 4, 5, 6, 7, 8, 10, 12 → 5th item; (b) Ordered: 25, 28, 29, 30, 32, 33, 33, 35, 42, 45, 46, 47, 48, 51, 52, 53, 54, 60, 65, 72 → 10.5th item (mean of 10th and 11th items)",
+              "calculation": "(a) 5th item = 6; (b) (45 + 46) ÷ 2 = 45.5",
+              "finalAnswer": "(a) 6; (b) 45.5 marks",
+              "unit": "same as data",
+              "visual_cue": "Sort first; for even N, average the two middle observations."
+            },
+            {
+              "source": "NCERT Example 7 (Discrete Series Median)",
+              "pdf_page": 8,
+              "exact_heading": "Example 7",
+              "problem": "Calculate the median income (in ₹) from: Income 10, 20, 30, 40 with Number of persons 2, 4, 10, 4.",
+              "given": "N = Σf = 20; Cumulative frequencies (c.f.): 2, 6, 16, 20.",
+              "formula": "Position of Median = (N + 1) ÷ 2th item",
+              "substitution": "Position = (20 + 1) ÷ 2 = 10.5th observation",
+              "calculation": "The 10.5th observation falls in c.f. = 16, which corresponds to income ₹ 30.",
+              "finalAnswer": "₹ 30",
+              "unit": "₹ (Indian Rupees)",
+              "visual_cue": "Find the first c.f. greater than or equal to 10.5 (which is 16) and read off X = 30."
+            },
+            {
+              "source": "NCERT Example 8 (Continuous Series Median)",
+              "pdf_page": 9,
+              "exact_heading": "Example 8",
+              "problem": "Compute median daily wage (in ₹) from descending data: 55–60 (7), 50–55 (13), 45–50 (15), 40–45 (20), 35–40 (30), 30–35 (33), 25–30 (28), 20–25 (14).",
+              "given": "Reordered ascending: 20–25 (14, cf 14), 25–30 (28, cf 42), 30–35 (33, cf 75), 35–40 (30, cf 105), 40–45 (20, cf 125), 45–50 (15, cf 140), 50–55 (13, cf 153), 55–60 (7, cf 160). N = 160.",
+              "formula": "Median = L + ((N ÷ 2 − c.f.) ÷ f) × h",
+              "substitution": "N ÷ 2 = 80th item lies in 35–40 → L = 35, c.f. = 75, f = 30, h = 5",
+              "calculation": "Median = 35 + ((80 − 75) ÷ 30) × 5 = 35 + (25 ÷ 30) = 35 + 0.83 = 35.83",
+              "finalAnswer": "₹ 35.83",
+              "unit": "₹ (Indian Rupees)",
+              "visual_cue": "Always rearrange descending classes into ascending order before computing cumulative frequencies."
+            },
+            {
+              "source": "NCERT Example 9 (Lower Quartile Q₁)",
+              "pdf_page": 11,
+              "exact_heading": "Example 9",
+              "problem": "Calculate the lower quartile Q₁ from marks of 10 students: 22, 26, 14, 30, 18, 11, 35, 41, 12, 32.",
+              "given": "Ascending order: 11, 12, 14, 18, 22, 26, 30, 32, 35, 41; N = 10.",
+              "formula": "Q₁ = size of (N + 1) ÷ 4th item",
+              "substitution": "Q₁ = size of (10 + 1) ÷ 4 = 2.75th item = 2nd item + 0.75 × (3rd item − 2nd item)",
+              "calculation": "Q₁ = 12 + 0.75 × (14 − 12) = 12 + 0.75 × 2 = 12 + 1.5 = 13.5",
+              "finalAnswer": "13.5 marks",
+              "unit": "marks",
+              "visual_cue": "Fractional position 2.75 means 2nd item plus 0.75 of the gap between 3rd and 2nd items."
+            },
+            {
+              "source": "NCERT Back Exercise Q7 (Open-Ended Distribution Median)",
+              "pdf_page": 15,
+              "exact_heading": "EXERCISES — Question 7",
+              "problem": "Find the median size of land holdings (in acres) for 380 families: Less than 100 (40), 100–200 (89), 200–300 (148), 300–400 (64), 400 and above (39).",
+              "given": "N = 380; c.f.: 40, 129, 277, 341, 380.",
+              "formula": "Median = L + ((N ÷ 2 − c.f.) ÷ f) × h",
+              "substitution": "N ÷ 2 = 190th item lies in 200–300 → L = 200, c.f. = 129, f = 148, h = 100",
+              "calculation": "Median = 200 + ((190 − 129) ÷ 148) × 100 = 200 + (6,100 ÷ 148) = 200 + 41.22 = 241.22",
+              "finalAnswer": "241.22 acres",
+              "unit": "acres",
+              "visual_cue": "Open-ended extreme classes ('Less than 100', '400 and above') do not affect Median calculation."
+            },
+            {
+              "source": "NCERT Back Exercise Q8 (Inclusive Series — Median, Q₁ & Q₃)",
+              "pdf_page": 15,
+              "exact_heading": "EXERCISES — Question 8",
+              "problem": "From daily income (in ₹) of workers: 10–14 (5), 15–19 (10), 20–24 (15), 25–29 (20), 30–34 (10), 35–39 (5), compute (a) highest income of lowest 50% (Median), (b) maximum income of lowest 25% (Q₁), and (c) minimum income of top 25% (Q₃).",
+              "given": "Continuous boundaries: 9.5–14.5 (5, cf 5), 14.5–19.5 (10, cf 15), 19.5–24.5 (15, cf 30), 24.5–29.5 (20, cf 50), 29.5–34.5 (10, cf 60), 34.5–39.5 (5, cf 65). N = 65, h = 5.",
+              "formula": "M = L + ((N ÷ 2 − c.f.) ÷ f) × h; Q₁ = L + ((N ÷ 4 − c.f.) ÷ f) × h; Q₃ = L + ((3N ÷ 4 − c.f.) ÷ f) × h",
+              "substitution": "M (N ÷ 2 = 32.5 in 24.5–29.5): 24.5 + ((32.5 − 30) ÷ 20) × 5; Q₁ (N ÷ 4 = 16.25 in 19.5–24.5): 19.5 + ((16.25 − 15) ÷ 15) × 5; Q₃ (3N ÷ 4 = 48.75 in 24.5–29.5): 24.5 + ((48.75 − 30) ÷ 20) × 5",
+              "calculation": "M = 24.5 + 0.625 = 25.125 (approx. 25.13; NCERT key prints 25.11); Q₁ = 19.5 + 0.417 = 19.92; Q₃ = 24.5 + 4.6875 = 29.19",
+              "finalAnswer": "Median = ₹ 25.13 (NCERT prints ₹ 25.11); Q₁ = ₹ 19.92; Q₃ = ₹ 29.19",
+              "unit": "₹ (Indian Rupees)",
+              "visual_cue": "Convert inclusive classes by subtracting 0.5 from lower limits and adding 0.5 to upper limits."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What is the meaning of '82nd percentile' in a management entrance examination taken by one lakh students?",
+              "answer": "Securing the 82nd percentile (P₈₂) means 82% of candidates scored less than or equal to you and your position is below 18% of the total candidates. Out of 1,00,000 students, 18,000 candidates (18%) are ahead of you and 82,000 are at or below your score.",
+              "marking_key": "1 mark for 18% above / 82% below interpretation; 1 mark for exact count (18,000 ahead)."
+            },
+            {
+              "question": "Why is Median preferred over Arithmetic Mean for income distribution data with a few billionaires?",
+              "answer": "A few extremely high incomes (outliers) pull the Arithmetic Mean sharply upward, making it unrepresentative of a typical earner. Median depends only on the middle position, so it remains unaffected by extreme values and better represents the central earner.",
+              "marking_key": "1 mark for extreme-value pull on Mean; 1 mark for positional stability of Median."
+            },
+            {
+              "question": "Using NCERT Example 9 data (11, 12, 14, 18, 22, 26, 30, 32, 35, 41), compute the upper quartile Q₃.",
+              "answer": "N = 10. Q₃ = size of 3(N + 1) ÷ 4th item = size of 3(11) ÷ 4 = 8.25th item = 8th item + 0.25 × (9th item − 8th item) = 32 + 0.25 × (35 − 32) = 32 + 0.75 = 32.75 marks.",
+              "marking_key": "1 mark for 8.25th position; 1 mark for interpolation giving 32.75 marks."
+            }
+          ],
+          "success_criteria": [
+            "Compute Median for ungrouped (odd/even N), discrete, and continuous series.",
+            "Adjust inclusive class intervals to continuous boundaries and handle descending or open-ended tables.",
+            "Calculate Q₁, Q₂, and Q₃ and interpret Percentiles such as P₅₀ and P₈₂."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3",
+          "title": "Mode, Relative Position of Averages & Choice of Appropriate Average",
+          "description": "Covers Mode for discrete and continuous series (including 'Less than' cumulative conversion and equal-class/exclusive requirements), unimodal vs bimodal/multimodal/no-mode distributions, graphic location of Median and Mode, relative position of Mean, Median, and Mode, and selecting the right average in real-world cases.",
+          "estimated_minutes": 55,
+          "key_concepts": [
+            "Mode (Mo), derived from the French 'la Mode', is the most frequently observed value (point of maximum concentration) in a series.",
+            "Unlike Mean and Median, Mode is not necessarily unique: a distribution can be unimodal, bimodal, multi-modal, or have no mode (if all values occur equally often).",
+            "In a continuous series with equal class intervals and exclusive boundaries, locate the modal class (highest frequency) and compute Mo = L + (D₁ ÷ (D₁ + D₂)) × h, where D₁ = |f₁ − f₀| and D₂ = |f₁ − f₂|.",
+            "If data is given as a 'Less than' cumulative frequency distribution or mid-points, convert it into an ordinary exclusive frequency table before finding Mode.",
+            "Median and Mode can be located graphically (Median via ogives; Mode via histogram), and both can be computed in open-ended distributions.",
+            "Relative position of the three averages: Me > Mi > Mo or Me < Mi < Mo (alphabetical suffixes), meaning Median always lies between Arithmetic Mean and Mode."
+          ],
+          "subtopics": [
+            "5.5 Meaning of Mode & Discrete Series (Unimodal, Bimodal, No Mode)",
+            "5.5 Mode for Continuous Series & 'Less than' Cumulative Conversion",
+            "5.6 Relative Position of Arithmetic Mean, Median & Mode",
+            "5.7 Graphic Location & Choosing the Appropriate Average"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Mode (Mo)",
+              "definition": "The most frequently observed data value in a series, around which maximum concentration of items occurs; derived from the French word 'la Mode'.",
+              "si_units": "Same unit as the variable"
+            },
+            {
+              "concept": "Modal Class",
+              "definition": "In a continuous frequency distribution with equal exclusive intervals, the class interval with the largest frequency.",
+              "si_units": "Class interval unit"
+            },
+            {
+              "concept": "Relative Position of Averages",
+              "definition": "The ordering relation among Arithmetic Mean (Me), Median (Mi), and Mode (Mo): either Me > Mi > Mo or Me < Mi < Mo, so Median always lies between Mean and Mode.",
+              "si_units": "Dimensionless ordering rule"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming every dataset has a unique Mode: a series can be bimodal, multi-modal, or have no mode at all (e.g., 1, 1, 2, 2, 3, 3, 4, 4 has no mode).",
+            "Applying the Mode formula directly to a 'Less than' cumulative frequency column: the highest cumulative value is always at the end, not the modal class; you must subtract consecutive c.f. values to get ordinary frequencies first.",
+            "Using Arithmetic Mean for qualitative attributes or garment/shoe sizing: qualitative traits (like intelligence) require Median, and manufacturers sizing shoes, shirts, or school bags need Mode (most popular size).",
+            "Forgetting that D₁ and D₂ ignore signs (absolute differences between modal class frequency and adjacent class frequencies)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 10 (Discrete Series Mode & Unimodal vs No Mode)",
+              "pdf_page": 11,
+              "exact_heading": "Example 10",
+              "problem": "Find the mode of the discrete series: Variable 10, 20, 30, 40, 50 with Frequencies 2, 8, 20, 10, 5. Also state the mode of 1, 1, 2, 2, 3, 3, 4, 4.",
+              "given": "Maximum frequency in the discrete table is 20 against variable 30.",
+              "formula": "Mode (Mo) = value of variable with highest frequency",
+              "substitution": "For the table, highest frequency = 20 → Mo = 30 (unimodal). For 1, 1, 2, 2, 3, 3, 4, 4, every value occurs twice.",
+              "calculation": "No calculation beyond inspection is needed.",
+              "finalAnswer": "Mo = 30 (unimodal); second series has no mode",
+              "unit": "same as variable",
+              "visual_cue": "In discrete series with a clear peak frequency, inspection directly gives the Mode."
+            },
+            {
+              "source": "NCERT Example 11 ('Less than' Cumulative Series to Mode)",
+              "pdf_page": 12,
+              "exact_heading": "Example 11",
+              "problem": "Calculate modal monthly income (in '000 ₹) from: Less than 50 (97), Less than 45 (95), Less than 40 (90), Less than 35 (80), Less than 30 (60), Less than 25 (30), Less than 20 (12), Less than 15 (4).",
+              "given": "Ordinary exclusive classes (ascending): 10–15 (4), 15–20 (8), 20–25 (18), 25–30 (30), 30–35 (20), 35–40 (10), 40–45 (5), 45–50 (2). Modal class = 25–30 (f = 30).",
+              "formula": "Mo = L + (D₁ ÷ (D₁ + D₂)) × h",
+              "substitution": "L = 25, D₁ = 30 − 18 = 12, D₂ = 30 − 20 = 10, h = 5",
+              "calculation": "Mo = 25 + (12 ÷ (12 + 10)) × 5 = 25 + (60 ÷ 22) = 25 + 2.727 = 27.273",
+              "finalAnswer": "27.273 (in '000 ₹, i.e., ₹ 27,273)",
+              "unit": "'000 ₹",
+              "visual_cue": "Convert 'Less than' c.f. to ordinary frequencies first, then spot the peak frequency 30 in 25–30."
+            },
+            {
+              "source": "NCERT Back Exercise Q9 (Mean, Median & Mode Together)",
+              "pdf_page": 16,
+              "exact_heading": "EXERCISES — Question 9",
+              "problem": "Calculate Mean, Median, and Mode of wheat production yield (kg per hectare) of 150 farms: 50–53 (3), 53–56 (8), 56–59 (14), 59–62 (30), 62–65 (36), 65–68 (28), 68–71 (16), 71–74 (10), 74–77 (5).",
+              "given": "N = Σf = 150; h = 3; mid-points m: 51.5, 54.5, 57.5, 60.5, 63.5, 66.5, 69.5, 72.5, 75.5; c.f.: 3, 11, 25, 55, 91, 119, 135, 145, 150.",
+              "formula": "x̄ = Σfm ÷ Σf; M = L + ((N ÷ 2 − c.f.) ÷ f) × h; Mo = L + (D₁ ÷ (D₁ + D₂)) × h",
+              "substitution": "Mean: Σfm = 9,573; Median (N ÷ 2 = 75 in 62–65): L = 62, c.f. = 55, f = 36, h = 3; Mode (modal class 62–65): L = 62, D₁ = 36 − 30 = 6, D₂ = 36 − 28 = 8, h = 3",
+              "calculation": "Mean = 9,573 ÷ 150 = 63.82; Median = 62 + ((75 − 55) ÷ 36) × 3 = 62 + 1.67 = 63.67; Mode = 62 + (6 ÷ 14) × 3 = 62 + 1.29 = 63.29",
+              "finalAnswer": "Mean = 63.82 kg/ha, Median = 63.67 kg/ha, Mode = 63.29 kg/ha (Notice Me > Mi > Mo)",
+              "unit": "kg per hectare",
+              "visual_cue": "Verify the NCERT relative position rule: 63.82 > 63.67 > 63.29 (Me > Mi > Mo)."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "State which average is most suitable for each case (NCERT Exercise Q1): (i) Average size of readymade garments, (ii) Average intelligence of students, (iii) Average production per shift, (iv) Average wage in an industrial concern, (v) When sum of absolute deviations is least, (vi) Open-ended frequency distribution.",
+              "answer": "(i) Mode (most demanded size); (ii) Median (qualitative trait ranked by position); (iii) Arithmetic Mean; (iv) Arithmetic Mean; (v) Median (sum of absolute deviations from median is minimum); (vi) Median or Mode (open-ended extremes do not block calculation).",
+              "marking_key": "0.5 mark for each of the 6 parts (3 marks total)."
+            },
+            {
+              "question": "Mark True or False with brief NCERT justification (Exercise Q3): (a) The sum of deviation of items from median is zero. (b) Arithmetic mean is a positional value. (c) Upper quartile is the lowest value of top 25% of items.",
+              "answer": "(a) False — the algebraic sum of deviations is zero from Arithmetic Mean, not Median. (b) False — Arithmetic Mean is a mathematical average based on all values; Median and Mode are positional. (c) True — Q₃ has 75% of items below it, so it marks the threshold (lowest value) of the top 25%.",
+              "marking_key": "1 mark each for correct True/False with reason."
+            },
+            {
+              "question": "Can Mode be located graphically? Explain briefly how it differs from locating Median graphically.",
+              "answer": "Yes, Mode can be located graphically using a histogram (by joining the top corners of the modal rectangle to the adjacent rectangles' corners and dropping a perpendicular to the X-axis), whereas Median is located graphically using cumulative frequency curves (ogives).",
+              "marking_key": "1 mark for histogram for Mode; 1 mark for ogives for Median."
+            }
+          ],
+          "success_criteria": [
+            "Determine Mode for discrete series and continuous series (including 'Less than' cumulative conversions).",
+            "Apply the relative position rule (Me > Mi > Mo or Me < Mi < Mo) to verify calculations.",
+            "Select the most appropriate average (Mean, Median, or Mode) based on data type, open-endedness, and extreme values."
+          ]
+        }
+      ]
+    }
+  ]
+}

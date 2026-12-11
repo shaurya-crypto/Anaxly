@@ -18,6 +18,7 @@ import {
 import { getWaitlistEntitlementForEmail } from "@/lib/waitlistEntitlement";
 import { getCurriculumCourseMode, isMainCourseLaunched } from "@/lib/programAccess";
 import { ensureAndGetUserWallet } from "@/lib/tokens/serverTokenWallet";
+import { hasValidTestUnlockCookie } from "@/lib/testUnlock";
 
 /** Loads everything the dashboard shell needs with zero sequential waterfalls and SWR caching. */
 export async function DashboardRoute({
@@ -49,6 +50,7 @@ export async function DashboardRoute({
     prewarmedCurriculums,
     waitlistEntitlement,
     tokenWallet,
+    testUnlockAll,
   ] = await Promise.all([
     getCachedUserProfile(supabase, user.id),
     getCachedUserEnrollments(supabase, user.id),
@@ -64,6 +66,7 @@ export async function DashboardRoute({
       : Promise.resolve(null),
     getWaitlistEntitlementForEmail(user.email),
     ensureAndGetUserWallet(user),
+    hasValidTestUnlockCookie(user.id),
   ]);
 
   let profile = fetchedProfile;
@@ -289,11 +292,12 @@ export async function DashboardRoute({
       memories={userMemories}
       studyPlan={studyPlan}
       entitlement={{
-        hasCrashCourse: waitlistEntitlement.hasCrashCourse,
+        hasCrashCourse: waitlistEntitlement.hasCrashCourse || testUnlockAll,
         lockedClassLevel: waitlistEntitlement.lockedClassLevel,
         crashCoursePlan: waitlistEntitlement.crashCoursePlan,
         hasMainPaidPlan: waitlistEntitlement.hasMainPaidPlan,
         mainPlan: waitlistEntitlement.mainPlan,
+        testUnlockAll,
       }}
       view={view}
     />

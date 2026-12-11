@@ -1,0 +1,404 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics",
+      "term": "Final-Term",
+      "chapter_number": 6,
+      "chapter_title": "Correlation",
+      "session_count": 3,
+      "ncert_pdf_filename": "kest106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-27",
+          "2026-12-28",
+          "2026-12-29"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Covariation vs Causation & Types of Correlation (Positive, Negative, Linear, Non-linear)",
+          "Scatter Diagram Interpretation (Fig. 6.1 to 6.7)",
+          "Karl Pearson's Coefficient of Correlation (r): Actual Mean, Direct & Step-Deviation Methods",
+          "Properties of r: Unit-free, −1 ≤ r ≤ +1, Independent of Origin and Scale",
+          "Spearman's Rank Correlation (r_s): Distinct Ranks & Repeated/Tied Ranks with Correction Factor"
+        ],
+        "summary_60s": "Correlation analysis measures the direction and intensity of the linear relationship between two variables X and Y, capturing covariation rather than causation. Three core tools are used: (1) Scatter Diagram gives a visual picture of any linear or non-linear relationship without a numerical value; (2) Karl Pearson's coefficient of correlation (r) provides a unit-free numerical measure between −1 and +1 for linear relationships, unaffected by changes of origin and scale; and (3) Spearman's rank correlation (r_s) measures linear association between ranks—ideal for qualitative attributes (beauty, honesty), extreme values, or monotonic non-linear trends, with a correction factor Σ m(m² − 1) ÷ 12 when ranks are repeated.",
+        "exam_blitz_questions": [
+          {
+            "question": "Does a high positive correlation between ice-cream sales and deaths due to drowning imply that eating ice-cream causes drowning? Explain briefly.",
+            "answer": "No. Correlation measures covariation, not causation. Here, a third variable—rising summer temperature—drives both higher ice-cream sales and more people visiting swimming pools, leading to more drownings.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: State that correlation measures covariation, not causation; 1 mark: Identify rising temperature as the common third variable."
+          },
+          {
+            "question": "What is the unit of correlation coefficient between height in feet and weight in kg? What is its range?",
+            "answer": "The correlation coefficient r has no unit (it is a pure number). Its value always lies between −1 and +1 (that is, −1 ≤ r ≤ +1).",
+            "time_limit_sec": 30,
+            "marking_key": "1 mark for 'no unit / pure number'; 1 mark for range −1 to +1."
+          },
+          {
+            "question": "If r = 0 between two variables X and Y, does it mean X and Y are completely independent? Justify with an example.",
+            "answer": "No. r = 0 only means there is no linear relationship between X and Y; a non-linear relationship may still exist. For example, for X = −3, −2, −1, 1, 2, 3 and Y = X² (9, 4, 1, 1, 4, 9), r = 0 even though Y is exactly determined by X.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark: No, r = 0 indicates absence of linear relation only; 1 mark: Non-linear relation (like Y = X²) may exist."
+          },
+          {
+            "question": "State the effect of change of origin and change of scale on Karl Pearson's correlation coefficient r.",
+            "answer": "The magnitude of r is completely unaffected by change of origin (subtracting assumed means A and B) and change of scale (dividing by common positive factors h and k of the same sign), so rXY = rUV.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: r is independent of change of origin and scale; 1 mark: State rXY = rUV when factors have the same sign."
+          },
+          {
+            "question": "Mention two situations where Spearman's rank correlation coefficient is preferred over Karl Pearson's correlation coefficient.",
+            "answer": "(1) When variables are qualitative attributes that cannot be measured numerically (e.g., beauty, honesty, intelligence) and can only be ranked. (2) When the data contain extreme values (outliers), as Spearman's r_s is not affected by extreme values.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark each for any two NCERT situations: qualitative attributes, absence of measuring instruments, monotonic non-linear relation, or extreme values."
+          },
+          {
+            "question": "Write the correction factor added to ΣD² in Spearman's rank correlation when an item is repeated m times.",
+            "answer": "For each repeated rank occurring m times, the correction factor m(m² − 1) ÷ 12 is added to ΣD² in the formula r_s = 1 − [6 × (ΣD² + Σ m(m² − 1) ÷ 12)] ÷ (n³ − n).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for m(m² − 1) ÷ 12; 1 mark for full adjusted formula."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1",
+          "title": "Meaning of Correlation, Types of Correlation & Scatter Diagram",
+          "description": "Covers the meaning of correlation, covariation versus causation (coincidence and third-variable effects), positive and negative correlation, linear versus non-linear relationships, and visual interpretation of Scatter Diagrams (Fig. 6.1 to Fig. 6.7).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Correlation studies and measures the direction and intensity of relationship among two variables X and Y.",
+            "Correlation measures covariation, NOT causation; it must never be interpreted as implying a cause-and-effect relationship.",
+            "Apparent correlation can arise from pure coincidence (e.g., shoe size and money in pocket) or a third variable's impact (e.g., temperature affecting both ice-cream sales and drownings).",
+            "Positive correlation: both variables move together in the same direction (e.g., income and consumption; temperature and ice-cream sales).",
+            "Negative correlation: variables move in opposite directions (e.g., price of apples and demand; study hours and chances of failing).",
+            "A scatter diagram plots (X, Y) pairs on graph paper to visually examine both linear and non-linear relationships without calculating a numerical value.",
+            "Degree of closeness of scatter points to a straight line shows intensity: points on a line mean perfect correlation (unity), close to a line mean high linear correlation, and widely dispersed mean low correlation."
+          ],
+          "subtopics": [
+            "1. Introduction: Examining Relationship Between Two Variables",
+            "2. Types of Relationship: Coincidence, Third-Variable Effect & Covariation vs Causation",
+            "2.1 Positive and Negative Correlation; Linear vs Non-Linear Relation",
+            "3.1 Scatter Diagram Technique (Fig. 6.1 to Fig. 6.7)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Correlation",
+              "definition": "A statistical means for studying and measuring the direction and intensity of relationship among variables. It measures covariation (when one variable changes, the other changes in a definite way), not causation.",
+              "si_units": "Dimensionless (pure number when measured numerically)"
+            },
+            {
+              "concept": "Positive Correlation",
+              "definition": "Correlation is said to be positive when the two variables move together in the same direction—when one variable increases, the other also increases, and when one decreases, the other also decreases.",
+              "si_units": "r > 0 (up to +1)"
+            },
+            {
+              "concept": "Negative Correlation",
+              "definition": "Correlation is said to be negative when the two variables move in opposite directions—when one variable increases, the other decreases, and vice versa.",
+              "si_units": "r < 0 (down to −1)"
+            },
+            {
+              "concept": "Linear Correlation",
+              "definition": "A relationship between two variables is said to be linear if the relative movement of the two variables can be represented by drawing a straight line on graph paper (scatter points lie on or near a straight line).",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Scatter Diagram",
+              "definition": "A visual technique for examining the form, direction, and intensity of relationship between two variables by plotting their paired values as points on a graph paper without calculating any numerical value.",
+              "si_units": "Visual plot (no numerical unit)"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming high correlation proves cause and effect: correlation only proves covariation; a relationship may be coincidental (migratory birds and birth rates) or driven by a third variable (summer heat driving both ice-cream sales and swimming-pool drownings).",
+            "Thinking scatter diagrams only show linear relations: scatter diagrams can reveal any type of relationship, including positive non-linear (Fig. 6.6) and negative non-linear (Fig. 6.7) curves.",
+            "Confusing 'no linear correlation' with 'no relationship': points forming a U-shape or curve show a strong non-linear relationship even when no straight line fits them.",
+            "Interpreting positive correlation in anomalous short-run data blindly (e.g., more doctors sent to epidemic-hit villages coinciding with more deaths due to terminal cases or a sudden tsunami) without applying common sense and context."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 6, Section 3 (Scatter Diagram, Fig. 6.1–6.7)",
+              "pdf_page": 4,
+              "exact_heading": "Scatter Diagram",
+              "problem": "Identify the type and direction of correlation shown by each of the following scatter diagram patterns (Fig. 6.1 to Fig. 6.7): (a) Points scattered around an upward-rising line; (b) Points scattered around a downward-sloping line; (c) Points scattered randomly with no upward or downward trend; (d) All points lying exactly on an upward-rising straight line; (e) All points lying exactly on a downward-sloping straight line; (f) Points lying along an upward-curving or downward-curving path.",
+              "given": "Seven standard NCERT scatter diagram configurations (Fig. 6.1 to Fig. 6.7) plotting paired values (X, Y) on graph paper.",
+              "formula": "Visual rule: Upward trend → Positive; Downward trend → Negative; Points strictly on straight line → Perfect correlation (|r| = 1); Points on a curve → Non-linear relation; Random cloud → No correlation.",
+              "substitution": "Match each pattern (a)–(f) to its geometric trend and spread around a straight line.",
+              "calculation": "(a) Fig. 6.1: Upward-rising band → Positive linear correlation. (b) Fig. 6.2: Downward-sloping band → Negative linear correlation. (c) Fig. 6.3: No upward or downward line → No correlation. (d) Fig. 6.4: All points on upward straight line → Perfect positive correlation. (e) Fig. 6.5: All points on downward straight line → Perfect negative correlation. (f) Fig. 6.6 & 6.7: Curved path → Positive non-linear (Fig. 6.6) and Negative non-linear (Fig. 6.7) relation.",
+              "finalAnswer": "Fig. 6.1: Positive; Fig. 6.2: Negative; Fig. 6.3: No correlation; Fig. 6.4: Perfect positive; Fig. 6.5: Perfect negative; Fig. 6.6–6.7: Positive & Negative non-linear.",
+              "unit": "Visual classification",
+              "visual_cue": "Upward slope = Same direction (+); Downward slope = Opposite direction (−); Exact line = Perfect (unity)."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 6, Exercise Q19",
+              "pdf_page": 16,
+              "exact_heading": "EXERCISES — Q19",
+              "problem": "Calculate the correlation coefficient between X and Y and comment on their relationship: X = −3, −2, −1, 1, 2, 3; Y = 9, 4, 1, 1, 4, 9.",
+              "given": "N = 6 pairs: (−3, 9), (−2, 4), (−1, 1), (1, 1), (2, 4), (3, 9).",
+              "formula": "r = Σ(X − x̄)(Y − ȳ) ÷ √[Σ(X − x̄)² × Σ(Y − ȳ)²]",
+              "substitution": "ΣX = −3 − 2 − 1 + 1 + 2 + 3 = 0 → x̄ = 0 ÷ 6 = 0. ΣY = 9 + 4 + 1 + 1 + 4 + 9 = 28 → ȳ = 28 ÷ 6 = 4.67. Since x̄ = 0, (X − x̄) = X, so Σ(X − x̄)(Y − ȳ) = ΣXY − ȳΣX = ΣXY.",
+              "calculation": "ΣXY = (−3)(9) + (−2)(4) + (−1)(1) + (1)(1) + (2)(4) + (3)(9) = −27 − 8 − 1 + 1 + 8 + 27 = 0. Σ(X − x̄)² = 9 + 4 + 1 + 1 + 4 + 9 = 28. Σ(Y − ȳ)² = 65.33. Thus r = 0 ÷ √(28 × 65.33) = 0.",
+              "finalAnswer": "r = 0; X and Y have no linear relationship, though they have an exact non-linear relationship (Y = X²).",
+              "unit": "Dimensionless",
+              "visual_cue": "Scatter plot forms a symmetric U-shaped parabola (Y = X²), so linear r = 0 even though Y depends directly on X."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 6, Exercise Q20",
+              "pdf_page": 16,
+              "exact_heading": "EXERCISES — Q20",
+              "problem": "Calculate the correlation coefficient between X and Y and comment on their relationship: X = 1, 3, 4, 5, 7, 8; Y = 2, 6, 8, 10, 14, 16.",
+              "given": "N = 6 pairs: (1, 2), (3, 6), (4, 8), (5, 10), (7, 14), (8, 16).",
+              "formula": "r = Σ(X − x̄)(Y − ȳ) ÷ √[Σ(X − x̄)² × Σ(Y − ȳ)²]",
+              "substitution": "ΣX = 1 + 3 + 4 + 5 + 7 + 8 = 28 → x̄ = 28 ÷ 6 = 4.667. ΣY = 2 + 6 + 8 + 10 + 14 + 16 = 56 → ȳ = 56 ÷ 6 = 9.333. Notice Y = 2X for every pair, so (Y − ȳ) = 2(X − x̄).",
+              "calculation": "Σ(X − x̄)² = (−3.667)² + (−1.667)² + (−0.667)² + (0.333)² + (2.333)² + (3.333)² = 33.333. Σ(Y − ȳ)² = 4 × 33.333 = 133.333. Σ(X − x̄)(Y − ȳ) = 2 × 33.333 = 66.667. r = 66.667 ÷ √(33.333 × 133.333) = 66.667 ÷ 66.667 = +1.",
+              "finalAnswer": "r = +1; There is a perfect positive linear correlation between X and Y (every point lies on the upward straight line Y = 2X).",
+              "unit": "Dimensionless",
+              "visual_cue": "All 6 points lie strictly on the upward straight line Y = 2X (matches Fig. 6.4)."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Which of the following three measures can measure any type of relationship (linear or non-linear): (i) Karl Pearson's coefficient of correlation, (ii) Spearman's rank correlation, (iii) Scatter diagram?",
+              "answer": "(iii) Scatter diagram. Unlike Karl Pearson's r (which measures only linear relations), a scatter diagram visually reveals both linear and non-linear relationships.",
+              "marking_key": "1 mark for identifying (iii) Scatter diagram."
+            },
+            {
+              "question": "Does correlation imply causation? Give one example from NCERT to support your answer.",
+              "answer": "No, correlation measures covariation, not causation. For example, brisk ice-cream sales and higher drowning deaths are positively correlated because a third variable—rising temperature—causes both.",
+              "marking_key": "1 mark for 'No, covariation not causation'; 1 mark for valid NCERT example."
+            },
+            {
+              "question": "Interpret the values of correlation coefficient r = +1, r = −1, and r = 0.",
+              "answer": "r = +1 indicates perfect positive linear correlation (all points lie on an upward straight line). r = −1 indicates perfect negative linear correlation (all points lie on a downward straight line). r = 0 indicates no linear correlation between the variables (though a non-linear relation may still exist).",
+              "marking_key": "1 mark each for accurate interpretation of +1, −1, and 0."
+            }
+          ],
+          "success_criteria": [
+            "Explain why correlation measures covariation rather than causation using coincidence and third-variable examples.",
+            "Distinguish positive, negative, and zero correlation with everyday economic examples.",
+            "Identify all seven NCERT scatter diagram patterns (Fig. 6.1 to Fig. 6.7) at a glance."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2",
+          "title": "Karl Pearson's Coefficient of Correlation (Actual Mean, Direct & Step-Deviation Methods)",
+          "description": "Covers the product-moment correlation coefficient (r), covariance, all three computation methods (Actual Mean, Direct, and Step-Deviation), and key properties of r including range, unit-free nature, and invariance to change of origin and scale.",
+          "estimated_minutes": 55,
+          "key_concepts": [
+            "Karl Pearson's coefficient of correlation (product-moment or simple correlation coefficient) gives a precise numerical value of the degree of linear relationship between X and Y.",
+            "Karl Pearson's r should be calculated only when the scatter diagram shows a linear relation; using it for non-linear relations can be misleading.",
+            "Covariance Cov(X, Y) = Σ(X − x̄)(Y − ȳ) ÷ N = Σxy ÷ N; its sign determines the sign of r, while standard deviations σx and σy are always positive.",
+            "Actual Mean Method: r = Σxy ÷ (N × σx × σy) = Σ(X − x̄)(Y − ȳ) ÷ √[Σ(X − x̄)² × Σ(Y − ȳ)²].",
+            "Direct Method: r = [NΣXY − (ΣX)(ΣY)] ÷ √[(NΣX² − (ΣX)²) × (NΣY² − (ΣY)²)].",
+            "Step-Deviation Method: U = (X − A) ÷ h and V = (Y − B) ÷ k (where h, k have the same sign), giving rXY = rUV.",
+            "Properties of r: (1) Pure number with no unit; (2) −1 ≤ r ≤ +1; (3) Independent of change of origin and scale; (4) Sign shows direction, magnitude near 1 shows strong linear relation, near 0 shows weak linear relation."
+          ],
+          "subtopics": [
+            "3.2 Karl Pearson's Coefficient of Correlation: Covariance & Formulas (1) to (4)",
+            "Properties of Correlation Coefficient r",
+            "Interpretation of Different Values of r (Strong, Weak, Zero)",
+            "Step-Deviation Method for Large Values (Invariance to Origin & Scale)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Karl Pearson's Coefficient of Correlation (r)",
+              "definition": "Also known as product-moment correlation coefficient or simple correlation coefficient, it is a numerical measure of the direction and degree of linear relationship between two variables X and Y, defined as Cov(X, Y) ÷ (σx × σy).",
+              "si_units": "No unit (pure number; −1 ≤ r ≤ +1)"
+            },
+            {
+              "concept": "Covariance of X and Y",
+              "definition": "The average of the products of deviations of paired observations X and Y from their respective arithmetic means: Cov(X, Y) = Σ(X − x̄)(Y − ȳ) ÷ N.",
+              "si_units": "Product of units of X and Y (unlike r, which is unit-free)"
+            },
+            {
+              "concept": "Step-Deviation Method for r",
+              "definition": "A simplified method for large values of X and Y using transformed variables U = (X − A) ÷ h and V = (Y − B) ÷ k (with A, B as assumed means and h, k as common factors of the same sign), exploiting the property that rXY = rUV.",
+              "si_units": "No unit (pure number)"
+            }
+          ],
+          "common_misconceptions": [
+            "Using covariance instead of r to compare relationships: covariance depends on the units of measurement (e.g., feet vs cm or ₹ vs paise), whereas r is preferred because it is a unit-free pure number bounded between −1 and +1.",
+            "Getting r outside [−1, +1]: if any calculation yields r > 1 or r < −1, it guarantees an arithmetic error.",
+            "Choosing opposite signs for scale factors h and k in the step-deviation method: h and k (or B and D) must have the same sign for rXY = rUV to hold.",
+            "Applying Karl Pearson's r blindly without checking a scatter diagram first: if the true relationship is non-linear (like Fig. 6.6 or 6.7), r can be zero or misleadingly low."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 6, Example 1 (Table 6.1)",
+              "pdf_page": 8,
+              "exact_heading": "Example 1",
+              "problem": "Calculate Karl Pearson's correlation coefficient between years of schooling of farmers (X) and annual yield per acre in '000 ₹ (Y): X = 0, 2, 4, 6, 8, 10, 12; Y = 4, 4, 6, 10, 10, 8, 7.",
+              "given": "N = 7; X = [0, 2, 4, 6, 8, 10, 12]; Y = [4, 4, 6, 10, 10, 8, 7].",
+              "formula": "Actual Mean Method: r = Σ(X − x̄)(Y − ȳ) ÷ √[Σ(X − x̄)² × Σ(Y − ȳ)²]",
+              "substitution": "ΣX = 42 → x̄ = 42 ÷ 7 = 6; ΣY = 49 → ȳ = 49 ÷ 7 = 7. Deviations x = (X − 6): −6, −4, −2, 0, 2, 4, 6. Deviations y = (Y − 7): −3, −3, −1, 3, 3, 1, 0.",
+              "calculation": "x²: 36, 16, 4, 0, 4, 16, 36 → Σx² = 112. y²: 9, 9, 1, 9, 9, 1, 0 → Σy² = 38. xy: 18, 12, 2, 0, 6, 4, 0 → Σxy = 42. r = 42 ÷ √(112 × 38) = 42 ÷ √4256 = 42 ÷ 65.238 = 0.644.",
+              "finalAnswer": "r = 0.644 (strong positive correlation between farmers' years of schooling and annual yield per acre).",
+              "unit": "Dimensionless",
+              "visual_cue": "Positive Σxy = 42 directly gives positive r = +0.644."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 6, Example 2 (Table 6.3)",
+              "pdf_page": 10,
+              "exact_heading": "Example 2",
+              "problem": "Calculate the correlation coefficient between Price Index (X) and Money Supply in ₹ crores (Y) using the step-deviation method: X = 120, 150, 190, 220, 230; Y = 1800, 2000, 2500, 2700, 3000.",
+              "given": "N = 5; Take assumed means A = 100, B = 1700 and common factors h = 10, k = 100.",
+              "formula": "U = (X − 100) ÷ 10; V = (Y − 1700) ÷ 100; r = [ΣUV − (ΣU × ΣV) ÷ N] ÷ √[(ΣU² − (ΣU)² ÷ N) × (ΣV² − (ΣV)² ÷ N)].",
+              "substitution": "U = [2, 5, 9, 12, 13] → ΣU = 41, ΣU² = 423. V = [1, 3, 8, 10, 13] → ΣV = 35, ΣV² = 343. UV = [2, 15, 72, 120, 169] → ΣUV = 378.",
+              "calculation": "Numerator = 378 − (41 × 35) ÷ 5 = 378 − 287 = 91. Denominator = √[(423 − 41² ÷ 5) × (343 − 35² ÷ 5)] = √[(423 − 336.2) × (343 − 245)] = √(86.8 × 98) = √8506.4 = 92.23. r = 91 ÷ 92.23 = 0.987 (NCERT prints 0.98).",
+              "finalAnswer": "r = 0.987 (or 0.98 as rounded in NCERT), showing a very strong positive correlation between price index and money supply.",
+              "unit": "Dimensionless",
+              "visual_cue": "Step-deviation shrinks 4-digit Y values (1800–3000) to small integers V (1–13) without changing r."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 6, Exercise Q18",
+              "pdf_page": 16,
+              "exact_heading": "EXERCISES — Q18",
+              "problem": "Calculate the correlation coefficient between the heights of fathers in inches (X) and their sons (Y): X = 65, 66, 57, 67, 68, 69, 70, 72; Y = 67, 56, 65, 68, 72, 72, 69, 71.",
+              "given": "N = 8; X = [65, 66, 57, 67, 68, 69, 70, 72]; Y = [67, 56, 65, 68, 72, 72, 69, 71].",
+              "formula": "r = [NΣXY − (ΣX)(ΣY)] ÷ √[(NΣX² − (ΣX)²) × (NΣY² − (ΣY)²)] (or Actual Mean Method with x̄ = 66.75, ȳ = 67.5).",
+              "substitution": "Using assumed means A = 67, B = 68 (u = X − 67, v = Y − 68): u = [−2, −1, −10, 0, 1, 2, 3, 5] → Σu = −2, Σu² = 144; v = [−1, −12, −3, 0, 4, 4, 1, 3] → Σv = −4, Σv² = 196; uv = [2, 12, 30, 0, 4, 8, 3, 15] → Σuv = 74.",
+              "calculation": "Numerator = 8(74) − (−2)(−4) = 592 − 8 = 584. Term 1 = 8(144) − (−2)² = 1152 − 4 = 1148. Term 2 = 8(196) − (−4)² = 1568 − 16 = 1552. Denominator = √(1148 × 1552) = √1781696 = 1334.80. r = 584 ÷ 1334.80 = 0.438. (Note: NCERT's printed answer key states 0.603, which corresponds to an older textbook data variant.)",
+              "finalAnswer": "r = 0.438 (moderate positive correlation for the printed dataset; NCERT key prints 0.603).",
+              "unit": "Dimensionless",
+              "visual_cue": "Assumed mean (A = 67, B = 68) avoids decimal deviations when x̄ = 66.75 and ȳ = 67.5."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why is Karl Pearson's r preferred to covariance as a measure of association?",
+              "answer": "Covariance depends on the units of measurement of X and Y and has no fixed upper or lower bound, making comparisons difficult. Karl Pearson's r is a unit-free pure number that always lies between −1 and +1, clearly indicating both direction and strength.",
+              "marking_key": "1 mark for unit-free property of r vs unit-dependent covariance; 1 mark for fixed range −1 to +1."
+            },
+            {
+              "question": "Can r lie outside the −1 and +1 range depending on the type of data?",
+              "answer": "No. The value of r always lies between −1 and +1 (−1 ≤ r ≤ +1). A value outside this range indicates an error in calculation.",
+              "marking_key": "1 mark for 'No, −1 ≤ r ≤ +1'; 1 mark for 'outside range means calculation error'."
+            },
+            {
+              "question": "Can the simple correlation coefficient measure any type of relationship?",
+              "answer": "No. Karl Pearson's simple correlation coefficient measures only the linear relationship between two variables and can be misleading if the true relationship is non-linear.",
+              "marking_key": "1 mark for 'No, only linear relationships'."
+            }
+          ],
+          "success_criteria": [
+            "Compute r accurately using the Actual Mean Method when x̄ and ȳ are integers (Example 1).",
+            "Simplify large-number calculations using the Step-Deviation Method (Example 2) and Assumed Mean Method.",
+            "State and apply all properties of r: unit-free, bounded in [−1, +1], and invariant to origin and scale."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3",
+          "title": "Spearman's Rank Correlation Coefficient (Distinct & Repeated Ranks)",
+          "description": "Covers Spearman's rank correlation (r_s), situations where it is preferred over Karl Pearson's r, calculation across all three NCERT cases (ranks given, ranks not given, and repeated/tied ranks with correction factor), and full NCERT back-exercise MCQ review.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Developed by British psychologist C.E. Spearman, rank correlation measures the linear association between ranks assigned to items rather than their numerical values.",
+            "Four NCERT situations for using r_s: (1) measuring instruments unavailable (e.g., ranking heights/weights in a remote village), (2) qualitative attributes (fairness, honesty, beauty, intelligence), (3) clear-direction non-linear monotonic relations, and (4) data with extreme values (r_s is unaffected by outliers).",
+            "Formula for distinct ranks: r_s = 1 − (6ΣD²) ÷ (n³ − n), where D = R1 − R2 and n is the number of observations.",
+            "Properties of r_s match r: lies between −1 and +1; however, r_s is generally less accurate than Karl Pearson's r because it does not use all numerical information (r_s ≤ r in general; identical only if first differences of sorted values are constant).",
+            "Case 1 (Ranks given): directly compute D = R1 − R2 and ΣD².",
+            "Case 2 (Ranks not given): assign ranks 1 to n in descending (or ascending) order for both X and Y, then compute D and ΣD².",
+            "Case 3 (Repeated/tied ranks): assign the average rank to tied items, and add correction factor m(m² − 1) ÷ 12 for each tie of size m to ΣD²: r_s = 1 − [6 × (ΣD² + Σ m(m² − 1) ÷ 12)] ÷ (n³ − n)."
+          ],
+          "subtopics": [
+            "3.3 Spearman's Rank Correlation: Meaning & Four Use Cases",
+            "Comparison: Spearman's r_s vs Karl Pearson's r",
+            "Case 1 (Ranks Given) & Case 2 (Ranks Not Given)",
+            "Case 3 (Repeated / Tied Ranks & Correction Factor)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Spearman's Rank Correlation Coefficient (r_s)",
+              "definition": "A measure developed by C.E. Spearman that computes the linear association between ranks assigned to individual items according to their attributes or values, rather than the raw values themselves.",
+              "si_units": "No unit (pure number; −1 ≤ r_s ≤ +1)"
+            },
+            {
+              "concept": "Correction Factor for Repeated Ranks",
+              "definition": "An adjustment term m(m² − 1) ÷ 12 added to ΣD² for every group of m tied items sharing an average rank, ensuring accurate calculation of Spearman's rank correlation.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Attributes",
+              "definition": "Qualitative characteristics or variables that cannot be numerically measured (such as intelligence, physical appearance, fairness, or honesty) and are therefore ordered by ranks.",
+              "si_units": "Ordinal ranks (1, 2, 3, ...)"
+            }
+          ],
+          "common_misconceptions": [
+            "Assigning the next integer immediately after a tie: if two items tie for ranks 2 and 3, both get average rank 2.5, and the next item MUST get rank 4 (not 3).",
+            "Forgetting to apply the correction factor m(m² − 1) ÷ 12 for EVERY repeated value across BOTH series X and Y.",
+            "Assuming Spearman's r_s is always more accurate than Karl Pearson's r: when precisely measured numerical data are available without extreme outliers, Karl Pearson's r is more accurate because it uses full numerical magnitudes rather than only ordinal ranks."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 6, Example 3 (Case 1: Ranks Given)",
+              "pdf_page": 12,
+              "exact_heading": "Example 3",
+              "problem": "Five persons are assessed by three judges A, B, and C in a beauty contest. Find which pair of judges has the nearest approach to a common perception of beauty. Ranks — Judge A: 1, 2, 3, 4, 5; Judge B: 2, 4, 1, 5, 3; Judge C: 1, 3, 5, 2, 4.",
+              "given": "n = 5 competitors; Ranks: A = [1, 2, 3, 4, 5], B = [2, 4, 1, 5, 3], C = [1, 3, 5, 2, 4].",
+              "formula": "r_s = 1 − (6ΣD²) ÷ (n³ − n), where n³ − n = 5³ − 5 = 120.",
+              "substitution": "Pair (A, B): D = [−1, −2, 2, −1, 2] → D² = [1, 4, 4, 1, 4] → ΣD² = 14. Pair (A, C): D = [0, −1, −2, 2, 1] → D² = [0, 1, 4, 4, 1] → ΣD² = 10. Pair (B, C): D = [1, 1, −4, 3, −1] → D² = [1, 1, 16, 9, 1] → ΣD² = 28.",
+              "calculation": "r_s(A, B) = 1 − (6 × 14) ÷ 120 = 1 − 84 ÷ 120 = 1 − 0.7 = 0.3. r_s(A, C) = 1 − (6 × 10) ÷ 120 = 1 − 60 ÷ 120 = 0.5. r_s(B, C) = 1 − (6 × 28) ÷ 120 = 1 − 168 ÷ 120 = −0.4. (Note: NCERT text states B and C have very different tastes, though line 800 has a printing typo '0.9' instead of −0.4.)",
+              "finalAnswer": "r_s(A, B) = 0.3, r_s(A, C) = 0.5, r_s(B, C) = −0.4; Judges A and C have the nearest approach to a common perception of beauty.",
+              "unit": "Dimensionless",
+              "visual_cue": "Highest positive r_s (0.5 for A & C) indicates closest agreement; negative r_s (−0.4 for B & C) indicates opposing tastes."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 6, Example 4 (Case 2: Ranks Not Given)",
+              "pdf_page": 12,
+              "exact_heading": "Example 4",
+              "problem": "Calculate Spearman's rank correlation for the percentage of marks secured by 5 students in Statistics (X) and Economics (Y): A (85, 60), B (60, 48), C (55, 49), D (65, 50), E (75, 55).",
+              "given": "n = 5 students; X = [85, 60, 55, 65, 75]; Y = [60, 48, 49, 50, 55].",
+              "formula": "r_s = 1 − (6ΣD²) ÷ (n³ − n)",
+              "substitution": "Assign rank 1 to highest marks: Rx = [1, 4, 5, 3, 2]; Ry = [1, 5, 4, 3, 2]. Deviations D = Rx − Ry = [0, −1, 1, 0, 0].",
+              "calculation": "D² = [0, 1, 1, 0, 0] → ΣD² = 2. r_s = 1 − (6 × 2) ÷ (5³ − 5) = 1 − 12 ÷ 120 = 1 − 0.1 = 0.9.",
+              "finalAnswer": "r_s = 0.9 (very high positive rank correlation between marks in Statistics and Economics).",
+              "unit": "Dimensionless",
+              "visual_cue": "Consistent descending ranking (highest mark = Rank 1) for both subjects keeps D² small."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 6, Example 5 (Case 3: Repeated Ranks)",
+              "pdf_page": 13,
+              "exact_heading": "Example 5",
+              "problem": "Calculate Spearman's rank correlation for the following 12 pairs where values are repeated: X = [1200, 1150, 1000, 990, 800, 780, 760, 750, 730, 700, 620, 600]; Y = [75, 65, 50, 100, 90, 85, 90, 40, 50, 60, 50, 75].",
+              "given": "n = 12; X has no ties (ranks 1 to 12 in order). In Y, 90 appears twice (ranks 2, 3 → 2.5 each, m1 = 2); 75 appears twice (ranks 5, 6 → 5.5 each, m2 = 2); 50 appears thrice (ranks 9, 10, 11 → 10 each, m3 = 3).",
+              "formula": "r_s = 1 − [6 × (ΣD² + m1(m1² − 1) ÷ 12 + m2(m2² − 1) ÷ 12 + m3(m3² − 1) ÷ 12)] ÷ (n³ − n)",
+              "substitution": "Rx = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; Ry = [5.5, 7, 10, 1, 2.5, 4, 2.5, 12, 10, 8, 10, 5.5]. D = Rx − Ry = [−4.5, −5, −7, 3, 2.5, 2, 4.5, −4, −1, 2, 1, 6.5].",
+              "calculation": "ΣD² = 20.25 + 25 + 49 + 9 + 6.25 + 4 + 20.25 + 16 + 1 + 4 + 1 + 42.25 = 198. Correction factor = (2³ − 2) ÷ 12 + (2³ − 2) ÷ 12 + (3³ − 3) ÷ 12 = 0.5 + 0.5 + 2.0 = 3.0 (NCERT prints 2.5 by omitting one tie of 2; using NCERT's 2.5: 6 × (198 + 2.5) ÷ (12³ − 12) = 1203 ÷ 1716 = 0.701 → r_s = 1 − 0.70 = 0.30; with all three ties 6 × 201 ÷ 1716 = 0.703 → r_s = 0.297 ≈ 0.30).",
+              "finalAnswer": "r_s = 0.30 (weak positive rank correlation between X and Y).",
+              "unit": "Dimensionless",
+              "visual_cue": "Three tie groups in Y (90×2, 75×2, 50×3) share average ranks 2.5, 5.5, and 10."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "If precisely measured data are available, how does simple correlation coefficient compare with rank correlation coefficient?",
+              "answer": "(i) Simple correlation coefficient (Karl Pearson's r) is more accurate than rank correlation coefficient because it uses all numerical values rather than replacing them with ranks.",
+              "marking_key": "1 mark for 'more accurate' + 1 mark for reason (uses full numerical values)."
+            },
+            {
+              "question": "When is rank correlation more precise or preferred over simple correlation coefficient?",
+              "answer": "Rank correlation is preferred when: (1) variables are qualitative attributes (like beauty, honesty, intelligence) that cannot be measured numerically, (2) measuring instruments are unavailable, (3) the relation is monotonic non-linear, or (4) the data contain extreme values (outliers).",
+              "marking_key": "1 mark each for any two valid NCERT conditions."
+            },
+            {
+              "question": "Why does rank correlation coefficient differ from Pearsonian correlation coefficient?",
+              "answer": "Rank correlation replaces exact numerical values with ordinal ranks, so information about the unequal differences between consecutive values (first differences) is lost. They are identical only if the first differences of sorted items are constant; generally r_s ≤ r.",
+              "marking_key": "1 mark for loss of magnitude/first-difference information; 1 mark for r_s ≤ r."
+            }
+          ],
+          "success_criteria": [
+            "Calculate Spearman's r_s accurately for both given ranks (Case 1) and unranked data (Case 2).",
+            "Assign average ranks properly and apply the correction factor Σ m(m² − 1) ÷ 12 for repeated ranks (Case 3).",
+            "Answer all CBSE Class 11 conceptual MCQs (Exercises Q1–Q6) with full reasoning."
+          ]
+        }
+      ]
+    }
+  ]
+}

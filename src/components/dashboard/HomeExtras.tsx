@@ -119,20 +119,30 @@ export function HomeExtras({
                 const unlock = evaluateCrashDayUnlock({
                   dayNumber: dayNum,
                   date: t.date,
-                  hasCrashCourse: Boolean(entitlement?.hasCrashCourse),
+                  hasCrashCourse: Boolean(entitlement?.hasCrashCourse || entitlement?.testUnlockAll),
                   purchasedClassLevel: entitlement?.lockedClassLevel,
                   targetClassLevel: classLevel,
                   todayIso: today,
+                  unlockAllCrashDays: Boolean(entitlement?.testUnlockAll),
                 })
                 const isLocked = !unlock.unlocked
                 return (
                   <li key={t.id} className="flex items-center gap-3 py-3">
                     <button
                       type="button"
-                      onClick={() => toggleTaskDone(t.id)}
+                      disabled={isLocked}
+                      onClick={() => {
+                        if (!isLocked) toggleTaskDone(t.id)
+                      }}
                       aria-pressed={t.done}
-                      aria-label={t.done ? `Mark "${t.title}" not done` : `Mark "${t.title}" done`}
-                      className={`flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                      aria-label={
+                        isLocked
+                          ? `"${t.title}" is locked until ${t.date}`
+                          : t.done
+                            ? `Mark "${t.title}" not done`
+                            : `Mark "${t.title}" done`
+                      }
+                      className={`flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm disabled:cursor-not-allowed disabled:opacity-40 ${
                         t.done
                           ? 'border-accent-sage bg-accent-sage text-white'
                           : 'border-border-strong bg-surface hover:border-accent-sage'
@@ -184,7 +194,7 @@ export function HomeExtras({
                         </span>
                       ) : (
                         <Link
-                          href={`/dashboard/${userId}/tool/mock-test?day=${dayNum}`}
+                          href={`/dashboard/${userId}/exam/${encodeURIComponent(t.id)}`}
                           className="shrink-0 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
                         >
                           Open mock

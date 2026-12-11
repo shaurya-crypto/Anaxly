@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { createClient as createServerClient } from '@/utils/supabase/server'
+import { isRequestAuthorizedAdmin } from '@/lib/adminAuth'
 import { isImageRelevantToQuery, isSafeEducationalImage } from '@/lib/diagramImageFilter'
 
 const BROWSER_USER_AGENT =
@@ -214,6 +216,14 @@ async function searchLiveVideo(query: string): Promise<string | null> {
 
 export async function POST(req: NextRequest) {
   try {
+    const isAdmin = await isRequestAuthorizedAdmin(req)
+    if (!isAdmin) {
+      const serverSupabase = await createServerClient()
+      const { data: { user } } = await serverSupabase.auth.getUser()
+      if (!user) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      }
+    }
     const body = await req.json().catch(() => ({}))
     const moduleId = body.moduleId
     let rawImages: MediaItem[] = body.images || []

@@ -1,0 +1,605 @@
+{
+  "course_mode": "crash_course",
+  "board": "CBSE",
+  "class_level": "Class 11",
+  "subject": "Business Studies",
+  "term": "Final-Term",
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Business Studies",
+      "term": "Final-Term",
+      "chapter_number": 11,
+      "chapter_title": "International Business",
+      "session_count": 4,
+      "ncert_pdf_filename": "kebs111.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-11",
+          "2027-01-12",
+          "2027-01-13",
+          "2027-01-14"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "International Business vs Domestic Business",
+          "Scope: Merchandise, Invisible Trade, Licensing, FDI & Portfolio",
+          "Benefits to Countries & Firms",
+          "Modes of Entry: Exporting, Contract Manufacturing, Licensing/Franchising, Joint Ventures, WOS",
+          "17-Step Export Procedure",
+          "10-Step Import Procedure",
+          "Export & Import Documents (Indent, LC, Mate's Receipt, Bill of Lading, Bill of Entry)",
+          "Sight Draft vs Usance Draft",
+          "WTO Role in Global Trade"
+        ],
+        "summary_60s": "International business encompasses manufacturing and trade beyond national frontiers—covering not only merchandise (tangible) exports/imports, but also services (invisible trade), licensing, franchising, and foreign investments (FDI and portfolio investment). Driven by unequal natural resources and territorial division of labour, it differs from domestic business on 8 key grounds: nationality of buyers/stakeholders, lower factor mobility, customer heterogeneity, varied business systems, political risks, differing regulations, and multiple currencies. Firms enter foreign markets via Exporting/Importing, Contract Manufacturing (outsourcing), Licensing/Franchising, Joint Ventures, or Wholly Owned Subsidiaries (greenfield or acquisition). Export execution spans 17 steps from enquiry/proforma invoice and indent to Letter of Credit, IEC from DGFT, RCMC, ECGC, pre-shipment finance and inspection (EIA), excise/duty drawback, shipping bill, Mate's Receipt, Bill of Lading, and Bill of Exchange negotiation (sight vs usance draft). Import execution spans 10 steps culminating in Import General Manifest, Delivery Order, Port Trust Dues Receipt, and Bill of Entry customs clearance.",
+        "exam_blitz_questions": [
+          {
+            "question": "Distinguish between Domestic Business and International Business on any five bases.",
+            "marks": 5,
+            "pdf_page": 9,
+            "answer": "1. Nationality of buyers and sellers: Same nation in domestic; different countries in international. 2. Mobility of factors of production: Labour and capital move freely within a country, but face legal and socio-cultural restrictions across nations. 3. Customer heterogeneity: Domestic markets are relatively homogeneous; international markets vary widely in language, customs, and preferences. 4. Business regulations and policies: Subject to one country's laws vs multiple countries' tariffs, quotas, and tax laws. 5. Currency used: Domestic currency vs multiple currencies with exchange-rate fluctuation risks."
+          },
+          {
+            "question": "Why is 'International Business' a broader term than 'International Trade'?",
+            "marks": 4,
+            "pdf_page": 8,
+            "answer": "International trade only covers exports and imports of tangible goods (and services). International business is broader because it also includes cross-border trade in services (invisible trade like tourism, banking, consultancy), licensing and franchising of IP/trademarks, and foreign investments (FDI in overseas plants/wholly owned subsidiaries and portfolio investments in foreign shares/bonds)."
+          },
+          {
+            "question": "Distinguish between Bill of Lading and Bill of Entry.",
+            "marks": 3,
+            "pdf_page": 26,
+            "answer": "Bill of Lading is an export/shipment document issued by the shipping company after receiving the Mate's Receipt and freight; it serves as an official receipt of goods on board, an undertaking to carry them to destination, and a transferable document of title. Bill of Entry is an import customs form supplied by the customs office and filled in triplicate by the importer for assessment and payment of customs import duty before cargo release."
+          },
+          {
+            "question": "What is a Letter of Credit, and why does an exporter insist on it?",
+            "marks": 3,
+            "pdf_page": 20,
+            "answer": "A Letter of Credit (LC) is a written guarantee issued by the importer's bank undertaking to honour payment of export bills up to a specified amount to the exporter's bank. Exporters insist on it because it eliminates the risk of non-payment by an unknown overseas importer and helps secure pre-shipment finance from banks."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1",
+          "title": "Meaning, Scope, Domestic vs. International Business & Benefits",
+          "description": "Understand why nations and firms engage in international business, how it differs from domestic business across 8 dimensions, its 4-part scope, and its benefits to countries and firms.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Meaning of International Business & 1991 Globalisation Context",
+            "Reasons: Unequal Resource Distribution & Territorial Division of Labour",
+            "8 Differences: Domestic vs International Business (Table 11.1)",
+            "4-Part Scope: Merchandise, Invisible Trade, Licensing/Franchising, FDI vs Portfolio",
+            "Benefits to Countries (4) & Benefits to Firms (5)"
+          ],
+          "subtopics": [
+            "11.1 Introduction & India's Path to Globalisation (PDF pp. 2–3)",
+            "11.1.1 Meaning & 11.1.2 Reasons for International Business (PDF pp. 3–5)",
+            "11.1.3 International Business vs Domestic Business (PDF pp. 5–9)",
+            "11.1.4 Scope of International Business (PDF pp. 8–11)",
+            "11.1.5 Benefits of International Business to Countries and Firms (PDF pp. 11–12)"
+          ],
+          "textbook_definitions": [
+            {
+              "term": "International Business",
+              "definition": "Manufacturing and trade beyond the boundaries of one's own country; business activities that take place across national frontiers involving movement of goods, services, capital, personnel, technology, and intellectual property.",
+              "pdf_page": 3
+            },
+            {
+              "term": "Merchandise Exports and Imports",
+              "definition": "Sending tangible goods abroad (exports) and bringing tangible goods from a foreign country to one's own country (imports), excluding trade in services.",
+              "pdf_page": 8
+            },
+            {
+              "term": "Invisible Trade (Service Exports & Imports)",
+              "definition": "International trade in intangibles such as tourism, travel, transportation, communication, banking, insurance, and professional/business services.",
+              "pdf_page": 8
+            },
+            {
+              "term": "Foreign Direct Investment (FDI)",
+              "definition": "Direct investment in physical properties such as plant and machinery in foreign countries to undertake production and marketing, giving the investor a controlling interest (e.g., joint venture or wholly owned subsidiary).",
+              "pdf_page": 10
+            },
+            {
+              "term": "Portfolio Investment",
+              "definition": "Investment made by acquiring shares or providing loans to a foreign company to earn dividends or interest without getting directly involved in production and marketing operations.",
+              "pdf_page": 11
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "International business and international trade mean the same thing.",
+              "correction": "International business is much broader than international trade; it includes trade in goods and services plus overseas production, licensing, franchising, FDI, and portfolio investments.",
+              "pdf_page": 4
+            },
+            {
+              "misconception": "FDI and Portfolio Investment give the same level of management control.",
+              "correction": "FDI provides a controlling interest in overseas production/marketing, whereas portfolio investment only earns dividends or interest without operational involvement.",
+              "pdf_page": 11
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Exercise - Short Answer Q1 & Long Answer Q1",
+              "pdf_page": 31,
+              "exact_heading": "11.1.4 Scope of International Business",
+              "problem": "'International business is more than international trade'. Comment and differentiate between the two.",
+              "given": "Definitions and 4-part scope from Sections 11.1.1 and 11.1.4 (PDF pp. 4, 8–11).",
+              "formula": "International Business = International Trade (Goods + Services) + Licensing/Franchising + Foreign Investment (FDI + Portfolio)",
+              "substitution": "1. International Trade covers only cross-border buying and selling (exports and imports) of merchandise (tangible goods) and services (invisible trade). 2. International Business additionally covers: (a) Licensing & franchising of patents, trademarks, and know-how; (b) Foreign Direct Investment (FDI) in overseas plants, joint ventures, and wholly owned subsidiaries; (c) Portfolio investment in foreign shares and bonds; and (d) Movement of capital, personnel, and technology.",
+              "calculation": "Thus, every international trade transaction is part of international business, but international business extends far beyond trade into global production and investment.",
+              "finalAnswer": "International business is a broader concept than international trade because, in addition to exporting and importing goods and services, it encompasses licensing, franchising, overseas manufacturing, FDI, and portfolio investments.",
+              "unit": "5–6 marks",
+              "visual_cue": "Concentric Circles: Inner = Merchandise Trade → Middle = Service Trade → Outer = Licensing, Franchising, FDI & Portfolio"
+            },
+            {
+              "source": "NCERT Exercise - Short Answer Q3",
+              "pdf_page": 31,
+              "exact_heading": "11.1.2 Reason for International Business",
+              "problem": "What is the major reason underlying trade between nations?",
+              "given": "Economic and resource differences across countries (PDF pp. 4–5).",
+              "formula": "Unequal Resources + Productivity Differences → Geographical Specialisation → Territorial Division of Labour",
+              "substitution": "1. No country can produce all needed goods and services equally well or cheaply due to unequal distribution of natural resources, labour, capital, and raw materials. 2. Productivity levels and production costs differ across nations for socio-economic, geographical, and political reasons.",
+              "calculation": "Each nation specialises in producing goods/services it can make more efficiently at lower cost (e.g., labour-abundant developing nations export garments) and imports goods that other nations produce more efficiently (e.g., textile machinery from developed nations).",
+              "finalAnswer": "The fundamental reason for trade between nations is unequal distribution of natural resources and differences in factor endowments and productivity, leading to geographical specialisation and territorial division of labour.",
+              "unit": "3 marks",
+              "visual_cue": "Exchange Loop: Developing Nation (Garments) ↔ Developed Nation (Textile Machinery)"
+            },
+            {
+              "source": "NCERT Exercise - Short Answer Q2 & Long Answer Q2",
+              "pdf_page": 31,
+              "exact_heading": "11.1.5 Benefits of International Business",
+              "problem": "Discuss the benefits of international business to countries and to business firms.",
+              "given": "4 benefits to countries (pp. 11–12) and 5 benefits to firms (p. 12).",
+              "formula": "National Gain = Forex + Resource Efficiency + Growth/Jobs + Living Standard; Firm Gain = Profits + Capacity + Growth + Competition Escape + Vision",
+              "substitution": "Benefits to Countries: (i) Earning foreign exchange for essential imports (capital goods, petroleum, technology), (ii) More efficient use of resources via specialisation, (iii) Improving growth prospects and employment ('export and flourish' model), (iv) Increased standard of living.",
+              "calculation": "Benefits to Firms: (i) Prospects for higher profits where overseas prices exceed domestic prices, (ii) Increased capacity utilisation and economies of scale, (iii) Growth prospects when domestic demand saturates, (iv) Way out of intense domestic competition, (v) Improved strategic business vision.",
+              "finalAnswer": "International business earns foreign exchange, boosts resource efficiency, jobs, and living standards for countries, while giving firms higher profits, surplus capacity utilisation, growth beyond saturated home markets, and stronger strategic vision.",
+              "unit": "6 marks",
+              "visual_cue": "Split Scorecard: Country Benefits (4) | Firm Benefits (5)"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why did India embark on economic liberalisation in 1991?",
+              "type": "short_answer",
+              "marks": 2,
+              "pdf_page": 3,
+              "answer": "Facing a severe debt trap and balance of payments crisis in 1991, India approached the International Monetary Fund (IMF) for loans, which were granted subject to structural economic reforms and liberalisation."
+            },
+            {
+              "question": "Give two examples from NCERT showing customer heterogeneity across international markets.",
+              "type": "short_answer",
+              "marks": 2,
+              "pdf_page": 7,
+              "answer": "1. India uses right-hand driven cars whereas the USA uses left-hand driven cars. 2. Consumers in the USA replace TVs and durables every 2–3 years, whereas Indian consumers typically use them until worn out (also bicycles in China vs bikes in Japan)."
+            },
+            {
+              "question": "Which type of trade is also known as 'invisible trade'?",
+              "type": "mcq",
+              "marks": 1,
+              "pdf_page": 8,
+              "answer": "Service exports and imports (trade in intangibles)."
+            }
+          ],
+          "success_criteria": [
+            "Explain the 8 differences between domestic and international business (Table 11.1).",
+            "Differentiate merchandise trade, invisible trade, licensing/franchising, FDI, and portfolio investment.",
+            "State all 4 national benefits and 5 firm-level benefits of international business."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2",
+          "title": "Modes of Entry into International Business",
+          "description": "Evaluate the 5 modes of entering international markets—Exporting/Importing, Contract Manufacturing, Licensing/Franchising, Joint Ventures, and Wholly Owned Subsidiaries—along with their trade-offs.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Exporting & Importing (Direct vs Indirect)",
+            "Contract Manufacturing / Outsourcing (3 Forms)",
+            "Licensing vs Franchising (Royalty, Cross-Licensing, Stringency)",
+            "Joint Ventures (3 Ways of Formation, Risk & Equity Sharing)",
+            "Wholly Owned Subsidiaries (Greenfield Venture vs Acquisition, 100% Equity)"
+          ],
+          "subtopics": [
+            "11.2.1 Exporting and Importing: Direct vs Indirect, Merits & Demerits (PDF pp. 13–14)",
+            "11.2.2 Contract Manufacturing: Forms, Merits & Demerits (PDF pp. 14–16)",
+            "11.2.3 Licensing and Franchising: Distinction, Merits & Demerits (PDF pp. 16–17)",
+            "11.2.4 Joint Ventures: Formation, Merits & Demerits (PDF pp. 17–18)",
+            "11.2.5 Wholly Owned Subsidiaries: Greenfield vs Acquisition, Merits & Demerits (PDF pp. 18–19)"
+          ],
+          "textbook_definitions": [
+            {
+              "term": "Direct vs Indirect Exporting",
+              "definition": "In direct exporting, the firm approaches overseas buyers itself and handles all shipment/financing formalities; in indirect exporting, most tasks are handled by intermediaries such as export houses or buying offices.",
+              "pdf_page": 13
+            },
+            {
+              "term": "Contract Manufacturing (Outsourcing)",
+              "definition": "A mode where a firm contracts with local manufacturers in foreign countries to produce components, assemble components, or manufacture complete products as per its specifications and quality guidance.",
+              "pdf_page": 14
+            },
+            {
+              "term": "Licensing",
+              "definition": "A contractual arrangement in which one firm (licensor) grants access to its patents, trade secrets, or technology to another firm in a foreign country (licensee) for a fee called royalty.",
+              "pdf_page": 16
+            },
+            {
+              "term": "Franchising",
+              "definition": "Similar to licensing, but applied to service businesses where the franchiser grants rights to use its trademark, technology, and operating system under stricter operational rules (e.g., McDonald's, Pizza Hut).",
+              "pdf_page": 16
+            },
+            {
+              "term": "Joint Venture",
+              "definition": "Establishing a firm jointly owned by two or more independent firms—either by buying an interest in a local/foreign firm or jointly forming a new enterprise.",
+              "pdf_page": 18
+            },
+            {
+              "term": "Wholly Owned Subsidiary (WOS)",
+              "definition": "An overseas subsidiary in which the parent company makes 100% equity investment—either as a new greenfield venture or by acquiring an existing foreign firm—to exercise full control.",
+              "pdf_page": 18
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Licensing and franchising are completely interchangeable terms.",
+              "correction": "Licensing applies to production and marketing of goods, whereas franchising applies to service businesses and imposes stricter rules on how franchisees operate.",
+              "pdf_page": 16
+            },
+            {
+              "misconception": "Exporting is always superior to local production abroad.",
+              "correction": "Exporting becomes unfeasible when heavy transport costs or foreign import restrictions/tariffs exist; firms then switch to licensing, joint ventures, or local manufacturing.",
+              "pdf_page": 14
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Exercise - Short Answer Q4",
+              "pdf_page": 31,
+              "exact_heading": "11.2.2 Contract Manufacturing & 11.2.5 Wholly Owned Subsidiaries",
+              "problem": "Differentiate between contract manufacturing and setting up a wholly owned production subsidiary abroad.",
+              "given": "Features, investment, control, and risk of both modes (PDF pp. 14–19).",
+              "formula": "Comparison Bases = Capital Investment + Operational Control + Risk Exposure + Protection of Trade Secrets",
+              "substitution": "1. Capital Investment: Contract manufacturing requires little or no foreign capital (uses local producers' idle capacity); WOS requires 100% equity investment abroad. 2. Control: Under contract manufacturing, the foreign firm sets specifications but lacks direct control over the factory; in WOS, the parent exercises full operational control.",
+              "calculation": "3. Risk: Contract manufacturing has minimal investment/political risk; WOS carries full financial loss risk and higher political risk. 4. Trade Secrets: Contract manufacturing risks quality lapses or local leaks; WOS protects technology and trade secrets completely within the parent.",
+              "finalAnswer": "Contract manufacturing avoids heavy foreign investment and risk by outsourcing to local factories, whereas a wholly owned subsidiary requires 100% equity and full risk-bearing in exchange for total control and secrecy.",
+              "unit": "4 marks",
+              "visual_cue": "Spectrum Bar: Low Investment/Low Control (Contract Manufacturing) → High Investment/Full Control (WOS)"
+            },
+            {
+              "source": "NCERT Exercise - Long Answer Q3",
+              "pdf_page": 32,
+              "exact_heading": "11.2.1 Exporting and Importing vs 11.2.5 Wholly Owned Subsidiaries",
+              "problem": "In what ways is exporting a better way of entering international markets than setting up wholly owned subsidiaries abroad?",
+              "given": "Advantages of exporting (p. 13) vs limitations of WOS (p. 19).",
+              "formula": "Exporting Advantage = Lower Complexity + Minimal Capital/Time + Lower Investment & Political Risk",
+              "substitution": "1. Easiest entry mode: Exporting is far less complex than establishing or acquiring and managing a foreign subsidiary. 2. Lower capital and time commitment: Firms do not need 100% equity capital or heavy managerial time abroad, making it suitable for small and medium firms.",
+              "calculation": "3. Lower risk exposure: Since production stays in the home country, foreign investment risk and political takeover risk are nil or minimal, unlike WOS where the parent bears 100% of any failure losses and host-country political aversion.",
+              "finalAnswer": "Exporting is better for initial international entry because it is simpler, requires minimal foreign capital and time, suits small/medium firms, and avoids the 100% equity loss and political risks of a wholly owned subsidiary.",
+              "unit": "5 marks",
+              "visual_cue": "Decision Matrix: SME with ₹9.2M capital → Exporting Preferred over 100% Equity WOS"
+            },
+            {
+              "source": "NCERT Opening Case Study (Mr. Sudhir Manchanda)",
+              "pdf_page": 2,
+              "exact_heading": "11.1 Introduction & 11.2 Modes of Entry",
+              "problem": "Mr. Sudhir Manchanda owns a small auto-components factory in Gurgaon (55 workers, ₹9.2 million investment in plant and machinery) and wants to enter South-East Asia and Middle East. Evaluate his son's suggestion of a wholly owned factory in Bangkok versus indirect/direct exporting.",
+              "given": "Firm size: Small manufacturer with ₹9.2 million investment; options: Bangkok WOS vs Exporting via export houses or directly (PDF pp. 2, 13–14, 18–19).",
+              "formula": "Mode Selection = Resource Capacity (₹9.2M) × Risk Appetite × Market Familiarity",
+              "substitution": "1. Bangkok WOS (son's idea): Saves transport costs and brings the firm closer to overseas buyers, but requires 100% equity capital, deep managerial bandwidth, and exposes a small firm to full financial and political risk—unsuitable for small/medium firms (p. 19). 2. Indirect Exporting via Export Houses: Minimum participation, zero foreign investment risk, ideal for a first-time small exporter learning overseas regulations.",
+              "calculation": "Recommended path: Start with indirect exporting through export houses (or direct exporting once buyers are secured) to build market familiarity without straining the ₹9.2 million capital base, before considering joint ventures or overseas plants later.",
+              "finalAnswer": "Given his small scale (₹9.2 million investment), Mr. Manchanda should begin with indirect exporting through export houses (or direct exporting) rather than a high-risk, capital-intensive wholly owned factory in Bangkok.",
+              "unit": "Case-based (4–5 marks)",
+              "visual_cue": "Stepwise Entry Ladder: Indirect Exporting → Direct Exporting → Licensing/JV → WOS"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Name the three major forms of contract manufacturing.",
+              "type": "short_answer",
+              "marks": 3,
+              "pdf_page": 14,
+              "answer": "1. Production of components (e.g., auto components or shoe uppers). 2. Assembly of components into final products (e.g., hard disk, motherboard into computers). 3. Complete manufacture of products (e.g., garments)."
+            },
+            {
+              "question": "State two limitations of a Joint Venture.",
+              "type": "short_answer",
+              "marks": 2,
+              "pdf_page": 18,
+              "answer": "1. Risk of technology and trade secrets being disclosed to local partners/others. 2. Dual ownership may lead to conflicts and battles for control."
+            },
+            {
+              "question": "What is a 'greenfield venture' in international business?",
+              "type": "mcq",
+              "marks": 1,
+              "pdf_page": 18,
+              "answer": "Setting up a brand-new wholly owned subsidiary from scratch in a foreign country."
+            }
+          ],
+          "success_criteria": [
+            "Evaluate all 5 entry modes on capital required, control, risk, and suitability for SMEs vs MNCs.",
+            "Distinguish licensing from franchising and greenfield ventures from acquisitions.",
+            "Apply entry-mode trade-offs to case studies like Mr. Sudhir Manchanda."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3",
+          "title": "Export Procedure & Export Documentation",
+          "description": "Master the complete 17-step export procedure and every key export document—from proforma invoice, indent, LC, IEC, RCMC, and ECGC to shipping bill, Mate's Receipt, Bill of Lading, and Bill of Exchange.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "17-Step Export Procedure Sequence",
+            "Export Licence Prerequisites: RBI-Authorised Bank, IEC (DGFT), RCMC, ECGC",
+            "Pre-Shipment Finance & Pre-Shipment Inspection (EIA / Export Quality Control Act 1963)",
+            "Excise Clearance & Duty Drawback Scheme",
+            "Customs & Port Documents: Shipping Bill, Carting Order, Mate's Receipt, Bill of Lading / Airway Bill",
+            "Securing Payment: Negotiation of Documents, Sight Draft vs Usance Draft, Letter of Indemnity, Bank Certificate of Payment"
+          ],
+          "subtopics": [
+            "11.3.1 Export Procedure Steps (i) to (vii): Enquiry to Pre-Shipment Inspection (PDF pp. 19–21)",
+            "11.3.1 Export Procedure Steps (viii) to (xiii): Excise, Certificate of Origin, Shipping Space & Customs Clearance (PDF pp. 21–23)",
+            "11.3.1 Export Procedure Steps (xiv) to (xvii): Mate's Receipt, Bill of Lading & Securing Payment (PDF pp. 23–24)",
+            "Major Documents in Export Transactions: Goods, Shipment & Payment Documents (PDF pp. 25–26)"
+          ],
+          "textbook_definitions": [
+            {
+              "term": "Proforma Invoice",
+              "definition": "A quotation sent by the exporter in reply to an enquiry, stating price, quality, grade, size, weight, mode of delivery, packing, and payment terms.",
+              "pdf_page": 19
+            },
+            {
+              "term": "Indent (Export/Import Order)",
+              "definition": "A formal order placed by the importer with the exporter specifying goods description, prices, delivery terms, packing/marking details, and delivery instructions.",
+              "pdf_page": 20
+            },
+            {
+              "term": "Letter of Credit (LC)",
+              "definition": "A guarantee issued by the importer's bank that it will honour payment up to a certain amount of export bills to the bank of the exporter.",
+              "pdf_page": 20
+            },
+            {
+              "term": "Shipping Bill",
+              "definition": "The main document submitted to the Customs Appraiser on the basis of which the customs office grants permission for export.",
+              "pdf_page": 22
+            },
+            {
+              "term": "Mate's Receipt",
+              "definition": "A receipt issued by the commanding officer (mate/captain) of the ship when cargo is loaded on board, stating vessel name, berth, shipment date, package marks, and cargo condition.",
+              "pdf_page": 23
+            },
+            {
+              "term": "Bill of Lading",
+              "definition": "An official receipt issued by the shipping company (in exchange for Mate's Receipt and freight) undertaking to carry goods to the destination port; it is a transferable document of title to the goods.",
+              "pdf_page": 23
+            },
+            {
+              "term": "Duty Drawback",
+              "definition": "Refund of excise duty paid on materials used in manufacturing goods meant for exports, administered by the Directorate of Drawback to make exports price-competitive.",
+              "pdf_page": 22
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Mate's Receipt and Bill of Lading are issued by the same party at the same time.",
+              "correction": "First, the ship's commanding officer (mate/captain) issues the Mate's Receipt upon loading; then the C&F agent surrenders the Mate's Receipt and pays freight to the shipping company, which issues the Bill of Lading.",
+              "pdf_page": 23
+            },
+            {
+              "misconception": "In a Usance Draft, the importer gets the shipping documents only after paying cash immediately.",
+              "correction": "Immediate payment for documents is a Sight Draft (documents against payment); in a Usance Draft (documents against acceptance), documents are handed over when the importer accepts the bill of exchange to pay at a later maturity date (e.g., 3 months).",
+              "pdf_page": 24
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Exercise - Long Answer Q4",
+              "pdf_page": 32,
+              "exact_heading": "11.3.1 Export Procedure",
+              "problem": "Rekha Garments has received an order to export 2,000 men's trousers to Swift Imports Ltd., located in Australia. Discuss the procedure that Rekha Garments would need to go through for executing the export order.",
+              "given": "Confirmed export order (2,000 men's trousers) from Swift Imports Ltd., Australia; 17-step NCERT Export Procedure (PDF pp. 19–24).",
+              "formula": "Export Sequence = Order/LC → Licence (IEC, RCMC, ECGC) → Pre-Shipment (Finance, Production, EIA, Excise, Origin, Space, Packing, Insurance) → Customs/Port (Shipping Bill, Carting Order, Mate's Receipt, Bill of Lading) → Invoice & Payment Negotiation",
+              "substitution": "Phase 1 (Order & Compliance): Having received the enquiry/quotation and indent, Rekha Garments verifies Swift Imports Ltd.'s creditworthiness, obtains a Letter of Credit, and ensures export licence prerequisites (RBI-authorised bank account, IEC from DGFT, RCMC from AEPC, and ECGC registration). Phase 2 (Pre-shipment): Obtains pre-shipment finance, manufactures/procures the 2,000 trousers, secures compulsory pre-shipment inspection from EIA (if applicable), excise clearance/duty drawback, and Certificate of Origin.",
+              "calculation": "Phase 3 (Shipment & Customs): Reserves shipping space (Shipping Order), packs/marks cartons, insures cargo (Marine Insurance), submits 5 copies of Shipping Bill with documents to Customs Appraiser, gets Carting Order from Port Trust, loads cargo to receive Mate's Receipt, and surrenders it with freight to obtain the Bill of Lading. Phase 4 (Payment): Prepares attested invoice and negotiates documents with Bill of Exchange (sight/usance draft) through its bank, receiving payment and Bank Certificate of Payment.",
+              "finalAnswer": "Rekha Garments executes the Australian order sequentially through LC verification, DGFT/AEPC/ECGC registration, pre-shipment finance, production, EIA inspection, excise & origin clearance, shipping/insurance, customs clearance via Shipping Bill, Mate's Receipt → Bill of Lading conversion, and bank negotiation of the Bill of Exchange.",
+              "unit": "6 marks",
+              "visual_cue": "4-Phase Export Pipeline: 1. LC & Licence → 2. Finance & Production → 3. Customs & Bill of Lading → 4. Bank Negotiation"
+            },
+            {
+              "source": "NCERT Exercise - Short Answer Q5 & Q7",
+              "pdf_page": 32,
+              "exact_heading": "11.3.1 Pre-shipment Inspection & Letter of Credit",
+              "problem": "(a) Why is it necessary for an export firm to go in for pre-shipment inspection? (b) What is a Letter of Credit and why does an exporter need it?",
+              "given": "Export Quality Control and Inspection Act, 1963 (p. 21) and Letter of Credit mechanism (pp. 20, 26).",
+              "formula": "Pre-Shipment Inspection → Export Quality Assurance (EIA); Letter of Credit → Bank Payment Guarantee",
+              "substitution": "(a) Under the Export (Quality Control and Inspection) Act, 1963, compulsory inspection by the Export Inspection Agency (EIA) ensures only good-quality, export-worthy products leave India, protecting national trade reputation (exemptions apply to star trading houses, EPZs/SEZs, and 100% EOUs).",
+              "calculation": "(b) A Letter of Credit is a guarantee from the importer's bank to honour export bills up to a fixed limit to the exporter's bank. Exporters need it to eliminate default/non-payment risk from distant overseas buyers and to obtain pre-shipment bank finance easily.",
+              "finalAnswer": "Pre-shipment inspection ensures exported goods meet compulsory quality standards under the 1963 Act, while a Letter of Credit provides a bank-backed payment guarantee that protects the exporter against buyer default.",
+              "unit": "4 marks",
+              "visual_cue": "LC Guarantee Flow: Importer's Bank → (LC Guarantee) → Exporter's Bank → Exporter"
+            },
+            {
+              "source": "NCERT Exercise - Short Answer Q8",
+              "pdf_page": 32,
+              "exact_heading": "11.3.1 Securing Payment",
+              "problem": "Discuss the process involved in securing payment for exports.",
+              "given": "Step (xvii) Securing payment (PDF pp. 23–24).",
+              "formula": "Negotiation of Documents → Bill of Exchange (Sight or Usance Draft) → Immediate Advance (Letter of Indemnity) → Bank Certificate of Payment",
+              "substitution": "1. After shipment, the exporter informs the importer and sends title/clearance documents (certified invoice, bill of lading, packing list, insurance policy, certificate of origin, LC) through its banker. 2. A Bill of Exchange accompanies these documents: either a Sight Draft (documents released only against payment) or a Usance Draft (documents released against acceptance to pay at maturity, e.g., 3 months).",
+              "calculation": "3. The importer's bank remits funds to the exporter's bank; alternatively, the exporter can get immediate payment from its bank by signing a Letter of Indemnity. 4. Finally, the exporter obtains a Bank Certificate of Payment confirming negotiation and receipt of funds under exchange control rules.",
+              "finalAnswer": "Export payment is secured by negotiating shipping documents and a Bill of Exchange (sight or usance draft) through banks, optionally obtaining immediate funds via a Letter of Indemnity, and concluding with a Bank Certificate of Payment.",
+              "unit": "4 marks",
+              "visual_cue": "Payment Timeline: Ship Goods → Send Docs + Bill of Exchange → Sight/Usance Settlement → Bank Certificate of Payment"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Which organisations issue the IEC number and RCMC to Indian exporters?",
+              "type": "short_answer",
+              "marks": 2,
+              "pdf_page": 20,
+              "answer": "IEC (Import Export Code) is issued by the Directorate General of Foreign Trade (DGFT) or Regional Import Export Licensing Authority; RCMC (Registration cum Membership Certificate) is issued by the appropriate Export Promotion Council (e.g., EEPC, AEPC)."
+            },
+            {
+              "question": "What is a Carting Order, and who issues it?",
+              "type": "short_answer",
+              "marks": 2,
+              "pdf_page": 23,
+              "answer": "A Carting Order is an instruction issued by the Superintendent of the port trust to the port gate staff permitting the entry of export cargo inside the dock."
+            },
+            {
+              "question": "What is the air-freight equivalent of a Bill of Lading?",
+              "type": "mcq",
+              "marks": 1,
+              "pdf_page": 23,
+              "answer": "Airway Bill."
+            }
+          ],
+          "success_criteria": [
+            "Recall the 17-step export procedure in exact chronological order.",
+            "Distinguish Mate's Receipt, Shipping Bill, Carting Order, and Bill of Lading.",
+            "Explain Sight Draft vs Usance Draft, Letter of Indemnity, and Bank Certificate of Payment."
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4",
+          "title": "Import Procedure, Import Documents & WTO Context",
+          "description": "Master the 10-step import procedure, distinguish key import documents (Bill of Entry, Import General Manifest, Shipment Advice, Dock Challan), and review WTO's role in promoting cross-border trade.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "10-Step Import Procedure Sequence",
+            "RBI Foreign Exchange Sanction & EXIM Policy Check",
+            "Retirement of Import Documents (Documentary Bill of Exchange)",
+            "Import General Manifest & Unloading of Cargo",
+            "Customs Clearance: Delivery Order, Port Trust Dues Receipt, Bill of Entry, Release Order",
+            "Role of WTO in Reducing Cross-Border Trade Obstacles"
+          ],
+          "subtopics": [
+            "11.3.2 Import Procedure Steps (i) to (vi): Trade Enquiry to Arranging Finance (PDF pp. 24–27)",
+            "11.3.2 Import Procedure Steps (vii) to (x): Shipment Advice, Retirement of Docs & Customs Clearance (PDF pp. 27–29)",
+            "Major Documents Used in an Import Transaction (PDF pp. 29–30)",
+            "WTO & Global Trade Liberalisation Context (PDF pp. 2, 32)"
+          ],
+          "textbook_definitions": [
+            {
+              "term": "Trade Enquiry",
+              "definition": "A written request by an importing firm to an exporter for supply of information regarding the price and terms and conditions on which the exporter is ready to export goods.",
+              "pdf_page": 24
+            },
+            {
+              "term": "Shipment Advice",
+              "definition": "A document dispatched by the overseas supplier to the importer after loading goods on the vessel, containing invoice number, bill of lading/airway bill details, vessel name, sailing date, and goods description.",
+              "pdf_page": 27
+            },
+            {
+              "term": "Retirement of Import Documents",
+              "definition": "The acceptance of a bill of exchange (or payment in case of a sight draft) by the importer at the bank for the purpose of getting delivery of the import title documents.",
+              "pdf_page": 28
+            },
+            {
+              "term": "Import General Manifest",
+              "definition": "A document provided by the person in charge of the carrier (ship/aircraft) to the dock or airport officer containing details of imported goods, on the basis of which cargo unloading takes place.",
+              "pdf_page": 28
+            },
+            {
+              "term": "Bill of Entry",
+              "definition": "A form supplied by the customs office and filled in triplicate by the importer at the time of receiving goods for assessment of customs import duty.",
+              "pdf_page": 30
+            },
+            {
+              "term": "Dock Challan",
+              "definition": "A challan or form in which the importer or clearing agent specifies the amount of dock dues payable after customs formalities are completed.",
+              "pdf_page": 30
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Demurrages are customs import duties.",
+              "correction": "Demurrages are penalties charged on imported goods lying uncleared at the port due to delayed payment or clearance; importers arrange finance in advance specifically to avoid demurrages.",
+              "pdf_page": 27
+            },
+            {
+              "misconception": "The importer fills out the Import General Manifest.",
+              "correction": "The Import General Manifest is submitted by the person in charge of the carrier (ship or aircraft) upon arrival to authorise unloading; the importer fills out the Bill of Entry.",
+              "pdf_page": 28
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Exercise - Short Answer Q6",
+              "pdf_page": 32,
+              "exact_heading": "Major Documents used in Import & Export Transactions",
+              "problem": "What is a Bill of Lading? How does it differ from a Bill of Entry?",
+              "given": "Definitions and roles of Bill of Lading (p. 26, 29) and Bill of Entry (p. 29, 30).",
+              "formula": "Key Contrast = Carrier's Receipt & Title of Goods (Bill of Lading) vs Customs Duty Assessment Form (Bill of Entry)",
+              "substitution": "Bill of Lading: Prepared and signed by the shipping company (master of ship) acknowledging receipt of goods on board, undertaking carriage to the destination port, and serving as a freely transferable document of title. Bill of Entry: A customs form filled in triplicate by the importer (or C&F agent) upon cargo arrival.",
+              "calculation": "Differences: (1) Issuer/Preparer: Shipping company issues Bill of Lading; importer fills Bill of Entry supplied by customs. (2) Purpose: Bill of Lading proves shipment and title to goods; Bill of Entry is used by the Customs Appraiser to assess import duty and authorise physical examination and release.",
+              "finalAnswer": "A Bill of Lading is the shipping company's receipt and transferable document of title for goods shipped, whereas a Bill of Entry is a triplicate customs form filed by the importer to assess and pay import duty for cargo clearance.",
+              "unit": "4 marks",
+              "visual_cue": "2-Column Table: Bill of Lading (Shipping Co. | Title Document) vs Bill of Entry (Importer | Customs Duty)"
+            },
+            {
+              "source": "NCERT Exercise - Long Answer Q5",
+              "pdf_page": 32,
+              "exact_heading": "11.3.2 Import Procedure",
+              "problem": "Your firm is planning to import textile machinery from Canada. Describe the procedure involved in importing.",
+              "given": "10-step NCERT Import Procedure for bringing goods into Indian territory (PDF pp. 24–29).",
+              "formula": "Import Sequence = Enquiry → Licence/IEC → RBI Forex → Indent → LC & Finance → Shipment Advice → Document Retirement → Arrival (IGM) → Customs & Release",
+              "substitution": "1. Trade enquiry & Proforma Invoice from Canadian suppliers. 2. Check EXIM policy, obtain import licence (if required), and register with DGFT for IEC number. 3. Apply to an RBI-authorised bank for foreign exchange sanction. 4. Place formal import order/indent specifying machinery specs, price, packing, and shipping. 5. Obtain Letter of Credit from bank and arrange advance finance to avoid port demurrages.",
+              "calculation": "6. Receive Shipment Advice once machinery is loaded in Canada. 7. Retire import documents at the bank by paying (sight draft) or accepting (usance draft) the documentary Bill of Exchange. 8. Carrier submits Import General Manifest upon arrival in India for unloading. 9. Appoint C&F agent for customs clearance: obtain Delivery Order (endorsement on Bill of Lading), pay dock dues for Port Trust Dues Receipt, submit Bill of Entry in triplicate, pay assessed import duty after examination, and obtain the Release Order.",
+              "finalAnswer": "Importing textile machinery from Canada follows 10 sequential steps: trade enquiry, import licence/IEC, RBI forex sanction, indent, Letter of Credit and advance finance, shipment advice, retirement of import documents, Import General Manifest on arrival, and customs clearance via Delivery Order, Port Trust Dues Receipt, Bill of Entry, and Release Order.",
+              "unit": "6 marks",
+              "visual_cue": "10-Step Import Flow: Enquiry → IEC/Forex → Indent/LC → Shipment Advice → Retire Docs → IGM → Bill of Entry → Release"
+            },
+            {
+              "source": "NCERT Exercise - Long Answer Q7 & Section 11.1",
+              "pdf_page": 32,
+              "exact_heading": "11.1 Introduction (WTO Role in International Business)",
+              "problem": "Explain the role of the World Trade Organisation (WTO) in the context of international business as highlighted in CBSE Class 11 Business Studies.",
+              "given": "WTO's role in reducing cross-border trade barriers and integrating national economies (PDF pp. 2–3, 32).",
+              "formula": "WTO Mandate = Lower Cross-Border Obstacles → Fair Multilateral Rules → Integrated Global Village",
+              "substitution": "1. Reducing trade barriers: As noted in Section 11.1 (pp. 2–3), WTO and government reforms have substantially reduced obstacles to cross-border movement of goods and services, integrating national economies into a 'global village'. 2. Rule-based multilateral trading: WTO provides a common institutional framework for international trade agreements, tariff reductions, and non-discriminatory treatment among member nations.",
+              "calculation": "3. Promoting global growth: By lowering tariffs and non-tariff barriers and resolving trade disputes among nations, WTO increases cross-border business interactions, foreign investments, and market access for firms in both developing and developed countries.",
+              "finalAnswer": "WTO promotes international business by lowering cross-border obstacles, establishing rule-based multilateral trade agreements, reducing tariffs/quotas, and integrating national economies into a global market.",
+              "unit": "4–5 marks",
+              "visual_cue": "Global Trade Hub: WTO → Lower Barriers + Fair Rules → Increased Cross-Border Trade & Investment"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What is the role of a Clearing and Forwarding (C&F) agent in import customs clearance?",
+              "type": "short_answer",
+              "marks": 3,
+              "pdf_page": 28,
+              "answer": "Because customs clearance is a tedious process with multiple formalities, importers appoint C&F agents to obtain the Delivery Order, pay dock dues (Port Trust Dues Receipt), file the Bill of Entry with the Customs Appraiser, coordinate physical examination, pay import duty, and secure the Release Order."
+            },
+            {
+              "question": "Why should an importer arrange for finance in advance before the arrival of goods at the port?",
+              "type": "short_answer",
+              "marks": 2,
+              "pdf_page": 27,
+              "answer": "Advance financing ensures prompt payment upon arrival so the importer avoids heavy demurrages (penalties) on imported goods lying uncleared at the port."
+            },
+            {
+              "question": "Which document authorises the unloading of imported cargo at the dock or airport?",
+              "type": "mcq",
+              "marks": 1,
+              "pdf_page": 28,
+              "answer": "Import General Manifest."
+            }
+          ],
+          "success_criteria": [
+            "Sequence all 10 steps of the import procedure accurately.",
+            "Explain the purpose of Trade Enquiry, Shipment Advice, Retirement of Import Documents, Import General Manifest, Delivery Order, Port Trust Dues Receipt, Bill of Entry, and Dock Challan.",
+            "State WTO's role in reducing cross-border trade barriers and integrating global markets."
+          ]
+        }
+      ]
+    }
+  ]
+}

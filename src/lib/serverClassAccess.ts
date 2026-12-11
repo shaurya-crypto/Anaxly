@@ -15,6 +15,7 @@ import {
 } from '@/lib/programAccess'
 import { resolveCanonicalToolSlug } from '@/lib/tools/toolsCatalog'
 import { ensureAndGetUserWallet } from '@/lib/tokens/serverTokenWallet'
+import { hasValidTestUnlockCookie } from '@/lib/testUnlock'
 import type { ModuleCandidate } from '@/lib/schedule/crashCourseSchedule'
 
 export interface ServerModuleAccessResponse extends ModuleAccessResult {
@@ -34,12 +35,16 @@ export async function checkServerModuleAccess(
   moduleId: string,
   opts?: { toolSlug?: string | null }
 ): Promise<ServerModuleAccessResponse> {
-  const [profile, mod, entitlement, wallet] = await Promise.all([
+  const [profile, mod, waitlistEntitlement, wallet, testUnlockAll] = await Promise.all([
     getCachedUserProfile(supabase, user.id),
     getCachedSyllabusModule(supabase, moduleId),
     getWaitlistEntitlementForEmail(user.email),
     ensureAndGetUserWallet(user),
+    hasValidTestUnlockCookie(user.id),
   ])
+  const entitlement: WaitlistEntitlement = testUnlockAll
+    ? { ...waitlistEntitlement, hasCrashCourse: true, testUnlockAll: true }
+    : waitlistEntitlement
 
   const canonicalTool = resolveCanonicalToolSlug(opts?.toolSlug)
   if (canonicalTool) {

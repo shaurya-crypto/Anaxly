@@ -1,0 +1,527 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Accountancy",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Theory Base of Accounting",
+      "session_count": 3,
+      "ncert_pdf_filename": "keac102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "GAAP & Basic Accounting Concepts",
+          "Business Entity & Dual Aspect",
+          "Going Concern, Cost & Consistency",
+          "Conservatism (Prudence) & Matching",
+          "Cash vs Accrual Basis of Accounting",
+          "Accounting Standards (ICAI) & GST"
+        ],
+        "summary_60s": [
+          "GAAP provides uniform rules and guidelines for recording and reporting business transactions so financial statements are reliable and comparable across firms and periods.",
+          "Business Entity separates the owner from the business (capital is an internal liability; drawings reduce capital), while Money Measurement records only monetary transactions.",
+          "Going Concern assumes indefinite operations, enabling depreciation over an asset's useful life rather than charging its full cost in the year of purchase.",
+          "Cost Concept records assets at historical acquisition cost (purchase price plus transport, repairs to make ready, and installation), ensuring objectivity via verifiable documents.",
+          "Dual Aspect states every transaction has a two-fold effect, expressed as the Accounting Equation: Assets = Liabilities + Capital.",
+          "Revenue Recognition records revenue when the legal right to receive arises (point of sale), while Matching pairs expenses with the revenues of the same accounting period.",
+          "Conservatism (Prudence) requires providing for all anticipated losses (e.g., closing stock at lower of cost or market value, provision for doubtful debts) while ignoring unrealised gains.",
+          "Accrual Basis records revenues and expenses when they occur (consistent with Matching), whereas Cash Basis records only actual cash inflows and outflows.",
+          "Accounting Standards issued by ICAI bring uniformity and comparability but cannot override prevailing laws (statutes); GST is a destination-based tax with CGST, SGST, and IGST."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A trader purchased a building 5 years ago for ₹7,00,000, whose present market value is ₹20,00,000. He shows it at ₹20,00,000 in the Balance Sheet. Which accounting concept is violated?",
+            "answer": "Cost Concept (Historical Cost Concept) and Objectivity Concept are violated. Assets must be recorded at their historical acquisition cost (₹7,00,000), not fluctuating market values, so records remain verifiable from purchase documents.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for identifying Cost Concept; 1 mark for explaining historical acquisition cost vs market value."
+          },
+          {
+            "question": "Why is closing stock valued at cost price or market value, whichever is lower?",
+            "answer": "Due to the Conservatism (Prudence) Concept, which follows the policy of playing safe: all anticipated losses are provided for, while unrealised gains are ignored so profits are not overstated.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for naming Conservatism (Prudence) Concept; 1 mark for stating 'provide for all anticipated losses, ignore unrealised gains'."
+          },
+          {
+            "question": "Distinguish between Cash Basis and Accrual Basis of accounting on the basis of compatibility with the Matching Principle.",
+            "answer": "Accrual Basis is compatible with the Matching Principle because revenues and related expenses are recorded in the period in which they occur. Cash Basis is incompatible with the Matching Principle because it records transactions only when cash is actually received or paid.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for Accrual compatibility with Matching; 1 mark for Cash incompatibility with Matching."
+          },
+          {
+            "question": "Why does the owner's capital appear as a liability on the business Balance Sheet?",
+            "answer": "Under the Business Entity Concept, the business and its owner are treated as two separate and distinct entities. Money invested by the owner (capital) is therefore treated as an obligation or liability of the business toward the owner.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Business Entity Concept; 1 mark for explaining separation of owner and business."
+          },
+          {
+            "question": "Which accounting concept justifies treating small stationery items like pencils and erasers as an expense of the period in which they are bought, rather than as an asset?",
+            "answer": "Materiality Concept. When the amount involved is very small and insignificant to influence users' decisions, strict adherence to asset capitalisation is not required.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Materiality Concept; 1 mark for reasoning on small/insignificant amounts."
+          },
+          {
+            "question": "State the two types of GST levied on an intra-state sale of goods worth ₹10,000 at 18% GST, and calculate the tax amounts.",
+            "answer": "Intra-state sales attract CGST (Central GST) and SGST (State GST) equally at 9% each. CGST = 9% of ₹10,000 = ₹900 (to Central Government); SGST = 9% of ₹10,000 = ₹900 (to State Government).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for CGST and SGST at 9% each; 1 mark for ₹900 each."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "GAAP & Fundamental Concepts: Entity, Money Measurement, Going Concern, Period, Cost & Dual Aspect",
+          "description": "This session establishes the need for a sound theory base of accounting, explains Generally Accepted Accounting Principles (GAAP), and covers the first six foundational accounting concepts: Business Entity, Money Measurement, Going Concern, Accounting Period, Cost, and Dual Aspect.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Meaning and dynamic nature of Generally Accepted Accounting Principles (GAAP)",
+            "Business Entity Concept: separation of owner and business (Capital and Drawings)",
+            "Money Measurement Concept and its limitation regarding changing value of money",
+            "Going Concern and Accounting Period Concepts: indefinite life vs periodic reporting",
+            "Cost Concept (historical acquisition cost) and Dual Aspect (Assets = Liabilities + Capital)"
+          ],
+          "subtopics": [
+            "Need for Theory Base of Accounting (Inter-firm & Inter-period Comparability)",
+            "2.1 Generally Accepted Accounting Principles (GAAP) — Concepts vs Conventions",
+            "2.2.1 Business Entity Concept & 2.2.2 Money Measurement Concept",
+            "2.2.3 Going Concern Concept & 2.2.4 Accounting Period Concept",
+            "2.2.5 Cost Concept & 2.2.6 Dual Aspect Concept"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Theory Base of Accounting",
+              "definition": "Consists of principles, concepts, rules and guidelines developed over a period of time to bring uniformity and consistency to the process of accounting and enhance its utility to different users of accounting information.",
+              "si_units": "Not applicable (theoretical framework)"
+            },
+            {
+              "concept": "Generally Accepted Accounting Principles (GAAP)",
+              "definition": "Refers to the rules or guidelines adopted for recording and reporting of business transactions, in order to bring uniformity in the preparation and presentation of financial statements.",
+              "si_units": "Not applicable (accounting rules and guidelines)"
+            },
+            {
+              "concept": "Concept vs Convention",
+              "definition": "Concept refers to the necessary assumptions and ideas which are fundamental to accounting practice, whereas convention connotes customs or traditions as a guide to the preparation of accounting statements.",
+              "si_units": "Not applicable (qualitative distinction)"
+            },
+            {
+              "concept": "Business Entity Concept",
+              "definition": "Assumes that business has a distinct and separate entity from its owners. Accounting records are made from the point of view of the business unit and not that of the owner; capital is treated as a liability to the owner and drawings reduce capital.",
+              "si_units": "Indian Rupee (₹) for capital and drawings"
+            },
+            {
+              "concept": "Money Measurement Concept",
+              "definition": "States that only those transactions and happenings in an organisation which can be expressed in terms of money are to be recorded in the book of accounts, kept in the monetary unit rather than physical units.",
+              "si_units": "Monetary unit: Indian Rupee (₹) and paise"
+            },
+            {
+              "concept": "Going Concern Concept",
+              "definition": "Assumes that a business firm would continue to carry out its operations indefinitely, i.e., for a fairly long period of time, and would not be liquidated in the foreseeable future.",
+              "si_units": "Useful life in years; asset cost in ₹"
+            },
+            {
+              "concept": "Accounting Period Concept",
+              "definition": "Refers to the span of time (normally one year) at the end of which the financial statements of an enterprise are prepared to ascertain profit or loss and the position of assets and liabilities.",
+              "si_units": "Time interval: normally 1 year (12 months); quarterly (3 months) for listed companies"
+            },
+            {
+              "concept": "Cost Concept (Historical Cost)",
+              "definition": "Requires that all assets are recorded in the book of accounts at their purchase price, which includes cost of acquisition, transportation, installation and making the asset ready to use.",
+              "si_units": "Indian Rupee (₹)"
+            },
+            {
+              "concept": "Dual Aspect Concept (Duality Principle)",
+              "definition": "States that every transaction has a dual or two-fold effect and should therefore be recorded at two places, expressed by the fundamental accounting equation: Assets = Liabilities + Capital.",
+              "si_units": "Indian Rupee (₹)"
+            }
+          ],
+          "common_misconceptions": [
+            "Treating the owner's personal assets, personal liabilities, or personal expenses as part of the business books — Business Entity Concept strictly excludes them unless business funds flow in or out.",
+            "Recording qualitative events like appointment of a capable manager, employee morale, or brand image in the books — Money Measurement excludes non-monetary events.",
+            "Recording only the invoice price of a machine and expensing freight, repairs to make it usable, or installation charges — under Cost Concept, all costs up to making the asset ready for use are capitalised.",
+            "Revaluing fixed assets upward to current market price in the Balance Sheet — historical cost remains unchanged year after year.",
+            "Assuming Going Concern means the business will never close; it means the firm is not expected to be liquidated in the foreseeable future, allowing asset cost allocation over its useful life."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Section 2.2.2 Illustration",
+              "pdf_page": 4,
+              "exact_heading": "2.2.2 Money Measurement Concept",
+              "problem": "An organisation has 2 acres of factory land (₹2 crore), an office building with 10 rooms (₹1 crore), 30 personal computers (₹15 lakh), 30 office chairs and tables (₹2 lakh), a bank balance of ₹5 lakh, 20 tons of raw material (₹33 lakh), and 100 cartons of finished goods (₹4 lakh). Explain how these are recorded and compute total assets.",
+              "given": "Land = ₹2,00,00,000; Office building = ₹1,00,00,000; Computers = ₹15,00,000; Chairs & tables = ₹2,00,000; Bank balance = ₹5,00,000; Raw material = ₹33,00,000; Finished goods = ₹4,00,000.",
+              "formula": "Total Assets (in monetary terms) = Sum of monetary values of all assets",
+              "substitution": "Total Assets = ₹2,00,00,000 + ₹1,00,00,000 + ₹15,00,000 + ₹2,00,000 + ₹5,00,000 + ₹33,00,000 + ₹4,00,000",
+              "calculation": "₹2 crore + ₹1 crore + ₹15 lakh + ₹2 lakh + ₹5 lakh + ₹33 lakh + ₹4 lakh = ₹3 crore 59 lakh (₹3,59,00,000). Physical units (acres, rooms, tons, cartons) cannot be added directly.",
+              "finalAnswer": "₹3,59,00,000 (₹3 crore and 59 lakh)",
+              "unit": "₹",
+              "visual_cue": "Convert heterogeneous physical units (acres, rooms, tons, cartons) → homogeneous monetary unit (₹) before summing."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Section 2.2.3 Illustration",
+              "pdf_page": 5,
+              "exact_heading": "2.2.3 Going Concern Concept",
+              "problem": "A firm purchases a personal computer for ₹50,000 with an estimated useful life span of 5 years. How should its cost be charged to the Profit and Loss Account under the Going Concern Concept?",
+              "given": "Cost of personal computer = ₹50,000; Estimated useful life = 5 years.",
+              "formula": "Annual Depreciation Expense = Total Cost ÷ Estimated Useful Life",
+              "substitution": "Annual Expense = ₹50,000 ÷ 5 years",
+              "calculation": "₹50,000 ÷ 5 = ₹10,000 per year for 5 years. Without the continuity assumption, the entire ₹50,000 would have to be charged in the year of purchase.",
+              "finalAnswer": "₹10,000 charged each year for 5 years",
+              "unit": "₹ per year",
+              "visual_cue": "Bundle of services over 5 years → charge only consumed portion (₹10,000 per year) and carry forward remaining balance."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Section 2.2.5 Illustration",
+              "pdf_page": 6,
+              "exact_heading": "2.2.5 Cost Concept",
+              "problem": "In June 2005, Shiva Enterprise purchased an old plant for ₹50 lakh. It spent ₹10,000 on transporting the plant to the factory site, ₹15,000 on repairs for bringing the plant into running position, and ₹25,000 on its installation. At what amount will the plant be recorded in the books of account?",
+              "given": "Purchase price = ₹50,00,000; Transportation = ₹10,000; Repairs to make ready = ₹15,000; Installation = ₹25,000.",
+              "formula": "Recorded Cost of Asset = Purchase Price + Transportation + Pre-use Repairs + Installation",
+              "substitution": "Recorded Cost = ₹50,00,000 + ₹10,000 + ₹15,000 + ₹25,000",
+              "calculation": "₹50,00,000 + ₹50,000 = ₹50,50,000.",
+              "finalAnswer": "₹50,50,000",
+              "unit": "₹",
+              "visual_cue": "Purchase price (₹50,00,000) + all incidental costs to make ready for use (₹50,000) → Historical Cost = ₹50,50,000."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Section 2.2.6 Illustrations",
+              "pdf_page": 7,
+              "exact_heading": "2.2.6 Dual Aspect Concept",
+              "problem": "Show the dual effect on the Accounting Equation for three transactions: (i) Ram starts business with cash ₹50,00,000; (ii) Firm purchases goods worth ₹10,00,000 on cash; (iii) Firm purchases a machine worth ₹30,00,000 on credit from Reliable Industries.",
+              "given": "(i) Capital introduced = ₹50,00,000 cash; (ii) Cash purchase of goods = ₹10,00,000; (iii) Credit purchase of machinery = ₹30,00,000.",
+              "formula": "Assets = Liabilities + Capital",
+              "substitution": "(i) Cash (+₹50,00,000) = Liabilities (0) + Capital (+₹50,00,000); (ii) Stock (+₹10,00,000) − Cash (₹10,00,000) = 0; (iii) Machinery (+₹30,00,000) = Creditors (+₹30,00,000) + Capital (0)",
+              "calculation": "After (i): Assets ₹50,00,000 = Liabilities ₹0 + Capital ₹50,00,000. After (ii): Assets (Cash ₹40,00,000 + Stock ₹10,00,000 = ₹50,00,000) = Liabilities ₹0 + Capital ₹50,00,000. After (iii): Assets (₹80,00,000) = Liabilities (₹30,00,000) + Capital (₹50,00,000).",
+              "finalAnswer": "Assets ₹80,00,000 = Liabilities ₹30,00,000 + Capital ₹50,00,000",
+              "unit": "₹",
+              "visual_cue": "Every transaction affects at least two accounts so Left-Hand Side (Assets) always equals Right-Hand Side (Liabilities + Capital)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Test Your Understanding - I (Q1–Q4)",
+              "pdf_page": 5,
+              "exact_heading": "Test Your Understanding - I",
+              "problem": "Solve the 4 MCQs: (1) During the life-time of an entity, accounting produces financial statements in accordance with which basic accounting concept? (2) When information about two different enterprises has been prepared and presented in a similar manner, the information exhibits which characteristic? (3) A concept that a business enterprise will not be sold or liquidated in the near future is known as what? (4) What are the primary qualities that make accounting information useful for decision-making?",
+              "given": "Options provided in NCERT Test Your Understanding - I (verified with Checklist on page 21).",
+              "formula": "Conceptual identification from GAAP and Basic Accounting Concepts",
+              "substitution": "1 → Accounting period (c); 2 → Comparability (option (d) None of the above, since Verifiability/Relevance/Reliability are listed in (a)–(c)); 3 → Going concern (a); 4 → Reliability and comparability (b).",
+              "calculation": "1. (c) Accounting period; 2. (d) None of the above (the characteristic is Comparability); 3. (a) Going concern; 4. (b) Reliability and comparability.",
+              "finalAnswer": "1. (c), 2. (d), 3. (a), 4. (b)",
+              "unit": "MCQ key",
+              "visual_cue": "Match keyword clues: 'life-time statements' → Accounting period; 'similar manner across two enterprises' → Comparability; 'not liquidated' → Going concern."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Activity 1",
+              "pdf_page": 20,
+              "exact_heading": "Activity 1",
+              "problem": "Ruchica prepared financial statements of 'Friends Gifts' for a ₹5 lakh bank loan: (a) Building bought for ₹7 lakh was shown at present market value ₹20 lakh; (b) Method of stock valuation was changed compared to last year, making stock 15% higher; (c) Whole ₹70,000 spent on a personal computer (expected life 5 years) was charged to current year profits. Advise Ruchica on the mistakes committed.",
+              "given": "Building cost = ₹7,00,000 vs shown at ₹20,00,000; Stock valuation method changed (+15%); PC cost = ₹70,000 (life 5 years) fully charged to current year.",
+              "formula": "Apply Cost Concept, Consistency Concept, and Going Concern Concept",
+              "substitution": "(a) Building should remain at ₹7,00,000 (Cost Concept); (b) Same stock valuation method should be followed or change disclosed (Consistency Concept); (c) Only 1 year's depreciation = ₹70,000 ÷ 5 = ₹14,000 should be charged to current profit, carrying forward ₹56,000 (Going Concern Concept).",
+              "calculation": "(a) Violates Cost Concept (overstates assets by ₹13,00,000). (b) Violates Consistency Concept (distorts inter-period profit comparison). (c) Violates Going Concern Concept (overstates expense by ₹56,000 instead of charging ₹14,000 per year).",
+              "finalAnswer": "Violations of (a) Cost Concept, (b) Consistency Concept, and (c) Going Concern Concept",
+              "unit": "Conceptual analysis",
+              "visual_cue": "3 errors → 3 concepts: Market value building (Cost), Changed stock method (Consistency), Full PC expensed in Year 1 (Going Concern)."
+            }
+          ],
+          "concept_questions": [
+            "Why is it necessary for accountants to assume that a business entity will remain a going concern? (NCERT Short Answer 1, PDF Page 19)",
+            "What is the basic accounting equation, and which concept does it express? (NCERT Short Answer 3, PDF Page 19)",
+            "What is the money measurement concept? Which one factor makes it difficult to compare monetary values of one year with another? (NCERT Long Answer 5, PDF Page 20)",
+            "Explain why personal transactions of the owner are excluded from business books under the Business Entity Concept.",
+            "Why does the Historical Cost Concept bring objectivity into accounting records, and what is its major limitation during rising prices?"
+          ],
+          "success_criteria": [
+            "Define GAAP and distinguish between accounting concepts and conventions.",
+            "Apply Business Entity, Money Measurement, Going Concern, and Accounting Period concepts to real-world scenarios.",
+            "Compute the recorded cost of an asset by including acquisition, transport, pre-use repair, and installation expenses.",
+            "Demonstrate the two-fold effect of transactions using the Accounting Equation: Assets = Liabilities + Capital."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Operational & Modifying Concepts: Revenue Recognition, Matching, Full Disclosure, Consistency, Conservatism, Materiality & Objectivity",
+          "description": "This session covers the remaining seven basic accounting concepts that govern when revenues and expenses are recorded, how financial statements are disclosed and compared, and how accountants handle uncertainty, materiality, and documentary evidence.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Revenue Recognition (Realisation) Concept and its exceptions (long-term construction & hire purchase)",
+            "Matching Concept: pairing expenses incurred with revenues earned in the same period",
+            "Full Disclosure and Consistency Concepts for transparent and comparable financial statements",
+            "Conservatism (Prudence) Concept: provide for all anticipated losses, ignore unrealised gains",
+            "Materiality Concept (small items expensed immediately) and Objectivity Concept (verifiable vouchers)"
+          ],
+          "subtopics": [
+            "2.2.7 Revenue Recognition (Realisation) Concept & 2.2.8 Matching Concept",
+            "2.2.9 Full Disclosure Concept & 2.2.10 Consistency Concept",
+            "2.2.11 Conservatism (Prudence) Concept",
+            "2.2.12 Materiality Concept & 2.2.13 Objectivity Concept",
+            "NCERT Worksheet, Short Answers, Long Answers & Case Study (Activity 2)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Revenue Recognition (Realisation) Concept",
+              "definition": "Requires that the revenue for a business transaction should be included in the accounting records only when it is realised, i.e., when a legal right to receive it arises (point of sale or rendering of service). Rent, commission, and interest are recognised on a time basis.",
+              "si_units": "Indian Rupee (₹)"
+            },
+            {
+              "concept": "Matching Concept",
+              "definition": "States that expenses incurred in an accounting period should be matched with revenues during that period; thus, revenue earned and expenses incurred to earn that revenue must belong to the same accounting period.",
+              "si_units": "Indian Rupee (₹)"
+            },
+            {
+              "concept": "Full Disclosure Concept",
+              "definition": "Requires that all material and relevant facts concerning financial performance of an enterprise must be fully and completely disclosed in the financial statements and their accompanying footnotes.",
+              "si_units": "Not applicable (disclosure standard)"
+            },
+            {
+              "concept": "Consistency Concept",
+              "definition": "States that accounting policies and practices followed by enterprises should be uniform and consistent over a period of time so that financial results of different periods and enterprises are comparable.",
+              "si_units": "Not applicable (comparability principle)"
+            },
+            {
+              "concept": "Conservatism (Prudence) Concept",
+              "definition": "Based on the policy of playing safe, it requires that profits should not be recorded until realised, but all losses—even those with a remote possibility—are to be provided for in the books of account.",
+              "si_units": "Indian Rupee (₹)"
+            },
+            {
+              "concept": "Materiality Concept",
+              "definition": "Requires that accounting should focus on material facts whose knowledge would influence the decision of an informed user of financial statements; immaterial items of very small value need not follow strict capitalisation rules.",
+              "si_units": "Indian Rupee (₹)"
+            },
+            {
+              "concept": "Objectivity Concept",
+              "definition": "Requires that accounting transactions should be recorded in an objective manner, free from the bias of accountants and others, supported by verifiable documents or vouchers such as cash receipts, invoices, and delivery challans.",
+              "si_units": "Not applicable (verification principle)"
+            }
+          ],
+          "common_misconceptions": [
+            "Recording revenue only when cash is received from a credit customer — under Revenue Recognition, credit sales are recorded on the day goods are sold/invoiced and legal right to receive arises.",
+            "Charging the cost of all goods purchased during the year against sales — Matching Concept requires deducting unsold closing stock so only Cost of Goods Sold is matched with sales.",
+            "Thinking Consistency prohibits any change in accounting method — changes are permitted if necessary, provided they are fully disclosed along with their probable effect on financial results.",
+            "Deliberately underestimating assets to create secret reserves — Conservatism protects against overstating profit, but deliberate underestimation is discouraged by NCERT.",
+            "Treating low-cost stationery (pencils, erasers, scales) as fixed assets — Materiality allows writing them off immediately as revenue expense."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Section 2.2.7 Illustration",
+              "pdf_page": 8,
+              "exact_heading": "2.2.7 Revenue Recognition (Realisation) Concept",
+              "problem": "How should the following be treated for the financial year ending March 31, 2017: (i) Rent for March 2017 received in April 2017; (ii) Interest for April 2017 received in advance in March 2017?",
+              "given": "(i) Rent belongs to March 2017 (FY 2016–17), cash received in April 2017; (ii) Interest belongs to April 2017 (FY 2017–18), cash received in March 2017.",
+              "formula": "Time-basis revenue recognition: record income in the accounting period to which it relates, not when cash is received.",
+              "substitution": "(i) March 2017 falls in FY ending March 31, 2017; (ii) April 2017 falls in FY ending March 31, 2018.",
+              "calculation": "(i) Rent for March 2017 is credited to the Profit & Loss Account of FY ending March 31, 2017. (ii) Interest for April 2017 received in advance is excluded from FY 2016–17 and taken to the Profit & Loss Account of FY ending March 31, 2018.",
+              "finalAnswer": "(i) FY ending March 31, 2017; (ii) FY ending March 31, 2018",
+              "unit": "Accounting period",
+              "visual_cue": "Ignore cash receipt date → match rent and interest to the calendar month/period earned."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Test Your Understanding - II",
+              "pdf_page": 11,
+              "exact_heading": "Test Your Understanding - II",
+              "problem": "Fill in the correct accounting concept for all 5 statements: (1) Recognition of expenses in the same period as associated revenues; (2) Tendency of accountants to resolve uncertainty in favour of understating assets/revenues and overstating liabilities/expenses; (3) Revenue is generally recognised at the point of sale; (4) Same accounting method used from one period to the next; (5) Transactions free from bias of accountants and others.",
+              "given": "Five textbook statements from Test Your Understanding - II (verified with Checklist on page 21).",
+              "formula": "Concept-to-definition mapping",
+              "substitution": "1 → Matching; 2 → Conservatism; 3 → Revenue Realisation; 4 → Consistency; 5 → Objectivity.",
+              "calculation": "1. Matching concept; 2. Conservatism; 3. Revenue Realisation; 4. Consistency; 5. Objectivity.",
+              "finalAnswer": "1. Matching, 2. Conservatism, 3. Revenue Realisation, 4. Consistency, 5. Objectivity",
+              "unit": "Concept names",
+              "visual_cue": "Key triggers: 'same period as revenues' → Matching; 'understate assets/overstate liabilities' → Conservatism; 'point of sale' → Revenue Realisation; 'same method' → Consistency; 'free from bias' → Objectivity."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Short Answers Q4",
+              "pdf_page": 19,
+              "exact_heading": "Questions for Practice — Short Answers (Q4)",
+              "problem": "The realisation concept determines when goods sent on credit to customers are included in the sales figure. Which stage is used in practice: (a) dispatched, (b) invoiced, (c) delivered, or (d) paid for? Give reasons.",
+              "given": "Four stages of a credit sale transaction: dispatched, invoiced, delivered, paid for.",
+              "formula": "Revenue Recognition: revenue is realised when legal right to receive cash arises.",
+              "substitution": "When goods are invoiced (b), the seller transfers title/ownership and creates a legal claim against the buyer.",
+              "calculation": "(b) Invoiced. Merely dispatching does not always complete the billing claim, delivery may precede or follow billing, and waiting until payment would violate accrual/realisation for credit sales.",
+              "finalAnswer": "(b) Invoiced",
+              "unit": "MCQ with justification",
+              "visual_cue": "Order received (no sale) → Dispatched → Invoiced (legal right to receive arises → record sale) → Paid for."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Short Answers Q5 (Worksheet i–vii)",
+              "pdf_page": 19,
+              "exact_heading": "Questions for Practice — Short Answers (Q5)",
+              "problem": "Complete the 7-item worksheet: (i) Recording possible debtor default losses; (ii) Business separate from owner; (iii) Everything a firm owns, it owes to somebody; (iv) Using straight line depreciation in consecutive years; (v) Ignoring increase in market value of stock; (vi) Excluding an order received from sales; (vii) Excluding incompetent management from books.",
+              "given": "Seven scenario statements across PDF pages 19 and 20.",
+              "formula": "Identify the governing Basic Accounting Concept for each scenario.",
+              "substitution": "(i) Conservatism (Prudence); (ii) Business Entity; (iii) Dual Aspect; (iv) Consistency; (v) Conservatism (Prudence); (vi) Revenue Recognition (Realisation); (vii) Money Measurement.",
+              "calculation": "Each scenario directly tests one core NCERT concept: (i) anticipated bad debt loss → Conservatism; (ii) owner separation → Business Entity; (iii) Assets = Claims → Dual Aspect; (iv) same depreciation method → Consistency; (v) ignoring unrealised stock gain → Conservatism; (vi) order is not a completed sale → Revenue Recognition; (vii) management incompetence cannot be measured in money → Money Measurement.",
+              "finalAnswer": "(i) Conservatism, (ii) Business Entity, (iii) Dual Aspect, (iv) Consistency, (v) Conservatism, (vi) Revenue Recognition, (vii) Money Measurement",
+              "unit": "Worksheet solutions",
+              "visual_cue": "Distinguish (v) ignoring unrealised gain (Conservatism) from (vi) order not yet invoiced/sold (Revenue Recognition)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Activity 2",
+              "pdf_page": 20,
+              "exact_heading": "Activity 2",
+              "problem": "A customer has filed a suit against a trader for supplying poor quality goods. It is known that the court judgment will be in favour of the customer and the trader will have to pay damages, though the exact amount is not yet certain. The accountant advises ignoring the expected loss until the final judgment. Is the accountant right?",
+              "given": "Lawsuit filed; outcome known to be unfavourable to trader; exact amount of legal damages uncertain; books being finalised.",
+              "formula": "Apply Conservatism (Prudence) Concept and Full Disclosure Concept",
+              "substitution": "Conservatism requires providing for all anticipated losses even if uncertain; Full Disclosure requires disclosing contingent/uncertain liabilities in footnotes.",
+              "calculation": "No, the accountant is NOT right. Under the Conservatism (Prudence) Concept, all anticipated losses—even those whose exact amount is uncertain—must be provided for in the books. Additionally, under the Full Disclosure Concept, the pending lawsuit and estimated liability must be disclosed in the footnotes to the financial statements.",
+              "finalAnswer": "No, the accountant is wrong; Conservatism and Full Disclosure concepts require recognising/disclosing the expected loss",
+              "unit": "Case-based evaluation",
+              "visual_cue": "Anticipated loss (even uncertain amount) → Provide/disclose now; Anticipated gain → Ignore until realised."
+            }
+          ],
+          "concept_questions": [
+            "When should revenue be recognised? Are there exceptions to the general rule? (NCERT Short Answer 2, PDF Page 19)",
+            "Why is it important to adopt a consistent basis for the preparation of financial statements? Explain. (NCERT Long Answer 2, PDF Page 20)",
+            "Discuss the concept based on the premise 'do not anticipate profits but provide for all losses'. (NCERT Long Answer 3, PDF Page 20)",
+            "What is the matching concept? Why should a business concern follow this concept? (NCERT Long Answer 4, PDF Page 20)",
+            "How does the Objectivity Concept support the use of Historical Cost over Market Value?"
+          ],
+          "success_criteria": [
+            "Determine the exact period in which revenues and expenses are recorded under Revenue Recognition and Matching concepts.",
+            "Explain the role of Full Disclosure and Consistency in ensuring true, fair, and comparable financial statements.",
+            "Apply Conservatism (Prudence) to closing stock valuation, doubtful debts, and pending legal liabilities.",
+            "Justify immediate expensing of low-value items using Materiality and documentary verification using Objectivity."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Systems of Accounting, Basis of Accounting, Accounting Standards & GST",
+          "description": "This session compares Double Entry and Single Entry systems, contrasts Cash and Accrual bases of accounting, explains the meaning, benefits, and limitations of Accounting Standards issued by ICAI, and covers Goods and Services Tax (GST) including CGST, SGST, and IGST.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Systems of Accounting: Double Entry System (complete, reliable) vs Single Entry System (incomplete records)",
+            "Basis of Accounting: Cash Basis vs Accrual Basis and link to Matching Principle",
+            "Accounting Standards issued by ICAI: meaning, need, 3 benefits, and 3 limitations",
+            "Goods and Services Tax (GST): destination-based tax, One Country One Tax, CGST, SGST, and IGST",
+            "Characteristics and advantages of GST (removal of cascading effect and input tax credit)"
+          ],
+          "subtopics": [
+            "2.3 Systems of Accounting: Double Entry vs Single Entry System",
+            "2.4 Basis of Accounting: Cash Basis vs Accrual Basis",
+            "2.5 Accounting Standards: Meaning, Need, Benefits & Limitations",
+            "Goods and Services Tax (GST): CGST, SGST, IGST, Characteristics & Advantages",
+            "NCERT Long Answer 1 & GST Numerical Practice (Do it yourself)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Double Entry System",
+              "definition": "A complete system of accounting based on the principle of Dual Aspect, where every transaction has two effects (receiving and giving a benefit), involving at least two accounts so every debit has a corresponding credit.",
+              "si_units": "Not applicable (recording system)"
+            },
+            {
+              "concept": "Single Entry System",
+              "definition": "An incomplete and unsystematic method of maintaining records (lack of system) where only personal accounts and a cash book are maintained, and the two-fold effect of every transaction is not recorded.",
+              "si_units": "Not applicable (incomplete recording system)"
+            },
+            {
+              "concept": "Cash Basis of Accounting",
+              "definition": "An approach where entries in the book of accounts are made only when cash is actually received or paid, and not when the receipt or payment becomes due.",
+              "si_units": "Indian Rupee (₹)"
+            },
+            {
+              "concept": "Accrual Basis of Accounting",
+              "definition": "An approach where revenues and costs are recognised in the period in which they occur rather than when cash is received or paid, distinguishing between receipt of cash and right to receive cash, and payment of cash and legal obligation to pay.",
+              "si_units": "Indian Rupee (₹)"
+            },
+            {
+              "concept": "Accounting Standards",
+              "definition": "Written policy documents and authoritative statements issued by the Institute of Chartered Accountants of India (ICAI) covering recognition, measurement, treatment, presentation, and disclosure of accounting transactions in financial statements.",
+              "si_units": "Not applicable (regulatory standards)"
+            },
+            {
+              "concept": "Goods and Services Tax (GST)",
+              "definition": "A destination-based tax on consumption of goods and services levied at all stages from manufacture up to final consumption with credit of taxes paid at previous stages available as set-off (input tax credit).",
+              "si_units": "Percentage (%) tax rate and Indian Rupee (₹)"
+            },
+            {
+              "concept": "CGST, SGST and IGST",
+              "definition": "CGST (Central GST) and SGST (State GST) are levied concurrently by Centre and State on intra-state supplies; IGST (Integrated GST) is levied by the Centre on inter-state supplies and imports.",
+              "si_units": "Percentage (%) and Indian Rupee (₹)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking Single Entry System records only one aspect of every transaction — in practice, for some transactions only one aspect is recorded, for others both are recorded, and for some none, making it incomplete.",
+            "Using Cash Basis for a trading or corporate business — Cash Basis is incompatible with the Matching Principle; Accrual Basis is the appropriate basis for calculating true profit.",
+            "Believing Accounting Standards can override Indian laws — NCERT explicitly states Accounting Standards cannot override the statute (prevailing laws).",
+            "Charging CGST + SGST on inter-state sales — intra-state sales (within the same state) attract CGST + SGST, whereas inter-state sales (across states) attract IGST.",
+            "Thinking GST increases the tax burden at every stage — GST removes the cascading effect of tax-on-tax by providing input tax credit (set-off) so only value addition is taxed."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Section 2.4 Illustrations",
+              "pdf_page": 13,
+              "exact_heading": "2.4 Basis of Accounting",
+              "problem": "Compare the recording of two transactions under Cash Basis and Accrual Basis: (i) Office rent for December 2014 is paid in January 2015; (ii) Goods are sold on credit in January 2015 and payment is received in April 2015.",
+              "given": "(i) Rent relates to Dec 2014, cash paid Jan 2015; (ii) Sale occurs Jan 2015, cash received April 2015.",
+              "formula": "Cash Basis → date of cash flow; Accrual Basis → period in which transaction occurs/earned",
+              "substitution": "(i) Cash Basis: Jan 2015 vs Accrual Basis: Dec 2014; (ii) Cash Basis: April 2015 vs Accrual Basis: Jan 2015.",
+              "calculation": "Under Cash Basis: rent is recorded in Jan 2015 and credit sale in April 2015 (incompatible with Matching Principle). Under Accrual Basis: rent is recorded as expense of Dec 2014 (outstanding at year-end if Dec is year-end) and sale is recorded as revenue of Jan 2015.",
+              "finalAnswer": "Cash Basis: Jan 2015 & April 2015; Accrual Basis: Dec 2014 & Jan 2015",
+              "unit": "Period of recognition",
+              "visual_cue": "Cash Basis follows cash movement; Accrual Basis follows legal right/obligation and economic occurrence."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Section 2.5 GST Illustrations",
+              "pdf_page": 14,
+              "exact_heading": "Goods and Services Tax (One Country One Tax)",
+              "problem": "Calculate the GST components when applicable GST rate is 18% (9% CGST and 9% SGST): (a) Ramesh in Punjab sells goods worth ₹10,000 to Seema in Punjab; (b) Ramesh in Madhya Pradesh sells goods worth ₹1,00,000 to Anand in Rajasthan.",
+              "given": "(a) Intra-state sale (Punjab → Punjab) = ₹10,000, rate = 18%; (b) Inter-state sale (MP → Rajasthan) = ₹1,00,000, rate = 18%.",
+              "formula": "Intra-state: CGST = 9% × Value, SGST = 9% × Value; Inter-state: IGST = 18% × Value",
+              "substitution": "(a) CGST = 9% × ₹10,000, SGST = 9% × ₹10,000; (b) IGST = 18% × ₹1,00,000",
+              "calculation": "(a) CGST = ₹900 (Central Government) and SGST = ₹900 (Punjab Government), Total GST = ₹1,800. (b) IGST = ₹18,000 (Central Government).",
+              "finalAnswer": "(a) CGST ₹900 + SGST ₹900; (b) IGST ₹18,000",
+              "unit": "₹",
+              "visual_cue": "Same State → split 50-50 into CGST + SGST; Different States → full 18% as IGST."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Do it yourself (GST)",
+              "pdf_page": 16,
+              "exact_heading": "Do it yourself",
+              "problem": "State how GST rates will be applicable (CGST 9%, SGST 9%, IGST 18%) in each situation: (1) Goods worth ₹10,000 sold by Manufacturer 1 in Maharashtra to Dealer A in Maharashtra; (2) Dealer A sells goods worth ₹25,000 to Dealer B in Gujarat; (3) Dealer B sells goods to Sunita in Gujarat worth ₹30,000; (4) Sunita sells goods to Ravindra in Rajasthan worth ₹65,000.",
+              "given": "CGST = 9%, SGST = 9%, IGST = 18%; 4 supply transactions across Maharashtra, Gujarat, and Rajasthan.",
+              "formula": "Intra-state → CGST (9%) + SGST (9%); Inter-state → IGST (18%)",
+              "substitution": "1. MH → MH (Intra): 9% CGST + 9% SGST on ₹10,000; 2. MH → GJ (Inter): 18% IGST on ₹25,000; 3. GJ → GJ (Intra): 9% CGST + 9% SGST on ₹30,000; 4. GJ → RJ (Inter): 18% IGST on ₹65,000.",
+              "calculation": "1. CGST = ₹900, SGST = ₹900 (Total ₹1,800). 2. IGST = ₹4,500. 3. CGST = ₹2,700, SGST = ₹2,700 (Total ₹5,400). 4. IGST = ₹11,700.",
+              "finalAnswer": "1. CGST ₹900 + SGST ₹900; 2. IGST ₹4,500; 3. CGST ₹2,700 + SGST ₹2,700; 4. IGST ₹11,700",
+              "unit": "₹",
+              "visual_cue": "Check origin state vs destination state first: MH=MH (CGST+SGST), MH≠GJ (IGST), GJ=GJ (CGST+SGST), GJ≠RJ (IGST)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 2, Long Answers Q1",
+              "pdf_page": 20,
+              "exact_heading": "Questions for Practice — Long Answers (Q1)",
+              "problem": "'The accounting concepts and accounting standards are generally referred to as the essence of financial accounting'. Comment.",
+              "given": "Statement from NCERT Long Answers Q1.",
+              "formula": "Synthesise role of Basic Accounting Concepts and Accounting Standards (ICAI).",
+              "substitution": "Accounting Concepts provide foundational assumptions (uniformity, objectivity, prudence); Accounting Standards issued by ICAI standardise recognition, measurement, treatment, presentation, and disclosure.",
+              "calculation": "Together, they eliminate arbitrary personal bias, prevent non-comparability, ensure true and fair financial statements, and enable both inter-firm and inter-period comparisons for investors, creditors, and regulators.",
+              "finalAnswer": "Concepts + Standards ensure uniformity, reliability, comparability, and true & fair financial reporting",
+              "unit": "Long-answer framework",
+              "visual_cue": "Concepts (broad working rules) + Standards (ICAI written policy documents) → Comparable & reliable financial statements."
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between Double Entry System and Single Entry System of accounting.",
+            "Why is the Accrual Basis of accounting considered superior to the Cash Basis for most business organisations?",
+            "State any three benefits and three limitations of Accounting Standards issued by ICAI. (PDF Page 14)",
+            "How does GST remove the cascading effect of taxation? Mention any four advantages of GST. (PDF Page 16)",
+            "Differentiate between CGST, SGST, and IGST with suitable examples."
+          ],
+          "success_criteria": [
+            "Compare Double Entry and Single Entry systems on completeness, reliability, and trial balance verification.",
+            "Classify transactions under Cash Basis and Accrual Basis and explain why Cash Basis violates Matching.",
+            "State the meaning, benefits, and statutory limitations of Accounting Standards issued by ICAI.",
+            "Identify CGST, SGST, and IGST applicability and compute GST amounts for intra-state and inter-state transactions."
+          ]
+        }
+      ]
+    }
+  ]
+}

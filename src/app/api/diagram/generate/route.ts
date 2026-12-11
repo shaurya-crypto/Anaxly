@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server'
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
 import { generateOrRefineDiagramWithTier2 } from '@/services/tier2DiagramRefiner'
 import { createAdminClient } from '@/utils/supabase/admin'
+import { createClient } from '@/utils/supabase/server'
+import { isRequestAuthorizedAdmin } from '@/lib/adminAuth'
 import { getCachedSyllabusModule, invalidateModuleCache } from '@/lib/cache/dataCache'
 
 // In-memory LRU cache for generated SVGs to conserve API tokens and render instantly
@@ -27,6 +29,15 @@ const svgCache = new Map<
 
 export async function POST(req: Request) {
   try {
+    const isAdmin = await isRequestAuthorizedAdmin(req)
+    if (!isAdmin) {
+      const supabase = await createClient()
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      }
+    }
+
     const ip = getClientIp(req)
     const ipLimit = checkRateLimit({
       key: `diagram_ip:${ip}`,

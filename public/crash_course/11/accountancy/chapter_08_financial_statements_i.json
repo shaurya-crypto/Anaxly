@@ -1,0 +1,589 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Accountancy",
+      "term": "Final-Term",
+      "chapter_number": 8,
+      "chapter_title": "Financial Statements - I",
+      "session_count": 3,
+      "ncert_pdf_filename": "keac201.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Stakeholders & Information Requirements",
+          "Capital vs Revenue Expenditure & Receipts",
+          "Trading Account, COGS & Gross Profit",
+          "Profit & Loss Account & Operating Profit (EBIT)",
+          "Closing Entries & Opening Entry",
+          "Balance Sheet Grouping & Marshalling"
+        ],
+        "summary_60s": [
+          "Financial statements (Trading and Profit & Loss Account and Balance Sheet) communicate financial performance and financial position to internal users (owners, managers) and external users (government, banks, prospective owners).",
+          "Revenue items (benefiting up to one accounting year) are transferred to Trading and Profit & Loss Account, whereas capital items (benefiting more than one accounting year or creating obligations) appear in the Balance Sheet; deferred revenue expenditure is written off over its benefit period.",
+          "Trading Account ascertains Gross Profit or Gross Loss from basic operational activities: Cost of Goods Sold = Opening Stock + Net Purchases + Direct Expenses − Closing Stock, and Gross Profit = Net Sales − Cost of Goods Sold.",
+          "Profit and Loss Account determines Net Profit or Net Loss by adjusting Gross Profit for indirect expenses and other incomes: Net Profit = Gross Profit + Other Incomes − Indirect Expenses.",
+          "Operating Profit (EBIT) measures profit from normal business operations excluding purely financial and abnormal items: Operating Profit = Net Profit + Non-Operating Expenses − Non-Operating Incomes.",
+          "Balance Sheet is a statement (not an account) of assets, liabilities, and capital on a given date, arranged by marshalling (order of permanence or order of liquidity) and logical grouping, and carried forward next year via an Opening Entry."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why is the distinction between capital and revenue expenditure essential while preparing financial statements?",
+            "answer": "Revenue expenditure is debited to the Trading and Profit & Loss Account to determine profit or loss, whereas capital expenditure is recorded as an asset in the Balance Sheet (subject to depreciation). Misclassifying a revenue expense as capital overstates profit and assets, while treating capital expenditure as revenue understates profit and assets, distorting the true and fair view and tax liability.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for stating Trading/P&L vs Balance Sheet treatment; 1 mark for impact on profit, assets, and true and fair view."
+          },
+          {
+            "question": "State the formula for Cost of Goods Sold (COGS) and explain how closing stock is brought into the books.",
+            "answer": "Cost of Goods Sold = Opening Stock + Net Purchases + Direct Expenses − Closing Stock. Closing stock normally does not appear in the Trial Balance and is brought into the books at year-end via the journal entry: Closing Stock A/c Dr. To Trading A/c, appearing on the credit side of the Trading Account and as a current asset in the Balance Sheet.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for exact COGS formula; 1 mark for Closing Stock A/c Dr. To Trading A/c and dual placement."
+          },
+          {
+            "question": "What is Operating Profit (EBIT), and how is it calculated from Net Profit?",
+            "answer": "Operating Profit (EBIT) is the profit earned from the normal operations and activities of a business before deducting interest and taxes, excluding purely financial and abnormal items. Formula: Operating Profit = Net Profit + Non-Operating Expenses − Non-Operating Incomes.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for defining operating profit (EBIT) excluding financial/abnormal items; 1 mark for exact formula."
+          },
+          {
+            "question": "Differentiate between Packaging Material and Packing Charges in Trading and Profit & Loss Account.",
+            "answer": "Packaging material used in small containers that form an integral part of the product sold is a direct expense debited to the Trading Account. Packing charges for big containers used to transport goods are indirect expenses debited to the Profit and Loss Account.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Packaging Material → Trading A/c (direct); 1 mark for Packing Charges → P&L A/c (indirect)."
+          },
+          {
+            "question": "Distinguish between Order of Permanence and Order of Liquidity in marshalling a Balance Sheet.",
+            "answer": "In the Order of Permanence, the most permanent asset (e.g., Furniture, Land & Building) and most permanent liability (Capital) are placed at the top, followed by less permanent/more liquid items down to Cash. In the Order of Liquidity, the order is reversed: the most liquid asset (Cash) and most urgent short-term liability (Creditors/Bank Overdraft) appear at the top.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Order of Permanence sequence; 1 mark for Order of Liquidity sequence."
+          },
+          {
+            "question": "Why is the Balance Sheet called a statement and not an account, and how are its balances carried forward to the next year?",
+            "answer": "The Balance Sheet is a summary statement of real and personal ledger account balances (assets, liabilities, and capital) remaining open after preparing the Trading and Profit & Loss Account on a specific date, portraying Assets = Capital + Liabilities. Its balances are carried forward to the next accounting year by passing a compound Opening Entry (debiting all Assets and crediting Capital and Liabilities).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for explaining statement of open balances on a date; 1 mark for Opening Entry."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Stakeholders, Capital vs Revenue Items & Financial Statements Overview",
+          "description": "Covers internal and external users of accounting information, the accounting process up to Trial Balance, the distinction between capital, revenue, and deferred revenue expenditure and receipts, the impact of misclassification on profit and assets, and the objectives and Trial Balance classification underlying financial statements.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Internal vs External Stakeholders and their Information Needs",
+            "Capital Expenditure vs Revenue Expenditure vs Deferred Revenue Expenditure",
+            "Capital Receipts vs Revenue Receipts",
+            "Impact of Misclassifying Capital and Revenue Items on Profit and Balance Sheet",
+            "Trial Balance Elements: Assets/Expenses (Debit) vs Equity/Liabilities/Revenue (Credit)"
+          ],
+          "subtopics": [
+            "8.1 Stakeholders and their Information Requirements",
+            "Box 1: Accounting Process (up to Trial Balance)",
+            "8.2.1 Capital, Revenue & Deferred Revenue Expenditure; Expenditure vs Expense",
+            "8.2.2 Capital Receipts & Revenue Receipts",
+            "8.2.3 Importance of Distinction between Capital and Revenue",
+            "8.3 Financial Statements & Analysis of Trial Balance"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Stakeholder",
+              "definition": "Any person associated with the business whose stake may be monetary or non-monetary, active or passive, direct or indirect; stakeholders are classified as internal users (current owners, managers) or external users (government, prospective owners, banks).",
+              "si_units": "Qualitative classification (Internal vs External users)"
+            },
+            {
+              "concept": "Liquidity (Banking Stakeholder Context)",
+              "definition": "The aspect concerned with the form in which business assets are held; liquidity is higher when more assets are held in cash or near-cash form, assuring banks of timely return of principal and interest.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Expenditure",
+              "definition": "Whenever payment and/or incurrence of an outlay are made for a purpose other than the settlement of an existing liability, with the viewpoint that it will give benefits to the business.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Revenue Expenditure",
+              "definition": "Expenditure whose benefit extends up to one accounting period, generally recurring and incurred for the day-to-day conduct and maintenance of earning capacity of the business (e.g., salaries, rent); transferred to Trading and Profit & Loss Account.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Capital Expenditure",
+              "definition": "Non-recurring expenditure whose benefit extends over more than one accounting period, incurred to acquire fixed assets or make additions/extensions that increase earning capacity; recorded in the Balance Sheet subject to depreciation.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Deferred Revenue Expenditure",
+              "definition": "Heavy revenue expenditure (such as a major advertising campaign) that is likely to benefit the business firm for more than one accounting period and is written off over its expected period of benefit.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Expense",
+              "definition": "The part of an expenditure which is perceived to have been used or consumed in the current accounting year (for example, annual depreciation of a fixed asset or current year salaries).",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Capital Receipts",
+              "definition": "Receipts that imply an obligation to return the money (such as additional capital brought in by the owner creating equity, or a bank loan creating a liability) or receipts from the sale of a fixed asset like old machinery or furniture.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Revenue Receipts",
+              "definition": "Receipts that do not incur an obligation to return the money and are not from the sale of fixed assets, such as sales made by the firm and interest on investment received.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Financial Statements",
+              "definition": "Periodic reports prepared from the Trial Balance and additional information—comprising the Trading and Profit & Loss Account (Income Statement) and the Balance Sheet (Position Statement)—to present a true and fair view of financial performance and financial position.",
+              "si_units": "Monetary value in ₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing 'expenditure' with 'expense': expenditure is the total outlay incurred, whereas expense is only the portion consumed during the current accounting year (e.g., ₹ 50,000 spent on furniture is capital expenditure; ₹ 10,000 annual depreciation is the expense).",
+            "Treating repairs and whitewashing at the time of purchasing an old building as revenue expenditure: any expense incurred to bring a newly acquired second-hand asset into usable condition is capital expenditure.",
+            "Classifying sale of old machinery or furniture as a revenue receipt: sale of a fixed asset is a capital receipt, not a revenue receipt.",
+            "Assuming advertising is always revenue expenditure: heavy advertising expected to benefit multiple accounting years is deferred revenue expenditure and is written off over its benefit period.",
+            "Thinking managers are external users: NCERT explicitly classifies both current owners and managers (agents of owners) as internal users, while government, prospective owners, and banks are external users."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Short Answers Q5",
+              "pdf_page": 34,
+              "exact_heading": "Questions for Practice — Short Answers Q5",
+              "problem": "State whether the following statements are items of capital or revenue expenditure: (a) Expenditure incurred on repairs and whitewashing at the time of purchase of an old building in order to make it usable. (b) Expenditure incurred to provide one more exit in a cinema hall in compliance with a government order. (c) Registration fees paid at the time of purchase of a building. (d) Expenditure incurred in the maintenance of a tea garden which will produce tea after four years. (e) Depreciation charged on a plant. (f) The expenditure incurred in erecting a platform on which a machine will be fixed. (g) Advertising expenditure, the benefits of which will last for four years.",
+              "given": "Seven expenditure items from NCERT Short Answers Q5 (note: NCERT prints sub-labels as (a), (b), (a), (b), (c), (d), (e); all seven are evaluated sequentially).",
+              "formula": "Capital Expenditure = Benefit > 1 accounting year or acquires/extends/readies fixed asset for use; Revenue Expenditure = Benefit ≤ 1 accounting year or maintains asset; Deferred Revenue Expenditure = Revenue outlay benefiting multiple years.",
+              "substitution": "Evaluate each item by benefit duration and link to acquiring or readying fixed assets vs routine maintenance/consumption.",
+              "calculation": "(1) Repairs and whitewashing on purchase of old building to make it usable → Capital Expenditure (necessary to put the fixed asset into working condition). (2) Providing one more exit in a cinema hall → Capital Expenditure (adds a permanent structural feature to the building). (3) Registration fees at purchase of a building → Capital Expenditure (incidental cost of acquiring a fixed asset). (4) Maintenance of a tea garden producing tea after four years → Capital Expenditure (or Deferred Revenue Expenditure, as benefits accrue only after 4 years, beyond one accounting period). (5) Depreciation charged on a plant → Revenue Expenditure (allocated annual expense of using the fixed asset in the current year). (6) Erecting a platform to fix a machine → Capital Expenditure (essential installation cost to make the machine ready for use). (7) Advertising expenditure benefiting four years → Deferred Revenue Expenditure (heavy revenue outlay written off over 4 years).",
+              "finalAnswer": "Items 1, 2, 3, 6: Capital Expenditure; Item 4: Capital/Deferred Expenditure; Item 5: Revenue Expenditure; Item 7: Deferred Revenue Expenditure",
+              "unit": "Classification",
+              "visual_cue": "Ask two questions: (1) Does it ready/acquire/extend a fixed asset? (2) Does the benefit last > 1 year?"
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Section 8.2.3",
+              "pdf_page": 5,
+              "exact_heading": "8.2.3 Importance of Distinction between Capital and Revenue",
+              "problem": "Revenues earned during an accounting period are ₹ 10,00,000 and expenses shown are ₹ 8,00,000, giving a profit of ₹ 2,00,000. On scrutiny, a revenue item of ₹ 20,000 (repairs of machinery) was wrongly treated as capital expenditure and debited to Machinery Account. Find the actual expenses, correct profit, and state the effect of the error.",
+              "given": "Revenues = ₹ 10,00,000; Expenses shown = ₹ 8,00,000; Reported Profit = ₹ 2,00,000; Repairs of machinery wrongly capitalised = ₹ 20,000.",
+              "formula": "Actual Expenses = Expenses Shown + Omitted Revenue Expense; Correct Profit = Revenues − Actual Expenses",
+              "substitution": "Actual Expenses = ₹ 8,00,000 + ₹ 20,000; Correct Profit = ₹ 10,00,000 − Actual Expenses",
+              "calculation": "Actual Expenses = ₹ 8,00,000 + ₹ 20,000 = ₹ 8,20,000. Correct Profit = ₹ 10,00,000 − ₹ 8,20,000 = ₹ 1,80,000. Overstatement of profit = ₹ 2,00,000 − ₹ 1,80,000 = ₹ 20,000 (Machinery asset was also overstated by ₹ 20,000).",
+              "finalAnswer": "Actual Expenses = ₹ 8,20,000; Correct Profit = ₹ 1,80,000 (Profit was overstated by ₹ 20,000)",
+              "unit": "₹",
+              "visual_cue": "Treating Revenue Expense as Capital Asset → Expenses understated → Profit overstated and Assets overstated."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Section 8.2.1",
+              "pdf_page": 4,
+              "exact_heading": "8.2.1 Expenditure",
+              "problem": "A business purchases furniture for ₹ 50,000 which is expected to be used for 5 years. Identify the capital expenditure and the annual revenue expense (depreciation) to be charged to the Profit and Loss Account.",
+              "given": "Cost of furniture (Capital Expenditure) = ₹ 50,000; Expected useful life = 5 years.",
+              "formula": "Annual Depreciation Expense = Cost of Asset ÷ Expected Useful Life (in years)",
+              "substitution": "Annual Depreciation Expense = ₹ 50,000 ÷ 5",
+              "calculation": "₹ 50,000 ÷ 5 = ₹ 10,000 per year.",
+              "finalAnswer": "Capital Expenditure = ₹ 50,000; Annual Expense (Depreciation) = ₹ 10,000 per year",
+              "unit": "₹",
+              "visual_cue": "Total outlay (₹ 50,000) is Capital Expenditure; annual consumed portion (₹ 10,000) is Depreciation Expense."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Example 1",
+              "pdf_page": 7,
+              "exact_heading": "Analysis of Trial Balance of Ankit as on March 31, 2026",
+              "problem": "Classify the 14 accounts in Ankit's Trial Balance (total ₹ 1,62,000) into Assets, Equity, Liabilities, Revenues, and Expenses.",
+              "given": "Debit balances: Cash ₹ 1,000, Bank ₹ 5,000, Wages ₹ 8,000, Salaries ₹ 25,000, Furniture ₹ 15,000, Rent of building ₹ 13,000, Debtors ₹ 15,500, Bad debts ₹ 4,500, Purchases ₹ 75,000. Credit balances: Capital ₹ 12,000, Sales ₹ 1,25,000, Creditors ₹ 15,000, 10% Long-term loan ₹ 5,000, Commission received ₹ 5,000.",
+              "formula": "Debit Balances = Assets + Expenses/Losses; Credit Balances = Equity + Liabilities + Revenues/Gains",
+              "substitution": "Group each of the 14 accounts by nature and verify Debit Total = Credit Total.",
+              "calculation": "Assets (₹ 36,500): Cash ₹ 1,000 + Bank ₹ 5,000 + Furniture ₹ 15,000 + Debtors ₹ 15,500. Expenses (₹ 1,25,500): Wages ₹ 8,000 + Salaries ₹ 25,000 + Rent of building ₹ 13,000 + Bad debts ₹ 4,500 + Purchases ₹ 75,000. Total Debits = ₹ 36,500 + ₹ 1,25,500 = ₹ 1,62,000. Equity (₹ 12,000): Capital ₹ 12,000. Liabilities (₹ 20,000): Creditors ₹ 15,000 + 10% Long-term loan ₹ 5,000. Revenues (₹ 1,30,000): Sales ₹ 1,25,000 + Commission received ₹ 5,000. Total Credits = ₹ 12,000 + ₹ 20,000 + ₹ 1,30,000 = ₹ 1,62,000.",
+              "finalAnswer": "Debits = Assets (₹ 36,500) + Expenses (₹ 1,25,500) = ₹ 1,62,000; Credits = Equity (₹ 12,000) + Liabilities (₹ 20,000) + Revenues (₹ 1,30,000) = ₹ 1,62,000",
+              "unit": "₹",
+              "visual_cue": "Expenses and Revenues go to Trading & P&L A/c; Assets, Equity, and Liabilities go to Balance Sheet."
+            }
+          ],
+          "concept_questions": [
+            "Why is a bank interested in both the profitability and the liquidity of a business?",
+            "Distinguish between capital expenditure and revenue expenditure on any three bases (purpose, earning capacity, and accounting treatment).",
+            "What happens to Net Profit and Total Assets if the purchase of office furniture is wrongly recorded in the Purchases Account?",
+            "Give two examples each of capital receipts and revenue receipts from a sole proprietorship business.",
+            "Which books of original entry record repeated transactions of the same nature, and where are residual entries recorded?"
+          ],
+          "success_criteria": [
+            "Classify stakeholders into internal and external users and state their specific accounting information needs.",
+            "Distinguish accurately between capital expenditure, revenue expenditure, and deferred revenue expenditure, as well as capital and revenue receipts.",
+            "Explain the effect of capital-revenue misclassification on Net Profit and Balance Sheet totals.",
+            "Classify Trial Balance items into Assets, Liabilities, Capital, Revenues, and Expenses."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Trading Account, COGS, Profit & Loss Account, Operating Profit (EBIT) & Closing Entries",
+          "description": "Covers preparation of the Trading Account and Profit & Loss Account, direct vs indirect expenses, computation of Cost of Goods Sold (COGS) and Gross Profit, Closing Entries, Net Profit, and Operating Profit (EBIT).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Direct Expenses vs Indirect Expenses (Trading A/c vs P&L A/c)",
+            "Cost of Goods Sold (COGS) and Closing Stock Adjustment Entry",
+            "Gross Profit and Net Profit Equations",
+            "Closing Entries for Expenses, Revenues, Returns, and Net Profit/Loss",
+            "Operating Profit (EBIT) vs Net Profit"
+          ],
+          "subtopics": [
+            "8.4.1 Relevant Items in Trading and Profit and Loss Account (Debit & Credit sides)",
+            "8.4.2 Closing Entries",
+            "8.4.3 Concept of Gross Profit and Net Profit",
+            "8.4.4 Cost of Goods Sold and Closing Stock — Trading Account Revisited",
+            "8.5 Operating Profit (EBIT)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Trading Account",
+              "definition": "The first part of the income statement that ascertains the result (Gross Profit or Gross Loss) from basic operational activities—manufacturing, purchasing, and selling of goods.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Direct Expenses",
+              "definition": "All expenses directly connected with the manufacture, purchase of goods, and bringing them to the point of sale (e.g., wages, carriage inwards, freight inwards, factory lighting, coal, gas, water, fuel, royalty on production, dock and clearing charges, packaging material).",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Indirect Expenses",
+              "definition": "Expenses incurred on administration, office, selling, and distribution (such as salaries, office rent, repairs, bad debts, carriage outwards, packing charges, advertisement, interest paid) that are debited to the Profit and Loss Account.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Gross Profit",
+              "definition": "The excess of Net Sales over Cost of Goods Sold (or excess of sales and closing stock over opening stock, net purchases, and direct expenses); transferred from Trading Account to the credit of Profit and Loss Account.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Cost of Goods Sold (COGS)",
+              "definition": "The cost attributable to goods actually sold during the accounting period: Cost of Goods Sold = Opening Stock + Net Purchases + Direct Expenses − Closing Stock.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Net Profit",
+              "definition": "The excess of Gross Profit plus Other Incomes over Indirect Expenses and Losses in the Profit and Loss Account; transferred to the Capital Account in the Balance Sheet.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Operating Profit (EBIT)",
+              "definition": "Profit earned through the normal operations and activities of the business (excess of operating revenue over operating expenses), excluding purely financial items (like interest) and abnormal items (like loss by fire); equal to Profit Before Interest and Tax.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Closing Entries",
+              "definition": "Journal entries passed at the end of the accounting year to close nominal accounts (revenues, expenses, gains, losses, returns) by transferring their balances to the Trading Account or Profit and Loss Account.",
+              "si_units": "Journal entries in ₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Debiting Carriage Outwards or Office Rent to the Trading Account: only Carriage Inwards (on purchases) and Factory Rent are direct expenses; Carriage Outwards (on sales) and Office Rent go to the Profit and Loss Account.",
+            "Treating 'Salaries and Wages' as a direct expense: when 'Salaries' comes first ('Salaries and Wages'), it is treated as an indirect expense in the Profit and Loss Account; when 'Wages' comes first ('Wages and Salaries'), it is treated as a direct expense in the Trading Account.",
+            "Including Salaries when computing Cost of Goods Available for Sale or COGS: Salaries are indirect administrative expenses (P&L A/c), NOT direct expenses.",
+            "Deducting abnormal losses like 'Loss due to fire' when calculating Operating Profit: Operating Profit excludes abnormal items and purely financial expenses/incomes.",
+            "Forgetting to subtract Sales Return from Sales and Purchases Return from Purchases before computing Net Sales and Net Purchases."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Illustration 3",
+              "pdf_page": 15,
+              "exact_heading": "Illustration 3",
+              "problem": "Prepare a Trading Account of M/s Anjali from the following information related to March 31, 2026: Opening stock ₹ 60,000; Purchases ₹ 3,00,000; Sales ₹ 7,50,000; Purchases return ₹ 18,000; Sales return ₹ 30,000; Carriage on purchases ₹ 12,000; Carriage on sales ₹ 15,000; Factory rent ₹ 18,000; Office rent ₹ 18,000; Dock and Clearing charges ₹ 48,000; Freight and Octroi ₹ 6,500; Coal, Gas and Water ₹ 10,000.",
+              "given": "Opening stock = ₹ 60,000; Purchases = ₹ 3,00,000; Purchases return = ₹ 18,000; Sales = ₹ 7,50,000; Sales return = ₹ 30,000; Direct expenses: Carriage on purchases ₹ 12,000, Factory rent ₹ 18,000, Dock & Clearing ₹ 48,000, Freight & Octroi ₹ 6,500, Coal, Gas & Water ₹ 10,000. Indirect expenses (excluded from Trading A/c): Carriage on sales ₹ 15,000, Office rent ₹ 18,000.",
+              "formula": "Net Sales = Sales − Sales Return; Net Purchases = Purchases − Purchases Return; Gross Profit = Net Sales − (Opening Stock + Net Purchases + Direct Expenses)",
+              "substitution": "Net Sales = ₹ 7,50,000 − ₹ 30,000; Net Purchases = ₹ 3,00,000 − ₹ 18,000; Direct Expenses = ₹ 12,000 + ₹ 18,000 + ₹ 48,000 + ₹ 6,500 + ₹ 10,000",
+              "calculation": "Net Sales = ₹ 7,20,000. Net Purchases = ₹ 2,82,000. Direct Expenses = ₹ 94,500. Total Debit = ₹ 60,000 + ₹ 2,82,000 + ₹ 94,500 = ₹ 4,36,500. Gross Profit = ₹ 7,20,000 − ₹ 4,36,500 = ₹ 2,83,500 (Trading A/c total = ₹ 7,20,000).",
+              "finalAnswer": "Gross Profit = ₹ 2,83,500",
+              "unit": "₹",
+              "visual_cue": "Exclude Carriage on sales (₹ 15,000) and Office rent (₹ 18,000) from Trading A/c—they belong to P&L A/c."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Illustration 4",
+              "pdf_page": 16,
+              "exact_heading": "Illustration 4",
+              "problem": "Prepare a Profit and Loss Account for the year ending March 31, 2026 from: Gross profit ₹ 60,000; Rent ₹ 5,000; Salary ₹ 15,000; Commission paid ₹ 7,000; Interest paid on loan ₹ 5,000; Advertising ₹ 4,000; Discount received ₹ 3,000; Printing and stationery ₹ 2,000; Legal charges ₹ 5,000; Bad debts ₹ 1,000; Depreciation ₹ 2,000; Interest received ₹ 4,000; Loss by fire ₹ 3,000.",
+              "given": "Credit side: Gross profit ₹ 60,000, Discount received ₹ 3,000, Interest received ₹ 4,000. Debit side: Rent ₹ 5,000, Salary ₹ 15,000, Commission ₹ 7,000, Interest on loan ₹ 5,000, Advertising ₹ 4,000, Printing & Stationery ₹ 2,000, Legal charges ₹ 5,000, Bad debts ₹ 1,000, Depreciation ₹ 2,000, Loss by fire ₹ 3,000.",
+              "formula": "Net Profit = (Gross Profit + Other Incomes) − Indirect Expenses & Losses",
+              "substitution": "Total Credits = ₹ 60,000 + ₹ 3,000 + ₹ 4,000; Total Debits = ₹ 5,000 + ₹ 15,000 + ₹ 7,000 + ₹ 5,000 + ₹ 4,000 + ₹ 2,000 + ₹ 5,000 + ₹ 1,000 + ₹ 2,000 + ₹ 3,000",
+              "calculation": "Total Credits = ₹ 67,000. Total Debits = ₹ 49,000. Net Profit (transferred to Capital Account) = ₹ 67,000 − ₹ 49,000 = ₹ 18,000.",
+              "finalAnswer": "Net Profit = ₹ 18,000",
+              "unit": "₹",
+              "visual_cue": "P&L Credit total = ₹ 67,000; P&L Debit total before Net Profit = ₹ 49,000; balancing figure = ₹ 18,000."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Illustration 5",
+              "pdf_page": 19,
+              "exact_heading": "Illustration 5",
+              "problem": "Compute Cost of Goods Sold and prepare Trading Account from: Sales ₹ 20,00,000; Purchases ₹ 15,00,000; Wages ₹ 1,00,000; Stock (Apr. 01, 2016) ₹ 3,00,000; Stock (March 31, 2017) ₹ 4,00,000; Freight inwards ₹ 1,00,000.",
+              "given": "Opening stock = ₹ 3,00,000; Purchases = ₹ 15,00,000; Freight inwards = ₹ 1,00,000; Wages = ₹ 1,00,000; Closing stock = ₹ 4,00,000; Sales = ₹ 20,00,000.",
+              "formula": "Cost of Goods Sold = Opening Stock + Purchases + Direct Expenses − Closing Stock; Gross Profit = Sales − Cost of Goods Sold",
+              "substitution": "COGS = ₹ 3,00,000 + ₹ 15,00,000 + ₹ 1,00,000 + ₹ 1,00,000 − ₹ 4,00,000",
+              "calculation": "Cost of Goods Available for Sale = ₹ 20,00,000. Less Closing Stock (₹ 4,00,000) → COGS = ₹ 16,00,000. Trading A/c Credit = ₹ 20,00,000 + ₹ 4,00,000 = ₹ 24,00,000; Debit = ₹ 20,00,000 → Gross Profit = ₹ 4,00,000.",
+              "finalAnswer": "Cost of Goods Sold = ₹ 16,00,000; Gross Profit = ₹ 4,00,000",
+              "unit": "₹",
+              "visual_cue": "Verify: Sales (₹ 20,00,000) − COGS (₹ 16,00,000) = Gross Profit (₹ 4,00,000)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Illustration 7",
+              "pdf_page": 22,
+              "exact_heading": "Illustration 7",
+              "problem": "Ascertain Gross Profit, Operating Profit and Net Profit for the year ended March 31, 2026 from: Sales ₹ 75,250; Purchases ₹ 32,250; Opening stock ₹ 7,600; Sales return ₹ 1,250; Purchases return ₹ 250; Rent ₹ 300; Stationery & printing ₹ 250; Salaries ₹ 3,000; Misc. expenses ₹ 200; Travelling expenses ₹ 500; Advertisement ₹ 1,800; Commission paid ₹ 150; Office expenses ₹ 1,600; Wages ₹ 2,600; Profit on sale of investment ₹ 500; Depreciation ₹ 800; Dividend on investment ₹ 2,500; Loss on sale of old furniture ₹ 300; Closing stock ₹ 8,000.",
+              "given": "Net Sales = ₹ 74,000; Net Purchases = ₹ 32,000; Opening stock = ₹ 7,600; Wages = ₹ 2,600; Closing stock = ₹ 8,000; Operating expenses = Rent ₹ 300 + Stationery ₹ 250 + Salaries ₹ 3,000 + Misc. ₹ 200 + Travelling ₹ 500 + Advertisement ₹ 1,800 + Commission ₹ 150 + Office ₹ 1,600 + Depreciation ₹ 800; Non-operating incomes = Profit on sale of investment ₹ 500 + Dividend ₹ 2,500; Non-operating expense = Loss on sale of old furniture ₹ 300.",
+              "formula": "Gross Profit = (Net Sales + Closing Stock) − (Opening Stock + Net Purchases + Wages); Operating Profit = Gross Profit − Operating Expenses; Net Profit = Operating Profit + Non-Operating Incomes − Non-Operating Expenses",
+              "substitution": "GP = (₹ 74,000 + ₹ 8,000) − (₹ 7,600 + ₹ 32,000 + ₹ 2,600); Operating Expenses = ₹ 8,600; Non-Op Incomes = ₹ 3,000; Non-Op Expense = ₹ 300",
+              "calculation": "Gross Profit = ₹ 82,000 − ₹ 42,200 = ₹ 39,800. Operating Profit = ₹ 39,800 − ₹ 8,600 = ₹ 31,200. Net Profit = ₹ 31,200 + ₹ 500 + ₹ 2,500 − ₹ 300 = ₹ 33,900.",
+              "finalAnswer": "Gross Profit = ₹ 39,800; Operating Profit = ₹ 31,200; Net Profit = ₹ 33,900",
+              "unit": "₹",
+              "visual_cue": "Three-stage P&L cascade: Trading A/c (GP ₹ 39,800) → Operating P&L (EBIT ₹ 31,200) → Non-operating section (NP ₹ 33,900)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Numerical Question 2",
+              "pdf_page": 35,
+              "exact_heading": "Numerical Questions — Q2",
+              "problem": "From the balances of M/s Ahuja and Nanda, calculate (a) Cost of goods available for sale, (b) Cost of goods sold during the year, and (c) Gross Profit: Opening stock ₹ 25,000; Credit purchases ₹ 7,50,000; Cash purchases ₹ 3,00,000; Credit sales ₹ 12,00,000; Cash sales ₹ 4,00,000; Wages ₹ 1,00,000; Salaries ₹ 1,40,000; Closing stock ₹ 30,000; Sales return ₹ 50,000; Purchases return ₹ 10,000.",
+              "given": "Opening stock = ₹ 25,000; Total Purchases = ₹ 7,50,000 + ₹ 3,00,000 = ₹ 10,50,000; Purchases return = ₹ 10,000; Wages = ₹ 1,00,000; Closing stock = ₹ 30,000; Total Sales = ₹ 12,00,000 + ₹ 4,00,000 = ₹ 16,00,000; Sales return = ₹ 50,000. (Salaries ₹ 1,40,000 is an indirect expense, excluded).",
+              "formula": "Cost of Goods Available for Sale = Opening Stock + Net Purchases + Direct Expenses; COGS = Cost of Goods Available for Sale − Closing Stock; Gross Profit = Net Sales − COGS",
+              "substitution": "Net Purchases = ₹ 10,50,000 − ₹ 10,000 = ₹ 10,40,000; Net Sales = ₹ 16,00,000 − ₹ 50,000 = ₹ 15,50,000",
+              "calculation": "(a) Cost of Goods Available for Sale = ₹ 25,000 + ₹ 10,40,000 + ₹ 1,00,000 = ₹ 11,65,000. (b) Cost of Goods Sold = ₹ 11,65,000 − ₹ 30,000 = ₹ 11,35,000. (c) Gross Profit = ₹ 15,50,000 − ₹ 11,35,000 = ₹ 4,15,000.",
+              "finalAnswer": "(a) ₹ 11,65,000; (b) ₹ 11,35,000; (c) ₹ 4,15,000",
+              "unit": "₹",
+              "visual_cue": "Trap alert: Ignore Salaries (₹ 1,40,000) because it is an indirect expense belonging to P&L A/c."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Numerical Question 3",
+              "pdf_page": 35,
+              "exact_heading": "Numerical Questions — Q3",
+              "problem": "Calculate Gross Profit and Operating Profit for M/s Rajiv & Sons for the year ended March 31, 2026: Opening stock ₹ 50,000; Net sales ₹ 11,00,000; Net purchases ₹ 6,00,000; Direct expenses ₹ 60,000; Administration expenses ₹ 45,000; Selling and distribution expenses ₹ 65,000; Loss due to fire ₹ 20,000; Closing stock ₹ 70,000.",
+              "given": "Opening stock = ₹ 50,000; Net sales = ₹ 11,00,000; Net purchases = ₹ 6,00,000; Direct expenses = ₹ 60,000; Closing stock = ₹ 70,000; Operating expenses = ₹ 45,000 + ₹ 65,000; Abnormal loss = Loss due to fire ₹ 20,000.",
+              "formula": "Gross Profit = (Net Sales + Closing Stock) − (Opening Stock + Net Purchases + Direct Expenses); Operating Profit = Gross Profit − Operating Expenses",
+              "substitution": "GP = (₹ 11,00,000 + ₹ 70,000) − (₹ 50,000 + ₹ 6,00,000 + ₹ 60,000); Operating Expenses = ₹ 45,000 + ₹ 65,000",
+              "calculation": "Gross Profit = ₹ 11,70,000 − ₹ 7,10,000 = ₹ 4,60,000. Operating Expenses = ₹ 1,10,000. Operating Profit = ₹ 4,60,000 − ₹ 1,10,000 = ₹ 3,50,000 (Loss due to fire ₹ 20,000 is abnormal, hence excluded from Operating Profit).",
+              "finalAnswer": "Gross Profit = ₹ 4,60,000; Operating Profit = ₹ 3,50,000",
+              "unit": "₹",
+              "visual_cue": "Exclude Loss due to fire (₹ 20,000) when computing Operating Profit."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Numerical Question 4",
+              "pdf_page": 35,
+              "exact_heading": "Numerical Questions — Q4",
+              "problem": "Operating profit earned by M/s Arora & Sachdeva in 2025-26 was ₹ 17,00,000. Its non-operating incomes were ₹ 1,50,000 and non-operating expenses were ₹ 3,75,000. Calculate the amount of Net Profit earned by the firm.",
+              "given": "Operating Profit = ₹ 17,00,000; Non-operating incomes = ₹ 1,50,000; Non-operating expenses = ₹ 3,75,000.",
+              "formula": "Net Profit = Operating Profit + Non-Operating Incomes − Non-Operating Expenses",
+              "substitution": "Net Profit = ₹ 17,00,000 + ₹ 1,50,000 − ₹ 3,75,000",
+              "calculation": "₹ 18,50,000 − ₹ 3,75,000 = ₹ 14,75,000.",
+              "finalAnswer": "₹ 14,75,000",
+              "unit": "₹",
+              "visual_cue": "Rearrange Operating Profit = Net Profit + Non-Op Expenses − Non-Op Incomes to solve for Net Profit."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Numerical Question 5",
+              "pdf_page": 35,
+              "exact_heading": "Numerical Questions — Q5",
+              "problem": "From the Trial Balance extract of M/s Bhola & Sons as on March 31, 2026 (Opening stock ₹ 2,00,000; Purchases ₹ 8,10,000; Sales ₹ 10,10,000; Closing Stock ₹ 3,00,000), record the necessary closing journal entries and show how the items appear in the Trading and Profit & Loss Account and Balance Sheet.",
+              "given": "Opening stock = ₹ 2,00,000; Purchases = ₹ 8,10,000; Sales = ₹ 10,10,000; Closing stock = ₹ 3,00,000.",
+              "formula": "Closing entries transfer debit balances (Opening Stock, Purchases) to Trading A/c Dr., credit balance (Sales) to Trading A/c Cr., and bring Closing Stock into books via Closing Stock A/c Dr. To Trading A/c.",
+              "substitution": "Pass 4 journal entries and compute Gross Profit = (Sales + Closing Stock) − (Opening Stock + Purchases).",
+              "calculation": "Journal Entries: (1) Trading A/c Dr. ₹ 10,10,000 To Opening Stock A/c ₹ 2,00,000 To Purchases A/c ₹ 8,10,000. (2) Sales A/c Dr. ₹ 10,10,000 To Trading A/c ₹ 10,10,000. (3) Closing Stock A/c Dr. ₹ 3,00,000 To Trading A/c ₹ 3,00,000. (4) Trading A/c Dr. ₹ 3,00,000 To Profit and Loss A/c ₹ 3,00,000 (Gross Profit = ₹ 13,10,000 − ₹ 10,10,000 = ₹ 3,00,000). Trading A/c shows Opening stock ₹ 2,00,000 and Purchases ₹ 8,10,000 on Dr. side; Sales ₹ 10,10,000 and Closing stock ₹ 3,00,000 on Cr. side; Gross profit c/d ₹ 3,00,000. Profit & Loss A/c shows Gross profit b/d ₹ 3,00,000 on Cr. side. Balance Sheet shows Closing stock ₹ 3,00,000 under Current Assets.",
+              "finalAnswer": "Gross Profit = ₹ 3,00,000; Closing Stock (₹ 3,00,000) appears on Trading A/c (Cr.) and Balance Sheet Assets",
+              "unit": "₹",
+              "visual_cue": "Closing Stock outside the Trial Balance appears TWICE: Trading A/c (Cr.) and Balance Sheet (Assets)."
+            }
+          ],
+          "concept_questions": [
+            "Why is Opening Stock debited and Closing Stock credited in the Trading Account?",
+            "State the difference between Carriage Inwards and Carriage Outwards in terms of their placement in Final Accounts.",
+            "Write the closing journal entries for Purchases Return, Sales Return, and transfer of Net Loss to Capital Account.",
+            "How is Operating Profit (EBIT) related to Gross Profit and Net Profit?",
+            "Under what circumstances does a business suffer a Gross Loss in the Trading Account?"
+          ],
+          "success_criteria": [
+            "Classify direct and indirect expenses accurately between the Trading Account and Profit & Loss Account.",
+            "Compute Cost of Goods Available for Sale, Cost of Goods Sold, Gross Profit, Operating Profit (EBIT), and Net Profit.",
+            "Pass complete closing journal entries for nominal accounts, returns, closing stock, and net profit/loss.",
+            "Prepare Trading and Profit & Loss Accounts in proper T-format with 'for the year ended ...' heading."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Balance Sheet, Grouping & Marshalling, Comprehensive Final Accounts & Opening Entry",
+          "description": "Covers the nature and format of the Balance Sheet, classification of Assets and Liabilities (Current, Fixed, Intangible, Investments, Long-term Liabilities, Capital, Drawings, Income Tax), Grouping and Marshalling (Order of Permanence vs Order of Liquidity), comprehensive Trading, P&L and Balance Sheet problems, and the Opening Entry.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Balance Sheet as a Position Statement (Assets = Capital + Liabilities)",
+            "Classification of Balance Sheet Items (Current vs Fixed, Intangible, Investments, Drawings)",
+            "Marshalling of Assets and Liabilities: Order of Permanence vs Order of Liquidity",
+            "Grouping of Assets and Liabilities under Logical Heads",
+            "Opening Entry for Carrying Forward Balances to the Next Year"
+          ],
+          "subtopics": [
+            "8.6.1 Preparing Balance Sheet (Horizontal Format)",
+            "8.6.2 Relevant Items in the Balance Sheet",
+            "8.6.3 Marshalling and Grouping of Assets and Liabilities",
+            "8.7 Opening Entry",
+            "Comprehensive Illustrations & Back-Exercise Problems"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Balance Sheet",
+              "definition": "A statement prepared at the end of the accounting period (after Trading and Profit & Loss Account) showing the financial position of the business—its assets (debit balances, right-hand side) and liabilities including capital (credit balances, left-hand side)—at a given date.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Current Assets",
+              "definition": "Assets which are either in the form of cash or can be converted into cash within a year (e.g., cash in hand, cash at bank, bills receivable, stock of raw materials/semi-finished/finished goods, sundry debtors, short-term investments, prepaid expenses).",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Current Liabilities",
+              "definition": "Liabilities expected to be paid within a year, usually out of current assets (e.g., bank overdraft, bills payable, sundry creditors, short-term loans, outstanding expenses).",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Fixed Assets",
+              "definition": "Assets held on a long-term basis in the business and not acquired for the purpose of resale (e.g., land, building, plant and machinery, furniture and fixtures); sometimes called Fixed Block or Block Capital.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Intangible Assets",
+              "definition": "Assets which cannot be seen or touched, such as Goodwill, Patents, and Trademarks.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Long-term Liabilities",
+              "definition": "All liabilities other than current liabilities, usually payable after one year from the date of the Balance Sheet (e.g., long-term loans from banks and financial institutions).",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Drawings",
+              "definition": "Amount withdrawn by the proprietor, which reduces the Capital balance; closed by transferring to the Capital Account and shown as a deduction from Capital in the Balance Sheet.",
+              "si_units": "Monetary value in ₹"
+            },
+            {
+              "concept": "Marshalling of Assets and Liabilities",
+              "definition": "Arrangement of assets and liabilities in the Balance Sheet in a particular order—either in the Order of Permanence (most permanent at top) or in the Order of Liquidity (most liquid at top).",
+              "si_units": "Structural arrangement"
+            },
+            {
+              "concept": "Grouping of Assets and Liabilities",
+              "definition": "Putting together items of similar nature under a common heading in the Balance Sheet (such as Owners Funds, Non-Current Liabilities, Current Liabilities, Non-Current Assets, Current Assets).",
+              "si_units": "Structural classification"
+            },
+            {
+              "concept": "Opening Entry",
+              "definition": "A journal entry passed at the beginning of the next accounting year to open the asset, liability, and capital accounts carried forward from the previous year's Balance Sheet.",
+              "si_units": "Journal entry in ₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Treating Income Tax of a sole proprietor as a business expense in the Profit and Loss Account: in a sole proprietorship, Income Tax is a personal liability of the proprietor and is deducted from Capital alongside Drawings (as shown in Illustration 8).",
+            "Confusing 'Sales tax collected' with 'Sales tax paid': Sales tax collected is a liability payable to the government (Balance Sheet Liabilities side), whereas Sales tax paid is an indirect expense (P&L Debit side).",
+            "Showing 'Apprenticeship premium' or 'Bad debts recovered' on the debit side: both are indirect incomes/gains credited to the Profit and Loss Account.",
+            "Heading the Balance Sheet 'for the year ended ...': a Balance Sheet is a snapshot on a specific date, so it must be headed 'as at March 31, 2026' (or 'as on ...'), never 'for the year ended ...'.",
+            "Reversing the order of Permanence vs Liquidity: in Order of Permanence, Fixed Assets and Capital come first; in Order of Liquidity, Cash and Creditors/Bank Overdraft come first."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Fig. 8.10(a), (b), (c) & Section 8.7",
+              "pdf_page": 27,
+              "exact_heading": "8.6.3 Marshalling and Grouping of Assets and Liabilities & 8.7 Opening Entry",
+              "problem": "Present Ankit's Balance Sheet as at March 31, 2026 (Capital ₹ 12,000 + Net Profit ₹ 4,500 = ₹ 16,500; 10% Long-term loan ₹ 5,000; Creditors ₹ 15,000; Furniture ₹ 15,000; Debtors ₹ 15,500; Bank ₹ 5,000; Cash ₹ 1,000) in (i) Order of Permanence, (ii) Order of Liquidity, (iii) Logical Grouping, and (iv) pass the Opening Entry for the next year.",
+              "given": "Capital (adjusted) = ₹ 16,500; 10% Long-term loan = ₹ 5,000; Creditors = ₹ 15,000; Furniture = ₹ 15,000; Debtors = ₹ 15,500; Bank = ₹ 5,000; Cash = ₹ 1,000.",
+              "formula": "Balance Sheet Total = Total Liabilities + Capital = Total Assets; Opening Entry: All Assets A/c Dr. To Capital A/c To Liabilities A/c",
+              "substitution": "Check equality: ₹ 16,500 + ₹ 5,000 + ₹ 15,000 = ₹ 36,500; ₹ 15,000 + ₹ 15,500 + ₹ 5,000 + ₹ 1,000 = ₹ 36,500.",
+              "calculation": "(i) Order of Permanence: Liabilities → Capital ₹ 16,500, 10% Long-term loan ₹ 5,000, Creditors ₹ 15,000; Assets → Furniture ₹ 15,000, Debtors ₹ 15,500, Bank ₹ 5,000, Cash ₹ 1,000. (ii) Order of Liquidity: Liabilities → Creditors ₹ 15,000, 10% Long-term loan ₹ 5,000, Capital ₹ 16,500; Assets → Cash ₹ 1,000, Bank ₹ 5,000, Debtors ₹ 15,500, Furniture ₹ 15,000. (iii) Logical Grouping: Owners Funds (Capital ₹ 16,500), Non-Current Liabilities (Long-term loan ₹ 5,000), Current Liabilities (Creditors ₹ 15,000); Non-Current Assets (Furniture ₹ 15,000), Current Assets (Debtors ₹ 15,500, Bank ₹ 5,000, Cash ₹ 1,000). (iv) Opening Entry (PDF page 32): Furniture A/c Dr. ₹ 15,000, Debtors A/c Dr. ₹ 15,500, Bank's A/c Dr. ₹ 5,000, Cash A/c Dr. ₹ 1,000 To Capital A/c ₹ 16,500 To 10% Long-term loan A/c ₹ 5,000 To Creditors A/c ₹ 15,000.",
+              "finalAnswer": "Balance Sheet Total = ₹ 36,500; Opening Entry Debits = Credits = ₹ 36,500",
+              "unit": "₹",
+              "visual_cue": "Permanence: Fixed/Capital at top → Cash/Creditors at bottom. Liquidity: exact mirror reverse."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Illustration 8",
+              "pdf_page": 29,
+              "exact_heading": "Illustration 8",
+              "problem": "Prepare Trading and Profit and Loss Account and Balance Sheet for the year ended March 31, 2026 from the balances including: Purchases less return ₹ 1,60,000; Sales less return ₹ 5,20,000; Carriage on goods purchased ₹ 8,000; Commission on purchases ₹ 2,000; Manufacturing expenses ₹ 42,000; Factory lighting ₹ 4,400; Dock & Clearing charges ₹ 5,200; Carriage on goods sold ₹ 3,500; Advertisement ₹ 7,000; Excise duty ₹ 6,000; Postage & Telegram ₹ 800; Fire Insurance Premium ₹ 3,600; Office expenses ₹ 7,200; Audit fees ₹ 2,700; Repairs to plant ₹ 2,200; Incidental trade expenses ₹ 3,200; Sales tax paid ₹ 12,000; Discount allowed ₹ 2,700; Interest on investment ₹ 4,500; Discount on purchases ₹ 3,400; Capital ₹ 1,00,000; Drawings ₹ 8,000; Income tax ₹ 24,000; Bank overdraft ₹ 30,000; Creditors ₹ 61,000; Cash in hand ₹ 2,500; Debtors ₹ 80,000; Stock at the end ₹ 76,000; Investment ₹ 30,000; Motor car ₹ 60,000; Plant ₹ 1,53,900; Patents ₹ 12,000.",
+              "given": "Stock at the end (₹ 76,000) is inside the Trial Balance (appears ONLY in Balance Sheet Assets, NOT in Trading A/c Cr.). Income tax ₹ 24,000 and Drawings ₹ 8,000 are both personal deductions from Capital.",
+              "formula": "Gross Profit = Sales less return − (Purchases less return + Direct Expenses); Net Profit = Gross Profit + Other Incomes − Indirect Expenses; Closing Capital = Opening Capital + Net Profit − Drawings − Income Tax",
+              "substitution": "Trading Dr. = ₹ 1,60,000 + ₹ 2,000 + ₹ 8,000 + ₹ 42,000 + ₹ 4,400 + ₹ 5,200 = ₹ 2,21,600; P&L Cr. = GP + ₹ 4,500 + ₹ 3,400; P&L Dr. = ₹ 3,500 + ₹ 7,000 + ₹ 6,000 + ₹ 800 + ₹ 3,600 + ₹ 7,200 + ₹ 2,700 + ₹ 2,200 + ₹ 3,200 + ₹ 12,000 + ₹ 2,700 = ₹ 50,900",
+              "calculation": "Gross Profit = ₹ 5,20,000 − ₹ 2,21,600 = ₹ 2,98,400. P&L Credit Total = ₹ 2,98,400 + ₹ 7,900 = ₹ 3,06,300. Net Profit = ₹ 3,06,300 − ₹ 50,900 = ₹ 2,55,400. Closing Capital = ₹ 1,00,000 + ₹ 2,55,400 − ₹ 8,000 − ₹ 24,000 = ₹ 3,23,400. Balance Sheet Liabilities = ₹ 3,23,400 + ₹ 30,000 + ₹ 61,000 = ₹ 4,14,400. Balance Sheet Assets = ₹ 2,500 + ₹ 80,000 + ₹ 76,000 + ₹ 30,000 + ₹ 60,000 + ₹ 1,53,900 + ₹ 12,000 = ₹ 4,14,400.",
+              "finalAnswer": "Gross Profit = ₹ 2,98,400; Net Profit = ₹ 2,55,400; Balance Sheet Total = ₹ 4,14,400",
+              "unit": "₹",
+              "visual_cue": "Crucial NCERT rule: Stock at the end inside Trial Balance goes ONLY to Balance Sheet Assets; Income tax is deducted from Capital."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Illustration 9",
+              "pdf_page": 31,
+              "exact_heading": "Illustration 9",
+              "problem": "Prepare Trading and Profit and Loss Account and Balance Sheet for the year ended March 31, 2026 from: Opening stock ₹ 15,310; Purchases ₹ 82,400; Sales ₹ 2,56,000; Returns (Dr.) ₹ 4,000; Returns (Cr.) ₹ 2,400; Factory rent ₹ 18,000; Custom duty ₹ 11,500; Coal, gas & power ₹ 6,000; Wages and salary ₹ 36,600; Production expenses ₹ 2,600; Carriage ₹ 8,700; Discount (Dr.) ₹ 7,500; Commission (Cr.) ₹ 1,200; Bad debts ₹ 5,850; Bad debts recovered ₹ 2,000; Apprenticeship premium ₹ 4,800; Administrative expenses ₹ 5,000; Capital ₹ 2,50,000; Drawings ₹ 48,000; Sundry debtors ₹ 57,000; Sundry creditors ₹ 12,000; Depreciation ₹ 4,200; Charity ₹ 500; Cash balance ₹ 4,460; Bank balance ₹ 4,000; Bank charges ₹ 180; Establishment expenses ₹ 3,600; Plant ₹ 42,000; Leasehold building ₹ 1,50,000; Sales tax collected ₹ 2,000; Goodwill ₹ 20,000; Patents ₹ 10,000; Trademark ₹ 5,000; Loan (Cr.) ₹ 25,000; Interest on loan ₹ 3,000; Closing stock ₹ 25,400.",
+              "given": "Returns (Dr.) ₹ 4,000 is Sales Return; Returns (Cr.) ₹ 2,400 is Purchases Return. Closing stock (₹ 25,400) is outside Trial Balance. Apprenticeship premium ₹ 4,800 and Bad debts recovered ₹ 2,000 are P&L Credits; Sales tax collected ₹ 2,000 is a Balance Sheet Liability.",
+              "formula": "Net Sales = ₹ 2,56,000 − ₹ 4,000 = ₹ 2,52,000; Net Purchases = ₹ 82,400 − ₹ 2,400 = ₹ 80,000",
+              "substitution": "Trading Cr. = ₹ 2,52,000 + ₹ 25,400 = ₹ 2,77,400; Trading Dr. = ₹ 15,310 + ₹ 80,000 + ₹ 18,000 + ₹ 11,500 + ₹ 6,000 + ₹ 36,600 + ₹ 2,600 + ₹ 8,700 = ₹ 1,78,710",
+              "calculation": "Gross Profit = ₹ 2,77,400 − ₹ 1,78,710 = ₹ 98,690. P&L Cr. = ₹ 98,690 + ₹ 1,200 + ₹ 2,000 + ₹ 4,800 = ₹ 1,06,690. P&L Dr. = ₹ 7,500 + ₹ 5,850 + ₹ 5,000 + ₹ 4,200 + ₹ 500 + ₹ 180 + ₹ 3,600 + ₹ 3,000 = ₹ 29,830. Net Profit = ₹ 1,06,690 − ₹ 29,830 = ₹ 76,860. Closing Capital = ₹ 2,50,000 + ₹ 76,860 − ₹ 48,000 = ₹ 2,78,860. Balance Sheet Liabilities = ₹ 2,000 + ₹ 12,000 + ₹ 25,000 + ₹ 2,78,860 = ₹ 3,17,860. Balance Sheet Assets = ₹ 4,460 + ₹ 4,000 + ₹ 57,000 + ₹ 25,400 + ₹ 1,50,000 + ₹ 42,000 + ₹ 10,000 + ₹ 20,000 + ₹ 5,000 = ₹ 3,17,860.",
+              "finalAnswer": "Gross Profit = ₹ 98,690; Net Profit = ₹ 76,860; Balance Sheet Total = ₹ 3,17,860",
+              "unit": "₹",
+              "visual_cue": "Returns (Dr.) = Sales Return; Returns (Cr.) = Purchases Return; Wages and salary → Trading A/c."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Numerical Question 6",
+              "pdf_page": 36,
+              "exact_heading": "Numerical Questions — Q6",
+              "problem": "Prepare Trading and Profit and Loss Account and Balance Sheet as on March 31, 2026 from: Machinery ₹ 27,000; Sundry debtors ₹ 21,600; Drawings ₹ 2,700; Purchases ₹ 58,500; Wages ₹ 15,000; Sundry expenses ₹ 600; Rent & taxes ₹ 1,350; Carriage inwards ₹ 450; Bank ₹ 4,500; Opening stock ₹ 6,000; Capital ₹ 60,000; Bills payable ₹ 2,800; Sundry creditors ₹ 1,400; Sales ₹ 73,500; Closing stock ₹ 22,400.",
+              "given": "Trading Cr.: Sales ₹ 73,500, Closing stock ₹ 22,400. Trading Dr.: Opening stock ₹ 6,000, Purchases ₹ 58,500, Wages ₹ 15,000, Carriage inwards ₹ 450. P&L Dr.: Sundry expenses ₹ 600, Rent & taxes ₹ 1,350. Balance Sheet: Capital ₹ 60,000, Drawings ₹ 2,700, Bills payable ₹ 2,800, Sundry creditors ₹ 1,400, Machinery ₹ 27,000, Sundry debtors ₹ 21,600, Bank ₹ 4,500, Closing stock ₹ 22,400.",
+              "formula": "Gross Profit = (Sales + Closing Stock) − (Opening Stock + Purchases + Wages + Carriage Inwards); Net Profit = Gross Profit − (Sundry Expenses + Rent & Taxes)",
+              "substitution": "Trading Cr. = ₹ 73,500 + ₹ 22,400; Trading Dr. = ₹ 6,000 + ₹ 58,500 + ₹ 15,000 + ₹ 450",
+              "calculation": "Gross Profit = ₹ 95,900 − ₹ 79,950 = ₹ 15,950. Net Profit = ₹ 15,950 − (₹ 600 + ₹ 1,350) = ₹ 14,000. Closing Capital = ₹ 60,000 + ₹ 14,000 − ₹ 2,700 = ₹ 71,300. Balance Sheet Liabilities = ₹ 71,300 + ₹ 2,800 + ₹ 1,400 = ₹ 75,500. Balance Sheet Assets = ₹ 27,000 + ₹ 21,600 + ₹ 4,500 + ₹ 22,400 = ₹ 75,500.",
+              "finalAnswer": "Gross Profit = ₹ 15,950; Net Profit = ₹ 14,000; Balance Sheet Total = ₹ 75,500",
+              "unit": "₹",
+              "visual_cue": "Clean foundational final accounts check: Assets (₹ 75,500) = Liabilities + Closing Capital (₹ 75,500)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Numerical Question 9",
+              "pdf_page": 37,
+              "exact_heading": "Numerical Questions — Q9",
+              "problem": "Prepare Trading Account, Profit and Loss Account and Balance Sheet of Mr. Deepak as on March 31, 2026 from: Drawings ₹ 36,000; Insurance ₹ 3,000; General expenses ₹ 29,000; Rent and taxes ₹ 14,400; Lighting (factory) ₹ 2,800; Travelling expenses ₹ 7,400; Cash in hand ₹ 12,600; Bills receivable ₹ 5,000; Sundry debtors ₹ 1,04,000; Furniture ₹ 16,000; Plant & Machinery ₹ 1,80,000; Opening stock ₹ 40,000; Purchases ₹ 1,60,000; Sales return ₹ 6,000; Carriage inwards ₹ 7,200; Carriage outwards ₹ 1,600; Wages ₹ 84,000; Salaries ₹ 53,000; Capital ₹ 2,50,000; Bills payable ₹ 3,600; Creditors ₹ 50,000; Discount received ₹ 10,400; Purchases return ₹ 8,000; Sales ₹ 4,40,000; Closing stock ₹ 35,000.",
+              "given": "Net Sales = ₹ 4,40,000 − ₹ 6,000 = ₹ 4,34,000; Net Purchases = ₹ 1,60,000 − ₹ 8,000 = ₹ 1,52,000; Closing stock = ₹ 35,000.",
+              "formula": "Gross Profit = (Net Sales + Closing Stock) − (Opening Stock + Net Purchases + Lighting (factory) + Carriage Inwards + Wages); Net Profit = Gross Profit + Discount Received − Indirect Expenses",
+              "substitution": "Trading Cr. = ₹ 4,34,000 + ₹ 35,000 = ₹ 4,69,000; Trading Dr. = ₹ 40,000 + ₹ 1,52,000 + ₹ 2,800 + ₹ 7,200 + ₹ 84,000 = ₹ 2,86,000",
+              "calculation": "Gross Profit = ₹ 4,69,000 − ₹ 2,86,000 = ₹ 1,83,000. P&L Cr. = ₹ 1,83,000 + ₹ 10,400 = ₹ 1,93,400. P&L Dr. = ₹ 3,000 + ₹ 29,000 + ₹ 14,400 + ₹ 7,400 + ₹ 1,600 + ₹ 53,000 = ₹ 1,08,400. Net Profit = ₹ 1,93,400 − ₹ 1,08,400 = ₹ 85,000. Closing Capital = ₹ 2,50,000 + ₹ 85,000 − ₹ 36,000 = ₹ 2,99,000. Balance Sheet Liabilities = ₹ 2,99,000 + ₹ 3,600 + ₹ 50,000 = ₹ 3,52,600. Balance Sheet Assets = ₹ 12,600 + ₹ 5,000 + ₹ 1,04,000 + ₹ 16,000 + ₹ 1,80,000 + ₹ 35,000 = ₹ 3,52,600.",
+              "finalAnswer": "Gross Profit = ₹ 1,83,000; Net Profit = ₹ 85,000; Balance Sheet Total = ₹ 3,52,600",
+              "unit": "₹",
+              "visual_cue": "Distinguish Carriage inwards (Trading) vs Carriage outwards (P&L) and Lighting (factory) (Trading)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 8, Numerical Question 12",
+              "pdf_page": 39,
+              "exact_heading": "Numerical Questions — Q12",
+              "problem": "Prepare Trading and Profit and Loss Account and Balance Sheet of M/s Royal Traders as on March 31, 2026 from: Stock (Opening) ₹ 20,000; Cash ₹ 5,000; Bank ₹ 10,000; Carriage on purchases ₹ 1,500; Purchases ₹ 1,90,000; Drawings ₹ 9,000; Wages ₹ 55,000; Machinery ₹ 1,00,000; Debtors ₹ 27,000; Postage ₹ 300; Sundry expenses ₹ 1,700; Rent ₹ 4,500; Furniture ₹ 35,000; Sales ₹ 2,45,000; Creditors ₹ 10,000; Bills payable ₹ 4,000; Capital ₹ 2,00,000; Closing stock ₹ 8,000.",
+              "given": "Trading Dr.: Opening stock ₹ 20,000 + Purchases ₹ 1,90,000 + Carriage on purchases ₹ 1,500 + Wages ₹ 55,000 = ₹ 2,66,500. Trading Cr.: Sales ₹ 2,45,000 + Closing stock ₹ 8,000 = ₹ 2,53,000.",
+              "formula": "Gross Loss = Trading Debit Total − Trading Credit Total; Net Loss = Gross Loss + Indirect Expenses; Closing Capital = Opening Capital − Net Loss − Drawings",
+              "substitution": "Gross Loss = ₹ 2,66,500 − ₹ 2,53,000; Indirect Expenses = ₹ 300 + ₹ 1,700 + ₹ 4,500",
+              "calculation": "Gross Loss = ₹ 13,500 (carried to P&L Debit side). Net Loss = ₹ 13,500 + ₹ 300 + ₹ 1,700 + ₹ 4,500 = ₹ 20,000 (transferred to Capital A/c). Closing Capital = ₹ 2,00,000 − ₹ 20,000 − ₹ 9,000 = ₹ 1,71,000. Balance Sheet Liabilities = ₹ 1,71,000 + ₹ 10,000 + ₹ 4,000 = ₹ 1,85,000. Balance Sheet Assets = ₹ 5,000 + ₹ 10,000 + ₹ 1,00,000 + ₹ 27,000 + ₹ 35,000 + ₹ 8,000 = ₹ 1,85,000.",
+              "finalAnswer": "Gross Loss = ₹ 13,500; Net Loss = ₹ 20,000; Balance Sheet Total = ₹ 1,85,000",
+              "unit": "₹",
+              "visual_cue": "Loss case: Gross Loss c/d appears on Trading Cr., transfers to P&L Dr., and Net Loss reduces Capital."
+            }
+          ],
+          "concept_questions": [
+            "Why is a Balance Sheet prepared 'as at' a specific date rather than 'for the year ended'?",
+            "How are Investments valued in the Balance Sheet if their market price is lower than cost price on the Balance Sheet date?",
+            "Distinguish between Grouping and Marshalling of assets and liabilities in a Balance Sheet.",
+            "Why is Income Tax deducted from Capital in the Balance Sheet of a sole proprietorship (Illustration 8)?",
+            "What is the purpose of passing an Opening Entry at the beginning of the next accounting year?"
+          ],
+          "success_criteria": [
+            "Classify Balance Sheet items into Current Assets, Fixed Assets, Intangible Assets, Investments, Current Liabilities, Long-term Liabilities, Capital, and Drawings.",
+            "Arrange a Balance Sheet in both Order of Permanence and Order of Liquidity, and apply logical grouping.",
+            "Prepare complete Trading Account, Profit & Loss Account, and Balance Sheet from a Trial Balance with Closing Stock.",
+            "Pass the Opening Entry to carry forward Balance Sheet balances into the next accounting period."
+          ]
+        }
+      ]
+    }
+  ]
+}

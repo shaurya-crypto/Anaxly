@@ -1,0 +1,423 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics",
+      "term": "Final-Term",
+      "chapter_number": 7,
+      "chapter_title": "Index Numbers",
+      "session_count": 2,
+      "ncert_pdf_filename": "kest107.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "board_weightage_marks": 2,
+        "high_yield_tags": [
+          "Simple Aggregative & Price Relatives Index",
+          "Laspeyre's & Paasche's Weighted Price Index",
+          "Consumer Price Index (CPI) & Real Wage",
+          "Wholesale Price Index (WPI) & Inflation",
+          "Index of Industrial Production (IIP) & Sensex",
+          "Issues in Constructing Index Numbers"
+        ],
+        "summary_60s": [
+          "An index number is a statistical device for measuring relative changes in the magnitude of a group of related variables over two different situations, conventionally expressed as a percentage with base period = 100.",
+          "Unweighted methods—Simple Aggregative P₀₁ = (ΣP₁ ÷ ΣP₀) × 100 and Simple Average of Price Relatives P₀₁ = (1 ÷ n) × Σ[(P₁ ÷ P₀) × 100]—ignore relative importance of items.",
+          "Weighted aggregative indices assign quantity weights: Laspeyre's index uses base-period quantities (q₀) while Paasche's index uses current-period quantities (q₁); weighted price relatives use expenditure value shares (W) via P₀₁ = ΣWR ÷ ΣW.",
+          "CPI measures average change in retail prices (cost of living) and is used by the RBI (All-India Combined CPI, base 2012 = 100) for inflation targeting and wage adjustment; WPI (base 2011–12 = 100) measures wholesale goods prices only (excluding services) and Headline Inflation.",
+          "IIP (base 2011–12 = 100) is a quantity index computed via Laspeyre's formula covering Mining (14.4%), Manufacturing (77.6%), and Electricity (8.0%), with Eight Core Industries holding 40.27% weight; Sensex (base 1978–79) tracks 30 leading stocks across 13 sectors.",
+          "Reliable index construction requires a clear purpose, representative items, a normal and recent base year, an appropriate formula, and trustworthy data; CPI helps compute purchasing power of money (1 ÷ CPI) and real wage = (Money wage ÷ CPI) × 100."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Distinguish between Laspeyre's price index and Paasche's price index.",
+            "answer": "Laspeyre's price index uses base-period quantities (q₀) as weights: P₀₁ = (ΣP₁q₀ ÷ ΣP₀q₀) × 100. Paasche's price index uses current-period quantities (q₁) as weights: P₀₁ = (ΣP₁q₁ ÷ ΣP₀q₁) × 100.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for base-period quantity weights and formula of Laspeyre's index; 1 mark for current-period quantity weights and formula of Paasche's index."
+          },
+          {
+            "question": "Why is the simple aggregative price index considered to be of limited use?",
+            "answer": "It is of limited use because the units of measurement of prices of various commodities are not the same, and it is unweighted, treating all items as having equal importance regardless of their actual share in expenditure.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for differing units of measurement; 1 mark for equal/unweighted treatment ignoring relative importance."
+          },
+          {
+            "question": "State two key differences between Consumer Price Index (CPI) and Wholesale Price Index (WPI).",
+            "answer": "CPI measures average changes in retail prices faced by a specific reference consumer category and includes services, whereas WPI measures general price level changes at the wholesale level, has no reference consumer category, and includes only goods (excluding services).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for retail vs wholesale prices and reference consumer category; 1 mark for inclusion of services in CPI vs goods-only coverage in WPI."
+          },
+          {
+            "question": "If the CPI (1982 = 100) is 526 and a worker's current money wage is ₹10,000, calculate the real wage.",
+            "answer": "Real wage = (Money wage ÷ Cost of living index) × 100 = (₹10,000 ÷ 526) × 100 = ₹1,901 (approximately ₹1,901.14).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for the correct formula Real wage = (Money wage ÷ CPI) × 100; 1 mark for correct substitution and answer ₹1,901."
+          },
+          {
+            "question": "List any two desirable properties of a base period when constructing an index number.",
+            "answer": "First, the base year should be as normal as possible without extreme values (such as wars, droughts, or abnormal booms). Second, it should not belong to too far in the past so that the basket of commodities remains comparable and relevant.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for normality (no extreme values); 1 mark for not being too far in the past."
+          },
+          {
+            "question": "What does the Index of Industrial Production (IIP) measure, and what is its base year?",
+            "answer": "IIP is a quantity index that measures changes in the physical volume of production across industrial sectors (Mining, Manufacturing, and Electricity) using Laspeyre's weighted average of quantity relatives. Its base year (effective April 2017) is 2011–12 = 100.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for identifying it as a quantity/production volume index across industrial sectors; 1 mark for base year 2011–12 = 100."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "Meaning & Construction of Index Numbers (Simple & Weighted Methods)",
+          "description": "This session introduces index numbers, base period conventions, and the distinction between price and quantity indices. It covers both unweighted and weighted construction methods: Simple Aggregative, Laspeyre's and Paasche's Weighted Aggregative indices, Simple Average of Price Relatives, and Weighted Average of Price Relatives.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Index number as a statistical summary measure of relative change across related variables",
+            "Base period convention (index = 100) and interpretation of percentage change",
+            "Simple vs Weighted Aggregative Price Index (Laspeyre's q₀ weights vs Paasche's q₁ weights)",
+            "Price Relative R = (P₁ ÷ P₀) × 100 and Simple Average of Price Relatives",
+            "Weighted Price Relatives Index P₀₁ = ΣWR ÷ ΣW using base-period expenditure shares"
+          ],
+          "subtopics": [
+            "1. Introduction: Everyday Cases of Price, Output & Wage Changes",
+            "2. What is an Index Number? (Base Period, Price vs Quantity Index)",
+            "3. Construction of an Index Number: The Aggregative Method (Simple, Laspeyre's & Paasche's)",
+            "3. Method of Averaging Relatives (Simple & Weighted Price Relatives)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Index Number",
+              "definition": "A statistical device for measuring changes in the magnitude of a group of related variables; it represents the general trend of diverging ratios from which it is calculated and measures average change over two different situations.",
+              "si_units": "Expressed in percentage (unitless; base period = 100)"
+            },
+            {
+              "concept": "Base Period",
+              "definition": "Of the two periods being compared, the period with which the comparison is to be made; its value is conventionally given the index number 100.",
+              "si_units": "Index value = 100"
+            },
+            {
+              "concept": "Price Index Numbers",
+              "definition": "Index numbers that measure and permit comparison of the prices of certain goods between the current period and the base period.",
+              "si_units": "Percentage (dimensionless)"
+            },
+            {
+              "concept": "Quantity Index Numbers",
+              "definition": "Index numbers that measure changes in the physical volume of production, construction, or employment.",
+              "si_units": "Percentage (dimensionless)"
+            },
+            {
+              "concept": "Simple Aggregative Price Index",
+              "definition": "An unweighted index obtained by dividing the sum of current-period prices by the sum of base-period prices and multiplying by 100: P₀₁ = (ΣP₁ ÷ ΣP₀) × 100.",
+              "si_units": "Percentage (dimensionless)"
+            },
+            {
+              "concept": "Laspeyre's Price Index",
+              "definition": "A weighted aggregative price index using base-period quantities (q₀) as weights: P₀₁ = (ΣP₁q₀ ÷ ΣP₀q₀) × 100. It shows how much expenditure in the current period is needed on the base-period basket if base-period expenditure was ₹100.",
+              "si_units": "Percentage (dimensionless)"
+            },
+            {
+              "concept": "Paasche's Price Index",
+              "definition": "A weighted aggregative price index using current-period quantities (q₁) as weights: P₀₁ = (ΣP₁q₁ ÷ ΣP₀q₁) × 100. It compares current-period expenditure on the current basket against what that same basket would have cost in the base period (taken as ₹100).",
+              "si_units": "Percentage (dimensionless)"
+            },
+            {
+              "concept": "Price Relative",
+              "definition": "The ratio of the price of a commodity in the current period to its price in the base period expressed in percentage terms: R = (P₁ ÷ P₀) × 100.",
+              "si_units": "Percentage (dimensionless)"
+            },
+            {
+              "concept": "Weighted Index of Price Relatives",
+              "definition": "The weighted arithmetic mean of price relatives where weights (W) represent value shares of commodities in total expenditure: P₀₁ = Σ[Wᵢ × (P₁ᵢ ÷ P₀ᵢ) × 100] ÷ ΣWᵢ.",
+              "si_units": "Percentage (dimensionless)"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming an index number of 250 means prices rose by 250%: an index of 250 means the value is 2.5 times the base period (100), so the net increase is 250 − 100 = 150%.",
+            "Treating Simple Aggregative Index as reliable across diverse goods: it is distorted by differing units of measurement (e.g., per kg vs per litre) and ignores expenditure weights.",
+            "Confusing Laspeyre's and Paasche's weights: Laspeyre's fixes base-period quantities (q₀) in both numerator and denominator, whereas Paasche's fixes current-period quantities (q₁).",
+            "Thinking weighted price relatives always require current-period weights: NCERT notes base-period weights are generally preferred because recalculating weights every year is inconvenient and makes baskets non-comparable."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Economics (Statistics for Economics), Chapter 7, Example 1 (Table 7.1)",
+              "pdf_page": 3,
+              "exact_heading": "Example 1 — Calculation of simple aggregative price index",
+              "problem": "Calculate the simple aggregative price index for the following four commodities: A (Base ₹2, Current ₹4), B (Base ₹5, Current ₹6), C (Base ₹4, Current ₹5), and D (Base ₹2, Current ₹3).",
+              "given": "P₀ values: A = ₹2, B = ₹5, C = ₹4, D = ₹2; P₁ values: A = ₹4, B = ₹6, C = ₹5, D = ₹3.",
+              "formula": "P₀₁ = (ΣP₁ ÷ ΣP₀) × 100",
+              "substitution": "ΣP₁ = 4 + 6 + 5 + 3; ΣP₀ = 2 + 5 + 4 + 2",
+              "calculation": "ΣP₁ = 18; ΣP₀ = 13. Therefore, P₀₁ = (18 ÷ 13) × 100 = 138.46 ≈ 138.5",
+              "finalAnswer": "138.5 (prices have risen by 38.5%)",
+              "unit": "Index (Base = 100)",
+              "visual_cue": "Sum current prices in the numerator and base prices in the denominator, then multiply by 100; subtract 100 to read the percentage rise."
+            },
+            {
+              "source": "NCERT Class 11 Economics (Statistics for Economics), Chapter 7, Example 2 (Table 7.2)",
+              "pdf_page": 4,
+              "exact_heading": "Example 2 — Calculation of weighted aggregative price index (Laspeyre's Price Index)",
+              "problem": "Using the data in Table 7.2—A (P₀ = 2, q₀ = 10, P₁ = 4, q₁ = 5), B (P₀ = 5, q₀ = 12, P₁ = 6, q₁ = 10), C (P₀ = 4, q₀ = 20, P₁ = 5, q₁ = 15), D (P₀ = 2, q₀ = 15, P₁ = 3, q₁ = 10)—calculate Laspeyre's price index.",
+              "given": "Base prices P₀ = (2, 5, 4, 2); Base quantities q₀ = (10, 12, 20, 15); Current prices P₁ = (4, 6, 5, 3).",
+              "formula": "P₀₁ = (ΣP₁q₀ ÷ ΣP₀q₀) × 100",
+              "substitution": "ΣP₁q₀ = (4 × 10) + (6 × 12) + (5 × 20) + (3 × 15); ΣP₀q₀ = (2 × 10) + (5 × 12) + (4 × 20) + (2 × 15)",
+              "calculation": "ΣP₁q₀ = 40 + 72 + 100 + 45 = 257; ΣP₀q₀ = 20 + 60 + 80 + 30 = 190. P₀₁ = (257 ÷ 190) × 100 = 135.26 ≈ 135.3",
+              "finalAnswer": "135.3 (value of base-period basket rose by 35.3%)",
+              "unit": "Index (Base = 100)",
+              "visual_cue": "Keep base-period quantities q₀ fixed in both columns (P₁q₀ and P₀q₀) to isolate pure price change on the base basket."
+            },
+            {
+              "source": "NCERT Class 11 Economics (Statistics for Economics), Chapter 7, Example 2 (Table 7.2)",
+              "pdf_page": 4,
+              "exact_heading": "Example 2 — Paasche's Price Index",
+              "problem": "Using the same data from Table 7.2—A (P₀ = 2, q₀ = 10, P₁ = 4, q₁ = 5), B (P₀ = 5, q₀ = 12, P₁ = 6, q₁ = 10), C (P₀ = 4, q₀ = 20, P₁ = 5, q₁ = 15), D (P₀ = 2, q₀ = 15, P₁ = 3, q₁ = 10)—calculate Paasche's price index.",
+              "given": "Base prices P₀ = (2, 5, 4, 2); Current prices P₁ = (4, 6, 5, 3); Current quantities q₁ = (5, 10, 15, 10).",
+              "formula": "P₀₁ = (ΣP₁q₁ ÷ ΣP₀q₁) × 100",
+              "substitution": "ΣP₁q₁ = (4 × 5) + (6 × 10) + (5 × 15) + (3 × 10); ΣP₀q₁ = (2 × 5) + (5 × 10) + (4 × 15) + (2 × 10)",
+              "calculation": "ΣP₁q₁ = 20 + 60 + 75 + 30 = 185; ΣP₀q₁ = 10 + 50 + 60 + 20 = 140. P₀₁ = (185 ÷ 140) × 100 = 132.14 ≈ 132.1",
+              "finalAnswer": "132.1 (prices rose by 32.1% using current-period weights)",
+              "unit": "Index (Base = 100)",
+              "visual_cue": "Keep current-period quantities q₁ fixed in both numerator (P₁q₁) and denominator (P₀q₁)."
+            },
+            {
+              "source": "NCERT Class 11 Economics (Statistics for Economics), Chapter 7, Section 3",
+              "pdf_page": 5,
+              "exact_heading": "Method of Averaging relatives",
+              "problem": "Calculate the unweighted price index using the method of averaging price relatives for commodities A (P₀ = 2, P₁ = 4), B (P₀ = 5, P₁ = 6), C (P₀ = 4, P₁ = 5), and D (P₀ = 2, P₁ = 3).",
+              "given": "Number of commodities n = 4; P₀ = (2, 5, 4, 2); P₁ = (4, 6, 5, 3).",
+              "formula": "P₀₁ = (1 ÷ n) × Σ[(P₁ ÷ P₀) × 100]",
+              "substitution": "P₀₁ = (1 ÷ 4) × [(4 ÷ 2) + (6 ÷ 5) + (5 ÷ 4) + (3 ÷ 2)] × 100",
+              "calculation": "Individual ratios: 4 ÷ 2 = 2.00; 6 ÷ 5 = 1.20; 5 ÷ 4 = 1.25; 3 ÷ 2 = 1.50. Sum = 5.95. P₀₁ = (5.95 ÷ 4) × 100 = 148.75 ≈ 149",
+              "finalAnswer": "149 (prices have risen by 49%)",
+              "unit": "Index (Base = 100)",
+              "visual_cue": "Convert each item's price ratio into a percentage relative first, then take the simple arithmetic mean of all n relatives."
+            },
+            {
+              "source": "NCERT Class 11 Economics (Statistics for Economics), Chapter 7, Example 3 (Table 7.3)",
+              "pdf_page": 5,
+              "exact_heading": "Example 3 — Calculation of weighted price relatives index",
+              "problem": "Calculate the weighted price relatives index for A (W = 40%, P₀ = ₹2, P₁ = ₹4), B (W = 30%, P₀ = ₹5, P₁ = ₹6), C (W = 20%, P₀ = ₹4, P₁ = ₹5), and D (W = 10%, P₀ = ₹2, P₁ = ₹3).",
+              "given": "Weights W = (40, 30, 20, 10), ΣW = 100; Price relatives R = (P₁ ÷ P₀) × 100: A = 200, B = 120, C = 125, D = 150.",
+              "formula": "P₀₁ = Σ[Wᵢ × (P₁ᵢ ÷ P₀ᵢ) × 100] ÷ ΣWᵢ",
+              "substitution": "ΣWR = (40 × 200) + (30 × 120) + (20 × 125) + (10 × 150); ΣW = 40 + 30 + 20 + 10 = 100",
+              "calculation": "ΣWR = 8000 + 3600 + 2500 + 1500 = 15600. P₀₁ = 15600 ÷ 100 = 156",
+              "finalAnswer": "156 (price index has risen by 56%)",
+              "unit": "Index (Base = 100)",
+              "visual_cue": "Multiply each commodity's percentage weight W by its price relative R, sum the products, and divide by ΣW (= 100)."
+            }
+          ],
+          "concept_questions": [
+            "An industrial worker earned ₹1,000 in 1982 and earns ₹12,000 today. Why can we not conclude that his standard of living has risen 12 times?",
+            "What is the difference between a price index and a quantity index?",
+            "Why does the weighted price relatives index (156) in Example 3 differ from the unweighted average of price relatives (149) for the same price data?",
+            "In a weighted price relative index, why is the base-period weight generally preferred over the current-period weight?",
+            "If an index number is 250 with 1990 = 100 as the base, what does it indicate about the variable's value compared to 1990?"
+          ],
+          "success_criteria": [
+            "Define index numbers and interpret any index value relative to base = 100.",
+            "Compute Simple Aggregative and Simple Average of Price Relatives indices accurately.",
+            "Distinguish and compute Laspeyre's (q₀-weighted) and Paasche's (q₁-weighted) aggregative price indices.",
+            "Compute Weighted Price Relatives Index using P₀₁ = ΣWR ÷ ΣW and explain why weighting changes the result."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "Important Index Numbers (CPI, WPI, IIP, Sensex), Construction Issues & Economic Uses",
+          "description": "This session covers major Indian index numbers—Consumer Price Index (CPI), Wholesale Price Index (WPI), Index of Industrial Production (IIP), and Sensex—along with key construction issues and practical economic applications such as measuring inflation, purchasing power of money, and real wages.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Consumer Price Index (CPI / Cost of Living Index), CFPI, and RBI's All-India Combined CPI (2012 = 100)",
+            "Wholesale Price Index (WPI, 2011–12 = 100): goods-only coverage, Headline, Food, and Core Inflation",
+            "Index of Industrial Production (IIP, 2011–12 = 100): Laspeyre's quantity-relative formula, sector & use-based weights, Eight Core Industries",
+            "Sensex (base 1978–79): 30 leading stocks across 13 sectors as stock market benchmark",
+            "Five issues in construction: purpose, representative items, normal/recent base year, formula choice, data reliability",
+            "Economic uses: wage negotiation, deflating aggregates, inflation rate, purchasing power of money, and real wage"
+          ],
+          "subtopics": [
+            "4. Some Important Index Numbers: CPI, WPI, IIP, HDI & Sensex",
+            "5. Issues in the Construction of an Index Number",
+            "6. Index Numbers in Economics: Policy Making, Inflation, Purchasing Power & Real Wage"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Consumer Price Index (CPI)",
+              "definition": "Also known as the cost of living index, it measures the average change in retail prices for a specified category of consumers over time. In India, the RBI uses the All-India Combined CPI (base 2012 = 100) as its main measure of consumer price change.",
+              "si_units": "Percentage (Base 2012 = 100)"
+            },
+            {
+              "concept": "Consumer Food Price Index (CFPI)",
+              "definition": "The same as the Consumer Price Index for 'Food and Beverages' except that it excludes alcoholic beverages and 'Prepared meals, snacks, sweets, etc.'.",
+              "si_units": "Percentage (Base 2012 = 100)"
+            },
+            {
+              "concept": "Wholesale Price Index (WPI)",
+              "definition": "An index number indicating changes in the general price level at the wholesale stage; unlike CPI, it has no reference consumer category and includes only prices of goods (excluding services). Prepared with base 2011–12 = 100.",
+              "si_units": "Percentage (Base 2011–12 = 100)"
+            },
+            {
+              "concept": "Headline Inflation & Core Inflation (WPI)",
+              "definition": "Headline Inflation refers to the All Commodities Inflation Rate in WPI (100% weight). Core Inflation focuses on wholesale prices of manufactured goods excluding food articles and fuel (around 55% of WPI total weight).",
+              "si_units": "Percentage per annum or per week"
+            },
+            {
+              "concept": "Index of Industrial Production (IIP)",
+              "definition": "A quantity index measuring changes in physical industrial output across Mining (14.4%), Manufacturing (77.6%), and Electricity (8.0%) using Laspeyre's weighted arithmetic mean of quantity relatives: IIP₀₁ = (Σqᵢ₁Wᵢ ÷ ΣWᵢ) × 100, with base 2011–12 = 100.",
+              "si_units": "Percentage (Base 2011–12 = 100)"
+            },
+            {
+              "concept": "Sensex",
+              "definition": "Short form of Bombay Stock Exchange Sensitive Index with 1978–79 as base; it is the benchmark index of the Indian stock market comprising 30 leading stocks representing 13 sectors of the economy.",
+              "si_units": "Index points (Base 1978–79)"
+            },
+            {
+              "concept": "Inflation Rate (Weekly WPI)",
+              "definition": "A general and continuing increase in prices; the weekly inflation rate is [(Xₜ − Xₜ₋₁) ÷ Xₜ₋₁] × 100, where Xₜ and Xₜ₋₁ are the WPI values for the t-th and (t−1)-th weeks.",
+              "si_units": "Percentage"
+            },
+            {
+              "concept": "Purchasing Power of Money",
+              "definition": "The reciprocal of the cost of living index (1 ÷ Cost of living index), showing the base-period worth of one rupee in the current period.",
+              "si_units": "₹ (or paise per rupee)"
+            },
+            {
+              "concept": "Real Wage",
+              "definition": "The purchasing power of a worker's money wage adjusted for price changes: Real wage = (Money wage ÷ Cost of living index) × 100.",
+              "si_units": "₹ (in base-period rupees)"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming WPI includes services like barber charges or repairs: WPI includes only prices of goods at the wholesale level and excludes services.",
+            "Thinking a single CPI applies equally to all citizens: different consumer groups (industrial workers, agricultural labourers, urban non-manual employees) have different consumption baskets, so a CPI for urban non-manual employees cannot represent the cost of living of the President of India.",
+            "Confusing IIP with a price index: IIP measures physical quantities (volume of production), not prices, and its base year is updated frequently because industrial products constantly appear and disappear.",
+            "Selecting an abnormal year (like a drought or war year) or a very distant year as the base period: extreme values distort comparisons, and distant baskets contain obsolete goods."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Economics (Statistics for Economics), Chapter 7, Example 4 (Table 7.4)",
+              "pdf_page": 6,
+              "exact_heading": "Example 4 — Construction of consumer price index number",
+              "problem": "Construct the Consumer Price Index (CPI) from the following family budget data: Food (W = 35%, P₀ = ₹150, P₁ = ₹145), Fuel (W = 10%, P₀ = ₹25, P₁ = ₹23), Cloth (W = 20%, P₀ = ₹75, P₁ = ₹65), Rent (W = 15%, P₀ = ₹30, P₁ = ₹30), and Misc. (W = 20%, P₀ = ₹40, P₁ = ₹45).",
+              "given": "Weights W = (35, 10, 20, 15, 20), ΣW = 100; Price relatives R = (P₁ ÷ P₀) × 100: Food = 96.67, Fuel = 92.00, Cloth = 86.67, Rent = 100.00, Misc. = 112.50.",
+              "formula": "CPI = ΣWR ÷ ΣW",
+              "substitution": "WR values: Food = 35 × 96.67 = 3383.45; Fuel = 10 × 92.00 = 920.00; Cloth = 20 × 86.67 = 1733.40; Rent = 15 × 100.00 = 1500.00; Misc. = 20 × 112.50 = 2250.00",
+              "calculation": "ΣWR = 3383.45 + 920.00 + 1733.40 + 1500.00 + 2250.00 = 9786.85; ΣW = 100. CPI = 9786.85 ÷ 100 = 97.8685 (NCERT reports 97.86)",
+              "finalAnswer": "97.86 (cost of living declined by 2.14%)",
+              "unit": "Index (Base = 100)",
+              "visual_cue": "Compute R = (P₁ ÷ P₀) × 100 for each item, multiply by W, sum WR, and divide by 100; values below 100 indicate a fall in cost of living."
+            },
+            {
+              "source": "NCERT Class 11 Economics (Statistics for Economics), Chapter 7, Section 6",
+              "pdf_page": 11,
+              "exact_heading": "6. INDEX NUMBER IN ECONOMICS — Purchasing Power and Real Wage",
+              "problem": "If the CPI (1982 = 100) is 526 in January 2005 and a consumer's money wage is ₹10,000, find (i) the purchasing power of ₹1 in January 2005, (ii) the consumer's real wage, and (iii) the salary required in January 2005 to maintain a 1982 salary of ₹3,000.",
+              "given": "CPI = 526 (base 1982 = 100); Money wage = ₹10,000; Base-period salary (1982) = ₹3,000.",
+              "formula": "(i) Purchasing power of ₹1 = ₹100 ÷ CPI (or 1 ÷ CPI); (ii) Real wage = (Money wage ÷ CPI) × 100; (iii) Required salary = Base salary × (CPI ÷ 100)",
+              "substitution": "(i) 100 ÷ 526; (ii) (10,000 × 100) ÷ 526; (iii) 3,000 × (526 ÷ 100)",
+              "calculation": "(i) 100 ÷ 526 = ₹0.19 (19 paise in 1982 terms); (ii) 10,00,000 ÷ 526 = ₹1,901.14 ≈ ₹1,901; (iii) 3,000 × 5.26 = ₹15,780",
+              "finalAnswer": "(i) ₹0.19 (19 paise); (ii) ₹1,901; (iii) ₹15,780",
+              "unit": "₹",
+              "visual_cue": "Divide by (CPI ÷ 100) to deflate current money wages into base-year real wages, and multiply by (CPI ÷ 100) to adjust base-year wages upward."
+            },
+            {
+              "source": "NCERT Class 11 Economics (Statistics for Economics), Chapter 7, Exercise 14",
+              "pdf_page": 13,
+              "exact_heading": "EXERCISES — 14",
+              "problem": "Prepare a weighted index number for cost of living for 2005 with 1980 as base from the monthly per capita expenditure data: Food (P₀ = 100, P₁ = 200, W = 75), Clothing (P₀ = 20, P₁ = 25, W = 10), Fuel & lighting (P₀ = 15, P₁ = 20, W = 5), House rent (P₀ = 30, P₁ = 40, W = 6), Misc (P₀ = 35, P₁ = 65, W = 4).",
+              "given": "Weights W = (75, 10, 5, 6, 4), ΣW = 100; P₀ = (100, 20, 15, 30, 35); P₁ = (200, 25, 20, 40, 65).",
+              "formula": "Cost of Living Index = ΣWR ÷ ΣW, where R = (P₁ ÷ P₀) × 100",
+              "substitution": "R: Food = 200, Clothing = 125, Fuel = 133.33, Rent = 133.33, Misc = 185.71. WR: Food = 15000, Clothing = 1250, Fuel = 666.67, Rent = 800, Misc = 742.86",
+              "calculation": "ΣWR = 15000 + 1250 + 666.67 + 800 + 742.86 = 18459.53; ΣW = 100. CPI = 18459.53 ÷ 100 = 184.60",
+              "finalAnswer": "184.60 (cost of living increased by 84.60% from 1980 to 2005)",
+              "unit": "Index (1980 = 100)",
+              "visual_cue": "Compute exact fractions (e.g., 40 ÷ 30 × 100 × 6 = 800) before summing WR to avoid rounding drift."
+            },
+            {
+              "source": "NCERT Class 11 Economics (Statistics for Economics), Chapter 7, Exercise 15",
+              "pdf_page": 13,
+              "exact_heading": "EXERCISES — 15",
+              "problem": "Comment on the Index of Industrial Production (Base 1993–94) table: General Index (W = 100%, 1996–97 = 130.8, 2003–04 = 189.0), Mining and quarrying (W = 10.73%, 118.2, 146.9), Manufacturing (W = 79.58%, 133.6, 196.6), Electricity (W = 10.69%, 122.0, 172.6).",
+              "given": "Base year 1993–94 = 100; sector weights and index values for 1996–97 and 2003–04.",
+              "formula": "Percentage growth over period = [(Index₂ − Index₁) ÷ Index₁] × 100",
+              "substitution": "General Index rose from 130.8 to 189.0; Manufacturing rose from 133.6 to 196.6; Electricity from 122.0 to 172.6; Mining from 118.2 to 146.9.",
+              "calculation": "Overall industrial output rose by 30.8% by 1996–97 and 89.0% by 2003–04 over 1993–94. Manufacturing (highest weight 79.58%) grew fastest, followed by Electricity and Mining.",
+              "finalAnswer": "Industrial output expanded 89.0% over 1993–94 by 2003–04, driven primarily by Manufacturing (weight 79.58%, index 196.6).",
+              "unit": "Index (1993–94 = 100)",
+              "visual_cue": "Compare both the index level relative to 100 and each sector's weight to explain what drives the General Index."
+            },
+            {
+              "source": "NCERT Class 11 Economics (Statistics for Economics), Chapter 7, Exercise 17",
+              "pdf_page": 13,
+              "exact_heading": "EXERCISES — 17",
+              "problem": "If the salary of a person in the base year is ₹4,000 per annum and the current year salary is ₹6,000, by how much should his salary be raised to maintain the same standard of living if the CPI is 400?",
+              "given": "Base year salary = ₹4,000; Current year salary = ₹6,000; CPI = 400 (Base = 100).",
+              "formula": "Required salary = Base year salary × (CPI ÷ 100); Additional raise = Required salary − Current salary",
+              "substitution": "Required salary = 4,000 × (400 ÷ 100); Additional raise = Required salary − 6,000",
+              "calculation": "Required salary = 4,000 × 4 = ₹16,000. Additional raise needed = ₹16,000 − ₹6,000 = ₹10,000",
+              "finalAnswer": "₹10,000",
+              "unit": "₹",
+              "visual_cue": "First find the total salary needed to match the 4× price rise (₹16,000), then subtract the ₹6,000 already being paid."
+            },
+            {
+              "source": "NCERT Class 11 Economics (Statistics for Economics), Chapter 7, Exercise 18",
+              "pdf_page": 13,
+              "exact_heading": "EXERCISES — 18",
+              "problem": "The consumer price index for June, 2005 was 125. The food index was 120 and that of other items 135. What is the percentage of the total weight given to food?",
+              "given": "Overall CPI = 125; Food index (R₁) = 120; Other items index (R₂) = 135; Total weight = 100.",
+              "formula": "CPI = [R₁W₁ + R₂(100 − W₁)] ÷ 100",
+              "substitution": "125 = [120W₁ + 135(100 − W₁)] ÷ 100",
+              "calculation": "12500 = 120W₁ + 13500 − 135W₁ → 15W₁ = 13500 − 12500 = 1000 → W₁ = 1000 ÷ 15 = 66.67%",
+              "finalAnswer": "66.67% (or 66⅔%)",
+              "unit": "%",
+              "visual_cue": "Set food weight as W₁ and other items weight as (100 − W₁), then solve the linear weighted-average equation."
+            },
+            {
+              "source": "NCERT Class 11 Economics (Statistics for Economics), Chapter 7, Exercise 19",
+              "pdf_page": 14,
+              "exact_heading": "EXERCISES — 19",
+              "problem": "An enquiry into the budgets of middle class families gave: Food (W = 35%, 1995 = ₹1400, 2004 = ₹1500), Fuel (W = 10%, 1995 = ₹200, 2004 = ₹250), Clothing (W = 20%, 1995 = ₹500, 2004 = ₹750), Rent (W = 15%, 1995 = ₹200, 2004 = ₹300), Misc. (W = 20%, 1995 = ₹250, 2004 = ₹400). Find the cost of living index for 2004 compared with 1995.",
+              "given": "Weights W = (35, 10, 20, 15, 20), ΣW = 100; P₀ (1995) = (1400, 200, 500, 200, 250); P₁ (2004) = (1500, 250, 750, 300, 400).",
+              "formula": "Cost of Living Index = ΣWR ÷ ΣW, where R = (P₁ ÷ P₀) × 100",
+              "substitution": "R: Food = 107.14, Fuel = 125, Clothing = 150, Rent = 150, Misc = 160. WR: Food = 3750, Fuel = 1250, Clothing = 3000, Rent = 2250, Misc = 3200",
+              "calculation": "ΣWR = 3750 + 1250 + 3000 + 2250 + 3200 = 13450; ΣW = 100. Cost of living index = 13450 ÷ 100 = 134.5",
+              "finalAnswer": "134.5 (cost of living rose by 34.5% in 2004 over 1995)",
+              "unit": "Index (1995 = 100)",
+              "visual_cue": "Notice 35 × (1500 ÷ 1400) × 100 simplifies cleanly to 3750; sum all five WR terms and divide by 100."
+            },
+            {
+              "source": "NCERT Class 11 Economics (Statistics for Economics), Chapter 7, Exercise 22",
+              "pdf_page": 14,
+              "exact_heading": "EXERCISES — 22",
+              "problem": "Calculate the average GST rate for a family with monthly expenditures across five GST categories: 0% GST (₹2,000), 5% GST (₹200), 12% GST (₹100), 18% GST (₹200), and 28% GST (₹1,000).",
+              "given": "Expenditures W = (2000, 200, 100, 200, 1000), ΣW = ₹3,500; GST rates X = (0%, 5%, 12%, 18%, 28%).",
+              "formula": "Average GST Rate = (ΣWX ÷ ΣW) × 100 (or Σ(W × GST%) ÷ ΣW)",
+              "substitution": "ΣWX = (2000 × 0) + (200 × 0.05) + (100 × 0.12) + (200 × 0.18) + (1000 × 0.28)",
+              "calculation": "ΣWX = 0 + 10 + 12 + 36 + 280 = 338. Average GST rate = (338 ÷ 3500) × 100 = 9.657% ≈ 9.66%",
+              "finalAnswer": "9.66%",
+              "unit": "%",
+              "visual_cue": "Group items by GST slab first, compute tax paid per slab (W × rate), sum to ₹338, and divide by total expenditure ₹3,500."
+            }
+          ],
+          "concept_questions": [
+            "Why is it essential to have different Consumer Price Indices (CPI) for different categories of consumers?",
+            "Can the CPI for urban non-manual employees represent changes in the cost of living of the President of India? Give reasons.",
+            "Is the change in any price reflected in a price index number? Explain with reference to commodity weights.",
+            "What are the Eight Core Industries in the Index of Industrial Production (IIP), and what is their combined weight?",
+            "How does the Sensex serve as a useful guide for investors in the Indian stock market?"
+          ],
+          "success_criteria": [
+            "Construct a Consumer Price Index (CPI) using family budget weights and interpret values above or below 100.",
+            "Distinguish CPI, WPI (Headline, Food, Core Inflation), IIP (sector and use-based weights), and Sensex.",
+            "Compute purchasing power of money, real wage, and inflation-adjusted salary from a given CPI.",
+            "Explain the five key issues in constructing an index number and why base years are periodically revised."
+          ]
+        }
+      ]
+    }
+  ]
+}

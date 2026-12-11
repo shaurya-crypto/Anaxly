@@ -1,0 +1,345 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 8,
+      "chapter_title": "Application of Integrals",
+      "session_count": 2,
+      "ncert_pdf_filename": "lemh202.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-11",
+          "2027-01-12"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Vertical Strip (∫y dx) vs Horizontal Strip (∫x dy)",
+          "Signed Area vs Geometric Area (|A₁| + A₂ Below x-axis)",
+          "Area of Circle (πa²) & Standard Ellipse (πab) by Symmetry",
+          "Parabola, Polynomial & Trigonometric Wave Areas",
+          "Modulus & Piecewise Curve Areas (|x + 3|, x|x|)"
+        ],
+        "summary_60s": [
+          "Geometric area bounded by y = f(x), the x-axis, and vertical ordinates x = a, x = b is A = ∫[a to b] |f(x)| dx (vertical strips of width dx and height y); bounded by x = g(y), the y-axis, and horizontal lines y = c, y = d is A = ∫[c to d] |g(y)| dy (horizontal strips of width dy).",
+          "NEVER let negative area below the x-axis cancel positive area above! Always locate ALL x-intercepts inside [a, b], split the integral at each crossing, and take the absolute value of every sub-region: Total Area = |A₁| + |A₂| + ...",
+          "Standard Circle x² + y² = a²: By 4-quadrant symmetry, Area = 4 ∫[0 to a] √(a² − x²) dx = 4[(x÷2)√(a² − x²) + (a²÷2) sin⁻¹(x ÷ a)] from 0 to a = πa² (First-quadrant quarter-circle = πa² ÷ 4).",
+          "Standard Ellipse x² ÷ a² + y² ÷ b² = 1: By 4-quadrant symmetry, Area = 4(b ÷ a) ∫[0 to a] √(a² − x²) dx = πab (always check which semi-axis is a and which is b!).",
+          "Always draw a NEAT ROUGH SKETCH shading the exact bounded region with labelled intercepts and an elementary strip (dx or dy) — CBSE marking schemes explicitly award 1 mark for the correct shaded figure!"
+        ],
+        "flashcards": [
+          {
+            "front": "Why is the geometric area bounded by y = cos x and the x-axis on [0, 2π] equal to 4 sq units and NOT 0 (Example 4)?",
+            "back": "The raw definite integral ∫[0 to 2π] cos x dx = 0 because the negative lobe on [π÷2, 3π÷2] (−2) cancels the positive lobes (+1 and +1). Taking absolute values gives 1 + |−2| + 1 = 4 sq units!",
+            "tag": "Signed vs Geometric Trap"
+          },
+          {
+            "front": "Find the area bounded by the ellipse x² ÷ 16 + y² ÷ 9 = 1 (Ex 8.1 Q1) and x² ÷ 4 + y² ÷ 9 = 1 (Ex 8.1 Q2).",
+            "back": "Q1: a = 4, b = 3 ⇒ Area = 4(3 ÷ 4) ∫[0 to 4] √(16 − x²) dx = π(4)(3) = 12π sq units. Q2: a = 2, b = 3 ⇒ Area = π(2)(3) = 6π sq units.",
+            "tag": "Ellipse Formula"
+          },
+          {
+            "front": "When should you use HORIZONTAL strips (∫x dy) instead of vertical strips (∫y dx)?",
+            "back": "Whenever the region is bounded against the y-axis with horizontal limits y = c to y = d (e.g., y² = 4x, y-axis, and y = 3 in Ex 8.1 Q4 → ∫[0 to 3] (y² ÷ 4) dy = [y³ ÷ 12] from 0 to 3 = 9 ÷ 4 sq units!).",
+            "tag": "Strip Selection"
+          },
+          {
+            "front": "Find the area bounded by y = x³, the x-axis, and x = −2, x = 1 (Misc Ex Q4).",
+            "back": "y = x³ crosses 0 at x = 0 (negative on [−2, 0], positive on [0, 1]) ⇒ Area = |∫[−2 to 0] x³ dx| + ∫[0 to 1] x³ dx = |−4| + 1 ÷ 4 = 17 ÷ 4 sq units! (NOT −15 ÷ 4!)",
+            "tag": "Board MCQ Trap"
+          },
+          {
+            "front": "Find the area bounded by y = x|x|, the x-axis, and x = −1, x = 1 (Misc Ex Q5).",
+            "back": "y = −x² on [−1, 0] and y = +x² on [0, 1] ⇒ Area = |∫[−1 to 0] (−x²) dx| + ∫[0 to 1] x² dx = 1 ÷ 3 + 1 ÷ 3 = 2 ÷ 3 sq units! (NOT 0!)",
+            "tag": "Modulus Curve Trap"
+          },
+          {
+            "front": "How do you evaluate ∫[−6 to 0] |x + 3| dx both geometrically and via integration (Misc Ex Q2)?",
+            "back": "V-vertex at (−3, 0): ∫[−6 to −3] (−x − 3) dx + ∫[−3 to 0] (x + 3) dx = 9 ÷ 2 + 9 ÷ 2 = 9 sq units (matches two right triangles of base 3, height 3: 2 × (1÷2)(3)(3) = 9!).",
+            "tag": "Geometry Cross-Check"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the first-quadrant area bounded by x² + y² = 4, x = 0, and x = 2 (Ex 8.1 Q3).",
+            "answer": "Quarter circle of radius a = 2: ∫[0 to 2] √(4 − x²) dx = [x√(4−x²)÷2 + 2 sin⁻¹(x÷2)] from 0 to 2 = 2(π ÷ 2) = π sq units.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets up ∫[0 to 2] √(4 − x²) dx (0.5m)",
+              "Evaluates to π sq units (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the area bounded by y² = 4x, the y-axis, and y = 3 (Ex 8.1 Q4).",
+            "answer": "Horizontal strips: ∫[0 to 3] (y² ÷ 4) dy = [y³ ÷ 12] from 0 to 3 = 27 ÷ 12 = 9 ÷ 4 sq units.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Uses x = y² ÷ 4 from y = 0 to 3 (0.5m)",
+              "9 ÷ 4 sq units (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the area bounded by y = x², x = 1, x = 2, and the x-axis (Misc Ex Q1 i).",
+            "answer": "∫[1 to 2] x² dx = [x³ ÷ 3] from 1 to 2 = 8 ÷ 3 − 1 ÷ 3 = 7 ÷ 3 sq units.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets up ∫[1 to 2] x² dx (0.5m)",
+              "7 ÷ 3 sq units (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the area bounded by y = sin x and the x-axis between x = 0 and x = 2π (Misc Ex Q3).",
+            "answer": "∫[0 to π] sin x dx + |∫[π to 2π] sin x dx| = 2 + |−2| = 4 sq units.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Splits at x = π with absolute value (0.5m)",
+              "2 + 2 = 4 sq units (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the area bounded by y = 3x + 2, x-axis, x = −1, and x = 1 (Example 3).",
+            "answer": "Crosses x-axis at x = −2 ÷ 3: |∫[−1 to −2÷3] (3x + 2) dx| + ∫[−2÷3 to 1] (3x + 2) dx = 1 ÷ 6 + 25 ÷ 6 = 26 ÷ 6 = 13 ÷ 3 sq units.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identifies x-intercept −2 ÷ 3 and splits (0.5m)",
+              "1 ÷ 6 + 25 ÷ 6 = 13 ÷ 3 sq units (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-11",
+          "title": "Session 1: Vertical & Horizontal Strips, Standard Circles, Ellipses & Parabolas",
+          "description": "Setting up vertical (y dx) and horizontal (x dy) elementary area strips, exploiting quadrant symmetry to derive exact areas of standard circles (πa²) and ellipses (πab), and evaluating parabola areas against coordinate axes (Ex 8.1).",
+          "subtopics": [
+            "8.1–8.2 Elementary Area Strips: Vertical dA = y dx vs Horizontal dA = x dy (Figs. 8.1–8.2)",
+            "Area Enclosed by Standard Circle x² + y² = a² via 4-Quadrant Symmetry (Example 1, Ex 8.1 Q3)",
+            "Area Enclosed by Standard Ellipse x² ÷ a² + y² ÷ b² = 1 (Both Vertical & Horizontal Strips — Example 2, Ex 8.1 Q1–Q2)",
+            "Area Bounded by Standard Parabolas & Coordinate Axes (Ex 8.1 Q4 & Misc Q1)"
+          ],
+          "key_concepts": [
+            "Choosing Vertical (∫y dx) vs Horizontal (∫x dy) Strips",
+            "Symmetry & Integration for Standard Circle & Ellipse Areas (Examples 1–2)",
+            "Standard Parabola & Power-Curve Regions Bounded by Coordinate Axes"
+          ],
+          "success_criteria": "Student draws accurately labelled sketches showing axes, vertices, and shaded elementary strip, applies ∫√(a² − x²) dx without arithmetic errors, and verifies answers against πa²/πab sanity checks.",
+          "common_misconceptions": [
+            "Forgetting the symmetry multiplier 4 (computing only the 1st quadrant πab ÷ 4 and leaving it as the whole ellipse area!).",
+            "Writing √(a² − x²) when integrating x² ÷ 4 + y² ÷ 9 = 1 without multiplying by the ratio b ÷ a = 3 ÷ 2."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Elementary Area Strip",
+              "definition": "An infinitesimal rectangle of area dA = y dx (vertical strip between x = a and x = b) or dA = x dy (horizontal strip between y = c and y = d) summed by definite integration.",
+              "si_units": "sq units"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 295,
+              "exact_heading": "Example 2 & Exercise 8.1 Q2 (Area of Vertical Ellipse x² ÷ 4 + y² ÷ 9 = 1)",
+              "problem": "Using integration, find the area of the region bounded by the ellipse x² ÷ 4 + y² ÷ 9 = 1.",
+              "given": "Standard ellipse with semi-axes a = 2 (along x-axis) and b = 3 (along y-axis), symmetrical about both axes.",
+              "formula": "Area = 4 × (1st-quadrant area) = 4 ∫[0 to 2] y dx, where y = (3 ÷ 2)√(4 − x²) ≥ 0 in Q-I.",
+              "substitution": "Area = 4 × (3 ÷ 2) ∫[0 to 2] √(2² − x²) dx = 6 ∫[0 to 2] √(4 − x²) dx.",
+              "calculation": "Area = 6 [(x ÷ 2)√(4 − x²) + (4 ÷ 2) sin⁻¹(x ÷ 2)] from 0 to 2 = 6 [(0 + 2 sin⁻¹(1)) − (0 + 0)] = 6 × 2 × (π ÷ 2) = 6π sq units. (Sanity check: πab = π(2)(3) = 6π ✓!)",
+              "finalAnswer": "6π",
+              "unit": "sq units"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Choosing Vertical (∫y dx) vs Horizontal (∫x dy) Strips",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 296,
+                  "type": "numerical",
+                  "question": "Evaluate the area bounded by y² = 4x, the y-axis, and y = 3 using horizontal strips (Ex 8.1 Q4: 9 ÷ 4 sq units), and explain why horizontal strips avoid square roots here."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Symmetry & Integration for Standard Circle & Ellipse Areas (Examples 1–2)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 296,
+                  "type": "numerical",
+                  "question": "Find the area enclosed by x² ÷ 16 + y² ÷ 9 = 1 using both vertical strips and horizontal strips (Ex 8.1 Q1: 12π sq units) and verify they match."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Standard Parabola & Power-Curve Regions Bounded by Coordinate Axes",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 298,
+                  "type": "numerical",
+                  "question": "Find the area under y = x⁴ between x = 1, x = 5, and the x-axis (Misc Ex Q1 ii: (3125 − 1) ÷ 5 = 3124 ÷ 5 = 624.8 sq units)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Choosing Vertical (∫y dx) vs Horizontal (∫x dy) Strips",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "vertical dx horizontal dy area strip",
+              "search_video_query": "animated short video area under curve strips calculus",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Side-by-side Figs. 8.1–8.2: Vertical strip (width dx, height y = f(x) on [a, b]) vs Horizontal strip (height dy, length x = g(y) on [c, d]) for y² = 4x from y = 0 to 3."
+            },
+            {
+              "concept_title": "Symmetry & Integration for Standard Circle & Ellipse Areas (Examples 1–2)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "ellipse shaded first quadrant symmetry area",
+              "search_video_query": "area of circle and ellipse using integration",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 8.7: Ellipse x² ÷ 16 + y² ÷ 9 = 1 with vertices (±4, 0), (0, ±3), shaded Q-I sector with vertical strip dx and 'Total Area = 4 × Q-I = 12π' badge."
+            },
+            {
+              "concept_title": "Standard Parabola & Power-Curve Regions Bounded by Coordinate Axes",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "parabola y squared equals 4x shaded",
+              "search_video_query": "area bounded by parabola and axes integration",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot x = y² ÷ 4 in Q-I bounded by y-axis and horizontal line y = 3, with horizontal strip dy extending from x = 0 to x = y² ÷ 4 (shaded area = 9 ÷ 4)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-12",
+          "title": "Session 2: Curves Crossing the x-Axis, Trigonometric Lobes & Modulus Curves",
+          "description": "Handling curves that dip below the x-axis by splitting at every x-intercept and summing absolute areas (Examples 3–4 & Misc Ex Q2–Q5: lines, sin x, cos x, |x + 3|, x³, and x|x|).",
+          "subtopics": [
+            "Signed Integral vs Positive Geometric Area (Figs. 8.3–8.4: A = |A₁| + A₂)",
+            "Lines & Odd Polynomials Crossing the x-Axis (Example 3: y = 3x + 2; Misc Ex Q4: y = x³)",
+            "Trigonometric Wave Regions on [0, 2π] (Example 4: y = cos x; Misc Ex Q3: y = sin x)",
+            "Modulus & Piecewise Curves (Misc Ex Q2: y = |x + 3|; Misc Ex Q5: y = x|x|)"
+          ],
+          "key_concepts": [
+            "Splitting at x-Intercepts & Taking Absolute Values (|A₁| + A₂)",
+            "Trigonometric Wave Areas (sin x & cos x on [0, 2π])",
+            "Modulus & Piecewise Curve Areas (|x + 3| & x|x|)"
+          ],
+          "success_criteria": "Student NEVER outputs zero or negative geometric area, finds all sign-change roots accurately before integrating, and double-checks triangular/linear areas geometrically.",
+          "common_misconceptions": [
+            "Computing ∫[−1 to 1] (3x + 2) dx = 4 directly instead of splitting at x = −2 ÷ 3 to get 1 ÷ 6 + 25 ÷ 6 = 13 ÷ 3 (Example 3!).",
+            "Forgetting that y = x|x| is an ODD function dipping below the x-axis on [−1, 0], causing a naive integral to give 0 instead of 2 ÷ 3 (Misc Ex Q5!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Total Bounded Geometric Area",
+              "definition": "If y = f(x) changes sign at c ∈ (a, b), the total enclosed area between the curve and the x-axis is |∫[a to c] f(x) dx| + |∫[c to b] f(x) dx| (strictly positive).",
+              "si_units": "sq units"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 297,
+              "exact_heading": "Example 4 (Area Bounded by y = cos x on [0, 2π])",
+              "problem": "Find the area bounded by the curve y = cos x and the x-axis between x = 0 and x = 2π.",
+              "given": "y = cos x on [0, 2π]; x-intercepts inside (0, 2π) are x = π ÷ 2 and x = 3π ÷ 2.",
+              "formula": "Area = ∫[0 to π÷2] cos x dx + |∫[π÷2 to 3π÷2] cos x dx| + ∫[3π÷2 to 2π] cos x dx.",
+              "substitution": "cos x ≥ 0 on [0, π ÷ 2] and [3π ÷ 2, 2π]; cos x ≤ 0 on [π ÷ 2, 3π ÷ 2].",
+              "calculation": "Region 1: [sin x] from 0 to π÷2 = 1 − 0 = 1. Region 2: |[sin x] from π÷2 to 3π÷2| = |−1 − 1| = |−2| = 2. Region 3: [sin x] from 3π÷2 to 2π = 0 − (−1) = 1. Total Area = 1 + 2 + 1 = 4 sq units.",
+              "finalAnswer": "4",
+              "unit": "sq units"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 298,
+              "exact_heading": "Miscellaneous Exercise Q2 & Q5 (Sketching & Integrating |x + 3| and x|x|)",
+              "problem": "(a) Sketch y = |x + 3| and evaluate ∫[−6 to 0] |x + 3| dx. (b) Find the area bounded by y = x|x|, x-axis, x = −1, and x = 1.",
+              "given": "(a) Corner at x = −3: y = −(x + 3) on [−6, −3] and y = x + 3 on [−3, 0]. (b) y = −x² on [−1, 0] (below x-axis) and y = x² on [0, 1] (above x-axis).",
+              "formula": "Split each integral at its corner/zero crossing and add positive magnitudes.",
+              "substitution": "(a) ∫[−6 to −3] (−x − 3) dx + ∫[−3 to 0] (x + 3) dx. (b) |∫[−1 to 0] (−x²) dx| + ∫[0 to 1] x² dx.",
+              "calculation": "(a) [−x²÷2 − 3x] from −6 to −3 + [x²÷2 + 3x] from −3 to 0 = (9÷2 − 0) + (0 − (−9÷2)) = 9 ÷ 2 + 9 ÷ 2 = 9 sq units. (b) |−1 ÷ 3| + 1 ÷ 3 = 2 ÷ 3 sq units.",
+              "finalAnswer": "(a) 9 sq units; (b) 2 ÷ 3 sq units",
+              "unit": "sq units"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Splitting at x-Intercepts & Taking Absolute Values (|A₁| + A₂)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 298,
+                  "type": "numerical",
+                  "question": "Find the area bounded by y = x³, the x-axis, x = −2, and x = 1 (Misc Ex Q4: 17 ÷ 4 sq units), explaining why option (C) 15 ÷ 4 is a trap."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Trigonometric Wave Areas (sin x & cos x on [0, 2π])",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 298,
+                  "type": "numerical",
+                  "question": "Sketch and compute the area bounded by y = sin x and the x-axis from x = 0 to x = 2π (Misc Ex Q3: 4 sq units), showing the split at x = π."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Modulus & Piecewise Curve Areas (|x + 3| & x|x|)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 297,
+                  "type": "competency",
+                  "question": "Verify Example 3 (y = 3x + 2 on [−1, 1] → 13 ÷ 3 sq units) by adding the elementary triangle areas (1÷2)(1÷3)(1) + (1÷2)(5÷3)(5) directly!"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Splitting at x-Intercepts & Taking Absolute Values (|A₁| + A₂)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "line crossing x axis signed versus",
+              "search_video_query": "animated short video area below x axis integration",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 8.9: Line y = 3x + 2 on [−1, 1] crossing at (−2 ÷ 3, 0), shading negative lower triangle (−1 ÷ 6 → |−1 ÷ 6| = 1 ÷ 6) and positive upper triangle (25 ÷ 6) summing to 13 ÷ 3."
+            },
+            {
+              "concept_title": "Trigonometric Wave Areas (sin x & cos x on [0, 2π])",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "cosine curve shaded area zero to",
+              "search_video_query": "area bounded by sin x cos x integration",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 8.10: y = cos x on [0, 2π] with 3 shaded lobes labelled +1 on [0, π÷2], |−2| = 2 on [π÷2, 3π÷2], and +1 on [3π÷2, 2π], totalling 4 sq units."
+            },
+            {
+              "concept_title": "Modulus & Piecewise Curve Areas (|x + 3| & x|x|)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "modulus v graph and x mod",
+              "search_video_query": "area under modulus function graph class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Paired shaded plots: Left shows V-graph y = |x + 3| on [−6, 0] (two symmetric triangles of area 4.5 + 4.5 = 9); Right shows S-curve y = x|x| on [−1, 1] (area 1 ÷ 3 + 1 ÷ 3 = 2 ÷ 3)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

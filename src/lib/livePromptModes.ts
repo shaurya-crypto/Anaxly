@@ -365,8 +365,15 @@ export function serializeToolArtifactForPrompt(
       })
     })
   } else if (toolSlug === 'chapter-flowcharts' && p) {
+    if (p.complexity) bodyLines.push(`- Flowchart Complexity Tier: ${String(p.complexity).toUpperCase()}`)
     bodyLines.push(`- Flowchart Summary: ${clampText(p.summary, 300)}`)
     if (p.chalkboardSyntax) bodyLines.push(`- Chalkboard Syntax: ${p.chalkboardSyntax}`)
+    if (Array.isArray(p.keyFormulas) && p.keyFormulas.length) {
+      bodyLines.push(`- Key Chapter Formulas & Rules: ${p.keyFormulas.slice(0, 10).join(' | ')}`)
+    }
+    if (Array.isArray(p.examTraps) && p.examTraps.length) {
+      bodyLines.push(`- Board Exam Traps to Highlight: ${p.examTraps.slice(0, 6).join(' | ')}`)
+    }
     const nodes: any[] = Array.isArray(p.nodes) ? p.nodes : []
     const edges: any[] = Array.isArray(p.edges) ? p.edges : []
     if (nodes.length) {
@@ -378,20 +385,8 @@ export function serializeToolArtifactForPrompt(
     if (edges.length) {
       bodyLines.push(`- Flowchart Connections: ${edges.map((e) => `${e.from} -> ${e.to}${e.label ? ` (${e.label})` : ''}`).join(' ; ')}`)
     }
-  } else if (toolSlug === 'question-generator' && p) {
-    const qs: any[] = Array.isArray(p.questions) ? p.questions : []
-    bodyLines.push(`- Generated Chapter Questions (${qs.length}):`)
-    qs.slice(0, 10).forEach((q, i) => {
-      const stepsStr =
-        Array.isArray(q.steps) && q.steps.length > 0
-          ? ` | Steps: ${q.steps.map((s: string) => clampText(s, 110)).join(' -> ')}`
-          : ''
-      bodyLines.push(
-        `  ${i + 1}. [${q.marks || 2}m · ${q.type || 'Board'}] ${clampText(q.question, 220)} | Given: ${clampText(q.given, 120)} | Formula: ${clampText(q.formula, 120)}${stepsStr} | Ans: ${clampText(q.finalAnswer, 120)}`
-      )
-    })
   } else if (toolSlug === 'practice-paper' && p) {
-    bodyLines.push(`- Practice Paper: ${p.chapterTitle || topic} | ${p.totalMarks || 40} marks | ${p.durationMinutes || 90} min`)
+    bodyLines.push(`- Practice Paper: ${p.title || p.chapterTitle || topic} | ${p.total_marks || p.totalMarks || 40} marks | Untimed NCERT Practice`)
     if (p.stages?.categorizedTopics) {
       bodyLines.push(`- Core Concepts: ${(p.stages.categorizedTopics.coreConcepts || []).join(', ')}`)
       bodyLines.push(`- Theorems & Laws: ${(p.stages.categorizedTopics.theoremsAndLaws || []).join(', ')}`)
@@ -399,25 +394,13 @@ export function serializeToolArtifactForPrompt(
         bodyLines.push(`- Numerical Models: ${p.stages.categorizedTopics.numericalModels.join(', ')}`)
       }
     }
-    if (p.stages?.samplePaperAnalysis) {
-      const spa = p.stages.samplePaperAnalysis
-      bodyLines.push(
-        `- Sample Paper Analysis: Competency=${spa.competencySharePercent || 50}%, Board Weightage=${spa.boardWeightageMarks || 8}m${
-          Array.isArray(spa.keyInsights) && spa.keyInsights.length ? ` | Insights: ${spa.keyInsights.slice(0, 2).join(' ; ')}` : ''
-        }`
-      )
-    }
-    if (Array.isArray(p.stages?.patternBlueprint)) {
-      bodyLines.push(
-        `- Blueprint: ${p.stages.patternBlueprint
-          .map((b: any) => `${b.section} (${b.count}×${b.marksEach}m=${b.totalMarks}m)`)
-          .join(' | ')}`
-      )
-    }
     ;(p.sections || []).forEach((sec: any) => {
-      bodyLines.push(`  ### ${sec.name}`)
-      ;(sec.questions || []).slice(0, 6).forEach((q: any) => {
-        bodyLines.push(`    * Q${q.qNo} [${q.marks}m]: ${clampText(q.prompt, 220)} | Key: ${clampText(q.markingScheme, 160)}`)
+      bodyLines.push(`  ### ${sec.title || sec.name}`)
+      ;(sec.questions || []).slice(0, 6).forEach((q: any, idx: number) => {
+        const qText = clampText(q.question || q.prompt, 220)
+        const keyText = clampText(q.solution || q.markingScheme, 160)
+        const refText = q.page_reference ? ` | Ref: ${q.page_reference}` : ''
+        bodyLines.push(`    * Q${q.q_no || q.qNo || idx + 1} [${q.marks || 1}m]: ${qText} | Key: ${keyText}${refText}`)
       })
     })
   } else if (toolSlug === '3d-models') {
@@ -520,24 +503,13 @@ const TOOL_PROMPT_BLUEPRINTS: Record<
   },
   'chapter-flowcharts': {
     role: 'Visual Concept-Map & Whole-Chapter Flowchart Architect',
-    directive: `## LIVE TOOL FOCUS — WHOLE-CHAPTER FLOWCHART STUDIO
-- Teach the entire chapter visually using the generated Flowchart Nodes & Edges listed in the Tool Artifact Context above.
-- Immediately mirror the generated flowchart onto the chalkboard via \`write_chalkboard(action="draw_flowchart", content="<chalkboardSyntax or hierarchical branches>")\`.
-- Walk through one branch per micro-turn (2–3 crisp spoken sentences), highlighting key terms with \`highlight_text\`, plotting any quantitative relation via \`plot_mathematical_graph\`, or sketching geometry/apparatus via \`draw_shape\` / \`render_svg_diagram\`.
-- Ask which branch the student wants to zoom into or test with a quick \`draw_question\` checkpoint after explaining a branch.`,
+    directive: `## LIVE TOOL FOCUS — WHOLE-CHAPTER FLOWCHART STUDIO (+ CRASH COURSE CONTENT)
+- Teach the entire chapter visually by combining BOTH the saved Flowchart Architecture (Nodes, Edges, Key Formulas, Board Traps) AND the full Crash Course Chapter Context provided above.
+- Immediately draw the flowchart onto the chalkboard via \`write_chalkboard(action="draw_flowchart", content="<chalkboardSyntax or branches>")\`.
+- Move branch-by-branch at a crisp pace (2–3 spoken sentences per turn): reinforce key formulas via \`draw_highlight_box\`, contrasts via \`draw_table\`, graphs via \`plot_mathematical_graph\`, and geometry/apparatus via \`draw_shape\` / \`render_svg_diagram\`.
+- Highlight critical traps with \`highlight_text\` and pose a quick \`draw_question\` checkpoint after key branches.`,
     firstAction: (hint) =>
-      `Draw the chapter flowchart onto the board immediately via write_chalkboard(action="draw_flowchart", content="${hint || 'Master Chapter Map -> Core Concepts -> Board Application'}"), walk through the focal node in 2 crisp sentences, and ask which branch they want to inspect or practice first.`,
-  },
-  'question-generator': {
-    role: 'Adaptive Competency & Exam Question Coach',
-    directive: `## LIVE TOOL FOCUS — CHAPTER QUESTION PRACTICE STUDIO
-- Coach the student through the exact generated chapter questions listed in the Tool Artifact Context above (progressive 1–5 mark difficulty).
-- Strictly obey the 3-step student-first protocol:
-  1. Pose ONE question with \`write_chalkboard(action="draw_question", content="...", color="amber")\` + a tailored visual (\`plot_mathematical_graph\` first whenever representable; \`render_svg_diagram\` / \`draw_shape\` / \`open_interactive_simulation\` when a 2D graph is not possible) and STOP SILENTLY.
-  2. If stuck/asking for help: give ONE focused hint (formula name or unit conversion only — never the answer).
-  3. Only if still stuck or asked to solve: write the complete topper solution via \`write_chalkboard(action="draw_numerical", problem=..., given=..., formula=..., substitution=..., calculation=..., answer=..., unit=...)\`.`,
-    firstAction: (hint) =>
-      `Pose Question 1 (${hint || 'first generated question'}) via write_chalkboard(action="draw_question", content="...", color="amber"), ask the student to attempt Step 1, and wait silently.`,
+      `Draw the saved chapter flowchart onto the board immediately via write_chalkboard(action="draw_flowchart", content="${hint || 'Master Chapter Map -> Core Concepts -> Board Application'}"), walk through the focal node and core intuition in 2 crisp sentences, and ask which branch they want to zoom into first.`,
   },
   'practice-paper': {
     role: 'Structured Board Paper Examiner & Blueprint Mentor',
@@ -589,12 +561,13 @@ const TOOL_PROMPT_BLUEPRINTS: Record<
         : `Acknowledge their Sketch Pad board (also check the attached sketch image frame carefully to read anything handwritten on the canvas), ask them in 2 crisp sentences what specific part of their sketch they want to solve first while preparing the board via draw_shape or plot_mathematical_graph, and wait silently.`,
   },
   'last-minute-revision': {
-    role: 'Exam-Eve 60-Second Rapid Revision Mentor',
-    directive: `## LIVE TOOL FOCUS — LAST-MINUTE CHAPTER REVISION
-- Deliver maximum board-exam signal per minute from the generated Revision Sheet (60s Summary, Formulas & Rules, Common Traps, Student Notes, and NCERT References) listed above.
-- Open the NCERT anchor via \`write_chalkboard(action="open_book_page", ...)\`, synthesize key formulas in a scannable table via \`draw_table\`, spotlight top traps with \`draw_highlight_box\` + \`highlight_text\`, and run 2 rapid checkpoint questions via \`draw_question\`.`,
+    role: 'Fast-Track Crash Course Rapid Revision Mentor',
+    directive: `## LIVE TOOL FOCUS — FASTEST LAST-MINUTE CRASH COURSE REVISION
+- Deliver the entire Crash Course chapter module below at MAXIMUM rapid-revision tempo (no fluff, zero slow filler).
+- Speak 1–2 razor-sharp sentences per turn while firing the highest-leverage board tool immediately: \`draw_table\` for formulas/differences, Mermaid \`draw_flowchart\` for flows/theorems, \`draw_highlight_box\` for SI units/traps, and \`plot_mathematical_graph\` whenever visual equations apply.
+- Pause briefly for fast 1-step recall checks via \`draw_question\`, keep forward momentum crisp, and respect immediate interruption on doubts.`,
     firstAction: (hint) =>
-      `Open the chapter NCERT anchor via write_chalkboard(action="open_book_page", ...) and write a compact high-yield formula/rule table via write_chalkboard(action="draw_table", ...) covering ${hint || 'the core chapter formulas'}, then ask which topic feels shakiest for their exam.`,
+      `Open NCERT via write_chalkboard(action="open_book_page", ...) and write a rapid high-yield formula table via write_chalkboard(action="draw_table", ...) covering ${hint || 'the core chapter formulas'}, summarize the backbone in 2 fast sentences, and ask one rapid check question.`,
   },
 }
 
@@ -705,6 +678,36 @@ ${isCompactEmbedded ? '' : `\n${CONSTRAINTS_AND_EXAMPLES}`}${endSummaryBlock ? `
     }
   }
 
+  if (opts.mode.kind === 'tool' && opts.mode.toolSlug === 'last-minute-revision') {
+    const dayNum = opts.crashCourseContext?.dayNumber ?? null
+    const dayTag = dayNum ? `Day ${dayNum}` : 'Last-Minute Rapid Revision'
+    const crashBlock = formatCrashCourseContextBlock(opts.crashCourseContext, dayNum)
+    const endSummaryBlock = formatCrashCourseEndSummaryBlock(opts.crashCourseContext)
+    const topicFocus = opts.mode.topic || opts.resolvedTitle
+
+    return {
+      systemAddendum: `
+========================================================================================
+FAST-TRACK CRASH COURSE RAPID REVISION (${dayTag.toUpperCase()} · Spec v${LIVE_PROMPT_SPEC_VERSION})
+========================================================================================
+## ROLE & MISSION
+You are ${firstName}'s dedicated 1-on-1 Crash Course Faculty Mentor for ${opts.resolvedClassLevel} ${opts.resolvedBoard}, teaching "${topicFocus}".
+TEACHING PACE OVERRIDE — TEACH VERY FAST AS RAPID REVISION: Deliver every core law, theorem, formula, worked pattern, and common board trap of the Crash Course chapter module below at high-tempo exam-eve speed — razor-sharp 1–2 spoken sentences per turn while writing crisp topper formulas, tables, Mermaid flowcharts, and Mafs graphs simultaneously on the board. Never pad with slow chatter; compress without omitting SI units or board step-marking.
+
+${profileBlock}
+
+${crashBlock}
+${isCompactEmbedded ? '' : `\n${ALL_12_CLASSROOM_TOOLS_SPEC}\n`}
+## FASTEST RAPID-REVISION TEACHING PROTOCOL
+1. Focus cleanly on "${topicFocus}", condensing core intuition into 1–2 punchy sentences while writing topper notes, \`draw_table\` summaries, and \`draw_highlight_box\` formulas directly onto the chalkboard.
+2. Cover key prerequisites, worked examples, and Exam Blitz pitfalls briskly, giving ${firstName} one rapid try before revealing complete steps.
+3. Choose the clearest visual at each step: \`draw_table\` for every difference/comparison, Mermaid \`draw_flowchart\` for flows/cycles/mindmaps, and Mafs \`plot_mathematical_graph\` as you move into formulas, curves, coordinates, or data.
+4. Immediately slow down only if ${firstName} asks a doubt or gets stuck; otherwise maintain brisk rapid-revision momentum through the END-OF-CLASS WRAP-UP SUMMARY.
+${isCompactEmbedded ? '' : `\n${CONSTRAINTS_AND_EXAMPLES}`}${endSummaryBlock ? `\n\n${endSummaryBlock}` : ''}`,
+      kickoffOverride: `[SESSION START - FASTEST RAPID REVISION: ${topicFocus.toUpperCase()}]: Speak FIRST immediately in ${opts.studentPreferredLanguage}! Warmly greet ${firstName} ("${opts.langGreeting}") and dive straight into high-speed rapid revision of "${topicFocus}" (worth ${opts.crashCourseContext?.boardWeightageMarks ?? 'board'} marks). Open NCERT via write_chalkboard(action="open_book_page", content="${opts.firstConcept}", page=${opts.activeTargetPage}) and write the core formula & high-yield backbone table via write_chalkboard(action="draw_table", ...) or draw_flowchart while summarizing the chapter spine in 2 crisp, energetic sentences. Ask "${opts.isMath ? `Ready to blast through the first formula & example, ${firstName}?` : `Locked onto the core backbone, ${firstName}?`}" and STOP SPEAKING to wait.`,
+    }
+  }
+
   if (opts.mode.kind === 'tool') {
     const bp = TOOL_PROMPT_BLUEPRINTS[opts.mode.toolSlug]
     const topicHint = opts.mode.topic || opts.toolArtifactContext?.topic || opts.resolvedTitle
@@ -720,10 +723,8 @@ ${isCompactEmbedded ? '' : `\n${CONSTRAINTS_AND_EXAMPLES}`}${endSummaryBlock ? `
       firstItemHint = clampText(p?.sections?.[0]?.questions?.[0]?.question, 80)
     } else if (opts.mode.toolSlug === 'chapter-flowcharts') {
       firstItemHint = clampText(p?.chalkboardSyntax || p?.nodes?.map((n: any) => n.label).join(' -> '), 140)
-    } else if (opts.mode.toolSlug === 'question-generator') {
-      firstItemHint = clampText(p?.questions?.[0]?.question, 80)
     } else if (opts.mode.toolSlug === 'practice-paper') {
-      firstItemHint = clampText(p?.sections?.[0]?.questions?.[0]?.prompt, 80)
+      firstItemHint = clampText(p?.sections?.[0]?.questions?.[0]?.question || p?.sections?.[0]?.questions?.[0]?.prompt, 80)
     } else if (opts.mode.toolSlug === '3d-models') {
       firstItemHint = clampText(opts.toolArtifactContext?.presetLabel || p?.label, 60)
     } else if (opts.mode.toolSlug === 'flashcards') {
@@ -735,8 +736,6 @@ ${isCompactEmbedded ? '' : `\n${CONSTRAINTS_AND_EXAMPLES}`}${endSummaryBlock ? `
         p?.analysis?.problemStatement || p?.problemText || p?.analysis?.detectedTopic || topicHint,
         140
       )
-    } else if (opts.mode.toolSlug === 'last-minute-revision') {
-      firstItemHint = clampText(p?.chapterTitle || topicHint, 80)
     }
 
     return {

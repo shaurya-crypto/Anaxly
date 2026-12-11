@@ -1,0 +1,510 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Final-Term",
+      "chapter_number": 14,
+      "chapter_title": "Waves",
+      "session_count": 3,
+      "ncert_pdf_filename": "keph207.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-03",
+          "2026-12-08",
+          "2026-12-10"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Progressive Wave Equation & Speed",
+          "Newton-Laplace Formula for Sound",
+          "Reflection, Standing Waves & Normal Modes",
+          "Beats & Tuning Instruments"
+        ],
+        "summary_60s": [
+          "Mechanical waves transfer energy and momentum without net matter transport: transverse waves oscillate perpendicular to propagation (solids/strings), longitudinal waves oscillate parallel (all elastic media).",
+          "Harmonic progressive wave travelling along +x: y(x, t) = a sin(kx − ωt + φ) (use kx + ωt + φ for −x), with k = 2π ÷ λ, ω = 2π ÷ T = 2πν, and wave speed v = ω ÷ k = νλ.",
+          "Wave speeds: Transverse wave on stretched string v = √(T ÷ μ); Longitudinal wave in fluid v = √(B ÷ ρ), in solid bar v = √(Y ÷ ρ), and sound in gas (Laplace adiabatic correction) v = √(γP ÷ ρ).",
+          "Reflection & Standing Waves: Rigid boundary introduces phase reversal π (node at closed end); open boundary introduces zero phase change (antinode at open end). Standing wave y(x, t) = 2a sin(kx) cos(ωt) has consecutive node/antinode spacing λ ÷ 2.",
+          "Normal modes & Beats: Stretched string & open pipe produce all harmonics ν_n = nv ÷ (2L); closed pipe (one end closed) produces only odd harmonics ν = (2n + 1)v ÷ (4L); beats occur at frequency ν_beat = |ν₁ − ν₂|."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Waves))\n    Progressive Waves\n      Transverse vs Longitudinal Waves\n      y(x, t) = a sin(kx - ωt + φ)\n      v = ω ÷ k = νλ\n    Wave Speeds\n      String v = √(T ÷ μ)\n      Fluid v = √(B ÷ ρ), Solid Bar v = √(Y ÷ ρ)\n      Gas Sound (Laplace) v = √(γP ÷ ρ)\n    Superposition & Standing Waves\n      Constructive (φ = 0) vs Destructive (φ = π)\n      Reflection: Rigid (π shift) vs Open (0 shift)\n      Stretched String & Open Pipe: All Harmonics nv ÷ 2L\n      Closed Pipe: Odd Harmonics (2n+1)v ÷ 4L\n    Beats\n      Waxing & Waning Intensity\n      Beat Frequency ν_beat = |ν₁ - ν₂|",
+        "exam_blitz_questions": [
+          {
+            "question": "Why can transverse mechanical waves propagate through solids but not through gases?",
+            "answer": "Transverse wave propagation requires the medium to sustain shearing stress (modulus of rigidity); solids possess shear modulus whereas gases cannot sustain shear stress.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for shearing stress / shear modulus requirement",
+              "0.5m for gases lacking shear elasticity"
+            ]
+          },
+          {
+            "question": "Write Laplace's corrected formula for the speed of sound in an ideal gas and state why Newton's isothermal assumption failed.",
+            "answer": "v = √(γP ÷ ρ). Newton assumed isothermal pressure variations, whereas sound compressions and rarefactions occur too rapidly for heat exchange, making the process adiabatic (B_ad = γP).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for v = √(γP ÷ ρ)",
+              "0.5m for rapid adiabatic variations vs isothermal"
+            ]
+          },
+          {
+            "question": "Compare the harmonics produced by an organ pipe open at both ends with one closed at one end.",
+            "answer": "An open pipe produces ALL harmonics (ν_n = nv ÷ 2L for n = 1, 2, 3...), whereas a pipe closed at one end produces ONLY odd harmonics (v ÷ 4L, 3v ÷ 4L, 5v ÷ 4L...).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for all harmonics in open pipe",
+              "0.5m for only odd harmonics in closed pipe"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "14.1–14.4 Wave Types, Progressive Wave Equation & Speed of Travelling Waves",
+          "description": "Distinguishes transverse and longitudinal mechanical waves and decodes every parameter of y(x, t) = a sin(kx − ωt + φ). Establishes wave speeds on stretched strings (v = √(T ÷ μ)) and in fluids/solids/gases via the Newton-Laplace formula.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Transverse vs Longitudinal Waves & Progressive Wave Relation",
+            "Speed of Transverse Wave on a Stretched String (v = √(T ÷ μ))",
+            "Speed of Sound & Laplace's Adiabatic Correction (v = √(γP ÷ ρ))"
+          ],
+          "subtopics": [
+            "14.1 Introduction & 14.2 Transverse and longitudinal waves",
+            "14.3 Displacement relation in a progressive wave (Amplitude, phase, k, ω)",
+            "14.4 The speed of a travelling wave (v = ω ÷ k = νλ)",
+            "14.4.1 Speed of a transverse wave on stretched string",
+            "14.4.2 Speed of a longitudinal wave (Newton's formula & Laplace correction)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Transverse vs Longitudinal Waves & Progressive Wave Relation",
+              "diagram_title": "Transverse vs Longitudinal Mechanical Waves",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "mermaid_kind": null,
+              "what_to_make": "| Feature | Transverse Wave | Longitudinal Wave |\n|---|---|---|\n| Particle Oscillation | Perpendicular to wave propagation | Parallel to wave propagation |\n| Propagation Pattern | Alternating crests and troughs | Alternating compressions and rarefactions |\n| Elastic Modulus Needed | Shear modulus (rigidity) | Bulk modulus (volume elasticity) |\n| Media Supported | Solids & stretched strings (surface ripples) | All elastic media: solids, liquids & gases |\n| Displacement Equation | y(x, t) = a sin(kx ∓ ωt + φ) | s(x, t) = a sin(kx ∓ ωt + φ) |",
+              "what_to_explain": "Compare particle motion direction, elastic modulus requirement, and media supported for both wave types.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Speed of Transverse Wave on a Stretched String (v = √(T ÷ μ))",
+              "diagram_title": "Wave Speed Formulas Across Media",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Speed of Mechanical Waves))\n    Universal Kinematical Relation\n      v = ω ÷ k = λ ÷ T = νλ\n    Transverse on Stretched String\n      v = √(T ÷ μ) (μ = mass ÷ length)\n    Longitudinal in Fluid\n      v = √(B ÷ ρ) (B = Bulk modulus)\n    Longitudinal in Solid Rod\n      v = √(Y ÷ ρ) (Y = Young's modulus)\n    Sound in Ideal Gas (Laplace)\n      v = √(γP ÷ ρ) = √(γRT ÷ M₀)",
+              "what_to_explain": "Emphasize that wave speed v is fixed strictly by the medium's elastic and inertial properties, while source frequency ν then sets λ = v ÷ ν.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Speed of Sound & Laplace's Adiabatic Correction (v = √(γP ÷ ρ))",
+              "diagram_title": "Newton's Isothermal Formula vs Laplace's Adiabatic Correction",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  N[\"Newton (Isothermal PV = const): B_iso = P -> v = √(P ÷ ρ) = 280 m s⁻¹ (15% too low)\"] -->|\"Corrected by Laplace\"| L[\"Laplace (Rapid Adiabatic PVᵞ = const): B_ad = γP -> v = √(γP ÷ ρ) = 331.3 m s⁻¹ (Exact!)\"]",
+              "what_to_explain": "Explain why rapid pressure oscillations in sound waves allow no time for heat conduction, requiring adiabatic bulk modulus γP.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Transverse Wave",
+              "definition": "A mechanical wave in which the constituents of the medium oscillate perpendicular to the direction of wave propagation.",
+              "si_units": "Wave speed v in m s⁻¹"
+            },
+            {
+              "concept": "Longitudinal Wave",
+              "definition": "A mechanical wave in which the constituents of the medium oscillate along the direction of wave propagation.",
+              "si_units": "Wave speed v in m s⁻¹"
+            },
+            {
+              "concept": "Angular Wave Number (Propagation Constant, k)",
+              "definition": "The phase change per unit distance along the wave: k = 2π ÷ λ.",
+              "si_units": "rad m⁻¹ or m⁻¹"
+            },
+            {
+              "concept": "Laplace Correction",
+              "definition": "The modification of Newton's formula recognizing that pressure variations in sound propagation are adiabatic rather than isothermal, giving v = √(γP ÷ ρ).",
+              "si_units": "m s⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "In y(x, t) = a sin(kx + ωt + φ), the PLUS sign between kx and ωt means the wave travels in the NEGATIVE x-direction, while a MINUS sign (kx − ωt) means the wave travels in the POSITIVE x-direction!",
+            "At constant temperature, changing the pressure of an ideal gas does NOT change the speed of sound in it, because density ρ increases proportionally with P so P ÷ ρ = RT ÷ M₀ remains constant."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 284,
+              "exact_heading": "Example 14.2",
+              "problem": "A wave travelling along a string is described by y(x, t) = 0.005 sin(80.0 x − 3.0 t), in which the numerical constants are in SI units (0.005 m, 80.0 rad m⁻¹, and 3.0 rad s⁻¹). Calculate (a) the amplitude, (b) the wavelength, and (c) the period and frequency of the wave. Also, calculate the displacement y of the wave at a distance x = 30.0 cm and time t = 20 s.",
+              "given": "Comparing with y(x, t) = a sin(kx − ωt): a = 0.005 m, k = 80.0 rad m⁻¹, ω = 3.0 rad s⁻¹, x = 0.30 m, t = 20 s.",
+              "formula": "λ = 2π ÷ k; T = 2π ÷ ω; ν = 1 ÷ T",
+              "substitution": "(b) λ = 2π ÷ 80.0; (c) T = 2π ÷ 3.0; y(0.30, 20) = 0.005 sin(80.0 × 0.30 − 3.0 × 20)",
+              "calculation": "(a) Amplitude a = 0.005 m = 5 mm. (b) λ = 6.2832 ÷ 80.0 = 0.0785 m = 7.85 cm. (c) T = 6.2832 ÷ 3.0 = 2.09 s; ν = 1 ÷ 2.09 = 0.48 Hz. Displacement: y = 0.005 sin(24 − 60) = 0.005 sin(−36 rad) = 0.005 sin(−36 + 12π) = 0.005 sin(1.699 rad) = 0.005 × 0.9918 ≈ 0.005 m = 5 mm.",
+              "finalAnswer": "(a) 5 mm, (b) 7.85 cm, (c) T = 2.09 s, ν = 0.48 Hz; y = 5 mm",
+              "unit": "mm, cm, s, Hz",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Extracts k and ω from the wave equation to determine λ, T, ν, and instantaneous displacement.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  E[\"y = 0.005 sin(80x - 3t)\"] --> A[\"a = 0.005 m = 5 mm\"]\n  E --> L[\"λ = 2π ÷ 80 = 7.85 cm\"]\n  E --> T[\"T = 2π ÷ 3 = 2.09 s, ν = 0.48 Hz\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 285,
+              "exact_heading": "Example 14.3",
+              "problem": "A steel wire 0.72 m long has a mass of 5.0 × 10⁻³ kg. If the wire is under a tension of 60 N, what is the speed of transverse waves on the wire?",
+              "given": "L = 0.72 m, m = 5.0 × 10⁻³ kg, T = 60 N.",
+              "formula": "Linear mass density μ = m ÷ L; Wave speed v = √(T ÷ μ)",
+              "substitution": "μ = (5.0 × 10⁻³ kg) ÷ 0.72 m = 6.94 × 10⁻³ kg m⁻¹; v = √(60 ÷ 6.94 × 10⁻³)",
+              "calculation": "v = √8640 = 92.95 m s⁻¹ ≈ 93 m s⁻¹.",
+              "finalAnswer": "93",
+              "unit": "m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Computes linear mass density μ = m ÷ L first, then substitutes into v = √(T ÷ μ).",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  M[\"μ = (5.0×10⁻³) ÷ 0.72 = 6.94 × 10⁻³ kg m⁻¹\"] --> V[\"v = √(60 ÷ 6.94×10⁻³) = 93 m s⁻¹\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Use the formula v = √(γP ÷ ρ) to explain why the speed of sound in air (a) is independent of pressure, (b) increases with temperature, and (c) increases with humidity.",
+            "How do you tell from the equation y(x, t) = a sin(kx + ωt + φ) which direction the wave is travelling?",
+            "Why do sound waves travel faster in solids and liquids than in gases despite solids and liquids having higher density?",
+            "What is the phase difference between two points on a progressive wave separated by a distance of λ ÷ 2?"
+          ],
+          "success_criteria": "Student decodes progressive wave parameters and computes wave speeds in strings, solids, liquids, and gases."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "14.5–14.6 Principle of Superposition, Reflection & Standing Waves (Normal Modes)",
+          "description": "Applies the Principle of Superposition to derive constructive and destructive interference conditions and boundary phase shifts (π at rigid ends, 0 at open ends). Derives standing wave equations and normal-mode frequencies for stretched strings, open pipes, and closed pipes.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Principle of Superposition & Interference (Constructive vs Destructive)",
+            "Reflection of Waves at Rigid vs Open Boundaries",
+            "Standing Waves & Normal Modes in Stretched Strings and Organ Pipes"
+          ],
+          "subtopics": [
+            "14.5 The principle of superposition of waves",
+            "14.6 Reflection of waves (Phase change π vs 0)",
+            "14.6.1 Standing waves and normal modes (Strings, Closed organ pipe, Open organ pipe)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Principle of Superposition & Interference (Constructive vs Destructive)",
+              "diagram_title": "Resultant Amplitude A(φ) = 2a cos(φ ÷ 2) from Superposition",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  S[\"Two Equal-Amplitude Waves Differing by Phase φ: y = [2a cos(φ ÷ 2)] sin(kx - ωt + φ ÷ 2)\"] --> C{\"Phase Difference φ\"}\n  C -->|\"φ = 0, 2π, 4π... (In Phase)\"| CI[\"Constructive Interference: Amplitude = 2a (Maximum)\"]\n  C -->|\"φ = π, 3π, 5π... (Out of Phase)\"| DI[\"Destructive Interference: Amplitude = 0 (Cancellation)\"]",
+              "what_to_explain": "Show how the factor 2a cos(φ ÷ 2) controls amplitude from 2a down to 0.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Reflection of Waves at Rigid vs Open Boundaries",
+              "diagram_title": "Boundary Reflection Phase Shift & Node/Antinode Formation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> Incident: Incident Wave y_i = a sin(kx - ωt)\n  Incident --> RigidWall: Hits Rigid / Closed End (y = 0)\n  Incident --> OpenEnd: Hits Open / Free End (Max displacement)\n  RigidWall --> ReflectedRigid: Phase Shift = π -> y_r = -a sin(kx + ωt) (Forms a NODE)\n  OpenEnd --> ReflectedOpen: Phase Shift = 0 -> y_r = +a sin(kx + ωt) (Forms an ANTINODE)",
+              "what_to_explain": "Contrast the π phase reversal at a rigid wall / water surface with zero phase shift at an open pipe end.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Standing Waves & Normal Modes in Stretched Strings and Organ Pipes",
+              "diagram_title": "Normal Modes Comparison: Stretched String, Open Pipe & Closed Pipe",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "mermaid_kind": null,
+              "what_to_make": "| Resonating System | Boundary Conditions | Allowed Wavelengths | Fundamental Frequency (ν₁) | Harmonics Present |\n|---|---|---|---|---|\n| Stretched String (length L) | Nodes at both ends (x = 0, L) | λ_n = 2L ÷ n (n = 1, 2, 3...) | v ÷ (2L) | All harmonics (1st, 2nd, 3rd...) |\n| Open Organ Pipe (both ends open) | Antinodes at both ends (x = 0, L) | λ_n = 2L ÷ n (n = 1, 2, 3...) | v ÷ (2L) | All harmonics (1st, 2nd, 3rd...) |\n| Closed Organ Pipe (one end closed) | Node at x = 0, Antinode at x = L | λ_n = 4L ÷ (2n + 1) (n = 0, 1, 2...) | v ÷ (4L) | ONLY Odd harmonics (1st, 3rd, 5th...) |",
+              "what_to_explain": "Drill this comparison table—especially why a pipe closed at one end forbids all even harmonics.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Principle of Superposition of Waves",
+              "definition": "When two or more waves traverse simultaneously in the same medium, the resultant displacement of any element of the medium is the algebraic sum of the displacements due to each individual wave: y(x, t) = y₁(x, t) + y₂(x, t).",
+              "si_units": "m"
+            },
+            {
+              "concept": "Standing (Stationary) Wave",
+              "definition": "A steady wave pattern formed by the superposition of two identical waves travelling in opposite directions: y(x, t) = [2a sin(kx)] cos(ωt), characterized by fixed nodes (zero amplitude) and antinodes (maximum amplitude).",
+              "si_units": "m"
+            },
+            {
+              "concept": "Normal Modes",
+              "definition": "The discrete set of natural frequencies at which a bounded system (such as a stretched string or air column) can oscillate in standing-wave patterns.",
+              "si_units": "Hz (s⁻¹)"
+            }
+          ],
+          "common_misconceptions": [
+            "In a standing wave, the distance between two consecutive nodes (or two consecutive antinodes) is λ ÷ 2 (NOT λ!), and the distance between a node and its adjacent antinode is λ ÷ 4.",
+            "In a sound standing wave in an air column, a displacement NODE (zero air movement, such as at a closed wall) is a pressure ANTINODE (maximum pressure variation), and vice versa!"
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 292,
+              "exact_heading": "Example 14.5",
+              "problem": "A pipe, 30.0 cm long, is open at both ends. Which harmonic mode of the pipe resonates a 1.1 kHz source? Will resonance with the same source be observed if one end of the pipe is closed? Take the speed of sound in air as 330 m s⁻¹.",
+              "given": "L = 30.0 cm = 0.30 m, source frequency ν = 1.1 kHz = 1100 Hz, v = 330 m s⁻¹.",
+              "formula": "Open pipe: ν_n = nv ÷ (2L) (n = 1, 2, 3...); Closed pipe: ν_odd = (2k + 1)v ÷ (4L) (odd integers only)",
+              "substitution": "Open pipe: 1100 = n × 330 ÷ (2 × 0.30) = 550 n; Closed pipe fundamental: ν₁ = 330 ÷ (4 × 0.30) = 275 Hz",
+              "calculation": "For open pipe: n = 1100 ÷ 550 = 2 (the 2nd harmonic resonates). When one end is closed: fundamental frequency is 275 Hz, and 1100 ÷ 275 = 4 (4th harmonic). Since a pipe closed at one end supports ONLY odd harmonics (1st, 3rd, 5th...), no resonance will be observed.",
+              "finalAnswer": "2nd harmonic resonates in open pipe; NO resonance when one end is closed",
+              "unit": "Dimensionless harmonic number",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Tests harmonic integer n = 2 in open pipe vs forbidden even harmonic 4 in closed pipe.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  S[\"Source ν = 1100 Hz, L = 0.30 m, v = 330 m s⁻¹\"] --> O[\"Open Pipe: ν₁ = 550 Hz -> n = 1100÷550 = 2 (2nd Harmonic Resonates)\"]\n  S --> C[\"Closed Pipe: ν₁ = 275 Hz -> 1100÷275 = 4 (Even Harmonic Forbidden -> No Resonance)\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 298,
+              "exact_heading": "Exercise 14.11",
+              "problem": "The transverse displacement of a string (clamped at its both ends) is given by y(x, t) = 0.06 sin[(2π ÷ 3)x] cos(120πt), where x and y are in m and t in s. The length of the string is 1.5 m and its mass is 3.0 × 10⁻² kg. (a) Does the function represent a travelling wave or a stationary wave? (b) Interpret the wave as a superposition of two waves travelling in opposite directions. What is the wavelength, frequency, and speed of each wave? (c) Determine the tension in the string.",
+              "given": "2a = 0.06 m, k = 2π ÷ 3 m⁻¹, ω = 120π rad s⁻¹, L = 1.5 m, m = 3.0 × 10⁻² kg → μ = (3.0 × 10⁻²) ÷ 1.5 = 2.0 × 10⁻² kg m⁻¹.",
+              "formula": "y(x, t) = 2a sin(kx) cos(ωt); λ = 2π ÷ k; ν = ω ÷ (2π); v = νλ; T = μv²",
+              "substitution": "λ = 2π ÷ (2π ÷ 3); ν = 120π ÷ (2π); v = νλ; T = 2.0 × 10⁻² × v²",
+              "calculation": "(a) Stationary wave (kx and ωt appear in separate factors). (b) λ = 3.0 m; ν = 60 Hz; speed of each wave v = 60 × 3.0 = 180 m s⁻¹. (c) T = 2.0 × 10⁻² × (180)² = 0.02 × 32400 = 648 N.",
+              "finalAnswer": "(a) Stationary wave; (b) λ = 3.0 m, ν = 60 Hz, v = 180 m s⁻¹; (c) Tension = 648 N",
+              "unit": "m, Hz, m s⁻¹, N",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Extracts k and ω from y(x, t) = 2a sin(kx) cos(ωt) to compute λ, ν, v, and string tension T.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  E[\"k = 2π/3 m⁻¹, ω = 120π rad/s\"] --> W[\"λ = 3.0 m, ν = 60 Hz\"]\n  W --> V[\"v = νλ = 180 m s⁻¹\"]\n  V --> T[\"T = μv² = 0.02 × 180² = 648 N\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between a progressive wave and a stationary wave on the basis of amplitude, phase, and energy transfer.",
+            "Show that for a stretched string of length L fixed at both ends, the normal mode frequencies are in the ratio 1 : 2 : 3...",
+            "Why is a displacement node in a longitudinal sound wave a pressure antinode?",
+            "What phase change occurs when a transverse pulse on a string reflects from (a) a rigid wall and (b) a free ring?"
+          ],
+          "success_criteria": "Student derives standing wave equations and solves open/closed pipe and stretched-string harmonic problems."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "14.7 Beats & Musical Instrument Tuning",
+          "description": "Derives the beat waveform s = [2a cos(ω_b t)] cos(ω_a t) from the superposition of two waves of slightly different frequencies, proving beat frequency ν_beat = |ν₁ − ν₂|. Applies beat-frequency shifts under tension or waxing changes to tune strings and tuning forks.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Mathematical Theory of Beats (s = [2a cos ω_b t] cos ω_a t)",
+            "Beat Frequency Formula (ν_beat = |ν₁ − ν₂|) & Conditions for Audible Beats",
+            "Application of Beats to Tuning Musical Strings & Tuning Forks"
+          ],
+          "subtopics": [
+            "14.7 Beats (Derivation of modulated amplitude and beat frequency)",
+            "Tuning sitar strings using tension changes (Example 14.6 & Exercise 14.18)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Mathematical Theory of Beats (s = [2a cos ω_b t] cos ω_a t)",
+              "diagram_title": "Superposition of Two Close Frequencies Producing Beats",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  W[\"s₁ = a cos ω₁t and s₂ = a cos ω₂t\"] -->|\"cos A + cos B\"| S[\"s = [2a cos(ω_b t)] cos(ω_a t)\"]\n  S --> F1[\"Carrier Frequency: ω_a = (ω₁ + ω₂) ÷ 2 (Average pitch heard)\"]\n  S --> F2[\"Envelope Modulator: ω_b = (ω₁ - ω₂) ÷ 2 -> Amplitude peaks TWICE per cycle -> ν_beat = |ν₁ - ν₂|\"]",
+              "what_to_explain": "Highlight why intensity peaks when cos(ω_b t) = ±1, making the beat frequency 2 × (ω_b ÷ 2π) = |ν₁ − ν₂|.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Beat Frequency Formula (ν_beat = |ν₁ − ν₂|) & Conditions for Audible Beats",
+              "diagram_title": "Diagnostic Decision Tree for Unknown Frequency Using Beats",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  B[\"Initial Beat Frequency Δν = |ν_A - ν_B| -> Two Candidates: ν_B = ν_A + Δν or ν_A - Δν\"] --> M{\"Modify Frequency of One Source\"}\n  M -->|\"Increase Tension in B (ν_B ↑)\"| T{\"What happens to Beat Frequency?\"}\n  T -->|\"Beats DECREASE\"| L[\"ν_B was LOWER than ν_A -> ν_B = ν_A - Δν\"]\n  T -->|\"Beats INCREASE\"| H[\"ν_B was HIGHER than ν_A -> ν_B = ν_A + Δν\"]",
+              "what_to_explain": "Walk through this exact tuning logic to resolve the ±Δν ambiguity in Example 14.6 and Exercise 14.18.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Application of Beats to Tuning Musical Strings & Tuning Forks",
+              "diagram_title": "Effect of Physical Modifications on Natural Frequency",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Tuning Modifications & Natural Frequency Shifts\n  x-axis \"Inertia Increases / Tension Decreases\" --> \"Inertia Decreases / Tension Increases\"\n  y-axis \"Tuning Fork Prongs\" --> \"Stretched Sonometer / Sitar String\"\n  quadrant-1 \"Increase String Tension T -> Frequency ν INCREASES (ν ∝ √T)\"\n  quadrant-2 \"Decrease String Tension T -> Frequency ν DECREASES\"\n  quadrant-3 \"Load Prongs with Wax -> Mass ↑ -> Frequency ν DECREASES\"\n  quadrant-4 \"File Prongs Lightly -> Mass ↓ -> Frequency ν INCREASES\"",
+              "what_to_explain": "Equip students with these four standard exam rules for determining which way frequency shifts during tuning.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Beats",
+              "definition": "The periodic waxing and waning in the intensity of sound resulting from the superposition of two harmonic sound waves of slightly different frequencies travelling in the same direction.",
+              "si_units": "Beat frequency in Hz (s⁻¹)"
+            },
+            {
+              "concept": "Beat Frequency",
+              "definition": "The number of intensity maxima (beats) heard per second, equal to the absolute difference between the frequencies of the two superposing waves: ν_beat = |ν₁ − ν₂|.",
+              "si_units": "Hz (s⁻¹)"
+            }
+          ],
+          "common_misconceptions": [
+            "Students often mistakenly think beat frequency is (ν₁ − ν₂) ÷ 2 because ω_b = (ω₁ − ω₂) ÷ 2; remember that loudness depends on intensity ∝ amplitude², which reaches a maximum at BOTH cos(ω_b t) = +1 and cos(ω_b t) = −1, doubling the rate to |ν₁ − ν₂|.",
+            "Because human persistence of hearing is roughly 0.1 s, distinct beats are clearly perceived only when |ν₁ − ν₂| is small (typically ≤ 10 Hz)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 294,
+              "exact_heading": "Example 14.6",
+              "problem": "Two sitar strings A and B playing the note 'Dha' are slightly out of tune and produce beats of frequency 5 Hz. The tension of the string B is slightly increased and the beat frequency is found to decrease to 3 Hz. What is the original frequency of B if the frequency of A is 427 Hz?",
+              "given": "ν_A = 427 Hz, initial beat frequency = 5 Hz → possible values of ν_B are 427 + 5 = 432 Hz or 427 − 5 = 422 Hz.",
+              "formula": "ν_beat = |ν_A − ν_B|; increasing tension increases frequency (ν ∝ √T)",
+              "substitution": "When tension in B increases, ν_B increases, and beat frequency drops from 5 Hz to 3 Hz.",
+              "calculation": "If ν_B were 432 Hz (> 427 Hz), increasing ν_B would widen the gap and increase beats above 5 Hz. Since beats decreased to 3 Hz, ν_B must be less than ν_A: ν_B = 427 − 5 = 422 Hz.",
+              "finalAnswer": "422",
+              "unit": "Hz",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Tests both candidate frequencies (432 Hz and 422 Hz) against an upward shift in ν_B.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  C[\"Candidates: ν_B = 432 Hz or 422 Hz (ν_A = 427 Hz)\"] --> I[\"Increase Tension in B -> ν_B Increases\"]\n  I --> B1[\"If 432 Hz -> Gap widens -> Beats > 5 Hz (False)\"]\n  I --> B2[\"If 422 Hz -> Gap shrinks -> Beats = 3 Hz (True!)\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 299,
+              "exact_heading": "Exercise 14.18",
+              "problem": "Two sitar strings A and B playing the note 'Ga' are slightly out of tune and produce beats of frequency 6 Hz. The tension in the string A is slightly reduced and the beat frequency is found to reduce to 3 Hz. If the original frequency of A is 324 Hz, what is the frequency of B?",
+              "given": "Original ν_A = 324 Hz, initial beat frequency = 6 Hz → possible values of ν_B are 324 + 6 = 330 Hz or 324 − 6 = 318 Hz.",
+              "formula": "ν_beat = |ν_A − ν_B|; reducing tension in A decreases ν_A",
+              "substitution": "When tension in A is reduced, ν_A drops below 324 Hz and beat frequency falls from 6 Hz to 3 Hz.",
+              "calculation": "Since lowering ν_A brings it closer to ν_B, ν_B must be less than 324 Hz: ν_B = 324 − 6 = 318 Hz.",
+              "finalAnswer": "318",
+              "unit": "Hz",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows how lowering ν_A reduces the frequency gap only if ν_B < ν_A.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  A[\"ν_A = 324 Hz, Beats = 6 Hz -> ν_B = 330 or 318 Hz\"] --> T[\"Reduce Tension in A -> ν_A Drops\"]\n  T --> R[\"Beats Drop to 3 Hz -> ν_B must be < 324 Hz -> ν_B = 318 Hz\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Prove mathematically that the beat frequency produced by two waves of frequencies ν₁ and ν₂ is |ν₁ − ν₂|.",
+            "How do musicians use the phenomenon of beats to tune two musical instruments to the exact same pitch?",
+            "A tuning fork of frequency 256 Hz produces 4 beats per second with a sonometer wire. When the prongs of the tuning fork are slightly loaded with wax, the beat frequency becomes 2 Hz. Find the frequency of the wire.",
+            "Why are beats not heard when the frequency difference between two sound sources is 50 Hz?"
+          ],
+          "success_criteria": "Student derives the beat formula and solves frequency-identification problems involving tension and wax modifications."
+        }
+      ]
+    }
+  ]
+}

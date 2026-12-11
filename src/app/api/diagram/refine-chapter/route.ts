@@ -1,12 +1,17 @@
 import { NextResponse } from 'next/server'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { generateOrRefineDiagramWithTier2 } from '@/services/tier2DiagramRefiner'
+import { isRequestAuthorizedAdmin } from '@/lib/adminAuth'
 
 export const maxDuration = 300
 export const dynamic = 'force-dynamic'
 
 export async function POST(req: Request) {
   try {
+    const isAuthorized = await isRequestAuthorizedAdmin(req)
+    if (!isAuthorized) {
+      return NextResponse.json({ error: 'Unauthorized: Admin privileges required.' }, { status: 401 })
+    }
     const body = await req.json().catch(() => ({}))
     const { curriculumId, moduleId, force = false } = body
 

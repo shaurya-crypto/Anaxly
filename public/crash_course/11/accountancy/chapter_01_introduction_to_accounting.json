@@ -1,0 +1,397 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Accountancy",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Introduction to Accounting",
+      "session_count": 2,
+      "ncert_pdf_filename": "keac101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Accounting Process: Identification → Measurement → Recording → Communication",
+          "Internal vs External Users of Accounting Information",
+          "Qualitative Characteristics: Reliability, Relevance, Understandability, Comparability",
+          "Capital Expenditure vs Revenue Expenditure",
+          "Profit vs Gain & Trade Discount vs Cash Discount",
+          "Classification of Assets, Liabilities, Debtors, Creditors, Goods, Drawings, Stock"
+        ],
+        "summary_60s": "Accounting is the systematic process of identifying, measuring (in monetary terms), recording (chronologically), and communicating economic events of an organisation to interested internal and external users. To be decision-useful, accounting information must be reliable, relevant, understandable, and comparable. Its primary objectives are maintaining systematic records, calculating profit or loss (Total Revenue − Total Expenses), depicting financial position (Assets and Liabilities in a Balance Sheet), and communicating information to users. Mastering the 20 basic accounting terms—especially distinguishing Capital vs Revenue Expenditure, Profit vs Gain, Trade vs Cash Discount, Goods vs Assets, and Current vs Non-Current items—is essential for solving Class 11 CBSE numericals and classification questions.",
+        "exam_blitz_questions": [
+          {
+            "question": "Define Accounting and state its four sequential attributes.",
+            "answer": "Accounting is the process of identifying, measuring, recording, and communicating the required information relating to the economic events of an organisation to the interested users of such information. Its four sequential attributes are: (1) Identification of financial transactions, (2) Measurement in monetary terms (₹ and paise), (3) Recording in chronological order in the books of account, and (4) Communication through accounting reports to users.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for complete NCERT definition; 1 mark for listing Identification, Measurement, Recording, and Communication in order."
+          },
+          {
+            "question": "State why the appointment of a new Managing Director or value of human resources is NOT recorded in financial books of account.",
+            "answer": "Under the Measurement attribute of accounting, only economic events that can be quantified in monetary terms (₹ and paise) are recorded in the financial books of account. Since the appointment of a Managing Director or the value of human resources cannot be reliably measured in monetary terms, they are excluded from financial accounts.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Only transactions measurable in monetary terms are recorded; qualitative events cannot be quantified in money."
+          },
+          {
+            "question": "Distinguish between Internal Users and External Users of accounting information with two examples each.",
+            "answer": "Internal users are people within the organisation who use accounting information for planning, controlling, and decision-making (e.g., Chief Executive, Financial Officer, Plant Managers, Store Managers). External users are individuals or groups outside the business who have limited authority to obtain internal data and rely on financial statements (e.g., Investors/Shareholders, Creditors/Banks, Tax Authorities, Regulatory Agencies like SEBI and RBI).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for Internal Users + 2 examples; 1 mark for External Users + 2 examples."
+          },
+          {
+            "question": "If accounting information is not clearly presented, which qualitative characteristic is violated? Name the other three qualitative characteristics.",
+            "answer": "If accounting information is not clearly presented, Understandability is violated (decision-makers must interpret information in the same sense as conveyed by the sender). The other three qualitative characteristics are Reliability, Relevance, and Comparability.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Understandability; 1 mark for naming Reliability, Relevance, and Comparability."
+          },
+          {
+            "question": "Distinguish between Profit and Gain with one example each.",
+            "answer": "Profit is the excess of revenues of a period over its related expenses during an accounting year from regular business operations (e.g., earning ₹ 60,000 when sales revenue is ₹ 6,00,000 and expenses are ₹ 5,40,000). Gain is a profit that arises from events or transactions incidental to the business, such as profit on sale of fixed assets (selling machinery costing ₹ 40,000 for ₹ 45,000 → gain of ₹ 5,000), winning a court case, or appreciation in the value of an asset.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for Profit (regular operations: Revenue − Expenses); 1 mark for Gain (incidental events) with example."
+          },
+          {
+            "question": "State two differences between Trade Discount and Cash Discount.",
+            "answer": "(1) Purpose and timing: Trade discount is an agreed percentage deduction from the list price offered at the time of selling goods (typically by manufacturers to wholesalers or wholesalers to retailers), whereas cash discount is a deduction on the amount due given at the time of payment to encourage prompt payment by debtors within a stipulated period. (2) Basis: Trade discount is allowed on the list price of goods sold, whereas cash discount is allowed on the amount payable after credit sales.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for Trade Discount (list price, at sale); 1 mark for Cash Discount (amount due, at prompt payment)."
+          },
+          {
+            "question": "Why are chairs and tables treated as 'Goods' for a furniture dealer but as 'Assets' for another business?",
+            "answer": "Goods refer to the products in which a business unit deals—buying and selling or producing and selling. For a furniture dealer, chairs and tables are bought for resale, so they are Goods. For another business (such as a stationery merchant), chairs and tables are purchased for use in business operations rather than resale, so they are treated as Fixed Assets (Furniture).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Goods are items meant for resale/dealing; items bought for use in business are Assets."
+          },
+          {
+            "question": "Distinguish between Debtors and Creditors.",
+            "answer": "Debtors are persons and/or other entities who owe money to an enterprise for buying goods and services on credit; they are shown as Sundry Debtors on the Asset side of the Balance Sheet. Creditors are persons and/or other entities to whom the enterprise owes money for purchasing goods and services on credit; they are shown as Sundry Creditors on the Liabilities side of the Balance Sheet.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Debtors (owe to enterprise, Asset side); 1 mark for Creditors (enterprise owes them, Liabilities side)."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1",
+          "title": "Meaning, Process, Book-keeping vs Accounting, Users, Qualitative Characteristics, Objectives & Role",
+          "description": "Covers the definition and evolution of accounting, economic events, the four-step accounting process (identification, measurement, recording, communication), book-keeping vs accounting and its branches, internal and external users, qualitative characteristics, primary objectives, role, and limitations of accounting as per NCERT Chapter 1 (PDF pages 1 to 16).",
+          "estimated_minutes": 55,
+          "key_concepts": [
+            "Accounting is the process of identifying, measuring, recording, and communicating economic events of an organisation to interested users.",
+            "Economic events are happenings of consequence measurable in monetary terms: External events (involving outsiders, e.g., sale to customers, purchase from suppliers, rent to landlord) and Internal events (within internal wings, e.g., raw material supply from stores to manufacturing, wages to employees).",
+            "Book-keeping focuses on routine recording and classifying of financial transactions, whereas Accounting is broader—encompassing summarising, analysing, interpreting, and communicating information; its three branches are Financial Accounting, Cost Accounting, and Management Accounting.",
+            "Users are divided into Internal Users (management: CEO, CFO, plant/store managers, supervisors) and External Users (investors, creditors/lenders, tax authorities, regulators like SEBI/RBI/ROC, labour unions, customers, environmental groups, competitors).",
+            "Four Qualitative Characteristics make accounting information decision-useful: Reliability (verifiable, faithful, neutral), Relevance (timely, predictive value, feedback value), Understandability, and Comparability (common period, common unit, common format).",
+            "Primary Objectives: (1) Maintenance of systematic records, (2) Calculation of Profit or Loss (Total Revenue − Total Expenses), (3) Depiction of Financial Position (Assets and Liabilities in Balance Sheet), and (4) Providing accounting information to users.",
+            "Role & Limitations: Accounting acts as the language of business, historical record, current economic reality, information system, and service/commodity; however, it records only past, quantitative, and monetary transactions and omits qualitative or non-financial aspects."
+          ],
+          "subtopics": [
+            "1.1 Meaning of Accounting & Attributes (1.1.1 Economic Events, 1.1.2 Identification, Measurement, Recording, Communication, 1.1.3 Organisation, 1.1.4 Interested Users)",
+            "1.2 Accounting as a Source of Information, Book-keeping vs Accounting & Branches (Financial, Cost, Management Accounting)",
+            "1.2.1 Qualitative Characteristics of Accounting Information (Reliability, Relevance, Understandability, Comparability)",
+            "1.3 Objectives of Accounting (Records, Profit & Loss, Financial Position, Information to Users)",
+            "1.4 Role of Accounting & Limitations (Language, Historical Record, Economic Reality, Information System, Commodity)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Accounting (Modern NCERT Synthesis)",
+              "definition": "The process of identifying, measuring, recording, and communicating the required information relating to the economic events of an organisation to the interested users of such information.",
+              "si_units": "Monetary unit (Indian Rupee ₹ and paise)"
+            },
+            {
+              "concept": "Accounting (AICPA 1941)",
+              "definition": "The art of recording, classifying, and summarising in a significant manner and in terms of money, transactions and events which are, in part at least, of financial character, and interpreting the results thereof.",
+              "si_units": "Monetary unit (₹)"
+            },
+            {
+              "concept": "Accounting (AAA 1966)",
+              "definition": "The process of identifying, measuring, and communicating economic information to permit informed judgments and decisions by users of information.",
+              "si_units": "Monetary unit (₹)"
+            },
+            {
+              "concept": "Economic Event",
+              "definition": "A happening of consequence to a business organisation which consists of transactions and is measurable in monetary terms; classified into external events (between outsider and organisation) and internal events (entirely within internal wings of an enterprise).",
+              "si_units": "Monetary unit (₹)"
+            },
+            {
+              "concept": "Reliability",
+              "definition": "The degree of correspondence between what accounting information conveys about transactions or events that have occurred, measured, and displayed; reliable information must be credible, verifiable by independent parties using the same method, neutral, and faithful.",
+              "si_units": "Qualitative attribute (not applicable)"
+            },
+            {
+              "concept": "Relevance",
+              "definition": "Information that is available in time, helps users form predictions about past, present, or future events or confirm/correct past evaluations, and influences user decisions.",
+              "si_units": "Qualitative attribute (not applicable)"
+            },
+            {
+              "concept": "Understandability",
+              "definition": "The quality whereby decision-makers interpret accounting information in the same sense in which it is prepared and conveyed to them by the accountant.",
+              "si_units": "Qualitative attribute (not applicable)"
+            },
+            {
+              "concept": "Comparability",
+              "definition": "The quality enabling users of general-purpose financial reports to compare various aspects of an entity over different time periods and with other entities by using a common period, common unit of measurement, and common format of reporting.",
+              "si_units": "Qualitative attribute (not applicable)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking accounting and book-keeping are identical: book-keeping is confined to systematic recording of financial transactions, whereas accounting includes identifying, measuring, recording, classifying, summarising, analysing, interpreting, and communicating financial information to decision-makers.",
+            "Assuming all important business events are recorded in books of account: qualitative or non-monetary events like the appointment of a Managing Director, signing of a contract, or value of human resources are NOT recorded in financial accounts because they cannot be measured in monetary terms.",
+            "Confusing personal transactions of the owner with business transactions: paying a son's school fees from a personal bank account is NOT a business transaction, whereas paying it from the business bank account affects the business (Drawings).",
+            "Thinking competitors use financial statements in the same way as investors or creditors: while investors and creditors share in the wealth or debt-repayment of the business, competitors use accounting information mainly for strategic benchmarking and comparing relative strengths and weaknesses."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Section 1.3.2 Calculation of Profit and Loss",
+              "pdf_page": 13,
+              "exact_heading": "1.3.2 Calculation of Profit and Loss",
+              "problem": "During an accounting period, a business earns total revenue of ₹ 6,00,000 and incurs total expenses of ₹ 5,40,000. Calculate the net result (profit or loss) of the business operations.",
+              "given": "Total Revenue = ₹ 6,00,000; Total Expenses = ₹ 5,40,000.",
+              "formula": "Profit = Total Revenue − Total Expenses (when Total Revenue > Total Expenses)",
+              "substitution": "Profit = ₹ 6,00,000 − ₹ 5,40,000",
+              "calculation": "6,00,000 − 5,40,000 = 60,000",
+              "finalAnswer": "₹ 60,000 (Profit)",
+              "unit": "₹ (Indian Rupees)",
+              "visual_cue": "Excess of revenue over expenses is Profit; if total expenses exceed total revenue, the difference is Loss."
+            },
+            {
+              "source": "NCERT Test Your Understanding - I",
+              "pdf_page": 8,
+              "exact_heading": "1.2 Accounting as a Source of Information — Test Your Understanding - I",
+              "problem": "Complete the nine statements on accounting information and process: (a) Information in financial reports is based on ___. (b) Internal users are the ___ of the business entity. (c) A ___ would most likely use an entity's financial report to determine loan eligibility. (d) The Internet has assisted in decreasing the ___ in issuing financial reports. (e) ___ users are groups outside the business entity. (f) Information is said to be relevant if it is ___. (g) The process of accounting starts with ___ and ends with ___. (h) Accounting measures business transactions in terms of ___ units. (i) Identified and measured economic events should be recorded in ___ order.",
+              "given": "NCERT Chapter 1 Checklist to Test Your Understanding - I (PDF page 23).",
+              "formula": "Recall of Accounting Process & Qualitative Attributes",
+              "substitution": "Match each blank to NCERT definitions in Sections 1.1 and 1.2.",
+              "calculation": "(a) Economic Transactions; (b) Management / Employees; (c) Creditor; (d) Time-gap; (e) External; (f) Free from bias (also timely/predictive per text); (g) Identifying the transactions and communicating information; (h) Monetary; (i) Chronological.",
+              "finalAnswer": "(a) Economic Transactions, (b) Management/Employees, (c) Creditor, (d) Time-gap, (e) External, (f) Free from bias, (g) Identifying the transactions and communicating information, (h) Monetary, (i) Chronological",
+              "unit": "1 mark per blank",
+              "visual_cue": "Accounting flow: Identify → Measure (Monetary) → Record (Chronological) → Communicate."
+            },
+            {
+              "source": "NCERT Test Your Understanding - III",
+              "pdf_page": 14,
+              "exact_heading": "1.3.4 Providing Accounting Information to its Users — Test Your Understanding - III",
+              "problem": "Identify which stakeholder group would be most interested in: (a) VAT and other tax liabilities of the firm, (b) potential for pay awards and bonus deals, (c) ethical or environmental activities of the firm, (d) whether the firm has a long-term future, (e) profitability and share performance, (f) ability of the firm to carry on providing a service or producing a product.",
+              "given": "Six user-need scenarios from Section 1.3.4 and Checklist (PDF pages 23–24).",
+              "formula": "User-Need Mapping (Internal vs External Stakeholders)",
+              "substitution": "Map each information need to its primary stakeholder group.",
+              "calculation": "(a) Tax liabilities → Government and other regulators; (b) Pay awards & bonus → Management (and Unions/Employee groups); (c) Ethical/environmental activities → Social responsibility groups; (d) Long-term future → Lenders; (e) Profitability & share performance → Suppliers and Creditors (as well as Investors); (f) Continued supply of product/service → Customers.",
+              "finalAnswer": "(a) Government and other regulators, (b) Management, (c) Social responsibility groups, (d) Lenders, (e) Suppliers and Creditors, (f) Customers",
+              "unit": "1 mark per sub-part",
+              "visual_cue": "Match the decision need directly to who bears that risk: Taxes → Government, Loans → Lenders, Supply → Customers."
+            },
+            {
+              "source": "NCERT Test Your Understanding - IV",
+              "pdf_page": 15,
+              "exact_heading": "1.4 Role of Accounting — Test Your Understanding - IV",
+              "problem": "Solve the 5 MCQs: (1) Which is NOT a business transaction? (a) Bought furniture ₹ 10,000 for business (b) Paid employee salaries ₹ 5,000 (c) Paid son's fees from personal bank account ₹ 20,000 (d) Paid son's fees from business ₹ 2,000. (2) Relevant data for Deepti buying a building today: (a) Similar business acquired building in 2000 for ₹ 10,00,000 (b) 2003 details (c) 1998 details (d) 2005 cost ₹ 25,00,000. (3) Last step of accounting as a process of information? (4) Qualitative characteristic when clearly presented? (5) Common unit & common format promote?",
+              "given": "Five NCERT multiple-choice questions and official NCERT checklist answers (PDF page 24).",
+              "formula": "Apply Business Entity Boundary, Accounting Process Sequence, and Qualitative Characteristics",
+              "substitution": "Q1: Personal bank payment does not touch business funds → (c). Q2: NCERT key selects (a) (historical/comparative reference in textbook key). Q3: Last step is Communication of information → (c). Q4: Clear presentation reflects Understandability → (a). Q5: Common unit and format promote Comparability → (a).",
+              "calculation": "1 → (c); 2 → (a); 3 → (c); 4 → (a); 5 → (a)",
+              "finalAnswer": "1. (c), 2. (a), 3. (c), 4. (a), 5. (a)",
+              "unit": "1 mark per MCQ",
+              "visual_cue": "Personal bank account = outside business entity; Business cash for personal fee = Drawings (a business transaction)."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Distinguish between Book-keeping and Accounting, and briefly explain the three branches of accounting.",
+              "answer": "Book-keeping is the routine part of accounting confined to identifying, measuring, and systematically recording financial transactions in books of account. Accounting is broader: it includes book-keeping plus classifying, summarising, analysing, interpreting, and communicating financial information to users. Its three branches are: (1) Financial Accounting—records financial transactions to ascertain profit/loss and financial position; (2) Cost Accounting—analyses expenditure to ascertain product/service costs, fix prices, and control costs; (3) Management Accounting—provides financial and non-financial information to internal management for budgeting, planning, and policy decisions.",
+              "marking_key": "1 mark for Book-keeping vs Accounting distinction; 3 marks for the three branches (1 mark each)."
+            },
+            {
+              "question": "Explain the four qualitative characteristics of accounting information.",
+              "answer": "(1) Reliability: Information must be free from error and bias, credible, verifiable by independent parties, neutral, and faithful. (2) Relevance: Information must be timely and help users predict future outcomes or confirm/correct past evaluations. (3) Understandability: Information must be presented clearly so receivers interpret it in the exact sense conveyed by the sender. (4) Comparability: Reports must use a common period, common unit of measurement, and common format so users can compare across time and across entities.",
+              "marking_key": "1 mark each for Reliability, Relevance, Understandability, and Comparability."
+            },
+            {
+              "question": "Enumerate the four primary objectives of accounting.",
+              "answer": "(1) Maintenance of Records of Business Transactions: Keeping a complete, regular, chronological record that acts as verifiable evidence. (2) Calculation of Profit and Loss: Ascertaining net operational results (Revenue − Expenses) via the Profit and Loss Account. (3) Depiction of Financial Position: Recording Assets and Liabilities in the Balance Sheet at the end of the accounting period. (4) Providing Accounting Information to Users: Communicating reports, statements, graphs, and charts to internal and external users.",
+              "marking_key": "1 mark for each of the four objectives."
+            },
+            {
+              "question": "Describe the changing role of accounting in the modern world and mention two limitations of accounting.",
+              "answer": "Accounting has evolved from mere record-keeping into five key roles: (1) Language of business, (2) Historical record, (3) Current economic reality (determining true income and change in wealth), (4) Information system linking the accountant to users, and (5) A specialised service/commodity in demand (including forensic accounting, e-commerce payment design, financial planning, and environmental accounting). Limitations: Accounting records only past transactions and provides quantitative, financial information—it does not capture qualitative or non-financial factors.",
+              "marking_key": "2 marks for roles of accounting; 1 mark for limitations (past, quantitative/financial only)."
+            }
+          ],
+          "success_criteria": [
+            "Define accounting and trace the four sequential steps: Identification → Measurement → Recording → Communication.",
+            "Classify any given event as an External Event, Internal Event, or Non-Accounting (non-monetary) Event.",
+            "Differentiate Book-keeping from Accounting and identify Financial, Cost, and Management Accounting.",
+            "Map information needs of Internal Users and External Users accurately and identify all four Qualitative Characteristics."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2",
+          "title": "Basic Accounting Terms & NCERT Practice Problems",
+          "description": "Covers all 20 NCERT Basic Accounting Terms (Section 1.5, PDF pages 16 to 21)—Entity, Transaction, Assets, Liabilities, Capital, Sales, Revenues, Expenses, Expenditure, Profit, Gain, Loss, Discount, Voucher, Goods, Drawings, Purchases, Stock, Debtors, Creditors—plus complete step-by-step solutions to Test Your Understanding - V and Activity 1 classification.",
+          "estimated_minutes": 65,
+          "key_concepts": [
+            "Entity is a specifically identifiable business enterprise for which an accounting system is devised; Transaction is an event involving value between two or more entities (cash or credit).",
+            "Assets are economic resources expressed in monetary terms (Current vs Non-Current); Liabilities are obligations/debts representing creditors' claims (Current vs Non-Current).",
+            "Current items are involved in the operating cycle, realised/settled within 12 months, held primarily for trading, or are cash/cash equivalents (Box 5).",
+            "Capital is the owner's investment in the firm (shown on the Liabilities side as a claim on business assets); Drawings are withdrawals of cash and/or goods by the owner for personal use, reducing capital.",
+            "Expenditure is spending money or incurring a liability for a benefit: if exhausted within a year, it is Revenue Expenditure (Expense); if lasting more than a year, it is Capital Expenditure (Asset).",
+            "Sales are total revenues from goods/services sold; Revenues include sales plus commission, interest, dividends, royalties, and rent received; Expenses are costs incurred in earning revenue.",
+            "Profit is regular operating surplus (Revenues − Expenses); Gain is incidental profit (e.g., selling a fixed asset above cost); Loss is excess of expenses over revenues OR money/goods lost without benefit (fire, theft, loss on asset sale).",
+            "Trade Discount is deducted from list price at the time of sale; Cash Discount is deducted from the amount payable to encourage prompt payment by debtors.",
+            "Voucher is documentary evidence (cash memo, invoice, receipt); Goods are items the business deals in for resale; Purchases are goods procured; Stock is unsold goods/materials on hand (Opening & Closing); Debtors owe money for credit sales (Asset); Creditors are owed money for credit purchases (Liability)."
+          ],
+          "subtopics": [
+            "1.5.1–1.5.5 Core Structural Terms: Entity, Transaction, Assets, Liabilities, Capital (with Current vs Non-Current distinction)",
+            "1.5.6–1.5.12 Performance & Outflow Terms: Sales, Revenues, Expenses, Expenditure (Capital vs Revenue), Profit, Gain, Loss",
+            "1.5.13–1.5.16 Commercial & Owner Terms: Discount (Trade vs Cash), Voucher, Goods, Drawings",
+            "1.5.17–1.5.20 Trading & Party Terms: Purchases, Stock (Opening & Closing), Debtors, Creditors",
+            "NCERT Test Your Understanding - V & Activity 1 Classification"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Business Entity & Transaction",
+              "definition": "Entity means a specifically identifiable business enterprise (e.g., Super Bazaar, ITC Limited) for which an accounting system is devised. Transaction is an event involving some value between two or more entities, either on a cash or credit basis.",
+              "si_units": "Monetary unit (₹)"
+            },
+            {
+              "concept": "Assets & Liabilities",
+              "definition": "Assets are economic resources of an enterprise used in operations that can be usefully expressed in monetary terms (classified as Current and Non-Current). Liabilities are obligations or debts that an enterprise has to pay in the future, representing creditors' claims on the firm's assets (classified as Current and Non-Current).",
+              "si_units": "₹ (Balance Sheet items)"
+            },
+            {
+              "concept": "Capital & Drawings",
+              "definition": "Capital is the amount invested by the owner in the firm (in cash or assets) and is shown on the liabilities side of the Balance Sheet as an obligation/claim. Drawings are withdrawals of money and/or goods by the owner from the business for personal use, reducing the owner's investment.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Sales, Revenues & Expenses",
+              "definition": "Sales are total revenues from goods or services sold (cash or credit). Revenues are amounts earned by selling products or providing services plus items like commission, interest, dividends, royalties, and rent received. Expenses are costs incurred by a business in the process of earning revenue (e.g., depreciation, rent, wages, salaries, interest).",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Expenditure (Revenue vs Capital)",
+              "definition": "Spending money or incurring a liability for some benefit, service, or property received. If the benefit is exhausted within a year, it is treated as an expense (Revenue Expenditure). If the benefit lasts for more than a year, it is treated as an asset (Capital Expenditure, e.g., machinery, furniture).",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Profit, Gain & Loss",
+              "definition": "Profit is the excess of revenues of a period over its related expenses during an accounting year. Gain is profit arising from events incidental to business (e.g., sale of fixed assets, winning a court case, asset appreciation). Loss is excess of expenses over related revenues, or money/goods lost without receiving any benefit (e.g., theft, fire, loss on sale of fixed assets).",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Discount (Trade vs Cash) & Voucher",
+              "definition": "Trade Discount is an agreed percentage deduction from the list price at the time of selling goods. Cash Discount is a deduction on the amount due given at the time of payment to encourage prompt payment by debtors. Voucher is documentary evidence supporting a transaction (e.g., cash memo, invoice, receipt).",
+              "si_units": "₹ or percentage (%)"
+            },
+            {
+              "concept": "Goods, Purchases & Stock",
+              "definition": "Goods are products in which the business unit deals (buying/producing and selling), distinct from items purchased for business use. Purchases are total goods procured on cash or credit for use or sale. Stock (inventory) is goods, spares, and items on hand—Closing Stock at the end and Opening Stock at the beginning of an accounting period.",
+              "si_units": "₹ (and physical units)"
+            },
+            {
+              "concept": "Debtors & Creditors",
+              "definition": "Debtors (Sundry Debtors) are persons/entities who owe an enterprise an amount for buying goods and services on credit (Asset side). Creditors (Sundry Creditors) are persons/entities who have to be paid by an enterprise for providing goods and services on credit (Liabilities side).",
+              "si_units": "₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Treating furniture or stationery as 'Goods' for every business: furniture is Goods ONLY for a furniture dealer (and a Fixed Asset for others); stationery is Goods ONLY for a stationery merchant (and an Expense for others).",
+            "Confusing Expenditure with Expense: all expenses are revenue expenditures (benefit exhausted within 1 year), whereas capital expenditures (like buying machinery or land) create Assets whose benefit lasts more than 1 year.",
+            "Mixing up Profit and Gain: profit comes from core operating activities (Sales Revenue − Expenses), whereas gain comes from incidental/non-operating events like selling a machine above its cost or winning a court case.",
+            "Treating Trade Discount and Cash Discount identically: trade discount is deducted on the list price at the time of sale, whereas cash discount is allowed at the time of payment to encourage early settlement of credit dues.",
+            "Thinking Losses only mean Expenses > Revenues: NCERT explicitly includes money or goods lost without receiving any benefit in return—such as goods lost by fire or theft—as a Loss."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Test Your Understanding - V (Part 1: Capital, Fixed Assets, Goods Purchased, Creditor)",
+              "pdf_page": 21,
+              "exact_heading": "1.5 Basic Terms in Accounting — Test Your Understanding - V",
+              "problem": "Mr. Sunrise started a stationery business with ₹ 5,00,000 initial investment. He paid ₹ 1,00,000 for furniture and ₹ 2,00,000 for stationery items. Later he bought stationery items of ₹ 1,50,000 from Mr. Peace (on credit). Answer Q1 to Q4: (1) Capital invested, (2) Fixed assets bought, (3) Value of goods purchased initially, (4) Creditor and amount payable.",
+              "given": "Initial investment = ₹ 5,00,000; Furniture = ₹ 1,00,000; Initial stationery = ₹ 2,00,000; Credit purchase of stationery from Mr. Peace = ₹ 1,50,000.",
+              "formula": "Capital = Owner's initial investment; Fixed Assets = Long-term assets for business use; Goods = Stationery (for a stationery business); Creditor = Supplier of goods on credit",
+              "substitution": "(1) Capital = ₹ 5,00,000; (2) Fixed Assets (Furniture) = ₹ 1,00,000; (3) Initial Goods Purchased = ₹ 2,00,000; (4) Creditor = Mr. Peace for ₹ 1,50,000.",
+              "calculation": "Direct identification from business terms: Furniture is used in business (Fixed Asset); Stationery is traded (Goods); Mr. Peace supplied goods on credit (Creditor).",
+              "finalAnswer": "1. Capital = ₹ 5,00,000; 2. Fixed Assets = ₹ 1,00,000 (Furniture); 3. Goods purchased = ₹ 2,00,000; 4. Creditor = Mr. Peace, ₹ 1,50,000",
+              "unit": "₹ (Indian Rupees)",
+              "visual_cue": "In a stationery business, stationery is Goods while furniture is a Fixed Asset."
+            },
+            {
+              "source": "NCERT Test Your Understanding - V (Part 2: Expenses, Gain, Loss, Debtor, Total Expenses & Losses)",
+              "pdf_page": 21,
+              "exact_heading": "1.5 Basic Terms in Accounting — Test Your Understanding - V",
+              "problem": "Continuing Mr. Sunrise's business (PDF pages 21–22): He paid ₹ 5,000 as salaries to a salesperson and clerk; sold stationery for ₹ 1,50,000 cash and ₹ 1,00,000 on credit to Mr. Ravi; lost ₹ 30,000 worth of stationery in a fire; sold part of machinery costing ₹ 40,000 for ₹ 45,000. Answer Q5 to Q9: (5) Expenses, (6) Gain earned, (7) Loss incurred, (8) Debtor and amount receivable, (9) Total expenses and losses.",
+              "given": "Salaries paid = ₹ 5,000; Credit sales to Mr. Ravi = ₹ 1,00,000; Fire loss = ₹ 30,000; Machinery cost = ₹ 40,000, Sale price = ₹ 45,000.",
+              "formula": "Gain = Sale Price − Cost of Fixed Asset; Total Expenses & Losses = Operating Expenses + Abnormal Losses",
+              "substitution": "(5) Expenses (Salaries) = ₹ 5,000; (6) Gain = ₹ 45,000 − ₹ 40,000; (7) Loss (fire) = ₹ 30,000; (8) Debtor = Mr. Ravi (₹ 1,00,000); (9) Total = ₹ 5,000 + ₹ 30,000",
+              "calculation": "Gain = 45,000 − 40,000 = 5,000; Total Expenses and Losses = 5,000 + 30,000 = 35,000",
+              "finalAnswer": "5. Expenses = ₹ 5,000; 6. Gain = ₹ 5,000; 7. Loss = ₹ 30,000; 8. Debtor = Mr. Ravi, ₹ 1,00,000; 9. Total Expenses & Losses = ₹ 35,000",
+              "unit": "₹ (Indian Rupees)",
+              "visual_cue": "Machinery sold above cost gives an incidental Gain (₹ 5,000), while fire destroys goods without benefit giving a Loss (₹ 30,000)."
+            },
+            {
+              "source": "NCERT Test Your Understanding - V (Part 3: Item Classification Q10)",
+              "pdf_page": 22,
+              "exact_heading": "1.5 Basic Terms in Accounting — Test Your Understanding - V",
+              "problem": "Determine whether the following items are Assets, Liabilities, Revenues, Expenses, or None of these: (i) Sales, (ii) Debtors, (iii) Creditors, (iv) Salary to manager, (v) Discount to debtors, (vi) Drawings by the owner.",
+              "given": "Six accounting items from Test Your Understanding - V Q10 and NCERT Checklist (PDF page 24).",
+              "formula": "Classification into Asset, Liability, Revenue, or Expense",
+              "substitution": "(i) Sales → Revenue; (ii) Debtors → Asset; (iii) Creditors → Liability; (iv) Salary to manager → Expense; (v) Discount to debtors → Expense; (vi) Drawings by owner → Reduction in Capital / Liability-side adjustment (listed under Liabilities in NCERT checklist).",
+              "calculation": "Assets: Debtors | Liabilities: Creditors, Drawings | Revenues: Sales | Expenses: Salary to manager, Discount to debtors",
+              "finalAnswer": "Assets: Debtors; Liabilities: Creditors, Drawings; Revenues: Sales; Expenses: Salary to manager, Discount to debtors",
+              "unit": "Category classification",
+              "visual_cue": "Discount allowed to debtors is an Expense to the business; Drawings reduce Capital on the Liabilities side."
+            },
+            {
+              "source": "NCERT Activity 1 (Classification of 16 Balance Sheet Items)",
+              "pdf_page": 24,
+              "exact_heading": "Checklist to Test Your Understanding — Activity 1",
+              "problem": "Classify the 16 items from NCERT Activity 1 into Current Assets, Non-Current Assets, Current Liabilities, and Non-Current Liabilities: Machinery, Sundry Creditors, Cash at Bank, Goodwill, Bills Payable, Land & Building, Furniture, Computer Software, Motor Vehicles, Inventory, Investments, Loan from Bank, Sundry Debtors, Patents, Air-Conditioners, Loose tools.",
+              "given": "16 Balance Sheet items listed in NCERT Activity 1 (PDF page 24) and Box 5 criteria (PDF page 18).",
+              "formula": "Apply Box 5 Distinction: Current = operating cycle, realised/settled within 12 months, trading, or cash/cash equivalent; Non-Current = held beyond 12 months for long-term use.",
+              "substitution": "Current Assets: Cash at Bank, Inventory, Sundry Debtors, Loose tools (short-lived/operating); Non-Current Assets: Machinery, Goodwill, Land & Building, Furniture, Computer Software, Motor Vehicles, Investments (long-term), Patents, Air-Conditioners; Current Liabilities: Sundry Creditors, Bills Payable; Non-Current Liabilities: Loan from Bank (long-term borrowing).",
+              "calculation": "Count check: 4 Current Assets + 9 Non-Current Assets + 2 Current Liabilities + 1 Non-Current Liability = 16 items.",
+              "finalAnswer": "Current Assets: Cash at Bank, Inventory, Sundry Debtors, Loose tools | Non-Current Assets: Machinery, Goodwill, Land & Building, Furniture, Computer Software, Motor Vehicles, Investments, Patents, Air-Conditioners | Current Liabilities: Sundry Creditors, Bills Payable | Non-Current Liabilities: Loan from Bank",
+              "unit": "16 items classified",
+              "visual_cue": "Intangible items (Goodwill, Patents, Computer Software) and tangible fixed assets (Machinery, Land & Building, Furniture, Motor Vehicles, Air-Conditioners) are Non-Current Assets."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Distinguish between Capital Expenditure and Revenue Expenditure with one example each.",
+              "answer": "Revenue Expenditure is spending money or incurring a liability whose benefit is exhausted within an accounting year; it is treated as an expense (e.g., payment of salaries, rent, or purchase of goods for resale). Capital Expenditure is spending money or incurring a liability whose benefit lasts for more than a year; it is treated as an asset (e.g., purchase of machinery or furniture).",
+              "marking_key": "1 mark for Revenue Expenditure (benefit ≤ 1 year, expense) + example; 1 mark for Capital Expenditure (benefit > 1 year, asset) + example."
+            },
+            {
+              "question": "Give three examples of Revenues other than sales revenue.",
+              "answer": "Three examples of revenues other than sales revenue are: (1) Commission received, (2) Interest received, and (3) Rent received (other valid NCERT examples include dividends and royalties).",
+              "marking_key": "1 mark each for any three valid NCERT revenue examples (maximum 3 marks)."
+            },
+            {
+              "question": "What is a Voucher? Give two examples of documentary evidence used as vouchers.",
+              "answer": "A voucher is the documentary evidence in support of a business transaction. Examples: (1) Cash Memo when goods are bought or sold for cash, (2) Invoice when goods are bought or sold on credit, and (3) Receipt when a payment is made.",
+              "marking_key": "1 mark for definition; 1 mark for two valid examples."
+            },
+            {
+              "question": "Differentiate between Opening Stock and Closing Stock in a trading concern and a manufacturing concern.",
+              "answer": "Stock (inventory) is the measure of goods, spares, and items on hand. Opening Stock is the stock at the beginning of the accounting period, whereas Closing Stock is the stock lying unsold at the end of the accounting period. In a trading concern, closing stock consists of unsold merchandise; in a manufacturing concern, it comprises raw materials, semi-finished goods, and finished goods on hand on the closing date.",
+              "marking_key": "1 mark for Opening vs Closing Stock; 1 mark for Trading vs Manufacturing composition."
+            }
+          ],
+          "success_criteria": [
+            "Define all 20 NCERT Basic Accounting Terms accurately with business examples.",
+            "Distinguish Revenue Expenditure from Capital Expenditure, Profit from Gain, and Trade Discount from Cash Discount.",
+            "Correctly classify items into Current Assets, Non-Current Assets, Current Liabilities, Non-Current Liabilities, Revenues, and Expenses.",
+            "Solve case-based numericals like Mr. Sunrise's stationery business (Test Your Understanding - V) with zero errors."
+          ]
+        }
+      ]
+    }
+  ]
+}

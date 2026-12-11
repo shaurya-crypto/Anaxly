@@ -1,0 +1,425 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Final-Term",
+      "chapter_number": 8,
+      "chapter_title": "Mechanical Properties of Solids",
+      "session_count": 2,
+      "ncert_pdf_filename": "keph201.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-10-06",
+          "2026-10-08"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "Stress, Strain & Hooke's Law",
+          "Stress-Strain Curve (Ductile, Brittle, Elastomers)",
+          "Young's, Shear & Bulk Moduli",
+          "Elastic Energy & I-Beam Structural Design"
+        ],
+        "summary_60s": [
+          "Stress = restoring force per unit area (F ÷ A, unit N m⁻² or Pa); Strain = fractional change in dimension (ΔL ÷ L, Δx ÷ L = tan θ ≈ θ, or ΔV ÷ V; dimensionless).",
+          "Hooke's Law: Within the proportional limit, stress ∝ strain → stress = modulus of elasticity × strain.",
+          "On a metallic stress-strain curve: OA is linear (Hooke's law), B is yield point (elastic limit σ_y), D is ultimate tensile strength (σ_u), and E is fracture point; elastomers (rubber, aorta) lack a linear Hookean region.",
+          "Three elastic moduli: Young's modulus Y = (F × L) ÷ (A × ΔL), Shear modulus G = (F × L) ÷ (A × Δx) = F ÷ (Aθ), and Bulk modulus B = −p ÷ (ΔV ÷ V) (compressibility k = 1 ÷ B).",
+          "Elastic potential energy per unit volume u = ½ × stress × strain = ½ Y ε²; bridge girders use I-shaped cross-sections to minimize sagging δ = Wl³ ÷ (4bd³Y) without buckling."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Mechanical Properties of Solids))\n    Stress & Strain\n      Longitudinal Tensile/Compressive (ΔL ÷ L)\n      Shearing Tangential (Δx ÷ L = tan θ)\n      Hydraulic Volume (ΔV ÷ V)\n    Hooke's Law & Stress-Strain Curve\n      Proportional Limit & Yield Strength σ_y\n      Plastic Set & Ultimate Strength σ_u\n      Ductile vs Brittle vs Elastomers\n    Elastic Moduli & Energy\n      Young's Modulus Y (Solids)\n      Shear Modulus G (Solids, G ≈ Y ÷ 3)\n      Bulk Modulus B (Solids, Liquids, Gases)\n      Poisson's Ratio & Elastic Energy u = ½σε\n    Engineering Applications\n      Crane Rope Thickness A ≥ Mg ÷ σ_y\n      I-Section Beams δ = Wl³ ÷ (4bd³Y)\n      Max Mountain Height ~10 km",
+        "exam_blitz_questions": [
+          {
+            "question": "Which is more elastic: steel or rubber? Give a scientific reason based on Young's modulus.",
+            "answer": "Steel is more elastic than rubber because for a given deforming stress, steel produces a much smaller longitudinal strain, giving it a much larger Young's modulus Y = stress ÷ strain.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for Steel",
+              "0.5m for larger Young's modulus / smaller strain for same stress"
+            ]
+          },
+          {
+            "question": "Why are girders used in the construction of bridges and buildings given an I-shaped cross-section?",
+            "answer": "An I-section provides a large depth d to minimize central sagging δ = Wl³ ÷ (4bd³Y), broad flanges to prevent buckling, and removes low-stress middle material to save weight and cost.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for large depth d reducing sagging δ ∝ 1 ÷ d³",
+              "0.5m for load-bearing flanges preventing buckling & saving weight"
+            ]
+          },
+          {
+            "question": "Define compressibility and write its SI unit.",
+            "answer": "Compressibility k is the reciprocal of bulk modulus (k = 1 ÷ B = −(1 ÷ Δp)(ΔV ÷ V)); its SI unit is Pa⁻¹ or m² N⁻¹.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for k = 1 ÷ B",
+              "0.5m for Pa⁻¹ or m² N⁻¹"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "8.1–8.4 Elasticity, Stress-Strain Types, Hooke's Law & Stress-Strain Curve",
+          "description": "Defines elasticity and plasticity, categorizing longitudinal, shearing, and hydraulic stresses and strains. Analyzes the metallic stress-strain curve from proportional limit to fracture and contrasts ductile, brittle, and elastomeric materials.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Three Types of Stress and Strain (Longitudinal, Shearing, Hydraulic)",
+            "Hooke's Law & Metallic Stress-Strain Curve Landmarks (O-A-B-C-D-E)",
+            "Classification of Materials: Ductile, Brittle & Elastomers"
+          ],
+          "subtopics": [
+            "8.1 Introduction (Elasticity vs Plasticity)",
+            "8.2 Stress and strain",
+            "8.3 Hooke's law",
+            "8.4 Stress-strain curve (Proportional limit, Yield point, Permanent set, UTS, Fracture)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Three Types of Stress and Strain (Longitudinal, Shearing, Hydraulic)",
+              "diagram_title": "Taxonomy of Deforming Stresses & Corresponding Strains",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "mermaid_kind": null,
+              "what_to_make": "| Type of Stress | Force Application | Stress Formula | Strain Formula | Change in Shape / Volume |\n|---|---|---|---|---|\n| Longitudinal (Tensile / Compressive) | Equal & opposite normal to cross-section | σ = F ÷ A | ε = ΔL ÷ L | Length changes; shape fixed |\n| Shearing (Tangential) | Equal & opposite parallel to opposite faces | σ_s = F ÷ A | tan θ = Δx ÷ L ≈ θ | Shape changes; volume fixed |\n| Hydraulic (Volume) | Normal & uniform on all faces in fluid | p = F ÷ A | ΔV ÷ V | Volume changes; shape fixed |",
+              "what_to_explain": "Contrast which deformation changes length, shape, or volume, and note that only hydraulic stress applies to fluids.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Hooke's Law & Metallic Stress-Strain Curve Landmarks (O-A-B-C-D-E)",
+              "diagram_title": "Progressive Deformation Stages on a Metallic Stress-Strain Curve",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> ProportionalOA: O to A (Linear): Hooke's Law obeyed (σ ∝ ε)\n  ProportionalOA --> ElasticAB: A to B (Non-linear elastic): Returns to original length on unloading\n  ElasticAB --> YieldB: Point B (Yield Strength σ_y): Elastic limit reached\n  YieldB --> PlasticBD: B to D (Plastic flow): Unloading at C leaves Permanent Set\n  PlasticBD --> UTS_D: Point D (Ultimate Tensile Strength σ_u): Max stress sustained\n  UTS_D --> FractureE: Point E (Fracture Point): Necking and rupture",
+              "what_to_explain": "Walk sequentially through points O, A, B, C, D, and E so students can label and explain every region on a 3-mark board question.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Classification of Materials: Ductile, Brittle & Elastomers",
+              "diagram_title": "Material Behaviour Based on Stress-Strain Curve Features",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Material Classification))\n    Ductile Materials\n      Large plastic region between D (UTS) and E (Fracture)\n      Can be drawn into thin wires (Copper, Steel, Aluminium)\n    Brittle Materials\n      Points D and E are very close together\n      Fracture soon after elastic limit (Glass, Cast iron, Ceramic)\n    Elastomers\n      Large elastic strain without obeying Hooke's law\n      No well-defined plastic region (Rubber, Aorta tissue)",
+              "what_to_explain": "Connect the spacing between points D and E directly to ductility vs brittleness, and contrast with non-linear elastomers.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Elasticity",
+              "definition": "The property of a body, by virtue of which it tends to regain its original size and shape when the applied deforming force is removed.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Stress",
+              "definition": "The internal restoring force developed per unit cross-sectional area of a deformed body (F ÷ A).",
+              "si_units": "N m⁻² or pascal (Pa)"
+            },
+            {
+              "concept": "Strain",
+              "definition": "The ratio of change in dimension to the original dimension of a body under deforming forces.",
+              "si_units": "Dimensionless, unitless"
+            },
+            {
+              "concept": "Hooke's Law",
+              "definition": "For small deformations within the proportional limit, stress is directly proportional to strain (stress = k × strain).",
+              "si_units": "Modulus k in N m⁻² or Pa"
+            }
+          ],
+          "common_misconceptions": [
+            "Stress is NOT a vector quantity (it is a tensor/scalar ratio of normal or tangential force component to area and cannot be assigned a single vector direction).",
+            "In a wire suspended from a ceiling and stretched by a weight F at its lower end, the tensile stress at any cross-section is F ÷ A, NOT 2F ÷ A."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 177,
+              "exact_heading": "Exercise 8.2",
+              "problem": "Figure 8.9 shows the stress-strain curve for a given material (linear from (0, 0) to (0.002, 150 × 10⁶ N m⁻²), reaching yield peak around 300 × 10⁶ N m⁻² at strain 0.004). What are (a) Young's modulus and (b) approximate yield strength for this material?",
+              "given": "At strain ε = 0.002, stress σ = 150 × 10⁶ N m⁻²; peak elastic stress on curve = 300 × 10⁶ N m⁻².",
+              "formula": "Young's modulus Y = Stress ÷ Strain; Yield strength σ_y = stress at elastic limit",
+              "substitution": "Y = (150 × 10⁶ N m⁻²) ÷ 0.002",
+              "calculation": "(a) Y = (150 × 10⁶) ÷ (2 × 10⁻³) = 75 × 10⁹ N m⁻² = 7.5 × 10¹⁰ N m⁻². (b) Approximate yield strength from the peak before plastic bending is 300 × 10⁶ N m⁻² = 3 × 10⁸ N m⁻².",
+              "finalAnswer": "(a) 7.5 × 10¹⁰ N m⁻², (b) 3 × 10⁸ N m⁻²",
+              "unit": "N m⁻² (Pa)",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plots the linear Hookean segment up to strain 0.004 and stress 300 MPa to read slope Y and yield strength σ_y.",
+                "mermaid_kind": null,
+                "mermaid_code": null,
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    0.005
+                  ],
+                  "range": [
+                    0,
+                    350
+                  ],
+                  "formulas": [
+                    {
+                      "latex": "75000 * x",
+                      "color": "#2563eb"
+                    }
+                  ],
+                  "points": [
+                    {
+                      "x": 0.002,
+                      "y": 150,
+                      "label": "(0.002, 150 MPa)"
+                    },
+                    {
+                      "x": 0.004,
+                      "y": 300,
+                      "label": "Yield ~300 MPa"
+                    }
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 178,
+              "exact_heading": "Exercise 8.3",
+              "problem": "The stress-strain graphs for materials A and B are drawn to the same scale. Material A has a steeper linear slope and a higher peak stress before fracture than Material B. (a) Which of the materials has the greater Young's modulus? (b) Which of the two is the stronger material?",
+              "given": "Same stress and strain axes scales; slope of linear region = Young's modulus Y; maximum height on stress axis = ultimate tensile strength σ_u.",
+              "formula": "Y = tan θ (slope of stress-strain graph); Strength = Ultimate tensile strength",
+              "substitution": "Slope_A > Slope_B and Peak Stress_A > Peak Stress_B",
+              "calculation": "(a) Material A has a steeper slope in the linear region, hence greater Young's modulus Y. (b) Material A withstands a higher maximum stress before fracture, hence Material A is stronger.",
+              "finalAnswer": "(a) Material A, (b) Material A",
+              "unit": "Qualitative comparison",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Maps graphical slope to stiffness (Y) and peak ordinate to ultimate strength.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  G[\"Compare Graphs A & B (Same Scale)\"] --> S[\"Steeper Linear Slope -> Higher Y (Material A)\"]\n  G --> P[\"Higher Peak Stress -> Stronger Material (Material A)\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between proportional limit and yield point on a stress-strain curve.",
+            "What is meant by 'permanent set' in plastic deformation?",
+            "Why does the elastic tissue of the aorta not obey Hooke's law?",
+            "How does the stress-strain curve of a brittle material differ from that of a ductile material?"
+          ],
+          "success_criteria": "Student sketches and interprets the metallic stress-strain curve and distinguishes ductile, brittle, and elastomeric behaviour."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "8.5–8.6 Elastic Moduli, Elastic Potential Energy & Structural Applications",
+          "description": "Formulates Young's modulus Y, shear modulus G, bulk modulus B, and Poisson's ratio, comparing compressibility across solids, liquids, and gases. Derives elastic energy density u = ½σε and solves engineering problems on crane cables, composite wires, and I-section beams.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Young's Modulus (Y), Shear Modulus (G), Bulk Modulus (B) & Poisson's Ratio",
+            "Elastic Potential Energy in a Stretched Wire (u = ½ × stress × strain)",
+            "Engineering Applications: Crane Ropes, I-Beams & Mountain Height"
+          ],
+          "subtopics": [
+            "8.5.1 Young's modulus (Examples 8.1, 8.2, 8.3)",
+            "8.5.2 Shear modulus (Example 8.4)",
+            "8.5.3 Bulk modulus & Compressibility (Example 8.5)",
+            "8.5.4 Poisson's ratio",
+            "8.5.5 Elastic potential energy in a stretched wire",
+            "8.6 Applications of elastic behaviour of materials"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Young's Modulus (Y), Shear Modulus (G), Bulk Modulus (B) & Poisson's Ratio",
+              "diagram_title": "Elastic Moduli & Applicable States of Matter",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Elastic Moduli & Ratios))\n    Young's Modulus Y\n      Y = (F × L) ÷ (A × ΔL) (Pa)\n      Applicable to Solids Only\n    Shear Modulus G\n      G = (F × L) ÷ (A × Δx) = F ÷ (Aθ) (Pa)\n      Applicable to Solids Only (G ≈ Y ÷ 3)\n    Bulk Modulus B\n      B = -p ÷ (ΔV ÷ V) (Pa)\n      Solids, Liquids & Gases (B_solid > B_liquid ≫ B_gas)\n      Compressibility k = 1 ÷ B\n    Poisson's Ratio σ_p\n      Lateral Strain (Δd ÷ d) ÷ Longitudinal Strain (ΔL ÷ L)\n      Dimensionless (0.28–0.30 for steel)",
+              "what_to_explain": "Emphasize that Y and G exist only for solids, whereas B applies to all three states of matter.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Elastic Potential Energy in a Stretched Wire (u = ½ × stress × strain)",
+              "diagram_title": "Derivation of Stored Elastic Energy Density",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  F[\"Restoring Force F = (YA ÷ L) l\"] -->|\"Integrate ∫(0 to l) F dl\"| W[\"Work W = ½ (YA ÷ L) l² = ½ F l\"]\n  W -->|\"Divide by Volume A × L\"| U[\"Energy Density u = ½ × (F÷A) × (l÷L) = ½ σε = ½ Y ε²\"]",
+              "what_to_explain": "Walk through integrating F dl from 0 to l and dividing by wire volume AL to get u = ½σε.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Engineering Applications: Crane Ropes, I-Beams & Mountain Height",
+              "diagram_title": "Engineering Design Equations from Elasticity",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Structural Elasticity Applications))\n    Crane Lifting Ropes\n      Cross-section A ≥ Mg ÷ σ_y\n      Braided thin steel wires + 10x safety factor\n    Bridge & Building Beams\n      Central Sagging δ = Wl³ ÷ (4bd³Y)\n      I-Section maximizes depth d & prevents buckling\n    Columns & Mountains\n      Flared pillar ends distribute load\n      Max mountain height h ≈ σ_shear ÷ (ρg) ≈ 10 km",
+              "what_to_explain": "Show how each civil/mechanical design rule directly flows from Y, σ_y, or shear limit.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Young's Modulus (Y)",
+              "definition": "The ratio of tensile (or compressive) stress to the corresponding longitudinal strain within the proportional limit: Y = (F × L) ÷ (A × ΔL).",
+              "si_units": "N m⁻² or Pa"
+            },
+            {
+              "concept": "Shear Modulus (Modulus of Rigidity, G)",
+              "definition": "The ratio of shearing stress to the corresponding shearing strain: G = (F ÷ A) ÷ (Δx ÷ L) = F ÷ (Aθ).",
+              "si_units": "N m⁻² or Pa"
+            },
+            {
+              "concept": "Bulk Modulus (B)",
+              "definition": "The ratio of hydraulic stress (pressure p) to the corresponding fractional volume strain: B = −p ÷ (ΔV ÷ V).",
+              "si_units": "N m⁻² or Pa"
+            },
+            {
+              "concept": "Poisson's Ratio",
+              "definition": "The ratio of lateral strain (Δd ÷ d) to longitudinal strain (ΔL ÷ L) in a stretched wire within the elastic limit.",
+              "si_units": "Dimensionless, unitless"
+            }
+          ],
+          "common_misconceptions": [
+            "The stretching of a helical coil spring is governed primarily by the SHEAR modulus G of the wire material (twisting/torsion of the wire), NOT Young's modulus Y.",
+            "When two wires of different materials are connected end-to-end (in series, Example 8.2) and pulled by load W, they carry the SAME tension W, so their elongations add (ΔL = ΔL₁ + ΔL₂)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 171,
+              "exact_heading": "Example 8.1",
+              "problem": "A structural steel rod has a radius of 10 mm and a length of 1.0 m. A 100 kN force stretches it along its length. Calculate (a) stress, (b) elongation, and (c) strain on the rod. Young's modulus of structural steel is 2.0 × 10¹¹ N m⁻².",
+              "given": "r = 10 mm = 10⁻² m, L = 1.0 m, F = 100 kN = 10⁵ N, Y = 2.0 × 10¹¹ N m⁻².",
+              "formula": "(a) Stress = F ÷ (πr²); (b) ΔL = (Stress × L) ÷ Y; (c) Strain = ΔL ÷ L",
+              "substitution": "(a) Stress = 10⁵ ÷ [3.14 × (10⁻²)²]; (b) ΔL = (3.18 × 10⁸ × 1.0) ÷ (2.0 × 10¹¹); (c) Strain = (1.59 × 10⁻³) ÷ 1.0",
+              "calculation": "(a) Stress = 10⁵ ÷ (3.14 × 10⁻⁴) = 3.18 × 10⁸ N m⁻². (b) ΔL = 1.59 × 10⁻³ m = 1.59 mm. (c) Strain = 1.59 × 10⁻³ = 0.16%.",
+              "finalAnswer": "(a) 3.18 × 10⁸ N m⁻², (b) 1.59 mm, (c) 1.59 × 10⁻³ (0.16%)",
+              "unit": "N m⁻², mm, dimensionless",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Calculates cross-sectional area, tensile stress, elongation ΔL, and percentage strain sequentially.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  A[\"A = π(10⁻²)² = 3.14 × 10⁻⁴ m²\"] --> S[\"Stress = 10⁵ ÷ A = 3.18 × 10⁸ Pa\"]\n  S --> DL[\"ΔL = (Stress × 1.0) ÷ (2×10¹¹) = 1.59 mm\"]\n  DL --> ST[\"Strain = ΔL ÷ L = 1.59 × 10⁻³\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 171,
+              "exact_heading": "Example 8.2",
+              "problem": "A copper wire of length 2.2 m and a steel wire of length 1.6 m, both of diameter 3.0 mm, are connected end to end. When stretched by a load, the net elongation is found to be 0.70 mm. Obtain the load applied. (Y_c = 1.1 × 10¹¹ N m⁻², Y_s = 2.0 × 10¹¹ N m⁻²).",
+              "given": "L_c = 2.2 m, L_s = 1.6 m, radius r = 1.5 mm = 1.5 × 10⁻³ m, ΔL_c + ΔL_s = 0.70 mm = 7.0 × 10⁻⁴ m, Y_c = 1.1 × 10¹¹ Pa, Y_s = 2.0 × 10¹¹ Pa.",
+              "formula": "Same tension W and same area A → W ÷ A = Y_c(ΔL_c ÷ L_c) = Y_s(ΔL_s ÷ L_s)",
+              "substitution": "ΔL_c ÷ ΔL_s = (Y_s ÷ Y_c) × (L_c ÷ L_s) = (2.0 ÷ 1.1) × (2.2 ÷ 1.6) = 2.5",
+              "calculation": "With ΔL_c = 2.5 ΔL_s and ΔL_c + ΔL_s = 7.0 × 10⁻⁴ m → 3.5 ΔL_s = 7.0 × 10⁻⁴ → ΔL_s = 2.0 × 10⁻⁴ m and ΔL_c = 5.0 × 10⁻⁴ m. Load W = (A × Y_c × ΔL_c) ÷ L_c = π(1.5 × 10⁻³)² × (1.1 × 10¹¹ × 5.0 × 10⁻⁴) ÷ 2.2 = 7.0686 × 10⁻⁶ × 2.5 × 10⁷ = 176.7 N ≈ 1.8 × 10² N.",
+              "finalAnswer": "1.8 × 10²",
+              "unit": "N",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Splits total elongation in the ratio 2.5 : 1 using equal tensile stress, then solves for load W.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  E[\"Equal Stress W÷A: ΔL_c ÷ ΔL_s = (2.0÷1.1)×(2.2÷1.6) = 2.5\"] --> S[\"Split 0.70 mm -> ΔL_c = 0.50 mm, ΔL_s = 0.20 mm\"]\n  S --> W[\"W = (A × Y_c × ΔL_c) ÷ L_c = 1.8 × 10² N\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 174,
+              "exact_heading": "Example 8.5",
+              "problem": "The average depth of Indian Ocean is about 3000 m. Calculate the fractional compression, ΔV ÷ V, of water at the bottom of the ocean, given that the bulk modulus of water is 2.2 × 10⁹ N m⁻². (Take g = 10 m s⁻²).",
+              "given": "h = 3000 m, ρ = 1000 kg m⁻³, g = 10 m s⁻², B = 2.2 × 10⁹ N m⁻².",
+              "formula": "p = hρg; Fractional compression |ΔV ÷ V| = p ÷ B",
+              "substitution": "p = 3000 × 1000 × 10 = 3 × 10⁷ N m⁻²; |ΔV ÷ V| = (3 × 10⁷) ÷ (2.2 × 10⁹)",
+              "calculation": "|ΔV ÷ V| = 0.013636 = 1.36 × 10⁻² (or 1.36%).",
+              "finalAnswer": "1.36 × 10⁻² (1.36%)",
+              "unit": "Dimensionless fraction",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Computes hydrostatic pressure at 3000 m depth and divides by water's bulk modulus B.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  P[\"p = hρg = 3000 × 1000 × 10 = 3 × 10⁷ Pa\"] --> B[\"ΔV ÷ V = p ÷ B = (3×10⁷) ÷ (2.2×10⁹) = 1.36 × 10⁻²\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Derive an expression for the elastic potential energy stored per unit volume in a stretched wire.",
+            "Why are gases about a million times more compressible than solids?",
+            "How is the maximum possible height of a mountain on Earth (~10 km) estimated from the elastic properties of rocks?",
+            "Why are crane lifting cables made by braiding many thin steel wires rather than using a single thick solid rod?"
+          ],
+          "success_criteria": "Student computes Y, G, B, elastic energy density, and solves series/parallel wire and hydraulic compression problems."
+        }
+      ]
+    }
+  ]
+}

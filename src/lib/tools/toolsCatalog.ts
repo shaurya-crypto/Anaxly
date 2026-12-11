@@ -1,7 +1,6 @@
 export type CanonicalToolSlug =
   | 'mock-test'
   | 'chapter-flowcharts'
-  | 'question-generator'
   | 'practice-paper'
   | '3d-models'
   | 'flashcards'
@@ -22,6 +21,7 @@ export interface StudyToolDefinition {
   imageSrc: string
   imageAlt: string
   requiresChapter: boolean
+  comingSoon?: boolean
   featured?: 'hero-left' | 'hero-right'
 }
 
@@ -31,13 +31,14 @@ export const STUDY_TOOLS_CATALOG: StudyToolDefinition[] = [
     title: '3-hour mock test',
     shortLabel: 'Mock test',
     description:
-      'Timed 180-minute, 80-mark board examination with Sections A to E, live countdown clock, and step-marking evaluation.',
-    metaLabel: '180 min · 80 marks',
+      'Timed 180-minute, 80-mark board examination with Sections A to E and step-marking evaluation. Launching soon.',
+    metaLabel: 'Coming soon',
     category: 'exam',
     icon: 'timer',
     imageSrc: '/tool-cards/mock-test.jpg',
     imageAlt: 'Brass mechanical stopwatch beside a Prussian blue examination booklet and fountain pen on vellum paper',
     requiresChapter: false,
+    comingSoon: true,
     featured: 'hero-left',
   },
   {
@@ -45,8 +46,8 @@ export const STUDY_TOOLS_CATALOG: StudyToolDefinition[] = [
     title: 'Last minute revision',
     shortLabel: 'Last minute revision',
     description:
-      'Select any chapter for a 60-second summary sheet built from your saved notes, NCERT textbook pages, and high-yield formulas.',
-    metaLabel: 'Chapter selection · Notes + Book',
+      'Select any chapter to jump straight into a high-speed rapid-revision classroom using full Crash Course modules.',
+    metaLabel: 'Fast live revision · Crash Course',
     category: 'revision',
     icon: 'menu_book',
     imageSrc: '/tool-cards/last-minute-revision.jpg',
@@ -59,8 +60,8 @@ export const STUDY_TOOLS_CATALOG: StudyToolDefinition[] = [
     title: 'Full chapter flow charts',
     shortLabel: 'Chapter flowcharts',
     description:
-      'Generate a persisted whole-chapter visual concept map with step-by-step playback and live chalkboard teaching.',
-    metaLabel: 'Animated map · Teach in class',
+      'Pick a subject, chapter, and complexity level to generate a persisted flowchart, zoom full screen, and teach live in class.',
+    metaLabel: 'Simple / Medium / Detailed',
     category: 'visual',
     icon: 'account_tree',
     imageSrc: '/tool-cards/chapter-flowcharts.jpg',
@@ -68,25 +69,12 @@ export const STUDY_TOOLS_CATALOG: StudyToolDefinition[] = [
     requiresChapter: true,
   },
   {
-    slug: 'question-generator',
-    title: 'Question generator for selected chapter',
-    shortLabel: 'Question generator',
-    description:
-      'Create targeted MCQs, competency questions, numericals, and 5-mark proofs for your chosen chapter with full solutions.',
-    metaLabel: '1 to 5 marks · Worked steps',
-    category: 'exam',
-    icon: 'quiz',
-    imageSrc: '/tool-cards/question-generator.jpg',
-    imageAlt: 'Fanned ivory question cards beside brass dividers, geometric wireframe polyhedron, and cobalt ink bottle',
-    requiresChapter: true,
-  },
-  {
     slug: 'practice-paper',
     title: 'Generate practice paper for selected chapter',
     shortLabel: 'Practice paper',
     description:
-      'Builds a complete chapter question paper across five stages: topic categorization, sample analysis, blueprint, and marking key.',
-    metaLabel: '5-stage paper pipeline',
+      'NCERT PDF-grounded chapter question paper with unseen question bank serving and untimed exam-room practice.',
+    metaLabel: 'CBSE PDF bank · Untimed exam',
     category: 'exam',
     icon: 'description',
     imageSrc: '/tool-cards/practice-paper.jpg',
@@ -111,8 +99,8 @@ export const STUDY_TOOLS_CATALOG: StudyToolDefinition[] = [
     title: 'Flash cards',
     shortLabel: 'Flash cards',
     description:
-      'Build active-recall decks from chapter definitions, theorems, and your class notes with keyboard flip and confidence sorting.',
-    metaLabel: 'Active recall · Flip deck',
+      'Choose subject, chapter, detailing level, and card count to synthesize original active-recall decks saved to your library.',
+    metaLabel: 'Crash Course AI · Custom deck',
     category: 'revision',
     icon: 'style',
     imageSrc: '/tool-cards/flashcards.jpg',
@@ -124,8 +112,8 @@ export const STUDY_TOOLS_CATALOG: StudyToolDefinition[] = [
     title: 'Quick last minute question practice cards',
     shortLabel: 'Quick practice cards',
     description:
-      '45-second timed sprint cards for exam-eve numericals and one-mark traps with instant board marking schemes.',
-    metaLabel: '45s per card · Rapid check',
+      'Pick detailing and card count for rapid exam question-and-answer cards with crisp step-by-step solutions saved to your DB.',
+    metaLabel: 'Question & Answer · Custom deck',
     category: 'revision',
     icon: 'bolt',
     imageSrc: '/tool-cards/quick-practice-cards.jpg',
@@ -154,8 +142,8 @@ export const TOOL_SLUG_ALIASES: Record<string, CanonicalToolSlug> = {
   'chapter-flowcharts': 'chapter-flowcharts',
   flowcharts: 'chapter-flowcharts',
   flowchart: 'chapter-flowcharts',
-  'question-generator': 'question-generator',
-  questions: 'question-generator',
+  'question-generator': 'practice-paper',
+  questions: 'practice-paper',
   'practice-paper': 'practice-paper',
   paper: 'practice-paper',
   '3d-models': '3d-models',
@@ -195,6 +183,39 @@ export function getToolHref(
   const sp = new URLSearchParams()
   for (const [k, v] of Object.entries(query)) {
     if (v) sp.set(k, v)
+  }
+  const qs = sp.toString()
+  return qs ? `${base}?${qs}` : base
+}
+
+export function getArtifactOpenHref(
+  userId: string,
+  slug: CanonicalToolSlug,
+  artifactId: string,
+  query?: Record<string, string | undefined>
+): string {
+  const encodedId = encodeURIComponent(artifactId)
+  let base: string
+  if (slug === 'chapter-flowcharts') {
+    base = `/dashboard/${userId}/flowchart/${encodedId}`
+  } else if (slug === 'practice-paper') {
+    base = `/dashboard/${userId}/exam/${encodedId}`
+  } else if (slug === 'flashcards') {
+    base = `/dashboard/${userId}/flashcards/${encodedId}`
+  } else if (slug === 'quick-practice-cards') {
+    base = `/dashboard/${userId}/quick-practice-cards/${encodedId}`
+  } else {
+    return getToolHref(userId, slug, artifactId, query)
+  }
+
+  const sp = new URLSearchParams()
+  if (slug === 'practice-paper') {
+    sp.set('source', 'practice-paper')
+  }
+  if (query) {
+    for (const [k, v] of Object.entries(query)) {
+      if (v) sp.set(k, v)
+    }
   }
   const qs = sp.toString()
   return qs ? `${base}?${qs}` : base

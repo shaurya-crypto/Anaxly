@@ -1,0 +1,596 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Final-Term",
+      "chapter_number": 11,
+      "chapter_title": "Thermodynamics",
+      "session_count": 3,
+      "ncert_pdf_filename": "keph204.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-11-05",
+          "2026-11-10",
+          "2026-11-12"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Zeroth & First Law of Thermodynamics",
+          "Mayer's Relation C_p - C_v = R",
+          "Isothermal & Adiabatic Processes",
+          "Second Law & Carnot Engine Efficiency"
+        ],
+        "summary_60s": [
+          "Zeroth Law: If systems A and B are separately in thermal equilibrium with C, they are in thermal equilibrium with each other (defines temperature T).",
+          "First Law of Thermodynamics: ΔQ = ΔU + ΔW = ΔU + PΔV; internal energy U is a path-independent state variable, whereas heat ΔQ and work ΔW are path-dependent.",
+          "For an ideal gas, molar specific heats satisfy Mayer's relation: C_p − C_v = R (with γ = C_p ÷ C_v).",
+          "Thermodynamic processes: Isothermal (T = const, PV = const, W = μRT ln(V₂ ÷ V₁)); Adiabatic (ΔQ = 0, PVᵞ = const, W = μR(T₁ − T₂) ÷ (γ − 1)); Isochoric (ΔV = 0, W = 0); Isobaric (W = PΔV); Cyclic (ΔU = 0, Q = W).",
+          "Second Law & Carnot Engine: No engine operating between T₁ (source) and T₂ (sink) can exceed Carnot efficiency η = 1 − (T₂ ÷ T₁) = 1 − (Q₂ ÷ Q₁)."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Thermodynamics))\n    Zeroth & First Law\n      Thermal Equilibrium & Zeroth Law\n      Internal Energy U (State Variable)\n      First Law ΔQ = ΔU + PΔV\n      Mayer's Relation C_p - C_v = R\n    State Variables & Processes\n      Extensive vs Intensive Variables\n      Quasi-Static Isothermal (PV = const)\n      Adiabatic (PVᵞ = const, ΔQ = 0)\n      Isobaric, Isochoric & Cyclic (ΔU = 0)\n    Second Law & Carnot Engine\n      Kelvin-Planck & Clausius Statements\n      Reversible vs Irreversible Processes\n      Carnot Cycle & Efficiency η = 1 - T₂ ÷ T₁",
+        "exam_blitz_questions": [
+          {
+            "question": "Why is the molar specific heat of a gas at constant pressure (C_p) greater than that at constant volume (C_v)?",
+            "answer": "At constant volume, all supplied heat goes solely into raising internal energy (temperature), whereas at constant pressure additional heat is needed to perform external expansion work PΔV = RΔT.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for ΔV = 0 at constant volume (no external work)",
+              "0.5m for extra heat needed to do expansion work PΔV at constant pressure"
+            ]
+          },
+          {
+            "question": "What is the change in internal energy of an ideal gas during (a) an isothermal expansion and (b) a cyclic process?",
+            "answer": "(a) ΔU = 0 (since T is constant and U of an ideal gas depends only on T); (b) ΔU = 0 (since the system returns to its initial state).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for ΔU = 0 in isothermal process",
+              "0.5m for ΔU = 0 in cyclic process"
+            ]
+          },
+          {
+            "question": "Can a Carnot engine operating between 27 °C and 127 °C achieve an efficiency of 30%? Justify.",
+            "answer": "No. T₁ = 400 K and T₂ = 300 K give maximum theoretical Carnot efficiency η = 1 − (300 ÷ 400) = 0.25 = 25%, so 30% is impossible.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for converting to Kelvin (400 K, 300 K)",
+              "0.5m for η_max = 25% < 30%"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "11.1–11.7 Zeroth Law, First Law, Mayer's Relation & State Variables",
+          "description": "Establishes thermal equilibrium via diathermic/adiabatic walls and the Zeroth Law. Formulates the First Law ΔQ = ΔU + ΔW, proves Mayer's relation C_p − C_v = R, and classifies extensive vs intensive state variables.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Thermal Equilibrium, Diathermic/Adiabatic Walls & Zeroth Law",
+            "Internal Energy, Heat, Work & First Law (ΔQ = ΔU + PΔV)",
+            "Mayer's Relation (C_p − C_v = R) & Extensive vs Intensive Variables"
+          ],
+          "subtopics": [
+            "11.2 Thermal equilibrium & 11.3 Zeroth law of thermodynamics",
+            "11.4 Heat, internal energy and work",
+            "11.5 First law of thermodynamics",
+            "11.6 Specific heat capacity (Derivation of C_p − C_v = R)",
+            "11.7 Thermodynamic state variables and equation of state"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Thermal Equilibrium, Diathermic/Adiabatic Walls & Zeroth Law",
+              "diagram_title": "Logical Deduction of Temperature from the Zeroth Law",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  AC[\"System A in Equilibrium with C (Diathermic Wall)\"] --> T1[\"T_A = T_C\"]\n  BC[\"System B in Equilibrium with C (Diathermic Wall)\"] --> T2[\"T_B = T_C\"]\n  T1 --> AB[\"Zeroth Law: A and B are in Thermal Equilibrium (T_A = T_B)\"]\n  T2 --> AB",
+              "what_to_explain": "Show how the Zeroth Law defines temperature T as the shared macroscopic property governing heat flow direction.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Internal Energy, Heat, Work & First Law (ΔQ = ΔU + PΔV)",
+              "diagram_title": "Sign Conventions & Energy Conservation in the First Law",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "mermaid_kind": null,
+              "what_to_make": "| Quantity | Symbol & Meaning | Positive (+) Sign | Negative (−) Sign | Path or State Function? |\n|---|---|---|---|---|\n| Heat | ΔQ (energy transfer due to ΔT) | Heat absorbed BY the system | Heat released BY the system | Path-dependent (NOT a state variable) |\n| Work | ΔW = PΔV (mechanical transfer) | Work done BY the system (expansion) | Work done ON the system (compression) | Path-dependent (NOT a state variable) |\n| Internal Energy | ΔU = ΔQ − ΔW (molecular KE + PE) | Temperature / internal energy rises | Temperature / internal energy drops | State variable (path-independent) |",
+              "what_to_explain": "Drill the IUPAC/NCERT sign convention: ΔQ > 0 when heat enters the gas, and ΔW > 0 when the gas expands against surroundings.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Mayer's Relation (C_p − C_v = R) & Extensive vs Intensive Variables",
+              "diagram_title": "Proof of C_p − C_v = R & Variable Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  F[\"First Law for 1 mol Ideal Gas: ΔQ = ΔU + PΔV\"] --> V[\"Constant Volume (ΔV = 0): C_v = (ΔQ ÷ ΔT)_v = ΔU ÷ ΔT\"]\n  F --> P[\"Constant Pressure: C_p = (ΔU ÷ ΔT)_p + P(ΔV ÷ ΔT)_p\"]\n  P --> I[\"Ideal Gas PV = RT -> P(ΔV ÷ ΔT)_p = R\"]\n  V --> M[\"Subtract: C_p - C_v = R\"]\n  I --> M",
+              "what_to_explain": "Walk through the three-step board derivation of C_p − C_v = R, emphasizing that U of an ideal gas depends ONLY on temperature T.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Zeroth Law of Thermodynamics",
+              "definition": "Two systems in thermal equilibrium with a third system separately are in thermal equilibrium with each other.",
+              "si_units": "Temperature T in kelvin (K)"
+            },
+            {
+              "concept": "First Law of Thermodynamics",
+              "definition": "The heat energy ΔQ supplied to a system goes partly to increase its internal energy ΔU and the rest in doing work ΔW on the surroundings: ΔQ = ΔU + ΔW.",
+              "si_units": "joule (J)"
+            },
+            {
+              "concept": "Extensive vs Intensive Variables",
+              "definition": "Extensive variables (U, V, M) indicate the size of the system and get halved when the system is divided into two equal parts; intensive variables (P, T, ρ) remain unchanged.",
+              "si_units": "Depends on variable"
+            }
+          ],
+          "common_misconceptions": [
+            "Saying 'a gas in a given state contains a certain amount of heat or work' is scientifically meaningless—heat and work are energy IN TRANSIT; only internal energy U is a state property.",
+            "In free expansion of an insulated ideal gas into vacuum (Exercise 11.6), P_ext = 0 so ΔW = 0 and ΔQ = 0, giving ΔU = 0 and ZERO temperature change (unlike quasi-static adiabatic expansion where T drops)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 231,
+              "exact_heading": "Section 11.5 Boiling Water Application",
+              "problem": "Calculate the change in internal energy for 1 g of water when it converts from liquid phase (volume 1 cm³) to vapour phase (volume 1671 cm³) at standard atmospheric pressure (1.013 × 10⁵ Pa). Latent heat of vaporisation of water = 2256 J g⁻¹.",
+              "given": "m = 1 g, L_v = 2256 J g⁻¹ → ΔQ = 2256 J, P = 1.013 × 10⁵ Pa, V_l = 1 cm³ = 1 × 10⁻⁶ m³, V_g = 1671 cm³ = 1671 × 10⁻⁶ m³.",
+              "formula": "ΔW = P(V_g − V_l); First Law: ΔU = ΔQ − ΔW",
+              "substitution": "ΔW = 1.013 × 10⁵ × (1671 − 1) × 10⁻⁶; ΔU = 2256 − ΔW",
+              "calculation": "ΔW = 1.013 × 10⁵ × 1670 × 10⁻⁶ = 169.17 J ≈ 169.2 J. ΔU = 2256 − 169.2 = 2086.8 J.",
+              "finalAnswer": "ΔU = 2086.8 J (work done = 169.2 J)",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Splits the 2256 J latent heat input into expansion work (169.2 J) and internal energy gain (2086.8 J).",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  Q[\"Latent Heat ΔQ = 2256 J\"] --> W[\"Expansion Work ΔW = PΔV = 169.2 J\"]\n  Q --> U[\"Internal Energy Gain ΔU = 2256 - 169.2 = 2086.8 J\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 242,
+              "exact_heading": "Exercise 11.5",
+              "problem": "In changing the state of a gas adiabatically from an equilibrium state A to another equilibrium state B, an amount of work equal to 22.3 J is done on the system. If the gas is taken from state A to B via a process in which the net heat absorbed by the system is 9.35 cal, how much is the net work done by the system in the latter case? (Take 1 cal = 4.19 J).",
+              "given": "Process 1 (Adiabatic A → B): ΔQ₁ = 0, work done ON system = 22.3 J → ΔW₁ = −22.3 J. Process 2 (A → B): ΔQ₂ = 9.35 cal = 9.35 × 4.19 = 39.18 J.",
+              "formula": "Path independence of internal energy: ΔU_AB = ΔQ₁ − ΔW₁ = ΔQ₂ − ΔW₂",
+              "substitution": "ΔU_AB = 0 − (−22.3 J) = +22.3 J; 22.3 J = 39.18 J − ΔW₂",
+              "calculation": "ΔW₂ = 39.18 − 22.3 = 16.88 J ≈ 16.9 J (work done BY the system).",
+              "finalAnswer": "16.9",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Uses path independence of ΔU between states A and B to solve for work in the second path.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  P1[\"Path 1 (Adiabatic): ΔQ₁ = 0, ΔW₁ = -22.3 J\"] --> U[\"ΔU = 0 - (-22.3) = +22.3 J (Same for all paths!)\"]\n  U --> P2[\"Path 2: ΔQ₂ = 9.35 × 4.19 = 39.18 J\"]\n  P2 --> W2[\"ΔW₂ = ΔQ₂ - ΔU = 39.18 - 22.3 = 16.9 J\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 242,
+              "exact_heading": "Exercise 11.7",
+              "problem": "An electric heater supplies heat to a system at a rate of 100 W. If system performs work at a rate of 75 joules per second, at what rate is the internal energy increasing?",
+              "given": "Rate of heat supply ΔQ ÷ Δt = 100 W = 100 J s⁻¹; rate of work output ΔW ÷ Δt = 75 J s⁻¹.",
+              "formula": "ΔQ ÷ Δt = ΔU ÷ Δt + ΔW ÷ Δt",
+              "substitution": "100 = (ΔU ÷ Δt) + 75",
+              "calculation": "ΔU ÷ Δt = 100 − 75 = 25 J s⁻¹ = 25 W.",
+              "finalAnswer": "25",
+              "unit": "W (J s⁻¹)",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Applies the rate form of the First Law of Thermodynamics.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  Q[\"Heat In: 100 W\"] --> U[\"ΔU ÷ Δt = 100 - 75 = 25 W\"]\n  W[\"Work Out: 75 W\"] --> U",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "State the Zeroth Law of Thermodynamics and explain how it leads to the concept of temperature.",
+            "Derive Mayer's relation C_p − C_v = R for an ideal gas.",
+            "Classify the following as extensive or intensive variables: pressure, volume, temperature, internal energy, density.",
+            "Why does air pressure inside a car tyre increase after driving for some distance?"
+          ],
+          "success_criteria": "Student applies the First Law with proper sign conventions, derives C_p − C_v = R, and uses path-independence of ΔU."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "11.8 Thermodynamic Processes (Quasi-Static, Isothermal, Adiabatic, Isobaric, Isochoric, Cyclic)",
+          "description": "Defines quasi-static equilibrium processes and derives work and heat equations for isothermal, adiabatic, isobaric, isochoric, and cyclic transformations, including P-V indicator diagram area analysis.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Quasi-Static Process & P-V Indicator Diagrams",
+            "Isothermal vs Adiabatic Processes (Equations, Curves & Work Formulas)",
+            "Isochoric, Isobaric & Cyclic Processes"
+          ],
+          "subtopics": [
+            "11.8.1 Quasi-static process",
+            "11.8.2 Isothermal process (W = μRT ln(V₂ ÷ V₁))",
+            "11.8.3 Adiabatic process (PVᵞ = const, W = μR(T₁ − T₂) ÷ (γ − 1))",
+            "11.8.4 Isochoric, 11.8.5 Isobaric, and 11.8.6 Cyclic processes"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Quasi-Static Process & P-V Indicator Diagrams",
+              "diagram_title": "Master Summary Table of Thermodynamic Processes",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Thermodynamic Processes))\n    Isothermal (T = const)\n      PV = const; ΔU = 0 -> Q = W = μRT ln(V₂ ÷ V₁)\n    Adiabatic (ΔQ = 0)\n      PVᵞ = const; ΔU = -W; W = μR(T₁ - T₂) ÷ (γ - 1)\n    Isochoric (V = const)\n      W = 0; Q = ΔU = μC_v ΔT\n    Isobaric (P = const)\n      W = P(V₂ - V₁) = μRΔT; Q = μC_p ΔT\n    Cyclic (Closed Loop)\n      ΔU = 0 -> Q_net = W_net (Area of loop)",
+              "what_to_explain": "Use this master comparison table to contrast all five thermodynamic processes at a glance.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Isothermal vs Adiabatic Processes (Equations, Curves & Work Formulas)",
+              "diagram_title": "Isothermal vs Steeper Adiabatic Expansion Curve on P-V Plane",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "plot_mathematical_graph",
+              "mermaid_kind": null,
+              "what_to_make": "Plots isothermal curve P = 6 ÷ V (blue) and steeper adiabatic curve P = 6 ÷ V¹·⁴ (red) starting from (1, 6), showing faster pressure drop in adiabatic expansion.",
+              "what_to_explain": "Point out that the adiabatic slope dP ÷ dV = −γ(P ÷ V) is γ times steeper than the isothermal slope −(P ÷ V).",
+              "mafs_graph_config": {
+                "domain": [
+                  0.5,
+                  4.5
+                ],
+                "range": [
+                  0,
+                  7
+                ],
+                "formulas": [
+                  {
+                    "latex": "6 / x",
+                    "color": "#2563eb"
+                  },
+                  {
+                    "latex": "6 / (x^1.4)",
+                    "color": "#dc2626"
+                  }
+                ],
+                "points": [
+                  {
+                    "x": 1,
+                    "y": 6,
+                    "label": "Start (P₁, V₁)"
+                  }
+                ],
+                "segments": [],
+                "vectors": [],
+                "bars": []
+              }
+            },
+            {
+              "concept_title": "Isochoric, Isobaric & Cyclic Processes",
+              "diagram_title": "Sign of Cyclic Work on a P-V Indicator Loop",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  L[\"Closed Cycle on P-V Diagram (ΔU = 0)\"] --> C{\"Loop Orientation\"}\n  C -->|\"Clockwise Cycle\"| CW[\"Net Work W > 0 (Heat Engine: Q_net > 0)\"]\n  C -->|\"Anticlockwise Cycle\"| ACW[\"Net Work W < 0 (Refrigerator / Heat Pump: Q_net < 0)\"]",
+              "what_to_explain": "Teach students the instant visual check: clockwise P-V loops produce positive work, while anticlockwise loops absorb net work.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Quasi-Static Process",
+              "definition": "An infinitely slow idealised process in which the system changes its variables (P, V, T) so slowly that it remains in thermal and mechanical equilibrium with its surroundings at every stage.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Isothermal Process",
+              "definition": "A thermodynamic process in which the temperature of the system remains constant throughout (PV = constant for an ideal gas).",
+              "si_units": "T in K"
+            },
+            {
+              "concept": "Adiabatic Process",
+              "definition": "A thermodynamic process in which the system is thermally insulated from the surroundings so that no heat flows between them (ΔQ = 0; PVᵞ = constant).",
+              "si_units": "γ = C_p ÷ C_v (dimensionless)"
+            }
+          ],
+          "common_misconceptions": [
+            "During an adiabatic expansion (W > 0, ΔQ = 0), the gas cools down (T₂ < T₁) because work is done at the expense of its own internal energy; during adiabatic compression (W < 0), its temperature rises.",
+            "In a cyclic process D → E → F → D on a P-V diagram (Exercise 11.8), work equals the area of the closed triangle, with sign determined by clockwise (+) vs anticlockwise (−) direction."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 242,
+              "exact_heading": "Exercise 11.4",
+              "problem": "A cylinder with a movable piston contains 3 moles of hydrogen at standard temperature and pressure. The walls of the cylinder are made of a heat insulator, and the piston is insulated by having a pile of sand on it. By what factor does the pressure of the gas increase if the gas is compressed to half its original volume?",
+              "given": "Insulated walls & piston → adiabatic process; diatomic hydrogen gas → γ = 7 ÷ 5 = 1.4; V₂ = V₁ ÷ 2.",
+              "formula": "Adiabatic relation: P₁V₁ᵞ = P₂V₂ᵞ → P₂ ÷ P₁ = (V₁ ÷ V₂)ᵞ",
+              "substitution": "P₂ ÷ P₁ = (V₁ ÷ (V₁ ÷ 2))¹·⁴ = 2¹·⁴",
+              "calculation": "2¹·⁴ = 2.639 ≈ 2.64.",
+              "finalAnswer": "2.64",
+              "unit": "Dimensionless factor",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Identifies insulated walls as adiabatic (γ = 1.4 for H₂) and raises compression ratio 2 to power 1.4.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  I[\"Insulated Cylinder -> Adiabatic (γ = 1.4 for H₂)\"] --> F[\"P₂ ÷ P₁ = (V₁ ÷ V₂)ᵞ = 2¹·⁴\"]\n  F --> R[\"Factor = 2.64\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 243,
+              "exact_heading": "Exercise 11.8",
+              "problem": "A thermodynamic system is taken from an original state D (V = 2.0 m³, P = 600 N m⁻²) to an intermediate state E (V = 5.0 m³, P = 300 N m⁻²) by a linear process, and its volume is then reduced to the original value from E to F (V = 2.0 m³, P = 300 N m⁻²) by an isobaric process. Calculate the total work done by the gas from D to E to F.",
+              "given": "D(2.0 m³, 600 N m⁻²), E(5.0 m³, 300 N m⁻²), F(2.0 m³, 300 N m⁻²).",
+              "formula": "W_DEF = W_DE + W_EF = Area of triangle DEF (since F → D is isochoric with W_FD = 0)",
+              "substitution": "W_DEF = ½ × base (EF) × height (DF) = ½ × (5.0 − 2.0) × (600 − 300)",
+              "calculation": "W_DEF = ½ × 3.0 m³ × 300 N m⁻² = 450 J.",
+              "finalAnswer": "450",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plots the P-V path D(2, 600) → E(5, 300) → F(2, 300) whose triangular area equals 450 J.",
+                "mermaid_kind": null,
+                "mermaid_code": null,
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    700
+                  ],
+                  "formulas": [],
+                  "points": [
+                    {
+                      "x": 2,
+                      "y": 600,
+                      "label": "D(2, 600)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 300,
+                      "label": "E(5, 300)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 300,
+                      "label": "F(2, 300)"
+                    }
+                  ],
+                  "segments": [
+                    {
+                      "from": [
+                        2,
+                        600
+                      ],
+                      "to": [
+                        5,
+                        300
+                      ],
+                      "color": "#2563eb"
+                    },
+                    {
+                      "from": [
+                        5,
+                        300
+                      ],
+                      "to": [
+                        2,
+                        300
+                      ],
+                      "color": "#dc2626"
+                    },
+                    {
+                      "from": [
+                        2,
+                        300
+                      ],
+                      "to": [
+                        2,
+                        600
+                      ],
+                      "color": "#64748b"
+                    }
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Derive the expression for work done by μ moles of an ideal gas during an isothermal expansion from V₁ to V₂.",
+            "Why is an adiabatic curve steeper than an isothermal curve at any given point on a P-V diagram?",
+            "How can an isothermal process be realised in practice despite requiring heat exchange at constant temperature?",
+            "What is the work done by a gas during an isochoric heating process?"
+          ],
+          "success_criteria": "Student derives isothermal/adiabatic work equations and evaluates work from P-V diagrams."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "11.9–11.11 Second Law of Thermodynamics, Reversibility & Carnot Engine",
+          "description": "Introduces the Second Law of Thermodynamics via the Kelvin-Planck and Clausius statements and identifies causes of irreversibility. Analyzes the four-step reversible Carnot cycle and proves Carnot's Theorem and efficiency η = 1 − T₂ ÷ T₁.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Second Law of Thermodynamics (Kelvin-Planck & Clausius Statements)",
+            "Reversible vs Irreversible Processes (Non-Equilibrium & Dissipation)",
+            "Carnot Cycle, Carnot Efficiency (η = 1 − T₂ ÷ T₁) & Carnot's Theorem"
+          ],
+          "subtopics": [
+            "11.9 Second law of thermodynamics",
+            "11.10 Reversible and irreversible processes",
+            "11.11 Carnot engine (4-step Carnot cycle, efficiency derivation, Carnot's theorem)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Second Law of Thermodynamics (Kelvin-Planck & Clausius Statements)",
+              "diagram_title": "Kelvin-Planck vs Clausius Formulations of the Second Law",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Second Law of Thermodynamics))\n    Kelvin-Planck Statement\n      Forbids 100% conversion of heat into work in a cycle\n      Heat engine efficiency η = W ÷ Q₁ = 1 - Q₂ ÷ Q₁ < 1\n    Clausius Statement\n      Forbids spontaneous heat flow from cold to hot without external work\n      Refrigerator COP α = Q₂ ÷ W < ∞\n    Equivalence\n      Both statements are completely logically equivalent",
+              "what_to_explain": "Contrast the heat-engine restriction (Kelvin-Planck) with the refrigerator restriction (Clausius).",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Reversible vs Irreversible Processes (Non-Equilibrium & Dissipation)",
+              "diagram_title": "Reversible vs Irreversible Processes",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "mermaid_kind": null,
+              "what_to_make": "| Property | Reversible Process | Irreversible Process |\n|---|---|---|\n| Reversibility | Both system & surroundings return to exact initial states with zero net change elsewhere | Cannot be reversed without leaving permanent changes in surroundings |\n| Conditions | Must be quasi-static AND completely free of dissipative forces | Caused by rapid non-equilibrium states OR friction/viscosity/diffusion |\n| Engine Efficiency | Achieves maximum theoretical efficiency (Carnot engine) | Always has efficiency strictly lower than Carnot engine |\n| Examples | Infinitely slow frictionless isothermal/adiabatic steps | Free gas expansion, combustion, heat conduction across finite ΔT |",
+              "what_to_explain": "Highlight the two root causes of irreversibility: non-equilibrium transitions and dissipative forces.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Carnot Cycle, Carnot Efficiency (η = 1 − T₂ ÷ T₁) & Carnot's Theorem",
+              "diagram_title": "Four-Step Reversible Carnot Cycle State Transitions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> State1: State 1 (P₁, V₁, T₁)\n  State1 --> State2: Step 1->2 Isothermal Expansion at T₁ (Absorbs Q₁ = W₁₂)\n  State2 --> State3: Step 2->3 Adiabatic Expansion (T₁ -> T₂, Q = 0)\n  State3 --> State4: Step 3->4 Isothermal Compression at T₂ (Releases Q₂ = W₃₄)\n  State4 --> State1: Step 4->1 Adiabatic Compression (T₂ -> T₁, Q = 0)\n  State1 --> [*]: Net Work W = Q₁ - Q₂; Efficiency η = 1 - T₂ ÷ T₁",
+              "what_to_explain": "Walk through the four alternating isothermal and adiabatic strokes and show how V₂ ÷ V₁ = V₃ ÷ V₄ reduces η = 1 − Q₂ ÷ Q₁ to 1 − T₂ ÷ T₁.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Kelvin-Planck Statement",
+              "definition": "No process is possible whose sole result is the absorption of heat from a reservoir and the complete conversion of the heat into work.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Clausius Statement",
+              "definition": "No process is possible whose sole result is the transfer of heat from a colder object to a hotter object.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Reversible Process",
+              "definition": "A thermodynamic process that can be turned back such that both the system and the surroundings return to their original states, with no other change anywhere else in the universe.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Carnot's Theorem",
+              "definition": "(a) Working between two given temperatures T₁ and T₂ of the hot and cold reservoirs, no engine can have efficiency more than that of the Carnot engine, and (b) the efficiency of the Carnot engine η = 1 − (T₂ ÷ T₁) is independent of the nature of the working substance.",
+              "si_units": "Dimensionless efficiency (0 < η < 1)"
+            }
+          ],
+          "common_misconceptions": [
+            "Always convert reservoir temperatures T₁ (source) and T₂ (sink) into KELVIN before computing Carnot efficiency η = 1 − (T₂ ÷ T₁).",
+            "Carnot efficiency depends ONLY on the source and sink temperatures T₁ and T₂—changing the working gas from monatomic helium to diatomic air does NOT change η."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 238,
+              "exact_heading": "Section 11.11 Carnot Cycle Derivation",
+              "problem": "Derive the efficiency η = 1 − (T₂ ÷ T₁) of a Carnot engine operating with μ moles of an ideal gas between a hot reservoir at T₁ and a cold reservoir at T₂.",
+              "given": "States 1(P₁, V₁, T₁) → 2(P₂, V₂, T₁) [isothermal] → 3(P₃, V₃, T₂) [adiabatic] → 4(P₄, V₄, T₂) [isothermal] → 1 [adiabatic].",
+              "formula": "Q₁ = W₁₂ = μRT₁ ln(V₂ ÷ V₁); Q₂ = W₃₄ = μRT₂ ln(V₃ ÷ V₄); Adiabatic relation TVᵞ⁻¹ = constant; η = 1 − (Q₂ ÷ Q₁)",
+              "substitution": "From 2 → 3: T₁V₂ᵞ⁻¹ = T₂V₃ᵞ⁻¹; from 4 → 1: T₁V₁ᵞ⁻¹ = T₂V₄ᵞ⁻¹",
+              "calculation": "Dividing the two adiabatic equations gives (V₂ ÷ V₁)ᵞ⁻¹ = (V₃ ÷ V₄)ᵞ⁻¹ → V₃ ÷ V₄ = V₂ ÷ V₁. Substituting into η = 1 − [μRT₂ ln(V₃ ÷ V₄)] ÷ [μRT₁ ln(V₂ ÷ V₁)] cancels the logarithms and μR, yielding η = 1 − (T₂ ÷ T₁).",
+              "finalAnswer": "η = 1 − (T₂ ÷ T₁)",
+              "unit": "Dimensionless",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows how the two adiabatic strokes force V₃ ÷ V₄ = V₂ ÷ V₁, simplifying efficiency to 1 − T₂ ÷ T₁.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  Q[\"η = 1 - Q₂ ÷ Q₁ = 1 - (T₂ ÷ T₁)[ln(V₃÷V₄) ÷ ln(V₂÷V₁)]\"] --> A[\"Adiabatics 2->3 & 4->1: V₃ ÷ V₄ = V₂ ÷ V₁\"]\n  A --> E[\"Logarithms Cancel -> η = 1 - T₂ ÷ T₁\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "State both the Kelvin-Planck and Clausius statements of the Second Law of Thermodynamics.",
+            "Why must the temperature changes from T₁ to T₂ and T₂ to T₁ in a Carnot engine be carried out adiabatically rather than isochorically?",
+            "List two causes of irreversibility in natural thermodynamic processes.",
+            "If the temperature of the cold sink is lowered while keeping the source temperature fixed, how does the Carnot efficiency change?"
+          ],
+          "success_criteria": "Student states the Second Law, explains reversibility, and derives and applies Carnot engine efficiency."
+        }
+      ]
+    }
+  ]
+}

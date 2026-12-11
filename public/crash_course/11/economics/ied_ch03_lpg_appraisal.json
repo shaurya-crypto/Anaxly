@@ -1,0 +1,371 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Liberalisation, Privatisation and Globalisation: An Appraisal",
+      "session_count": 3,
+      "ncert_pdf_filename": "keec103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": ["2027-01-08", "2027-01-09", "2027-01-10"],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "1991 BoP Crisis & NEP",
+          "Liberalisation Reforms",
+          "Privatisation & Disinvestment",
+          "Globalisation & WTO",
+          "Outsourcing & Appraisal"
+        ],
+        "summary_60s": [
+          "1991 Crisis: Foreign exchange reserves fell to barely 2 weeks of imports; India pledged gold and approached IMF and World Bank ($7 billion loan) under structural adjustment conditions.",
+          "New Economic Policy (NEP 1991) had two sets of measures: Stabilisation measures (short-term, correcting BoP and controlling inflation) and Structural Reform measures (long-term, improving efficiency and international competitiveness).",
+          "Liberalisation removed industrial licensing (except alcohol, cigarettes, hazardous chemicals, industrial explosives, electronics, aerospace, drugs), reduced SLR and CRR, shifted RBI from regulator to facilitator, devalued the rupee, and abolished quantitative restrictions on imports.",
+          "Privatisation occurs via withdrawal of government ownership/management or outright sale of PSUs (disinvestment); high-performing PSUs were granted Maharatna, Navratna, and Miniratna autonomy.",
+          "Globalisation integrates the domestic economy with the world economy; India became a major outsourcing hub due to low wage rates and skilled English-speaking manpower, and is a founding member of WTO (1995)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why did RBI shift its role from regulator to facilitator of the financial sector after 1991?",
+            "answer": "To allow private and foreign banks greater freedom in decision-making (such as setting interest rates and opening branches) while RBI focuses on prudential supervision.",
+            "time_limit_sec": 45,
+            "marking_key": ["0.5m autonomy to banks", "0.5m prudential oversight"]
+          },
+          {
+            "question": "Distinguish between Stabilisation Measures and Structural Reform Measures under NEP 1991.",
+            "answer": "Stabilisation measures are short-term policies to correct BoP weaknesses and control inflation; structural reforms are long-term policies to improve efficiency and remove rigidities.",
+            "time_limit_sec": 45,
+            "marking_key": ["0.5m short-term BoP/inflation", "0.5m long-term efficiency"]
+          },
+          {
+            "question": "What is meant by devaluation of the rupee?",
+            "answer": "Deliberate reduction in the value of the domestic currency (rupee) relative to foreign currencies by the government/monetary authority to boost exports and increase forex inflow.",
+            "time_limit_sec": 45,
+            "marking_key": ["0.5m deliberate fall in external value", "0.5m objective of export/forex boost"]
+          },
+          {
+            "question": "Name the two categories of taxes reformed under fiscal policy liberalisation in 1991.",
+            "answer": "Direct taxes (income and corporate taxes, whose rates were reduced to curb evasion) and Indirect taxes (simplified later into GST).",
+            "time_limit_sec": 45,
+            "marking_key": ["0.5m direct taxes", "0.5m indirect taxes"]
+          },
+          {
+            "question": "Assertion (A): India has become a favourite destination for global outsourcing. Reason (R): India offers low wage rates and availability of skilled manpower.",
+            "answer": "Both A and R are true, and R is the correct explanation of A.",
+            "time_limit_sec": 45,
+            "marking_key": ["0.5m both statements true", "0.5m correct explanation"]
+          },
+          {
+            "question": "What are quantitative restrictions (QRs)?",
+            "answer": "Physical limits (quotas) imposed by a government on the quantity or value of goods that can be imported or exported.",
+            "time_limit_sec": 45,
+            "marking_key": ["0.5m physical limits/quotas", "0.5m on imports/exports"]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "3.1 Introduction, 3.2 Background & 3.3 Liberalisation",
+          "description": "This session explains the macroeconomic crisis of 1991 that compelled India to adopt the New Economic Policy. It systematically covers deregulation of industries, financial sector reforms, tax reforms, foreign exchange reforms, and trade policy liberalisation.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Origin of 1991 BoP & Fiscal Crisis",
+            "Stabilisation vs Structural Reform Measures",
+            "Industrial Deregulation & Financial Sector Reforms",
+            "Tax, Foreign Exchange & Trade Policy Reforms"
+          ],
+          "subtopics": [
+            "3.1 Introduction",
+            "3.2 Background",
+            "3.3 Liberalisation: Deregulation of Industrial Sector",
+            "Financial Sector Reforms",
+            "Tax Reforms",
+            "Foreign Exchange Reforms",
+            "Trade and Investment Policy Reforms"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Liberalisation",
+              "definition": "The process of removing unnecessary government controls, licensing requirements, and restrictions on economic activities to open up sectors for private participation.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Stabilisation Measures",
+              "definition": "Short-term policy measures aimed at correcting weaknesses in the balance of payments and bringing inflation under control by maintaining sufficient foreign exchange reserves.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Devaluation",
+              "definition": "A deliberate downward adjustment in the official exchange rate of a country's currency relative to foreign currencies to encourage exports and discourage imports.",
+              "si_units": "Exchange rate (₹ per USD)"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing industrial delicensing with total abolition of licensing: hazardous chemicals, industrial explosives, alcohol, cigarettes, and defence-related electronics/aerospace still require licenses.",
+            "Thinking RBI stopped regulating banks after 1991; RBI shifted from day-to-day micro-control to facilitator while retaining prudential norms and supervisory powers."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercises Q.1",
+              "problem": "Why were reforms introduced in India?",
+              "given": "Macroeconomic indicators of the Indian economy in 1990–91 from NCERT Section 3.2.",
+              "formula": "Causal Analysis: Fiscal Deficit + BoP Crisis + Inflation + Gulf Crisis → NEP 1991",
+              "substitution": "1. Public sector undertakings yielded low returns while government expenditure exceeded revenue (high fiscal deficit). 2. Foreign exchange reserves fell to a level sufficient for barely 2 weeks of imports. 3. Rising prices of essential goods and Gulf War oil shock worsened the crisis.",
+              "calculation": "India approached IBRD (World Bank) and IMF for a $7 billion loan, which required India to liberalise, open the economy, and remove trade restrictions.",
+              "finalAnswer": "Reforms were introduced in 1991 to overcome the severe Balance of Payments crisis, curb high fiscal deficit and inflation, improve PSU efficiency, and meet IMF/World Bank loan conditionalities.",
+              "unit": "Policy factors",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "svg_spec": "Flowchart: Low PSU Returns & High Fiscal Deficit + Gulf Crisis → Forex < 2 Weeks Imports → IMF/World Bank $7B Loan → New Economic Policy 1991 (LPG)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercises Q.3 & Q.4",
+              "problem": "Why did RBI have to change its role from controller to facilitator of financial sector in India? How is RBI controlling the commercial banks?",
+              "given": "Financial sector reforms under Liberalisation (NCERT Section 3.3, pp. 42).",
+              "formula": "Financial Sector Liberalisation Framework",
+              "substitution": "Before 1991, RBI fixed interest rates and branch expansion rules. Post-1991, commercial banks were allowed to set their own interest rates and expand operations to foster competition and efficiency.",
+              "calculation": "Even as a facilitator, RBI controls commercial banks through monetary policy tools (CRR, SLR, Repo Rate) and prudential norms (capital adequacy, asset classification) to safeguard depositors and financial stability.",
+              "finalAnswer": "RBI became a facilitator to let banks make independent market-driven decisions, while still controlling them via CRR, SLR, interest rate guidelines, and prudential supervision.",
+              "unit": "Institutional mechanism",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "svg_spec": "Two-column comparison: Pre-1991 (Controller: fixed rates, strict licensing) vs Post-1991 (Facilitator: market rates, private/foreign banks allowed, prudential supervision)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercises Q.5, Q.7 & Q.8",
+              "problem": "What do you understand by devaluation of rupee? Why are tariffs imposed? What is the meaning of quantitative restrictions?",
+              "given": "Foreign exchange and trade policy reforms (NCERT Section 3.3, p. 43).",
+              "formula": "External Sector Trade & Exchange Rate Definitions",
+              "substitution": "1. Devaluation: Deliberate reduction in the value of the rupee against foreign currencies (in 1991) to make Indian exports cheaper and boost forex inflows. 2. Tariffs: Taxes on imports imposed to protect domestic industries from foreign competition and raise revenue. 3. Quantitative Restrictions (QRs): Physical limits/quotas on the quantity of goods imported.",
+              "calculation": "Under 1991 trade reforms, India dismantled quantitative restrictions on imports and exports and progressively reduced tariff rates to integrate with global markets.",
+              "finalAnswer": "Devaluation lowers rupee value to boost exports; tariffs are import taxes protecting domestic firms; QRs are physical import/export quotas (removed under 1991 reforms).",
+              "unit": "Policy definitions",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "svg_spec": "Three-row summary table defining Devaluation, Tariffs, and Quantitative Restrictions with their 1991 reform status."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why did India's foreign exchange reserves drop so sharply in 1990–91?",
+            "Which industries remained under compulsory licensing even after the 1991 industrial policy?",
+            "Why were income and corporate tax rates lowered during tax reforms?",
+            "How did freeing the rupee to market forces change exchange rate determination?"
+          ],
+          "success_criteria": "Students can explain the triggers of the 1991 crisis and list all five pillars of Liberalisation accurately."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "3.4 Privatisation & 3.5 Globalisation",
+          "description": "This session examines how Privatisation reduced the burden of loss-making PSUs through disinvestment and granted autonomy to Navratnas. It then explores Globalisation, India's emergence as an outsourcing hub, and the role of the World Trade Organisation (WTO).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Privatisation & Disinvestment",
+            "Maharatna, Navratna & Miniratna PSUs",
+            "Globalisation & Outsourcing",
+            "World Trade Organisation (WTO)"
+          ],
+          "subtopics": [
+            "3.4 Privatisation",
+            "Box 3.1: Navratnas and Public Enterprise Policies",
+            "3.5 Globalisation",
+            "Outsourcing",
+            "World Trade Organisation (WTO)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Privatisation",
+              "definition": "The shedding of the ownership or management of a government-owned enterprise, either by withdrawal of government ownership/management or by outright sale of public sector companies.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Disinvestment",
+              "definition": "Privatisation of public sector enterprises by selling off part of the equity of PSUs to the public to improve financial discipline and facilitate modernisation.",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Globalisation",
+              "definition": "Integration of the economy of a country with the world economy through free flow of goods, services, capital, technology, and labour across borders.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Outsourcing",
+              "definition": "A process in which a company hires regular service from external sources, mostly from other countries, which was previously provided internally or from within the country (e.g., BPO, IT, voice-based services).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming disinvestment always means 100% sale of a PSU; selling even a minority stake to private investors counts as disinvestment.",
+            "Confusing WTO with GATT: GATT was founded in 1948, whereas WTO succeeded it in 1995 as a permanent rule-based multilateral trade body."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercises Q.9",
+              "problem": "Those public sector undertakings which are making profits should be privatised. Do you agree with this view? Why?",
+              "given": "NCERT debate on PSU privatisation and Navratna/Maharatna autonomy (Section 3.4, Box 3.1).",
+              "formula": "Balanced Evaluation: Efficiency & Autonomy vs Fiscal Revenue & Social Welfare",
+              "substitution": "Arguments against privatising profit-making PSUs: (1) They generate steady non-tax revenue (dividends) for the government. (2) Retaining strategic control prevents private monopolies in key sectors like oil, power, and defence. (3) Granting Maharatna/Navratna managerial autonomy already improves their global competitiveness.",
+              "calculation": "Arguments in favour (only if mismanaged): Private management can bring faster decision-making and capital infusion if PSU loses competitiveness.",
+              "finalAnswer": "No, profit-making PSUs should generally not be privatised; instead, they should be granted greater operational autonomy (like Maharatna/Navratna status) while loss-making non-strategic PSUs may be considered for disinvestment.",
+              "unit": "Analytical evaluation",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "svg_spec": "Table listing Maharatna (e.g., IOCL, SAIL), Navratna (e.g., HAL, MTNL), and Miniratna categories with rationale for retaining profitable PSUs."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercises Q.10 & Q.11",
+              "problem": "Do you think outsourcing is good for India? Why are developed countries opposing it? India has certain advantages which makes it a favourite outsourcing destination. What are these advantages?",
+              "given": "Globalisation and outsourcing trends (NCERT Section 3.5, pp. 45–46).",
+              "formula": "Comparative Cost & Skill Advantage in Services",
+              "substitution": "Advantages for India: (1) Low wage rates for comparable technical skills. (2) Availability of a large pool of English-speaking, IT-trained, and educated youth. (3) Modern telecommunication and internet infrastructure.",
+              "calculation": "Why good for India: Generates employment, foreign exchange earnings, and IT/BPO sector growth. Why developed countries oppose it: Causes job losses (outflow of white-collar jobs) and downward pressure on domestic wages in developed nations.",
+              "finalAnswer": "Outsourcing benefits India via employment and forex earnings due to low wages and skilled manpower, while developed countries oppose it because it shifts jobs abroad.",
+              "unit": "Economic impact",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "svg_spec": "Diagram showing MNCs in USA/UK outsourcing BPO/IT/KPO work to India → Forex & Jobs in India vs Job Loss concerns in developed nations."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercises Q.2",
+              "problem": "Why is it necessary to become a member of WTO?",
+              "given": "Role of WTO in multilateral trade (NCERT Section 3.5, p. 46).",
+              "formula": "Multilateral Trade Rules & Market Access",
+              "substitution": "1. Ensures equal market access and Most Favoured Nation (MFN) treatment among member countries. 2. Provides a rule-based dispute settlement mechanism against unfair trade barriers. 3. Facilitates bilateral and multilateral trade agreements removing tariff and non-tariff barriers.",
+              "calculation": "As a founding member of WTO (1995), India can challenge discriminatory protectionist measures by developed nations and expand exports.",
+              "finalAnswer": "WTO membership is necessary to gain non-discriminatory access to global markets, resolve trade disputes fairly, and participate in setting international trade rules.",
+              "unit": "Institutional rationale",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "svg_spec": "Summary card of WTO functions: Tariff reduction, Removal of QRs, Dispute Settlement, and Trade in Services."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How does disinvestment differ from outright privatisation?",
+            "Why were PSUs divided into Maharatna, Navratna, and Miniratna categories?",
+            "Why do developing countries criticise WTO rules on agricultural subsidies?",
+            "List three non-IT services increasingly outsourced to India."
+          ],
+          "success_criteria": "Students can distinguish privatisation from disinvestment and evaluate India's role in outsourcing and WTO."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "3.6 Indian Economy During Reforms: An Assessment & 3.7 Conclusion",
+          "description": "This session critically evaluates the post-1991 reform outcomes across GDP growth, agriculture, industry, and services. It highlights both achievements (forex reserves, FDI, service-led growth) and failures (agricultural stagnation, jobless growth, infrastructure bottlenecks).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Sectoral Growth Trends (Table 3.1)",
+            "Agricultural Slowdown & Industrial Challenges",
+            "Fiscal Policy, Disinvestment & Welfare Impact",
+            "Time-Series Analysis of Post-Reform GDP"
+          ],
+          "subtopics": [
+            "3.6 Indian Economy During Reforms: An Assessment",
+            "Table 3.1: Growth of GDP and Major Sectors (%)",
+            "Growth and Employment",
+            "Reforms in Agriculture",
+            "Reforms in Industry",
+            "Disinvestment & Fiscal Policies",
+            "3.7 Conclusion"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Jobless Growth",
+              "definition": "A phenomenon where an economy experiences high GDP growth rates without a corresponding proportional increase in employment opportunities.",
+              "si_units": "% growth rate"
+            },
+            {
+              "concept": "Foreign Direct Investment (FDI)",
+              "definition": "Long-term investment made by a foreign company or individual into productive assets (factories, equity, operations) in India, bringing technology and management expertise.",
+              "si_units": "USD billion"
+            }
+          ],
+          "common_misconceptions": [
+            "Believing reforms boosted all three sectors equally; in reality, the service sector boomed while agriculture slowed down due to reduced public investment in irrigation and infrastructure.",
+            "Confusing FDI with FII (Foreign Institutional Investment): FDI is long-term investment in physical/productive assets, whereas FII is short-term portfolio investment in stock markets."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 19,
+              "exact_heading": "Exercises Q.1 (Additional/Data Analysis)",
+              "problem": "The table given below shows the GDP growth rate at 2011-12 prices: 2012-13 (5.5%), 2013-14 (6.4%), 2014-15 (7.5%), 2015-16 (8.0%), 2016-17 (8.3%), 2017-18 (6.8%), 2018-19 (6.5%), 2019-20 (3.9%), 2020-21 (5.8%), 2021-22 (9.4%). Draw a time-series line graph and interpret the same.",
+              "given": "10 annual GDP growth rate observations from 2012-13 to 2021-22 (NCERT p. 54).",
+              "formula": "Time-Series Trend Analysis: Peak, Trough, and Recovery",
+              "substitution": "Plot years 1 to 10 on the x-axis (2012-13 = 1 to 2021-22 = 10) and GDP growth (%) on the y-axis: (1, 5.5), (2, 6.4), (3, 7.5), (4, 8.0), (5, 8.3), (6, 6.8), (7, 6.5), (8, 3.9), (9, 5.8), (10, 9.4).",
+              "calculation": "Phase 1 (2012-13 to 2016-17): Steady acceleration from 5.5% to 8.3%. Phase 2 (2017-18 to 2019-20): Deceleration from 6.8% down to a trough of 3.9%. Phase 3 (2020-21 to 2021-22): Sharp V-shaped rebound reaching 9.4%.",
+              "finalAnswer": "GDP growth accelerated from 5.5% (2012-13) to 8.3% (2016-17), slowed to 3.9% (2019-20), and rebounded strongly to 9.4% in 2021-22.",
+              "unit": "% per annum",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [0, 11],
+                  "range": [0, 11],
+                  "formulas": [],
+                  "points": [[1, 5.5], [2, 6.4], [3, 7.5], [4, 8.0], [5, 8.3], [6, 6.8], [7, 6.5], [8, 3.9], [9, 5.8], [10, 9.4]],
+                  "segments": [[[1, 5.5], [2, 6.4]], [[2, 6.4], [3, 7.5]], [[3, 7.5], [4, 8.0]], [[4, 8.0], [5, 8.3]], [[5, 8.3], [6, 6.8]], [[6, 6.8], [7, 6.5]], [[7, 6.5], [8, 3.9]], [[8, 3.9], [9, 5.8]], [[9, 5.8], [10, 9.4]]],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Time-series line graph of India's GDP growth rate (%) from 2012-13 to 2021-22."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Section 3.6 & Table 3.1",
+              "problem": "Critically evaluate the impact of 1991 economic reforms on Agriculture and Industry.",
+              "given": "Sectoral performance analysis from NCERT Section 3.6 (pp. 48–50).",
+              "formula": "Sectoral Appraisal: Positive Outcomes vs Structural Shortfalls",
+              "substitution": "Agriculture: Public investment in irrigation, power, and rural roads declined; removal of fertiliser subsidies raised production costs for small farmers; shift toward cash crops exposed farmers to global price volatility. Industry: Cheaper imports (due to lower tariffs) and inadequate domestic infrastructure hurt local manufacturers.",
+              "calculation": "Meanwhile, foreign exchange reserves surged, inflation was contained, and the services sector became the primary engine of GDP growth.",
+              "finalAnswer": "While reforms boosted GDP growth, forex reserves, and services, agriculture suffered from falling public investment and higher input costs, and domestic industry faced stiff competition from cheaper imports.",
+              "unit": "Sectoral appraisal",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "svg_spec": "Balanced scorecard comparing Achievements (GDP growth, Forex, FDI, Services) vs Failures (Agriculture, Employment, Disinvestment undervaluation, Social sector spending)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why did public investment in agriculture fall during the post-1991 reform period?",
+            "How did tax reduction affect the government's ability to spend on social infrastructure?",
+            "Why did Indian industrial growth slow down despite industrial delicensing?",
+            "State two positive and two negative effects of globalisation on Indian consumers and producers."
+          ],
+          "success_criteria": "Students can write a balanced 6-mark critical appraisal of LPG reforms covering growth, agriculture, industry, and social welfare."
+        }
+      ]
+    }
+  ]
+}

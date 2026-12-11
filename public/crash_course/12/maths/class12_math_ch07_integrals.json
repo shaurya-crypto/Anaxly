@@ -1,0 +1,624 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 7,
+      "chapter_title": "Integrals",
+      "session_count": 4,
+      "ncert_pdf_filename": "lemh201.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08",
+          "2027-01-09"
+        ],
+        "board_weightage_marks": 9,
+        "high_yield_tags": [
+          "Standard Antiderivatives, Substitution & Trig Identities",
+          "Nine Special Quadratic/Radical Integrals (7.4 & 7.6.2)",
+          "Completing the Square & Linear ÷ Quadratic (px + q = A·Q′ + B)",
+          "Partial Fractions (5 Forms & Long Division for Improper Fractions)",
+          "Integration by Parts (ILATE) & ∫eˣ[f(x) + f′(x)] dx",
+          "Fundamental Theorem of Calculus & Definite Integral Properties (P₀–P₇)"
+        ],
+        "summary_60s": [
+          "Indefinite integration reverses differentiation (always add + C!): ∫xⁿ dx = xⁿ⁺¹ ÷ (n + 1) (n ≠ −1), ∫(1 ÷ x) dx = log|x|, ∫tan x dx = log|sec x|, ∫cot x dx = log|sin x|, ∫sec x dx = log|sec x + tan x|, ∫cosec x dx = log|cosec x − cot x|.",
+          "Substitution & Trig Identities: Substitute t = g(x) when g′(x) dx sits in the integrand; reduce powers using cos²x = (1 + cos 2x) ÷ 2, sin²x = (1 − cos 2x) ÷ 2, sin³x = (3 sin x − sin 3x) ÷ 4, and product-to-sum formulas.",
+          "Six 1 ÷ Quadratic/Radical Forms (7.4): ∫dx ÷ (x² − a²) = (1 ÷ 2a) log|(x − a) ÷ (x + a)|; ∫dx ÷ (a² − x²) = (1 ÷ 2a) log|(a + x) ÷ (a − x)|; ∫dx ÷ (x² + a²) = (1 ÷ a) tan⁻¹(x ÷ a); ∫dx ÷ √(a² − x²) = sin⁻¹(x ÷ a); ∫dx ÷ √(x² ± a²) = log|x + √(x² ± a²)|. For (px + q) ÷ (ax² + bx + c) or √(...), split px + q = A(2ax + b) + B.",
+          "Partial Fractions (7.5): If deg(P) ≥ deg(Q), ALWAYS do polynomial long division FIRST! Then decompose proper fractions into A ÷ (x − a), B ÷ (x − a)², or (Bx + C) ÷ (x² + bx + c). For purely even rational powers (like x² ÷ [(x² + 1)(x² + 4)]), put x² = y ONLY during algebra (NOT dx!).",
+          "Integration by Parts (7.6): ∫u v dx = u ∫v dx − ∫(u′ ∫v dx) dx (choose u by ILATE: Inverse trig, Log, Algebraic, Trig, Exponential; use v = 1 for ∫log x dx, ∫tan⁻¹x dx, and ∫√(x² ± a²) dx!). Key identity: ∫eˣ[f(x) + f′(x)] dx = eˣ f(x) + C.",
+          "Definite Integrals (7.8–7.10): FTC gives ∫[a to b] f(x) dx = F(b) − F(a) (change limits when substituting!). Master King Property P₃/P₄ (∫[a to b] f(x) dx = ∫[a to b] f(a + b − x) dx → add 2I!), Modulus Splitting P₂, Even/Odd P₇ (∫[−a to a] odd dx = 0), and ∫[0 to π÷2] log(sin x) dx = −(π ÷ 2) log 2."
+        ],
+        "flashcards": [
+          {
+            "front": "Compare the two easily swapped log formulas: ∫dx ÷ (x² − a²) vs ∫dx ÷ (a² − x²).",
+            "back": "∫dx ÷ (x² − a²) = (1 ÷ 2a) log|(x − a) ÷ (x + a)| + C; ∫dx ÷ (a² − x²) = (1 ÷ 2a) log|(a + x) ÷ (a − x)| + C. Watch the numerator sign!",
+            "tag": "Sign Swap Trap"
+          },
+          {
+            "front": "Write all 3 special radical integrals ∫√(a² − x²) dx, ∫√(x² + a²) dx, ∫√(x² − a²) dx cleanly.",
+            "back": "All begin with (x ÷ 2)√(same) ± (a² ÷ 2)(matching 1÷√ formula): √(a²−x²) → +(a²÷2)sin⁻¹(x÷a); √(x²+a²) → +(a²÷2)log|x+√(x²+a²)|; √(x²−a²) → −(a²÷2)log|x+√(x²−a²)|.",
+            "tag": "Section 7.6.2 Trio"
+          },
+          {
+            "front": "What MUST you check BEFORE writing partial fractions for (x³ + x + 1) ÷ (x² − 1) (Ex 7.5 Q12)?",
+            "back": "Check deg(Numerator) vs deg(Denominator)! Here 3 ≥ 2 (IMPROPER), so perform long division first: x + (2x + 1) ÷ (x² − 1), THEN apply partial fractions to the remainder!",
+            "tag": "Partial Fraction Trap"
+          },
+          {
+            "front": "Evaluate ∫eˣ [(1 + sin x) ÷ (1 + cos x)] dx (Ex 7.6 Q18) using ∫eˣ[f(x) + f′(x)] dx.",
+            "back": "Write (1 + 2 sin(x÷2) cos(x÷2)) ÷ (2 cos²(x÷2)) = (1 ÷ 2) sec²(x÷2) + tan(x÷2). With f(x) = tan(x ÷ 2), f′(x) = (1 ÷ 2) sec²(x ÷ 2) ⇒ Answer = eˣ tan(x ÷ 2) + C!",
+            "tag": "Board Favorite"
+          },
+          {
+            "front": "Evaluate ∫[0 to π÷2] [sinⁿx ÷ (sinⁿx + cosⁿx)] dx and ∫[π÷6 to π÷3] [dx ÷ (1 + √tan x)] (Examples 32–33).",
+            "back": "By King Property P₄/P₃, add I + I = 2I = ∫ 1 dx = b − a ⇒ I = (b − a) ÷ 2! So the first equals π ÷ 4, and the second equals (π ÷ 3 − π ÷ 6) ÷ 2 = π ÷ 12!",
+            "tag": "King Property Magic"
+          },
+          {
+            "front": "Evaluate ∫[0 to π÷4] log(1 + tan x) dx (Ex 7.10 Q8) in 4 lines.",
+            "back": "Apply P₄: x → π ÷ 4 − x ⇒ 1 + tan(π ÷ 4 − x) = 1 + (1 − tan x) ÷ (1 + tan x) = 2 ÷ (1 + tan x) ⇒ I = ∫[0 to π÷4] [log 2 − log(1 + tan x)] dx = (π ÷ 4) log 2 − I ⇒ I = (π ÷ 8) log 2!",
+            "tag": "5-Star Board Question"
+          },
+          {
+            "front": "Evaluate ∫[0 to π÷2] log(sin x) dx (Example 34) and ∫[0 to π] log(1 + cos x) dx (Ex 7.10 Q16).",
+            "back": "Example 34: I = −(π ÷ 2) log 2. Ex 7.10 Q16: 1 + cos x = 2 cos²(x ÷ 2) → reduces to −π log 2!",
+            "tag": "Classic 5-Marker"
+          },
+          {
+            "front": "If f(x) = ∫[0 to x] t sin t dt, what is f′(x) (Ex 7.9 Q10)?",
+            "back": "By First Fundamental Theorem of Calculus (Theorem 1), f′(x) = x sin x directly (no integration needed!).",
+            "tag": "FTC Shortcut"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Evaluate ∫ dx ÷ (sin²x cos²x) (Ex 7.2 Q39).",
+            "answer": "Replace 1 = sin²x + cos²x ⇒ ∫(sec²x + cosec²x) dx = tan x − cot x + C.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Splits 1 = sin²x + cos²x (0.5m)",
+              "tan x − cot x + C (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate ∫ [eˣ(1 + x) ÷ cos²(x eˣ)] dx (Ex 7.3 Q24).",
+            "answer": "Put t = x eˣ ⇒ dt = eˣ(1 + x) dx ⇒ ∫sec²t dt = tan(x eˣ) + C.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Substitutes t = x eˣ (0.5m)",
+              "tan(x eˣ) + C (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate ∫ dx ÷ (eˣ + e⁻ˣ) (Misc Ex Q38).",
+            "answer": "Multiply top & bottom by eˣ: ∫ eˣ dx ÷ (e²ˣ + 1); put t = eˣ ⇒ tan⁻¹(eˣ) + C.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Rewrites as eˣ ÷ (e²ˣ + 1) (0.5m)",
+              "tan⁻¹(eˣ) + C (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate ∫[−π÷2 to π÷2] (x³ + x cos x + tan⁵x + 1) dx (Ex 7.10 Q20).",
+            "answer": "x³, x cos x, tan⁵x are ALL odd (integrate to 0 on [−π÷2, π÷2] by P₇); only ∫ 1 dx remains = π ÷ 2 − (−π ÷ 2) = π.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identifies first 3 terms as odd → 0 (0.5m)",
+              "Evaluates ∫ 1 dx = π (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate ∫[0 to π÷2] log[(4 + 3 sin x) ÷ (4 + 3 cos x)] dx (Ex 7.10 Q21).",
+            "answer": "By P₄ (x → π ÷ 2 − x), fraction flips to its reciprocal ⇒ log flips sign ⇒ I = −I ⇒ 2I = 0 ⇒ I = 0.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Applies P₄ giving −I (0.5m)",
+              "I = 0 (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "scheduled_date": "2027-01-06",
+          "title": "Session 1: Antiderivatives, Substitution Method & Trigonometric Identity Integrals",
+          "description": "Establishing integration as inverse differentiation (Ex 7.1), mastering u-substitution including the four standard log-trig integrals (Ex 7.2), and integrating trigonometric powers and products via identities (Ex 7.3).",
+          "subtopics": [
+            "7.1–7.2 Standard Antiderivative Table, Constant of Integration + C & Inspection (Examples 1–4, Ex 7.1)",
+            "7.3.1 Integration by Substitution & Derivations of ∫tan x, ∫cot x, ∫sec x, ∫cosec x (Examples 5–6, Ex 7.2)",
+            "7.3.2 Trigonometric Identities: sin²x, cos²x, sin³x, sin⁴x, tan⁴x, Product-to-Sum & 1 ÷ [cos(x − a) cos(x − b)] (Example 7, Ex 7.3)"
+          ],
+          "key_concepts": [
+            "Standard Antiderivatives & Linearity of Indefinite Integrals (Ex 7.1)",
+            "Integration by Substitution & Standard Trig Log Integrals (Ex 7.2)",
+            "Trigonometric Identity Reductions for Powers & Products (Ex 7.3)"
+          ],
+          "success_criteria": "Student recognises f′(x) hiding beside f(x) instantly, divides by linear coefficients a in f(ax + b), and reduces sin⁴x, tan⁴x, and 1 ÷ (1 ± tan x) cleanly without errors.",
+          "common_misconceptions": [
+            "Forgetting to divide by the linear coefficient m when integrating sin(mx) or eᵐˣ (e.g., ∫e³ˣ dx = e³ˣ ÷ 3 + C, NOT 3e³ˣ!).",
+            "Dropping the arbitrary constant + C in indefinite integrals (costs 0.5 marks in CBSE boards!).",
+            "Trying to integrate ∫tan²x dx directly as tan³x ÷ 3 instead of rewriting tan²x = sec²x − 1 ⇒ tan x − x + C."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Indefinite Integral (Antiderivative Family)",
+              "definition": "If d/dx[F(x)] = f(x) on interval I, then ∫f(x) dx = F(x) + C (C ∈ ℝ) represents the complete one-parameter family of antiderivatives of f.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 239,
+              "exact_heading": "Example 6(iii) (Classic Splitting Trick: ∫ dx ÷ (1 + tan x))",
+              "problem": "Evaluate I = ∫ dx ÷ (1 + tan x).",
+              "given": "Integrand = 1 ÷ (1 + tan x) = cos x ÷ (cos x + sin x).",
+              "formula": "Express numerator cos x = (1 ÷ 2)[(cos x + sin x) + (cos x − sin x)] so the second piece has derivative of denominator on top.",
+              "substitution": "I = (1 ÷ 2) ∫ 1 dx + (1 ÷ 2) ∫ [(cos x − sin x) ÷ (cos x + sin x)] dx. Put t = cos x + sin x ⇒ dt = (cos x − sin x) dx.",
+              "calculation": "I = x ÷ 2 + (1 ÷ 2) ∫ dt ÷ t = x ÷ 2 + (1 ÷ 2) log|cos x + sin x| + C.",
+              "finalAnswer": "x ÷ 2 + (1 ÷ 2) log|cos x + sin x| + C",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 243,
+              "exact_heading": "Exercise 7.3 Q22 (Tricky Constant-Difference Factor: ∫ dx ÷ [cos(x − a) cos(x − b)])",
+              "problem": "Evaluate I = ∫ dx ÷ [cos(x − a) cos(x − b)].",
+              "given": "Difference of angles (x − b) − (x − a) = a − b (a constant!).",
+              "formula": "Multiply & divide by sin(a − b) and expand sin[(x − b) − (x − a)] = sin(x − b) cos(x − a) − cos(x − b) sin(x − a).",
+              "substitution": "I = [1 ÷ sin(a − b)] ∫ [tan(x − b) − tan(x − a)] dx.",
+              "calculation": "I = [1 ÷ sin(a − b)] [log|sec(x − b)| − log|sec(x − a)|] + C = [1 ÷ sin(a − b)] log|cos(x − a) ÷ cos(x − b)| + C.",
+              "finalAnswer": "[1 ÷ sin(a − b)] log|cos(x − a) ÷ cos(x − b)| + C",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Standard Antiderivatives & Linearity of Indefinite Integrals (Ex 7.1)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 235,
+                  "type": "numerical",
+                  "question": "Evaluate ∫(x³ − x² + x − 1) ÷ (x − 1) dx (Ex 7.1 Q13: factor numerator first!) and find f(x) given f′(x) = 4x³ − 3 ÷ x⁴ and f(2) = 0 (Ex 7.1 Q22: x⁴ + 1 ÷ x³ − 129 ÷ 8)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Integration by Substitution & Standard Trig Log Integrals (Ex 7.2)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 240,
+                  "type": "numerical",
+                  "question": "Evaluate ∫(e²ˣ − 1) ÷ (e²ˣ + 1) dx (Ex 7.2 Q19: divide top & bottom by eˣ → log|eˣ + e⁻ˣ| + C) and ∫ √(tan x) ÷ (sin x cos x) dx (Ex 7.2 Q34: 2√(tan x) + C)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Trigonometric Identity Reductions for Powers & Products (Ex 7.3)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 243,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ sin⁴x dx (Ex 7.3 Q10), ∫ (cos x − sin x) ÷ (1 + sin 2x) dx (Q14: put sin x + cos x = t!), and ∫ dx ÷ (sin x cos³x) (Q19: divide top & bottom by cos⁴x!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Standard Antiderivatives & Linearity of Indefinite Integrals (Ex 7.1)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "derivatives versus standard indefinite integrals table",
+              "search_video_query": "animated short video basic integration formulas class 12",
+              "diagram_type": "table",
+              "what_to_make": "Mirror reference table (pp. 228–229) pairing all 13 standard derivative rules on the left with their exact reverse integral formulas (+ C!) on the right."
+            },
+            {
+              "concept_title": "Integration by Substitution & Standard Trig Log Integrals (Ex 7.2)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "u substitution integration pattern recognition flowchart",
+              "search_video_query": "animated short video integration by substitution class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Pattern-spotting tree: Spot f′(x)÷f(x) → log|f(x)|; Spot [f(x)]ⁿ f′(x) → [f(x)]ⁿ⁺¹÷(n+1); Spot 1 ÷ (1 ± tan x) → convert to sin/cos & split numerator into Denominator ± Denominator′."
+            },
+            {
+              "concept_title": "Trigonometric Identity Reductions for Powers & Products (Ex 7.3)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "trigonometric identities power reduction integration chart",
+              "search_video_query": "integration using trigonometric identities class 12",
+              "diagram_type": "table",
+              "what_to_make": "Identity lookup table: sin²x/cos²x → double angle; sin³x/cos³x → triple angle or split off 1 power; sin A cos B → product-to-sum; tan²x → sec²x − 1; 1 ÷ (sin x cos³x) → divide by cos⁴x."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "scheduled_date": "2027-01-07",
+          "title": "Session 2: Special Quadratic/Radical Integrals (7.4) & Partial Fractions (7.5)",
+          "description": "Mastering the 6 fundamental quadratic/radical formulas, completing the square, decomposing Linear ÷ Quadratic (and √Quadratic) via px + q = A(2ax + b) + B (Ex 7.4), and executing all 5 partial-fraction templates plus long division (Ex 7.5).",
+          "subtopics": [
+            "7.4 Six Standard Formulas for 1 ÷ (x² ± a²), 1 ÷ (a² − x²), 1 ÷ √(a² − x²), 1 ÷ √(x² ± a²) (Example 8)",
+            "Completing the Square for 1 ÷ (ax² + bx + c) & 1 ÷ √(ax² + bx + c) (Example 9, Ex 7.4 Q1–Q15)",
+            "Linear ÷ Quadratic & Linear ÷ √Quadratic Decomposition: px + q = A·Q′(x) + B (Example 10, Ex 7.4 Q16–Q25)",
+            "7.5 Partial Fractions (Table 7.2 Five Templates), Improper Division & Even-Power / Substitution Hybrids (Examples 11–16, Ex 7.5)"
+          ],
+          "key_concepts": [
+            "Six Special Formulas & Completing the Square (Ex 7.4 Q1–Q15)",
+            "Linear-Over-Quadratic Splitting: px + q = A(2ax + b) + B (Ex 7.4 Q16–Q25)",
+            "Partial Fraction Decomposition & Improper Rational Long Division (Ex 7.5)"
+          ],
+          "success_criteria": "Student pulls out leading coefficient a cleanly before completing the square, never drops a minus sign inside √(c + bx − x²), decomposes all 5 partial-fraction types fluently, and spots improper rational functions immediately.",
+          "common_misconceptions": [
+            "Completing the square on 3x² + 13x − 10 or √(9x − 4x²) without factoring out the coefficient of x² first (causes wrong scaling factor outside sin⁻¹/tan⁻¹ — Ex 7.4 Q25 trap!).",
+            "Putting x² = y in Example 14 and mistakenly substituting dy = dx during integration (x² = y is strictly algebraic to split partial fractions; restore x² before integrating w.r.t. x!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Proper vs Improper Rational Function",
+              "definition": "P(x) ÷ Q(x) is proper if deg(P) < deg(Q) (ready for partial fractions) and improper if deg(P) ≥ deg(Q) (must first be divided into polynomial T(x) + proper remainder P₁(x) ÷ Q(x)).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 250,
+              "exact_heading": "Example 10(ii) (Linear Over √Quadratic: ∫ (x + 3) ÷ √(5 − 4x − x²) dx)",
+              "problem": "Evaluate I = ∫ (x + 3) ÷ √(5 − 4x − x²) dx.",
+              "given": "Numerator = x + 3; Quadratic inside root = 5 − 4x − x² (derivative = −4 − 2x).",
+              "formula": "Write x + 3 = A(−4 − 2x) + B to split into −(1 ÷ 2)∫(dt ÷ √t) + ∫dx ÷ √(a² − u²).",
+              "substitution": "Equate x-coeff: −2A = 1 ⇒ A = −1 ÷ 2. Equate constant: −4(−1 ÷ 2) + B = 3 ⇒ 2 + B = 3 ⇒ B = 1.",
+              "calculation": "I = −(1 ÷ 2) ∫ (−4 − 2x) dx ÷ √(5 − 4x − x²) + ∫ dx ÷ √(9 − (x + 2)²). First part: −(1 ÷ 2)(2√(5 − 4x − x²)) = −√(5 − 4x − x²). Second part: sin⁻¹((x + 2) ÷ 3). Combine + C!",
+              "finalAnswer": "−√(5 − 4x − x²) + sin⁻¹((x + 2) ÷ 3) + C",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 257,
+              "exact_heading": "Example 16 (Partial Fractions with Irreducible Quadratic Factor)",
+              "problem": "Evaluate I = ∫ [(x² + x + 1) ÷ ((x + 2)(x² + 1))] dx.",
+              "given": "Proper fraction (deg 2 < deg 3) with linear factor (x + 2) and irreducible quadratic (x² + 1).",
+              "formula": "(x² + x + 1) ÷ [(x + 2)(x² + 1)] = A ÷ (x + 2) + (Bx + C) ÷ (x² + 1).",
+              "substitution": "x² + x + 1 = A(x² + 1) + (Bx + C)(x + 2). Put x = −2: 4 − 2 + 1 = 5A ⇒ A = 3 ÷ 5. Equate x²: A + B = 1 ⇒ B = 2 ÷ 5. Equate constants: A + 2C = 1 ⇒ C = 1 ÷ 5.",
+              "calculation": "I = (3 ÷ 5)∫ dx ÷ (x + 2) + (1 ÷ 5)∫ (2x ÷ (x² + 1)) dx + (1 ÷ 5)∫ dx ÷ (x² + 1) = (3 ÷ 5) log|x + 2| + (1 ÷ 5) log(x² + 1) + (1 ÷ 5) tan⁻¹x + C.",
+              "finalAnswer": "(3 ÷ 5) log|x + 2| + (1 ÷ 5) log(x² + 1) + (1 ÷ 5) tan⁻¹x + C",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Six Special Formulas & Completing the Square (Ex 7.4 Q1–Q15)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 252,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ dx ÷ √(9x − 4x²) (Ex 7.4 Q25: (1 ÷ 2) sin⁻¹((8x − 9) ÷ 9) + C) and ∫ dx ÷ √((x − a)(x − b)) (Ex 7.4 Q15)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Linear-Over-Quadratic Splitting: px + q = A(2ax + b) + B (Ex 7.4 Q16–Q25)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 252,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ (5x − 2) ÷ (1 + 2x + 3x²) dx (Ex 7.4 Q18) and ∫ (5x + 3) ÷ √(x² + 4x + 10) dx (Ex 7.4 Q23)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Partial Fraction Decomposition & Improper Rational Long Division (Ex 7.5)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 258,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ dx ÷ [x(xⁿ + 1)] (Ex 7.5 Q16: multiply by xⁿ⁻¹ & put t = xⁿ → (1 ÷ n) log|xⁿ ÷ (xⁿ + 1)| + C) and ∫ [(x² + 1)(x² + 2) ÷ ((x² + 3)(x² + 4))] dx (Ex 7.5 Q18: divide first using x² = y!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Six Special Formulas & Completing the Square (Ex 7.4 Q1–Q15)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "six special quadratic radical integral formulas",
+              "search_video_query": "animated short video six special integrals class 12",
+              "diagram_type": "table",
+              "what_to_make": "2 × 3 Master Formula Grid (pp. 243–244): Row 1 (No root: x² − a², a² − x², x² + a² → 1÷2a log, 1÷2a log, 1÷a tan⁻¹); Row 2 (With √: √(x² − a²), √(a² − x²), √(x² + a²) → log, sin⁻¹, log)."
+            },
+            {
+              "concept_title": "Linear-Over-Quadratic Splitting: px + q = A(2ax + b) + B (Ex 7.4 Q16–Q25)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "linear over quadratic integral decomposition flowchart",
+              "search_video_query": "integrals of form px plus q over quadratic",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-step split flow: Write px + q = A(2ax + b) + B → Solve A, B → Term 1 gives A log|Q| (or 2A√Q) immediately → Term 2 completes the square to one of the 6 special formulas."
+            },
+            {
+              "concept_title": "Partial Fraction Decomposition & Improper Rational Long Division (Ex 7.5)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "five partial fraction decomposition templates table",
+              "search_video_query": "animated short video integration by partial fractions",
+              "diagram_type": "table",
+              "what_to_make": "Reproduce NCERT Table 7.2 (p. 253) preceded by a flashing 'Step 0: Is deg(P) ≥ deg(Q)? If YES, LONG DIVIDE FIRST!' gate."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "scheduled_date": "2027-01-08",
+          "title": "Session 3: Integration by Parts, eˣ[f(x) + f′(x)], √(Quadratic) & Miscellaneous Tricks",
+          "description": "Applying Integration by Parts via ILATE (including cycling eᵃˣ sin bx and single-factor ×1 integrals), mastering the eˣ[f(x) + f′(x)] shortcut (Ex 7.6), integrating √(ax² + bx + c) (Ex 7.7), and conquering iconic Misc indefinite tricks.",
+          "subtopics": [
+            "7.6 Integration by Parts (ILATE Choice), Single Functions (log x, tan⁻¹x, (sin⁻¹x)²) & Cycling eᵃˣ sin bx (Examples 17–21, Ex 7.6 Q1–Q15, Q21–Q22)",
+            "7.6.1 Cancellation Shortcut ∫eˣ[f(x) + f′(x)] dx = eˣ f(x) + C (Example 22, Ex 7.6 Q16–Q20, Q24)",
+            "7.6.2 Three Radical Numerator Integrals ∫√(x² − a²), ∫√(x² + a²), ∫√(a² − x²) & Completing the Square (Examples 23–24, Ex 7.7)",
+            "High-Yield Miscellaneous Indefinite Integrals: ∫[log(log x) + 1÷(log x)²], ∫(√cot x + √tan x) & ∫dx ÷ [x²(x⁴ + 1)³⁄⁴] (Misc Examples 36–40)"
+          ],
+          "key_concepts": [
+            "Integration by Parts (ILATE), ×1 Trick & Cycling Integrals (Ex 7.6)",
+            "Exact Exponential Cancellation Form ∫eˣ[f(x) + f′(x)] dx",
+            "Three √(Quadratic) Integrals (Ex 7.7) & Iconic Misc Substitutions"
+          ],
+          "success_criteria": "Student chooses the right first function u cleanly, derives ∫eᵃˣ sin bx dx by solving for 2I, spots hidden f(x) + f′(x) splits inside rational/trig fractions, and applies Ex 7.7 formulas error-free (crucial for Ch 8!).",
+          "common_misconceptions": [
+            "Taking x as the first function in ∫x log x dx or ∫x tan⁻¹x dx (log x and tan⁻¹x MUST be u, because we don't know their direct antiderivatives!).",
+            "Forgetting the negative sign on the log term in ∫√(x² − a²) dx = (x ÷ 2)√(x² − a²) − (a² ÷ 2) log|x + √(x² − a²)| + C (Ex 7.7 Q11 trap!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Integration by Parts Formula",
+              "definition": "∫f(x)g(x) dx = f(x) ∫g(x) dx − ∫[f′(x) · ∫g(x) dx] dx, choosing f(x) in ILATE priority order (Inverse trig, Logarithmic, Algebraic, Trigonometric, Exponential).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 264,
+              "exact_heading": "Exercise 7.6 Q20 & Q21 (Hidden eˣ[f + f′] & Cycling e²ˣ sin x)",
+              "problem": "Evaluate (a) ∫ [(x − 3)eˣ ÷ (x − 1)³] dx and (b) I = ∫ e²ˣ sin x dx.",
+              "given": "(a) Rewrite numerator x − 3 = (x − 1) − 2. (b) Integrate by parts twice.",
+              "formula": "(a) ∫eˣ[f(x) + f′(x)] dx = eˣ f(x) + C; (b) u = sin x, v = e²ˣ (two passes → solve for I).",
+              "substitution": "(a) ∫ eˣ[1 ÷ (x − 1)² − 2 ÷ (x − 1)³] dx, where f(x) = 1 ÷ (x − 1)² has f′(x) = −2 ÷ (x − 1)³! (b) I = (1 ÷ 2)e²ˣ sin x − (1 ÷ 2)∫ e²ˣ cos x dx.",
+              "calculation": "(a) Immediately equals eˣ ÷ (x − 1)² + C! (b) Second pass: I = (1 ÷ 2)e²ˣ sin x − (1 ÷ 2)[(1 ÷ 2)e²ˣ cos x + (1 ÷ 2)I] = (1 ÷ 2)e²ˣ sin x − (1 ÷ 4)e²ˣ cos x − (1 ÷ 4)I ⇒ (5 ÷ 4)I = (e²ˣ ÷ 4)(2 sin x − cos x) ⇒ I = (e²ˣ ÷ 5)(2 sin x − cos x) + C.",
+              "finalAnswer": "(a) eˣ ÷ (x − 1)² + C; (b) (e²ˣ ÷ 5)(2 sin x − cos x) + C",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 283,
+              "exact_heading": "Miscellaneous Example 39 (5-Mark Classic: ∫ (√cot x + √tan x) dx)",
+              "problem": "Evaluate I = ∫ (√cot x + √tan x) dx.",
+              "given": "Put tan x = t² ⇒ sec²x dx = 2t dt ⇒ dx = 2t dt ÷ (1 + t⁴).",
+              "formula": "Reduce to 2∫ [(t² + 1) ÷ (t⁴ + 1)] dt, divide top & bottom by t², and substitute y = t − 1 ÷ t.",
+              "substitution": "I = ∫ (1 ÷ t + t) · [2t dt ÷ (1 + t⁴)] = 2 ∫ [(1 + t²) ÷ (1 + t⁴)] dt = 2 ∫ [(1 + 1 ÷ t²) ÷ ((t − 1 ÷ t)² + 2)] dt.",
+              "calculation": "Put y = t − 1 ÷ t ⇒ dy = (1 + 1 ÷ t²) dt ⇒ I = 2 ∫ dy ÷ (y² + (√2)²) = (2 ÷ √2) tan⁻¹(y ÷ √2) + C = √2 tan⁻¹[(t² − 1) ÷ (√2 t)] + C = √2 tan⁻¹[(tan x − 1) ÷ √(2 tan x)] + C.",
+              "finalAnswer": "√2 tan⁻¹[(tan x − 1) ÷ √(2 tan x)] + C",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Integration by Parts (ILATE), ×1 Trick & Cycling Integrals (Ex 7.6)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 263,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ (sin⁻¹x)² dx (Ex 7.6 Q10: put sin⁻¹x = θ → ∫ θ² cos θ dθ) and ∫ sin⁻¹(2x ÷ (1 + x²)) dx (Ex 7.6 Q22: simplify to 2∫ tan⁻¹x dx first!)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Exact Exponential Cancellation Form ∫eˣ[f(x) + f′(x)] dx",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 286,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ eˣ [(2 + sin 2x) ÷ (1 + cos 2x)] dx (Misc Ex Q20: splits to eˣ(sec²x + tan x) = eˣ tan x + C!) and ∫ [log(log x) + 1 ÷ (log x)²] dx (Misc Example 38)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Three √(Quadratic) Integrals (Ex 7.7) & Iconic Misc Substitutions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 266,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ √(1 + 3x − x²) dx (Ex 7.7 Q7), ∫ dx ÷ [x²(x⁴ + 1)³⁄⁴] (Misc Ex Q4: factor x⁴ out of power!), and ∫ √[(1 − √x) ÷ (1 + √x)] dx (Misc Ex Q19: put √x = cos θ!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Integration by Parts (ILATE), ×1 Trick & Cycling Integrals (Ex 7.6)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "ilate rule integration by parts priority",
+              "search_video_query": "animated short video integration by parts ilate rule",
+              "diagram_type": "table",
+              "what_to_make": "ILATE Priority Ladder (I = Inverse trig, L = Log, A = Algebraic, T = Trig, E = Exponential) with worked pairs: x cos x (A, T), x log x (L, A), log x · 1 (L, 1), eˣ sin x (cycling 2I)."
+            },
+            {
+              "concept_title": "Exact Exponential Cancellation Form ∫eˣ[f(x) + f′(x)] dx",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "exponential f plus f prime integration",
+              "search_video_query": "integral of e power x fx plus f dash x",
+              "diagram_type": "flowchart",
+              "what_to_make": "Pattern-breaker flow: See eˣ × (fraction) → Split numerator by adding/subtracting denominator terms (or half-angle trig) → Verify second piece = derivative of first → Write eˣ f(x) + C directly!"
+            },
+            {
+              "concept_title": "Three √(Quadratic) Integrals (Ex 7.7) & Iconic Misc Substitutions",
+              "preferred_tool": "draw_table",
+              "search_image_query": "three root quadratic integral formulas comparison",
+              "search_video_query": "integrals of root a2 minus x2 class 12",
+              "diagram_type": "table",
+              "what_to_make": "Side-by-side table of the 3 Ex 7.7 formulas (√(a²−x²), √(x²+a²), √(x²−a²)) with bright red warning on the ONLY minus sign in √(x² − a²)."
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "scheduled_date": "2027-01-09",
+          "title": "Session 4: Definite Integrals, FTC, Limit Substitution & Properties P₀–P₇ Mastery",
+          "description": "Evaluating definite integrals via Fundamental Theorem of Calculus (Ex 7.8), changing integration limits cleanly during substitution (Ex 7.9), and unlocking 5-mark board problems via Properties P₀–P₇ (modulus splits, King property, even/odd, log sin x — Ex 7.10 & Misc Ex).",
+          "subtopics": [
+            "7.7–7.8 Area Function, First & Second Fundamental Theorems of Calculus (Example 25, Ex 7.8)",
+            "7.9 Definite Integrals by Substitution — Always Update Lower & Upper Limits! (Examples 26–27, Ex 7.9)",
+            "7.10 Seven Properties P₀–P₇: Modulus Split (P₂), King Property (P₃, P₄), Double-Limit (P₅, P₆) & Even/Odd (P₇) (Examples 28–34)",
+            "5-Mark Board Classics: log(1 + tan x), log(sin x), x ÷ (a² cos²x + b² sin²x) & |x sin πx| (Ex 7.10 & Misc Ex Q24–Q40)"
+          ],
+          "key_concepts": [
+            "Fundamental Theorem of Calculus & Limit-Changing Substitution (Ex 7.8–7.9)",
+            "Modulus Splitting (P₂), Even/Odd Symmetry (P₇) & Double-Limit Rule (P₆)",
+            "King Property (P₃/P₄) & 5-Mark Definite Integral Masterpieces (Ex 7.10 & Misc)"
+          ],
+          "success_criteria": "Student updates integration limits cleanly on substitution, splits modulus integrands at every interior sign-change root, and executes King Property (add 2I) + log(sin x) + Example 42 flawlessly.",
+          "common_misconceptions": [
+            "Changing variable from x to t inside a definite integral while leaving the OLD x-limits on the integral sign (immediate board penalty — always update limits!).",
+            "Applying P₆ blindly without checking whether f(2a − x) = +f(x) or −f(x) (in Ex 7.10 Q14: cos⁵(2π − x) = cos⁵x ⇒ 2∫[0 to π], then cos⁵(π − x) = −cos⁵x ⇒ 0!).",
+            "Applying P₄ to ∫[0 to π] [dx ÷ (a² cos²x + b² sin²x)] and dividing by cos²x directly across x = π ÷ 2 (tan x blows up at π ÷ 2! Must split or use P₆ to 2∫[0 to π÷2] first — Misc Example 42!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Second Fundamental Theorem of Calculus",
+              "definition": "If f is continuous on [a, b] and F is any antiderivative of f (F′ = f), then ∫[a to b] f(x) dx = F(b) − F(a).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 277,
+              "exact_heading": "Example 30 (Removing x via King Property P₄: ∫[0 to π] [x sin x ÷ (1 + cos²x)] dx)",
+              "problem": "Evaluate I = ∫[0 to π] [x sin x ÷ (1 + cos²x)] dx.",
+              "given": "Interval [0, π]; sin(π − x) = sin x and cos²(π − x) = cos²x.",
+              "formula": "Apply P₄ (x → π − x), add I + I = 2I to eliminate x, then substitute t = cos x.",
+              "substitution": "I = ∫[0 to π] [(π − x) sin x ÷ (1 + cos²x)] dx = π ∫[0 to π] [sin x ÷ (1 + cos²x)] dx − I ⇒ 2I = π ∫[0 to π] [sin x ÷ (1 + cos²x)] dx.",
+              "calculation": "Put t = cos x ⇒ −sin x dx = dt; x = 0 → t = 1, x = π → t = −1. Thus I = (π ÷ 2) ∫[1 to −1] [−dt ÷ (1 + t²)] = (π ÷ 2) ∫[−1 to 1] [dt ÷ (1 + t²)] = π ∫[0 to 1] [dt ÷ (1 + t²)] (by P₇ even!) = π [tan⁻¹t] from 0 to 1 = π(π ÷ 4 − 0) = π² ÷ 4.",
+              "finalAnswer": "π² ÷ 4",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 284,
+              "exact_heading": "Miscellaneous Example 42 (5-Mark Classic: ∫[0 to π] [x ÷ (a² cos²x + b² sin²x)] dx)",
+              "problem": "Evaluate I = ∫[0 to π] [x ÷ (a² cos²x + b² sin²x)] dx.",
+              "given": "a, b > 0; denominator is symmetric under x → π − x.",
+              "formula": "P₄ removes x → P₆ halves [0, π] to 2 × [0, π ÷ 2] → split at π ÷ 4 (or substitute t = tan x on [0, π ÷ 2) cleanly).",
+              "substitution": "By P₄: 2I = π ∫[0 to π] [dx ÷ (a² cos²x + b² sin²x)]. By P₆ (since cos²(π − x) = cos²x): I = π ∫[0 to π÷2] [dx ÷ (a² cos²x + b² sin²x)].",
+              "calculation": "Split at π ÷ 4: I = π [∫[0 to π÷4] (sec²x dx ÷ (a² + b² tan²x)) + ∫[π÷4 to π÷2] (cosec²x dx ÷ (a² cot²x + b²))]. Put t = tan x (0→1) and u = cot x (1→0): I = (π ÷ ab) [tan⁻¹(b ÷ a) + tan⁻¹(a ÷ b)] = (π ÷ ab)(π ÷ 2) = π² ÷ (2ab).",
+              "finalAnswer": "π² ÷ (2ab)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 276,
+              "exact_heading": "Example 28 (Cubic Modulus Split P₂: ∫[−1 to 2] |x³ − x| dx)",
+              "problem": "Evaluate ∫[−1 to 2] |x³ − x| dx.",
+              "given": "x³ − x = x(x − 1)(x + 1) has roots x = −1, 0, 1 inside [−1, 2].",
+              "formula": "Split at interior roots 0 and 1 via P₂: + on [−1, 0], − on [0, 1], + on [1, 2].",
+              "substitution": "I = ∫[−1 to 0] (x³ − x) dx + ∫[0 to 1] (x − x³) dx + ∫[1 to 2] (x³ − x) dx.",
+              "calculation": "Part 1: [x⁴÷4 − x²÷2] from −1 to 0 = 0 − (1÷4 − 1÷2) = +1 ÷ 4. Part 2: [x²÷2 − x⁴÷4] from 0 to 1 = 1÷2 − 1÷4 = +1 ÷ 4. Part 3: (4 − 2) − (1÷4 − 1÷2) = 2 + 1÷4 = 9 ÷ 4. Total = 1÷4 + 1÷4 + 9÷4 = 11 ÷ 4.",
+              "finalAnswer": "11 ÷ 4",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Fundamental Theorem of Calculus & Limit-Changing Substitution (Ex 7.8–7.9)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 273,
+                  "type": "numerical",
+                  "question": "Evaluate ∫[1÷3 to 1] [(x − x³)¹⁄³ ÷ x⁴] dx (Ex 7.9 Q9: factor x³ out → put 1÷x² − 1 = t → answer = 6!) and ∫[0 to 1] sin⁻¹(2x ÷ (1 + x²)) dx (Ex 7.9 Q3: π ÷ 2 − log 2)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Modulus Splitting (P₂), Even/Odd Symmetry (P₇) & Double-Limit Rule (P₆)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 286,
+                  "type": "numerical",
+                  "question": "Evaluate ∫[1 to 4] [|x − 1| + |x − 2| + |x − 3|] dx (Misc Ex Q31: 19 ÷ 2) and ∫[−1 to 3÷2] |x sin(πx)| dx (Misc Example 41: 3 ÷ π + 1 ÷ π²)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "King Property (P₃/P₄) & 5-Mark Definite Integral Masterpieces (Ex 7.10 & Misc)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 286,
+                  "type": "numerical",
+                  "question": "Evaluate ∫[0 to π÷4] [(sin x + cos x) ÷ (9 + 16 sin 2x)] dx (Misc Ex Q29: write sin 2x = 1 − (sin x − cos x)² & put t = sin x − cos x!) and ∫[0 to π] [x ÷ (1 + sin x)] dx (Ex 7.10 Q12: π)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Fundamental Theorem of Calculus & Limit-Changing Substitution (Ex 7.8–7.9)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "area function fundamental theorem of calculus",
+              "search_video_query": "animated short video fundamental theorem of calculus",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 7.1: Curve y = f(x) above [a, b] with light-shaded moving area A(x) from a to x and full shaded definite integral F(b) − F(a) from a to b."
+            },
+            {
+              "concept_title": "Modulus Splitting (P₂), Even/Odd Symmetry (P₇) & Double-Limit Rule (P₆)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "even versus odd function symmetric definite",
+              "search_video_query": "properties of definite integrals even odd modulus",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Paired graphs on [−a, a]: Even curve y = x² (equal positive areas on left & right → 2∫[0 to a]) vs Odd curve y = sin⁵x (equal opposite signed areas cancelling to 0), plus |x³ − x| sign intervals on [−1, 2]."
+            },
+            {
+              "concept_title": "King Property (P₃/P₄) & 5-Mark Definite Integral Masterpieces (Ex 7.10 & Misc)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "definite integral properties p0 to p7",
+              "search_video_query": "king property definite integrals class 12 tricks",
+              "diagram_type": "table",
+              "what_to_make": "Complete P₀–P₇ Master Cheat Table showing each property formula alongside its exact trigger cue (e.g., [−a, a] → P₇; x·f(sin/cos) on [0, π] → P₄ to kill x; |g(x)| → P₂ split at roots; f(x)÷[f(x)+f(a−x)] → P₄ giving a ÷ 2)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

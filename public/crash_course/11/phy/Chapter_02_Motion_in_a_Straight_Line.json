@@ -1,0 +1,695 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Motion in a Straight Line",
+      "session_count": 3,
+      "ncert_pdf_filename": "keph102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-07-07",
+          "2026-07-09",
+          "2026-07-11"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Instantaneous Velocity & Acceleration",
+          "x-t and v-t Graph Interpretation",
+          "Calculus Kinematic Equations",
+          "Free Fall & Stopping Distance"
+        ],
+        "summary_60s": [
+          "Path length ≥ |Displacement|; consequently, Average speed ≥ |Average velocity|, with equality holding only for unidirectional straight-line motion without reversal.",
+          "Instantaneous velocity v = dx ÷ dt is the slope of the tangent to the x-t graph; instantaneous speed always equals |v|.",
+          "Instantaneous acceleration a = dv ÷ dt = d²x ÷ dt² is the slope of the v-t graph; the area under the v-t curve between t₁ and t₂ equals displacement Δx.",
+          "For constant acceleration a: v = v₀ + at, x = x₀ + v₀t + ½at², and v² = v₀² + 2a(x − x₀).",
+          "For free fall from rest (a = −g): distances traversed in successive equal time intervals τ follow Galileo's odd-number ratio 1 : 3 : 5 : 7..., and stopping distance dₛ = v₀² ÷ (2a) ∝ v₀²."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Motion in a Straight Line))\n    Kinematics Basics\n      Point Object Approximation\n      Path Length vs Displacement\n      Average Speed vs Average Velocity\n    Calculus & Graphs\n      v = dx ÷ dt Slope of x-t\n      a = dv ÷ dt Slope of v-t\n      Area under v-t = Displacement\n    Uniform Acceleration\n      v = v₀ + at\n      x = x₀ + v₀t + ½at²\n      v² = v₀² + 2a(x - x₀)\n    Free Fall Applications\n      Galileo Odd Numbers 1:3:5\n      Stopping Distance dₛ = v₀² ÷ 2a\n      Reaction Time tᵣ = √(2d ÷ g)",
+        "exam_blitz_questions": [
+          {
+            "question": "Can a body in one-dimensional motion have zero speed at an instant and yet have non-zero acceleration? Give an example.",
+            "answer": "Yes. A ball thrown vertically upwards has zero instantaneous speed at its highest point, while its acceleration remains g = 9.8 m s⁻² downwards.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for Yes",
+              "0.5m for highest point of vertical throw example"
+            ]
+          },
+          {
+            "question": "If the initial speed of a car is doubled while keeping braking deceleration constant, by what factor does its stopping distance increase?",
+            "answer": "It increases by a factor of 4, since stopping distance dₛ = v₀² ÷ (2a) is proportional to v₀².",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for dₛ ∝ v₀²",
+              "0.5m for factor of 4"
+            ]
+          },
+          {
+            "question": "What physical quantity is represented by (a) the slope of a velocity-time graph and (b) the area under a velocity-time graph?",
+            "answer": "(a) Instantaneous acceleration; (b) Displacement over the given time interval.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for acceleration",
+              "0.5m for displacement"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "2.1–2.3 Position, Velocity, Acceleration & Motion Graphs",
+          "description": "Distinguishes scalar path length and average speed from vector displacement and average velocity in 1D motion. Connects differential calculus (dx ÷ dt and dv ÷ dt) directly to slopes and areas of x-t and v-t graphs.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Path Length vs Displacement & Average Quantities",
+            "Instantaneous Velocity and Acceleration via Calculus",
+            "Interpreting x-t and v-t Graphs (Slope, Concavity, Area)"
+          ],
+          "subtopics": [
+            "2.1 Introduction",
+            "2.2 Instantaneous velocity and speed",
+            "2.3 Acceleration"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Path Length vs Displacement & Average Quantities",
+              "diagram_title": "Head-to-Head Comparison: Scalar vs Signed 1D Quantities",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "mermaid_kind": null,
+              "what_to_make": "| Feature | Path Length & Average Speed | Displacement & Average Velocity |\n|---|---|---|\n| Nature | Scalar (always ≥ 0) | Signed 1D vector (+, −, or 0) |\n| Definition | Total actual path traversed; Path length ÷ Δt | Δx = x₂ − x₁; v̄ = Δx ÷ Δt |\n| Inequality | Path length ≥ |Δx|; Avg speed ≥ |v̄| | Equality holds ONLY if motion never reverses direction |\n| Instantaneous Value | Instantaneous speed = |dx ÷ dt| | Instantaneous velocity v = dx ÷ dt (always equal in magnitude) |",
+              "what_to_explain": "Contrast average speed vs magnitude of average velocity during round trips, then emphasize why instantaneous speed always equals |v|.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Instantaneous Velocity and Acceleration via Calculus",
+              "diagram_title": "Calculus Differentiation Chain in 1D Kinematics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  X[\"Position x(t) (m)\"] -->|\"Differentiate: dx ÷ dt\"| V[\"Velocity v(t) (m s⁻¹)\"]\n  V -->|\"Differentiate: dv ÷ dt\"| A[\"Acceleration a(t) (m s⁻²)\"]\n  A -->|\"Integrate: ∫a dt\"| V\n  V -->|\"Integrate: ∫v dt\"| X",
+              "what_to_explain": "Show students how differentiating moves from x(t) to v(t) to a(t), while integrating reverses the chain.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Interpreting x-t and v-t Graphs (Slope, Concavity, Area)",
+              "diagram_title": "4-Quadrant Sign Rule for Speeding Up vs Slowing Down",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Velocity and Acceleration Sign Combinations\n  x-axis \"Negative Velocity (v < 0)\" --> \"Positive Velocity (v > 0)\"\n  y-axis \"Negative Acceleration (a < 0)\" --> \"Positive Acceleration (a > 0)\"\n  quadrant-1 \"v > 0, a > 0: Speeding UP (+x direction)\"\n  quadrant-2 \"v < 0, a > 0: Slowing DOWN (-x direction)\"\n  quadrant-3 \"v < 0, a < 0: Speeding UP (-x direction)\"\n  quadrant-4 \"v > 0, a < 0: Slowing DOWN (+x direction)\"",
+              "what_to_explain": "Use this quadrant chart to break the myth that negative acceleration always means slowing down—speed increases whenever v and a share the same sign.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Instantaneous Velocity",
+              "definition": "The limit of the average velocity as the time interval Δt becomes infinitesimally small: v = lim(Δt → 0) (Δx ÷ Δt) = dx ÷ dt.",
+              "si_units": "m s⁻¹"
+            },
+            {
+              "concept": "Instantaneous Acceleration",
+              "definition": "The limit of the average acceleration as the time interval Δt approaches zero: a = lim(Δt → 0) (Δv ÷ Δt) = dv ÷ dt.",
+              "si_units": "m s⁻²"
+            }
+          ],
+          "common_misconceptions": [
+            "A positive acceleration does NOT always mean speeding up: if a particle moves in the negative direction (v < 0) with a > 0, its speed decreases.",
+            "A curved x-t graph does NOT mean the particle moves along a curved path in space; in 1D kinematics, x is plotted against time t, so a parabola represents rectilinear motion with constant acceleration.",
+            "A closed loop in a v-t or x-t graph (like a circle) is impossible for a physical particle because a particle cannot have two positions or two velocities at the same instant."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Example 2.1",
+              "problem": "The position of an object moving along x-axis is given by x = a + bt² where a = 8.5 m, b = 2.5 m s⁻² and t is measured in seconds. What is its velocity at t = 0 and t = 2.0 s. What is the average velocity between t = 2.0 s and t = 4.0 s?",
+              "given": "x(t) = a + bt², a = 8.5 m, b = 2.5 m s⁻².",
+              "formula": "Instantaneous velocity v = dx ÷ dt; Average velocity v̄ = [x(t₂) − x(t₁)] ÷ (t₂ − t₁)",
+              "substitution": "v(t) = d(a + bt²) ÷ dt = 2bt = 5.0t m s⁻¹; v̄ = [x(4.0) − x(2.0)] ÷ (4.0 − 2.0)",
+              "calculation": "At t = 0 s: v = 5.0 × 0 = 0 m s⁻¹. At t = 2.0 s: v = 5.0 × 2.0 = 10 m s⁻¹. x(4.0) = a + 16b, x(2.0) = a + 4b → v̄ = (12b) ÷ 2.0 = 6.0 × 2.5 = 15 m s⁻¹.",
+              "finalAnswer": "v(0) = 0 m s⁻¹, v(2.0) = 10 m s⁻¹, v̄ = 15 m s⁻¹",
+              "unit": "m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plots the parabolic x-t curve x = 8.5 + 2.5t² showing the secant slope from t = 2 s to 4 s vs tangent slope at t = 2 s.",
+                "mermaid_kind": null,
+                "mermaid_code": null,
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    5
+                  ],
+                  "range": [
+                    0,
+                    55
+                  ],
+                  "formulas": [
+                    {
+                      "latex": "8.5 + 2.5 * x^2",
+                      "color": "#2563eb"
+                    }
+                  ],
+                  "points": [
+                    {
+                      "x": 2,
+                      "y": 18.5,
+                      "label": "t=2s (18.5m)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 48.5,
+                      "label": "t=4s (48.5m)"
+                    }
+                  ],
+                  "segments": [
+                    {
+                      "from": [
+                        2,
+                        18.5
+                      ],
+                      "to": [
+                        4,
+                        48.5
+                      ],
+                      "color": "#dc2626"
+                    }
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2.10",
+              "problem": "A man walks on a straight road from his home to a market 2.5 km away with a speed of 5 km h⁻¹. Finding the market closed, he instantly turns and walks back home with a speed of 7.5 km h⁻¹. What is the (a) magnitude of average velocity, and (b) average speed of the man over the interval of time (i) 0 to 30 min, (ii) 0 to 50 min, (iii) 0 to 40 min?",
+              "given": "Distance to market d = 2.5 km; forward speed v₁ = 5 km h⁻¹ (time t₁ = 2.5 ÷ 5 = 0.5 h = 30 min); return speed v₂ = 7.5 km h⁻¹ (return time t₂ = 2.5 ÷ 7.5 = 1/3 h = 20 min).",
+              "formula": "Magnitude of average velocity = |Δx| ÷ Δt; Average speed = Total path length ÷ Δt",
+              "substitution": "(i) Δt = 0.5 h; (ii) Δt = 50/60 = 5/6 h; (iii) Δt = 40/60 = 2/3 h (30 min out + 10 min back).",
+              "calculation": "(i) 0–30 min: Δx = 2.5 km, path = 2.5 km → |v̄| = 2.5 ÷ 0.5 = 5 km h⁻¹; avg speed = 5 km h⁻¹. (ii) 0–50 min: returns home so Δx = 0, path = 5.0 km → |v̄| = 0; avg speed = 5.0 ÷ (5/6) = 6 km h⁻¹. (iii) 0–40 min: return distance in 10 min (1/6 h) = 7.5 × (1/6) = 1.25 km → Δx = 2.5 − 1.25 = 1.25 km, path = 3.75 km → |v̄| = 1.25 ÷ (2/3) = 1.875 km h⁻¹; avg speed = 3.75 ÷ (2/3) = 5.625 km h⁻¹.",
+              "finalAnswer": "(i) 5 km h⁻¹, 5 km h⁻¹; (ii) 0, 6 km h⁻¹; (iii) 1.875 km h⁻¹, 5.625 km h⁻¹",
+              "unit": "km h⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Breaks down position and path length across the 30-min outbound and 20-min return legs.",
+                "mermaid_kind": "timeline",
+                "mermaid_code": "timeline\n  title Market Round-Trip Timeline\n  0 min : Home x = 0 km, Path = 0 km\n  30 min : Reaches Market x = 2.5 km, Path = 2.5 km\n  40 min : Halfway Back x = 1.25 km, Path = 3.75 km\n  50 min : Back Home x = 0 km, Path = 5.0 km",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Under what exact condition is the average speed of a particle equal to the magnitude of its average velocity?",
+            "How do you determine instantaneous velocity at t = 4 s from a curved x-t graph?",
+            "Why must realistic x-t and v-t graphs be smooth curves without sharp kinks?",
+            "Give an example where a particle has negative acceleration yet its speed is increasing."
+          ],
+          "success_criteria": "Student computes instantaneous velocity/acceleration using derivatives and extracts displacement and acceleration from x-t and v-t plots."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "2.4 Kinematic Equations for Uniformly Accelerated Motion",
+          "description": "Derives the three kinematic equations of uniformly accelerated rectilinear motion using both the graphical v-t area method and definite integration. Applies sign conventions systematically to multi-stage vertical motion under gravity.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Graphical Derivation of Kinematic Equations from v-t Area",
+            "Calculus Derivation of Kinematic Equations (dv = a dt, v dv = a dx)",
+            "Sign Convention Strategy for Vertical Motion under Gravity"
+          ],
+          "subtopics": [
+            "2.4 Kinematic equations for uniformly accelerated motion",
+            "Graphical method (v-t trapezium area)",
+            "Calculus method (Example 2.2)",
+            "Motion under gravity (Example 2.3)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Graphical Derivation of Kinematic Equations from v-t Area",
+              "diagram_title": "v-t Graph Decomposition for Uniform Acceleration",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "plot_mathematical_graph",
+              "mermaid_kind": null,
+              "what_to_make": "Plots v(t) = v₀ + at from t = 0 to t = 4 s (v₀ = 4 m s⁻¹, a = 2 m s⁻²), decomposing the area under the line into rectangle v₀t and triangle ½(v − v₀)t.",
+              "what_to_explain": "Show that slope = (v − v₀) ÷ t = a gives v = v₀ + at, and area = rectangle v₀t + triangle ½at² gives displacement x.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  14
+                ],
+                "formulas": [
+                  {
+                    "latex": "4 + 2 * x",
+                    "color": "#2563eb"
+                  }
+                ],
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 4,
+                    "label": "A(0, v₀)"
+                  },
+                  {
+                    "x": 4,
+                    "y": 12,
+                    "label": "B(t, v)"
+                  }
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      4
+                    ],
+                    "to": [
+                      4,
+                      4
+                    ],
+                    "color": "#64748b"
+                  },
+                  {
+                    "from": [
+                      4,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      12
+                    ],
+                    "color": "#64748b"
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Calculus Derivation of Kinematic Equations (dv = a dt, v dv = a dx)",
+              "diagram_title": "Definite Integration Roadmap for Kinematic Relations",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Start: a = dv ÷ dt (constant)\"] --> B[\"Integrate ∫(v₀ to v) dv = a ∫(0 to t) dt\"]\n  B --> E1[\"Eq 1: v = v₀ + at\"]\n  E1 --> C[\"Substitute v = dx ÷ dt -> ∫(x₀ to x) dx = ∫(0 to t) (v₀ + at) dt\"]\n  C --> E2[\"Eq 2: x = x₀ + v₀t + ½at²\"]\n  A --> D[\"Chain Rule: a = (dv ÷ dx)(dx ÷ dt) = v(dv ÷ dx)\"]\n  D --> F[\"Integrate ∫(v₀ to v) v dv = a ∫(x₀ to x) dx\"]\n  F --> E3[\"Eq 3: v² = v₀² + 2a(x - x₀)\"]",
+              "what_to_explain": "Walk through both integration branches: time-integration yields Eq 1 and Eq 2, while chain-rule space-integration yields Eq 3.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Sign Convention Strategy for Vertical Motion under Gravity",
+              "diagram_title": "Single-Step Coordinate Method vs Split-Path Method",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  O[\"Fix Origin y = 0 at Ground & +y Upward\"] --> I[\"Set Initial Values: y₀, v₀, a = -g\"]\n  I --> Q{\"What is Asked?\"}\n  Q -->|\"Max Height (v = 0)\"| H[\"Use v² = v₀² + 2a(y - y₀)\"]\n  Q -->|\"Total Time to Ground (y = 0)\"| T[\"Use y = y₀ + v₀t + ½at² Directly\"]\n  T --> S[\"Solve Quadratic for Positive Root t > 0\"]",
+              "what_to_explain": "Demonstrate why fixing one coordinate axis at the start lets y = y₀ + v₀t + ½at² solve upward-and-downward flight in a single quadratic equation.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Uniformly Accelerated Motion",
+              "definition": "Rectilinear motion in which the acceleration of the object remains constant in both magnitude and direction throughout the time interval.",
+              "si_units": "a in m s⁻²"
+            },
+            {
+              "concept": "Kinematic Equations of Motion",
+              "definition": "v = v₀ + at; x = x₀ + v₀t + ½at²; v² = v₀² + 2a(x − x₀), connecting initial position x₀, displacement (x − x₀), initial velocity v₀, final velocity v, constant acceleration a, and time t.",
+              "si_units": "SI units: m, s, m s⁻¹, m s⁻²"
+            }
+          ],
+          "common_misconceptions": [
+            "Kinematic equations v = v₀ + at, x = x₀ + v₀t + ½at², and v² = v₀² + 2a(x − x₀) are valid ONLY when acceleration is constant; for variable acceleration, use calculus definitions v = dx ÷ dt and a = dv ÷ dt.",
+            "Never change the positive axis direction mid-problem: if upward is chosen as +y, then g is ALWAYS −9.8 m s⁻² during both upward ascent and downward fall."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Example 2.2",
+              "problem": "Obtain equations of motion for constant acceleration using method of calculus.",
+              "given": "Constant acceleration a; at t = 0, position is x₀ and velocity is v₀; at time t, position is x and velocity is v.",
+              "formula": "a = dv ÷ dt; v = dx ÷ dt; a = v (dv ÷ dx)",
+              "substitution": "∫(v₀ to v) dv = ∫(0 to t) a dt; ∫(x₀ to x) dx = ∫(0 to t) (v₀ + at) dt; ∫(v₀ to v) v dv = ∫(x₀ to x) a dx",
+              "calculation": "1) v − v₀ = a(t − 0) → v = v₀ + at. 2) x − x₀ = [v₀t + ½at²]₀ᵗ → x = x₀ + v₀t + ½at². 3) (v² − v₀²) ÷ 2 = a(x − x₀) → v² = v₀² + 2a(x − x₀).",
+              "finalAnswer": "v = v₀ + at; x = x₀ + v₀t + ½at²; v² = v₀² + 2a(x − x₀)",
+              "unit": "SI kinematic units",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Summarizes the three definite integrals used in the board derivation.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  I1[\"∫dv = ∫a dt\"] --> R1[\"v = v₀ + at\"]\n  I2[\"∫dx = ∫(v₀+at)dt\"] --> R2[\"x = x₀ + v₀t + ½at²\"]\n  I3[\"∫v dv = ∫a dx\"] --> R3[\"v² = v₀² + 2a(x - x₀)\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Example 2.3",
+              "problem": "A ball is thrown vertically upwards with a velocity of 20 m s⁻¹ from the top of a multistorey building. The height of the point from where the ball is thrown is 25.0 m from the ground. (a) How high will the ball rise? and (b) how long will it be before the ball hits the ground? Take g = 10 m s⁻².",
+              "given": "Choose +y upward and ground at y = 0: y₀ = +25.0 m, v₀ = +20 m s⁻¹, a = −g = −10 m s⁻².",
+              "formula": "(a) v² = v₀² + 2a(y − y₀); (b) y = y₀ + v₀t + ½at²",
+              "substitution": "(a) 0² = (20)² + 2(−10)(y − y₀); (b) 0 = 25 + 20t + ½(−10)t²",
+              "calculation": "(a) 0 = 400 − 20(y − y₀) → y − y₀ = 400 ÷ 20 = 20 m above launch point (45 m above ground). (b) 5t² − 20t − 25 = 0 → t² − 4t − 5 = 0 → (t − 5)(t + 1) = 0 → t = 5 s (rejecting t = −1 s).",
+              "finalAnswer": "(a) 20 m above the building (45 m from ground), (b) 5 s",
+              "unit": "m and s",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Tracks vertical coordinates and velocity signs from launch at +25 m through peak at +45 m to ground impact at 0 m.",
+                "mermaid_kind": "stateDiagram-v2",
+                "mermaid_code": "stateDiagram-v2\n  [*] --> Launch: y₀ = +25 m, v₀ = +20 m s⁻¹\n  Launch --> Peak: Ascent (2 s), v = 0, y = +45 m\n  Peak --> Ground: Free Fall (3 s), y = 0 m, Total t = 5 s\n  Ground --> [*]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 24,
+              "exact_heading": "Exercise 2.5",
+              "problem": "A car moving along a straight highway with speed of 126 km h⁻¹ is brought to a stop within a distance of 200 m. What is the retardation of the car (assumed uniform), and how long does it take for the car to stop?",
+              "given": "v₀ = 126 km h⁻¹ = 126 × (5 ÷ 18) = 35 m s⁻¹; final speed v = 0 m s⁻¹; distance x = 200 m.",
+              "formula": "v² = v₀² + 2ax and v = v₀ + at",
+              "substitution": "0² = (35)² + 2a(200); 0 = 35 + at",
+              "calculation": "a = −1225 ÷ 400 = −3.0625 m s⁻² ≈ −3.06 m s⁻² (retardation = 3.06 m s⁻²). Time t = −35 ÷ (−3.0625) = 11.43 s.",
+              "finalAnswer": "Retardation = 3.06 m s⁻², Time = 11.4 s",
+              "unit": "m s⁻² and s",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows unit conversion from km h⁻¹ to m s⁻¹ followed by kinematic substitution.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  U[\"126 km h⁻¹ × (5÷18) = 35 m s⁻¹\"] --> A[\"a = -35² ÷ (2×200) = -3.06 m s⁻²\"]\n  A --> T[\"t = (0 - 35) ÷ (-3.0625) = 11.4 s\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "How does the area under a v-t graph yield x = v₀t + ½at² geometrically?",
+            "Why is the calculus derivation of v² = v₀² + 2a(x − x₀) applicable even when acceleration varies with position?",
+            "In Example 2.3, why is solving y = y₀ + v₀t + ½at² in one step faster than splitting upward and downward motion?",
+            "A ball is thrown upward at 29.4 m s⁻¹. What are its velocity and acceleration at the highest point?"
+          ],
+          "success_criteria": "Student derives all three kinematic equations via graph and calculus and solves vertical projection problems with consistent signs."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "2.4 (Applications) & 2.5 Free Fall, Stopping Distance, Reaction Time & Relative Velocity",
+          "description": "Applies free-fall kinematics to prove Galileo's law of odd numbers, derive vehicle stopping distance, and measure human reaction time. Introduces 1D relative velocity v_AB = v_A − v_B for overtaking and collision scenarios.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Free Fall & Galileo's Law of Odd Numbers (1 : 3 : 5 : 7...)",
+            "Stopping Distance of Vehicles & Human Reaction Time",
+            "Relative Velocity in One Dimension (v_AB = v_A − v_B)"
+          ],
+          "subtopics": [
+            "Example 2.4 Free-fall",
+            "Example 2.5 Galileo's law of odd numbers",
+            "Example 2.6 Stopping distance of vehicles",
+            "Example 2.7 Reaction time",
+            "2.5 Relative velocity (Exercise 2.14)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Free Fall & Galileo's Law of Odd Numbers (1 : 3 : 5 : 7...)",
+              "diagram_title": "Successive Distances Fallen in Equal Time Intervals τ",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "plot_mathematical_graph",
+              "mermaid_kind": null,
+              "what_to_make": "Bar chart showing successive distances fallen in intervals 1τ, 2τ, 3τ, 4τ, 5τ in units of y₀ = ½gτ², illustrating the 1 : 3 : 5 : 7 : 9 progression.",
+              "what_to_explain": "Point out how total distance grows as n² (1, 4, 9, 16, 25), so differences between consecutive intervals yield odd integers 1, 3, 5, 7, 9.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  6
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "formulas": [],
+                "points": [],
+                "segments": [],
+                "vectors": [],
+                "bars": [
+                  {
+                    "x": 1,
+                    "height": 1,
+                    "label": "1st τ (1y₀)"
+                  },
+                  {
+                    "x": 2,
+                    "height": 3,
+                    "label": "2nd τ (3y₀)"
+                  },
+                  {
+                    "x": 3,
+                    "height": 5,
+                    "label": "3rd τ (5y₀)"
+                  },
+                  {
+                    "x": 4,
+                    "height": 7,
+                    "label": "4th τ (7y₀)"
+                  },
+                  {
+                    "x": 5,
+                    "height": 9,
+                    "label": "5th τ (9y₀)"
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Stopping Distance of Vehicles & Human Reaction Time",
+              "diagram_title": "Two-Phase Emergency Braking Response Sequence",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant H as Hazard Appears\n  participant D as Driver Brain & Foot\n  participant C as Vehicle Brakes\n  H->>D: Visual stimulus detected (t = 0)\n  Note over D,C: Reaction time tᵣ = √(2d ÷ g): Car moves at constant v₀\n  D->>C: Brakes slammed at t = tᵣ\n  Note over C: Deceleration -a over stopping distance dₛ = v₀² ÷ (2a)\n  C-->>H: Vehicle comes to rest (v = 0)",
+              "what_to_explain": "Separate the constant-velocity reaction phase from the uniformly decelerated stopping distance phase.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Relative Velocity in One Dimension (v_AB = v_A − v_B)",
+              "diagram_title": "1D Relative Velocity Sign Rules (Same vs Opposite Direction)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  R[\"Define v_AB = v_A - v_B\"] --> C{\"Direction of Motion of A and B\"}\n  C -->|\"Same Direction (+v_A, +v_B)\"| S[\"v_AB = v_A - v_B (Magnitudes Subtract)\"]\n  C -->|\"Opposite Direction (+v_A, -v_B)\"| O[\"v_AB = v_A - (-v_B) = v_A + v_B (Magnitudes Add)\"]\n  S --> G[\"x-t Graph: Lines intersect if faster starts behind\"]\n  O --> G2[\"x-t Graph: Lines always intersect once\"]",
+              "what_to_explain": "Emphasize subtracting signed velocities algebraically so same-direction speeds subtract and opposite-direction speeds add.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Free Fall",
+              "definition": "The downward motion of an object released near the surface of the Earth under the influence of gravity alone, neglecting air resistance (a = −g = −9.8 m s⁻²).",
+              "si_units": "g = 9.8 m s⁻²"
+            },
+            {
+              "concept": "Galileo's Law of Odd Numbers",
+              "definition": "The distances traversed, during equal intervals of time, by a body falling from rest, stand to one another in the same ratio as the odd numbers beginning with unity (namely, 1 : 3 : 5 : 7...).",
+              "si_units": "Dimensionless ratio"
+            },
+            {
+              "concept": "Stopping Distance",
+              "definition": "The distance a moving vehicle travels after brakes are applied before coming to a complete stop: dₛ = −v₀² ÷ (2a).",
+              "si_units": "m"
+            },
+            {
+              "concept": "Reaction Time",
+              "definition": "The time a person takes to observe a situation requiring immediate action, think, and act; measured via free-fall ruler drop as tᵣ = √(2d ÷ g).",
+              "si_units": "s"
+            }
+          ],
+          "common_misconceptions": [
+            "In Exercise 2.14 (police van firing a bullet at a fleeing thief's car), the bullet's ground speed is v_bullet = v_van + v_muzzle, and the damaging impact speed is the relative speed v_bullet − v_car.",
+            "Do not confuse total distance fallen in n seconds (proportional to n²) with distance fallen in the nth second alone (proportional to 2n − 1)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 20,
+              "exact_heading": "Example 2.5",
+              "problem": "Galileo's law of odd numbers: 'The distances traversed, during equal intervals of time, by a body falling from rest, stand to one another in the same ratio as the odd numbers beginning with unity [namely, 1 : 3 : 5 : 7...].' Prove it.",
+              "given": "Initial velocity v₀ = 0; acceleration a = −g; equal time intervals τ; let y₀ = −½gτ².",
+              "formula": "y(t) = −½gt²",
+              "substitution": "At t = 0, τ, 2τ, 3τ, 4τ: y(0) = 0, y(τ) = y₀, y(2τ) = 4y₀, y(3τ) = 9y₀, y(4τ) = 16y₀.",
+              "calculation": "Distances in successive intervals: Δy₁ = y₀ − 0 = 1y₀; Δy₂ = 4y₀ − y₀ = 3y₀; Δy₃ = 9y₀ − 4y₀ = 5y₀; Δy₄ = 16y₀ − 9y₀ = 7y₀. Ratio Δy₁ : Δy₂ : Δy₃ : Δy₄ = 1 : 3 : 5 : 7.",
+              "finalAnswer": "1 : 3 : 5 : 7 : ...",
+              "unit": "Dimensionless ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Maps cumulative quadratic positions to successive odd-number differences.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  P[\"Cumulative y: 0, 1y₀, 4y₀, 9y₀, 16y₀\"] --> D[\"Differences Δy: 1y₀, 3y₀, 5y₀, 7y₀\"]\n  D --> R[\"Ratio = 1 : 3 : 5 : 7\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Example 2.7",
+              "problem": "Reaction time: A ruler drops vertically through the gap between your thumb and forefinger. After you catch it, the distance d travelled by the ruler is found to be 21.0 cm. Estimate reaction time.",
+              "given": "v₀ = 0, a = −g = −9.8 m s⁻², downward displacement y = −d = −21.0 cm = −0.210 m.",
+              "formula": "y = v₀tᵣ − ½gtᵣ² → tᵣ = √(2d ÷ g)",
+              "substitution": "tᵣ = √[(2 × 0.210 m) ÷ (9.8 m s⁻²)]",
+              "calculation": "tᵣ = √(0.420 ÷ 9.8) = √(0.04286) = 0.207 s ≈ 0.2 s.",
+              "finalAnswer": "0.2",
+              "unit": "s",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows free-fall distance d = 21.0 cm converting directly into human reaction time.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  G[\"d = 21.0 cm = 0.21 m, v₀ = 0\"] --> F[\"tᵣ = √(2d ÷ g)\"]\n  F --> C[\"√(0.42 ÷ 9.8) = 0.207 s ≈ 0.2 s\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2.14",
+              "problem": "A police van moving on a highway with a speed of 30 km h⁻¹ fires a bullet at a thief's car speeding away in the same direction with a speed of 192 km h⁻¹. If the muzzle speed of the bullet is 150 m s⁻¹, with what speed does the bullet hit the thief's car?",
+              "given": "Speed of police van v_P = 30 km h⁻¹ = 30 × (5 ÷ 18) = 25/3 m s⁻¹ = 8.33 m s⁻¹; speed of thief's car v_T = 192 km h⁻¹ = 192 × (5 ÷ 18) = 160/3 m s⁻¹ = 53.33 m s⁻¹; muzzle speed of bullet relative to van v_BP = 150 m s⁻¹.",
+              "formula": "Ground speed of bullet v_B = v_BP + v_P; Relative hitting speed v_BT = v_B − v_T",
+              "substitution": "v_B = 150 + 8.33 = 158.33 m s⁻¹; v_BT = 158.33 − 53.33",
+              "calculation": "v_BT = 150 + (25/3) − (160/3) = 150 − (135/3) = 150 − 45 = 105 m s⁻¹.",
+              "finalAnswer": "105",
+              "unit": "m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Combines muzzle velocity with police van velocity before subtracting the fleeing car's velocity.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  V1[\"v_van = 8.33 m s⁻¹\"] --> VB[\"v_bullet(ground) = 150 + 8.33 = 158.33 m s⁻¹\"]\n  V2[\"v_muzzle = 150 m s⁻¹\"] --> VB\n  VB --> VR[\"v_impact = 158.33 - 53.33 = 105 m s⁻¹\"]\n  VT[\"v_thief = 53.33 m s⁻¹\"] --> VR",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does Galileo's law of odd numbers hold only when the body starts from rest under uniform acceleration?",
+            "How is stopping distance affected if a driver's speed increases from 15 m s⁻¹ to 30 m s⁻¹ on the same road?",
+            "In the ruler-drop reaction time experiment, why do we take v₀ = 0?",
+            "Two trains move on parallel tracks at 60 km h⁻¹ and 40 km h⁻¹. Compare their relative speeds when moving in the same vs opposite directions."
+          ],
+          "success_criteria": "Student proves Galileo's odd-number law, solves stopping-distance/reaction-time problems, and computes 1D relative velocities accurately."
+        }
+      ]
+    }
+  ]
+}

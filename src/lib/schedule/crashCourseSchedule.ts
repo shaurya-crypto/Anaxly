@@ -1,6 +1,6 @@
 import type { ScheduleTask, ScheduleState } from './scheduleStore'
 
-export type CrashCourseDayType = 'class' | 'mock' | 'holiday'
+export type CrashCourseDayType = 'class' | 'mock' | 'sunday_practice' | 'holiday'
 
 export interface CrashCourseSessionSpec {
   subject: string
@@ -84,7 +84,7 @@ export const CLASS_9_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = [
   {
     dayNumber: 6,
     date: '2026-12-20',
-    type: 'mock',
+    type: 'sunday_practice',
     mockScope: 'Maths 1, 2 | Science 1, 2',
     sessions: [],
   },
@@ -143,7 +143,7 @@ export const CLASS_9_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = [
   {
     dayNumber: 13,
     date: '2026-12-27',
-    type: 'mock',
+    type: 'sunday_practice',
     mockScope: 'Maths 3, 4 | Science 3, 4',
     sessions: [],
   },
@@ -204,7 +204,7 @@ export const CLASS_9_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = [
   {
     dayNumber: 20,
     date: '2027-01-03',
-    type: 'mock',
+    type: 'sunday_practice',
     mockScope: 'Maths 5, 6 | Science 4, 5, 6',
     sessions: [],
   },
@@ -264,7 +264,7 @@ export const CLASS_9_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = [
   {
     dayNumber: 27,
     date: '2027-01-10',
-    type: 'mock',
+    type: 'sunday_practice',
     mockScope: 'Maths 7, 8, 9 | Science 7, 8',
     sessions: [],
   },
@@ -323,7 +323,7 @@ export const CLASS_9_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = [
   {
     dayNumber: 34,
     date: '2027-01-17',
-    type: 'mock',
+    type: 'sunday_practice',
     mockScope: 'Maths 9, 10, 11 | Science 9, 10',
     sessions: [],
   },
@@ -583,7 +583,7 @@ function applyDailyMap(dailyMap: Record<number, { mock?: string; sessions?: Cras
     if (base.type === 'holiday') return base
     const override = dailyMap[base.dayNumber]
     if (!override) return base
-    if (base.type === 'mock') {
+    if (base.type === 'mock' || base.type === 'sunday_practice') {
       return { ...base, mockScope: override.mock || base.mockScope }
     }
     return { ...base, sessions: override.sessions || base.sessions }
@@ -667,7 +667,7 @@ export function matchModuleForCrashSession(
     return orderedGroup[idx].moduleId
   }
 
-  return pool[0]?.moduleId || null
+  return null
 }
 
 const SESSION_CLASS_TIMES = ['16:00', '17:00', '18:00', '19:00']
@@ -698,36 +698,47 @@ export function buildCrashCourseTasks(opts: {
         ? 'c10'
         : 'c9'
 
+  const todayIso = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+
   const generated: ScheduleTask[] = []
 
   for (const day of days) {
     if (day.type === 'holiday') continue
+    const isFutureDay = day.date > todayIso
+
+    if (day.type === 'sunday_practice') {
+      const practiceId = `cc-${classTag}-d${String(day.dayNumber).padStart(2, '0')}-sunday-practice`
+      generated.push({
+        id: practiceId,
+        date: day.date,
+        start: '10:00',
+        durationMin: 0,
+        title: `Sunday Combined Practice (No Time Limit): ${day.mockScope}`,
+        subject: 'All Subjects',
+        kind: 'practice',
+        moduleId: null,
+        done: isFutureDay ? false : (doneById.get(practiceId) ?? false),
+      })
+      continue
+    }
 
     if (day.type === 'mock') {
-      const weekNum = Math.ceil(day.dayNumber / 7)
       const mockId = `cc-${classTag}-d${String(day.dayNumber).padStart(2, '0')}-mock`
-      const reviewId = `cc-${classTag}-d${String(day.dayNumber).padStart(2, '0')}-mock-practice`
       generated.push({
         id: mockId,
         date: day.date,
         start: '10:00',
         durationMin: 180,
-        title: `3-Hour Weekly Mock Test ${weekNum}: ${day.mockScope}`,
+        title: `3-Hour Final Mock Exam: ${day.mockScope}`,
         subject: 'All Subjects',
         kind: 'mock',
         moduleId: null,
-        done: doneById.get(mockId) ?? false,
-      })
-      generated.push({
-        id: reviewId,
-        date: day.date,
-        start: '16:00',
-        durationMin: 45,
-        title: `Mock Test Error Log & Practice Questions (${day.mockScope})`,
-        subject: 'All Subjects',
-        kind: 'practice',
-        moduleId: null,
-        done: doneById.get(reviewId) ?? false,
+        done: isFutureDay ? false : (doneById.get(mockId) ?? false),
       })
       continue
     }
@@ -748,7 +759,8 @@ export function buildCrashCourseTasks(opts: {
         subject: sess.subject,
         kind: 'lesson',
         moduleId: modId,
-        done: (doneById.get(classId) ?? false) || autoDoneClass,
+        // Real DB completion drives lesson status so future/unstarted days are never pre-marked done
+        done: modId ? autoDoneClass : false,
       })
 
       generated.push({
@@ -760,7 +772,7 @@ export function buildCrashCourseTasks(opts: {
         subject: sess.subject,
         kind: 'practice',
         moduleId: modId,
-        done: doneById.get(pracId) ?? false,
+        done: isFutureDay ? false : (doneById.get(pracId) ?? false),
       })
     })
   }

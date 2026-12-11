@@ -1,0 +1,503 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Accountancy",
+      "term": "Final-Term",
+      "chapter_number": 6,
+      "chapter_title": "Trial Balance and Rectification of Errors",
+      "session_count": 3,
+      "ncert_pdf_filename": "keac106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-30",
+          "2026-12-31",
+          "2027-01-01"
+        ],
+        "board_weightage_marks": 10,
+        "high_yield_tags": [
+          "Trial Balance Preparation (Balances Method)",
+          "Four-Fold Classification of Errors",
+          "Errors Affecting vs Not Affecting Trial Balance",
+          "One-Sided vs Two-Sided Error Rectification",
+          "Suspense Account Preparation & Balancing",
+          "Wrong Subsidiary Book & Wrong Posting Compound Errors"
+        ],
+        "summary_60s": [
+          "A Trial Balance is a statement of debit and credit balances (or totals) of all ledger accounts prepared to check arithmetical accuracy, locate errors, and facilitate financial statements.",
+          "Under the Balances Method (most widely used), all assets, expenses, drawings, and receivables show debit balances, while liabilities, capital, revenues, and payables show credit balances.",
+          "Agreement of a Trial Balance is NOT conclusive proof of accuracy: two-sided errors (complete omission, wrong recording in books of original entry, posting to wrong account on correct side, errors of principle, compensating errors) still allow it to tally.",
+          "Errors are classified into four types: Errors of Commission (wrong posting, casting, balancing, or recording), Errors of Omission (complete or partial), Errors of Principle (violating GAAP, e.g., capital vs revenue), and Compensating Errors (net nil effect).",
+          "To locate a Trial Balance difference: if divisible by 2, check for half the amount posted to the wrong side; if divisible by 9, check for transposition of digits (e.g., ₹459 as ₹954 = ₹495).",
+          "Two-sided errors (not affecting Trial Balance) are rectified via a simple Journal entry; one-sided errors (affecting Trial Balance) are rectified via an explanatory note before Trial Balance or through a Suspense Account after Trial Balance.",
+          "When errors are detected in the next accounting year, Profit and Loss Adjustment Account replaces nominal (expense/income) accounts to avoid distorting next year's profit."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Is a tallied Trial Balance conclusive proof of the accuracy of books of accounts? Justify.",
+            "answer": "No. A tallied Trial Balance only proves arithmetical accuracy of ledger postings (equal debits and credits). It does not detect two-sided errors such as complete omission of a transaction, recording a wrong amount in books of original entry, posting to the wrong account on the correct side, errors of principle, or compensating errors.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for stating No (only arithmetical accuracy); 1 mark for naming at least two errors not disclosed by Trial Balance."
+          },
+          {
+            "question": "Wages paid for installation of new machinery ₹600 was debited to Wages Account. Identify the type of error and pass the rectifying journal entry.",
+            "answer": "Error of Principle (capital expenditure treated as revenue expense). Rectifying entry: Machinery A/c Dr. ₹600 To Wages A/c ₹600.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for identifying Error of Principle; 1 mark for correct rectifying journal entry with amounts."
+          },
+          {
+            "question": "If the debit total of a Trial Balance exceeds the credit total by ₹1,500, what two quick checks should an accountant perform?",
+            "answer": "1. Divide ₹1,500 by 2 (= ₹750) and scan all debit entries of ₹750 to check if a credit item of ₹750 was posted to the debit side. 2. Scan all credit items of ₹1,500 to check for a complete omission of posting on the credit side.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for the ÷ 2 rule (₹750 on wrong side); 1 mark for checking complete omission of ₹1,500 credit posting."
+          },
+          {
+            "question": "Credit purchases from Raghu ₹20,000 were posted to the debit of Raghav's account. Pass the rectifying journal entry assuming a Suspense Account was opened.",
+            "answer": "Suspense A/c Dr. ₹40,000 To Raghav's A/c ₹20,000 To Raghu's A/c ₹20,000. (Raghav was wrongly debited ₹20,000 instead of Raghu being credited ₹20,000).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for debiting Suspense A/c with ₹40,000; 1 mark for crediting Raghav ₹20,000 and Raghu ₹20,000."
+          },
+          {
+            "question": "What happens to the balance of a Suspense Account if some errors remain unlocated at the end of the accounting year?",
+            "answer": "The Suspense Account is not closed; its balance is carried forward to the next accounting period (shown on the asset side if debit balance, or liabilities side if credit balance) and is eliminated as and when the remaining errors are located and rectified.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for stating balance is carried forward to next year; 1 mark for stating it is closed once all remaining errors are located."
+          },
+          {
+            "question": "Credit sales to Mohan ₹7,000 were recorded in the Purchases Book. However, Mohan's account was correctly debited. Pass the rectifying journal entry.",
+            "answer": "Suspense A/c Dr. ₹14,000 To Purchases A/c ₹7,000 To Sales A/c ₹7,000. (Purchases Book total wrongly debited Purchases A/c ₹7,000 and Sales A/c was omitted from credit ₹7,000; Mohan's A/c needs no correction).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for debiting Suspense A/c ₹14,000; 1 mark for crediting Purchases A/c ₹7,000 and Sales A/c ₹7,000."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Trial Balance: Meaning, Objectives, Preparation Methods & Searching of Errors",
+          "description": "Covers the meaning and objectives of preparing a Trial Balance, its format and normal debit/credit balances, the three methods of preparation (Totals, Balances, and Totals-cum-Balances), significance and limitations of agreement, and systematic steps for locating errors when it does not tally.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Meaning and role of Trial Balance as a connecting link between Ledger and Financial Statements",
+            "Three objectives: arithmetical accuracy, locating errors, and facilitating final accounts",
+            "Normal balance rules: Assets, Expenses, Receivables, Drawings → Debit; Liabilities, Revenues, Payables, Capital → Credit",
+            "Three methods of preparation: Totals Method, Balances Method (most widely used), and Totals-cum-Balances Method",
+            "Limitations of Trial Balance agreement and systematic error-detection techniques (÷ 2 rule and ÷ 9 transposition rule)"
+          ],
+          "subtopics": [
+            "6.1 Meaning of Trial Balance & Format (Fig. 6.1 and Fig. 6.2)",
+            "6.2 Objectives of Preparing the Trial Balance (6.2.1–6.2.3)",
+            "6.3 Preparation of Trial Balance (6.3.1 Totals, 6.3.2 Balances, 6.3.3 Totals-cum-Balances)",
+            "6.4 Significance of Agreement of Trial Balance",
+            "6.5 Searching of Errors (Recasting, Comparing, ÷ 2 and ÷ 9 checks)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Trial Balance",
+              "definition": "A statement showing the balances, or total of debits and credits, of all the accounts in the ledger with a view to verify the arithmetical accuracy of posting into the ledger accounts.",
+              "si_units": "Statement in ₹ (Indian Rupees); Debit Balance = Credit Balance"
+            },
+            {
+              "concept": "Totals Method",
+              "definition": "A method of preparing Trial Balance in which the total of each side in the ledger (debit and credit) is ascertained separately and shown in the respective columns of the Trial Balance.",
+              "si_units": "Debit Total = Credit Total (in ₹)"
+            },
+            {
+              "concept": "Balances Method",
+              "definition": "The most widely used method of preparing Trial Balance by showing the net debit or credit balances of all ledger accounts (with Sundry Debtors and Sundry Creditors replacing individual party balances).",
+              "si_units": "Debit Balances Total = Credit Balances Total (in ₹)"
+            },
+            {
+              "concept": "Totals-cum-Balances Method",
+              "definition": "A combination of Totals Method and Balances Method having four amount columns: two for debit and credit totals and two for debit and credit balances of various accounts.",
+              "si_units": "Four amount columns in ₹"
+            },
+            {
+              "concept": "Transposition Error",
+              "definition": "A mistake caused by interchanging digits of an amount (e.g., posting ₹459 as ₹954) or misplacing a decimal point, producing a Trial Balance difference that is always divisible by 9.",
+              "si_units": "Difference divisible by 9 (in ₹)"
+            }
+          ],
+          "common_misconceptions": [
+            "Believing that a tallied Trial Balance guarantees zero errors in the books — in reality, it only checks arithmetical equality of debits and credits and misses two-sided errors.",
+            "Treating Trial Balance as a Ledger Account or a Principal Book — it is a statement (not an account) prepared from ledger balances.",
+            "Placing Closing Stock inside the Trial Balance by default — normally Opening Stock (e.g., Stock on April 01) appears in the Trial Balance, whereas Closing Stock is an adjustment outside the Trial Balance unless adjusted against Purchases.",
+            "Confusing Sales Return (Debit balance) and Purchases Return (Credit balance), or putting Drawings on the Credit side instead of the Debit side."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Section 6.3 Solved Illustration (Mr. Rawat's Ledger)",
+              "pdf_page": 6,
+              "exact_heading": "6.3 Preparation of Trial Balance (Mr. Rawat’s Ledger)",
+              "problem": "Mr. Rawat's ledger shows the following accounts for his business as at March 31, 2014: Rawat's Capital (Cr. total ₹60,000, Cr. bal ₹60,000), Rohan (Dr. total ₹40,000, Cr. total ₹60,000, Cr. bal ₹20,000), Machinery (Dr. total ₹20,000, Cr. total ₹3,000, Dr. bal ₹17,000), Rahul (Dr. total ₹75,000, Cr. total ₹55,000, Dr. bal ₹20,000), Sales (Cr. total ₹70,000, Cr. bal ₹70,000), Cash (Dr. total ₹1,00,000, Cr. total ₹57,000, Dr. bal ₹43,000), Wages (Dr. total ₹5,000, Dr. bal ₹5,000), Depreciation (Dr. total ₹3,000, Dr. bal ₹3,000), Purchases (Dr. total ₹62,000, Dr. bal ₹62,000). Prepare the Trial Balance using (i) Totals method, (ii) Balances method, and (iii) Totals-cum-Balances method.",
+              "given": "Nine ledger accounts of Mr. Rawat with their respective debit totals, credit totals, and closing balances as on March 31, 2014.",
+              "formula": "Totals Method: Sum of Debit Totals = Sum of Credit Totals; Balances Method: Sum of Debit Balances = Sum of Credit Balances",
+              "substitution": "(i) Totals Method — Debit Totals: Rohan ₹40,000 + Machinery ₹20,000 + Rahul ₹75,000 + Cash ₹1,00,000 + Wages ₹5,000 + Depreciation ₹3,000 + Purchases ₹62,000. Credit Totals: Rawat's Capital ₹60,000 + Rohan ₹60,000 + Machinery ₹3,000 + Rahul ₹55,000 + Sales ₹70,000 + Cash ₹57,000. (ii) Balances Method — Debit Balances: Machinery ₹17,000 + Rahul ₹20,000 + Cash ₹43,000 + Wages ₹5,000 + Depreciation ₹3,000 + Purchases ₹62,000. Credit Balances: Rawat's Capital ₹60,000 + Rohan ₹20,000 + Sales ₹70,000.",
+              "calculation": "(i) Totals Method: Debit Total = ₹40,000 + ₹20,000 + ₹75,000 + ₹1,00,000 + ₹5,000 + ₹3,000 + ₹62,000 = ₹3,05,000; Credit Total = ₹60,000 + ₹60,000 + ₹3,000 + ₹55,000 + ₹70,000 + ₹57,000 = ₹3,05,000. (ii) Balances Method: Debit Balance Total = ₹17,000 + ₹20,000 + ₹43,000 + ₹5,000 + ₹3,000 + ₹62,000 = ₹1,50,000; Credit Balance Total = ₹60,000 + ₹20,000 + ₹70,000 = ₹1,50,000. (iii) Totals-cum-Balances Method combines all four columns: Totals ₹3,05,000 each and Balances ₹1,50,000 each.",
+              "finalAnswer": "Totals Method: ₹3,05,000 (Dr. = Cr.); Balances Method: ₹1,50,000 (Dr. = Cr.); Totals-cum-Balances: ₹3,05,000 and ₹1,50,000",
+              "unit": "₹",
+              "visual_cue": "In Totals-cum-Balances Method, place Totals (Dr., Cr.) in the first two amount columns and Balances (Dr., Cr.) in the next two columns; verify that for every row, |Dr. Total − Cr. Total| = Balance."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Test Your Understanding - I",
+              "pdf_page": 9,
+              "exact_heading": "Test Your Understanding - I",
+              "problem": "Indicate against each amount whether it is a debit or a credit balance, and prepare a Trial Balance as at March 31, 2014 based on the following balances: Capital ₹1,00,000; Drawings ₹16,000; Machinery ₹20,000; Sales ₹2,00,000; Purchases ₹2,10,000; Sales return ₹20,000; Purchases return ₹30,000; Wages ₹40,000; Goodwill ₹60,000; Interest received ₹15,000; Discount allowed ₹6,000; Bank overdraft ₹22,000; Bank loan ₹90,000; Debtors: Nathu ₹55,000, Roopa ₹20,000; Creditors: Reena ₹35,000, Ganesh ₹25,000; Cash ₹54,000; Stock on April 01, 2013 ₹16,000.",
+              "given": "19 ledger account balances as at March 31, 2014.",
+              "formula": "Debit Balances (Assets, Expenses, Losses, Drawings, Sales Return, Opening Stock, Debtors) = Credit Balances (Capital, Liabilities, Revenues, Gains, Purchases Return, Creditors)",
+              "substitution": "Debit Balances: Drawings ₹16,000 + Machinery ₹20,000 + Purchases ₹2,10,000 + Sales return ₹20,000 + Wages ₹40,000 + Goodwill ₹60,000 + Discount allowed ₹6,000 + Debtors (Nathu ₹55,000 + Roopa ₹20,000) + Cash ₹54,000 + Opening Stock ₹16,000. Credit Balances: Capital ₹1,00,000 + Sales ₹2,00,000 + Purchases return ₹30,000 + Interest received ₹15,000 + Bank overdraft ₹22,000 + Bank loan ₹90,000 + Creditors (Reena ₹35,000 + Ganesh ₹25,000).",
+              "calculation": "Total Debit Balances = ₹16,000 + ₹20,000 + ₹2,10,000 + ₹20,000 + ₹40,000 + ₹60,000 + ₹6,000 + ₹55,000 + ₹20,000 + ₹54,000 + ₹16,000 = ₹5,17,000. Total Credit Balances = ₹1,00,000 + ₹2,00,000 + ₹30,000 + ₹15,000 + ₹22,000 + ₹90,000 + ₹35,000 + ₹25,000 = ₹5,17,000.",
+              "finalAnswer": "5,17,000",
+              "unit": "₹ (Debit Total = Credit Total)",
+              "visual_cue": "Group Sundry Debtors (₹75,000) and Sundry Creditors (₹60,000) cleanly or list individual names; verify Sales Return is Dr. and Purchases Return is Cr."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Long Answers Q5",
+              "pdf_page": 38,
+              "exact_heading": "Long Answers — 5",
+              "problem": "The balance of Office Equipment account has a debit balance of ₹15,600 on the trial balance. However, a correctly recorded credit purchase of pendrive for ₹3,500 was posted from the journal to the ledger with a ₹3,500 debit to Office Equipment and another ₹3,500 debit to Creditors account. Answer: (a) Is Office Equipment overstated, understated, or correctly stated? (b) Is Creditors account overstated, understated, or correctly stated? (c) Is the debit column total overstated, understated, or correctly stated? (d) Is the credit column total overstated, understated, or correctly stated? (e) If the debit column total is ₹2,40,000 before correcting, what is the total of the credit column?",
+              "given": "Correct Journal Entry: Office Equipment A/c Dr. ₹3,500 To Creditors A/c ₹3,500. Wrong Posting: Office Equipment A/c Dr. ₹3,500; Creditors A/c Dr. ₹3,500.",
+              "formula": "Credit Balance Misstatement = Omitted Credit + Wrong Debit; Credit Column Total = Debit Column Total − Net Credit Shortfall",
+              "substitution": "Office Equipment received its correct ₹3,500 debit. Creditors A/c was debited ₹3,500 instead of being credited ₹3,500, creating a credit shortfall of ₹3,500 + ₹3,500 = ₹7,000 (assuming Creditors has a net credit balance).",
+              "calculation": "(a) Office Equipment A/c is correctly stated at ₹15,600. (b) Creditors A/c is understated by ₹7,000. (c) Debit column total is correctly stated at ₹2,40,000. (d) Credit column total is understated by ₹7,000. (e) Credit column total = ₹2,40,000 − ₹7,000 = ₹2,33,000.",
+              "finalAnswer": "(a) Correctly stated; (b) Understated by ₹7,000; (c) Correctly stated; (d) Understated by ₹7,000; (e) ₹2,33,000",
+              "unit": "₹",
+              "visual_cue": "Draw T-accounts for Office Equipment and Creditors showing 'Correct' vs 'Posted': crediting Creditors +₹3,500 vs debiting −₹3,500 creates a ₹7,000 gap."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Section 6.5 (Searching of Errors)",
+              "pdf_page": 12,
+              "exact_heading": "6.5 Searching of Errors",
+              "problem": "Apply the two mathematical rules from Section 6.5: (i) The debit column of a Trial Balance exceeds the credit column by ₹1,500. What specific checks should be made? (ii) A debit amount of ₹459 is wrongly posted as ₹954. Show why the resulting difference is detectable by the divisibility-by-9 rule.",
+              "given": "(i) Excess Debit = ₹1,500; (ii) Correct debit = ₹459, Wrongly posted debit = ₹954.",
+              "formula": "Wrong-side posting check = Difference ÷ 2; Transposition check = |Posted − Correct| ÷ 9",
+              "substitution": "(i) Half of difference = ₹1,500 ÷ 2 = ₹750. (ii) Difference due to transposition = ₹954 − ₹459.",
+              "calculation": "(i) Check all debit entries of ₹750 (a credit item of ₹750 posted to the debit side increases debit excess by 2 × ₹750 = ₹1,500) AND check all credit items of ₹1,500 for complete omission of posting. (ii) ₹954 − ₹459 = ₹495; ₹495 ÷ 9 = 55 (exact integer, remainder 0), confirming a transposition error.",
+              "finalAnswer": "(i) Scan ₹750 debit entries and ₹1,500 omitted credit items; (ii) Difference ₹495 is divisible by 9 (495 ÷ 9 = 55)",
+              "unit": "₹",
+              "visual_cue": "Remember: Wrong side doubles the error (÷ 2 rule); swapping digits always creates a multiple of 9 (÷ 9 rule)."
+            }
+          ],
+          "concept_questions": [
+            "Explain the three main objectives of preparing a Trial Balance.",
+            "Why is the Balances Method preferred over the Totals Method and Totals-cum-Balances Method in practice?",
+            "State five stages in the accounting process where errors causing a Trial Balance disagreement may occur.",
+            "How does the divisibility-by-9 rule help an accountant locate transposition and decimal-placement errors?"
+          ],
+          "success_criteria": [
+            "Classify any given ledger account balance accurately into Debit or Credit column and prepare a tallied Trial Balance.",
+            "Prepare a Trial Balance using Totals, Balances, and Totals-cum-Balances methods from ledger accounts.",
+            "Explain why a tallied Trial Balance is not conclusive proof of accounting accuracy.",
+            "Apply the ÷ 2 and ÷ 9 rules and step-by-step verification to locate Trial Balance discrepancies."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Classification of Errors & Rectification of Two-Sided Errors",
+          "description": "Covers the four-fold classification of errors (Commission, Omission, Principle, Compensating), distinguishing errors that affect vs do not affect the Trial Balance, Box 1 Guiding Principles of Rectification, and step-by-step Journal entry rectification of two-sided errors.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Four categories of errors: Errors of Commission, Errors of Omission (complete & partial), Errors of Principle, and Compensating Errors",
+            "Two-sided errors (do not affect Trial Balance) vs One-sided errors (affect Trial Balance)",
+            "Three-step rectification method: Wrong Effect → Correct Effect → Rectifying Journal Entry",
+            "Box 1 Guiding Principles: assumptions when recording in books of original entry vs posting stage",
+            "Short debit/credit and excess debit/credit rectification rules"
+          ],
+          "subtopics": [
+            "6.4.1–6.4.5 Classification of Errors (Commission, Omission, Principle, Compensating)",
+            "6.6 & 6.6.1 Rectification of Errors which do not Affect the Trial Balance",
+            "Box 1 Guiding Principles of Rectification of Errors (Rules 1–11)",
+            "Two-sided errors: Complete omission, Wrong amount in subsidiary book, Wrong account on correct side, Wrong subsidiary book"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Errors of Commission",
+              "definition": "Clerical errors committed due to wrong posting of transactions, wrong totalling or wrong balancing of accounts, wrong casting of subsidiary books, or wrong recording of amount in books of original entry.",
+              "si_units": "Mostly affect Trial Balance (except wrong recording in original entry)"
+            },
+            {
+              "concept": "Errors of Omission",
+              "definition": "Errors committed when a transaction is omitted from recording in the books of original entry (error of complete omission, does not affect Trial Balance) or omitted while posting to the ledger (error of partial omission, affects Trial Balance).",
+              "si_units": "Complete omission: 2-sided; Partial omission: 1-sided"
+            },
+            {
+              "concept": "Errors of Principle",
+              "definition": "Errors arising when generally accepted accounting principles are violated or ignored, especially incorrect classification of expenditure or receipt between capital and revenue (e.g., debiting repairs to asset account or furniture purchase to purchases account). These do not affect the Trial Balance.",
+              "si_units": "Two-sided error (Trial Balance tallies)"
+            },
+            {
+              "concept": "Compensating Errors",
+              "definition": "Two or more errors committed in such a way that the net effect of these errors on the debits and credits of accounts is nil (e.g., Purchases Book overcast by ₹10,000 and Sales Returns Book undercast by ₹10,000). They do not affect the agreement of Trial Balance.",
+              "si_units": "Net effect = ₹0 (Trial Balance tallies)"
+            },
+            {
+              "concept": "Two-Sided Errors",
+              "definition": "Errors committed in two or more accounts that do not affect the equality of debits and credits in the Trial Balance and are rectified by passing a complete Journal entry without using a Suspense Account.",
+              "si_units": "Rectified via Journal Entry in ₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking all Errors of Omission do not affect the Trial Balance — complete omission does not affect it, but partial omission (omitting posting to one ledger account) DOES affect the Trial Balance.",
+            "Treating recording a credit purchase of furniture in the Purchases Book as an Error of Commission — it is an Error of Principle (treating an asset/capital expenditure as a purchase of goods).",
+            "Forgetting to double-adjust when a transaction is entered in the opposite subsidiary book (e.g., Credit sales to Rajni ₹5,000 entered in Purchases Book requires crediting BOTH Purchases A/c ₹5,000 and Sales A/c ₹5,000, and debiting Rajni ₹10,000).",
+            "Assuming an error in the Cash Book affects Cash A/c during posting — per Box 1 Rule 9, if a transaction is recorded in the Cash Book, a posting error relates to the other affected account, never Cash/Bank A/c."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Section 6.6.1 Solved Examples (a)–(e)",
+              "pdf_page": 13,
+              "exact_heading": "6.6.1 Rectification of Errors which do not Affect the Trial Balance",
+              "problem": "Rectify the following two-sided errors: (a) Credit sales to Mohan ₹10,000 were not recorded in the sales book. (b) Credit sales to Mohan ₹10,000 were recorded as ₹1,000 in the sales book. (c) Credit sales to Mohan ₹10,000 were recorded as ₹12,000. (d) Credit sales to Mohan ₹10,000 was correctly recorded in the sales book but was posted to Ram's account. (e) Rent paid ₹2,000 was wrongly shown as payment to landlord in the cash book.",
+              "given": "Five two-sided errors involving Mohan, Ram, Sales, Rent, Landlord, and Cash.",
+              "formula": "Rectification = Cancel Wrong Effect (reverse) + Restore Correct Effect",
+              "substitution": "(a) Complete omission: Dr. Mohan ₹10,000, Cr. Sales ₹10,000. (b) Short recording by ₹10,000 − ₹1,000 = ₹9,000: add ₹9,000 to both. (c) Excess recording by ₹12,000 − ₹10,000 = ₹2,000: reverse ₹2,000. (d) Wrong Dr. Ram ₹10,000 instead of Mohan ₹10,000 (Sales Cr. is correct). (e) Wrong Dr. Landlord ₹2,000 instead of Rent ₹2,000 (Cash Cr. is correct).",
+              "calculation": "(a) Mohan's A/c Dr. ₹10,000 To Sales A/c ₹10,000. (b) Mohan's A/c Dr. ₹9,000 To Sales A/c ₹9,000. (c) Sales A/c Dr. ₹2,000 To Mohan's A/c ₹2,000. (d) Mohan's A/c Dr. ₹10,000 To Ram's A/c ₹10,000. (e) Rent A/c Dr. ₹2,000 To Landlord's A/c ₹2,000.",
+              "finalAnswer": "(a) Mohan Dr. 10,000 To Sales 10,000; (b) Mohan Dr. 9,000 To Sales 9,000; (c) Sales Dr. 2,000 To Mohan 2,000; (d) Mohan Dr. 10,000 To Ram 10,000; (e) Rent Dr. 2,000 To Landlord 2,000",
+              "unit": "₹",
+              "visual_cue": "Always write three lines mentally or on rough paper: Wrong Entry → Correct Entry → Net Rectification Entry."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Test Your Understanding - II",
+              "pdf_page": 16,
+              "exact_heading": "Test Your Understanding - II",
+              "problem": "Identify the error type and pass the rectification entry for: (1) Credit sales to Rajni ₹5,000 recorded in Purchases book. (2) Furniture purchased from M/s Rao Furnishings for ₹8,000 was entered into the purchases book. (3) Cash sales to Radhika ₹15,000 was shown as receipt of commission in the cash book. (4) Cash received from Karim ₹6,000 posted to Nadeem.",
+              "given": "Four two-sided errors from Test Your Understanding - II (solutions verified against Checklist on pdf_page 44–45).",
+              "formula": "Rectifying Entry = Reversal of Wrong Effect + Recording of Correct Effect",
+              "substitution": "(1) Wrong: Purchases Dr. ₹5,000 To Rajni ₹5,000; Correct: Rajni Dr. ₹5,000 To Sales ₹5,000. (2) Wrong: Purchases Dr. ₹8,000 To Rao ₹8,000; Correct: Furniture Dr. ₹8,000 To Rao ₹8,000. (3) Wrong: Cash Dr. ₹15,000 To Commission ₹15,000; Correct: Cash Dr. ₹15,000 To Sales ₹15,000. (4) Wrong: Cash Dr. ₹6,000 To Nadeem ₹6,000; Correct: Cash Dr. ₹6,000 To Karim ₹6,000.",
+              "calculation": "(1) Error of Commission: Rajni's A/c Dr. ₹10,000 To Sales A/c ₹5,000 To Purchases A/c ₹5,000. (2) Error of Principle: Furniture A/c Dr. ₹8,000 To Purchases A/c ₹8,000. (3) Error of Commission: Commission A/c Dr. ₹15,000 To Sales A/c ₹15,000. (4) Error of Commission: Nadeem's A/c Dr. ₹6,000 To Karim's A/c ₹6,000.",
+              "finalAnswer": "(1) Rajni Dr. 10,000 To Sales 5,000 To Purchases 5,000; (2) Furniture Dr. 8,000 To Purchases 8,000; (3) Commission Dr. 15,000 To Sales 15,000; (4) Nadeem Dr. 6,000 To Karim 6,000",
+              "unit": "₹",
+              "visual_cue": "In (1), Rajni was wrongly credited ₹5,000 instead of being debited ₹5,000, so Rajni must be debited by ₹5,000 + ₹5,000 = ₹10,000."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Illustration 1 (Parts i, ii, iii, vi, ix)",
+              "pdf_page": 25,
+              "exact_heading": "Illustration 1",
+              "problem": "Rectify the following two-sided errors relating to Credit purchases from Raghu ₹20,000: (i) were not recorded. (ii) were recorded as ₹10,000. (iii) were recorded as ₹25,000. (vi) were posted to Raghav's account. (ix) were recorded through sales book.",
+              "given": "Credit purchases from Raghu = ₹20,000 (Correct entry: Purchases A/c Dr. ₹20,000 To Raghu's A/c ₹20,000).",
+              "formula": "Two-sided error rectification without Suspense Account",
+              "substitution": "(i) Omitted ₹20,000. (ii) Short by ₹20,000 − ₹10,000 = ₹10,000. (iii) Excess by ₹25,000 − ₹20,000 = ₹5,000. (vi) Raghav credited ₹20,000 instead of Raghu. (ix) Wrongly recorded in Sales Book: Raghu Dr. ₹20,000 To Sales ₹20,000.",
+              "calculation": "(i) Purchases A/c Dr. ₹20,000 To Raghu's A/c ₹20,000. (ii) Purchases A/c Dr. ₹10,000 To Raghu's A/c ₹10,000. (iii) Raghu's A/c Dr. ₹5,000 To Purchases A/c ₹5,000. (vi) Raghav's A/c Dr. ₹20,000 To Raghu's A/c ₹20,000. (ix) Sales A/c Dr. ₹20,000, Purchases A/c Dr. ₹20,000 To Raghu's A/c ₹40,000.",
+              "finalAnswer": "(i) Purchases Dr. 20,000 To Raghu 20,000; (ii) Purchases Dr. 10,000 To Raghu 10,000; (iii) Raghu Dr. 5,000 To Purchases 5,000; (vi) Raghav Dr. 20,000 To Raghu 20,000; (ix) Sales Dr. 20,000, Purchases Dr. 20,000 To Raghu 40,000",
+              "unit": "₹",
+              "visual_cue": "Compare (vi) and (ix): posting to wrong account on correct side affects only personal accounts; recording in wrong book reverses the personal account and affects both Sales and Purchases."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Numerical Questions Q4",
+              "pdf_page": 39,
+              "exact_heading": "Numerical Questions — 4",
+              "problem": "Rectify the following errors: (a) Salary paid ₹5,000 was debited to employee's personal account. (b) Rent paid ₹4,000 was posted to landlord's personal account. (c) Goods withdrawn by proprietor for personal use ₹1,000 were debited to sundry expenses account. (d) Cash received from Kohli ₹2,000 was posted to Kapur's account. (e) Cash paid to Babu ₹1,500 was posted to Sabu's account.",
+              "given": "Five two-sided errors where Cash/Purchases A/c is unaffected and only the other account was wrongly debited or credited.",
+              "formula": "Debit the correct account and Credit the wrongly debited account (or vice versa)",
+              "substitution": "(a) Dr. Salary, Cr. Employee's personal A/c. (b) Dr. Rent, Cr. Landlord's personal A/c. (c) Dr. Drawings, Cr. Sundry Expenses A/c. (d) Kapur was wrongly credited ₹2,000 instead of Kohli. (e) Sabu was wrongly debited ₹1,500 instead of Babu.",
+              "calculation": "(a) Salary A/c Dr. ₹5,000 To Employee's personal A/c ₹5,000. (b) Rent A/c Dr. ₹4,000 To Landlord's personal A/c ₹4,000. (c) Drawings A/c Dr. ₹1,000 To Sundry Expenses A/c ₹1,000. (d) Kapur's A/c Dr. ₹2,000 To Kohli's A/c ₹2,000. (e) Babu's A/c Dr. ₹1,500 To Sabu's A/c ₹1,500.",
+              "finalAnswer": "(a) Salary Dr. 5,000 To Employee 5,000; (b) Rent Dr. 4,000 To Landlord 4,000; (c) Drawings Dr. 1,000 To Sundry Exp. 1,000; (d) Kapur Dr. 2,000 To Kohli 2,000; (e) Babu Dr. 1,500 To Sabu 1,500",
+              "unit": "₹",
+              "visual_cue": "In (c), goods withdrawn by proprietor should debit Drawings and credit Purchases; Purchases was already credited, so only debit Drawings and credit Sundry Expenses."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Numerical Questions Q14",
+              "pdf_page": 41,
+              "exact_heading": "Numerical Questions — 14",
+              "problem": "Rectify the following Errors of Principle: (a) Furniture purchased for ₹10,000 wrongly debited to purchases account. (b) Machinery purchased on credit from Raman for ₹20,000 was recorded through purchases book. (c) Repairs on machinery ₹1,400 debited to machinery account. (d) Repairs on overhauling of secondhand machinery purchased ₹2,000 was debited to Repairs account. (e) Sale of old machinery at book value of ₹3,000 was credited to sales account.",
+              "given": "Five Errors of Principle mixing capital and revenue items.",
+              "formula": "Capital Expenditure (Asset purchase, installation, overhauling of secondhand asset) → Asset A/c; Revenue Expenditure (routine repairs) → Repairs A/c",
+              "substitution": "(a) Asset Furniture vs Purchases. (b) Asset Machinery vs Purchases (Raman's Cr. is correct). (c) Routine repairs vs Machinery. (d) Overhauling of secondhand machinery is capital expenditure → Machinery A/c. (e) Sale of old machinery → credit Machinery A/c, not Sales A/c.",
+              "calculation": "(a) Furniture A/c Dr. ₹10,000 To Purchases A/c ₹10,000. (b) Machinery A/c Dr. ₹20,000 To Purchases A/c ₹20,000. (c) Repairs A/c Dr. ₹1,400 To Machinery A/c ₹1,400. (d) Machinery A/c Dr. ₹2,000 To Repairs A/c ₹2,000. (e) Sales A/c Dr. ₹3,000 To Machinery A/c ₹3,000.",
+              "finalAnswer": "(a) Furniture Dr. 10,000 To Purchases 10,000; (b) Machinery Dr. 20,000 To Purchases 20,000; (c) Repairs Dr. 1,400 To Machinery 1,400; (d) Machinery Dr. 2,000 To Repairs 2,000; (e) Sales Dr. 3,000 To Machinery 3,000",
+              "unit": "₹",
+              "visual_cue": "Distinguish (c) routine repairs (revenue) from (d) overhauling of secondhand machinery at purchase (capitalised into Machinery A/c)."
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between Error of Complete Omission and Error of Partial Omission with one example each.",
+            "Why are Errors of Principle not revealed by a Trial Balance, and how do they affect Financial Statements?",
+            "State Box 1 Guiding Principles for: (i) error in books of original entry, (ii) error in posting of subsidiary book individual transactions, and (iii) error in casting of subsidiary books.",
+            "Give two examples of Compensating Errors and explain why they do not disturb the Trial Balance."
+          ],
+          "success_criteria": [
+            "Classify any accounting error accurately as Commission, Omission (complete/partial), Principle, or Compensating.",
+            "Identify immediately whether an error affects the Trial Balance or not.",
+            "Write Wrong Effect, Correct Effect, and Rectifying Journal Entry for any two-sided error without errors in direction or amount.",
+            "Apply capital vs revenue distinction accurately for asset purchases, installation wages, and secondhand machinery overhauling."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Rectification of One-Sided Errors, Suspense Account & Ledger Balancing",
+          "description": "Covers rectification of errors affecting the Trial Balance before preparing Trial Balance (explanatory note in the affected account) and after preparing Trial Balance (using Suspense Account), opening and closing Suspense Account, carrying forward unlocated differences, and solving multi-error NCERT Illustrations and Exercises.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "One-sided errors: casting (overcasting/undercasting), carry-forward errors, balancing, posting to wrong side or wrong amount, omitting an account",
+            "Rectification before Trial Balance: crossing out and initialling (before posting) or explanatory note in the affected ledger account (never erasing or overwriting)",
+            "Suspense Account: temporary account opened by placing Trial Balance difference on the shorter side",
+            "Five-step rectification using Suspense Account (debit for excess credit/short debit; credit for excess debit/short credit; complete with Suspense A/c)",
+            "Next accounting year rectification using Profit and Loss Adjustment Account for nominal accounts"
+          ],
+          "subtopics": [
+            "6.6.2 Rectification of Errors Affecting Trial Balance (Explanatory Note vs Suspense Account)",
+            "Suspense Account Opening, Posting & Disposal (or Carry Forward)",
+            "6.6.3 Rectification of Errors in the Next Accounting Year (P&L Adjustment A/c)",
+            "Compound Errors (Wrong Subsidiary Book + Wrong Posting Amount/Side)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Suspense Account",
+              "definition": "A temporary account in which the difference in the Trial Balance is put on the shorter side so that the Trial Balance tallies and financial statements can be prepared until all one-sided errors are located and rectified.",
+              "si_units": "Temporary Ledger Account in ₹ (disposed of when all errors are rectified)"
+            },
+            {
+              "concept": "Overcasting",
+              "definition": "Totalling a subsidiary book or ledger column at a figure higher than the true total, causing excess debit (for Purchases/Sales Return) or excess credit (for Sales/Purchases Return) in that single account.",
+              "si_units": "One-sided error in ₹"
+            },
+            {
+              "concept": "Undercasting",
+              "definition": "Totalling a subsidiary book or ledger column at a figure lower than the true total, causing short debit or short credit in the corresponding ledger account.",
+              "si_units": "One-sided error in ₹"
+            },
+            {
+              "concept": "Error in Carrying Forward",
+              "definition": "Carrying forward a page total in a subsidiary book to the next page at an incorrect amount; the net effect is an undercasting or overcasting of that subsidiary book's total.",
+              "si_units": "Net undercasting/overcasting in ₹"
+            },
+            {
+              "concept": "Profit and Loss Adjustment Account",
+              "definition": "An account debited or credited in place of nominal accounts (expenses/losses and incomes/gains) when errors committed in the previous accounting year are rectified in the next accounting year, so as not to distort the next year's profit.",
+              "si_units": "Used in Next Accounting Year (₹)"
+            }
+          ],
+          "common_misconceptions": [
+            "Passing a Journal entry with Suspense A/c when errors are rectified BEFORE preparing the Trial Balance — before Trial Balance, one-sided errors are corrected by an explanatory note on the appropriate side of the single affected account.",
+            "Assuming 'Difference as per Trial Balance' goes on the same side of Suspense A/c as the excess in Trial Balance — if Trial Balance has an EXCESS CREDIT of ₹10,000, the DEBIT side of Trial Balance was shorter, so 'To Difference as per trial balance ₹10,000' is placed on the DEBIT side of Suspense A/c.",
+            "Thinking overcasting/undercasting of Purchases or Sales Book affects individual supplier/customer accounts — per Box 1 Rule 11, casting errors affect ONLY the total account (Purchases A/c, Sales A/c, etc.), leaving personal accounts unaffected.",
+            "Expecting Suspense Account to always close to zero — as in Illustration 6, if some one-sided errors remain undetected, Suspense A/c carries a balance forward to the next year."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Section 6.6.2 Solved Examples (a)–(d)",
+              "pdf_page": 20,
+              "exact_heading": "6.6.2 Rectification of Errors Affecting Trial Balance (Using Suspense Account)",
+              "problem": "Rectify the following one-sided errors using Suspense Account: (a) Credit sales to Mohan ₹10,000 were not posted to his account. (b) Credit sales to Mohan ₹10,000 were posted to his account as ₹7,000. (c) Credit sales to Mohan ₹10,000 were posted to his account as ₹12,000. (d) Purchases book overcast by ₹1,000.",
+              "given": "Four one-sided errors affecting a single ledger account each.",
+              "formula": "Short debit / Excess credit → Debit affected account & Credit Suspense A/c; Excess debit / Short credit → Debit Suspense A/c & Credit affected account",
+              "substitution": "(a) Mohan Dr. ₹0 instead of ₹10,000 → short debit ₹10,000. (b) Mohan Dr. ₹7,000 instead of ₹10,000 → short debit ₹3,000. (c) Mohan Dr. ₹12,000 instead of ₹10,000 → excess debit ₹2,000. (d) Purchases A/c debited ₹1,000 extra (suppliers unaffected).",
+              "calculation": "(a) Mohan's A/c Dr. ₹10,000 To Suspense A/c ₹10,000. (b) Mohan's A/c Dr. ₹3,000 To Suspense A/c ₹3,000. (c) Suspense A/c Dr. ₹2,000 To Mohan's A/c ₹2,000. (d) Suspense A/c Dr. ₹1,000 To Purchases A/c ₹1,000.",
+              "finalAnswer": "(a) Mohan Dr. 10,000 To Suspense 10,000; (b) Mohan Dr. 3,000 To Suspense 3,000; (c) Suspense Dr. 2,000 To Mohan 2,000; (d) Suspense Dr. 1,000 To Purchases 1,000",
+              "unit": "₹",
+              "visual_cue": "In (d), individual supplier accounts (Dheru, Chandraprakash, Sachin) are already credited correctly; only Purchases A/c received the overcast total."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Illustration 1 (Parts iv, v, vii, viii) & Illustration 3 (Parts ii, iii)",
+              "pdf_page": 25,
+              "exact_heading": "Illustration 1 & Illustration 3",
+              "problem": "Rectify using Suspense Account: From Illustration 1 (Credit purchases from Raghu ₹20,000): (iv) not posted to his account, (v) posted to his account as ₹2,000, (vii) posted to the debit of Raghu's account, (viii) posted to the debit of Raghav. From Illustration 3 (Depreciation written off on machinery ₹2,000): (ii) not posted to machinery account, (iii) not posted to depreciation account.",
+              "given": "Six one-sided posting errors (omission, wrong amount, wrong side, wrong account + wrong side).",
+              "formula": "Wrong-side posting requires 2 × amount correction in the affected account",
+              "substitution": "Ill.1 (iv) Raghu Cr. omitted ₹20,000. (v) Raghu Cr. short by ₹20,000 − ₹2,000 = ₹18,000. (vii) Raghu Dr. ₹20,000 instead of Cr. ₹20,000 → Cr. ₹40,000. (viii) Raghav Dr. ₹20,000 (reverse via Cr. ₹20,000) and Raghu omitted Cr. ₹20,000. Ill.3 (ii) Machinery Cr. omitted ₹2,000. (iii) Depreciation Dr. omitted ₹2,000.",
+              "calculation": "Ill.1: (iv) Suspense A/c Dr. ₹20,000 To Raghu's A/c ₹20,000; (v) Suspense A/c Dr. ₹18,000 To Raghu's A/c ₹18,000; (vii) Suspense A/c Dr. ₹40,000 To Raghu's A/c ₹40,000; (viii) Suspense A/c Dr. ₹40,000 To Raghav's A/c ₹20,000 To Raghu's A/c ₹20,000. Ill.3: (ii) Suspense A/c Dr. ₹2,000 To Machinery A/c ₹2,000; (iii) Depreciation A/c Dr. ₹2,000 To Suspense A/c ₹2,000.",
+              "finalAnswer": "Ill.1: (iv) ₹20,000, (v) ₹18,000, (vii) ₹40,000, (viii) ₹40,000 (split ₹20,000 each); Ill.3: (ii) Suspense Dr. 2,000 To Machinery 2,000, (iii) Depreciation Dr. 2,000 To Suspense 2,000",
+              "unit": "₹",
+              "visual_cue": "In Ill.3 (journal proper), 'not posted at all' (part i) is 2-sided (no Suspense), whereas 'not posted to Machinery/Depreciation A/c' (parts ii, iii) are 1-sided (use Suspense)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Illustration 4",
+              "pdf_page": 28,
+              "exact_heading": "Illustration 4",
+              "problem": "Trial balance of Anurag did not agree. It showed an excess credit ₹10,000. Anurag put the difference to suspense account. Rectify the following errors and prepare Suspense Account: (i) Sales return book overcast by ₹1,000. (ii) Purchases book was undercast by ₹600. (iii) In the sales book total of page no. 4 was carried forward to page 5 as ₹1,000 instead of ₹1,200 and total of page 8 was carried forward to page 9 as ₹5,600 instead of ₹5,000. (iv) Goods returned to Ram ₹1,000 were recorded through sales book. (v) Credit purchases from M & Co. ₹8,000 were recorded through sales book. (vi) Credit purchases from S & Co. ₹5,000 were recorded through sales book; however, S & Co. were correctly credited. (vii) Salary paid ₹2,000 was debited to employee's personal account.",
+              "given": "Excess credit in Trial Balance = ₹10,000 → Opening Debit balance in Suspense A/c = ₹10,000.",
+              "formula": "Net Carry-Forward Error = Overcasting − Undercasting; Suspense A/c Total Dr. = Total Cr.",
+              "substitution": "(i) Suspense Dr. ₹1,000 To Sales Return ₹1,000. (ii) Purchases Dr. ₹600 To Suspense ₹600. (iii) Carry-forward: p.4→5 undercast ₹200, p.8→9 overcast ₹600 → net overcast ₹600 − ₹200 = ₹400 → Sales Dr. ₹400 To Suspense ₹400. (iv) Sales Dr. ₹1,000 To Return Outwards ₹1,000 (2-sided). (v) Purchases Dr. ₹8,000, Sales Dr. ₹8,000 To M & Co. ₹16,000 (2-sided). (vi) Purchases Dr. ₹5,000, Sales Dr. ₹5,000 To Suspense ₹10,000 (S & Co. already credited). (vii) Salary Dr. ₹2,000 To Employee's personal A/c ₹2,000 (2-sided).",
+              "calculation": "Suspense Account — Debit side: Difference as per Trial Balance ₹10,000 + Sales Return ₹1,000 = ₹11,000. Credit side: Purchases ₹600 + Sales ₹400 + Purchases ₹5,000 + Sales ₹5,000 = ₹11,000. Both sides tally at ₹11,000.",
+              "finalAnswer": "11,000",
+              "unit": "₹ (Suspense Account closed, Dr. = Cr.)",
+              "visual_cue": "Notice (v) vs (vi): when supplier M & Co. was wrongly debited in Sales Book, no Suspense A/c is used; when S & Co. was correctly credited, the ₹10,000 imbalance goes to Suspense A/c."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Illustration 5",
+              "pdf_page": 30,
+              "exact_heading": "Illustration 5",
+              "problem": "Trial balance of Rahul did not agree. Rahul put the difference to suspense account and located: (i) Wages paid for installation of Machinery ₹600 posted to wages account. (ii) Repairs to Machinery ₹400 debited to Machinery account. (iii) Repairs paid for overhauling of second hand machinery purchased ₹1,000 debited to Repairs account. (iv) Own business material ₹8,000 and wages ₹2,000 used for construction of building; no adjustment made. (v) Furniture purchased for ₹5,000 posted to purchase account as ₹500. (vi) Old machinery sold to Karim at book value ₹2,000 recorded through sales book. (vii) Total of sales returns book ₹3,000 not posted to ledger. Rectify and prepare Suspense A/c to ascertain original difference.",
+              "given": "Seven errors (5 two-sided, 2 one-sided affecting Suspense A/c).",
+              "formula": "Original Trial Balance Difference = Balancing figure in Suspense Account",
+              "substitution": "(i) Machinery Dr. ₹600 To Wages ₹600. (ii) Repairs Dr. ₹400 To Machinery ₹400. (iii) Machinery Dr. ₹1,000 To Repairs ₹1,000. (iv) Building Dr. ₹10,000 To Purchases ₹8,000 To Wages ₹2,000. (v) Furniture Dr. ₹5,000 To Purchases ₹500 To Suspense ₹4,500. (vi) Sales Dr. ₹2,000 To Machinery ₹2,000. (vii) Sales Return Dr. ₹3,000 To Suspense ₹3,000.",
+              "calculation": "Suspense Account — Credit side: By Furniture ₹4,500 + By Sales Return ₹3,000 = ₹7,500. Debit side balancing figure: To Difference as per Trial Balance = ₹7,500. Since difference is on the Debit side of Suspense A/c, the Credit side of Trial Balance exceeded the Debit side by ₹7,500.",
+              "finalAnswer": "7,500 excess on the Credit side of Trial Balance",
+              "unit": "₹",
+              "visual_cue": "In (vi), Karim's debit is correct for a credit sale of old machinery, so only Sales A/c is debited and Machinery A/c is credited."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Illustration 6",
+              "pdf_page": 32,
+              "exact_heading": "Illustration 6",
+              "problem": "Trial balance of Anant Ram showed an excess credit of ₹16,000 (put to suspense account). Locate and rectify: (i) Cash received from Mohit ₹4,000 posted to Mahesh as ₹1,000. (ii) Cheque for ₹5,800 received from Arnav in full settlement of ₹6,000 was dishonoured; no entry passed. (iii) ₹800 received from Khanna (earlier written off as bad) credited to his account. (iv) Credit sales to Manav ₹5,000 recorded in purchases book as ₹2,000. (v) Purchases book undercast by ₹1,000. (vi) Repairs on machinery ₹1,600 wrongly debited to Machinery account as ₹1,000. (vii) Goods returned by Nathu ₹3,000 taken into stock; no entry recorded. Prepare Suspense Account.",
+              "given": "Excess credit in Trial Balance = ₹16,000 (Debit in Suspense A/c).",
+              "formula": "Closing Suspense Balance = Total Debit of Suspense A/c − Total Credit of Suspense A/c",
+              "substitution": "(i) Mahesh Dr. ₹1,000, Suspense Dr. ₹3,000 To Mohit ₹4,000. (ii) Arnav Dr. ₹6,000 To Bank ₹5,800 To Discount Allowed ₹200. (iii) Khanna Dr. ₹800 To Bad debts recovered ₹800. (iv) Manav Dr. ₹7,000 To Purchases ₹2,000 To Sales ₹5,000. (v) Purchases Dr. ₹1,000 To Suspense ₹1,000. (vi) Repairs Dr. ₹1,600 To Machinery ₹1,000 To Suspense ₹600. (vii) Sales Return Dr. ₹3,000 To Nathu ₹3,000.",
+              "calculation": "Suspense Account — Debit side: Difference as per TB ₹16,000 + Mohit ₹3,000 = ₹19,000. Credit side: Purchases ₹1,000 + Repairs ₹600 = ₹1,600. Balance c/d (Cr. side) = ₹19,000 − ₹1,600 = ₹17,400 (Debit balance carried forward).",
+              "finalAnswer": "17,400 (Debit balance carried forward in Suspense A/c)",
+              "unit": "₹",
+              "visual_cue": "A non-zero closing balance (₹17,400 Dr.) means some one-sided errors are still undetected and the balance is carried forward to next year."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Illustration 7",
+              "pdf_page": 34,
+              "exact_heading": "Illustration 7",
+              "problem": "Trial balance of Kailash did not agree. Rectify and prepare Suspense A/c to ascertain the difference: (i) Goods withdrawn for personal use ₹500 not recorded. (ii) Discount allowed to Ramesh ₹60 on receiving ₹2,040 not recorded. (iii) Discount received from Rohan ₹50 on paying ₹3,250 not posted at all. (iv) ₹700 received from Khalil (earlier written off as bad) credited to his personal account. (v) Cash received from Govil ₹5,000 posted to his account as ₹500. (vi) Goods returned to Mahesh ₹700 posted to his account as ₹70. (vii) Bill receivable from Narayan ₹1,000 dishonoured and wrongly debited to allowances account as ₹10,000.",
+              "given": "Seven errors (4 two-sided, 3 one-sided affecting Suspense A/c).",
+              "formula": "Original Difference = Balancing figure in Suspense Account",
+              "substitution": "(i) Drawings Dr. ₹500 To Purchases ₹500. (ii) Discount Allowed Dr. ₹60 To Ramesh ₹60. (iii) Rohan Dr. ₹50 To Discount Received ₹50. (iv) Khalil Dr. ₹700 To Bad debts recovered ₹700. (v) Suspense Dr. ₹4,500 To Govil ₹4,500. (vi) Mahesh Dr. ₹630 To Suspense ₹630. (vii) Narayan Dr. ₹1,000, Suspense Dr. ₹9,000 To Allowances ₹10,000.",
+              "calculation": "Suspense Account — Debit side: To Govil ₹4,500 + To Allowances ₹9,000 = ₹13,500. Credit side: By Mahesh ₹630. Balancing figure on Credit side = ₹13,500 − ₹630 = ₹12,870 (Difference as per Trial Balance → ₹12,870 excess debit in Trial Balance).",
+              "finalAnswer": "12,870 (excess debit in Trial Balance)",
+              "unit": "₹",
+              "visual_cue": "In (iii), 'not posted at all' from Cash Book discount column affects both Rohan and Discount Received, so no Suspense A/c is used."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Numerical Questions Q19",
+              "pdf_page": 42,
+              "exact_heading": "Numerical Questions — 19",
+              "problem": "Trial balance of Anuj showed an excess credit of ₹6,000 (put to suspense account). Rectify and prepare Suspense Account: (a) Cash received from Ravish ₹8,000 posted to his account as ₹6,000. (b) Returns inwards book overcast by ₹1,000. (c) Total of sales book ₹10,000 was not posted to Sales account. (d) Credit purchases from Nanak ₹7,000 were recorded in Sales Book; however, Nanak's account was correctly credited. (e) Machinery purchased for ₹10,000 was posted to purchases account as ₹5,000.",
+              "given": "Excess credit in Trial Balance = ₹6,000 → Debit in Suspense A/c = ₹6,000.",
+              "formula": "Total of Suspense A/c = Sum of Debit entries = Sum of Credit entries",
+              "substitution": "(a) Suspense Dr. ₹2,000 To Ravish ₹2,000. (b) Suspense Dr. ₹1,000 To Returns Inwards ₹1,000. (c) Suspense Dr. ₹10,000 To Sales ₹10,000. (d) Purchases Dr. ₹7,000, Sales Dr. ₹7,000 To Suspense ₹14,000. (e) Machinery Dr. ₹10,000 To Purchases ₹5,000 To Suspense ₹5,000.",
+              "calculation": "Suspense Account — Debit side: To Difference as per TB ₹6,000 + To Ravish ₹2,000 + To Returns Inwards ₹1,000 + To Sales ₹10,000 = ₹19,000. Credit side: By Purchases ₹7,000 + By Sales ₹7,000 + By Machinery ₹5,000 = ₹19,000.",
+              "finalAnswer": "19,000",
+              "unit": "₹ (Total of Suspense Account, closed)",
+              "visual_cue": "In (e), Machinery A/c was omitted (Dr. ₹10,000) and Purchases A/c was wrongly debited ₹5,000 (Cr. ₹5,000), leaving ₹5,000 Cr. to Suspense A/c."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 6, Numerical Questions Q24",
+              "pdf_page": 43,
+              "exact_heading": "Numerical Questions — 24",
+              "problem": "Rectify the errors of Khatau and prepare Suspense Account to ascertain the difference in trial balance: (a) Credit sales to Manas ₹16,000 recorded in purchases book as ₹10,000 and posted to debit of Manas as ₹1,000. (b) Furniture purchased from Noor ₹6,000 recorded through purchases book as ₹5,000 and posted to debit of Noor ₹2,000. (c) Goods returned to Rai ₹3,000 recorded through Sales book as ₹1,000. (d) Old machinery sold for ₹2,000 to Maneesh recorded through sales book as ₹1,800 and posted to credit of Manish as ₹1,200. (e) Total of Returns inwards book ₹2,800 posted to Purchase account.",
+              "given": "Five compound errors mixing wrong subsidiary books with wrong posting amounts/sides.",
+              "formula": "Compare Wrong Effect vs Correct Effect for every account in each sub-part",
+              "substitution": "(a) Wrong: Purchases Dr. ₹10,000, Manas Dr. ₹1,000; Correct: Manas Dr. ₹16,000, Sales Cr. ₹16,000 → Manas Dr. ₹15,000, Suspense Dr. ₹11,000 To Purchases ₹10,000 To Sales ₹16,000. (b) Wrong: Purchases Dr. ₹5,000, Noor Dr. ₹2,000; Correct: Furniture Dr. ₹6,000, Noor Cr. ₹6,000 → Furniture Dr. ₹6,000, Suspense Dr. ₹7,000 To Purchases ₹5,000 To Noor ₹8,000. (c) Rai Dr. ₹2,000, Sales Dr. ₹1,000 To Purchases Return ₹3,000. (d) Wrong: Manish Cr. ₹1,200, Sales Cr. ₹1,800; Correct: Maneesh Dr. ₹2,000, Machinery Cr. ₹2,000 → Maneesh Dr. ₹2,000, Manish Dr. ₹1,200, Sales Dr. ₹1,800 To Machinery ₹2,000 To Suspense ₹3,000. (e) Returns Inwards Dr. ₹2,800 To Purchases ₹2,800.",
+              "calculation": "Suspense Account — Debit side: (a) ₹11,000 + (b) ₹7,000 = ₹18,000. Credit side: (d) ₹3,000 + Balancing figure (Difference as per Trial Balance) ₹15,000 = ₹18,000. Balancing figure on Credit side means Trial Balance had ₹15,000 excess debit.",
+              "finalAnswer": "15,000 excess debit in Trial Balance",
+              "unit": "₹",
+              "visual_cue": "In (a) and (b), when a transaction is entered in a wrong book AND posted with a wrong amount/side, treat the book total and the personal account separately!"
+            }
+          ],
+          "concept_questions": [
+            "How are one-sided errors rectified (i) before preparing the Trial Balance, and (ii) after preparing the Trial Balance?",
+            "Why is a Suspense Account opened? Under what circumstances does it still show a balance after rectifying located errors?",
+            "Explain the role of Profit and Loss Adjustment Account when errors are rectified in the next accounting year.",
+            "Why does overcasting of the Sales Book affect only the Sales Account and not individual debtors' accounts?"
+          ],
+          "success_criteria": [
+            "Rectify one-sided errors both before Trial Balance (explanatory note) and after Trial Balance (via Suspense Account).",
+            "Handle compound errors involving both wrong subsidiary books and wrong ledger postings accurately.",
+            "Prepare a complete Suspense Account to either close it out or ascertain the original Trial Balance difference.",
+            "Identify whether an ascertained difference represents excess debit or excess credit in the Trial Balance."
+          ]
+        }
+      ]
+    }
+  ]
+}

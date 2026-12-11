@@ -1,0 +1,403 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Business Studies",
+      "term": "Mid-Term",
+      "chapter_number": 5,
+      "chapter_title": "Emerging Modes of Business",
+      "session_count": 2,
+      "ncert_pdf_filename": "kebs105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-28",
+          "2026-12-29"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "e-Business vs e-Commerce",
+          "B2B, B2C, Intra-B, C2C",
+          "Traditional vs e-Business",
+          "Benefits & Limitations of e-Business",
+          "Online Transaction Steps",
+          "Payment Mechanisms (CoD, Net-banking, Cards, Digital Cash)",
+          "e-Business Security Risks & Cryptography",
+          "IT Act 2000",
+          "Outsourcing (BPO & KPO)"
+        ],
+        "summary_60s": "Emerging modes of business refer to new ways of conducting business driven by digitisation (e-business) and outsourcing (BPO). e-Business is the conduct of industry, trade, and commerce using computer networks; it is broader than e-commerce (which covers only buying, selling, and interactions with customers and suppliers over the internet) because e-business also includes internal functions such as production, inventory, finance, and HR via intranets. Its scope spans B2B (firm-to-firm), B2C (firm-to-customer, plus C2B), Intra-B (within the firm, enabling flexible manufacturing and VPN remote work), and C2C (consumer-to-consumer, e.g., eBay with seller ratings and PayPal). Key benefits include ease of formation, 24 × 7 × 365 convenience, speed (reduced cycle time), global reach, and movement towards a paperless society (supported by the IT Act 2000). Limitations include low personal touch, incongruence between order taking and physical delivery speed, digital divide, anonymity risks, people resistance, and ethical fallouts. Online trading follows three stages — pre-purchase/sale, purchase/sale, and delivery — and uses payment modes such as CoD, cheque, net-banking (IMPS, NEFT, RTGS), credit/debit cards (plastic money), and digital cash. Security concerns cover transaction risks (default on order, delivery, or payment), data storage/transmission risks (VIRUS Levels 1 to 4, hacking — mitigated by anti-virus and cryptography/SSL), and threats to intellectual property and privacy. Alongside digitisation, firms adopt outsourcing (BPO/KPO) to focus on core competencies, reduce costs, and gain efficiency.",
+        "exam_blitz_questions": [
+          {
+            "question": "Distinguish between e-business and e-commerce with an example.",
+            "marks": 3,
+            "pdf_page": 3,
+            "answer": "1. Scope: e-Business is a broader term encompassing all electronically conducted business functions (production, inventory management, product development, accounting, finance, HR, and commerce), whereas e-commerce is a narrower subset covering a firm's interactions with customers and suppliers over the internet.\n2. Network used: e-Business uses both public networks (internet) and private secure networks (intranet), whereas e-commerce primarily uses the internet.\n3. Example: Online buying of books by a customer from an online store is e-commerce (B2C), while using an intranet to coordinate real-time inventory between marketing and production departments is part of e-business."
+          },
+          {
+            "question": "Identify the type of e-business transaction: (a) An automobile company placing component orders with multiple vendors over a computer network, (b) A customer withdrawing cash from an ATM, (c) A consumer selling used textbooks to another student on an online portal.",
+            "marks": 3,
+            "pdf_page": 4,
+            "answer": "(a) B2B Commerce (Business-to-Business): Both parties are business firms interacting over a computer network for procurement and supply.\n(b) B2C Commerce (Business-to-Customers): A bank (business) providing fast electronic service delivery to its customer.\n(c) C2C Commerce (Consumer-to-Consumer): Transaction originates from a consumer and the ultimate destination is also a consumer."
+          },
+          {
+            "question": "State any four differences between traditional business and e-business.",
+            "marks": 4,
+            "pdf_page": 12,
+            "answer": "1. Ease of formation: Traditional business is difficult to form due to procedural requirements; e-business is simple to start.\n2. Physical presence & locational requirements: Traditional business requires physical presence near raw materials or markets; e-business requires neither.\n3. Cost of setting up & operating cost: High in traditional business due to physical facilities and fixed charges; low in e-business due to reliance on networks.\n4. Business process cycle: Sequential (purchase → production → marketing → sales) and longer in traditional business; simultaneous (concurrent) and shorter in e-business."
+          },
+          {
+            "question": "Explain the three types of transaction risks in online trading and how they can be averted.",
+            "marks": 4,
+            "pdf_page": 17,
+            "answer": "1. Default on order taking/giving: Seller denies the customer placed the order or customer denies placing it.\n2. Default on delivery: Goods are not delivered, delivered to the wrong address, or different goods are delivered.\n3. Default on payment: Seller does not receive payment while the customer claims payment was made.\nSafeguards: Verify identity and address at registration (using cookies), obtain order confirmation and payment realisation authorisation, shop on established sites with seller ratings (e.g., eBay), and use SSL encryption for card details."
+          },
+          {
+            "question": "What is cryptography? How does it protect online data transmission?",
+            "marks": 3,
+            "pdf_page": 18,
+            "answer": "Cryptography is the art of protecting information by transforming (encrypting) readable plaintext into an unreadable format called cyphertext during transmission. Only authorised parties possessing the secret key can decipher (decrypt) the cyphertext back into plaintext, preventing interception and misuse of confidential data such as credit card details."
+          },
+          {
+            "question": "Why are firms increasingly opting for Business Process Outsourcing (BPO)? State any three reasons and two limitations.",
+            "marks": 5,
+            "pdf_page": 19,
+            "answer": "Need for outsourcing (BPO): (1) Focusing attention on core competencies while contracting out routine/non-core processes; (2) Quest for efficiency and cost reduction by leveraging specialist vendors; (3) Meeting competitive pressures and customer expectations for better quality and speed.\nLimitations: (1) Confidentiality and data security risks when sharing sensitive business information with external vendors; (2) Ethical concerns such as sweat-shopping (exploiting low-cost labour) and resentment in home countries over job losses."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1",
+          "title": "e-Business Foundations, Scope, Benefits, Limitations & Traditional vs e-Business",
+          "description": "Covers the emergence of digitisation and outsourcing, the distinction between e-business and e-commerce, the four directions of e-business scope (B2B, B2C, Intra-B, C2C), key e-business applications, benefits and limitations of e-business, and a full comparison with traditional business.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Emerging modes of business: digitisation, outsourcing, internationalisation",
+            "e-Business vs e-Commerce",
+            "B2B Commerce (Electronic Data Interchange, multi-vendor networks)",
+            "B2C Commerce (24 × 7 customer contact, ATMs, C2B corollary)",
+            "Intra-B Commerce (Intranet, B2E, e-learning, VPN, flexible manufacturing)",
+            "C2C Commerce (eBay ratings, PayPal intermediary, consumer forums)",
+            "Benefits: ease of formation (networked vs networthed), 24 × 7 × 365 convenience, speed (cycle time), global reach, paperless society",
+            "e-Business applications: e-Procurement, e-Bidding/e-Auction, e-Communication, e-Delivery, e-Trading",
+            "Limitations: low personal touch, order-fulfilment incongruence, digital divide, anonymity risk, people resistance, ethical fallouts",
+            "Traditional Business vs e-Business (Table 5.1)"
+          ],
+          "subtopics": [
+            "5.1 Introduction: Three Trends Shaping Business",
+            "5.2 Meaning of e-Business and e-Business vs e-Commerce",
+            "5.2.1 Scope of e-Business: B2B, B2C, Intra-B, and C2C Commerce",
+            "Box A: Some e-Business Applications",
+            "5.3 Benefits of e-Business",
+            "5.4 Limitations of e-Business",
+            "Table 5.1: Difference between Traditional and e-Business"
+          ],
+          "textbook_definitions": [
+            {
+              "term": "Digitisation",
+              "definition": "The conversion of text, sound, images, video, and other content into a series of ones and zeroes that can be transmitted electronically.",
+              "pdf_page": 2
+            },
+            {
+              "term": "e-Business",
+              "definition": "The conduct of industry, trade and commerce using the computer networks.",
+              "pdf_page": 3
+            },
+            {
+              "term": "e-Commerce",
+              "definition": "A firm's interactions with its customers and suppliers over the internet.",
+              "pdf_page": 3
+            },
+            {
+              "term": "B2B Commerce",
+              "definition": "Electronic commerce transactions where both the parties involved are business firms (business-to-business).",
+              "pdf_page": 4
+            },
+            {
+              "term": "B2C Commerce",
+              "definition": "Electronic commerce transactions having business firms at one end and its customers on the other end (business-to-customers).",
+              "pdf_page": 4
+            },
+            {
+              "term": "Intra-B Commerce",
+              "definition": "Electronic transactions where the parties involved are from within a given business firm, using an intranet to manage internal interactions.",
+              "pdf_page": 6
+            },
+            {
+              "term": "C2C Commerce",
+              "definition": "Electronic commerce where the business originates from the consumer and the ultimate destination is also consumers (consumer-to-consumer).",
+              "pdf_page": 7
+            },
+            {
+              "term": "Cycle Time",
+              "definition": "The time taken to complete a cycle from the origin of demand to its fulfilment.",
+              "pdf_page": 10
+            },
+            {
+              "term": "Digital Divide",
+              "definition": "The division of society on the basis of familiarity and non-familiarity with digital technology.",
+              "pdf_page": 11
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "e-Business and e-commerce mean the exact same thing.",
+              "clarification": "e-Business is much broader than e-commerce. Just as business is broader than commerce, e-business includes e-commerce plus internal electronically conducted functions such as production, inventory management, finance, and HR."
+            },
+            {
+              "misconception": "B2C commerce is strictly one-way traffic from business to consumer.",
+              "clarification": "Its corollary, C2B commerce, is also active — giving consumers freedom to shop at will and use round-the-clock toll-free call centres to make queries or lodge complaints."
+            },
+            {
+              "misconception": "e-Business eliminates the need for physical pre-sampling for all products.",
+              "clarification": "Physical pre-sampling is less feasible for tangible goods, but for digitable products (music, e-books, journals, software, videos), pre-sampling opportunities are tremendous."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Textbook Section 5.2 (e-Business versus e-Commerce)",
+              "pdf_page": 3,
+              "exact_heading": "e-business versus e-commerce",
+              "problem": "A company uses its website to sell apparel directly to consumers and simultaneously uses an internal computer network so its marketing department can send customised design specs directly to the production unit. Classify both activities under e-commerce or e-business and distinguish between the two terms.",
+              "given": "Activity 1: Online sale of apparel to consumers over the internet. Activity 2: Internal coordination between marketing and production departments via intranet.",
+              "formula": "e-Business = e-Commerce (B2B + B2C) + Internal electronic functions (Intra-B)",
+              "substitution": "Activity 1 → Firm-to-customer interaction over the internet → e-Commerce (B2C). Activity 2 → Internal departmental interaction over an intranet → Intra-B (part of e-Business, not e-Commerce).",
+              "calculation": "Step 1: Define e-business as the conduct of industry, trade, and commerce using computer networks. Step 2: Define e-commerce as a firm's interactions with its customers and suppliers over the internet. Step 3: Compare scope — e-business includes e-commerce plus production, inventory management, product development, accounting, finance, and HR.",
+              "finalAnswer": "Activity 1 is e-commerce (and also part of e-business); Activity 2 is exclusively e-business (Intra-B). e-Business is the broader concept, while e-commerce is a subset of e-business.",
+              "unit": "Conceptual Classification",
+              "visual_cue": "Concentric circles: inner circle = e-Commerce (B2B, B2C); outer circle = e-Business (e-Commerce + Intra-B functions)."
+            },
+            {
+              "source": "NCERT Textbook Section 5.2.1 (Scope of e-Business)",
+              "pdf_page": 4,
+              "exact_heading": "5.2.1 Scope of e-Business",
+              "problem": "Classify each scenario into B2B, B2C, Intra-B, or C2C commerce and explain its mechanism: (i) An automobile manufacturer tracks component stock across multiple vendors online; (ii) A customer withdraws cash from an ATM; (iii) Field sales staff submit real-time reports to head office via VPN; (iv) A student sells used reference books on eBay using PayPal.",
+              "given": "Four e-business scenarios involving different pairs of transacting parties.",
+              "formula": "Parties rule: Firm ↔ Firm = B2B; Firm ↔ Consumer = B2C; Within Firm = Intra-B; Consumer ↔ Consumer = C2C",
+              "substitution": "(i) Auto manufacturer (Firm) ↔ Vendors (Firms) → B2B. (ii) Bank (Firm) ↔ Account holder (Consumer) → B2C. (iii) Sales staff ↔ Head office (Same Firm) → Intra-B (B2E). (iv) Student seller ↔ Student buyer (Consumers) → C2C.",
+              "calculation": "Step 1 (B2B): Uses computer networks/EDI to place orders, monitor production/delivery, and make payments across multiple vendors. Step 2 (B2C): ATM speeds up service delivery first while back-end processes follow later. Step 3 (Intra-B): Intranet/VPN allows real-time reporting and remote work ('office goes to employees'). Step 4 (C2C): Seller ratings build trust and PayPal acts as a payment intermediary holding funds until goods are accepted.",
+              "finalAnswer": "(i) B2B Commerce; (ii) B2C Commerce; (iii) Intra-B Commerce (B2E); (iv) C2C Commerce.",
+              "unit": "Scope Classification",
+              "visual_cue": "Four-quadrant map: B2B (Firm ↔ Firm), B2C (Firm ↔ Customer), Intra-B (Dept ↔ Dept / B2E), C2C (Customer ↔ Customer via Intermediary)."
+            },
+            {
+              "source": "NCERT Exercise Short Answer Q1 & Table 5.1",
+              "pdf_page": 12,
+              "exact_heading": "Table 5.1 Difference between Traditional and e-Business",
+              "problem": "State any five key differences between traditional business and e-business based on NCERT Table 5.1.",
+              "given": "Comparison parameters from Table 5.1: Ease of formation, Physical presence, Cost of setting up and operating cost, Business process cycle, and Transaction risk.",
+              "formula": "Basis of Distinction → Traditional Business vs e-Business",
+              "substitution": "1. Ease of formation: Difficult vs Simple. 2. Physical presence: Required vs Not required. 3. Setting-up & operating cost: High (physical facilities & fixed charges) vs Low (network of relationships). 4. Business process & cycle length: Sequential (longer cycle) vs Simultaneous/concurrent (shorter cycle). 5. Transaction risk: Low (arm's length, face-to-face) vs High (distance and anonymity).",
+              "calculation": "Present each basis clearly in parallel contrast to earn full marks in CBSE exams. Additionally note organisational structure (vertical/tall vs horizontal/flat) and human capital (semi-skilled/unskilled vs technically and professionally qualified).",
+              "finalAnswer": "Traditional business relies on physical presence, high fixed costs, hierarchical communication, and sequential cycles with low transaction risk, whereas e-business is simple to form, location-independent, low-cost, flat-structured, and simultaneous with higher transaction risk.",
+              "unit": "Comparative Analysis",
+              "visual_cue": "Two-column comparison table contrasting Traditional (Tall/Sequential/Physical) vs e-Business (Flat/Simultaneous/Virtual)."
+            },
+            {
+              "source": "NCERT Exercise Long Answer Q5 & Sections 5.3–5.4",
+              "pdf_page": 9,
+              "exact_heading": "5.3 Benefits of e-Business & 5.4 Limitations of e-Business",
+              "problem": "Discuss the benefits and limitations of the electronic mode of doing business. Are these limitations severe enough to restrict its scope? Give reasons for your answer.",
+              "given": "Benefits (Section 5.3): Ease of formation, 24 × 7 × 365 convenience, speed, global reach, paperless society. Limitations (Section 5.4): Low personal touch, order-fulfilment incongruence, digital divide, anonymity risk, people resistance, ethical fallouts.",
+              "formula": "Net Assessment = Strategic Benefits − Mitigable Limitations",
+              "substitution": "Benefits: 'Networked' beats 'networthed' (low investment); reduced cycle time via parallel processes; boundary-less global access; IT Act 2000 enables paperless governance. Limitations: Lack of warmth for high-touch goods (garments); physical delivery lag; computer literacy requirement (digital divide); hacking/virus/impersonation; employee stress; electronic eye privacy concerns.",
+              "calculation": "Step 1: List 4 to 5 core benefits with brief explanations. Step 2: List 4 to 5 key limitations. Step 3: Evaluate severity (PDF Page 13 box 'Despite limitations, e-commerce is the way'): Most limitations are being actively overcome — interactive websites reduce low touch, faster telecom improves speed, and ~150 community telecentre projects in rural India bridge the digital divide.",
+              "finalAnswer": "No, the limitations are not severe enough to restrict e-business scope because technological improvements (interactive sites, encryption) and rural telecentres are steadily overcoming them.",
+              "unit": "Evaluative Answer (6 Marks)",
+              "visual_cue": "Balance scale showing 5 Benefits outweighing 6 Mitigable Limitations."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Explain the meaning of 'networked individuals and firms are more efficient than networthed individuals'.",
+              "type": "Short Answer",
+              "marks": 3,
+              "pdf_page": 9,
+              "answer": "It means that in e-business, having strong business contacts and electronic networks (like an online aggregator routing orders to partner restaurants) matters more than owning huge physical capital or net worth."
+            },
+            {
+              "question": "Briefly explain any three e-business applications from Box A: e-Procurement, e-Bidding, and e-Trading.",
+              "type": "Short Answer",
+              "marks": 3,
+              "pdf_page": 10,
+              "answer": "1. e-Procurement: Internet-based B2B sales transactions including reverse auctions and digital marketplaces.\n2. e-Bidding/e-Auction: Online bidding ('quote your price') and e-tendering for goods and services.\n3. e-Trading: Online buying and selling of shares and other financial instruments."
+            },
+            {
+              "question": "What is meant by 'digital divide' in the context of e-business limitations?",
+              "type": "Very Short Answer",
+              "marks": 1,
+              "pdf_page": 11,
+              "answer": "Digital divide refers to the division of society on the basis of familiarity and non-familiarity with digital technology and computers."
+            }
+          ],
+          "success_criteria": [
+            "Accurately distinguish e-business from e-commerce with examples.",
+            "Classify any given scenario into B2B, B2C, Intra-B, or C2C commerce.",
+            "Recall at least 6 bases of distinction between traditional business and e-business from Table 5.1.",
+            "Explain 5 benefits and 6 limitations of e-business and justify why e-commerce continues to grow."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2",
+          "title": "Online Transactions, Payment Mechanisms, Security Risks & Outsourcing (BPO/KPO)",
+          "description": "Covers the three stages and step-by-step customer process of online trading, payment mechanisms, e-business security risks (transaction, data storage/transmission, IP/privacy) and safeguards (SSL, cryptography, anti-virus), resource requirements, IT Act 2000 provisions, and Outsourcing (BPO/KPO).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Three stages of online transactions: Pre-purchase/sale, Purchase/sale, Delivery",
+            "Online shopping steps: Registration (password-protected account), Placing an order (shopping cart), Payment mechanism",
+            "Payment mechanisms: Cash-on Delivery (CoD), Cheque, Net-banking (IMPS, NEFT, RTGS), Credit/Debit Cards (plastic money), Digital Cash",
+            "Transaction risks: Default on order taking/giving, Default on delivery, Default on payment",
+            "Cookies and established shopping sites (eBay ratings) as safeguards",
+            "Data storage & transmission risks: VIRUS (Vital Information Under Siege, Levels 1 to 4) and Hacking",
+            "Cryptography (plaintext → encryption → cyphertext → decryption) and Secure Sockets Layer (SSL)",
+            "Threat to Intellectual Property and Privacy (junk mail/spam)",
+            "Information Technology Act 2000 (Sections 4, 5, 6-1, 7-1)",
+            "Resources required for e-business (hardware, software, website)",
+            "Outsourcing (BPO & KPO): need, scope (verticals, horizontals, captive BPO units, call centres), and limitations (sweat-shopping, confidentiality)"
+          ],
+          "subtopics": [
+            "5.5 Online Transactions: Stages and Shopping Steps",
+            "Payment Mechanisms in Online Transactions",
+            "Box: Information Technology Act 2000 Provisions",
+            "5.6 Security and Safety of e-Transactions: e-Business Risks",
+            "5.7 Resources Required for Successful e-Business Implementation",
+            "Key Terms, Summary & NCERT Exercises on Outsourcing (BPO/KPO)"
+          ],
+          "textbook_definitions": [
+            {
+              "term": "Shopping Cart",
+              "definition": "An online record of what a customer has picked up while browsing the online store, allowing items to be added or removed before checkout.",
+              "pdf_page": 15
+            },
+            {
+              "term": "Digital Cash",
+              "definition": "A form of electronic currency that exists only in cyberspace, having no real physical properties but offering the ability to use real currency in an electronic format.",
+              "pdf_page": 16
+            },
+            {
+              "term": "Risk (in e-Transactions)",
+              "definition": "The probability of any mishappening that can result into financial, reputational or psychological losses to the parties involved in a transaction.",
+              "pdf_page": 16
+            },
+            {
+              "term": "VIRUS",
+              "definition": "Vital Information Under Siege — a program (a series of commands) which replicates itself on other computer systems, ranging from Level-1 annoyance to Level-4 complete system destruction.",
+              "pdf_page": 18
+            },
+            {
+              "term": "Cryptography",
+              "definition": "The art of protecting information by transforming it (encrypting it) into an unreadable format called 'cyphertext', which only holders of a secret key can decipher into 'plaintext'.",
+              "pdf_page": 18
+            },
+            {
+              "term": "Website",
+              "definition": "A firm's location on the world wide web (www); an online embodiment of all the content that a firm may like to provide to others.",
+              "pdf_page": 18
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Credit cards and debit cards work identically in online transactions.",
+              "clarification": "A credit card allows purchases on credit (the issuing bank pays the seller and the buyer repays later, often in instalments), whereas a debit card deducts the amount electronically up to the balance already lying in the holder's bank account."
+            },
+            {
+              "misconception": "All computer viruses cause total system failure.",
+              "clarification": "NCERT classifies virus impacts into four levels: Level-1 (on-screen annoyance), Level-2 (disruption of functioning), Level-3 (damage to target data files), and Level-4 (complete destruction of the system)."
+            },
+            {
+              "misconception": "All three stages of an online transaction happen purely electronically for every product.",
+              "clarification": "Pre-purchase/sale and purchase/sale involve information flow over the internet, but the delivery stage requires physical shipment except for information-intensive products like software, music, or e-books."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Exercise Long Answer Q2 & Section 5.5",
+              "pdf_page": 15,
+              "exact_heading": "5.5 Online Transactions",
+              "problem": "Elaborate the stages and step-by-step process involved in online trading from a customer's standpoint.",
+              "given": "Three operational stages (pre-purchase/sale, purchase/sale, delivery) and three customer execution steps (registration, placing an order, payment mechanism).",
+              "formula": "Stage 1 (Pre-purchase/sale) → Stage 2 (Purchase/sale: Registration → Order → Payment) → Stage 3 (Delivery)",
+              "substitution": "Step 1 Registration: Fill registration form to create a password-protected account. Step 2 Placing an order: Pick and drop items into the shopping cart, then checkout. Step 3 Payment mechanism: Choose CoD, cheque, net-banking, card, or digital cash.",
+              "calculation": "1. Pre-purchase/sale stage involves advertising and information-seeking by the buyer. 2. Purchase/sale stage covers price negotiation, closing the deal, and payment via registration, shopping cart checkout, and payment authorisation. 3. Delivery stage completes physical shipment (or instant online delivery for software/music).",
+              "finalAnswer": "Online trading progresses through Pre-purchase/sale, Purchase/sale (Registration, Placing an Order via Shopping Cart, Payment Mechanism), and Delivery.",
+              "unit": "Process Steps (5–6 Marks)",
+              "visual_cue": "Flowchart: Advertise/Search → Register (Password) → Shopping Cart → Checkout & Pay → Delivery."
+            },
+            {
+              "source": "NCERT Textbook Section 5.5(iii)",
+              "pdf_page": 15,
+              "exact_heading": "Payment mechanism",
+              "problem": "A buyer purchases a laptop worth ₹45,000 online and wants to compare the available payment mechanisms before checking out. Explain the five payment mechanisms described in NCERT.",
+              "given": "Order value = ₹45,000; five NCERT payment options.",
+              "formula": "Payment Modes = {CoD, Cheque, Net-banking Transfer, Credit/Debit Cards, Digital Cash}",
+              "substitution": "1. Cash-on Delivery (CoD): Pay ₹45,000 in cash at physical delivery. 2. Cheque: Vendor picks up cheque; goods delivered upon realisation. 3. Net-banking Transfer: Electronic transfer via IMPS, NEFT, or RTGS. 4. Credit/Debit Cards ('plastic money'): Credit card pays on credit via issuing bank; Debit card deducts ₹45,000 immediately from bank balance (processed via SSL). 5. Digital Cash: Cyber currency issued by a bank against pre-paid amount using special software.",
+              "calculation": "Evaluate security and speed: Net-banking and Cards offer instant authorisation (cards account for nearly 95% of online purchases per NCERT, protected by SSL); CoD and Cheque avoid sharing card details online but delay settlement.",
+              "finalAnswer": "The five NCERT payment mechanisms are Cash-on Delivery, Cheque, Net-banking Transfer (IMPS/NEFT/RTGS), Credit or Debit Cards (plastic money), and Digital Cash.",
+              "unit": "₹ (INR) & Payment Modes",
+              "visual_cue": "Five-branch tree from Checkout: Physical (CoD, Cheque) vs Electronic (Net-banking, Plastic Money, Digital Cash)."
+            },
+            {
+              "source": "NCERT Exercise Short Answer Q3 & Section 5.6",
+              "pdf_page": 16,
+              "exact_heading": "5.6 Security and Safety of e-Transactions: e-Business Risks",
+              "problem": "Describe the three categories of e-business security risks — transaction risks, data storage and transmission risks, and threats to intellectual property and privacy — along with their safeguards.",
+              "given": "Section 5.6 classification of online risks and technical/procedural safeguards.",
+              "formula": "e-Business Risks = Transaction Risks + Data Storage/Transmission Risks + IP & Privacy Risks",
+              "substitution": "1. Transaction Risks: Default on order taking/giving, default on delivery, default on payment → Safeguard via identity/address verification (cookies), order/payment authorisation, established sites (eBay ratings), SSL. 2. Data Storage & Transmission Risks: VIRUS (Levels 1 to 4) and hacking/interception → Safeguard via updated anti-virus scanning and cryptography (plaintext → cyphertext using secret key). 3. IP & Privacy Risks: Open internet allows copying of content and sharing of personal data → Leads to junk mail/spam.",
+              "calculation": "Detail each risk category with exact NCERT terminology (e.g., VIRUS = Vital Information Under Siege; cryptography converts plaintext to cyphertext; SSL = Secure Sockets Layer).",
+              "finalAnswer": "e-Business faces Transaction, Data Storage/Transmission, and IP/Privacy risks, mitigated by cookies/verification, updated anti-virus software, cryptography, and SSL encryption.",
+              "unit": "Risk & Safeguard Matrix (4–5 Marks)",
+              "visual_cue": "Three-pillar risk shield: Transaction (Verification/SSL), Data (Anti-virus/Cryptography), IP & Privacy (Data protection)."
+            },
+            {
+              "source": "NCERT Exercise Long Answer Q1 & Q3; Summary & Key Terms",
+              "pdf_page": 19,
+              "exact_heading": "EXERCISES — Long Answer Questions 1 & 3 (Outsourcing: BPO/KPO)",
+              "problem": "Why are e-business and outsourcing referred to as emerging modes of business? Evaluate the need for outsourcing (BPO/KPO) and discuss its limitations.",
+              "given": "NCERT Sections 5.1 (Introduction), Key Terms (PDF Page 18), Summary (PDF Page 19), and Long Answer Q1 & Q3 (PDF Page 20).",
+              "formula": "Emerging Modes = Digitisation (e-Business) + Contracting Out (Outsourcing: BPO/KPO)",
+              "substitution": "Why 'emerging': These trends are happening here and now and continue to evolve due to internal quests for efficiency and external competitive pressures and demanding customers. Need for Outsourcing (BPO = Business Process Outsourcing; KPO = Knowledge Process Outsourcing): (1) Focus on core competencies; (2) Quest for efficiency and cost reduction; (3) Growth through alliance and access to specialised expertise (verticals, horizontals, captive BPO units, call centres); (4) Economic development — India gains employment, capability building, exports, and GDP. Limitations: (1) Confidentiality and data security risks; (2) Sweat-shopping (exploiting low-cost labour); (3) Ethical concerns and resentment in home countries over job losses.",
+              "calculation": "Structure the 6-mark answer into three clear blocks: (a) Meaning & reason for 'emerging' tag, (b) 4 points on Need/Scope of BPO/KPO, and (c) 3 points on Limitations of outsourcing.",
+              "finalAnswer": "e-Business and outsourcing are emerging modes because they continuously reshape business delivery; outsourcing (BPO/KPO) helps firms focus on core competence and cut costs, though it carries confidentiality, ethical, and sweat-shopping concerns.",
+              "unit": "Long Answer (6 Marks)",
+              "visual_cue": "Core vs Non-Core split: Firm retains Core Competence → Outsources Non-Core Processes to BPO/KPO."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "List any two provisions of the Information Technology Act 2000 that support a paperless society.",
+              "type": "Short Answer",
+              "marks": 3,
+              "pdf_page": 14,
+              "answer": "1. Legal recognition of electronic records (Section 4): Information in electronic form satisfies legal requirements for written/printed records if accessible for subsequent reference.\n2. Legal recognition of digital signatures (Section 5): Authentication via prescribed digital signature satisfies legal signature requirements."
+            },
+            {
+              "question": "Explain the four levels of computer virus impact mentioned in NCERT.",
+              "type": "Short Answer",
+              "marks": 3,
+              "pdf_page": 18,
+              "answer": "Level-1: Mere annoyance via on-screen display.\nLevel-2: Disruption of functioning.\nLevel-3: Damage to target data files.\nLevel-4: Complete destruction of the system."
+            },
+            {
+              "question": "What are 'cookies' in online transactions?",
+              "type": "Very Short Answer",
+              "marks": 1,
+              "pdf_page": 17,
+              "answer": "Cookies are digital identifiers similar to telephone caller IDs that help sellers verify a customer's name, address, and previous purchase payment record."
+            }
+          ],
+          "success_criteria": [
+            "Explain the three stages and customer execution steps of online trading in exact sequence.",
+            "Differentiate all five NCERT payment mechanisms including Credit vs Debit cards and Digital Cash.",
+            "Classify e-business security risks and match each to its technical or procedural safeguard.",
+            "Evaluate the need, scope, and limitations of Business Process Outsourcing (BPO/KPO)."
+          ]
+        }
+      ]
+    }
+  ]
+}

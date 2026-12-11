@@ -1,0 +1,602 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Final-Term",
+      "chapter_number": 10,
+      "chapter_title": "Thermal Properties of Matter",
+      "session_count": 3,
+      "ncert_pdf_filename": "keph203.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-10-27",
+          "2026-10-29",
+          "2026-11-03"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Temperature Scales & Thermal Expansion",
+          "Calorimetry & Latent Heat",
+          "Conduction, Convection & Radiation",
+          "Wien's Law, Stefan's Law & Newton's Cooling"
+        ],
+        "summary_60s": [
+          "Temperature conversions: (t_F − 32) ÷ 180 = t_C ÷ 100 and T(K) = t_C + 273.15; triple point of water = 273.16 K at 6.11 × 10⁻³ Pa.",
+          "Thermal expansion: Δl ÷ l = α_l ΔT, ΔA ÷ A = 2α_l ΔT, ΔV ÷ V = 3α_l ΔT (α_v = 3α_l); water shows anomalous expansion between 0 °C and 4 °C with maximum density at 4 °C.",
+          "Calorimetry: Heat lost = Heat gained (isolated system); sensible heat Q = msΔT and latent heat of phase change Q = mL (L_f = 3.33 × 10⁵ J kg⁻¹, L_v = 22.6 × 10⁵ J kg⁻¹ for water).",
+          "Heat transfer: Steady-state conduction H = KA(T_C − T_D) ÷ L; convection involves bulk fluid motion; radiation requires no medium.",
+          "Blackbody & cooling laws: Wien's displacement law λ_m T = 2.9 × 10⁻³ m K; Stefan-Boltzmann law H = eσA(T⁴ − T_s⁴); Newton's law of cooling −dQ ÷ dt = k(T₂ − T₁) for small ΔT."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Thermal Properties of Matter))\n    Thermometry & Expansion\n      Celsius, Fahrenheit & Kelvin Scales\n      Linear, Area & Volume Expansion (α_v = 3α_l)\n      Thermal Stress & Anomalous Expansion of Water\n    Calorimetry & Phase Change\n      Specific Heat s & Molar Heat C\n      Principle of Calorimetry\n      Melting, Boiling, Sublimation & Regelation\n      Latent Heat of Fusion & Vaporisation\n    Heat Transfer\n      Conduction H = KA(T_C - T_D) ÷ L\n      Natural & Forced Convection\n      Radiation, Wien's Law & Stefan's Law\n      Newton's Law of Cooling",
+        "exam_blitz_questions": [
+          {
+            "question": "Why do lakes and ponds freeze from the top surface downwards rather than from the bottom upwards in cold winters?",
+            "answer": "Water has maximum density at 4 °C (anomalous expansion between 0 °C and 4 °C); water cooled below 4 °C becomes lighter, stays at the surface, and freezes there, insulating aquatic life below.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for maximum density of water at 4 °C",
+              "0.5m for colder water (< 4 °C) being less dense and staying at the top"
+            ]
+          },
+          {
+            "question": "Why are burns caused by steam at 100 °C much more severe than burns caused by boiling water at 100 °C?",
+            "answer": "Because 1 kg of steam at 100 °C carries 22.6 × 10⁵ J (540 kcal) of extra latent heat of vaporisation compared to 1 kg of water at 100 °C.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for latent heat of vaporisation",
+              "0.5m for 22.6 × 10⁵ J kg⁻¹ extra heat released on condensation"
+            ]
+          },
+          {
+            "question": "State Wien's displacement law and write the value of Wien's constant.",
+            "answer": "The wavelength λ_m corresponding to maximum radiant intensity emitted by a blackbody is inversely proportional to its absolute temperature: λ_m T = constant = 2.9 × 10⁻³ m K.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for λ_m T = constant",
+              "0.5m for 2.9 × 10⁻³ m K"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "10.1–10.5 Temperature Scales, Ideal Gas Thermometer & Thermal Expansion",
+          "description": "Connects Celsius, Fahrenheit, and Kelvin scales via fixed points and absolute zero (−273.15 °C). Derives α_v = 3α_l, analyzes thermal stress in constrained rods, and explains the anomalous expansion of water.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Temperature Scale Conversions & Constant-Volume Gas Thermometer",
+            "Linear, Area & Volume Thermal Expansion (α_v = 3α_l) & Thermal Stress",
+            "Anomalous Expansion of Water & Ecological Impact"
+          ],
+          "subtopics": [
+            "10.2 Temperature and heat",
+            "10.3 Measurement of temperature",
+            "10.4 Ideal-gas equation and absolute temperature",
+            "10.5 Thermal expansion (Linear, area, volume, water anomaly, thermal stress)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Temperature Scale Conversions & Constant-Volume Gas Thermometer",
+              "diagram_title": "Benchmark Temperatures Across Kelvin, Celsius & Fahrenheit",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  K[\"Kelvin Scale: 0 K (Abs Zero) | 273.15 K (Ice) | 273.16 K (Triple Pt) | 373.15 K (Steam)\"] <-->|\"T = t_C + 273.15\"| C[\"Celsius Scale: -273.15 °C | 0 °C | 0.01 °C | 100 °C\"]\n  C <-->|\"t_F = (9÷5)t_C + 32\"| F[\"Fahrenheit Scale: -459.69 °F | 32 °F | 32.02 °F | 212 °F\"]",
+              "what_to_explain": "Highlight why the triple point of water (273.16 K) is the unique modern thermometric fixed point.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Linear, Area & Volume Thermal Expansion (α_v = 3α_l) & Thermal Stress",
+              "diagram_title": "1D, 2D & 3D Expansion Coefficients and Thermal Stress",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  L[\"Linear: Δl ÷ l = α_l ΔT\"] --> A[\"Area: ΔA ÷ A = β ΔT = 2α_l ΔT\"]\n  L --> V[\"Volume: ΔV ÷ V = γ ΔT = 3α_l ΔT\"]\n  V --> G[\"Ideal Gas (const P): α_v = 1 ÷ T\"]\n  L -->|\"Ends Rigidly Clamped\"| S[\"Thermal Stress = Y (Δl ÷ l) = Y α_l ΔT\"]",
+              "what_to_explain": "Show how α_v = 3α_l arises by dropping higher-order (Δl)² terms and how clamping ends converts free strain into compressive stress.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Anomalous Expansion of Water & Ecological Impact",
+              "diagram_title": "Volume & Density Anomaly of Water Between 0 °C and 10 °C",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> Cooling10to4: Water cools from 10 °C to 4 °C\n  Cooling10to4 --> MaxDensity4: Volume shrinks -> Density peaks at 1.000 g cm⁻³ at 4 °C (sinks)\n  MaxDensity4 --> Cooling4to0: Water cools from 4 °C to 0 °C\n  Cooling4to0 --> SurfaceFreeze: Volume EXPANDS -> Density drops -> Stays at top & freezes at 0 °C",
+              "what_to_explain": "Trace the density inversion at 4 °C that protects aquatic life beneath surface ice.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Heat",
+              "definition": "The form of energy transferred between two (or more) systems or a system and its surroundings by virtue of temperature difference.",
+              "si_units": "joule (J)"
+            },
+            {
+              "concept": "Coefficient of Linear Expansion (α_l)",
+              "definition": "The fractional change in length per unit rise in temperature: α_l = (Δl ÷ l) ÷ ΔT.",
+              "si_units": "K⁻¹ or °C⁻¹"
+            },
+            {
+              "concept": "Coefficient of Volume Expansion (α_v)",
+              "definition": "The fractional change in volume per unit rise in temperature: α_v = (ΔV ÷ V) ÷ ΔT (= 3α_l for isotropic solids).",
+              "si_units": "K⁻¹ or °C⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "When a metal sheet with a circular hole is heated (Exercise 10.8), the diameter of the hole EXPANDS just like a solid disc of the same material—it does NOT shrink!",
+            "For an ideal gas at constant pressure, the coefficient of volume expansion is NOT constant; it varies inversely with absolute temperature: α_v = 1 ÷ T."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 207,
+              "exact_heading": "Example 10.2",
+              "problem": "A blacksmith fixes an iron ring on the rim of the wooden wheel of a horse cart. The diameter of the rim and the iron ring are 5.243 m and 5.231 m, respectively at 27 °C. To what temperature should the ring be heated so as to fit the rim of the wheel? (α_l for iron = 1.20 × 10⁻⁵ K⁻¹).",
+              "given": "T₁ = 27 °C, L_T1 = 5.231 m, L_T2 = 5.243 m, α_l = 1.20 × 10⁻⁵ K⁻¹.",
+              "formula": "L_T2 = L_T1 [1 + α_l (T₂ − T₁)]",
+              "substitution": "5.243 = 5.231 [1 + 1.20 × 10⁻⁵ (T₂ − 27)]",
+              "calculation": "ΔL = 5.243 − 5.231 = 0.012 m. T₂ − 27 = 0.012 ÷ (5.231 × 1.20 × 10⁻⁵) = 0.012 ÷ (6.2772 × 10⁻⁵) = 191.2 °C → T₂ = 27 + 191.2 = 218.2 °C ≈ 218 °C.",
+              "finalAnswer": "218",
+              "unit": "°C",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Computes required linear expansion ΔL = 0.012 m and divides by L₁ α_l to find ΔT.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  D[\"ΔL = 5.243 - 5.231 = 0.012 m\"] --> DT[\"ΔT = 0.012 ÷ (5.231 × 1.20×10⁻⁵) = 191.2 °C\"]\n  DT --> T2[\"T₂ = 27 + 191.2 = 218 °C\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 224,
+              "exact_heading": "Exercise 10.9",
+              "problem": "A brass wire 1.8 m long at 27 °C is held taut with little tension between two rigid supports. If the wire is cooled to a temperature of −39 °C, what is the tension developed in the wire, if its diameter is 2.0 mm? (α_brass = 2.0 × 10⁻⁵ K⁻¹, Y_brass = 0.91 × 10¹¹ Pa).",
+              "given": "L = 1.8 m, T₁ = 27 °C, T₂ = −39 °C → |ΔT| = 66 K, radius r = 1.0 mm = 1.0 × 10⁻³ m → A = πr² = 3.1416 × 10⁻⁶ m², α = 2.0 × 10⁻⁵ K⁻¹, Y = 0.91 × 10¹¹ Pa.",
+              "formula": "Thermal tension F = Y A α |ΔT|",
+              "substitution": "F = (0.91 × 10¹¹ Pa) × (3.1416 × 10⁻⁶ m²) × (2.0 × 10⁻⁵ K⁻¹) × 66 K",
+              "calculation": "F = 0.91 × 3.1416 × 2.0 × 66 × 10⁰ = 377.4 N ≈ 3.8 × 10² N.",
+              "finalAnswer": "3.8 × 10²",
+              "unit": "N",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Converts thermal contraction strain α|ΔT| into tensile force F = YAα|ΔT|.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  DT[\"|ΔT| = 27 - (-39) = 66 K\"] --> E[\"Strain = α|ΔT| = 1.32 × 10⁻³\"]\n  E --> F[\"Tension F = Y × A × Strain = 3.8 × 10² N\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Show that the coefficient of area expansion of a rectangular metal plate is twice its coefficient of linear expansion.",
+            "Why is invar used in making pendulum clocks and precision measuring scales?",
+            "At what temperature do the Celsius and Fahrenheit scales give the exact same numerical reading?",
+            "Why are small gaps left between consecutive sections of railway tracks?"
+          ],
+          "success_criteria": "Student converts temperatures across K/°C/°F scales and solves linear/volume expansion and thermal stress problems."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "10.6–10.8 Specific Heat Capacity, Calorimetry & Change of State",
+          "description": "Defines specific heat capacity s and molar specific heat C, applying the Principle of Calorimetry to mixtures. Analyzes phase transitions (melting, boiling, sublimation, regelation), phase diagrams, and latent heat Q = mL.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Specific Heat Capacity (s) & Principle of Calorimetry",
+            "Change of State, Regelation & Triple Point Phase Diagram",
+            "Latent Heat of Fusion (L_f) and Vaporisation (L_v)"
+          ],
+          "subtopics": [
+            "10.6 Specific heat capacity",
+            "10.7 Calorimetry (Example 10.3)",
+            "10.8 Change of state (Melting, boiling, regelation, sublimation, triple point)",
+            "10.8.1 Latent heat (Examples 10.4, 10.5)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Specific Heat Capacity (s) & Principle of Calorimetry",
+              "diagram_title": "Heat Balance Protocol in Calorimetry",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  H[\"Hot Body (m₁, s₁, T₁)\"] -->|\"Loses Heat m₁s₁(T₁ - T_f)\"| EQ{\"Isolated System Equilibrium T_f\"}\n  C[\"Cold Water + Calorimeter\"] -->|\"Gains Heat (m_w s_w + m_c s_c)(T_f - T₂)\"| EQ\n  EQ --> S[\"Equate: Heat Lost = Heat Gained\"]",
+              "what_to_explain": "Remind students to always include the heat absorbed by the copper/aluminium calorimeter vessel alongside the water.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Change of State, Regelation & Triple Point Phase Diagram",
+              "diagram_title": "Heating Curve of Water: Sensible Heat Slopes vs Latent Plateaus",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "plot_mathematical_graph",
+              "mermaid_kind": null,
+              "what_to_make": "Plots temperature (°C) vs cumulative heat added: sloped rise for ice (−12 °C to 0 °C), horizontal plateau at 0 °C (fusion L_f), sloped rise for water (0 °C to 100 °C), and horizontal plateau at 100 °C (vaporisation L_v).",
+              "what_to_explain": "Point out why temperature stays strictly constant during phase transitions: supplied heat breaks intermolecular bonds rather than raising molecular kinetic energy.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  -20,
+                  120
+                ],
+                "formulas": [],
+                "points": [
+                  {
+                    "x": 1,
+                    "y": 0,
+                    "label": "Melting Starts (0°C)"
+                  },
+                  {
+                    "x": 2.5,
+                    "y": 0,
+                    "label": "All Melted"
+                  },
+                  {
+                    "x": 4.5,
+                    "y": 100,
+                    "label": "Boiling Starts (100°C)"
+                  },
+                  {
+                    "x": 9.5,
+                    "y": 100,
+                    "label": "All Steam"
+                  }
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      -12
+                    ],
+                    "to": [
+                      1,
+                      0
+                    ],
+                    "color": "#2563eb"
+                  },
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      2.5,
+                      0
+                    ],
+                    "color": "#dc2626"
+                  },
+                  {
+                    "from": [
+                      2.5,
+                      0
+                    ],
+                    "to": [
+                      4.5,
+                      100
+                    ],
+                    "color": "#16a34a"
+                  },
+                  {
+                    "from": [
+                      4.5,
+                      100
+                    ],
+                    "to": [
+                      9.5,
+                      100
+                    ],
+                    "color": "#dc2626"
+                  }
+                ],
+                "vectors": [],
+                "bars": []
+              }
+            },
+            {
+              "concept_title": "Latent Heat of Fusion (L_f) and Vaporisation (L_v)",
+              "diagram_title": "Phase Change Processes & Pressure Effects",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Phase Transitions))\n    Solid <-> Liquid\n      Melting / Fusion (Q = mL_f)\n      Regelation: Pressure lowers melting point of ice\n    Liquid <-> Vapour\n      Vaporisation / Boiling (Q = mL_v)\n      Higher pressure raises boiling point (Pressure cooker)\n      Lower pressure lowers boiling point (High altitude)\n    Solid <-> Vapour\n      Sublimation (Dry ice, Iodine)\n    Triple Point\n      Solid, Liquid & Vapour coexist in equilibrium\n      Water: 273.16 K and 6.11 × 10⁻³ Pa",
+              "what_to_explain": "Connect pressure dependence of melting point (regelation) and boiling point (pressure cookers vs mountains) to everyday phenomena.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Specific Heat Capacity (s)",
+              "definition": "The amount of heat per unit mass absorbed or given off by a substance to change its temperature by one unit without phase change: s = (1 ÷ m)(ΔQ ÷ ΔT).",
+              "si_units": "J kg⁻¹ K⁻¹"
+            },
+            {
+              "concept": "Regelation",
+              "definition": "The phenomenon in which ice melts under increased pressure (lowering its melting point) and refreezes once the pressure is removed.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Latent Heat (L)",
+              "definition": "The amount of heat per unit mass transferred during a change of state of a substance at constant temperature and pressure: L = Q ÷ m.",
+              "si_units": "J kg⁻¹"
+            },
+            {
+              "concept": "Triple Point",
+              "definition": "The unique temperature and pressure at which the fusion curve, vaporisation curve, and sublimation curve meet and all three phases coexist in thermal equilibrium.",
+              "si_units": "For water: 273.16 K and 6.11 × 10⁻³ Pa"
+            }
+          ],
+          "common_misconceptions": [
+            "In multi-stage calorimetry problems involving ice melting and warming (Example 10.4), students often forget the sensible heat m_ice s_water (T_f − 0 °C) needed to warm the melted ice water up to the final mixture temperature T_f.",
+            "Because water has an exceptionally high specific heat capacity (4186 J kg⁻¹ K⁻¹), land heats up and cools down much faster than the sea, causing daytime sea breezes and nighttime land breezes."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 213,
+              "exact_heading": "Example 10.4",
+              "problem": "When 0.15 kg of ice at 0 °C is mixed with 0.30 kg of water at 50 °C in a container, the resulting temperature is 6.7 °C. Calculate the heat of fusion of ice. (s_water = 4186 J kg⁻¹ K⁻¹).",
+              "given": "m_ice = 0.15 kg at 0 °C; m_water = 0.30 kg at 50.0 °C; T_f = 6.7 °C; s_w = 4186 J kg⁻¹ K⁻¹.",
+              "formula": "Heat lost by warm water = Heat needed to melt ice + Heat needed to warm melted ice water to 6.7 °C",
+              "substitution": "0.30 × 4186 × (50.0 − 6.7) = 0.15 × L_f + 0.15 × 4186 × (6.7 − 0)",
+              "calculation": "Heat lost = 0.30 × 4186 × 43.3 = 54376.14 J. Heat to warm melted water = 0.15 × 4186 × 6.7 = 4206.93 J. Thus 0.15 L_f = 54376.14 − 4206.93 = 50169.21 J → L_f = 50169.21 ÷ 0.15 = 3.3446 × 10⁵ J kg⁻¹ ≈ 3.34 × 10⁵ J kg⁻¹.",
+              "finalAnswer": "3.34 × 10⁵",
+              "unit": "J kg⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Balances heat lost by 50 °C water against fusion plus warming of melted ice.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  HL[\"Heat Lost by Water = 0.30 × 4186 × 43.3 = 54376.14 J\"] --> EQ[\"Heat Lost = Heat Gained\"]\n  HG1[\"Melt Ice = 0.15 L_f\"] --> EQ\n  HG2[\"Warm Melted Water = 0.15 × 4186 × 6.7 = 4206.93 J\"] --> EQ\n  EQ --> LF[\"L_f = (54376.14 - 4206.93) ÷ 0.15 = 3.34 × 10⁵ J kg⁻¹\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 214,
+              "exact_heading": "Example 10.5",
+              "problem": "Calculate the heat required to convert 3 kg of ice at −12 °C kept in a calorimeter to steam at 100 °C at atmospheric pressure. (s_ice = 2100 J kg⁻¹ K⁻¹, s_water = 4186 J kg⁻¹ K⁻¹, L_f = 3.35 × 10⁵ J kg⁻¹, L_v = 2.256 × 10⁶ J kg⁻¹).",
+              "given": "m = 3 kg, T_i = −12 °C, T_f = 100 °C (steam).",
+              "formula": "Q_total = Q₁ (ice −12°C → 0°C) + Q₂ (melt at 0°C) + Q₃ (water 0°C → 100°C) + Q₄ (boil at 100°C)",
+              "substitution": "Q₁ = 3 × 2100 × 12; Q₂ = 3 × 3.35 × 10⁵; Q₃ = 3 × 4186 × 100; Q₄ = 3 × 2.256 × 10⁶",
+              "calculation": "Q₁ = 75,600 J; Q₂ = 1,005,000 J; Q₃ = 1,255,800 J; Q₄ = 6,768,000 J. Q_total = 75,600 + 1,005,000 + 1,255,800 + 6,768,000 = 9,104,400 J ≈ 9.1 × 10⁶ J.",
+              "finalAnswer": "9.1 × 10⁶",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Breaks the −12 °C ice to 100 °C steam transformation into four sequential energy stages.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  Q1[\"Q₁: Ice -12°C->0°C = 75.6 kJ\"] --> Q2[\"Q₂: Melt 0°C = 1005 kJ\"]\n  Q2 --> Q3[\"Q₃: Water 0°C->100°C = 1255.8 kJ\"]\n  Q3 --> Q4[\"Q₄: Steam 100°C = 6768 kJ\"]\n  Q4 --> T[\"Total Q = 9.1 × 10⁶ J\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is water used as an effective coolant in automobile radiators?",
+            "Explain why cooking takes longer at high altitudes on hills than at sea level.",
+            "Describe the wire-and-ice-slab experiment demonstrating regelation.",
+            "How does a weighted copper calorimeter with a wooden insulating jacket minimize heat loss?"
+          ],
+          "success_criteria": "Student sets up multi-stage calorimetry equations incorporating both sensible and latent heats."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "10.9–10.10 Heat Transfer (Conduction, Convection, Radiation) & Newton's Law of Cooling",
+          "description": "Compares conduction, convection, and radiation, deriving steady-state series conduction across composite bars. Formulates Wien's displacement law, Stefan-Boltzmann radiation law, and Newton's law of cooling.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Three Modes of Heat Transfer & Series Conduction Across Composite Bars",
+            "Blackbody Radiation: Wien's Displacement Law & Stefan-Boltzmann Law",
+            "Newton's Law of Cooling & Experimental Verification"
+          ],
+          "subtopics": [
+            "10.9.1 Conduction (Examples 10.6, 10.7)",
+            "10.9.2 Convection (Sea/land breeze, trade winds, forced convection)",
+            "10.9.3 Radiation & 10.9.4 Blackbody radiation (Wien's & Stefan's laws)",
+            "10.10 Newton's law of cooling (Example 10.8)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Three Modes of Heat Transfer & Series Conduction Across Composite Bars",
+              "diagram_title": "Comparison of Conduction, Convection & Radiation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "mermaid_kind": null,
+              "what_to_make": "| Mode | Medium Required? | Mechanism | Key Law / Examples |\n|---|---|---|---|\n| Conduction | Yes (mainly solids) | Molecular vibration & free-electron collisions (no bulk flow) | H = KA(T_C − T_D) ÷ L; series H₁ = H₂ |\n| Convection | Yes (fluids only) | Bulk fluid movement due to buoyancy (natural) or pump (forced) | Sea/land breeze, trade winds, blood circulation |\n| Radiation | No (travels in vacuum at c) | Electromagnetic thermal waves | H = eσA(T⁴ − T_s⁴); Solar heat reaching Earth |",
+              "what_to_explain": "Compare medium requirements and transport mechanisms across all three modes, plus how a thermos flask blocks all three.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Blackbody Radiation: Wien's Displacement Law & Stefan-Boltzmann Law",
+              "diagram_title": "Thermal Radiation Laws & Celestial Temperature Estimation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Blackbody Radiation))\n    Wien's Displacement Law\n      λ_m × T = 2.9 × 10⁻³ m K\n      Higher T -> Shorter peak wavelength λ_m\n      Explains red -> yellow -> white hot iron & Sun surface ~6060 K\n    Stefan-Boltzmann Law\n      Emitted Power H = e σ A T⁴\n      Net Loss to Surroundings H = e σ A (T⁴ - T_s⁴)\n      σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴, emissivity e ∈ [0, 1]",
+              "what_to_explain": "Show how Wien's law locates the peak wavelength λ_m while Stefan's law integrates total radiated power across all wavelengths.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Newton's Law of Cooling & Experimental Verification",
+              "diagram_title": "Exponential Cooling Curve & Average-Temperature Approximation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  L[\"Differential Law: -dQ ÷ dt = k(T₂ - T₁)\"] --> E[\"Exact Exponential: ln(T₂ - T₁) = -Kt + c (K = k ÷ ms)\"]\n  L --> A[\"Exam Shortcut (Small ΔT): (T_i - T_f) ÷ t = K [(T_i + T_f)÷2 - T₁]\"]",
+              "what_to_explain": "Show both the exact logarithmic plot ln(T₂ − T₁) vs t and the standard NCERT average-excess-temperature formula used in numericals.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Thermal Conductivity (K)",
+              "definition": "The steady-state rate of heat flow per unit cross-sectional area per unit temperature gradient: H = KA(T_C − T_D) ÷ L.",
+              "si_units": "J s⁻¹ m⁻¹ K⁻¹ or W m⁻¹ K⁻¹"
+            },
+            {
+              "concept": "Wien's Displacement Law",
+              "definition": "The wavelength λ_m for which the emissive power of a blackbody is maximum is inversely proportional to its absolute temperature: λ_m T = 2.9 × 10⁻³ m K.",
+              "si_units": "m K"
+            },
+            {
+              "concept": "Stefan-Boltzmann Law",
+              "definition": "The total radiant energy emitted per unit time by a body of surface area A, emissivity e, and absolute temperature T is H = eσAT⁴ (net loss H = eσA(T⁴ − T_s⁴)).",
+              "si_units": "σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴"
+            },
+            {
+              "concept": "Newton's Law of Cooling",
+              "definition": "For small temperature differences, the rate of loss of heat of a body is directly proportional to the difference in temperature between the body and its surroundings: −dQ ÷ dt = k(T₂ − T₁).",
+              "si_units": "W or J s⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "In Newton's Law of Cooling numericals (Example 10.8), always use the AVERAGE temperature (T_initial + T_final) ÷ 2 minus room temperature T_s as the excess temperature ΔT.",
+            "In Stefan-Boltzmann calculations, temperatures T and T_s MUST always be converted to KELVIN before raising to the fourth power (T⁴ − T_s⁴)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 215,
+              "exact_heading": "Example 10.6",
+              "problem": "What is the temperature of the steel-copper junction in the steady state of the system? Length of the steel rod = 15.0 cm, length of the copper rod = 10.0 cm, temperature of the furnace = 300 °C, temperature of the ice box = 0 °C. The area of cross-section of the steel rod is twice that of the copper rod. (K_steel = 50.2 J s⁻¹ m⁻¹ K⁻¹, K_copper = 385 J s⁻¹ m⁻¹ K⁻¹).",
+              "given": "L₁ = 15.0 cm, L₂ = 10.0 cm, T₁ = 300 °C, T₂ = 0 °C, A₁ = 2A₂, K₁ = 50.2 W m⁻¹ K⁻¹, K₂ = 385 W m⁻¹ K⁻¹.",
+              "formula": "Steady-state series heat current: H₁ = H₂ → K₁A₁(T₁ − T) ÷ L₁ = K₂A₂(T − T₂) ÷ L₂",
+              "substitution": "[50.2 × 2A₂ × (300 − T)] ÷ 15.0 = [385 × A₂ × (T − 0)] ÷ 10.0",
+              "calculation": "(100.4 ÷ 15)(300 − T) = 38.5 T → 6.6933(300 − T) = 38.5 T → 2008 − 6.6933 T = 38.5 T → 45.1933 T = 2008 → T = 2008 ÷ 45.1933 = 44.43 °C ≈ 44.4 °C.",
+              "finalAnswer": "44.4",
+              "unit": "°C",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Equates heat current entering the steel-copper junction to heat current leaving through copper.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  S[\"Furnace 300°C -> Steel (K₁=50.2, A₁=2A₂, L₁=15 cm)\"] --> J{\"Junction Temp T\"}\n  J --> C[\"Copper (K₂=385, A₂, L₂=10 cm) -> Ice 0°C\"]\n  J --> EQ[\"H_steel = H_copper -> T = 44.4 °C\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 221,
+              "exact_heading": "Example 10.8",
+              "problem": "A pan filled with hot food cools from 94 °C to 86 °C in 2 minutes when the room temperature is at 20 °C. How long will it take to cool from 71 °C to 69 °C?",
+              "given": "Room temperature T₁ = 20 °C; Interval 1: 94 °C → 86 °C in t₁ = 2 min (average temp = 90 °C, excess ΔT₁ = 90 − 20 = 70 °C); Interval 2: 71 °C → 69 °C in time t₂ (average temp = 70 °C, excess ΔT₂ = 70 − 20 = 50 °C).",
+              "formula": "Newton's Law of Cooling: (T_i − T_f) ÷ t = K (T_avg − T_room)",
+              "substitution": "Interval 1: (94 − 86) ÷ 2 = K(70) → 4 = 70K; Interval 2: (71 − 69) ÷ t₂ = K(50) → 2 ÷ t₂ = 50K",
+              "calculation": "Dividing Interval 1 by Interval 2: 4 ÷ (2 ÷ t₂) = 70 ÷ 50 → 2 t₂ = 1.4 → t₂ = 0.7 min = 0.7 × 60 = 42 s.",
+              "finalAnswer": "0.7 min (42 s)",
+              "unit": "s",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Eliminates cooling constant K by taking the ratio of cooling rates across the two intervals.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  I1[\"94°C -> 86°C (2 min): Rate = 4 °C/min, Excess = 70°C\"] --> R[\"Ratio: 4 ÷ (2÷t₂) = 70 ÷ 50\"]\n  I2[\"71°C -> 69°C (t₂): Rate = 2÷t₂, Excess = 50°C\"] --> R\n  R --> T[\"t₂ = 0.7 min = 42 s\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Explain how a double-walled silvered Dewar (thermos) flask minimizes heat transfer by conduction, convection, and radiation.",
+            "Why is a body with high reflectivity a poor emitter of thermal radiation?",
+            "How are sea breezes and land breezes generated by natural convection?",
+            "Derive the equivalent thermal conductivity K' = 2K₁K₂ ÷ (K₁ + K₂) for two identical-length rods joined end to end."
+          ],
+          "success_criteria": "Student solves steady-state series conduction, radiation laws, and Newton's cooling problems accurately."
+        }
+      ]
+    }
+  ]
+}

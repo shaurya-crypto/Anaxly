@@ -56,6 +56,8 @@ export interface ScheduleChapter {
   moduleId: string
   title: string
   subject?: string
+  chapterTitle?: string
+  orderIndex?: number
   completed?: boolean
   courseMode?: 'full_syllabus' | 'crash_course'
 }
@@ -269,7 +271,8 @@ export function ScheduleView({
   const dayDoneCount = dayTasks.filter((t) => t.done).length
   const isDayCompletelyDone = dayTasks.length > 0 && dayDoneCount === dayTasks.length
 
-  const hasCrashCourseAccess = Boolean(entitlement?.hasCrashCourse)
+  const hasCrashCourseAccess = Boolean(entitlement?.hasCrashCourse || entitlement?.testUnlockAll)
+  const unlockAllCrashDays = Boolean(entitlement?.testUnlockAll)
   // Crash course items on a day that has not unlocked yet cannot be ticked off: the class
   // has not happened. Same rule the "Start class" button uses.
   const selectedDayLocked =
@@ -281,6 +284,7 @@ export function ScheduleView({
       purchasedClassLevel: entitlement?.lockedClassLevel,
       targetClassLevel: classLevel,
       todayIso: today,
+      unlockAllCrashDays,
     }).unlocked
 
   return (
@@ -339,17 +343,6 @@ export function ScheduleView({
                 <span aria-hidden="true" className="material-symbols-outlined text-lg">chevron_right</span>
               </button>
             </div>
-            <button
-              type="button"
-              className={btnGhost}
-              onClick={() => {
-                const d = fromISODate(today)
-                setMonth(new Date(d.getFullYear(), d.getMonth(), 1))
-                setSelected(today)
-              }}
-            >
-              Today
-            </button>
             <div className="inline-flex rounded-lg border border-border-subtle bg-surface p-0.5" role="group" aria-label="Calendar view">
               {(['month', 'list'] as const).map((m) => (
                 <button
@@ -394,23 +387,6 @@ export function ScheduleView({
                 Jan 2027
               </button>
             </div>
-            {syncStatus !== 'idle' && (
-              <span role="status" className="inline-flex items-center gap-1 text-xs text-ink-muted">
-                <span
-                  aria-hidden="true"
-                  className={`material-symbols-outlined text-sm ${
-                    syncStatus === 'saving'
-                      ? 'animate-spin text-primary'
-                      : syncStatus === 'synced'
-                      ? 'text-secondary'
-                      : 'text-accent-warm'
-                  }`}
-                >
-                  {syncStatus === 'saving' ? 'sync' : syncStatus === 'synced' ? 'cloud_done' : 'cloud_off'}
-                </span>
-                <span>{syncStatus === 'saving' ? 'Saving' : syncStatus === 'synced' ? 'Saved' : 'Offline'}</span>
-              </span>
-            )}
           </div>
 
           {/* Planner actions. Not built yet: shown quiet and disabled, never as primary buttons. */}
@@ -481,7 +457,9 @@ export function ScheduleView({
                       ccDay?.type === 'holiday'
                         ? ccDay.holidayTitle
                         : ccDay?.type === 'mock'
-                        ? `3-hr Sunday mock · ${ccDay.mockScope}`
+                        ? `3-hr final mock · ${ccDay.mockScope}`
+                        : ccDay?.type === 'sunday_practice'
+                        ? `Sunday practice (no time limit) · ${ccDay.mockScope}`
                         : tasks.map((t) => t.title.replace(/^([A-Za-z]+)\s–\s/, '$1: ')).join(' · ')
                     return (
                       <li key={cell.iso}>
@@ -538,6 +516,7 @@ export function ScheduleView({
               const isSel = cell.iso === selected
               const isHoliday = ccDay?.type === 'holiday'
               const isMockDay = ccDay?.type === 'mock'
+              const isSundayPractice = ccDay?.type === 'sunday_practice'
               const customCount = tasks.filter((t) => !t.id.startsWith('cc-')).length
 
               return (
@@ -612,9 +591,19 @@ export function ScheduleView({
                     ) : isMockDay && ccDay ? (
                       <div className="space-y-0.5">
                         <span className="hidden truncate rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-medium text-white sm:block">
-                          3-hr Sunday mock
+                          3-hr final mock
                         </span>
-                        <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-primary text-white sm:hidden" title="3-hr Sunday mock"><span aria-hidden="true" className="material-symbols-outlined text-[14px] leading-none">quiz</span></span>
+                        <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-primary text-white sm:hidden" title="3-hr final mock"><span aria-hidden="true" className="material-symbols-outlined text-[14px] leading-none">quiz</span></span>
+                        <span className="hidden truncate text-[10px] text-ink-secondary sm:block">
+                          {ccDay.mockScope}
+                        </span>
+                      </div>
+                    ) : isSundayPractice && ccDay ? (
+                      <div className="space-y-0.5">
+                        <span className="hidden truncate rounded-md border border-secondary/30 bg-secondary/10 px-1.5 py-0.5 text-[11px] font-medium text-secondary sm:block">
+                          Sunday practice
+                        </span>
+                        <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-secondary/15 text-secondary sm:hidden" title="Sunday practice"><span aria-hidden="true" className="material-symbols-outlined text-[14px] leading-none">edit_note</span></span>
                         <span className="hidden truncate text-[10px] text-ink-secondary sm:block">
                           {ccDay.mockScope}
                         </span>
@@ -691,11 +680,6 @@ export function ScheduleView({
                 {selectedCrashDay ? `Day ${selectedCrashDay.dayNumber}: ` : ''}
                 {formatDayHeading(selected)}
               </span>
-              {selectedCrashDay?.dayNumber === 1 && (
-                <span className="rounded-full border border-secondary/30 bg-secondary/10 px-2.5 py-0.5 text-xs font-medium text-secondary">
-                  Day 1 free for all
-                </span>
-              )}
               {isDayCompletelyDone && (
                 <span className="inline-flex items-center gap-1 rounded-lg bg-accent-sage px-2.5 py-1 text-xs font-medium text-white">
                   <span aria-hidden="true" className="material-symbols-outlined text-sm">check_circle</span>
@@ -814,6 +798,7 @@ export function ScheduleView({
                           purchasedClassLevel: entitlement?.lockedClassLevel,
                           targetClassLevel: classLevel,
                           todayIso: today,
+                          unlockAllCrashDays,
                         })
                         return (
                           <li key={t.id}>
@@ -905,8 +890,9 @@ export function ScheduleView({
                     <ol className="space-y-3">
                       {crashQuestionAndMockTasks.map((t) => {
                         const isMock = t.kind === 'mock'
-                        const targetHref = isMock
-                          ? `/dashboard/${userId}/tool/mock-test?day=${selectedCrashDay?.dayNumber || 6}`
+                        const isExamPaper = isMock || t.id.includes('sunday-practice')
+                        const targetHref = isExamPaper
+                          ? `/dashboard/${userId}/exam/${encodeURIComponent(t.id)}`
                           : `/dashboard/${userId}/practice?date=${selected}`
                         const dayUnlock = evaluateCrashDayUnlock({
                           dayNumber: selectedCrashDay?.dayNumber ?? 1,
@@ -915,6 +901,7 @@ export function ScheduleView({
                           purchasedClassLevel: entitlement?.lockedClassLevel,
                           targetClassLevel: classLevel,
                           todayIso: today,
+                          unlockAllCrashDays,
                         })
                         return (
                           <li key={t.id}>
@@ -943,7 +930,7 @@ export function ScheduleView({
                                 <div className="min-w-0 space-y-1">
                                   <div className="flex flex-wrap items-center gap-2 text-xs">
                                     <span className="font-mono font-medium tabular-nums text-ink-secondary">
-                                      {to12h(t.start)} ({t.durationMin} min)
+                                      {t.durationMin > 0 ? `${to12h(t.start)} (${t.durationMin} min)` : 'Untimed · No time limit'}
                                     </span>
                                     <span className={`rounded-md border px-2 py-0.5 font-medium ${KIND_META[t.kind].chip}`}>
                                       {isMock ? '3-hour test' : 'Questions'}

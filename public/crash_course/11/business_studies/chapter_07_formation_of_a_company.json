@@ -1,0 +1,549 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Business Studies",
+      "term": "Final-Term",
+      "chapter_number": 7,
+      "chapter_title": "Formation of a Company",
+      "session_count": 2,
+      "ncert_pdf_filename": "kebs107.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-01",
+          "2027-01-02"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Stages of Formation (Private vs Public)",
+          "Functions & Legal Position of Promoters",
+          "MOA (6 Clauses) vs AOA",
+          "Certificate of Incorporation & CIN",
+          "Preliminary vs Provisional Contracts",
+          "Capital Subscription & 90% Minimum Subscription",
+          "Prospectus vs Statement in Lieu of Prospectus"
+        ],
+        "summary_60s": "Forming a company involves three legal stages: (1) Promotion—conceiving a business idea, running technical, financial, and economic feasibility studies, getting ROC name approval (3 priority names), fixing MOA signatories, appointing professionals, and preparing MOA, AOA, directors' consent, agreement, and statutory declaration; (2) Incorporation—filing documents and fees with the Registrar of Companies (ROC) to receive the Certificate of Incorporation (company's birth certificate and conclusive evidence of legal existence) along with a Corporate Identity Number (CIN); and (3) Capital Subscription (required for public companies raising public funds)—obtaining SEBI approval, filing a prospectus (or statement in lieu of prospectus at least 3 days before allotment), appointing bankers/brokers/underwriters, securing 90% minimum subscription, applying to a stock exchange (permission within 10 weeks, else refund within 8 days), and filing Return of Allotment within 30 days. Both public and private companies must obtain the Certificate for Commencement of Business within 180 days of incorporation. Private companies skip prospectus and minimum subscription formalities.",
+        "exam_blitz_questions": [
+          {
+            "question": "Distinguish between Memorandum of Association (MOA) and Articles of Association (AOA) on any four bases.",
+            "marks": 4,
+            "pdf_page": 14,
+            "key_answer_points": [
+              "Objectives: MOA defines the objects for which the company is formed; AOA contains rules of internal management to achieve those objects.",
+              "Position: MOA is the main document subordinate only to the Companies Act; AOA is a subsidiary document subordinate to both MOA and the Companies Act.",
+              "Relationship: MOA defines the relationship of the company with outsiders; AOA defines the relationship between members and the company.",
+              "Validity: Acts beyond MOA are void (ultra vires) and cannot be ratified even by unanimous vote; acts beyond AOA can be ratified by members if they do not violate MOA.",
+              "Necessity: Every company must file MOA; a public limited company need not file AOA and may adopt Table F of The Companies Act, 2013."
+            ]
+          },
+          {
+            "question": "Explain the legal position of promoters with respect to a company promoted by them and the status of preliminary contracts.",
+            "marks": 4,
+            "pdf_page": 10,
+            "key_answer_points": [
+              "Neither agents nor trustees: Promoters cannot act as agents because the company is not yet incorporated, nor are they trustees.",
+              "Fiduciary position: Promoters enjoy a fiduciary relationship with the company and must not make secret profits; profits are allowed only if fully disclosed.",
+              "Remedies for non-disclosure: The company can rescind the contract, recover the purchase price paid, and claim damages for loss.",
+              "Expenses & remuneration: Promoters have no legal right to claim pre-incorporation expenses, though the company may reimburse them or pay lump sum, commission, shares, or debentures.",
+              "Preliminary contracts (PDF page 11): Pre-incorporation contracts are not legally binding on the company and cannot be ratified after incorporation; the company must sign fresh contracts to honour them, while promoters remain personally liable."
+            ]
+          },
+          {
+            "question": "Why is the Certificate of Incorporation called the 'birth certificate' and 'conclusive evidence' of a company's existence? Give two NCERT examples.",
+            "marks": 4,
+            "pdf_page": 12,
+            "key_answer_points": [
+              "Birth certificate: Issued by the ROC upon satisfaction of registration formalities; the company becomes a legal entity with perpetual succession on the date printed on it.",
+              "Conclusive evidence: Once issued, the legal existence of the company cannot be challenged even if there were procedural defects in registration.",
+              "Example 1: Documents filed on 6th January, certificate issued on 8th January but dated 6th January → company deemed in existence on 6th January and contracts signed on 6th January are valid.",
+              "Example 2: A person forged signatures of others on the Memorandum → incorporation was still held valid (even with illegal objects, the only remedy is winding up)."
+            ]
+          },
+          {
+            "question": "What is 'Minimum Subscription'? State the SEBI guideline limit and the consequence if it is not received.",
+            "marks": 3,
+            "pdf_page": 13,
+            "key_answer_points": [
+              "Meaning: The minimum number of shares for which a public company must receive applications before proceeding with allotment, preventing commencement with inadequate resources.",
+              "SEBI limit: 90% of the size of the public issue.",
+              "Consequence: If applications received are less than 90% of the issue size, allotment cannot be made and the entire application money received must be returned to the applicants."
+            ]
+          },
+          {
+            "question": "When does a public company file a 'Statement in Lieu of Prospectus' instead of a Prospectus, and what is the time limit?",
+            "marks": 3,
+            "pdf_page": 19,
+            "key_answer_points": [
+              "When applicable: When a public company raises funds privately from friends and relatives instead of inviting the general public.",
+              "Filing requirement: It must be filed with the Registrar of Companies (ROC).",
+              "Time limit: At least 3 days before the allotment of shares (followed by Return of Allotment within 30 days after allotment)."
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 (2027-01-01)",
+          "title": "Promotion, Promoter's Legal Position & Essential Documents (MOA and AOA)",
+          "description": "Master the three stages of company formation, the meaning and six functions of a promoter, feasibility studies, legal position of promoters, and the complete structure of Memorandum of Association (6 clauses) and Articles of Association.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            {
+              "concept": "Three Stages of Company Formation",
+              "summary": "(i) Promotion, (ii) Incorporation, and (iii) Capital Subscription. A private company completes only Promotion and Incorporation (and obtains Certificate for Commencement of Business within 180 days), whereas a public company raising public funds must complete all three stages.",
+              "pdf_page": 3
+            },
+            {
+              "concept": "Promoter (Section 69, Companies Act, 2013)",
+              "summary": "A person named as promoter in a prospectus or annual return (Section 92), or having direct/indirect control over company affairs, or on whose advice/directions the Board is accustomed to act (excluding persons acting merely in a professional capacity).",
+              "pdf_page": 4
+            },
+            {
+              "concept": "Six Functions of a Promoter",
+              "summary": "(i) Identification of business opportunity, (ii) Feasibility studies (technical, financial, economic), (iii) Name approval (3 names in priority via INC1), (iv) Fixing up signatories to MOA, (v) Appointment of professionals, and (vi) Preparation of necessary documents.",
+              "pdf_page": 4
+            },
+            {
+              "concept": "Legal Position of Promoters",
+              "summary": "Neither agents nor trustees of the unformed company; they hold a fiduciary position prohibiting secret profits and remain personally liable for pre-incorporation contracts unless fresh contracts are entered into post-incorporation.",
+              "pdf_page": 10
+            },
+            {
+              "concept": "Memorandum of Association (MOA) — 6 Clauses",
+              "summary": "Charter/main document (Section 2(56)) defining company objectives and relationship with outsiders via 6 clauses: Name, Registered Office, Objects, Liability, Capital, and Association/Subscription (plus 7th & 8th clauses for One Person Company in Table A).",
+              "pdf_page": 6
+            },
+            {
+              "concept": "Articles of Association (AOA)",
+              "summary": "Rules of internal management (Section 2(5)), subsidiary to MOA and Companies Act, defining member-company relations. Public companies may adopt model Table F instead of drafting custom AOA.",
+              "pdf_page": 8
+            }
+          ],
+          "subtopics": [
+            {
+              "title": "7.1 Introduction & 7.2 Stages in Formation of a Company",
+              "pdf_page": 3,
+              "content": "Stages in the formation of a company refer to the steps required from the time a business idea originates until the company is legally ready to commence business. The process is divided into three distinct stages: Promotion, Incorporation, and Subscription of Capital. A private company is prohibited from raising funds from the public, so it does not issue a prospectus or complete minimum subscription formalities.",
+              "key_points": [
+                "Company form is preferred for medium and large enterprises due to large capital needs and higher risk.",
+                "Private company: 2 stages (Promotion + Incorporation) plus Certificate for Commencement of Business within 180 days.",
+                "Public company: 3 stages (Promotion + Incorporation + Capital Subscription) plus Certificate for Commencement of Business within 180 days."
+              ]
+            },
+            {
+              "title": "7.2.1 Promotion & Functions of a Promoter",
+              "pdf_page": 4,
+              "content": "Promotion begins when a person, group, or company discovers a business opportunity and takes initiative to form a company. Promoters analyse prospects and assemble men, materials, machinery, managerial abilities, and financial resources.",
+              "key_points": [
+                "1. Identification of business opportunity: New product/service or new distribution channel with investment potential.",
+                "2. Feasibility studies (PDF pages 4–5): Technical feasibility (availability of raw material/technology), Financial feasibility (arranging required funds/outlay), Economic feasibility (profitability prospects). Assisting experts do not become promoters.",
+                "3. Name approval (PDF pages 5–6): Application to ROC of the state of registered office with 3 names in order of priority (Proforma INC1). Name must not be identical/too similar, misleading, or violative of The Emblem and Names (Prevention of Improper Use) Act, 1950.",
+                "4. Fixing up signatories to MOA: Usually first directors who give written consent to act as directors and take qualification shares.",
+                "5. Appointment of professionals: Mercantile bankers, auditors, etc., to prepare statutory documents.",
+                "6. Preparation of necessary documents: MOA, AOA, Consent of Directors, Agreement (if any), Statutory Declaration, and Fee Receipt."
+              ]
+            },
+            {
+              "title": "Documents Required: Memorandum of Association (MOA)",
+              "pdf_page": 6,
+              "content": "MOA (Section 2(56)) is the most important document defining the objectives of the company. No company can legally undertake activities outside its MOA. It is framed in Tables A, B, C, D, or E of Schedule I depending on company type, and must be signed by at least 7 persons for a public company and 2 persons for a private company.",
+              "key_points": [
+                "1. Name Clause (PDF page 6): Approved name ending with 'Limited' or 'Private Limited'.",
+                "2. Registered Office Clause (PDF pages 6–7): Name of the state where registered office is situated; exact address must be notified to ROC within 30 days of incorporation.",
+                "3. Objects Clause (PDF page 7): Most important clause defining main objects; essential or incidental acts are deemed valid.",
+                "4. Liability Clause (PDF page 7): Limits members' liability to the unpaid amount on shares held by them.",
+                "5. Capital Clause (PDF pages 7–8): Specifies maximum authorised share capital and its division into shares of fixed face value.",
+                "6. Association/Subscription Clause (PDF pages 8, 16): Signatories declare intention to associate and undertake to subscribe to stated shares (Clauses 7th & 8th apply to One Person Company for sole member and nominee on PDF page 17)."
+              ]
+            },
+            {
+              "title": "Other Essential Documents & Position of Promoters",
+              "pdf_page": 8,
+              "content": "Alongside MOA, promoters submit Articles of Association (Tables F–J), written Consent of Proposed Directors (agreeing to act and buy qualification shares before Certificate of Commencement of Business), Agreement with proposed Managing Director/Whole-time Director/Manager, Statutory Declaration (signed by advocate, CA, Cost Accountant, or CS in practice + director/manager/secretary named in articles), and Receipt of Payment of Registration Fee (based on authorised capital).",
+              "key_points": [
+                "Articles of Association cover 33 internal matters (PDF page 9) such as share allotment, calls, forfeiture, voting rights, meetings, dividends, and winding up.",
+                "Qualification Shares (PDF page 9): Shares directors must buy and pay for before Certificate of Commencement of Business to ensure financial stake.",
+                "Position of Promoters (PDF page 10): Neither agents nor trustees; owe a fiduciary duty; no secret profits; pre-incorporation expenses not legally claimable as of right, though company may reimburse or remunerate via lump sum, commission, shares, or debentures."
+              ]
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "term": "Promoter (Section 69, Companies Act, 2013)",
+              "definition": "A person (a) who has been named as such in a prospectus or is identified by the company in the annual return referred to in section 92; or (b) who has control over the affairs of the company, directly or indirectly whether as a shareholder, director or otherwise; or (c) in accordance with whose advice, directions or instructions the Board of Directors of the company is accustomed to act (excluding a person acting merely in a professional capacity).",
+              "section_ref": "Section 69",
+              "pdf_page": 4
+            },
+            {
+              "term": "Memorandum of Association (Section 2(56))",
+              "definition": "The memorandum of association of a company as originally framed or as altered from time to time in pursuance of any previous company law or of The Companies Act, 2013.",
+              "section_ref": "Section 2(56)",
+              "pdf_page": 6
+            },
+            {
+              "term": "Articles of Association (Section 2(5))",
+              "definition": "The articles of association of a company as originally framed or as altered from time to time or applied in pursuance of any previous company law or of The Companies Act, 2013.",
+              "section_ref": "Section 2(5)",
+              "pdf_page": 8
+            },
+            {
+              "term": "Qualification Shares",
+              "definition": "A certain number of shares that proposed directors are required by the Articles to buy and pay for before the company obtains the Certificate of Commencement of Business, ensuring they have a stake in the proposed company.",
+              "section_ref": "Box: Qualification Shares",
+              "pdf_page": 9
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Engineers, Chartered Accountants, or lawyers assisting in feasibility studies or drafting documents are also considered promoters.",
+              "correction": "Section 69 explicitly excludes persons acting merely in a professional capacity; experts assisting promoters in feasibility studies do not become promoters.",
+              "pdf_page": 4
+            },
+            {
+              "misconception": "Promoters act as legal agents or trustees of the proposed company before its incorporation.",
+              "correction": "Promoters are neither agents nor trustees because the company does not yet exist in law; they stand in a fiduciary position toward the company.",
+              "pdf_page": 10
+            },
+            {
+              "misconception": "The exact street address of the registered office must be written in the MOA at the time of incorporation.",
+              "correction": "The Registered Office Clause only states the name of the state; the exact address can be notified to the Registrar within 30 days of incorporation.",
+              "pdf_page": 6
+            },
+            {
+              "misconception": "Every public limited company must draft and file its own custom Articles of Association.",
+              "correction": "It is not compulsory for a public limited company to file custom AOA; it may adopt Table F of Schedule I of The Companies Act, 2013.",
+              "pdf_page": 14
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Business Studies Textbook (Section 7.2.1 — Liability Clause)",
+              "pdf_page": 7,
+              "exact_heading": "(iv) Liability clause",
+              "problem": "A shareholder has purchased 1,000 shares of ₹10 each in a company limited by shares and has already paid ₹6 per share. Calculate the maximum remaining liability of the shareholder in the worst-case scenario.",
+              "given": "Number of shares held = 1,000; Face value per share = ₹10; Amount already paid per share = ₹6.",
+              "formula": "Maximum Liability = Number of shares × (Face value per share − Amount already paid per share)",
+              "substitution": "Maximum Liability = 1,000 × (₹10 − ₹6)",
+              "calculation": "Unpaid amount per share = ₹10 − ₹6 = ₹4; Total unpaid liability = 1,000 × ₹4 = ₹4,000",
+              "finalAnswer": "₹4,000",
+              "unit": "Rupees (₹)",
+              "visual_cue": "Highlight the Liability Clause rule: liability is strictly capped at the unpaid face value on shares held, never exceeding ₹4 per share here."
+            },
+            {
+              "source": "NCERT Class 11 Business Studies Textbook (Section 7.2.1 — Capital Clause)",
+              "pdf_page": 8,
+              "exact_heading": "(v) Capital clause",
+              "problem": "A proposed company sets its authorised share capital at ₹25,00,000 (₹25 lakhs) in its Memorandum of Association, with each equity share having a fixed face value of ₹10. Determine the total number of shares into which the authorised capital is divided and state whether the company can issue shares worth ₹28,00,000.",
+              "given": "Authorised share capital = ₹25,00,000; Fixed face value per share = ₹10; Proposed issue = ₹28,00,000.",
+              "formula": "Number of Authorised Shares = Authorised Share Capital ÷ Face Value per Share",
+              "substitution": "Number of Authorised Shares = ₹25,00,000 ÷ ₹10",
+              "calculation": "₹25,00,000 ÷ ₹10 = 2,50,000 shares (2.5 lakh shares). Since ₹28,00,000 > ₹25,00,000, the company cannot issue share capital in excess of the Capital Clause limit.",
+              "finalAnswer": "2,50,000 shares; No, it cannot issue ₹28,00,000 without altering the Capital Clause",
+              "unit": "Shares",
+              "visual_cue": "Box the Capital Clause ceiling: Authorised Capital = Maximum Ceiling (₹25,00,000 = 2,50,000 shares × ₹10)."
+            },
+            {
+              "source": "NCERT Class 11 Business Studies Textbook (Section 7.2.1 — Case Study: Avtar's Carburettor)",
+              "pdf_page": 3,
+              "exact_heading": "7.2.1 Promotion of a Company (Avtar Case Box & Technical Feasibility)",
+              "problem": "Avtar, an automobile engineer running a sole proprietorship, developed a carburettor that cuts petrol consumption by 40%. He needs large capital and wants to form a public company, but a special metal required for manufacturing is unavailable domestically and cannot be imported due to poor political relations. Identify the type of feasibility study where the project fails and list the three stages Avtar must complete if he forms a public company.",
+              "given": "Fuel saving = 40%; Required metal unavailable domestically and cannot be imported; Proposed form = Public Company.",
+              "formula": "Project Viability Check = Technical Feasibility ∧ Financial Feasibility ∧ Economic Feasibility; Public Company Stages = Promotion → Incorporation → Capital Subscription",
+              "substitution": "Raw material/technology availability check → Technical Feasibility; Public Company → 3 Stages",
+              "calculation": "1. Lack of required raw material (metal) or technology makes the project fail Technical Feasibility (until alternative sources are arranged). 2. For a public company raising public funds, Avtar must complete all 3 stages: (i) Promotion, (ii) Incorporation, and (iii) Capital Subscription.",
+              "finalAnswer": "Fails Technical Feasibility; 3 stages: Promotion, Incorporation, and Capital Subscription",
+              "unit": "Stages / Feasibility Classification",
+              "visual_cue": "Flowchart: Opportunity → Technical Feasibility (Blocked by metal shortage) → Financial Feasibility → Economic Feasibility."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What is meant by the term 'Promotion'? Explain any four steps taken by promoters in the promotion of a company.",
+              "marks": 5,
+              "type": "NCERT Long Answer Q1 & Q2",
+              "pdf_page": 19,
+              "answer": "Promotion is the first stage in the formation of a company involving conceiving a business idea and taking initiative to form a company to exploit the opportunity. Four steps taken by promoters are: (1) Identification of business opportunity (analysing investment potential), (2) Feasibility studies (technical, financial, and economic feasibility with experts), (3) Name approval (applying to ROC with 3 priority names ensuring no resemblance or Emblem Act violation), and (4) Fixing up signatories to MOA and preparing documents (MOA, AOA, directors' consent, agreements, statutory declaration).",
+              "marking_points": [
+                "1 mark for accurate definition of Promotion",
+                "1 mark each for explaining any 4 steps with key details (feasibility types, 3 priority names, signatories, legal documents)"
+              ]
+            },
+            {
+              "question": "What is a 'Memorandum of Association'? Briefly explain its six clauses.",
+              "marks": 6,
+              "type": "NCERT Long Answer Q3",
+              "pdf_page": 20,
+              "answer": "Memorandum of Association (Section 2(56)) is the charter or main document defining a company's objectives and powers. Its six clauses are: (1) Name Clause: states the ROC-approved name; (2) Registered Office Clause: names the state of the registered office (exact address filed within 30 days of incorporation); (3) Objects Clause: defines the main purpose and incidental activities; (4) Liability Clause: limits members' liability to unpaid amount on shares; (5) Capital Clause: specifies maximum authorised share capital and share division; (6) Association/Subscription Clause: signatories declare intention to form the company and subscribe to shares (minimum 7 for public, 2 for private).",
+              "marking_points": [
+                "1 mark for meaning and Section 2(56) / charter status",
+                "5 marks for explaining all 6 clauses accurately (approx. 0.5–1 mark each)"
+              ]
+            },
+            {
+              "question": "State the three conditions under which a proposed company name is considered undesirable by the Registrar of Companies.",
+              "marks": 3,
+              "type": "Short Answer",
+              "pdf_page": 5,
+              "answer": "A proposed name is undesirable if: (a) it is identical with or too closely resembles the name of an existing company; (b) it is misleading by falsely suggesting a particular business or association type; or (c) it violates The Emblem and Names (Prevention of Improper Use) Act, 1950 (such as using UNO, WHO, UNESCO, Government of India, State Government, President/Governor, or National Flag emblems/patronage).",
+              "marking_points": [
+                "1 mark each for the three conditions (identical/resembling, misleading, Emblem and Names Act 1950)"
+              ]
+            }
+          ],
+          "success_criteria": [
+            "I can distinguish between the formation stages required for a private company (2 stages) and a public company (3 stages).",
+            "I can define a promoter under Section 69 and explain all six functions of a promoter.",
+            "I can distinguish between technical, financial, and economic feasibility studies using NCERT examples.",
+            "I can explain the fiduciary position of promoters, secret profit remedies, and remuneration rules.",
+            "I can list and explain all 6 clauses of the Memorandum of Association and contrast MOA with AOA."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 (2027-01-02)",
+          "title": "Incorporation, Capital Subscription & Commencement of Business",
+          "description": "Master the Incorporation stage (8 documents, Certificate of Incorporation as conclusive evidence, CIN, DIN, Preliminary vs Provisional Contracts), Capital Subscription (SEBI approval, Prospectus vs Statement in Lieu of Prospectus, 90% Minimum Subscription, Stock Exchange listing, Allotment), and MOA vs AOA comparison.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            {
+              "concept": "Certificate of Incorporation & CIN",
+              "summary": "Issued by the ROC after verifying 8 registration documents; acts as the company's birth certificate and conclusive evidence of legal existence. Since November 1, 2000, ROC allots a Corporate Identity Number (CIN).",
+              "pdf_page": 11
+            },
+            {
+              "concept": "Director Identification Number (DIN)",
+              "summary": "Mandatory unique number allotted by the Central Government within 1 month of application to every individual intending to be a director; no person can hold more than one DIN.",
+              "pdf_page": 12
+            },
+            {
+              "concept": "Preliminary vs Provisional Contracts",
+              "summary": "Preliminary (pre-incorporation) contracts are signed before incorporation, are not binding on the company, cannot be ratified, and leave promoters personally liable. Provisional contracts are signed after incorporation but before commencement of business.",
+              "pdf_page": 19
+            },
+            {
+              "concept": "Certificate for Commencement of Business",
+              "summary": "Mandatory for both public and private companies within 180 days of incorporation before starting business operations.",
+              "pdf_page": 12
+            },
+            {
+              "concept": "Capital Subscription (6 Steps)",
+              "summary": "(i) SEBI approval, (ii) Filing Prospectus (or Statement in Lieu of Prospectus ≥ 3 days before allotment), (iii) Appointing bankers, brokers, and underwriters, (iv) Receiving 90% Minimum Subscription, (v) Applying to Stock Exchange (permission within 10 weeks, else refund in 8 days), (vi) Allotment of shares and filing Return of Allotment within 30 days.",
+              "pdf_page": 13
+            },
+            {
+              "concept": "MOA vs AOA Comparison",
+              "summary": "Compared on 5 bases: Objectives, Position, Relationship, Validity (ultra vires MOA cannot be ratified; beyond AOA can be ratified if within MOA), and Necessity (MOA compulsory for all; public company may adopt Table F instead of custom AOA).",
+              "pdf_page": 14
+            }
+          ],
+          "subtopics": [
+            {
+              "title": "7.2.2 Incorporation & 8 Required Documents",
+              "pdf_page": 10,
+              "content": "Promoters apply for incorporation to the Registrar of Companies (ROC) of the state where the registered office is to be situated. The Registrar checks that documents are in order and statutory requirements are met, though it is not his duty to investigate authenticity of facts.",
+              "key_points": [
+                "1. Memorandum of Association duly stamped, signed, and witnessed (7 members for public, 2 for private) with address, occupation, and shares subscribed.",
+                "2. Articles of Association duly stamped and witnessed (or Table F adoption; if public company raises funds privately, Statement in Lieu of Prospectus is filed).",
+                "3. Written consent of proposed directors and undertaking to purchase qualification shares.",
+                "4. Agreement, if any, with proposed Managing Director, Manager, or Whole-time Director.",
+                "5. Copy of ROC's letter approving the company's name.",
+                "6. Duly signed statutory declaration affirming legal compliance.",
+                "7. Notice of exact address of registered office (or within 30 days of receiving Certificate of Incorporation).",
+                "8. Documentary evidence of payment of registration fees."
+              ]
+            },
+            {
+              "title": "Effect of Certificate of Incorporation, CIN, DIN & Commencement",
+              "pdf_page": 12,
+              "content": "A company is legally born on the date printed on the Certificate of Incorporation, gaining perpetual succession and contractual capacity. It is conclusive evidence of regularity even if documents had defects (e.g., wrong date or forged signatures on MOA) or illegal objects (remedy is winding up). Both public and private companies must obtain the Certificate for Commencement of Business within 180 days of incorporation.",
+              "key_points": [
+                "CIN (Corporate Identity Number): Allotted by ROC w.e.f. November 1, 2000.",
+                "DIN (Director Identification Number): Allotted by Central Government within 1 month of application; one individual cannot possess more than one DIN.",
+                "Preliminary Contracts (PDF page 11): Cannot be ratified by the company; company may enter fresh contracts on same terms, otherwise promoters remain personally liable."
+              ]
+            },
+            {
+              "title": "7.2.3 Capital Subscription Stage (Public Companies)",
+              "pdf_page": 13,
+              "content": "A public company raising funds from the general public via shares or debentures must complete six statutory steps after incorporation.",
+              "key_points": [
+                "1. SEBI Approval: Prior approval from Securities and Exchange Board of India (SEBI) ensuring full material disclosure and investor protection.",
+                "2. Filing of Prospectus (PDF pages 13, 19): Invitation to the public to subscribe to securities or deposits; must contain no mis-statement. If raising funds privately from friends/relatives, file Statement in Lieu of Prospectus with ROC at least 3 days before allotment.",
+                "3. Appointment of Bankers, Brokers, Underwriters: Bankers receive application money; brokers distribute forms; underwriters (optional) agree to buy unsubscribed shares for commission.",
+                "4. Minimum Subscription (PDF pages 13–14): At least 90% of the issue size per SEBI guidelines; otherwise allotment cannot be made and money must be returned.",
+                "5. Application to Stock Exchange (PDF page 14): Apply to at least one stock exchange; if permission is not granted within 10 weeks from closure of subscription list, allotment is void and money must be returned within 8 days.",
+                "6. Allotment of Shares (PDF page 15): Application money stays in a separate bank account until allotment; excess money is refunded or adjusted; allotment letters issued; Return of Allotment signed by director/secretary filed with ROC within 30 days of allotment."
+              ]
+            },
+            {
+              "title": "MOA vs AOA & Summary of Key Timelines",
+              "pdf_page": 14,
+              "content": "MOA defines company objectives and external relations, whereas AOA governs internal management and member-company relations. Statutory timelines govern every stage from incorporation to allotment.",
+              "key_points": [
+                "MOA vs AOA (5 bases): Objectives, Position, Relationship, Validity, Necessity.",
+                "30 days: Exact registered office address notice to ROC post-incorporation; Return of Allotment post-allotment.",
+                "3 days: Filing Statement in Lieu of Prospectus before share allotment.",
+                "1 month: Central Government DIN allotment.",
+                "10 weeks + 8 days: Stock exchange listing approval window (10 weeks) and refund deadline (8 days).",
+                "180 days: Obtaining Certificate for Commencement of Business for both public and private companies."
+              ]
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "term": "Certificate of Incorporation",
+              "definition": "The certificate issued by the Registrar of Companies when satisfied with the completion of registration formalities, signifying the birth of the company and serving as conclusive evidence of its legal existence.",
+              "section_ref": "Section 7.2.2",
+              "pdf_page": 11
+            },
+            {
+              "term": "Preliminary Contracts",
+              "definition": "Contracts entered into by promoters with third parties on behalf of the company during promotion before its incorporation; they are not legally binding on the company and cannot be ratified after incorporation.",
+              "section_ref": "Box: Preliminary Contracts",
+              "pdf_page": 11
+            },
+            {
+              "term": "Provisional Contracts",
+              "definition": "Contracts signed after the incorporation of the company but before the commencement of business.",
+              "section_ref": "Summary",
+              "pdf_page": 19
+            },
+            {
+              "term": "Prospectus",
+              "definition": "Any document described or issued as a prospectus including any notice, circular, advertisement or other document inviting deposits from the public or inviting offers from the public for the subscription or purchase of any securities of a body corporate.",
+              "section_ref": "Section 7.2.3 (ii)",
+              "pdf_page": 13
+            },
+            {
+              "term": "Minimum Subscription",
+              "definition": "The minimum number of shares for which a public company must receive applications before proceeding with allotment of shares, fixed by SEBI guidelines at 90% of the size of the issue.",
+              "section_ref": "Section 7.2.3 (iv)",
+              "pdf_page": 13
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Once a company is incorporated, it can automatically ratify preliminary contracts made by promoters.",
+              "correction": "A company cannot ratify a preliminary contract; to honour it, the company must enter into a fresh contract on the same terms, failing which promoters remain personally liable.",
+              "pdf_page": 11
+            },
+            {
+              "misconception": "If a Memorandum of Association contains forged signatures or illegal objects, the Certificate of Incorporation becomes automatically invalid.",
+              "correction": "The Certificate of Incorporation is conclusive evidence of the company's legal existence; even with forged signatures or illegal objects, the birth cannot be questioned—the only remedy for illegal objects is winding up.",
+              "pdf_page": 12
+            },
+            {
+              "misconception": "Only public companies need to obtain a Certificate for Commencement of Business.",
+              "correction": "As stated in the NCERT text, both public and private companies are required to obtain the Certificate for Commencement of Business within 180 days of incorporation.",
+              "pdf_page": 12
+            },
+            {
+              "misconception": "Every public company must always issue a Prospectus.",
+              "correction": "A public company raising funds privately from friends and relatives (not from the public) files a Statement in Lieu of Prospectus with the ROC at least 3 days before allotment instead of issuing a prospectus.",
+              "pdf_page": 19
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Business Studies Textbook (Section 7.2.3 (iv) — Minimum Subscription)",
+              "pdf_page": 13,
+              "exact_heading": "(iv) Minimum Subscription",
+              "problem": "A public limited company issues 1,00,000 equity shares of ₹10 each to the public. Calculate the minimum subscription amount and number of shares required under SEBI guidelines before the company can allot shares. What happens if applications are received for only 85,000 shares?",
+              "given": "Total shares issued = 1,00,000; Face value per share = ₹10; SEBI minimum subscription rate = 90%; Applications received = 85,000 shares.",
+              "formula": "Minimum Subscription Shares = 90% × Total Issued Shares; Minimum Subscription Amount = Minimum Subscription Shares × Face Value per Share",
+              "substitution": "Minimum Subscription Shares = (90 ÷ 100) × 1,00,000; Minimum Subscription Amount = 90,000 × ₹10",
+              "calculation": "Minimum shares required = 0.90 × 1,00,000 = 90,000 shares; Minimum amount required = 90,000 × ₹10 = ₹9,00,000. Since 85,000 shares < 90,000 shares (shortfall of 5,000 shares), minimum subscription is not met.",
+              "finalAnswer": "90,000 shares (₹9,00,000); Allotment cannot be made and all application money must be refunded",
+              "unit": "Shares / Rupees (₹)",
+              "visual_cue": "Threshold bar: 85,000 received vs 90,000 required (90% SEBI threshold) → Red zone: No allotment, full refund."
+            },
+            {
+              "source": "NCERT Class 11 Business Studies Textbook (Section 7.2.3 (v) — Application to Stock Exchange)",
+              "pdf_page": 14,
+              "exact_heading": "(v) Application to Stock Exchange",
+              "problem": "A public company closes its subscription list on Day 0 and applies to a recognised stock exchange for listing permission. Calculate the maximum waiting period (in days) for stock exchange permission, and if permission is denied at the end of that period, determine the total days from closure by which all application money must be refunded.",
+              "given": "Permission window = 10 weeks from closure of subscription list; Refund window after expiry = 8 days.",
+              "formula": "Waiting Period (days) = 10 weeks × 7 days/week; Final Refund Deadline = Waiting Period + 8 days",
+              "substitution": "Waiting Period = 10 × 7; Final Refund Deadline = 70 + 8",
+              "calculation": "10 weeks × 7 days = 70 days; If permission is not granted within 70 days, allotment becomes void and money must be returned within 8 days, i.e., by Day 70 + 8 = Day 78.",
+              "finalAnswer": "70 days waiting period; Refund by Day 78 from closure (within 8 days of expiry)",
+              "unit": "Days",
+              "visual_cue": "Timeline: Day 0 (Closure) → Day 70 (10 weeks: Listing approval deadline) → Day 78 (+8 days: Refund deadline)."
+            },
+            {
+              "source": "NCERT Class 11 Business Studies Textbook (Summary & Section 7.2.2–7.2.3 Timelines)",
+              "pdf_page": 19,
+              "exact_heading": "3. Capital Subscription & Incorporation Statutory Timelines",
+              "problem": "A public company is incorporated on Day 0, plans to raise capital privately from friends and relatives without a public issue, and allots shares on Day 40. Identify the statutory deadlines for: (a) filing the exact registered office address if not filed at incorporation, (b) filing the Statement in Lieu of Prospectus, (c) filing the Return of Allotment, and (d) obtaining the Certificate for Commencement of Business.",
+              "given": "Incorporation = Day 0; Private fund-raising by public company; Share allotment = Day 40.",
+              "formula": "Registered Office Deadline = Day 0 + 30 days; Statement in Lieu Deadline = Day 40 − 3 days; Return of Allotment Deadline = Day 40 + 30 days; Commencement Deadline = Day 0 + 180 days",
+              "substitution": "(a) 0 + 30; (b) 40 − 3; (c) 40 + 30; (d) 0 + 180",
+              "calculation": "(a) Registered office notice due by Day 30 (within 30 days of incorporation); (b) Statement in Lieu of Prospectus due on or before Day 37 (at least 3 days before allotment); (c) Return of Allotment due by Day 70 (within 30 days of allotment); (d) Certificate for Commencement of Business due by Day 180 (within 180 days of incorporation).",
+              "finalAnswer": "(a) By Day 30, (b) On or before Day 37, (c) By Day 70, (d) By Day 180",
+              "unit": "Days",
+              "visual_cue": "Statutory Milestone Track: Day 0 (Inc.) → Day 30 (Reg. Office) → Day 37 (Statement in Lieu) → Day 40 (Allotment) → Day 70 (Return of Allotment) → Day 180 (Commencement)."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "List the documents required for the incorporation of a company.",
+              "marks": 4,
+              "type": "NCERT Short Answer Q2",
+              "pdf_page": 19,
+              "answer": "The eight documents/evidences required for incorporation are: (1) Memorandum of Association (duly stamped, signed by 7 for public or 2 for private, and witnessed), (2) Articles of Association (or Table F / Statement in Lieu of Prospectus), (3) Written consent of proposed directors and undertaking for qualification shares, (4) Agreement with proposed MD, Manager, or Whole-time Director (if any), (5) Copy of ROC's name approval letter, (6) Statutory declaration affirming legal compliance, (7) Notice of exact address of registered office (or within 30 days of incorporation), and (8) Documentary evidence of payment of registration fees.",
+              "marking_points": [
+                "0.5 mark for each of the 8 documents listed accurately"
+              ]
+            },
+            {
+              "question": "What is a prospectus? Is it necessary for every company to file a prospectus?",
+              "marks": 3,
+              "type": "NCERT Short Answer Q3",
+              "pdf_page": 19,
+              "answer": "A prospectus is any notice, circular, advertisement, or document inviting deposits or offers from the public for subscription or purchase of securities of a body corporate. No, it is not necessary for every company to file a prospectus: (1) A private company is prohibited from inviting public funds and cannot issue a prospectus; (2) A public company raising funds privately from friends and relatives files a Statement in Lieu of Prospectus with the ROC at least 3 days before allotment instead of a prospectus.",
+              "marking_points": [
+                "1 mark for definition of prospectus",
+                "1 mark for private company exemption",
+                "1 mark for public company private-placement rule (Statement in Lieu of Prospectus)"
+              ]
+            },
+            {
+              "question": "Briefly explain the term 'Return of Allotment' and state at which stage in the formation of a company it interacts with SEBI.",
+              "marks": 3,
+              "type": "NCERT Short Answer Q4 & Q5",
+              "pdf_page": 19,
+              "answer": "Return of Allotment is a statement signed by a director or secretary containing the names and addresses of shareholders and the number of shares allotted to each, which must be filed with the Registrar of Companies within 30 days of allotment. A public company interacts with SEBI (Securities and Exchange Board of India) during the third stage—Capital Subscription—to obtain prior approval and ensure full material disclosure before raising funds from the public.",
+              "marking_points": [
+                "1.5 marks for Return of Allotment meaning and 30-day ROC filing rule",
+                "1.5 marks for identifying Capital Subscription stage and SEBI's investor-protection role"
+              ]
+            },
+            {
+              "question": "Discuss the stages of formation of a company.",
+              "marks": 6,
+              "type": "NCERT Long Answer Q6",
+              "pdf_page": 20,
+              "answer": "Formation of a company consists of three stages: (1) Promotion: conceiving a business idea, conducting technical, financial, and economic feasibility studies, obtaining ROC name approval, fixing MOA signatories, appointing professionals, and preparing MOA, AOA, directors' consent, agreement, and statutory declaration. (2) Incorporation: filing the application, 8 documents, and registration fees with the ROC, who issues the Certificate of Incorporation (birth certificate and conclusive evidence of legal existence) and allots a CIN. (3) Capital Subscription (for public companies raising public funds): obtaining SEBI approval, filing prospectus with ROC, appointing bankers/brokers/underwriters, securing 90% minimum subscription, applying to a stock exchange (permission within 10 weeks), and allotting shares (filing Return of Allotment within 30 days). Both public and private companies must obtain the Certificate for Commencement of Business within 180 days of incorporation.",
+              "marking_points": [
+                "2 marks for Promotion stage and key steps",
+                "2 marks for Incorporation stage, Certificate of Incorporation, and CIN",
+                "2 marks for Capital Subscription stage (6 steps) and Commencement of Business (180 days)"
+              ]
+            }
+          ],
+          "success_criteria": [
+            "I can list all 8 documents required for the incorporation of a company and explain CIN and DIN.",
+            "I can explain why the Certificate of Incorporation is conclusive evidence using both NCERT examples.",
+            "I can distinguish between Preliminary Contracts and Provisional Contracts.",
+            "I can trace all 6 steps of Capital Subscription and compute 90% minimum subscription and refund timelines.",
+            "I can compare Memorandum of Association and Articles of Association across all 5 NCERT bases."
+          ]
+        }
+      ]
+    }
+  ]
+}

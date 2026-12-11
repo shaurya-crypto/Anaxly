@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import crypto from 'crypto'
-import { GoogleGenAI } from '@google/genai'
+import { GoogleGenAI, Type } from '@google/genai'
 import { createClient } from '@/utils/supabase/server'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { resilientGenerateContent, resilientJsonParse } from '@/lib/geminiResilientGenerate'
@@ -8,6 +8,114 @@ import { hybridRetrieveTextbookChunks } from '@/lib/rag/textbookRag'
 import { CrashCourseChapterJson, findMatchingCrashCourseJson } from '@/lib/crashCourseData'
 import { getToolGenerationCost } from '@/lib/tokens/tokenPricing'
 import { chargeUserTokens, ensureAndGetUserWallet } from '@/lib/tokens/serverTokenWallet'
+import { createToolArtifactId, resolveCanonicalToolSlug } from '@/lib/tools/toolsCatalog'
+import { runChapterPracticePaperPipeline } from '@/lib/tools/chapterPaperPipeline'
+
+const TOOL_MODEL_CASCADE = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash',
+  'gemini-2.5-flash-lite',
+  'gemini-2.5-flash',
+]
+
+const FLOWCHART_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    chapterTitle: { type: Type.STRING },
+    subject: { type: Type.STRING },
+    complexity: { type: Type.STRING },
+    summary: { type: Type.STRING },
+    chalkboardSyntax: { type: Type.STRING },
+    keyFormulas: {
+      type: Type.ARRAY,
+      items: { type: Type.STRING },
+    },
+    examTraps: {
+      type: Type.ARRAY,
+      items: { type: Type.STRING },
+    },
+    nodes: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          id: { type: Type.STRING },
+          label: { type: Type.STRING },
+          detail: { type: Type.STRING },
+          role: { type: Type.STRING, enum: ['focal', 'standard', 'outcome'] },
+          row: { type: Type.INTEGER },
+          col: { type: Type.INTEGER },
+        },
+        required: ['id', 'label', 'detail', 'role', 'row', 'col'],
+      },
+    },
+    edges: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          from: { type: Type.STRING },
+          to: { type: Type.STRING },
+          label: { type: Type.STRING },
+        },
+        required: ['from', 'to', 'label'],
+      },
+    },
+  },
+  required: ['chapterTitle', 'subject', 'summary', 'chalkboardSyntax', 'nodes', 'edges'],
+}
+
+const FLASHCARDS_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    chapterTitle: { type: Type.STRING },
+    subject: { type: Type.STRING },
+    detailing: { type: Type.STRING },
+    cards: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          front: { type: Type.STRING },
+          back: { type: Type.STRING },
+          tag: { type: Type.STRING },
+          formulaOrKey: { type: Type.STRING },
+        },
+        required: ['front', 'back', 'tag'],
+      },
+    },
+  },
+  required: ['chapterTitle', 'subject', 'cards'],
+}
+
+const QUICK_PRACTICE_CARDS_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    chapterTitle: { type: Type.STRING },
+    subject: { type: Type.STRING },
+    detailing: { type: Type.STRING },
+    cards: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          id: { type: Type.STRING },
+          question: { type: Type.STRING },
+          answer: { type: Type.STRING },
+          marks: { type: Type.INTEGER },
+          topicTag: { type: Type.STRING },
+          timeLimitSec: { type: Type.INTEGER },
+          markingKey: {
+            type: Type.ARRAY,
+            items: { type: Type.STRING },
+          },
+        },
+        required: ['id', 'question', 'answer', 'markingKey'],
+      },
+    },
+  },
+  required: ['chapterTitle', 'subject', 'cards'],
+}
 
 function buildFallbackPayload(
   tool: string,
@@ -146,52 +254,6 @@ function buildFallbackPayload(
           answer: 'Substitute back into the original equation / geometric condition and check dimensional consistency.',
           timeLimitSec: 45,
           markingKey: ['Reverse substitution check (1m)', 'Boxed answer with unit (1m)'],
-        },
-      ],
-    }
-  }
-
-  if (tool === 'question-generator') {
-    const worked = ccDoc?.modules?.flatMap((m) => m.worked_examples || []) || []
-    if (worked.length > 0) {
-      return {
-        chapterTitle: cleanTitle,
-        subject,
-        questions: worked.slice(0, 6).map((w, idx) => ({
-          id: `qg-${idx + 1}`,
-          marks: idx < 2 ? 2 : idx < 4 ? 3 : 5,
-          type: idx % 2 === 0 ? 'Numerical / Problem' : 'Competency-Based',
-          question: w.problem,
-          given: w.given || 'Refer to problem statement',
-          formula: w.formula || 'Standard textbook theorem / relation',
-          steps: [w.substitution, w.calculation].filter(Boolean) as string[],
-          finalAnswer: w.finalAnswer || 'Verified as per textbook solution',
-        })),
-      }
-    }
-    return {
-      chapterTitle: cleanTitle,
-      subject,
-      questions: [
-        {
-          id: 'qg-1',
-          marks: 2,
-          type: 'Short Answer',
-          question: `Explain the core principle of ${tags[0]} in ${cleanTitle} with a concrete example.`,
-          given: `Topic: ${tags[0]}`,
-          formula: 'Core chapter relation',
-          steps: ['State the principle clearly in two crisp sentences.', 'Illustrate with a numerical or physical example.'],
-          finalAnswer: 'Complete 2-mark board response with labelled example.',
-        },
-        {
-          id: 'qg-2',
-          marks: 3,
-          type: 'Board Numerical / Proof',
-          question: `Apply ${tags[1] || tags[0]} from ${cleanTitle} to solve a multi-step board problem and justify each transition.`,
-          given: 'Standard board parameters in SI / Cartesian units',
-          formula: 'Governing chapter theorem / equation',
-          steps: ['Write Given quantities with symbols.', 'State Formula / Theorem explicitly.', 'Substitute and simplify step-by-step.'],
-          finalAnswer: 'Boxed final value with standard units.',
         },
       ],
     }
@@ -408,19 +470,42 @@ function buildFallbackPayload(
 export async function POST(req: Request) {
   try {
     const body = await req.json()
-    const tool = String(body.tool || '').trim()
+    const rawTool = String(body.tool || '').trim()
+    const tool = resolveCanonicalToolSlug(rawTool) || rawTool
     const subject = String(body.subject || 'Mathematics').trim()
     const chapterTitle = String(body.chapterTitle || 'Core Chapter').trim()
     const classLevel = String(body.classLevel || 'Class 9').trim()
     const studentNotes = String(body.studentNotes || '').trim()
     const focusTopic = String(body.focusTopic || '').trim()
-    const cardCount = Math.min(16, Math.max(6, Number(body.cardCount) || 10))
+    const complexity = (['simple', 'medium', 'detailed'].includes(String(body.complexity))
+      ? String(body.complexity)
+      : 'medium') as 'simple' | 'medium' | 'detailed'
+    const detailing = (['crisp', 'standard', 'deep', 'rapid'].includes(String(body.detailing))
+      ? String(body.detailing)
+      : 'standard') as 'crisp' | 'standard' | 'deep' | 'rapid'
+    const difficulty = String(body.difficulty || 'Board Exam Mix').trim()
+    const cardCount = Math.min(25, Math.max(6, Number(body.cardCount) || 12))
     const variationSeed = String(body.variationSeed || '').trim()
     const rawModules: Array<{ title?: string; summary?: string }> = Array.isArray(body.modules)
       ? body.modules.slice(0, 14)
       : []
-    const questionCount = Math.min(12, Math.max(3, Number(body.questionCount) || 6))
-    const questionType = String(body.questionType || 'Mixed Board Pattern').trim()
+    const questionCount = Math.min(24, Math.max(6, Number(body.questionCount) || 12))
+    const questionTypes: string[] = Array.isArray(body.questionTypes)
+      ? body.questionTypes.map((x: any) => String(x)).filter(Boolean)
+      : []
+
+    if (tool === 'mock-test') {
+      return NextResponse.json(
+        { error: '3-Hour Mock Test is coming soon and currently locked.' },
+        { status: 403 }
+      )
+    }
+    if (tool === 'last-minute-revision') {
+      return NextResponse.json(
+        { error: 'Last Minute Revision opens directly in the live classroom.' },
+        { status: 400 }
+      )
+    }
 
     const supabase = await createClient()
     const {
@@ -629,166 +714,172 @@ export async function POST(req: Request) {
     const focusContext = focusTopic
       ? `\nSTUDENT REQUESTED FOCUS ANGLE:\n${focusTopic}`
       : ''
+    const rawCrashCourseJsonContext = ccDoc
+      ? `\nFULL CRASH COURSE JSON STRUCTURE (Use every module, definition, worked example, and trap as source material for original active synthesis):\n${JSON.stringify(ccDoc).slice(0, 11000)}`
+      : ''
 
-    let prompt = ''
-    if (tool === 'chapter-flowcharts') {
-      prompt = `Generate a whole-chapter CBSE (${classLevel}) concept architecture using Mermaid.js syntax for Subject "${subject}", Chapter "${chapterTitle}".
-${ccContext}${notesContext}
-Return ONLY valid JSON with exact shape:
-{
-  "chapterTitle": "${chapterTitle}",
-  "subject": "${subject}",
-  "summary": "2-sentence synthesis of how the chapter flows",
-  "chalkboardSyntax": "Valid Mermaid.js diagram string (flowchart TD, mindmap, timeline, stateDiagram-v2, or erDiagram with quoted labels e.g. n1[\\"Concept Title\\"] -->|\\"...\\"| n2[\\"...\\"])",
-  "nodes": [
-    { "id": "n1", "label": "concise node title (max 8 words)", "detail": "formula or key rule in Unicode math (no raw * or ^)", "role": "focal|standard|outcome", "row": 0, "col": 1 }
-  ],
-  "edges": [
-    { "from": "n1", "to": "n2", "label": "relation" }
-  ]
-}
-Include 6 to 10 nodes covering every major section/cycle/relationship of the chapter, zero emojis, authentic Unicode math (², ³, √, ×, ÷, π, Δ, →).`
-    } else if (tool === 'question-generator') {
-      prompt = `Generate ${questionCount} authentic CBSE (${classLevel}) questions (${questionType}) for Subject "${subject}", Chapter "${chapterTitle}".
-${ccContext}${notesContext}
-Return ONLY valid JSON:
-{
-  "chapterTitle": "${chapterTitle}",
-  "subject": "${subject}",
-  "questions": [
-    {
-      "id": "qg-1",
-      "marks": 3,
-      "type": "Numerical / Proof / Competency",
-      "question": "clear board-pattern problem in Unicode math",
-      "given": "all given quantities with units",
-      "formula": "exact theorem or formula name & Unicode expression",
-      "steps": ["step 1", "step 2", "step 3"],
-      "finalAnswer": "boxed final answer with units"
+    // Helper: persist generated artifact in Supabase DB so dedicated routes (/flowchart/[id], /exam/[id], /flashcards/[id], /quick-practice-cards/[id]) load directly from DB
+    const persistArtifactInDb = async (
+      artifactId: string,
+      artifactTitle: string,
+      payload: any
+    ) => {
+      try {
+        await supabase.from('user_tool_artifacts').upsert(
+          {
+            id: artifactId,
+            user_id: user.id,
+            tool_slug: tool,
+            title: artifactTitle,
+            subject,
+            chapter_title: chapterTitle,
+            class_level: classLevel,
+            complexity: tool === 'chapter-flowcharts' ? complexity : null,
+            detailing:
+              tool === 'flashcards' || tool === 'quick-practice-cards' ? detailing : null,
+            difficulty: tool === 'practice-paper' ? difficulty : null,
+            card_count:
+              tool === 'flashcards' || tool === 'quick-practice-cards'
+                ? cardCount
+                : tool === 'practice-paper'
+                ? questionCount
+                : null,
+            payload,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'id' }
+        )
+      } catch (dbErr) {
+        console.warn('[Tools API] Failed to persist artifact in user_tool_artifacts:', dbErr)
+      }
     }
-  ]
-}`
-    } else if (tool === 'practice-paper') {
-      prompt = `Execute the 5-Stage CBSE (${classLevel}) Practice Paper Design Pipeline for Subject "${subject}", Chapter "${chapterTitle}" (40 Marks, 90 Minutes):
-Stage 1 (Chapter Scope) -> Stage 2 (Categorize Topics) -> Stage 3 (Analyze Sample Papers) -> Stage 4 (Find Pattern Blueprint) -> Stage 5 (Design Full Paper with Marking Scheme).
-${ccContext}${ragContext}
-Return ONLY valid JSON:
-{
-  "chapterTitle": "${chapterTitle}",
-  "subject": "${subject}",
-  "totalMarks": 40,
-  "durationMinutes": 90,
-  "stages": {
-    "categorizedTopics": {
-      "coreConcepts": ["string"],
-      "theoremsAndLaws": ["string"],
-      "numericalModels": ["string"]
-    },
-    "samplePaperAnalysis": {
-      "competencySharePercent": 50,
-      "boardWeightageMarks": 8,
-      "keyInsights": ["string", "string"]
-    },
-    "patternBlueprint": [
-      { "section": "Section A", "itemType": "MCQs & Assertion-Reason", "count": 6, "marksEach": 1, "totalMarks": 6 }
-    ]
-  },
-  "sections": [
-    {
-      "name": "Section A — Objective & Assertion-Reason (1 Mark Each)",
-      "questions": [
-        { "qNo": 1, "marks": 1, "prompt": "question text", "markingScheme": "step-by-step marking key" }
-      ]
-    }
-  ]
-}
-Include Sections A, B, C, D, E totaling 40 marks, zero emojis, pure Unicode math.`
-    } else if (tool === 'flashcards') {
-      prompt = `Generate ${cardCount} fresh, custom (non-fixed, varied across modules) active-recall flashcards for ${classLevel} Subject "${subject}", Chapter "${chapterTitle}".
-Do NOT repeat static textbook glossaries verbatim—craft crisp board-exam recall prompts covering definitions/theorems, formulas/conditions, graph/diagram visual intuition, and common student traps distributed across the chapter modules below.${variationSeed ? `\nGeneration pass: ${variationSeed} — vary card angles and numerical scenarios.` : ''}
-${ccContext}${modulesContext && !ccContext.includes('CHAPTER MODULES') ? modulesContext : ''}${focusContext}${notesContext}${ragContext}
-Return ONLY valid JSON:
-{
-  "chapterTitle": "${chapterTitle}",
-  "subject": "${subject}",
-  "cards": [
-    { "front": "concise active-recall question or scenario (include module focus)", "back": "precise formula, theorem, reasoning, or answer in clean Unicode math", "tag": "Module / Subtopic tag" }
-  ]
-}`
-    } else if (tool === 'quick-practice-cards') {
-      prompt = `Generate 6 rapid 45-second last-minute sprint practice cards for CBSE (${classLevel}) Subject "${subject}", Chapter "${chapterTitle}".
-${ccContext}
-Return ONLY valid JSON:
-{
-  "chapterTitle": "${chapterTitle}",
-  "subject": "${subject}",
-  "cards": [
-    {
-      "id": "qpc-1",
-      "question": "rapid numerical or conceptual trap question",
-      "answer": "concise final answer",
-      "timeLimitSec": 45,
-      "markingKey": ["0.5m step", "0.5m final answer"]
-    }
-  ]
-}`
-    } else if (tool === 'last-minute-revision') {
-      prompt = `Create a Rapid Last-Minute Revision Sheet (Option 3 — decoupled from detailed teaching modules) for CBSE (${classLevel}) Subject "${subject}", Chapter "${chapterTitle}", synthesized directly from student notes, NCERT book RAG excerpts, and board exam essentials:
-${ccContext}${notesContext}${ragContext}
-Return ONLY valid JSON:
-{
-  "chapterTitle": "${chapterTitle}",
-  "subject": "${subject}",
-  "highYieldTags": ["tag1", "tag2", "tag3", "tag4"],
-  "summary60s": ["crisp bullet 1", "crisp bullet 2", "crisp bullet 3", "crisp bullet 4", "crisp bullet 5"],
-  "formulasAndRules": [
-    { "title": "Formula / Theorem Name", "expression": "Unicode formula and meaning of symbols" }
-  ],
-  "commonTraps": ["exam mistake to avoid 1", "exam mistake to avoid 2", "exam mistake to avoid 3"]
-}`
-    } else if (tool === 'mock-test') {
-      prompt = `Generate an authentic CBSE (${classLevel}) 3-Hour 80-Mark Mock Examination covering Mathematics & Science ONLY (NEVER include Social Studies / SST / History / Civics / Geography / Economics). Scope: "${chapterTitle}".
-Return ONLY valid JSON with exact shape:
-{
-  "examTitle": "CBSE ${classLevel} Crash Course 3-Hour Mock Examination",
-  "durationMinutes": 180,
-  "maxMarks": 80,
-  "scope": "${chapterTitle}",
-  "sections": [
-    {
-      "sectionId": "A",
-      "title": "Section A — MCQs & Assertion-Reason (1 Mark Each)",
-      "questions": [
-        { "id": "m-a1", "marks": 1, "kind": "mcq", "question": "...", "options": ["A", "B", "C", "D"], "correctIndex": 0, "markingScheme": "step mark breakdown" }
-      ]
-    },
-    {
-      "sectionId": "B",
-      "title": "Section B — Very Short Answer Questions (2 Marks Each)",
-      "questions": [
-        { "id": "m-b1", "marks": 2, "kind": "subjective", "question": "...", "markingScheme": "0.5m given + formula, 1.5m steps & boxed unit" }
-      ]
-    },
-    {
-      "sectionId": "C",
-      "title": "Section C — Short Answer Questions (3 Marks Each)",
-      "questions": [
-        { "id": "m-c1", "marks": 3, "kind": "subjective", "question": "...", "markingScheme": "3m step breakdown" }
-      ]
-    },
-    {
-      "sectionId": "D",
-      "title": "Section D — Long Answer & Competency Proofs (5 Marks Each)",
-      "questions": [
-        { "id": "m-d1", "marks": 5, "kind": "subjective", "question": "...", "markingScheme": "5m full board scheme" }
-      ]
-    }
-  ]
-}
-Include 6 MCQs (including 1 Assertion-Reason) in Section A, 3 questions in Section B, 3 questions in Section C, and 2 questions in Section D. Use pure Unicode math (², ³, √, ×, ÷, π, Δ, →) with zero raw * or ^.`
-    } else {
+
+    // Practice Paper uses dedicated 3-stage CBSE PDF pipeline (DB bank first -> Files API & Cache -> Structured output)
+    if (tool === 'practice-paper') {
+      const pipelineResult = await runChapterPracticePaperPipeline({
+        userId: user.id,
+        classLevel,
+        subject,
+        chapterTitle,
+        difficulty,
+        questionCount,
+        questionTypes,
+        fallbackContextText: `${ccContext}${notesContext}${ragContext}`,
+      })
+
+      let charged = 0
+      if (tokenCost > 0) {
+        const charge = await chargeUserTokens({
+          user,
+          amount: tokenCost,
+          idempotencyKey: `tool_gen:${user.id}:${tool}:${requestId}`,
+          metadata: {
+            reason: 'tool_generate',
+            toolSlug: tool,
+            subject,
+            chapterTitle: chapterTitle.slice(0, 100),
+          },
+        })
+        currentTokenBalance = charge.balance
+        charged = charge.charged
+        if (!charge.ok) {
+          return NextResponse.json(
+            {
+              success: false,
+              error: charge.insufficient
+                ? 'Not enough tokens for this tool.'
+                : 'Could not charge tokens. Please try again.',
+              insufficientTokens: Boolean(charge.insufficient),
+              code: charge.insufficient ? 'INSUFFICIENT_TOKENS' : 'TOKEN_CHARGE_FAILED',
+              requiredTokens: tokenCost,
+              tokenBalance: charge.balance,
+            },
+            { status: charge.insufficient ? 402 : 503 }
+          )
+        }
+      }
+
+      const paperTitle = `${subject}: ${chapterTitle} · ${difficulty}`
+      await persistArtifactInDb(pipelineResult.paperId, paperTitle, pipelineResult.paperData)
+
       return NextResponse.json({
         success: true,
+        artifactId: pipelineResult.paperId,
+        data: pipelineResult.paperData,
+        pipelineStats: pipelineResult.pipelineStats,
+        source: 'cbse-pdf-pipeline',
+        tokensCharged: charged,
+        tokenBalance: currentTokenBalance,
+      })
+    }
+
+    let prompt = ''
+    let activeSchema: any = undefined
+    if (tool === 'chapter-flowcharts') {
+      const complexitySpec =
+        complexity === 'simple'
+          ? 'SIMPLE OVERVIEW (6 to 8 high-level nodes): Capture only the core conceptual backbone, primary cause-effect backbone, and final exam outcome. Ideal for 60-second visual recall.'
+          : complexity === 'detailed'
+          ? 'DEEP EXHAUSTIVE ARCHITECTURE (14 to 22 nodes): Capture EVERY module, theorem, condition, sub-branch, derivation transition, boundary exception, and exam trap in rich technical detail.'
+          : 'BALANCED BOARD ARCHITECTURE (9 to 13 nodes): Cover every major module, key formulas/laws, worked relationships, and core problem-solving path without overcrowding.'
+      activeSchema = FLOWCHART_SCHEMA
+      prompt = `ROLE: Master Academic Diagram Architect and Senior CBSE Curriculum Designer.
+TASK: Synthesize a complete, pedagogy-first Mermaid.js concept flowchart and structured node graph for ${classLevel} Subject "${subject}", Chapter "${chapterTitle}".
+SELECTED COMPLEXITY: ${complexity.toUpperCase()} — ${complexitySpec}
+
+CONSTRAINTS:
+1. Ground strictly in the syllabus modules, formulas, definitions, and student notes below.
+2. Output authentic Unicode mathematics ONLY (², ³, √, ×, ÷, π, Δ, θ, →, ≤, ≥, ≠, ±, °). NEVER use raw markdown asterisks (*, **), carets (^), or LaTeX dollar delimiters ($). Zero emojis.
+3. For "chalkboardSyntax":
+   - Use clean valid Mermaid ("flowchart TD") syntax where every node ID matches the "nodes" array (e.g. n1, n2...) and every label is double-quoted: n1["Concept Title<br/>key formula"].
+   - Avoid unescaped brackets, parentheses inside unquoted labels, or semicolons inside node labels.
+   - Include connecting edge labels like n1 -->|"condition / rule"| n2.
+4. Populate "keyFormulas" (all critical formulas/laws from the chapter) and "examTraps" (top 3-5 board-exam pitfalls) so an interactive AI teacher can teach directly from this saved flowchart in class.
+5. Arrange "nodes" with logical topological "row" (0, 1, 2...) and "col" (0, 1, 2) coordinates and role ("focal", "standard", or "outcome").
+
+${ccContext}${notesContext}${ragContext}`
+    } else if (tool === 'flashcards') {
+      const detailingSpec =
+        detailing === 'crisp'
+          ? 'CRISP: Ultra-tight 1-line recall prompts on front; punchy 1–2 sentence core formula, keyword, or fact on back for speed.'
+          : detailing === 'deep'
+          ? 'DEEP: Rich conceptual "why/when/exception" prompts on front; complete derivation logic, edge conditions, SI units, and counter-example contrast on back.'
+          : 'STANDARD: Balanced CBSE board-exam recall — definitions, theorem conditions, visual intuition, and trap checks.'
+      activeSchema = FLASHCARDS_SCHEMA
+      prompt = `ROLE: Cognitive Science & CBSE Board Memory Coach.
+TASK: Read the full Crash Course chapter module JSON below, synthesize it with your own pedagogical reasoning, and generate EXACTLY ${cardCount} original active-recall flashcards for ${classLevel} Subject "${subject}", Chapter "${chapterTitle}".
+DETAILING LEVEL: ${detailing.toUpperCase()} — ${detailingSpec}
+
+CONSTRAINTS:
+1. Do NOT copy textbook definitions or Crash Course bullets verbatim — transform them into thought-provoking recall questions, "what happens if..." probes, formula-condition checks, graph/diagram intuition prompts, and common trap comparisons spread across ALL modules of the chapter.
+2. Output clean Unicode math (², ³, √, ×, ÷, π, Δ, θ, →, ≤, ≥, ≠, ±, °) with zero raw *, ^, or LaTeX $ delimiters. Zero emojis.
+3. Return EXACTLY ${cardCount} cards in the "cards" array.${variationSeed ? `\n4. Generation pass ${variationSeed}: vary scenarios, numbers, and conceptual angles.` : ''}
+
+${rawCrashCourseJsonContext || ccContext}${focusContext}${notesContext}${ragContext}`
+    } else if (tool === 'quick-practice-cards') {
+      const qDetailingSpec =
+        detailing === 'rapid' || detailing === 'crisp'
+          ? 'RAPID: 1-mark & 2-mark sharp conceptual traps, quick mental calculations, and one-step formula flips.'
+          : detailing === 'deep'
+          ? 'DEEP: Multi-step numericals, "find the flaw", assertion-reason logic, and 3-mark mini-derivations with complete step marking.'
+          : 'STANDARD: Balanced mix of fast numericals, formula reversals, and CBSE board competency checks.'
+      activeSchema = QUICK_PRACTICE_CARDS_SCHEMA
+      prompt = `ROLE: Senior CBSE Board Examiner & Rapid Drill Coach.
+TASK: Use the Crash Course chapter modules below and generate EXACTLY ${cardCount} Quick Last-Minute Question & Answer Practice Cards for ${classLevel} Subject "${subject}", Chapter "${chapterTitle}".
+DETAILING LEVEL: ${detailing.toUpperCase()} — ${qDetailingSpec}
+
+CONSTRAINTS:
+1. Each card MUST pose an authentic, self-contained exam question on "question" (with clear numbers, units, or assertion) and provide the exact worked answer on "answer" plus granular "markingKey" steps (e.g. ["Formula: v = u + at (0.5m)", "Substitution & unit: 24 m/s (1m)"]).
+2. Cover all modules and common exam traps evenly across the ${cardCount} cards.
+3. Use pure Unicode math (², ³, √, ×, ÷, π, Δ, θ, →, ≤, ≥, ≠, ±, °) — zero raw *, ^, or LaTeX $. Zero emojis.
+4. Set appropriate "marks" (1, 2, or 3) and "timeLimitSec" (30 to 90).${variationSeed ? `\n5. Generation pass ${variationSeed}: use fresh values and angles.` : ''}
+
+${rawCrashCourseJsonContext || ccContext}${focusContext}${notesContext}`
+    } else {
+      const artifactId = createToolArtifactId(tool)
+      return NextResponse.json({
+        success: true,
+        artifactId,
         data: fallback,
         source: 'crash-course-preset',
         tokensCharged: 0,
@@ -799,40 +890,31 @@ Include 6 MCQs (including 1 Assertion-Reason) in Section A, 3 questions in Secti
     try {
       const { text } = await resilientGenerateContent(ai, {
         contents: prompt,
-        ...(tool === 'flashcards'
-          ? {
-              preferredModels: [
-                'gemini-3.5-flash',
-                'gemini-3.8-flash',
-                'gemini-3-flash-preview',
-                'gemini-2.5-flash',
-                'gemini-3.5-flash-lite',
-                'gemini-2.5-flash-lite',
-              ],
-            }
-          : {}),
+        preferredModels: TOOL_MODEL_CASCADE,
         config: {
           responseMimeType: 'application/json',
-          maxOutputTokens: 6144,
-          temperature: tool === 'flashcards' ? 0.55 : 0.35,
+          ...(activeSchema ? { responseSchema: activeSchema } : {}),
+          maxOutputTokens: 8192,
+          temperature: tool === 'flashcards' || tool === 'quick-practice-cards' ? 0.5 : 0.35,
         },
-        timeoutMs: 25_000,
-        maxRounds: 1,
+        timeoutMs: 30_000,
+        maxRounds: 2,
         label: `Tool:${tool}`,
       })
       const parsed = resilientJsonParse<any>(text, `Tool:${tool}`)
-      if (tool === 'flashcards' && (!Array.isArray(parsed?.cards) || parsed.cards.length === 0)) {
-        throw new Error('Gemini returned empty flashcards array')
+      if (
+        (tool === 'flashcards' || tool === 'quick-practice-cards') &&
+        (!Array.isArray(parsed?.cards) || parsed.cards.length === 0)
+      ) {
+        throw new Error(`Gemini returned empty cards array for ${tool}`)
       }
-      const merged =
-        tool === 'last-minute-revision'
-          ? {
-              ...fallback,
-              ...parsed,
-              fromYourNotes: studentNotes ? studentNotes.slice(0, 700) : '',
-              textbookReferences: ragExcerpts.slice(0, 4),
-            }
-          : { ...fallback, ...parsed }
+      if (
+        tool === 'chapter-flowcharts' &&
+        (!Array.isArray(parsed?.nodes) || parsed.nodes.length === 0)
+      ) {
+        throw new Error('Gemini returned empty flowchart nodes array')
+      }
+      const merged = { ...fallback, ...parsed, complexity, detailing }
 
       let charged = 0
       if (user && tokenCost > 0) {
@@ -864,8 +946,16 @@ Include 6 MCQs (including 1 Assertion-Reason) in Section A, 3 questions in Secti
         }
       }
 
+      const artifactId = createToolArtifactId(tool)
+      const artifactTitle =
+        tool === 'chapter-flowcharts'
+          ? `${subject}: ${chapterTitle} (${complexity})`
+          : `${subject}: ${chapterTitle} (${cardCount} cards)`
+      await persistArtifactInDb(artifactId, artifactTitle, merged)
+
       return NextResponse.json({
         success: true,
+        artifactId,
         data: merged,
         source: 'gemini',
         tokensCharged: charged,
@@ -873,8 +963,12 @@ Include 6 MCQs (including 1 Assertion-Reason) in Section A, 3 questions in Secti
       })
     } catch (genErr) {
       console.warn(`[Tools API] Falling back to deterministic chapter data for ${tool}:`, genErr)
+      const artifactId = createToolArtifactId(tool)
+      const artifactTitle = `${subject}: ${chapterTitle}`
+      await persistArtifactInDb(artifactId, artifactTitle, fallback)
       return NextResponse.json({
         success: true,
+        artifactId,
         data: fallback,
         source: 'crash-course-fallback',
         tokensCharged: 0,

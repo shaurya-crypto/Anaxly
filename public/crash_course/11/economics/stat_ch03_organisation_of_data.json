@@ -1,0 +1,524 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Organisation of Data",
+      "session_count": 3,
+      "ncert_pdf_filename": "kest103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Raw Data vs Classified Data & Four Bases of Classification (Chronological, Spatial, Qualitative, Quantitative)",
+          "Continuous vs Discrete Variables (including finite-jump fractional discrete variables)",
+          "Frequency Distribution: Class Limits, Class Width, Class Mark = (Upper Limit + Lower Limit) ÷ 2",
+          "Inclusive vs Exclusive Class Intervals & Continuity Adjustment (Gap ÷ 2 = 0.5)",
+          "Loss of Information in Grouped Data & Unequal Class Intervals",
+          "Frequency Array (Discrete Data) vs Bivariate Frequency Distribution (Two Variables)"
+        ],
+        "summary_60s": "Organisation of Data converts large, disorganised raw data into comprehensible classified forms for statistical analysis. Data can be classified chronologically (by time), spatially (by geography), qualitatively (by attributes), or quantitatively (by numerical classes). Variables are either continuous (taking any value including infinite fractional gradations like height or weight) or discrete (changing by finite jumps like number of students). Quantitative data are organised into frequency distributions using tally marks (groups of 5), defined by lower/upper class limits, class interval, and class mark = (Upper Class Limit + Lower Class Limit) ÷ 2. Class intervals may be exclusive (one limit excluded) or inclusive (both limits included; continuity restored by subtracting half the gap from lower limits and adding it to upper limits). Grouping causes loss of information because further calculations rely on class marks rather than actual observations. Discrete variables use a frequency array, whereas two variables studied together form a bivariate frequency distribution.",
+        "exam_blitz_questions": [
+          {
+            "question": "Define Classification of data and state its primary purpose.",
+            "answer": "Classification is the process of arranging or organising data into homogeneous groups or classes based on some criteria. Its primary purpose is to bring order to large, disorganised raw data so that similar facts are placed together, making it easy to locate, compare, and subject them to further statistical analysis.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for NCERT definition (arranging into groups/classes based on criteria); 1 mark for purpose (bringing order, comparison, statistical analysis)."
+          },
+          {
+            "question": "Distinguish between a Continuous Variable and a Discrete Variable with one example each. Can a discrete variable take fractional values?",
+            "answer": "A continuous variable can take any numerical value—integral, fractional, or irrational—with infinite gradations between two values (e.g., height, weight, time). A discrete variable takes only certain values and changes by finite jumps without taking intermediate values between them (e.g., number of students in a class). Yes, a discrete variable can take fractional values (e.g., 1/8, 1/16, 1/32, 1/64) as long as it jumps between them and cannot take intermediate values.",
+            "time_limit_sec": 90,
+            "marking_key": "1 mark for continuous definition + example; 1 mark for discrete definition + example; 1 mark for clarifying fractional discrete values."
+          },
+          {
+            "question": "State the formula for Class Mark (Class Mid-Point) and find the class mark of the class 40–45.",
+            "answer": "Class Mark = (Upper Class Limit + Lower Class Limit) ÷ 2. For the class 40–45, Class Mark = (45 + 40) ÷ 2 = 85 ÷ 2 = 42.5.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for formula; 1 mark for correct calculation (42.5)."
+          },
+          {
+            "question": "Differentiate between Exclusive and Inclusive methods of forming class intervals.",
+            "answer": "In the Exclusive method, an item equal to either the upper or the lower class limit is excluded from that class (commonly, the upper limit is excluded, so 40 falls in 40–50 and not 30–40). In the Inclusive method, values equal to both the lower and upper class limits are included in the frequency of that same class (e.g., 800–899 includes both 800 and 899).",
+            "time_limit_sec": 75,
+            "marking_key": "1 mark for Exclusive method; 1 mark for Inclusive method; 1 mark for clear numerical illustration."
+          },
+          {
+            "question": "How do you adjust inclusive class intervals (e.g., 800–899, 900–999) to restore continuity?",
+            "answer": "Find the gap between the lower limit of the second class and the upper limit of the first class (900 − 899 = 1). Divide this difference by 2 (1 ÷ 2 = 0.5). Subtract 0.5 from all lower class limits and add 0.5 to all upper class limits, yielding continuous classes 799.5–899.5 and 899.5–999.5.",
+            "time_limit_sec": 75,
+            "marking_key": "1 mark for gap ÷ 2 rule; 1 mark for subtract from lower / add to upper; 1 mark for adjusted limits."
+          },
+          {
+            "question": "What is meant by 'loss of information' in classified data?",
+            "answer": "When raw data are grouped into classes in a frequency distribution, individual observations lose their separate identity. Only the number of observations (class frequency) is retained, and all values in a class are assumed equal to the class mark for further statistical calculations, causing loss of actual value details.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for loss of individual observation identity; 1 mark for reliance on class mark in calculations."
+          },
+          {
+            "question": "When are unequal class intervals preferred over equal class intervals?",
+            "answer": "Unequal class intervals are preferred in two situations: (1) when the range of data is very high (such as daily income from near zero to many hundred crores of rupees), and (2) when a large number of values are concentrated in a small part of the range, so splitting dense classes makes class marks more representative of the observations.",
+            "time_limit_sec": 75,
+            "marking_key": "1 mark for high-range data (income); 1 mark for high concentration in a narrow range."
+          },
+          {
+            "question": "Distinguish between a Frequency Array and a Bivariate Frequency Distribution.",
+            "answer": "A Frequency Array is the classification of data for a single discrete variable, showing frequencies corresponding to each distinct value (e.g., household size 1, 2, 3...). A Bivariate Frequency Distribution summarises data on two variables collected simultaneously from each unit (e.g., sales and advertisement expenditure of 20 firms), with one variable in rows and the other in columns.",
+            "time_limit_sec": 75,
+            "marking_key": "1.5 marks for Frequency Array (single discrete variable); 1.5 marks for Bivariate Frequency Distribution (two variables in rows and columns)."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1",
+          "title": "Raw Data, Classification of Data & Variables (Continuous vs Discrete)",
+          "description": "Covers NCERT Chapter 3 Sections 1 to 4 (PDF pages 1 to 7): purpose of organisation, raw vs classified data (Tables 3.1 and 3.2), the four bases of classification—Chronological (Time Series), Spatial (Geographical), Qualitative (Attributes), and Quantitative—and the distinction between Continuous and Discrete variables.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Meaning and Purpose of Classification (bringing order to disorganised raw data)",
+            "Raw Data (unclassified observations on variables; tedious to analyse when large)",
+            "Chronological Classification and Time Series (grouping by years, quarters, months)",
+            "Spatial Classification (grouping by geographical locations: countries, states, cities)",
+            "Qualitative Classification (grouping by non-measurable attributes like gender, marital status)",
+            "Quantitative Classification (grouping measurable numerical characteristics into classes)",
+            "Continuous vs Discrete Variables (infinite gradations vs finite jumps)"
+          ],
+          "subtopics": [
+            "1. Introduction & Everyday Analogies (Kabadiwallah & Schoolbooks)",
+            "2. Raw Data & Need for Organisation (Tables 3.1 & 3.2)",
+            "3. Four Bases of Classification (Examples 1–4)",
+            "4. Continuous and Discrete Variables"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Classification",
+              "definition": "Arranging or organising things or data into groups or classes based on some criteria so that facts of similar characteristics are placed in the same class.",
+              "si_units": "Not applicable (methodological process)"
+            },
+            {
+              "concept": "Raw Data",
+              "definition": "Unclassified data collected directly from primary or secondary sources; they are highly disorganised, often large and cumbersome, and consist of observations on variables.",
+              "si_units": "Depends on the variable measured (e.g., marks, ₹)"
+            },
+            {
+              "concept": "Chronological Classification",
+              "definition": "Classification of data either in ascending or descending order with reference to time such as years, quarters, months, or weeks; the resulting series is a Time Series.",
+              "si_units": "Time units (years, quarters, months, weeks)"
+            },
+            {
+              "concept": "Spatial Classification",
+              "definition": "Classification of data with reference to geographical locations such as countries, states, cities, or districts.",
+              "si_units": "Geographical units (plus unit of measured variable, e.g., kg/hectare)"
+            },
+            {
+              "concept": "Qualitative Classification",
+              "definition": "Classification of data on qualities or attributes that cannot be measured quantitatively (e.g., nationality, literacy, religion, gender, marital status) based on the presence or absence of a characteristic.",
+              "si_units": "Not applicable (non-measurable attributes)"
+            },
+            {
+              "concept": "Quantitative Classification",
+              "definition": "Classification of measurable numerical characteristics (like height, weight, age, income, marks of students) grouped into numerical classes.",
+              "si_units": "Numerical units of the variable (cm, kg, years, ₹, marks)"
+            },
+            {
+              "concept": "Continuous Variable",
+              "definition": "A variable that can take any numerical value—integral values, fractional values, and values that are not exact fractions (like √2 = 1.414, √3 = 1.732)—and can be broken down into infinite gradations.",
+              "si_units": "e.g., cm (height), kg (weight), seconds/hours (time)"
+            },
+            {
+              "concept": "Discrete Variable",
+              "definition": "A variable that can take only certain values and changes only by finite 'jumps' from one value to another without taking any intermediate value between them.",
+              "si_units": "Countable units (e.g., number of students, households)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking a discrete variable can never take fractional values—NCERT explicitly shows X taking 1/8, 1/16, 1/32, 1/64 is discrete because it jumps between adjacent fractions with no intermediate values allowed.",
+            "Confusing 'raw data' with 'secondary data'—raw data means unclassified data, whether collected from primary or secondary sources.",
+            "Classifying attributes like 'living vs non-living' or 'gender' as quantitative simply because you can count how many people fall in each group; the underlying characteristic is an attribute, making it qualitative classification.",
+            "Treating variables like 'population' or 'number of cars on road' as continuous just because they are large numbers; counts of indivisible units change by finite jumps and are discrete."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 1 & Example 2 Activities",
+              "pdf_page": 5,
+              "exact_heading": "3. CLASSIFICATION OF DATA (Activities)",
+              "problem": "Using Example 1 (Population of India in crores from 1951 to 2011: 35.7, 43.8, 54.6, 68.4, 81.8, 102.7, 121.0) and Example 2 (Yield of Wheat in kg/hectare in 2013: Canada 3594, China 5055, France 7254, Germany 7998, India 3154, Pakistan 2787): (a) Find the years of minimum and maximum population and the range of population. (b) Find the country whose wheat yield is slightly more than India's and compute the percentage difference, plus the range of wheat yield.",
+              "given": "Example 1 (Chronological): 1951 → 35.7, 1961 → 43.8, 1971 → 54.6, 1981 → 68.4, 1991 → 81.8, 2001 → 102.7, 2011 → 121.0 (in crores). Example 2 (Spatial): Pakistan 2787, India 3154, Canada 3594, China 5055, France 7254, Germany 7998 (kg/hectare).",
+              "formula": "Range = Largest value − Smallest value; Percentage more = [(Higher yield − India's yield) ÷ India's yield] × 100",
+              "substitution": "(a) Population Range = 121.0 − 35.7; (b) Country slightly above India (3154) is Canada (3594). % difference = [(3594 − 3154) ÷ 3154] × 100; Yield Range = 7998 − 2787",
+              "calculation": "(a) Minimum in 1951 (35.7 crore), Maximum in 2011 (121.0 crore); Range = 121.0 − 35.7 = 85.3 crore. (b) 3594 − 3154 = 440 kg/hectare; (440 ÷ 3154) × 100 = 13.95%. Yield Range = 7998 − 2787 = 5211 kg/hectare.",
+              "finalAnswer": "(a) Min: 1951 (35.7 crore), Max: 2011 (121.0 crore), Range = 85.3 crore; (b) Canada (3594 kg/hectare), 13.95% higher than India, Yield Range = 5211 kg/hectare.",
+              "unit": "crores (population); kg/hectare and % (wheat yield)",
+              "visual_cue": "Example 1 is Chronological (time-ordered); Example 2 is Spatial (location-ordered)."
+            },
+            {
+              "source": "NCERT Example 3 & Activity",
+              "pdf_page": 5,
+              "exact_heading": "Example 3 (Qualitative Classification)",
+              "problem": "Explain how two-stage Qualitative Classification is applied to a country's population using the attributes 'Gender' and 'Marital Status'. Also state whether grouping objects around us as 'living' or 'non-living' is quantitative classification.",
+              "given": "Stage 1 attribute: Gender (Male vs not Male / Female). Stage 2 attribute: Marital Status (Married vs Unmarried).",
+              "formula": "Qualitative Classification = Grouping on the basis of presence or absence of non-measurable attributes",
+              "substitution": "Population → [Male (Married, Unmarried), Female (Married, Unmarried)]; Living vs Non-living → presence or absence of life",
+              "calculation": "Four mutually exclusive qualitative sub-classes: Male–Married, Male–Unmarried, Female–Married, Female–Unmarried. Living vs Non-living is NOT quantitative because 'living' cannot be measured numerically.",
+              "finalAnswer": "Two-stage qualitative tree classifies population into 4 attribute-based sub-groups; Living vs Non-living is Qualitative Classification, not Quantitative.",
+              "unit": "Not applicable (attributes)",
+              "visual_cue": "Presence or absence of an attribute defines qualitative classification."
+            },
+            {
+              "source": "NCERT Section 4 Activity",
+              "pdf_page": 7,
+              "exact_heading": "4. VARIABLES: CONTINUOUS AND DISCRETE (Activity)",
+              "problem": "Distinguish the following variables as continuous or discrete: Area, volume, temperature, number appearing on a dice, crop yield, population, rainfall, number of cars on road, and age.",
+              "given": "9 variables: Area, volume, temperature, number appearing on a dice, crop yield, population, rainfall, number of cars on road, age.",
+              "formula": "Continuous = takes any value with infinite gradations; Discrete = changes by finite jumps only",
+              "substitution": "Measurable in fractions/decimals without gaps: Area, volume, temperature, crop yield, rainfall, age. Countable whole-number jumps: number appearing on a dice (1, 2, 3, 4, 5, 6), population, number of cars on road.",
+              "calculation": "Continuous (6): Area, volume, temperature, crop yield, rainfall, age. Discrete (3): Number appearing on a dice, population, number of cars on road.",
+              "finalAnswer": "Continuous: Area, volume, temperature, crop yield, rainfall, age. Discrete: Number appearing on a dice, population, number of cars on road.",
+              "unit": "Variable-specific units",
+              "visual_cue": "Ask: Can it take any intermediate value like 25.37? If yes → Continuous; if it jumps → Discrete."
+            },
+            {
+              "source": "NCERT Exercise Q5(i) using Table 3.2",
+              "pdf_page": 3,
+              "exact_heading": "Table 3.2 Monthly Household Expenditure (in Rupees) on Food of 50 Households",
+              "problem": "Using Table 3.2 (monthly food expenditure in ₹ of 50 households), explain why raw data is difficult to interpret directly and compute the Range of monthly household expenditure.",
+              "given": "50 unsorted values in Table 3.2; smallest observation = ₹ 1,007; largest observation = ₹ 5,090.",
+              "formula": "Range = Largest observation − Smallest observation",
+              "substitution": "Range = ₹ 5,090 − ₹ 1,007",
+              "calculation": "5,090 − 1,007 = 4,083",
+              "finalAnswer": "Range = ₹ 4,083. Raw data cannot directly reveal average expenditure or concentration without arranging or grouping.",
+              "unit": "₹ (Indian Rupees)",
+              "visual_cue": "Scan Table 3.2 row by row to locate the minimum (1007) and maximum (5090)."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Can there be any advantage in classifying things? Explain with an example from your daily life. (NCERT Exercise Q2)",
+              "answer": "Yes, classification saves valuable time and effort by bringing order to disorganised items, making it easy to locate a specific item and draw comparisons. For example, classifying schoolbooks by subject ('History', 'Economics', 'Mathematics') lets you find a History book immediately in the 'History' group instead of searching through the entire collection; similarly, a kabadiwallah classifies junk into newspapers, glass, plastics, and metals.",
+              "marking_key": "1 mark for stating advantages (time, effort, order, easy location); 2 marks for a clear daily-life or NCERT example."
+            },
+            {
+              "question": "Do you agree that classified data is better than raw data? Why? (NCERT Exercise Q8)",
+              "answer": "Yes, classified data is much better than raw data. Raw data are disorganised, large, and cumbersome to handle, making it tedious to draw meaningful conclusions. Classification summarises raw data into comprehensible groups of similar characteristics, enabling easy location of facts, quick comparison, and systematic statistical analysis.",
+              "marking_key": "1 mark for agreement; 2 marks for contrasting raw data difficulties with benefits of classification."
+            },
+            {
+              "question": "Distinguish between Chronological Classification and Spatial Classification with one example each.",
+              "answer": "Chronological Classification groups data in ascending or descending order of time (years, quarters, months, weeks) to form a Time Series—for example, India's population from 1951 to 2011. Spatial Classification groups data according to geographical locations (countries, states, cities, districts)—for example, yield of wheat across Canada, China, France, Germany, India, and Pakistan in 2013.",
+              "marking_key": "1.5 marks for Chronological + example; 1.5 marks for Spatial + example."
+            },
+            {
+              "question": "What is a variable? Distinguish between a discrete and a continuous variable. (NCERT Exercise Q3)",
+              "answer": "A variable is a measurable characteristic whose value varies across observations (e.g., marks, height, number of students). A continuous variable can take any numerical value—integral, fractional, or non-exact fractions like √2—with infinite gradations (e.g., height, weight, time). A discrete variable takes only certain values and changes by finite jumps without intermediate values (e.g., number of students in a class, or a sequence like 1/8, 1/16, 1/32).",
+              "marking_key": "1 mark for variable definition; 1 mark for continuous + example; 1 mark for discrete + example."
+            }
+          ],
+          "success_criteria": [
+            "Explain why raw data require classification using NCERT examples (kabadiwallah, Census, Tables 3.1 & 3.2).",
+            "Identify and illustrate all four bases of classification: Chronological, Spatial, Qualitative, and Quantitative.",
+            "Classify any given variable as Continuous or Discrete and justify using infinite gradations vs finite jumps.",
+            "Compute the Range of a raw dataset accurately."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2",
+          "title": "Frequency Distribution, Class Limits, Inclusive vs Exclusive Methods & Tally Marking",
+          "description": "Covers NCERT Chapter 3 Section 5 (PDF pages 7 to 13): structure of a frequency distribution, class limits, class interval, class mark, frequency curve, the five design questions, equal vs unequal intervals, exclusive vs inclusive class intervals, continuity adjustment (Tables 3.4 and 3.5), tally marking (Table 3.6), and loss of information.",
+          "estimated_minutes": 60,
+          "key_concepts": [
+            "Frequency Distribution & Class Frequency",
+            "Class Limits (Lower Class Limit, Upper Class Limit) & Class Interval / Width",
+            "Class Mid-Point / Class Mark = (Upper Class Limit + Lower Class Limit) ÷ 2",
+            "Frequency Curve (Class Marks on X-axis, Frequency on Y-axis)",
+            "Five Decisions in Preparing a Frequency Distribution (number of classes 6 to 15, class size, limits)",
+            "Exclusive Class Intervals (lower limit excluded vs upper limit excluded)",
+            "Inclusive Class Intervals & Adjustment to Restore Continuity (gap ÷ 2 = 0.5)",
+            "Tally Marking (groups of 5) and Loss of Information"
+          ],
+          "subtopics": [
+            "5.1 Anatomy of a Frequency Distribution (Table 3.3 & Fig. 3.1)",
+            "5.2 Five Steps to Prepare a Frequency Distribution",
+            "5.3 Exclusive vs Inclusive Class Intervals & Continuity Adjustment (Tables 3.4 & 3.5)",
+            "5.4 Tally Marking (Table 3.6) & Loss of Information"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Frequency Distribution",
+              "definition": "A comprehensive way to classify raw data of a quantitative variable showing how different values of the variable are distributed in different classes along with their corresponding class frequencies.",
+              "si_units": "Counts (class frequencies) against variable classes"
+            },
+            {
+              "concept": "Class Limits",
+              "definition": "The two ends of a class; the lowest value is the Lower Class Limit and the highest value is the Upper Class Limit.",
+              "si_units": "Same unit as the variable"
+            },
+            {
+              "concept": "Class Interval (Class Width)",
+              "definition": "The difference between the upper class limit and the lower class limit (Upper Class Limit − Lower Class Limit).",
+              "si_units": "Same unit as the variable"
+            },
+            {
+              "concept": "Class Mid-Point (Class Mark)",
+              "definition": "The middle value of a class lying halfway between its lower and upper class limits: Class Mark = (Upper Class Limit + Lower Class Limit) ÷ 2. It represents the class in further statistical calculations.",
+              "si_units": "Same unit as the variable"
+            },
+            {
+              "concept": "Frequency Curve",
+              "definition": "A graphic representation of a frequency distribution obtained by plotting class marks on the X-axis and frequencies on the Y-axis.",
+              "si_units": "X-axis: variable unit; Y-axis: frequency count"
+            },
+            {
+              "concept": "Inclusive Class Intervals",
+              "definition": "Class intervals in which values equal to both the lower and upper limits of a class are included in the frequency of that same class (e.g., 800–899, 900–999).",
+              "si_units": "Same unit as the variable"
+            },
+            {
+              "concept": "Exclusive Class Intervals",
+              "definition": "Class intervals in which an item equal to either the upper or the lower class limit is excluded from the frequency of that class (commonly upper limit excluded: 30–40 excludes 40).",
+              "si_units": "Same unit as the variable"
+            },
+            {
+              "concept": "Loss of Information",
+              "definition": "An inherent shortcoming of a frequency distribution where individual observations lose their actual identity and further statistical calculations rely only on class marks instead of actual values.",
+              "si_units": "Not applicable (statistical concept)"
+            }
+          ],
+          "common_misconceptions": [
+            "Calculating Class Mark using subtraction instead of addition—Class Mark is (Upper Limit + Lower Limit) ÷ 2, whereas Class Width is Upper Limit − Lower Limit.",
+            "Including boundary values (like 40) in both 30–40 and 40–50 in an exclusive distribution; NCERT uses the upper-limit-excluded convention in Table 3.6 so 40 goes only into 40–50.",
+            "Forgetting to adjust inclusive class limits before treating a continuous variable—without subtracting 0.5 from lower limits and adding 0.5 to upper limits, a gap of 1 remains between 899 and 900.",
+            "Using open-ended classes like '70 and over' or 'less than 10' when avoidable—NCERT states class limits should be definite and clearly stated."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Table 3.3",
+              "pdf_page": 8,
+              "exact_heading": "TABLE 3.3 The Lower Class Limits, the Upper Class Limits and the Class Mark",
+              "problem": "For the frequency distribution of marks of 100 students (0–10: 1, 10–20: 8, 20–30: 6, 30–40: 7, 40–50: 21, 50–60: 23, 60–70: 19, 70–80: 6, 80–90: 5, 90–100: 4), determine the Lower Class Limit, Upper Class Limit, Class Interval, and Class Mark for each class.",
+              "given": "10 equal classes from 0–10 to 90–100; total frequency = 100.",
+              "formula": "Class Interval = Upper Class Limit − Lower Class Limit; Class Mark = (Upper Class Limit + Lower Class Limit) ÷ 2",
+              "substitution": "For 0–10: Width = 10 − 0, Mark = (10 + 0) ÷ 2; For 60–70: Width = 70 − 60, Mark = (70 + 60) ÷ 2; similarly for all 10 classes.",
+              "calculation": "Class Marks: 0–10 → 5; 10–20 → 15; 20–30 → 25; 30–40 → 35; 40–50 → 45; 50–60 → 55; 60–70 → 65; 70–80 → 75; 80–90 → 85; 90–100 → 95. Class Interval = 10 for every class.",
+              "finalAnswer": "Class Interval = 10; Class Marks = 5, 15, 25, 35, 45, 55, 65, 75, 85, 95.",
+              "unit": "Marks",
+              "visual_cue": "Each subsequent class mark increases by the class interval (10)."
+            },
+            {
+              "source": "NCERT Table 3.4 & Table 3.5",
+              "pdf_page": 11,
+              "exact_heading": "Adjustment in Class Interval",
+              "problem": "Adjust the inclusive class intervals of Table 3.4 (Monthly Incomes in ₹ of 550 Employees: 800–899: 50, 900–999: 100, 1000–1099: 200, 1100–1199: 150, 1200–1299: 40, 1300–1399: 10) to restore continuity, and verify whether the adjusted class marks change.",
+              "given": "Inclusive classes: 800–899, 900–999, 1000–1099, 1100–1199, 1200–1299, 1300–1399; frequencies: 50, 100, 200, 150, 40, 10 (Total = 550).",
+              "formula": "Gap = Lower limit of 2nd class − Upper limit of 1st class; Adjustment = Gap ÷ 2; Adjusted Lower = Lower − Adjustment; Adjusted Upper = Upper + Adjustment",
+              "substitution": "Gap = 900 − 899 = 1; Adjustment = 1 ÷ 2 = 0.5. Subtract 0.5 from all lower limits and add 0.5 to all upper limits.",
+              "calculation": "Adjusted classes: 799.5–899.5 (50), 899.5–999.5 (100), 999.5–1099.5 (200), 1099.5–1199.5 (150), 1199.5–1299.5 (40), 1299.5–1399.5 (10). Adjusted Class Mark for first class = (899.5 + 799.5) ÷ 2 = 849.5, which equals (899 + 800) ÷ 2 = 849.5.",
+              "finalAnswer": "Continuous classes: 799.5–899.5, 899.5–999.5, 999.5–1099.5, 1099.5–1199.5, 1199.5–1299.5, 1299.5–1399.5; Class Marks remain unchanged (849.5, 949.5, 1049.5, 1149.5, 1249.5, 1349.5).",
+              "unit": "₹ (Indian Rupees)",
+              "visual_cue": "Continuity adjustment eliminates the gap of 1 without altering frequencies or class marks."
+            },
+            {
+              "source": "NCERT Table 3.6",
+              "pdf_page": 12,
+              "exact_heading": "TABLE 3.6 Tally Marking of Marks of 100 Students in Mathematics",
+              "problem": "Explain how tally marking is used to construct Table 3.6 from the 100 raw marks in Table 3.1 under the exclusive (upper limit excluded) method, and explain why 40 is placed in 40–50 rather than 30–40.",
+              "given": "100 raw observations in Table 3.1 ranging from 0 to 100; 10 exclusive classes of width 10.",
+              "formula": "Tallies are marked in blocks of 5 (four vertical strokes + fifth diagonal stroke across them); Frequency = total tallies in the class",
+              "substitution": "For 40 (occurs 3 times in Table 3.1): upper limit is excluded in 30–40, so all three 40s are tallied in 40–50. For 20–30: observations 25, 25, 20, 22, 25, 28 → 1 block of 5 + 1 stroke = 6.",
+              "calculation": "Frequencies from tallies: 0–10: 1, 10–20: 8, 20–30: 6, 30–40: 7, 40–50: 21 (4 blocks of 5 + 1), 50–60: 23 (4 blocks of 5 + 3), 60–70: 19 (3 blocks of 5 + 4), 70–80: 6, 80–90: 5, 90–100: 4. Sum = 1 + 8 + 6 + 7 + 21 + 23 + 19 + 6 + 5 + 4 = 100.",
+              "finalAnswer": "Total frequency = 100; 40 is placed in 40–50 because the upper class limit is excluded in 30–40.",
+              "unit": "Students (frequency)",
+              "visual_cue": "Count tallies in bundles of 5 to avoid miscounting large classes like 40–50 (21) and 50–60 (23)."
+            },
+            {
+              "source": "NCERT Exercise Q10",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES — Question 10",
+              "problem": "Prepare a frequency distribution by the inclusive method taking a class interval of 7 from the given 60 observations: 28, 17, 15, 22, 29, 21, 23, 27, 18, 12, 7, 2, 9, 4, 1, 8, 3, 10, 5, 20, 16, 12, 8, 4, 33, 27, 21, 15, 3, 36, 27, 18, 9, 2, 4, 6, 32, 31, 29, 18, 14, 13, 15, 11, 9, 7, 1, 5, 37, 32, 28, 26, 24, 20, 19, 25, 19, 20, 6, 9.",
+              "given": "N = 60 observations; Minimum = 1; Maximum = 37; Inclusive class interval of 7 integers per class.",
+              "formula": "Inclusive classes of 7 integers starting at 1: 1–7, 8–14, 15–21, 22–28, 29–35, 36–42 (each includes 7 integer values)",
+              "substitution": "Tally each of the 60 observations into its inclusive class where both lower and upper limits are included.",
+              "calculation": "1–7 (1, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7, 7) → 15; 8–14 (8, 8, 9, 9, 9, 9, 10, 11, 12, 12, 13, 14) → 12; 15–21 (15, 15, 15, 16, 17, 18, 18, 18, 19, 19, 20, 20, 20, 21, 21) → 15; 22–28 (22, 23, 24, 25, 26, 27, 27, 27, 28, 28) → 10; 29–35 (29, 29, 31, 32, 32, 33) → 6; 36–42 (36, 37) → 2. Total = 15 + 12 + 15 + 10 + 6 + 2 = 60.",
+              "finalAnswer": "1–7: 15 | 8–14: 12 | 15–21: 15 | 22–28: 10 | 29–35: 6 | 36–42: 2 (Total = 60).",
+              "unit": "Observations (frequency)",
+              "visual_cue": "In an inclusive class of width 7 starting at 1, count 7 integers (1, 2, 3, 4, 5, 6, 7) so the upper limit is 7, not 8."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Explain the 'exclusive' and 'inclusive' methods used in classification of data. (NCERT Exercise Q4)",
+              "answer": "In the Exclusive method, an item equal to either the upper or the lower class limit is excluded from that class—most commonly the upper limit is excluded (e.g., in 10–20 and 20–30, the value 20 is placed in 20–30). In the Inclusive method, values equal to both the lower and upper class limits are included in the frequency of that same class (e.g., 11–20 includes both 11 and 20). Inclusive classes leave a gap between consecutive classes, which is removed by subtracting half the gap (0.5) from lower limits and adding 0.5 to upper limits.",
+              "marking_key": "1.5 marks for Exclusive method + example; 1.5 marks for Inclusive method + example; 1 mark for continuity adjustment note."
+            },
+            {
+              "question": "What is 'loss of information' in classified data? Explain with an example from NCERT. (NCERT Exercise Q7)",
+              "answer": "Loss of information is the shortcoming of a frequency distribution whereby individual observations lose their actual values once grouped into classes. For example, in Table 3.6, the class 20–30 has frequency 6 (actual values: 25, 25, 20, 22, 25, 28). Once grouped, only the frequency (6) is known and all 6 values are assumed equal to the class mark (25) for further statistical calculations.",
+              "marking_key": "1.5 marks for definition; 1.5 marks for numerical example (class 20–30 with class mark 25)."
+            },
+            {
+              "question": "State the five key questions that must be addressed while preparing a frequency distribution.",
+              "answer": "The five questions are: (1) Should we have equal or unequal sized class intervals? (2) How many classes should we have (usually 6 to 15)? (3) What should be the size of each class? (4) How should we determine the class limits? (5) How should we get the frequency for each class (using tally marks)?",
+              "marking_key": "1 mark for each of the 5 NCERT questions (5 marks total, or 0.6 marks each for 3 marks)."
+            },
+            {
+              "question": "Answer the NCERT MCQs (Exercise Q1): (i) Class midpoint equals ___, (iii) Statistical calculations in classified data are based on ___, (iv) Range is ___.",
+              "answer": "(i) (a) The average of the upper class limit and the lower class limit. (iii) (d) The class midpoints. (iv) (a) Difference between the largest and the smallest observations.",
+              "marking_key": "1 mark for each correct MCQ option."
+            }
+          ],
+          "success_criteria": [
+            "Compute Lower Limit, Upper Limit, Class Width, and Class Mark for any class interval.",
+            "Convert inclusive class intervals to continuous intervals using the Gap ÷ 2 adjustment rule.",
+            "Construct a frequency distribution from raw data using tally marks in groups of 5.",
+            "Explain why grouping data leads to loss of information and how class marks represent classes."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3",
+          "title": "Unequal Classes, Frequency Array, Bivariate Frequency Distribution & NCERT Exercises",
+          "description": "Covers NCERT Chapter 3 Sections 5 (remaining) to 7 and Exercises (PDF pages 13 to 18): unequal class intervals (Table 3.7 and Fig. 3.2), Frequency Array for discrete variables (Table 3.8), Bivariate Frequency Distribution for two variables (Table 3.9), and full-marks solutions to NCERT back-exercise numericals (Q5, Q6, Q9, Q11).",
+          "estimated_minutes": 55,
+          "key_concepts": [
+            "Frequency Distribution with Unequal Class Intervals (Table 3.7)",
+            "Making Class Marks Representative of Concentrated Observations",
+            "Frequency Array for Discrete Variables (Table 3.8)",
+            "Bivariate Frequency Distribution (Table 3.9: two variables in rows and columns)",
+            "Univariate vs Bivariate Frequency Distribution",
+            "Relative Frequency (class frequency expressed as proportion or percentage of total frequency)"
+          ],
+          "subtopics": [
+            "5.5 Frequency Distribution with Unequal Classes (Table 3.7 & Fig. 3.2)",
+            "5.6 Frequency Array for Discrete Variables (Table 3.8)",
+            "6. Bivariate Frequency Distribution (Table 3.9)",
+            "7. Complete NCERT Back-Exercise Solutions"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Frequency Distribution with Unequal Classes",
+              "definition": "A frequency distribution in which class widths vary across classes, used when the range is very large or when observations are heavily concentrated in a narrow part of the range so that class marks remain representative.",
+              "si_units": "Same unit as the variable"
+            },
+            {
+              "concept": "Relative Frequency",
+              "definition": "The frequency of a class expressed as a proportion or percentage of the total frequency (Class Frequency ÷ Total Frequency, or multiplied by 100 for percentage).",
+              "si_units": "Proportion (dimensionless) or %"
+            },
+            {
+              "concept": "Frequency Array",
+              "definition": "The classification of data for a discrete variable showing frequencies that correspond to each of its distinct values (e.g., size of household 1, 2, 3, ..., 8 against number of households).",
+              "si_units": "Discrete values against frequency counts"
+            },
+            {
+              "concept": "Univariate Frequency Distribution",
+              "definition": "A frequency distribution that summarises observations on a single variable (e.g., marks in mathematics of 100 students).",
+              "si_units": "Variable unit against frequency"
+            },
+            {
+              "concept": "Bivariate Frequency Distribution",
+              "definition": "The frequency distribution of two variables collected simultaneously from each unit of a sample, arranged in a two-way table with one variable in columns and the other in rows.",
+              "si_units": "Two variable units; cell values are joint frequencies"
+            }
+          ],
+          "common_misconceptions": [
+            "Using class intervals (like 0–2, 2–4) for a discrete variable when a Frequency Array is asked—a Frequency Array lists each distinct discrete value (0, 1, 2, 3...) directly against its frequency.",
+            "Misreading a cell in a Bivariate Frequency Distribution—each cell frequency represents the count of units satisfying BOTH the row class and the column class simultaneously (not a sum of the two).",
+            "Thinking unequal class intervals are arbitrary—NCERT specifies they are used specifically when range is huge (like income) or when data cluster tightly (like 63% in 40–70 in Table 3.6) so splitting them improves class mark accuracy."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Table 3.7 & Activity",
+              "pdf_page": 13,
+              "exact_heading": "Frequency distribution with unequal classes",
+              "problem": "In Table 3.6, 63% of students scored between 40 and 70 (40–50: 21, 50–60: 23, 60–70: 19). Show how splitting these three classes into unequal intervals of width 5 (Table 3.7) changes the class marks and why the new class marks are better.",
+              "given": "Original concentrated classes (width 10): 40–50 (freq 21, mark 45), 50–60 (freq 23, mark 55), 60–70 (freq 19, mark 65). Split into width 5: 40–45 (9), 45–50 (12), 50–55 (7), 55–60 (16), 60–65 (10), 65–70 (9).",
+              "formula": "Class Mark = (Upper Class Limit + Lower Class Limit) ÷ 2",
+              "substitution": "40–45 → (45 + 40) ÷ 2; 45–50 → (50 + 45) ÷ 2; 50–55 → (55 + 50) ÷ 2; 55–60 → (60 + 55) ÷ 2; 60–65 → (65 + 60) ÷ 2; 65–70 → (70 + 65) ÷ 2.",
+              "calculation": "New Class Marks: 42.5, 47.5, 52.5, 57.5, 62.5, 67.5. Other classes (0–10, 10–20, 20–30, 30–40, 70–80, 80–90, 90–100) retain width 10 and marks 5, 15, 25, 35, 75, 85, 95. Notice in 55–60, 16 out of 23 students in 50–60 are clustered near 57.5 rather than 55.",
+              "finalAnswer": "Splitting 40–70 into intervals of 5 yields class marks 42.5, 47.5, 52.5, 57.5, 62.5, 67.5, which lie closer to the actual concentrated observations and reduce deviation.",
+              "unit": "Marks",
+              "visual_cue": "In Fig. 3.2, plotting the split classes reveals the peak at 57.5 (freq 16) that was smoothed over in Fig. 3.1."
+            },
+            {
+              "source": "NCERT Table 3.9",
+              "pdf_page": 15,
+              "exact_heading": "6. BIVARIATE FREQUENCY DISTRIBUTION",
+              "problem": "Using Table 3.9 (Bivariate Frequency Distribution of Sales in ₹ Lakh across columns 115–125 to 165–175 and Advertisement Expenditure in ₹ Thousand across rows 62–64 to 70–72 for 20 firms): (a) How many firms have sales between ₹ 135 and ₹ 145 lakh AND advertisement expenditure between ₹ 64 and ₹ 66 thousand? (b) Find the marginal totals for sales 125–135 lakh and advertisement expenditure 66–68 thousand.",
+              "given": "Table 3.9 rows: 62–64 (2, 1 → Total 3); 64–66 (1, 3 → Total 4); 66–68 (1, 1, 2, 1 → Total 5); 68–70 (2, 2 → Total 4); 70–72 (1, 1, 1, 1 → Total 4). Column totals: 115–125 (4), 125–135 (5), 135–145 (6), 145–155 (3), 155–165 (1), 165–175 (1). Grand Total = 20.",
+              "formula": "Joint frequency = cell at intersection of row class and column class; Marginal total = sum of row or column frequencies",
+              "substitution": "(a) Intersection of row 64–66 and column 135–145 = 3. (b) Column total for 125–135 = 1 + 1 + 1 + 2 + 0; Row total for 66–68 = 1 + 1 + 2 + 1.",
+              "calculation": "(a) 3 firms. (b) Column total (Sales 125–135 lakh) = 5 firms; Row total (Advertisement 66–68 thousand) = 5 firms.",
+              "finalAnswer": "(a) 3 firms; (b) 5 firms have sales in 125–135 lakh, and 5 firms spend ₹ 66–68 thousand on advertisement.",
+              "unit": "Firms (frequency)",
+              "visual_cue": "Row totals give the univariate distribution of Advertisement Expenditure; column totals give the univariate distribution of Sales."
+            },
+            {
+              "source": "NCERT Exercise Q5 (Complete)",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES — Question 5",
+              "problem": "Use the data in Table 3.2 (monthly household expenditure in ₹ on food of 50 households) to: (i) Obtain the range. (ii) Divide the range into appropriate equal class intervals (width ₹ 500, exclusive method, upper limit excluded) and prepare the frequency distribution. (iii) Find the number of households whose monthly expenditure on food is (a) less than ₹ 2,000, (b) more than ₹ 3,000, and (c) between ₹ 1,500 and ₹ 2,500.",
+              "given": "50 observations from Table 3.2; Min = ₹ 1,007, Max = ₹ 5,090.",
+              "formula": "Range = Max − Min; Number of classes ≈ Range ÷ Class Width",
+              "substitution": "Range = 5,090 − 1,007 = 4,083. With class width = 500 starting at 1,000–1,500 up to 5,000–5,500, we get 9 classes (within NCERT's 6 to 15 guideline).",
+              "calculation": "Frequency distribution: 1000–1500: 20 | 1500–2000: 13 | 2000–2500: 6 | 2500–3000: 5 | 3000–3500: 2 | 3500–4000: 1 | 4000–4500: 2 | 4500–5000: 0 | 5000–5500: 1 (Total = 50). Sub-parts: (a) Less than ₹ 2,000 = 20 + 13 = 33 households; (b) More than ₹ 3,000 = 2 + 1 + 2 + 0 + 1 = 6 households; (c) Between ₹ 1,500 and ₹ 2,500 = 13 + 6 = 19 households.",
+              "finalAnswer": "(i) Range = ₹ 4,083; (ii) 9 classes of width ₹ 500 (frequencies: 20, 13, 6, 5, 2, 1, 2, 0, 1); (iii)(a) 33 households, (b) 6 households, (c) 19 households.",
+              "unit": "₹ (Indian Rupees) and households",
+              "visual_cue": "Checking the sum of frequencies (20 + 13 + 6 + 5 + 2 + 1 + 2 + 0 + 1 = 50) confirms no observation was missed."
+            },
+            {
+              "source": "NCERT Exercise Q6 & Q11",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES — Questions 6 and 11",
+              "problem": "Prepare a Frequency Array for: (Q6) Number of cell phones used by 45 families: 1, 3, 2, 2, 2, 2, 1, 2, 1, 2, 2, 3, 3, 3, 3, 3, 3, 2, 3, 2, 2, 6, 1, 6, 2, 1, 5, 1, 5, 3, 2, 4, 2, 7, 4, 2, 4, 3, 4, 2, 0, 3, 1, 4, 3. (Q11) Number of letters in each word of the sentence 'The quick brown fox jumps over the lazy dog'.",
+              "given": "Q6: 45 discrete integer values (0 to 7). Q11: 9 words ('The', 'quick', 'brown', 'fox', 'jumps', 'over', 'the', 'lazy', 'dog').",
+              "formula": "Frequency Array = Distinct discrete value → Frequency (count of occurrences)",
+              "substitution": "Q6: Count occurrences of each integer 0 through 7. Q11: Word lengths = 3, 5, 5, 3, 5, 4, 3, 4, 3.",
+              "calculation": "Q6 Frequency Array: 0 → 1, 1 → 7, 2 → 15, 3 → 12, 4 → 5, 5 → 2, 6 → 2, 7 → 1 (Total = 45). Q11 Frequency Array: 3 letters → 4 words ('The', 'fox', 'the', 'dog'), 4 letters → 2 words ('over', 'lazy'), 5 letters → 3 words ('quick', 'brown', 'jumps') (Total = 9 words).",
+              "finalAnswer": "Q6: 0(1), 1(7), 2(15), 3(12), 4(5), 5(2), 6(2), 7(1), Total = 45. Q11: 3(4), 4(2), 5(3), Total = 9.",
+              "unit": "Families (Q6); Words (Q11)",
+              "visual_cue": "Both variables are discrete, so frequencies are mapped to exact integer values rather than class intervals."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Distinguish between univariate and bivariate frequency distribution. (NCERT Exercise Q9)",
+              "answer": "A univariate frequency distribution classifies data of a single quantitative variable into classes with their corresponding frequencies (e.g., marks in mathematics of 100 students). A bivariate frequency distribution classifies data of two variables collected simultaneously from each unit of a sample in a two-way table (e.g., sales and advertisement expenditure of 20 firms), where each cell shows the joint frequency of the corresponding row and column classes.",
+              "marking_key": "1.5 marks for univariate + example; 1.5 marks for bivariate + example."
+            },
+            {
+              "question": "Why did NCERT split the classes 40–50, 50–60, and 60–70 in Table 3.6 into unequal classes of width 5 in Table 3.7?",
+              "answer": "In Table 3.6, 63% of the 100 students (21 + 23 + 19 = 63) were concentrated in the middle range 40–70, causing actual observations in those classes to deviate considerably from their class marks (45, 55, 65). Splitting them into intervals of 5 (40–45, 45–50, 50–55, 55–60, 60–65, 65–70) produced new class marks (42.5, 47.5, 52.5, 57.5, 62.5, 67.5) that are much more representative of the data.",
+              "marking_key": "1 mark for citing 63% concentration in 40–70; 2 marks for explaining improved representativeness of class marks."
+            },
+            {
+              "question": "What is a Frequency Array? Give one example from NCERT.",
+              "answer": "A Frequency Array is the classification of data for a discrete variable, where frequencies are shown against each distinct integral value rather than class intervals. For example, Table 3.8 shows the Size of Household (1, 2, 3, 4, 5, 6, 7, 8) against the Number of Households (5, 15, 25, 35, 10, 5, 3, 2; Total = 100).",
+              "marking_key": "1.5 marks for definition (discrete variable, exact values); 1.5 marks for NCERT example (Table 3.8)."
+            },
+            {
+              "question": "In NCERT Table 3.6 (Marks of 100 students), which class has the maximum concentration of data and what is its relative frequency in percentage? Which class has the minimum concentration?",
+              "answer": "The class 50–60 has the maximum concentration with 23 students; its relative frequency is (23 ÷ 100) × 100 = 23% (or 0.23). The class 0–10 has the minimum concentration with 1 student (1% or 0.01).",
+              "marking_key": "1 mark for max class (50–60) + 23%; 1 mark for min class (0–10) + 1%."
+            }
+          ],
+          "success_criteria": [
+            "Explain when and why unequal class intervals are used to improve class mark accuracy.",
+            "Construct a Frequency Array for discrete datasets (e.g., Table 3.8, Exercise Q6, Exercise Q11).",
+            "Read and interpret cell frequencies and marginal totals in a Bivariate Frequency Distribution (Table 3.9).",
+            "Solve all NCERT back-exercise problems (MCQs, conceptual questions, and numerical tables) with complete verification."
+          ]
+        }
+      ]
+    }
+  ]
+}

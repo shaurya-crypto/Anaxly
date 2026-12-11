@@ -1,0 +1,386 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Final-Term",
+      "chapter_number": 13,
+      "chapter_title": "Oscillations",
+      "session_count": 3,
+      "ncert_pdf_filename": "keph206.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-11-24",
+          "2026-11-26",
+          "2026-12-01"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Periodic vs Simple Harmonic Motion",
+          "SHM & Uniform Circular Motion Projection",
+          "Velocity, Acceleration & Force Law F = -kx",
+          "Energy in SHM & Simple Pendulum Derivation"
+        ],
+        "summary_60s": [
+          "Every oscillatory motion is periodic, but every periodic motion is NOT oscillatory (e.g., uniform circular motion is periodic, not oscillatory).",
+          "Simple Harmonic Motion (SHM): x(t) = A cos(ωt + φ) governed by restoring force law F = −kx = −mω²x, where ω = 2π ÷ T = 2πν = √(k ÷ m).",
+          "Kinematics of SHM: v(t) = −ωA sin(ωt + φ) = ±ω√(A² − x²) (max ωA at mean x = 0); a(t) = −ω²A cos(ωt + φ) = −ω²x (max ω²A at extremes x = ±A).",
+          "Energy in SHM: K = ½mω²(A² − x²), U = ½kx² = ½mω²x², and total energy E = K + U = ½kA² = ½mω²A² (constant; K and U oscillate with period T ÷ 2).",
+          "Simple Pendulum (small angular amplitude θ): restoring torque τ = −mgL sin θ ≈ −mgLθ gives time period T = 2π √(L ÷ g), independent of bob mass and small amplitude."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Oscillations))\n    Periodic & Oscillatory Motion\n      Period T, Frequency ν = 1 ÷ T, Phase (ωt + φ)\n      Periodic vs Non-Periodic Functions\n    SHM Kinematics & UCM Link\n      Projection of Uniform Circular Motion\n      x(t) = A cos(ωt + φ)\n      v(t) = -ωA sin(ωt + φ), a(t) = -ω²x\n    Force Law & Energy in SHM\n      Hooke's Force Law F = -kx -> T = 2π √(m ÷ k)\n      KE = ½k(A² - x²), PE = ½kx², Total E = ½kA²\n    Simple Pendulum\n      Small Angle Approximation sin θ ≈ θ\n      Time Period T = 2π √(L ÷ g)",
+        "exam_blitz_questions": [
+          {
+            "question": "At what positions during simple harmonic motion are (a) the speed of the particle maximum and (b) the magnitude of acceleration maximum?",
+            "answer": "(a) Speed is maximum (v_max = ωA) at the mean/equilibrium position x = 0; (b) Acceleration magnitude is maximum (a_max = ω²A) at the extreme positions x = ±A.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for x = 0 (mean position)",
+              "0.5m for x = ±A (extreme positions)"
+            ]
+          },
+          {
+            "question": "If the time period of an SHM is T, what is the time period with which its kinetic energy and potential energy oscillate?",
+            "answer": "T ÷ 2 (both K and U peak twice in every complete oscillation cycle of period T).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1.0m for T ÷ 2"
+            ]
+          },
+          {
+            "question": "What is the length of a 'seconds pendulum' (a simple pendulum that ticks every 1 second, i.e., period T = 2 s) on Earth?",
+            "answer": "L = gT² ÷ (4π²) = (9.8 × 4) ÷ (4π²) ≈ 1.0 m (0.993 m).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for T = 2 s",
+              "0.5m for L ≈ 1 m"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "13.1–13.5 Periodic Motion, SHM, Reference Circle & Kinematics of SHM",
+          "description": "Distinguishes general periodic motion from simple harmonic motion and maps SHM parameters (A, ω, φ). Connects SHM to the diameter projection of uniform circular motion and derives v(t) and a(t) phase relationships.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Periodic vs Oscillatory Motion & Harmonic Functions",
+            "SHM as Projection of Uniform Circular Motion (Reference Circle)",
+            "Displacement, Velocity & Acceleration in SHM (Phase Differences)"
+          ],
+          "subtopics": [
+            "13.2 Periodic and oscillatory motions (Period, frequency, displacement)",
+            "13.3 Simple harmonic motion (Amplitude, phase, phase constant)",
+            "13.4 Simple harmonic motion and uniform circular motion (Example 13.4)",
+            "13.5 Velocity and acceleration in simple harmonic motion (Example 13.5)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Periodic vs Oscillatory Motion & Harmonic Functions",
+              "diagram_title": "Classification of Time Functions: SHM vs Periodic vs Non-Periodic",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  F[\"Given Function f(t)\"] --> R{\"Repeats after least positive T?\"}\n  R -->|\"No (e.g. e⁻ωᵗ, log ωt, 1 + ωt)\"| NP[\"Non-Periodic Motion\"]\n  R -->|\"Yes: f(t + T) = f(t)\"| S{\"Expressible as single sinusoid A cos(ωt + φ)?\"}\n  S -->|\"Yes (e.g. sin ωt ± cos ωt)\"| SHM[\"Simple Harmonic Motion (Period T = 2π ÷ ω)\"]\n  S -->|\"No (e.g. sin² ωt, sin ωt + cos 2ωt)\"| PER[\"Periodic but NOT SHM (Period = LCM of component periods)\"]",
+              "what_to_explain": "Use this decision tree to solve Example 13.2, Example 13.3, and Exercise 13.4 effortlessly.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "SHM as Projection of Uniform Circular Motion (Reference Circle)",
+              "diagram_title": "Reference Circle Projection Rules (Anticlockwise vs Clockwise)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  C[\"Reference Particle P on Circle of Radius A, Period T\"] --> W[\"Angular Speed ω = 2π ÷ T\"]\n  W --> A{\"Sense of Revolution\"}\n  A -->|\"Anticlockwise from initial angle φ\"| AC[\"Angle θ(t) = ωt + φ -> x(t) = A cos(ωt + φ)\"]\n  A -->|\"Clockwise from initial angle φ₀\"| CL[\"Angle θ(t) = φ₀ - ωt -> x(t) = A cos(φ₀ - ωt)\"]",
+              "what_to_explain": "Show how reading initial angle φ at t = 0 and tracking angular sweep ±ωt immediately writes x(t) for any reference circle.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Displacement, Velocity & Acceleration in SHM (Phase Differences)",
+              "diagram_title": "Phase Relationships Between x(t), v(t) and a(t) in SHM",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  X[\"Displacement: x(t) = A cos(ωt)\"] -->|\"Leads by π ÷ 2\"| V[\"Velocity: v(t) = -ωA sin(ωt) = ±ω√(A² - x²)\"]\n  V -->|\"Leads by π ÷ 2\"| A[\"Acceleration: a(t) = -ω²A cos(ωt) = -ω²x (Phase π opposite to x)\"]",
+              "what_to_explain": "Highlight the π ÷ 2 phase lead of velocity and π phase opposition of acceleration relative to displacement.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Periodic Motion",
+              "definition": "A motion that repeats itself identically at regular intervals of time; the smallest interval after which it repeats is called its period T.",
+              "si_units": "T in s; frequency ν = 1 ÷ T in Hz (s⁻¹)"
+            },
+            {
+              "concept": "Simple Harmonic Motion (SHM)",
+              "definition": "Oscillatory motion in which the displacement x(t) of the particle from the mean position varies sinusoidally with time: x(t) = A cos(ωt + φ), or equivalently where restoring force F = −kx.",
+              "si_units": "A in m, ω in rad s⁻¹, φ in rad"
+            }
+          ],
+          "common_misconceptions": [
+            "A function like sin²(ωt) = ½ − ½ cos(2ωt) IS simple harmonic about x = ½ with period T = π ÷ ω, whereas sin ωt + cos 2ωt is periodic (period 2π ÷ ω) but NOT simple harmonic.",
+            "In trigonometric arguments inside NCERT SHM equations, numbers without degree symbols are ALWAYS in RADIANS (e.g., cos(3π + π ÷ 4) = −cos(π ÷ 4) = −0.707)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 264,
+              "exact_heading": "Example 13.3",
+              "problem": "Which of the following functions of time represent (a) simple harmonic motion and (b) periodic but not simple harmonic? Give the period for each case: (1) sin ωt − cos ωt, (2) sin² ωt.",
+              "given": "Trigonometric identities: sin A − cos A = √2 sin(A − π ÷ 4); sin² θ = ½(1 − cos 2θ).",
+              "formula": "SHM form: x(t) = A sin(ωt + φ) or A cos(ωt + φ)",
+              "substitution": "(1) sin ωt − cos ωt = √2 sin(ωt − π ÷ 4); (2) sin² ωt = ½ − ½ cos(2ωt)",
+              "calculation": "(1) Single sinusoid of angular frequency ω → SHM with period T = 2π ÷ ω and phase constant −π ÷ 4. (2) Single cosine of angular frequency 2ω shifted by constant ½ → SHM about equilibrium position ½ with period T = 2π ÷ (2ω) = π ÷ ω.",
+              "finalAnswer": "(1) SHM with period 2π ÷ ω; (2) SHM about ½ with period π ÷ ω",
+              "unit": "s",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Rewrites both functions into single sinusoidal form to read off angular frequency and period.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  F1[\"sin ωt - cos ωt = √2 sin(ωt - π/4)\"] --> R1[\"SHM: T = 2π ÷ ω\"]\n  F2[\"sin² ωt = ½ - ½ cos(2ωt)\"] --> R2[\"SHM about ½: T = 2π ÷ (2ω) = π ÷ ω\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 267,
+              "exact_heading": "Example 13.5",
+              "problem": "A body oscillates with SHM according to the equation (in SI units), x = 5 cos[2πt + π ÷ 4]. At t = 1.5 s, calculate the (a) displacement, (b) speed and (c) acceleration of the body.",
+              "given": "A = 5.0 m, ω = 2π rad s⁻¹, φ = π ÷ 4 rad, t = 1.5 s; phase at t = 1.5 s is 2π(1.5) + π ÷ 4 = 3π + π ÷ 4.",
+              "formula": "(a) x = A cos(ωt + φ); (b) v = −ωA sin(ωt + φ); (c) a = −ω²x",
+              "substitution": "(a) x = 5.0 cos(3π + π ÷ 4); (b) v = −(5.0)(2π) sin(3π + π ÷ 4); (c) a = −(2π)² x",
+              "calculation": "(a) cos(3π + π ÷ 4) = −cos(π ÷ 4) = −0.707 → x = 5.0 × (−0.707) = −3.535 m ≈ −3.54 m. (b) sin(3π + π ÷ 4) = −0.707 → v = −10π × (−0.707) = +22.2 m s⁻¹ ≈ 22 m s⁻¹ (speed = 22 m s⁻¹). (c) a = −4π² × (−3.535) = +139.6 m s⁻² ≈ 140 m s⁻².",
+              "finalAnswer": "(a) −3.54 m, (b) 22 m s⁻¹, (c) 140 m s⁻²",
+              "unit": "m, m s⁻¹, m s⁻²",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Evaluates phase 3π + π/4 first, then substitutes into x, v, and a = −ω²x.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  P[\"Phase at t=1.5s: 2π(1.5) + π/4 = 3π + π/4\"] --> X[\"x = 5 cos(3π + π/4) = -3.535 m\"]\n  P --> V[\"Speed |v| = |-5(2π) sin(3π + π/4)| = 22 m s⁻¹\"]\n  X --> A[\"a = -(2π)²(-3.535) = +140 m s⁻²\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Show that the projection of uniform circular motion on a diameter of the reference circle executes simple harmonic motion.",
+            "What is the phase difference between velocity and acceleration of a particle executing SHM?",
+            "How many initial conditions are required to completely specify a linear SHM of known angular frequency ω?",
+            "Give an example of a motion that is periodic but not oscillatory."
+          ],
+          "success_criteria": "Student identifies SHM functions, writes x(t) from reference circles, and computes x, v, and a at any instant."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "13.6–13.8 Force Law, Energy in SHM & The Simple Pendulum",
+          "description": "Connects the linear restoring force law F = −kx to angular frequency ω = √(k ÷ m) and period T = 2π √(m ÷ k), including series/parallel spring combinations. Analyzes K, U, and total energy E = ½kA² in SHM and derives the simple pendulum period T = 2π √(L ÷ g).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Force Law for SHM (F = −kx) & Loaded Spring Oscillations",
+            "Kinetic, Potential & Total Mechanical Energy in SHM (E = ½kA²)",
+            "Derivation of Time Period of a Simple Pendulum (T = 2π √(L ÷ g))"
+          ],
+          "subtopics": [
+            "13.6 Force law for simple harmonic motion (Example 13.6)",
+            "13.7 Energy in simple harmonic motion (Example 13.7)",
+            "13.8 The simple pendulum (Derivation & Example 13.8)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Force Law for SHM (F = −kx) & Loaded Spring Oscillations",
+              "diagram_title": "Spring-Mass Oscillator Setup & Effective Force Constant",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  F[\"Restoring Force F = -k_eff x\"] --> N[\"Equate to Newton's 2nd Law: m(d²x ÷ dt²) = -k_eff x\"]\n  N --> W[\"Angular Frequency ω = √(k_eff ÷ m)\"]\n  W --> T[\"Time Period T = 2π √(m ÷ k_eff)\"]\n  T --> P[\"Two Springs Flanking Mass (Ex 13.6): F = -kx - kx = -2kx -> k_eff = 2k\"]",
+              "what_to_explain": "Show how proving F = −k_eff x immediately yields T = 2π √(m ÷ k_eff) for any linear oscillator.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Kinetic, Potential & Total Mechanical Energy in SHM (E = ½kA²)",
+              "diagram_title": "Energy Partition Across Mean, Half-Amplitude & Extreme Positions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> MeanPos: x = 0: K = ½kA² (100% E), U = 0 (0% E)\n  MeanPos --> HalfAmp: x = ±A ÷ 2: K = 75% E, U = 25% E\n  HalfAmp --> EqualSplit: x = ±A ÷ √2: K = 50% E, U = 50% E\n  EqualSplit --> ExtremePos: x = ±A: K = 0 (0% E), U = ½kA² (100% E)\n  ExtremePos --> MeanPos: Total Energy E = K + U = ½kA² Constant",
+              "what_to_explain": "Use this landmark table to solve board energy-ratio questions at x = A ÷ 2 and x = A ÷ √2 in seconds.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Derivation of Time Period of a Simple Pendulum (T = 2π √(L ÷ g))",
+              "diagram_title": "Rotational Torque Derivation of Simple Pendulum Period",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  G[\"Resolve Weight mg: Radial mg cos θ (balanced by T), Tangential mg sin θ\"] --> TQ[\"Restoring Torque about Pivot: τ = -L(mg sin θ)\"]\n  TQ -->|\"Small Angle sin θ ≈ θ (in rad)\"| L[\"τ = -mgL θ = I α\"]\n  L -->|\"Moment of Inertia I = mL²\"| A[\"α = -(mgL ÷ mL²)θ = -(g ÷ L)θ = -ω²θ\"]\n  A --> T[\"ω = √(g ÷ L) -> T = 2π √(L ÷ g)\"]",
+              "what_to_explain": "Walk through the rotational torque derivation τ = Iα using small-angle approximation sin θ ≈ θ.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Linear Harmonic Oscillator",
+              "definition": "A particle of mass m oscillating under a restoring force linearly proportional to displacement and directed towards the mean position (F = −kx), having period T = 2π √(m ÷ k).",
+              "si_units": "k in N m⁻¹, T in s"
+            },
+            {
+              "concept": "Simple Pendulum",
+              "definition": "A small point bob of mass m suspended by a light inextensible string of length L from a rigid support, executing SHM for small angular displacements with period T = 2π √(L ÷ g).",
+              "si_units": "T in s, L in m"
+            }
+          ],
+          "common_misconceptions": [
+            "In Example 13.6, when a block is placed BETWEEN two identical springs attached to opposite walls, displacing it by x stretches one spring by x and compresses the other by x—both exert forces in the SAME restoring direction (−kx − kx = −2kx), so k_eff = 2k (NOT k ÷ 2).",
+            "For a simple pendulum, T = 2π √(L ÷ g) holds ONLY for small angular amplitudes (θ ≲ 20° where sin θ ≈ θ in radians) and is independent of the bob's mass."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 269,
+              "exact_heading": "Example 13.7",
+              "problem": "A block whose mass is 1 kg is fastened to a spring. The spring has a spring constant of 50 N m⁻¹. The block is pulled to a distance x = 10 cm from its equilibrium position at x = 0 on a frictionless surface from rest at t = 0. Calculate the kinetic, potential and total energies of the block when it is 5 cm away from the mean position.",
+              "given": "m = 1 kg, k = 50 N m⁻¹, amplitude A = 10 cm = 0.10 m, position x = 5 cm = 0.05 m.",
+              "formula": "Total energy E = ½kA²; Potential energy U = ½kx²; Kinetic energy K = E − U = ½k(A² − x²)",
+              "substitution": "E = ½ × 50 × (0.10)²; U = ½ × 50 × (0.05)²; K = E − U",
+              "calculation": "E = 25 × 0.01 = 0.25 J. U = 25 × 0.0025 = 0.0625 J. K = 0.25 − 0.0625 = 0.1875 J ≈ 0.19 J.",
+              "finalAnswer": "KE = 0.19 J, PE = 0.0625 J, Total Energy = 0.25 J",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Evaluates total energy E = ½kA² and potential energy U = ½kx² directly to find K = E − U.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  E[\"Total E = ½kA² = ½(50)(0.10)² = 0.25 J\"] --> K[\"KE = E - U = 0.25 - 0.0625 = 0.19 J\"]\n  U[\"PE U = ½kx² = ½(50)(0.05)² = 0.0625 J\"] --> K",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 275,
+              "exact_heading": "Exercise 13.9",
+              "problem": "A spring having a spring constant 1200 N m⁻¹ is mounted on a horizontal table. A mass of 3 kg is attached to the free end of the spring. The mass is then pulled sideways to a distance of 2.0 cm and released. Determine (i) the frequency of oscillations, (ii) maximum acceleration of the mass, and (iii) the maximum speed of the mass.",
+              "given": "k = 1200 N m⁻¹, m = 3 kg, A = 2.0 cm = 0.02 m.",
+              "formula": "ω = √(k ÷ m); ν = ω ÷ (2π); a_max = ω²A; v_max = ωA",
+              "substitution": "ω = √(1200 ÷ 3) = √400 = 20 rad s⁻¹; ν = 20 ÷ (2π); a_max = (20)² × 0.02; v_max = 20 × 0.02",
+              "calculation": "(i) ν = 20 ÷ (2 × 3.1416) = 3.18 Hz. (ii) a_max = 400 × 0.02 = 8.0 m s⁻². (iii) v_max = 20 × 0.02 = 0.40 m s⁻¹.",
+              "finalAnswer": "(i) 3.18 Hz, (ii) 8.0 m s⁻², (iii) 0.40 m s⁻¹",
+              "unit": "Hz, m s⁻², m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Finds ω = 20 rad/s first, then evaluates ν, a_max, and v_max.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  W[\"ω = √(1200 ÷ 3) = 20 rad s⁻¹\"] --> F[\"ν = 20 ÷ 2π = 3.18 Hz\"]\n  W --> A[\"a_max = ω²A = 400 × 0.02 = 8.0 m s⁻²\"]\n  W --> V[\"v_max = ωA = 20 × 0.02 = 0.40 m s⁻¹\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 277,
+              "exact_heading": "Exercise 13.15",
+              "problem": "The acceleration due to gravity on the surface of Moon is 1.7 m s⁻². What is the time period of a simple pendulum on the surface of Moon if its time period on the surface of Earth is 3.5 s? (g on the surface of Earth is 9.8 m s⁻²).",
+              "given": "T_Earth = 3.5 s, g_Earth = 9.8 m s⁻², g_Moon = 1.7 m s⁻², length L is unchanged.",
+              "formula": "T = 2π √(L ÷ g) → T_Moon ÷ T_Earth = √(g_Earth ÷ g_Moon)",
+              "substitution": "T_Moon = 3.5 × √(9.8 ÷ 1.7)",
+              "calculation": "9.8 ÷ 1.7 = 5.7647 → √5.7647 = 2.401 → T_Moon = 3.5 × 2.401 = 8.40 s ≈ 8.4 s.",
+              "finalAnswer": "8.4",
+              "unit": "s",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Scales pendulum time period inversely with √g.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  T[\"T ∝ 1 ÷ √g\"] --> R[\"T_Moon = 3.5 × √(9.8 ÷ 1.7) = 8.4 s\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Derive an expression for the time period of a simple pendulum executing small oscillations.",
+            "At what displacement from the mean position is the kinetic energy of a simple harmonic oscillator equal to its potential energy?",
+            "How does the time period of a simple pendulum change if it is taken inside an artificial satellite orbiting the Earth?",
+            "What happens to the time period of a spring-mass system if the mass is quadrupled?"
+          ],
+          "success_criteria": "Student derives the simple pendulum period and solves spring-mass, energy-partition, and pendulum problems."
+        }
+      ]
+    }
+  ]
+}

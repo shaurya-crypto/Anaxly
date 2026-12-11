@@ -3066,6 +3066,3081 @@
           ]
         }
       ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 7,
+      "chapter_title": "Integrals",
+      "session_count": 4,
+      "ncert_pdf_filename": "lemh201.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08",
+          "2027-01-09"
+        ],
+        "board_weightage_marks": 9,
+        "high_yield_tags": [
+          "Standard Antiderivatives, Substitution & Trig Identities",
+          "Nine Special Quadratic/Radical Integrals (7.4 & 7.6.2)",
+          "Completing the Square & Linear ÷ Quadratic (px + q = A·Q′ + B)",
+          "Partial Fractions (5 Forms & Long Division for Improper Fractions)",
+          "Integration by Parts (ILATE) & ∫eˣ[f(x) + f′(x)] dx",
+          "Fundamental Theorem of Calculus & Definite Integral Properties (P₀–P₇)"
+        ],
+        "summary_60s": [
+          "Indefinite integration reverses differentiation (always add + C!): ∫xⁿ dx = xⁿ⁺¹ ÷ (n + 1) (n ≠ −1), ∫(1 ÷ x) dx = log|x|, ∫tan x dx = log|sec x|, ∫cot x dx = log|sin x|, ∫sec x dx = log|sec x + tan x|, ∫cosec x dx = log|cosec x − cot x|.",
+          "Substitution & Trig Identities: Substitute t = g(x) when g′(x) dx sits in the integrand; reduce powers using cos²x = (1 + cos 2x) ÷ 2, sin²x = (1 − cos 2x) ÷ 2, sin³x = (3 sin x − sin 3x) ÷ 4, and product-to-sum formulas.",
+          "Six 1 ÷ Quadratic/Radical Forms (7.4): ∫dx ÷ (x² − a²) = (1 ÷ 2a) log|(x − a) ÷ (x + a)|; ∫dx ÷ (a² − x²) = (1 ÷ 2a) log|(a + x) ÷ (a − x)|; ∫dx ÷ (x² + a²) = (1 ÷ a) tan⁻¹(x ÷ a); ∫dx ÷ √(a² − x²) = sin⁻¹(x ÷ a); ∫dx ÷ √(x² ± a²) = log|x + √(x² ± a²)|. For (px + q) ÷ (ax² + bx + c) or √(...), split px + q = A(2ax + b) + B.",
+          "Partial Fractions (7.5): If deg(P) ≥ deg(Q), ALWAYS do polynomial long division FIRST! Then decompose proper fractions into A ÷ (x − a), B ÷ (x − a)², or (Bx + C) ÷ (x² + bx + c). For purely even rational powers (like x² ÷ [(x² + 1)(x² + 4)]), put x² = y ONLY during algebra (NOT dx!).",
+          "Integration by Parts (7.6): ∫u v dx = u ∫v dx − ∫(u′ ∫v dx) dx (choose u by ILATE: Inverse trig, Log, Algebraic, Trig, Exponential; use v = 1 for ∫log x dx, ∫tan⁻¹x dx, and ∫√(x² ± a²) dx!). Key identity: ∫eˣ[f(x) + f′(x)] dx = eˣ f(x) + C.",
+          "Definite Integrals (7.8–7.10): FTC gives ∫[a to b] f(x) dx = F(b) − F(a) (change limits when substituting!). Master King Property P₃/P₄ (∫[a to b] f(x) dx = ∫[a to b] f(a + b − x) dx → add 2I!), Modulus Splitting P₂, Even/Odd P₇ (∫[−a to a] odd dx = 0), and ∫[0 to π÷2] log(sin x) dx = −(π ÷ 2) log 2."
+        ],
+        "flashcards": [
+          {
+            "front": "Compare the two easily swapped log formulas: ∫dx ÷ (x² − a²) vs ∫dx ÷ (a² − x²).",
+            "back": "∫dx ÷ (x² − a²) = (1 ÷ 2a) log|(x − a) ÷ (x + a)| + C; ∫dx ÷ (a² − x²) = (1 ÷ 2a) log|(a + x) ÷ (a − x)| + C. Watch the numerator sign!",
+            "tag": "Sign Swap Trap"
+          },
+          {
+            "front": "Write all 3 special radical integrals ∫√(a² − x²) dx, ∫√(x² + a²) dx, ∫√(x² − a²) dx cleanly.",
+            "back": "All begin with (x ÷ 2)√(same) ± (a² ÷ 2)(matching 1÷√ formula): √(a²−x²) → +(a²÷2)sin⁻¹(x÷a); √(x²+a²) → +(a²÷2)log|x+√(x²+a²)|; √(x²−a²) → −(a²÷2)log|x+√(x²−a²)|.",
+            "tag": "Section 7.6.2 Trio"
+          },
+          {
+            "front": "What MUST you check BEFORE writing partial fractions for (x³ + x + 1) ÷ (x² − 1) (Ex 7.5 Q12)?",
+            "back": "Check deg(Numerator) vs deg(Denominator)! Here 3 ≥ 2 (IMPROPER), so perform long division first: x + (2x + 1) ÷ (x² − 1), THEN apply partial fractions to the remainder!",
+            "tag": "Partial Fraction Trap"
+          },
+          {
+            "front": "Evaluate ∫eˣ [(1 + sin x) ÷ (1 + cos x)] dx (Ex 7.6 Q18) using ∫eˣ[f(x) + f′(x)] dx.",
+            "back": "Write (1 + 2 sin(x÷2) cos(x÷2)) ÷ (2 cos²(x÷2)) = (1 ÷ 2) sec²(x÷2) + tan(x÷2). With f(x) = tan(x ÷ 2), f′(x) = (1 ÷ 2) sec²(x ÷ 2) ⇒ Answer = eˣ tan(x ÷ 2) + C!",
+            "tag": "Board Favorite"
+          },
+          {
+            "front": "Evaluate ∫[0 to π÷2] [sinⁿx ÷ (sinⁿx + cosⁿx)] dx and ∫[π÷6 to π÷3] [dx ÷ (1 + √tan x)] (Examples 32–33).",
+            "back": "By King Property P₄/P₃, add I + I = 2I = ∫ 1 dx = b − a ⇒ I = (b − a) ÷ 2! So the first equals π ÷ 4, and the second equals (π ÷ 3 − π ÷ 6) ÷ 2 = π ÷ 12!",
+            "tag": "King Property Magic"
+          },
+          {
+            "front": "Evaluate ∫[0 to π÷4] log(1 + tan x) dx (Ex 7.10 Q8) in 4 lines.",
+            "back": "Apply P₄: x → π ÷ 4 − x ⇒ 1 + tan(π ÷ 4 − x) = 1 + (1 − tan x) ÷ (1 + tan x) = 2 ÷ (1 + tan x) ⇒ I = ∫[0 to π÷4] [log 2 − log(1 + tan x)] dx = (π ÷ 4) log 2 − I ⇒ I = (π ÷ 8) log 2!",
+            "tag": "5-Star Board Question"
+          },
+          {
+            "front": "Evaluate ∫[0 to π÷2] log(sin x) dx (Example 34) and ∫[0 to π] log(1 + cos x) dx (Ex 7.10 Q16).",
+            "back": "Example 34: I = −(π ÷ 2) log 2. Ex 7.10 Q16: 1 + cos x = 2 cos²(x ÷ 2) → reduces to −π log 2!",
+            "tag": "Classic 5-Marker"
+          },
+          {
+            "front": "If f(x) = ∫[0 to x] t sin t dt, what is f′(x) (Ex 7.9 Q10)?",
+            "back": "By First Fundamental Theorem of Calculus (Theorem 1), f′(x) = x sin x directly (no integration needed!).",
+            "tag": "FTC Shortcut"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Evaluate ∫ dx ÷ (sin²x cos²x) (Ex 7.2 Q39).",
+            "answer": "Replace 1 = sin²x + cos²x ⇒ ∫(sec²x + cosec²x) dx = tan x − cot x + C.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Splits 1 = sin²x + cos²x (0.5m)",
+              "tan x − cot x + C (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate ∫ [eˣ(1 + x) ÷ cos²(x eˣ)] dx (Ex 7.3 Q24).",
+            "answer": "Put t = x eˣ ⇒ dt = eˣ(1 + x) dx ⇒ ∫sec²t dt = tan(x eˣ) + C.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Substitutes t = x eˣ (0.5m)",
+              "tan(x eˣ) + C (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate ∫ dx ÷ (eˣ + e⁻ˣ) (Misc Ex Q38).",
+            "answer": "Multiply top & bottom by eˣ: ∫ eˣ dx ÷ (e²ˣ + 1); put t = eˣ ⇒ tan⁻¹(eˣ) + C.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Rewrites as eˣ ÷ (e²ˣ + 1) (0.5m)",
+              "tan⁻¹(eˣ) + C (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate ∫[−π÷2 to π÷2] (x³ + x cos x + tan⁵x + 1) dx (Ex 7.10 Q20).",
+            "answer": "x³, x cos x, tan⁵x are ALL odd (integrate to 0 on [−π÷2, π÷2] by P₇); only ∫ 1 dx remains = π ÷ 2 − (−π ÷ 2) = π.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identifies first 3 terms as odd → 0 (0.5m)",
+              "Evaluates ∫ 1 dx = π (0.5m)"
+            ]
+          },
+          {
+            "question": "Evaluate ∫[0 to π÷2] log[(4 + 3 sin x) ÷ (4 + 3 cos x)] dx (Ex 7.10 Q21).",
+            "answer": "By P₄ (x → π ÷ 2 − x), fraction flips to its reciprocal ⇒ log flips sign ⇒ I = −I ⇒ 2I = 0 ⇒ I = 0.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Applies P₄ giving −I (0.5m)",
+              "I = 0 (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "scheduled_date": "2027-01-06",
+          "title": "Session 1: Antiderivatives, Substitution Method & Trigonometric Identity Integrals",
+          "description": "Establishing integration as inverse differentiation (Ex 7.1), mastering u-substitution including the four standard log-trig integrals (Ex 7.2), and integrating trigonometric powers and products via identities (Ex 7.3).",
+          "subtopics": [
+            "7.1–7.2 Standard Antiderivative Table, Constant of Integration + C & Inspection (Examples 1–4, Ex 7.1)",
+            "7.3.1 Integration by Substitution & Derivations of ∫tan x, ∫cot x, ∫sec x, ∫cosec x (Examples 5–6, Ex 7.2)",
+            "7.3.2 Trigonometric Identities: sin²x, cos²x, sin³x, sin⁴x, tan⁴x, Product-to-Sum & 1 ÷ [cos(x − a) cos(x − b)] (Example 7, Ex 7.3)"
+          ],
+          "key_concepts": [
+            "Standard Antiderivatives & Linearity of Indefinite Integrals (Ex 7.1)",
+            "Integration by Substitution & Standard Trig Log Integrals (Ex 7.2)",
+            "Trigonometric Identity Reductions for Powers & Products (Ex 7.3)"
+          ],
+          "success_criteria": "Student recognises f′(x) hiding beside f(x) instantly, divides by linear coefficients a in f(ax + b), and reduces sin⁴x, tan⁴x, and 1 ÷ (1 ± tan x) cleanly without errors.",
+          "common_misconceptions": [
+            "Forgetting to divide by the linear coefficient m when integrating sin(mx) or eᵐˣ (e.g., ∫e³ˣ dx = e³ˣ ÷ 3 + C, NOT 3e³ˣ!).",
+            "Dropping the arbitrary constant + C in indefinite integrals (costs 0.5 marks in CBSE boards!).",
+            "Trying to integrate ∫tan²x dx directly as tan³x ÷ 3 instead of rewriting tan²x = sec²x − 1 ⇒ tan x − x + C."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Indefinite Integral (Antiderivative Family)",
+              "definition": "If d/dx[F(x)] = f(x) on interval I, then ∫f(x) dx = F(x) + C (C ∈ ℝ) represents the complete one-parameter family of antiderivatives of f.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 239,
+              "exact_heading": "Example 6(iii) (Classic Splitting Trick: ∫ dx ÷ (1 + tan x))",
+              "problem": "Evaluate I = ∫ dx ÷ (1 + tan x).",
+              "given": "Integrand = 1 ÷ (1 + tan x) = cos x ÷ (cos x + sin x).",
+              "formula": "Express numerator cos x = (1 ÷ 2)[(cos x + sin x) + (cos x − sin x)] so the second piece has derivative of denominator on top.",
+              "substitution": "I = (1 ÷ 2) ∫ 1 dx + (1 ÷ 2) ∫ [(cos x − sin x) ÷ (cos x + sin x)] dx. Put t = cos x + sin x ⇒ dt = (cos x − sin x) dx.",
+              "calculation": "I = x ÷ 2 + (1 ÷ 2) ∫ dt ÷ t = x ÷ 2 + (1 ÷ 2) log|cos x + sin x| + C.",
+              "finalAnswer": "x ÷ 2 + (1 ÷ 2) log|cos x + sin x| + C",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 243,
+              "exact_heading": "Exercise 7.3 Q22 (Tricky Constant-Difference Factor: ∫ dx ÷ [cos(x − a) cos(x − b)])",
+              "problem": "Evaluate I = ∫ dx ÷ [cos(x − a) cos(x − b)].",
+              "given": "Difference of angles (x − b) − (x − a) = a − b (a constant!).",
+              "formula": "Multiply & divide by sin(a − b) and expand sin[(x − b) − (x − a)] = sin(x − b) cos(x − a) − cos(x − b) sin(x − a).",
+              "substitution": "I = [1 ÷ sin(a − b)] ∫ [tan(x − b) − tan(x − a)] dx.",
+              "calculation": "I = [1 ÷ sin(a − b)] [log|sec(x − b)| − log|sec(x − a)|] + C = [1 ÷ sin(a − b)] log|cos(x − a) ÷ cos(x − b)| + C.",
+              "finalAnswer": "[1 ÷ sin(a − b)] log|cos(x − a) ÷ cos(x − b)| + C",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Standard Antiderivatives & Linearity of Indefinite Integrals (Ex 7.1)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 235,
+                  "type": "numerical",
+                  "question": "Evaluate ∫(x³ − x² + x − 1) ÷ (x − 1) dx (Ex 7.1 Q13: factor numerator first!) and find f(x) given f′(x) = 4x³ − 3 ÷ x⁴ and f(2) = 0 (Ex 7.1 Q22: x⁴ + 1 ÷ x³ − 129 ÷ 8)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Integration by Substitution & Standard Trig Log Integrals (Ex 7.2)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 240,
+                  "type": "numerical",
+                  "question": "Evaluate ∫(e²ˣ − 1) ÷ (e²ˣ + 1) dx (Ex 7.2 Q19: divide top & bottom by eˣ → log|eˣ + e⁻ˣ| + C) and ∫ √(tan x) ÷ (sin x cos x) dx (Ex 7.2 Q34: 2√(tan x) + C)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Trigonometric Identity Reductions for Powers & Products (Ex 7.3)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 243,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ sin⁴x dx (Ex 7.3 Q10), ∫ (cos x − sin x) ÷ (1 + sin 2x) dx (Q14: put sin x + cos x = t!), and ∫ dx ÷ (sin x cos³x) (Q19: divide top & bottom by cos⁴x!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Standard Antiderivatives & Linearity of Indefinite Integrals (Ex 7.1)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "derivatives versus standard indefinite integrals table",
+              "search_video_query": "animated short video basic integration formulas class 12",
+              "diagram_type": "table",
+              "what_to_make": "Mirror reference table (pp. 228–229) pairing all 13 standard derivative rules on the left with their exact reverse integral formulas (+ C!) on the right."
+            },
+            {
+              "concept_title": "Integration by Substitution & Standard Trig Log Integrals (Ex 7.2)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "u substitution integration pattern recognition flowchart",
+              "search_video_query": "animated short video integration by substitution class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Pattern-spotting tree: Spot f′(x)÷f(x) → log|f(x)|; Spot [f(x)]ⁿ f′(x) → [f(x)]ⁿ⁺¹÷(n+1); Spot 1 ÷ (1 ± tan x) → convert to sin/cos & split numerator into Denominator ± Denominator′."
+            },
+            {
+              "concept_title": "Trigonometric Identity Reductions for Powers & Products (Ex 7.3)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "trigonometric identities power reduction integration chart",
+              "search_video_query": "integration using trigonometric identities class 12",
+              "diagram_type": "table",
+              "what_to_make": "Identity lookup table: sin²x/cos²x → double angle; sin³x/cos³x → triple angle or split off 1 power; sin A cos B → product-to-sum; tan²x → sec²x − 1; 1 ÷ (sin x cos³x) → divide by cos⁴x."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "scheduled_date": "2027-01-07",
+          "title": "Session 2: Special Quadratic/Radical Integrals (7.4) & Partial Fractions (7.5)",
+          "description": "Mastering the 6 fundamental quadratic/radical formulas, completing the square, decomposing Linear ÷ Quadratic (and √Quadratic) via px + q = A(2ax + b) + B (Ex 7.4), and executing all 5 partial-fraction templates plus long division (Ex 7.5).",
+          "subtopics": [
+            "7.4 Six Standard Formulas for 1 ÷ (x² ± a²), 1 ÷ (a² − x²), 1 ÷ √(a² − x²), 1 ÷ √(x² ± a²) (Example 8)",
+            "Completing the Square for 1 ÷ (ax² + bx + c) & 1 ÷ √(ax² + bx + c) (Example 9, Ex 7.4 Q1–Q15)",
+            "Linear ÷ Quadratic & Linear ÷ √Quadratic Decomposition: px + q = A·Q′(x) + B (Example 10, Ex 7.4 Q16–Q25)",
+            "7.5 Partial Fractions (Table 7.2 Five Templates), Improper Division & Even-Power / Substitution Hybrids (Examples 11–16, Ex 7.5)"
+          ],
+          "key_concepts": [
+            "Six Special Formulas & Completing the Square (Ex 7.4 Q1–Q15)",
+            "Linear-Over-Quadratic Splitting: px + q = A(2ax + b) + B (Ex 7.4 Q16–Q25)",
+            "Partial Fraction Decomposition & Improper Rational Long Division (Ex 7.5)"
+          ],
+          "success_criteria": "Student pulls out leading coefficient a cleanly before completing the square, never drops a minus sign inside √(c + bx − x²), decomposes all 5 partial-fraction types fluently, and spots improper rational functions immediately.",
+          "common_misconceptions": [
+            "Completing the square on 3x² + 13x − 10 or √(9x − 4x²) without factoring out the coefficient of x² first (causes wrong scaling factor outside sin⁻¹/tan⁻¹ — Ex 7.4 Q25 trap!).",
+            "Putting x² = y in Example 14 and mistakenly substituting dy = dx during integration (x² = y is strictly algebraic to split partial fractions; restore x² before integrating w.r.t. x!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Proper vs Improper Rational Function",
+              "definition": "P(x) ÷ Q(x) is proper if deg(P) < deg(Q) (ready for partial fractions) and improper if deg(P) ≥ deg(Q) (must first be divided into polynomial T(x) + proper remainder P₁(x) ÷ Q(x)).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 250,
+              "exact_heading": "Example 10(ii) (Linear Over √Quadratic: ∫ (x + 3) ÷ √(5 − 4x − x²) dx)",
+              "problem": "Evaluate I = ∫ (x + 3) ÷ √(5 − 4x − x²) dx.",
+              "given": "Numerator = x + 3; Quadratic inside root = 5 − 4x − x² (derivative = −4 − 2x).",
+              "formula": "Write x + 3 = A(−4 − 2x) + B to split into −(1 ÷ 2)∫(dt ÷ √t) + ∫dx ÷ √(a² − u²).",
+              "substitution": "Equate x-coeff: −2A = 1 ⇒ A = −1 ÷ 2. Equate constant: −4(−1 ÷ 2) + B = 3 ⇒ 2 + B = 3 ⇒ B = 1.",
+              "calculation": "I = −(1 ÷ 2) ∫ (−4 − 2x) dx ÷ √(5 − 4x − x²) + ∫ dx ÷ √(9 − (x + 2)²). First part: −(1 ÷ 2)(2√(5 − 4x − x²)) = −√(5 − 4x − x²). Second part: sin⁻¹((x + 2) ÷ 3). Combine + C!",
+              "finalAnswer": "−√(5 − 4x − x²) + sin⁻¹((x + 2) ÷ 3) + C",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 257,
+              "exact_heading": "Example 16 (Partial Fractions with Irreducible Quadratic Factor)",
+              "problem": "Evaluate I = ∫ [(x² + x + 1) ÷ ((x + 2)(x² + 1))] dx.",
+              "given": "Proper fraction (deg 2 < deg 3) with linear factor (x + 2) and irreducible quadratic (x² + 1).",
+              "formula": "(x² + x + 1) ÷ [(x + 2)(x² + 1)] = A ÷ (x + 2) + (Bx + C) ÷ (x² + 1).",
+              "substitution": "x² + x + 1 = A(x² + 1) + (Bx + C)(x + 2). Put x = −2: 4 − 2 + 1 = 5A ⇒ A = 3 ÷ 5. Equate x²: A + B = 1 ⇒ B = 2 ÷ 5. Equate constants: A + 2C = 1 ⇒ C = 1 ÷ 5.",
+              "calculation": "I = (3 ÷ 5)∫ dx ÷ (x + 2) + (1 ÷ 5)∫ (2x ÷ (x² + 1)) dx + (1 ÷ 5)∫ dx ÷ (x² + 1) = (3 ÷ 5) log|x + 2| + (1 ÷ 5) log(x² + 1) + (1 ÷ 5) tan⁻¹x + C.",
+              "finalAnswer": "(3 ÷ 5) log|x + 2| + (1 ÷ 5) log(x² + 1) + (1 ÷ 5) tan⁻¹x + C",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Six Special Formulas & Completing the Square (Ex 7.4 Q1–Q15)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 252,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ dx ÷ √(9x − 4x²) (Ex 7.4 Q25: (1 ÷ 2) sin⁻¹((8x − 9) ÷ 9) + C) and ∫ dx ÷ √((x − a)(x − b)) (Ex 7.4 Q15)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Linear-Over-Quadratic Splitting: px + q = A(2ax + b) + B (Ex 7.4 Q16–Q25)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 252,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ (5x − 2) ÷ (1 + 2x + 3x²) dx (Ex 7.4 Q18) and ∫ (5x + 3) ÷ √(x² + 4x + 10) dx (Ex 7.4 Q23)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Partial Fraction Decomposition & Improper Rational Long Division (Ex 7.5)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 258,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ dx ÷ [x(xⁿ + 1)] (Ex 7.5 Q16: multiply by xⁿ⁻¹ & put t = xⁿ → (1 ÷ n) log|xⁿ ÷ (xⁿ + 1)| + C) and ∫ [(x² + 1)(x² + 2) ÷ ((x² + 3)(x² + 4))] dx (Ex 7.5 Q18: divide first using x² = y!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Six Special Formulas & Completing the Square (Ex 7.4 Q1–Q15)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "six special quadratic radical integral formulas",
+              "search_video_query": "animated short video six special integrals class 12",
+              "diagram_type": "table",
+              "what_to_make": "2 × 3 Master Formula Grid (pp. 243–244): Row 1 (No root: x² − a², a² − x², x² + a² → 1÷2a log, 1÷2a log, 1÷a tan⁻¹); Row 2 (With √: √(x² − a²), √(a² − x²), √(x² + a²) → log, sin⁻¹, log)."
+            },
+            {
+              "concept_title": "Linear-Over-Quadratic Splitting: px + q = A(2ax + b) + B (Ex 7.4 Q16–Q25)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "linear over quadratic integral decomposition flowchart",
+              "search_video_query": "integrals of form px plus q over quadratic",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-step split flow: Write px + q = A(2ax + b) + B → Solve A, B → Term 1 gives A log|Q| (or 2A√Q) immediately → Term 2 completes the square to one of the 6 special formulas."
+            },
+            {
+              "concept_title": "Partial Fraction Decomposition & Improper Rational Long Division (Ex 7.5)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "five partial fraction decomposition templates table",
+              "search_video_query": "animated short video integration by partial fractions",
+              "diagram_type": "table",
+              "what_to_make": "Reproduce NCERT Table 7.2 (p. 253) preceded by a flashing 'Step 0: Is deg(P) ≥ deg(Q)? If YES, LONG DIVIDE FIRST!' gate."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "scheduled_date": "2027-01-08",
+          "title": "Session 3: Integration by Parts, eˣ[f(x) + f′(x)], √(Quadratic) & Miscellaneous Tricks",
+          "description": "Applying Integration by Parts via ILATE (including cycling eᵃˣ sin bx and single-factor ×1 integrals), mastering the eˣ[f(x) + f′(x)] shortcut (Ex 7.6), integrating √(ax² + bx + c) (Ex 7.7), and conquering iconic Misc indefinite tricks.",
+          "subtopics": [
+            "7.6 Integration by Parts (ILATE Choice), Single Functions (log x, tan⁻¹x, (sin⁻¹x)²) & Cycling eᵃˣ sin bx (Examples 17–21, Ex 7.6 Q1–Q15, Q21–Q22)",
+            "7.6.1 Cancellation Shortcut ∫eˣ[f(x) + f′(x)] dx = eˣ f(x) + C (Example 22, Ex 7.6 Q16–Q20, Q24)",
+            "7.6.2 Three Radical Numerator Integrals ∫√(x² − a²), ∫√(x² + a²), ∫√(a² − x²) & Completing the Square (Examples 23–24, Ex 7.7)",
+            "High-Yield Miscellaneous Indefinite Integrals: ∫[log(log x) + 1÷(log x)²], ∫(√cot x + √tan x) & ∫dx ÷ [x²(x⁴ + 1)³⁄⁴] (Misc Examples 36–40)"
+          ],
+          "key_concepts": [
+            "Integration by Parts (ILATE), ×1 Trick & Cycling Integrals (Ex 7.6)",
+            "Exact Exponential Cancellation Form ∫eˣ[f(x) + f′(x)] dx",
+            "Three √(Quadratic) Integrals (Ex 7.7) & Iconic Misc Substitutions"
+          ],
+          "success_criteria": "Student chooses the right first function u cleanly, derives ∫eᵃˣ sin bx dx by solving for 2I, spots hidden f(x) + f′(x) splits inside rational/trig fractions, and applies Ex 7.7 formulas error-free (crucial for Ch 8!).",
+          "common_misconceptions": [
+            "Taking x as the first function in ∫x log x dx or ∫x tan⁻¹x dx (log x and tan⁻¹x MUST be u, because we don't know their direct antiderivatives!).",
+            "Forgetting the negative sign on the log term in ∫√(x² − a²) dx = (x ÷ 2)√(x² − a²) − (a² ÷ 2) log|x + √(x² − a²)| + C (Ex 7.7 Q11 trap!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Integration by Parts Formula",
+              "definition": "∫f(x)g(x) dx = f(x) ∫g(x) dx − ∫[f′(x) · ∫g(x) dx] dx, choosing f(x) in ILATE priority order (Inverse trig, Logarithmic, Algebraic, Trigonometric, Exponential).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 264,
+              "exact_heading": "Exercise 7.6 Q20 & Q21 (Hidden eˣ[f + f′] & Cycling e²ˣ sin x)",
+              "problem": "Evaluate (a) ∫ [(x − 3)eˣ ÷ (x − 1)³] dx and (b) I = ∫ e²ˣ sin x dx.",
+              "given": "(a) Rewrite numerator x − 3 = (x − 1) − 2. (b) Integrate by parts twice.",
+              "formula": "(a) ∫eˣ[f(x) + f′(x)] dx = eˣ f(x) + C; (b) u = sin x, v = e²ˣ (two passes → solve for I).",
+              "substitution": "(a) ∫ eˣ[1 ÷ (x − 1)² − 2 ÷ (x − 1)³] dx, where f(x) = 1 ÷ (x − 1)² has f′(x) = −2 ÷ (x − 1)³! (b) I = (1 ÷ 2)e²ˣ sin x − (1 ÷ 2)∫ e²ˣ cos x dx.",
+              "calculation": "(a) Immediately equals eˣ ÷ (x − 1)² + C! (b) Second pass: I = (1 ÷ 2)e²ˣ sin x − (1 ÷ 2)[(1 ÷ 2)e²ˣ cos x + (1 ÷ 2)I] = (1 ÷ 2)e²ˣ sin x − (1 ÷ 4)e²ˣ cos x − (1 ÷ 4)I ⇒ (5 ÷ 4)I = (e²ˣ ÷ 4)(2 sin x − cos x) ⇒ I = (e²ˣ ÷ 5)(2 sin x − cos x) + C.",
+              "finalAnswer": "(a) eˣ ÷ (x − 1)² + C; (b) (e²ˣ ÷ 5)(2 sin x − cos x) + C",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 283,
+              "exact_heading": "Miscellaneous Example 39 (5-Mark Classic: ∫ (√cot x + √tan x) dx)",
+              "problem": "Evaluate I = ∫ (√cot x + √tan x) dx.",
+              "given": "Put tan x = t² ⇒ sec²x dx = 2t dt ⇒ dx = 2t dt ÷ (1 + t⁴).",
+              "formula": "Reduce to 2∫ [(t² + 1) ÷ (t⁴ + 1)] dt, divide top & bottom by t², and substitute y = t − 1 ÷ t.",
+              "substitution": "I = ∫ (1 ÷ t + t) · [2t dt ÷ (1 + t⁴)] = 2 ∫ [(1 + t²) ÷ (1 + t⁴)] dt = 2 ∫ [(1 + 1 ÷ t²) ÷ ((t − 1 ÷ t)² + 2)] dt.",
+              "calculation": "Put y = t − 1 ÷ t ⇒ dy = (1 + 1 ÷ t²) dt ⇒ I = 2 ∫ dy ÷ (y² + (√2)²) = (2 ÷ √2) tan⁻¹(y ÷ √2) + C = √2 tan⁻¹[(t² − 1) ÷ (√2 t)] + C = √2 tan⁻¹[(tan x − 1) ÷ √(2 tan x)] + C.",
+              "finalAnswer": "√2 tan⁻¹[(tan x − 1) ÷ √(2 tan x)] + C",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Integration by Parts (ILATE), ×1 Trick & Cycling Integrals (Ex 7.6)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 263,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ (sin⁻¹x)² dx (Ex 7.6 Q10: put sin⁻¹x = θ → ∫ θ² cos θ dθ) and ∫ sin⁻¹(2x ÷ (1 + x²)) dx (Ex 7.6 Q22: simplify to 2∫ tan⁻¹x dx first!)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Exact Exponential Cancellation Form ∫eˣ[f(x) + f′(x)] dx",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 286,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ eˣ [(2 + sin 2x) ÷ (1 + cos 2x)] dx (Misc Ex Q20: splits to eˣ(sec²x + tan x) = eˣ tan x + C!) and ∫ [log(log x) + 1 ÷ (log x)²] dx (Misc Example 38)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Three √(Quadratic) Integrals (Ex 7.7) & Iconic Misc Substitutions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 266,
+                  "type": "numerical",
+                  "question": "Evaluate ∫ √(1 + 3x − x²) dx (Ex 7.7 Q7), ∫ dx ÷ [x²(x⁴ + 1)³⁄⁴] (Misc Ex Q4: factor x⁴ out of power!), and ∫ √[(1 − √x) ÷ (1 + √x)] dx (Misc Ex Q19: put √x = cos θ!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Integration by Parts (ILATE), ×1 Trick & Cycling Integrals (Ex 7.6)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "ilate rule integration by parts priority",
+              "search_video_query": "animated short video integration by parts ilate rule",
+              "diagram_type": "table",
+              "what_to_make": "ILATE Priority Ladder (I = Inverse trig, L = Log, A = Algebraic, T = Trig, E = Exponential) with worked pairs: x cos x (A, T), x log x (L, A), log x · 1 (L, 1), eˣ sin x (cycling 2I)."
+            },
+            {
+              "concept_title": "Exact Exponential Cancellation Form ∫eˣ[f(x) + f′(x)] dx",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "exponential f plus f prime integration",
+              "search_video_query": "integral of e power x fx plus f dash x",
+              "diagram_type": "flowchart",
+              "what_to_make": "Pattern-breaker flow: See eˣ × (fraction) → Split numerator by adding/subtracting denominator terms (or half-angle trig) → Verify second piece = derivative of first → Write eˣ f(x) + C directly!"
+            },
+            {
+              "concept_title": "Three √(Quadratic) Integrals (Ex 7.7) & Iconic Misc Substitutions",
+              "preferred_tool": "draw_table",
+              "search_image_query": "three root quadratic integral formulas comparison",
+              "search_video_query": "integrals of root a2 minus x2 class 12",
+              "diagram_type": "table",
+              "what_to_make": "Side-by-side table of the 3 Ex 7.7 formulas (√(a²−x²), √(x²+a²), √(x²−a²)) with bright red warning on the ONLY minus sign in √(x² − a²)."
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "scheduled_date": "2027-01-09",
+          "title": "Session 4: Definite Integrals, FTC, Limit Substitution & Properties P₀–P₇ Mastery",
+          "description": "Evaluating definite integrals via Fundamental Theorem of Calculus (Ex 7.8), changing integration limits cleanly during substitution (Ex 7.9), and unlocking 5-mark board problems via Properties P₀–P₇ (modulus splits, King property, even/odd, log sin x — Ex 7.10 & Misc Ex).",
+          "subtopics": [
+            "7.7–7.8 Area Function, First & Second Fundamental Theorems of Calculus (Example 25, Ex 7.8)",
+            "7.9 Definite Integrals by Substitution — Always Update Lower & Upper Limits! (Examples 26–27, Ex 7.9)",
+            "7.10 Seven Properties P₀–P₇: Modulus Split (P₂), King Property (P₃, P₄), Double-Limit (P₅, P₆) & Even/Odd (P₇) (Examples 28–34)",
+            "5-Mark Board Classics: log(1 + tan x), log(sin x), x ÷ (a² cos²x + b² sin²x) & |x sin πx| (Ex 7.10 & Misc Ex Q24–Q40)"
+          ],
+          "key_concepts": [
+            "Fundamental Theorem of Calculus & Limit-Changing Substitution (Ex 7.8–7.9)",
+            "Modulus Splitting (P₂), Even/Odd Symmetry (P₇) & Double-Limit Rule (P₆)",
+            "King Property (P₃/P₄) & 5-Mark Definite Integral Masterpieces (Ex 7.10 & Misc)"
+          ],
+          "success_criteria": "Student updates integration limits cleanly on substitution, splits modulus integrands at every interior sign-change root, and executes King Property (add 2I) + log(sin x) + Example 42 flawlessly.",
+          "common_misconceptions": [
+            "Changing variable from x to t inside a definite integral while leaving the OLD x-limits on the integral sign (immediate board penalty — always update limits!).",
+            "Applying P₆ blindly without checking whether f(2a − x) = +f(x) or −f(x) (in Ex 7.10 Q14: cos⁵(2π − x) = cos⁵x ⇒ 2∫[0 to π], then cos⁵(π − x) = −cos⁵x ⇒ 0!).",
+            "Applying P₄ to ∫[0 to π] [dx ÷ (a² cos²x + b² sin²x)] and dividing by cos²x directly across x = π ÷ 2 (tan x blows up at π ÷ 2! Must split or use P₆ to 2∫[0 to π÷2] first — Misc Example 42!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Second Fundamental Theorem of Calculus",
+              "definition": "If f is continuous on [a, b] and F is any antiderivative of f (F′ = f), then ∫[a to b] f(x) dx = F(b) − F(a).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 277,
+              "exact_heading": "Example 30 (Removing x via King Property P₄: ∫[0 to π] [x sin x ÷ (1 + cos²x)] dx)",
+              "problem": "Evaluate I = ∫[0 to π] [x sin x ÷ (1 + cos²x)] dx.",
+              "given": "Interval [0, π]; sin(π − x) = sin x and cos²(π − x) = cos²x.",
+              "formula": "Apply P₄ (x → π − x), add I + I = 2I to eliminate x, then substitute t = cos x.",
+              "substitution": "I = ∫[0 to π] [(π − x) sin x ÷ (1 + cos²x)] dx = π ∫[0 to π] [sin x ÷ (1 + cos²x)] dx − I ⇒ 2I = π ∫[0 to π] [sin x ÷ (1 + cos²x)] dx.",
+              "calculation": "Put t = cos x ⇒ −sin x dx = dt; x = 0 → t = 1, x = π → t = −1. Thus I = (π ÷ 2) ∫[1 to −1] [−dt ÷ (1 + t²)] = (π ÷ 2) ∫[−1 to 1] [dt ÷ (1 + t²)] = π ∫[0 to 1] [dt ÷ (1 + t²)] (by P₇ even!) = π [tan⁻¹t] from 0 to 1 = π(π ÷ 4 − 0) = π² ÷ 4.",
+              "finalAnswer": "π² ÷ 4",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 284,
+              "exact_heading": "Miscellaneous Example 42 (5-Mark Classic: ∫[0 to π] [x ÷ (a² cos²x + b² sin²x)] dx)",
+              "problem": "Evaluate I = ∫[0 to π] [x ÷ (a² cos²x + b² sin²x)] dx.",
+              "given": "a, b > 0; denominator is symmetric under x → π − x.",
+              "formula": "P₄ removes x → P₆ halves [0, π] to 2 × [0, π ÷ 2] → split at π ÷ 4 (or substitute t = tan x on [0, π ÷ 2) cleanly).",
+              "substitution": "By P₄: 2I = π ∫[0 to π] [dx ÷ (a² cos²x + b² sin²x)]. By P₆ (since cos²(π − x) = cos²x): I = π ∫[0 to π÷2] [dx ÷ (a² cos²x + b² sin²x)].",
+              "calculation": "Split at π ÷ 4: I = π [∫[0 to π÷4] (sec²x dx ÷ (a² + b² tan²x)) + ∫[π÷4 to π÷2] (cosec²x dx ÷ (a² cot²x + b²))]. Put t = tan x (0→1) and u = cot x (1→0): I = (π ÷ ab) [tan⁻¹(b ÷ a) + tan⁻¹(a ÷ b)] = (π ÷ ab)(π ÷ 2) = π² ÷ (2ab).",
+              "finalAnswer": "π² ÷ (2ab)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 276,
+              "exact_heading": "Example 28 (Cubic Modulus Split P₂: ∫[−1 to 2] |x³ − x| dx)",
+              "problem": "Evaluate ∫[−1 to 2] |x³ − x| dx.",
+              "given": "x³ − x = x(x − 1)(x + 1) has roots x = −1, 0, 1 inside [−1, 2].",
+              "formula": "Split at interior roots 0 and 1 via P₂: + on [−1, 0], − on [0, 1], + on [1, 2].",
+              "substitution": "I = ∫[−1 to 0] (x³ − x) dx + ∫[0 to 1] (x − x³) dx + ∫[1 to 2] (x³ − x) dx.",
+              "calculation": "Part 1: [x⁴÷4 − x²÷2] from −1 to 0 = 0 − (1÷4 − 1÷2) = +1 ÷ 4. Part 2: [x²÷2 − x⁴÷4] from 0 to 1 = 1÷2 − 1÷4 = +1 ÷ 4. Part 3: (4 − 2) − (1÷4 − 1÷2) = 2 + 1÷4 = 9 ÷ 4. Total = 1÷4 + 1÷4 + 9÷4 = 11 ÷ 4.",
+              "finalAnswer": "11 ÷ 4",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Fundamental Theorem of Calculus & Limit-Changing Substitution (Ex 7.8–7.9)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 273,
+                  "type": "numerical",
+                  "question": "Evaluate ∫[1÷3 to 1] [(x − x³)¹⁄³ ÷ x⁴] dx (Ex 7.9 Q9: factor x³ out → put 1÷x² − 1 = t → answer = 6!) and ∫[0 to 1] sin⁻¹(2x ÷ (1 + x²)) dx (Ex 7.9 Q3: π ÷ 2 − log 2)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Modulus Splitting (P₂), Even/Odd Symmetry (P₇) & Double-Limit Rule (P₆)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 286,
+                  "type": "numerical",
+                  "question": "Evaluate ∫[1 to 4] [|x − 1| + |x − 2| + |x − 3|] dx (Misc Ex Q31: 19 ÷ 2) and ∫[−1 to 3÷2] |x sin(πx)| dx (Misc Example 41: 3 ÷ π + 1 ÷ π²)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "King Property (P₃/P₄) & 5-Mark Definite Integral Masterpieces (Ex 7.10 & Misc)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 286,
+                  "type": "numerical",
+                  "question": "Evaluate ∫[0 to π÷4] [(sin x + cos x) ÷ (9 + 16 sin 2x)] dx (Misc Ex Q29: write sin 2x = 1 − (sin x − cos x)² & put t = sin x − cos x!) and ∫[0 to π] [x ÷ (1 + sin x)] dx (Ex 7.10 Q12: π)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Fundamental Theorem of Calculus & Limit-Changing Substitution (Ex 7.8–7.9)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "area function fundamental theorem of calculus",
+              "search_video_query": "animated short video fundamental theorem of calculus",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 7.1: Curve y = f(x) above [a, b] with light-shaded moving area A(x) from a to x and full shaded definite integral F(b) − F(a) from a to b."
+            },
+            {
+              "concept_title": "Modulus Splitting (P₂), Even/Odd Symmetry (P₇) & Double-Limit Rule (P₆)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "even versus odd function symmetric definite",
+              "search_video_query": "properties of definite integrals even odd modulus",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Paired graphs on [−a, a]: Even curve y = x² (equal positive areas on left & right → 2∫[0 to a]) vs Odd curve y = sin⁵x (equal opposite signed areas cancelling to 0), plus |x³ − x| sign intervals on [−1, 2]."
+            },
+            {
+              "concept_title": "King Property (P₃/P₄) & 5-Mark Definite Integral Masterpieces (Ex 7.10 & Misc)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "definite integral properties p0 to p7",
+              "search_video_query": "king property definite integrals class 12 tricks",
+              "diagram_type": "table",
+              "what_to_make": "Complete P₀–P₇ Master Cheat Table showing each property formula alongside its exact trigger cue (e.g., [−a, a] → P₇; x·f(sin/cos) on [0, π] → P₄ to kill x; |g(x)| → P₂ split at roots; f(x)÷[f(x)+f(a−x)] → P₄ giving a ÷ 2)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 8,
+      "chapter_title": "Application of Integrals",
+      "session_count": 2,
+      "ncert_pdf_filename": "lemh202.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-11",
+          "2027-01-12"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Vertical Strip (∫y dx) vs Horizontal Strip (∫x dy)",
+          "Signed Area vs Geometric Area (|A₁| + A₂ Below x-axis)",
+          "Area of Circle (πa²) & Standard Ellipse (πab) by Symmetry",
+          "Parabola, Polynomial & Trigonometric Wave Areas",
+          "Modulus & Piecewise Curve Areas (|x + 3|, x|x|)"
+        ],
+        "summary_60s": [
+          "Geometric area bounded by y = f(x), the x-axis, and vertical ordinates x = a, x = b is A = ∫[a to b] |f(x)| dx (vertical strips of width dx and height y); bounded by x = g(y), the y-axis, and horizontal lines y = c, y = d is A = ∫[c to d] |g(y)| dy (horizontal strips of width dy).",
+          "NEVER let negative area below the x-axis cancel positive area above! Always locate ALL x-intercepts inside [a, b], split the integral at each crossing, and take the absolute value of every sub-region: Total Area = |A₁| + |A₂| + ...",
+          "Standard Circle x² + y² = a²: By 4-quadrant symmetry, Area = 4 ∫[0 to a] √(a² − x²) dx = 4[(x÷2)√(a² − x²) + (a²÷2) sin⁻¹(x ÷ a)] from 0 to a = πa² (First-quadrant quarter-circle = πa² ÷ 4).",
+          "Standard Ellipse x² ÷ a² + y² ÷ b² = 1: By 4-quadrant symmetry, Area = 4(b ÷ a) ∫[0 to a] √(a² − x²) dx = πab (always check which semi-axis is a and which is b!).",
+          "Always draw a NEAT ROUGH SKETCH shading the exact bounded region with labelled intercepts and an elementary strip (dx or dy) — CBSE marking schemes explicitly award 1 mark for the correct shaded figure!"
+        ],
+        "flashcards": [
+          {
+            "front": "Why is the geometric area bounded by y = cos x and the x-axis on [0, 2π] equal to 4 sq units and NOT 0 (Example 4)?",
+            "back": "The raw definite integral ∫[0 to 2π] cos x dx = 0 because the negative lobe on [π÷2, 3π÷2] (−2) cancels the positive lobes (+1 and +1). Taking absolute values gives 1 + |−2| + 1 = 4 sq units!",
+            "tag": "Signed vs Geometric Trap"
+          },
+          {
+            "front": "Find the area bounded by the ellipse x² ÷ 16 + y² ÷ 9 = 1 (Ex 8.1 Q1) and x² ÷ 4 + y² ÷ 9 = 1 (Ex 8.1 Q2).",
+            "back": "Q1: a = 4, b = 3 ⇒ Area = 4(3 ÷ 4) ∫[0 to 4] √(16 − x²) dx = π(4)(3) = 12π sq units. Q2: a = 2, b = 3 ⇒ Area = π(2)(3) = 6π sq units.",
+            "tag": "Ellipse Formula"
+          },
+          {
+            "front": "When should you use HORIZONTAL strips (∫x dy) instead of vertical strips (∫y dx)?",
+            "back": "Whenever the region is bounded against the y-axis with horizontal limits y = c to y = d (e.g., y² = 4x, y-axis, and y = 3 in Ex 8.1 Q4 → ∫[0 to 3] (y² ÷ 4) dy = [y³ ÷ 12] from 0 to 3 = 9 ÷ 4 sq units!).",
+            "tag": "Strip Selection"
+          },
+          {
+            "front": "Find the area bounded by y = x³, the x-axis, and x = −2, x = 1 (Misc Ex Q4).",
+            "back": "y = x³ crosses 0 at x = 0 (negative on [−2, 0], positive on [0, 1]) ⇒ Area = |∫[−2 to 0] x³ dx| + ∫[0 to 1] x³ dx = |−4| + 1 ÷ 4 = 17 ÷ 4 sq units! (NOT −15 ÷ 4!)",
+            "tag": "Board MCQ Trap"
+          },
+          {
+            "front": "Find the area bounded by y = x|x|, the x-axis, and x = −1, x = 1 (Misc Ex Q5).",
+            "back": "y = −x² on [−1, 0] and y = +x² on [0, 1] ⇒ Area = |∫[−1 to 0] (−x²) dx| + ∫[0 to 1] x² dx = 1 ÷ 3 + 1 ÷ 3 = 2 ÷ 3 sq units! (NOT 0!)",
+            "tag": "Modulus Curve Trap"
+          },
+          {
+            "front": "How do you evaluate ∫[−6 to 0] |x + 3| dx both geometrically and via integration (Misc Ex Q2)?",
+            "back": "V-vertex at (−3, 0): ∫[−6 to −3] (−x − 3) dx + ∫[−3 to 0] (x + 3) dx = 9 ÷ 2 + 9 ÷ 2 = 9 sq units (matches two right triangles of base 3, height 3: 2 × (1÷2)(3)(3) = 9!).",
+            "tag": "Geometry Cross-Check"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the first-quadrant area bounded by x² + y² = 4, x = 0, and x = 2 (Ex 8.1 Q3).",
+            "answer": "Quarter circle of radius a = 2: ∫[0 to 2] √(4 − x²) dx = [x√(4−x²)÷2 + 2 sin⁻¹(x÷2)] from 0 to 2 = 2(π ÷ 2) = π sq units.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets up ∫[0 to 2] √(4 − x²) dx (0.5m)",
+              "Evaluates to π sq units (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the area bounded by y² = 4x, the y-axis, and y = 3 (Ex 8.1 Q4).",
+            "answer": "Horizontal strips: ∫[0 to 3] (y² ÷ 4) dy = [y³ ÷ 12] from 0 to 3 = 27 ÷ 12 = 9 ÷ 4 sq units.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Uses x = y² ÷ 4 from y = 0 to 3 (0.5m)",
+              "9 ÷ 4 sq units (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the area bounded by y = x², x = 1, x = 2, and the x-axis (Misc Ex Q1 i).",
+            "answer": "∫[1 to 2] x² dx = [x³ ÷ 3] from 1 to 2 = 8 ÷ 3 − 1 ÷ 3 = 7 ÷ 3 sq units.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets up ∫[1 to 2] x² dx (0.5m)",
+              "7 ÷ 3 sq units (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the area bounded by y = sin x and the x-axis between x = 0 and x = 2π (Misc Ex Q3).",
+            "answer": "∫[0 to π] sin x dx + |∫[π to 2π] sin x dx| = 2 + |−2| = 4 sq units.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Splits at x = π with absolute value (0.5m)",
+              "2 + 2 = 4 sq units (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the area bounded by y = 3x + 2, x-axis, x = −1, and x = 1 (Example 3).",
+            "answer": "Crosses x-axis at x = −2 ÷ 3: |∫[−1 to −2÷3] (3x + 2) dx| + ∫[−2÷3 to 1] (3x + 2) dx = 1 ÷ 6 + 25 ÷ 6 = 26 ÷ 6 = 13 ÷ 3 sq units.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identifies x-intercept −2 ÷ 3 and splits (0.5m)",
+              "1 ÷ 6 + 25 ÷ 6 = 13 ÷ 3 sq units (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-11",
+          "title": "Session 1: Vertical & Horizontal Strips, Standard Circles, Ellipses & Parabolas",
+          "description": "Setting up vertical (y dx) and horizontal (x dy) elementary area strips, exploiting quadrant symmetry to derive exact areas of standard circles (πa²) and ellipses (πab), and evaluating parabola areas against coordinate axes (Ex 8.1).",
+          "subtopics": [
+            "8.1–8.2 Elementary Area Strips: Vertical dA = y dx vs Horizontal dA = x dy (Figs. 8.1–8.2)",
+            "Area Enclosed by Standard Circle x² + y² = a² via 4-Quadrant Symmetry (Example 1, Ex 8.1 Q3)",
+            "Area Enclosed by Standard Ellipse x² ÷ a² + y² ÷ b² = 1 (Both Vertical & Horizontal Strips — Example 2, Ex 8.1 Q1–Q2)",
+            "Area Bounded by Standard Parabolas & Coordinate Axes (Ex 8.1 Q4 & Misc Q1)"
+          ],
+          "key_concepts": [
+            "Choosing Vertical (∫y dx) vs Horizontal (∫x dy) Strips",
+            "Symmetry & Integration for Standard Circle & Ellipse Areas (Examples 1–2)",
+            "Standard Parabola & Power-Curve Regions Bounded by Coordinate Axes"
+          ],
+          "success_criteria": "Student draws accurately labelled sketches showing axes, vertices, and shaded elementary strip, applies ∫√(a² − x²) dx without arithmetic errors, and verifies answers against πa²/πab sanity checks.",
+          "common_misconceptions": [
+            "Forgetting the symmetry multiplier 4 (computing only the 1st quadrant πab ÷ 4 and leaving it as the whole ellipse area!).",
+            "Writing √(a² − x²) when integrating x² ÷ 4 + y² ÷ 9 = 1 without multiplying by the ratio b ÷ a = 3 ÷ 2."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Elementary Area Strip",
+              "definition": "An infinitesimal rectangle of area dA = y dx (vertical strip between x = a and x = b) or dA = x dy (horizontal strip between y = c and y = d) summed by definite integration.",
+              "si_units": "sq units"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 295,
+              "exact_heading": "Example 2 & Exercise 8.1 Q2 (Area of Vertical Ellipse x² ÷ 4 + y² ÷ 9 = 1)",
+              "problem": "Using integration, find the area of the region bounded by the ellipse x² ÷ 4 + y² ÷ 9 = 1.",
+              "given": "Standard ellipse with semi-axes a = 2 (along x-axis) and b = 3 (along y-axis), symmetrical about both axes.",
+              "formula": "Area = 4 × (1st-quadrant area) = 4 ∫[0 to 2] y dx, where y = (3 ÷ 2)√(4 − x²) ≥ 0 in Q-I.",
+              "substitution": "Area = 4 × (3 ÷ 2) ∫[0 to 2] √(2² − x²) dx = 6 ∫[0 to 2] √(4 − x²) dx.",
+              "calculation": "Area = 6 [(x ÷ 2)√(4 − x²) + (4 ÷ 2) sin⁻¹(x ÷ 2)] from 0 to 2 = 6 [(0 + 2 sin⁻¹(1)) − (0 + 0)] = 6 × 2 × (π ÷ 2) = 6π sq units. (Sanity check: πab = π(2)(3) = 6π ✓!)",
+              "finalAnswer": "6π",
+              "unit": "sq units"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Choosing Vertical (∫y dx) vs Horizontal (∫x dy) Strips",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 296,
+                  "type": "numerical",
+                  "question": "Evaluate the area bounded by y² = 4x, the y-axis, and y = 3 using horizontal strips (Ex 8.1 Q4: 9 ÷ 4 sq units), and explain why horizontal strips avoid square roots here."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Symmetry & Integration for Standard Circle & Ellipse Areas (Examples 1–2)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 296,
+                  "type": "numerical",
+                  "question": "Find the area enclosed by x² ÷ 16 + y² ÷ 9 = 1 using both vertical strips and horizontal strips (Ex 8.1 Q1: 12π sq units) and verify they match."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Standard Parabola & Power-Curve Regions Bounded by Coordinate Axes",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 298,
+                  "type": "numerical",
+                  "question": "Find the area under y = x⁴ between x = 1, x = 5, and the x-axis (Misc Ex Q1 ii: (3125 − 1) ÷ 5 = 3124 ÷ 5 = 624.8 sq units)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Choosing Vertical (∫y dx) vs Horizontal (∫x dy) Strips",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "vertical dx horizontal dy area strip",
+              "search_video_query": "animated short video area under curve strips calculus",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Side-by-side Figs. 8.1–8.2: Vertical strip (width dx, height y = f(x) on [a, b]) vs Horizontal strip (height dy, length x = g(y) on [c, d]) for y² = 4x from y = 0 to 3."
+            },
+            {
+              "concept_title": "Symmetry & Integration for Standard Circle & Ellipse Areas (Examples 1–2)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "ellipse shaded first quadrant symmetry area",
+              "search_video_query": "area of circle and ellipse using integration",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 8.7: Ellipse x² ÷ 16 + y² ÷ 9 = 1 with vertices (±4, 0), (0, ±3), shaded Q-I sector with vertical strip dx and 'Total Area = 4 × Q-I = 12π' badge."
+            },
+            {
+              "concept_title": "Standard Parabola & Power-Curve Regions Bounded by Coordinate Axes",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "parabola y squared equals 4x shaded",
+              "search_video_query": "area bounded by parabola and axes integration",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot x = y² ÷ 4 in Q-I bounded by y-axis and horizontal line y = 3, with horizontal strip dy extending from x = 0 to x = y² ÷ 4 (shaded area = 9 ÷ 4)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-12",
+          "title": "Session 2: Curves Crossing the x-Axis, Trigonometric Lobes & Modulus Curves",
+          "description": "Handling curves that dip below the x-axis by splitting at every x-intercept and summing absolute areas (Examples 3–4 & Misc Ex Q2–Q5: lines, sin x, cos x, |x + 3|, x³, and x|x|).",
+          "subtopics": [
+            "Signed Integral vs Positive Geometric Area (Figs. 8.3–8.4: A = |A₁| + A₂)",
+            "Lines & Odd Polynomials Crossing the x-Axis (Example 3: y = 3x + 2; Misc Ex Q4: y = x³)",
+            "Trigonometric Wave Regions on [0, 2π] (Example 4: y = cos x; Misc Ex Q3: y = sin x)",
+            "Modulus & Piecewise Curves (Misc Ex Q2: y = |x + 3|; Misc Ex Q5: y = x|x|)"
+          ],
+          "key_concepts": [
+            "Splitting at x-Intercepts & Taking Absolute Values (|A₁| + A₂)",
+            "Trigonometric Wave Areas (sin x & cos x on [0, 2π])",
+            "Modulus & Piecewise Curve Areas (|x + 3| & x|x|)"
+          ],
+          "success_criteria": "Student NEVER outputs zero or negative geometric area, finds all sign-change roots accurately before integrating, and double-checks triangular/linear areas geometrically.",
+          "common_misconceptions": [
+            "Computing ∫[−1 to 1] (3x + 2) dx = 4 directly instead of splitting at x = −2 ÷ 3 to get 1 ÷ 6 + 25 ÷ 6 = 13 ÷ 3 (Example 3!).",
+            "Forgetting that y = x|x| is an ODD function dipping below the x-axis on [−1, 0], causing a naive integral to give 0 instead of 2 ÷ 3 (Misc Ex Q5!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Total Bounded Geometric Area",
+              "definition": "If y = f(x) changes sign at c ∈ (a, b), the total enclosed area between the curve and the x-axis is |∫[a to c] f(x) dx| + |∫[c to b] f(x) dx| (strictly positive).",
+              "si_units": "sq units"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 297,
+              "exact_heading": "Example 4 (Area Bounded by y = cos x on [0, 2π])",
+              "problem": "Find the area bounded by the curve y = cos x and the x-axis between x = 0 and x = 2π.",
+              "given": "y = cos x on [0, 2π]; x-intercepts inside (0, 2π) are x = π ÷ 2 and x = 3π ÷ 2.",
+              "formula": "Area = ∫[0 to π÷2] cos x dx + |∫[π÷2 to 3π÷2] cos x dx| + ∫[3π÷2 to 2π] cos x dx.",
+              "substitution": "cos x ≥ 0 on [0, π ÷ 2] and [3π ÷ 2, 2π]; cos x ≤ 0 on [π ÷ 2, 3π ÷ 2].",
+              "calculation": "Region 1: [sin x] from 0 to π÷2 = 1 − 0 = 1. Region 2: |[sin x] from π÷2 to 3π÷2| = |−1 − 1| = |−2| = 2. Region 3: [sin x] from 3π÷2 to 2π = 0 − (−1) = 1. Total Area = 1 + 2 + 1 = 4 sq units.",
+              "finalAnswer": "4",
+              "unit": "sq units"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 298,
+              "exact_heading": "Miscellaneous Exercise Q2 & Q5 (Sketching & Integrating |x + 3| and x|x|)",
+              "problem": "(a) Sketch y = |x + 3| and evaluate ∫[−6 to 0] |x + 3| dx. (b) Find the area bounded by y = x|x|, x-axis, x = −1, and x = 1.",
+              "given": "(a) Corner at x = −3: y = −(x + 3) on [−6, −3] and y = x + 3 on [−3, 0]. (b) y = −x² on [−1, 0] (below x-axis) and y = x² on [0, 1] (above x-axis).",
+              "formula": "Split each integral at its corner/zero crossing and add positive magnitudes.",
+              "substitution": "(a) ∫[−6 to −3] (−x − 3) dx + ∫[−3 to 0] (x + 3) dx. (b) |∫[−1 to 0] (−x²) dx| + ∫[0 to 1] x² dx.",
+              "calculation": "(a) [−x²÷2 − 3x] from −6 to −3 + [x²÷2 + 3x] from −3 to 0 = (9÷2 − 0) + (0 − (−9÷2)) = 9 ÷ 2 + 9 ÷ 2 = 9 sq units. (b) |−1 ÷ 3| + 1 ÷ 3 = 2 ÷ 3 sq units.",
+              "finalAnswer": "(a) 9 sq units; (b) 2 ÷ 3 sq units",
+              "unit": "sq units"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Splitting at x-Intercepts & Taking Absolute Values (|A₁| + A₂)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 298,
+                  "type": "numerical",
+                  "question": "Find the area bounded by y = x³, the x-axis, x = −2, and x = 1 (Misc Ex Q4: 17 ÷ 4 sq units), explaining why option (C) 15 ÷ 4 is a trap."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Trigonometric Wave Areas (sin x & cos x on [0, 2π])",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 298,
+                  "type": "numerical",
+                  "question": "Sketch and compute the area bounded by y = sin x and the x-axis from x = 0 to x = 2π (Misc Ex Q3: 4 sq units), showing the split at x = π."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Modulus & Piecewise Curve Areas (|x + 3| & x|x|)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 297,
+                  "type": "competency",
+                  "question": "Verify Example 3 (y = 3x + 2 on [−1, 1] → 13 ÷ 3 sq units) by adding the elementary triangle areas (1÷2)(1÷3)(1) + (1÷2)(5÷3)(5) directly!"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Splitting at x-Intercepts & Taking Absolute Values (|A₁| + A₂)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "line crossing x axis signed versus",
+              "search_video_query": "animated short video area below x axis integration",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 8.9: Line y = 3x + 2 on [−1, 1] crossing at (−2 ÷ 3, 0), shading negative lower triangle (−1 ÷ 6 → |−1 ÷ 6| = 1 ÷ 6) and positive upper triangle (25 ÷ 6) summing to 13 ÷ 3."
+            },
+            {
+              "concept_title": "Trigonometric Wave Areas (sin x & cos x on [0, 2π])",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "cosine curve shaded area zero to",
+              "search_video_query": "area bounded by sin x cos x integration",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 8.10: y = cos x on [0, 2π] with 3 shaded lobes labelled +1 on [0, π÷2], |−2| = 2 on [π÷2, 3π÷2], and +1 on [3π÷2, 2π], totalling 4 sq units."
+            },
+            {
+              "concept_title": "Modulus & Piecewise Curve Areas (|x + 3| & x|x|)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "modulus v graph and x mod",
+              "search_video_query": "area under modulus function graph class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Paired shaded plots: Left shows V-graph y = |x + 3| on [−6, 0] (two symmetric triangles of area 4.5 + 4.5 = 9); Right shows S-curve y = x|x| on [−1, 1] (area 1 ÷ 3 + 1 ÷ 3 = 2 ÷ 3)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 9,
+      "chapter_title": "Differential Equations",
+      "session_count": 3,
+      "ncert_pdf_filename": "lemh203.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-13",
+          "2027-01-14",
+          "2027-01-15"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Order & Degree (Polynomial-in-Derivatives Test)",
+          "General vs Particular Solution & Verification",
+          "Variable Separable Method & Growth/Curve Applications",
+          "Homogeneous DEs (y = vx & x = vy)",
+          "Linear DEs Type I: dy/dx + Py = Q (Integrating Factor exp(∫P dx))",
+          "Linear DEs Type II: dx/dy + P₁x = Q₁ & Exact Differential Forms"
+        ],
+        "summary_60s": [
+          "Order = order of highest derivative present (always a positive integer); Degree = highest power of the highest-order derivative ONLY when the DE is a polynomial equation in derivatives (degree is NOT DEFINED if any derivative sits inside sin(y′), exp(y′), log(y′), etc. — note sin y or eˣ is FINE!).",
+          "Number of arbitrary constants in the GENERAL solution of an n-th order DE = n; in ANY PARTICULAR solution = 0! (Ex 9.2 Q11–Q12.)",
+          "Method 1 — Variable Separable (9.4.1): Separate as [1 ÷ h(y)] dy = g(x) dx and integrate both sides (+ C). Models continuous compound interest (dP/dt = rP ÷ 100), bacterial growth, balloon inflation, and tangent-slope curves.",
+          "Method 2 — Homogeneous DE (9.4.2): When dy/dx = F(x, y) satisfies F(λx, λy) = λ⁰ F(x, y) (same total degree in every term, or function of y ÷ x), put y = vx ⇒ dy/dx = v + x(dv/dx), separate v and x, integrate, and restore v = y ÷ x. Use x = vy when exp(x ÷ y) or cos(x ÷ y) appears!",
+          "Method 3 — First-Order Linear DE (9.4.3): Standard form dy/dx + P(x)y = Q(x) → Integrating Factor IF = exp(∫P dx) → General Solution: y · (IF) = ∫(Q · IF) dx + C. Always make the coefficient of dy/dx equal to 1 FIRST!",
+          "Linear Type II (flipped): dx/dy + P₁(y)x = Q₁(y) → IF = exp(∫P₁ dy) → Solution: x · (IF) = ∫(Q₁ · IF) dy + C (life-saver whenever dy/dx is nonlinear in y yet dx/dy is linear in x, e.g., (tan⁻¹y − x) dy = (1 + y²) dx!)."
+        ],
+        "flashcards": [
+          {
+            "front": "Find Order and Degree of: (a) y‴ + 2(y″)² + sin y = 0 vs (b) (y″)³ + (y′)² + sin(y′) + 1 = 0 (Ex 9.1 Q10–Q11).",
+            "back": "(a) Order = 3, Degree = 1 (sin y is a function of y, NOT of a derivative!). (b) Order = 2, Degree = NOT DEFINED (sin(y′) makes it non-polynomial in derivatives!).",
+            "tag": "Board MCQ Favorite"
+          },
+          {
+            "front": "How many arbitrary constants appear in (a) the general solution of a 4th-order DE, and (b) a particular solution of a 3rd-order DE (Ex 9.2 Q11–Q12)?",
+            "back": "(a) 4 (equals order); (b) 0 (ALL particular solutions have ZERO arbitrary constants!).",
+            "tag": "Guaranteed 1-Marker"
+          },
+          {
+            "front": "When a homogeneous DE contains exp(x ÷ y) or log(x ÷ y), which substitution saves you from impossible integrals?",
+            "back": "Rewrite as dx/dy = h(x ÷ y) and substitute x = vy ⇒ dx/dy = v + y(dv/dy) (Example 12, Ex 9.4 Q10 & Q16)!",
+            "tag": "Homogeneous Trick"
+          },
+          {
+            "front": "Find the Integrating Factor (IF) of: (a) x(dy/dx) − y = 2x² (Ex 9.5 Q18) and (b) (1 − y²)(dx/dy) + yx = ay (Ex 9.5 Q19).",
+            "back": "(a) Divide by x: P = −1 ÷ x ⇒ IF = exp(−log x) = 1 ÷ x. (b) Divide by (1 − y²): P₁ = y ÷ (1 − y²) ⇒ ∫P₁ dy = −(1 ÷ 2) log(1 − y²) ⇒ IF = 1 ÷ √(1 − y²)!",
+            "tag": "IF Board MCQs"
+          },
+          {
+            "front": "Spot why (tan⁻¹y − x) dy = (1 + y²) dx (Misc Example 22) is EASY to solve.",
+            "back": "Divide by (1 + y²) dy to form Linear Type II in x: dx/dy + x ÷ (1 + y²) = tan⁻¹y ÷ (1 + y²) ⇒ IF = exp(tan⁻¹y) ⇒ x = tan⁻¹y − 1 + C exp(−tan⁻¹y)!",
+            "tag": "Linear Type II"
+          },
+          {
+            "front": "What is the general solution of dy/dx = exp(x + y) (Ex 9.3 Q23)?",
+            "back": "Separate: e⁻ʸ dy = eˣ dx ⇒ −e⁻ʸ = eˣ + C₁ ⇒ eˣ + e⁻ʸ = C.",
+            "tag": "Variable Separable MCQ"
+          },
+          {
+            "front": "Why must you divide out the leading coefficient before reading P(x) in a linear DE?",
+            "back": "In x(dy/dx) + 2y = x², P(x) is 2 ÷ x (NOT 2!). Using P = 2 gives the wrong IF e²ˣ instead of the true IF x² (Example 15).",
+            "tag": "Classic IF Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the order and degree of (ds/dt)⁴ + 3s(d²s/dt²) = 0 (Ex 9.1 Q3).",
+            "answer": "Highest derivative is d²s/dt² (order = 2); its power is 1 (degree = 1 — ignore power 4 on lower derivative ds/dt!).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Order = 2 (0.5m)",
+              "Degree = 1 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the general solution of dy/dx = (1 + y²) ÷ (1 + x²) (Example 5).",
+            "answer": "∫ dy ÷ (1 + y²) = ∫ dx ÷ (1 + x²) ⇒ tan⁻¹y = tan⁻¹x + C.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Separates variables cleanly (0.5m)",
+              "tan⁻¹y = tan⁻¹x + C (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the Integrating Factor of dy/dx + y cot x = 2x + x² cot x (Example 17).",
+            "answer": "P = cot x ⇒ ∫cot x dx = log|sin x| ⇒ IF = exp(log|sin x|) = sin x.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identifies P = cot x (0.5m)",
+              "IF = sin x (0.5m)"
+            ]
+          },
+          {
+            "question": "Solve (y dx − x dy) ÷ y = 0 (Misc Ex Q13).",
+            "answer": "y dx = x dy ⇒ dy ÷ y = dx ÷ x ⇒ log|y| = log|x| + log|C| ⇒ y = Cx.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Separates dy ÷ y = dx ÷ x (0.5m)",
+              "y = Cx (0.5m)"
+            ]
+          },
+          {
+            "question": "Solve eˣ dy + (y eˣ + 2x) dx = 0 (Misc Ex Q15).",
+            "answer": "Rewrite as d(y eˣ) + 2x dx = 0 (or linear dy/dx + y = −2x e⁻ˣ with IF = eˣ) ⇒ y eˣ + x² = C.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "IF = eˣ or exact differential d(y eˣ) (0.5m)",
+              "y eˣ + x² = C (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-13",
+          "title": "Session 1: Order, Degree, Solution Verification & Variable Separable DEs",
+          "description": "Determining order and degree cleanly (Ex 9.1), verifying explicit and implicit general/particular solutions (Ex 9.2), and solving variable-separable equations including exponential growth and geometric curve problems (Ex 9.3).",
+          "subtopics": [
+            "9.1–9.2 Order & Degree (Polynomial-in-Derivatives Criterion, Example 1, Ex 9.1)",
+            "9.3 General Solution (n Constants) vs Particular Solution (0 Constants) & Verification (Examples 2–3, Ex 9.2)",
+            "9.4.1 Variable Separable Method: General & Particular Solutions (Examples 4–8, Ex 9.3 Q1–Q16)",
+            "Applied Variable-Separable Word Problems: Bank Interest, Bacteria Growth & Tangent Curves (Example 9, Ex 9.3 Q17–Q23)"
+          ],
+          "key_concepts": [
+            "Order, Degree & Arbitrary Constant Count Rules (Ex 9.1–9.2)",
+            "Variable Separable DEs: General & Particular Solutions (Ex 9.3 Q1–Q16)",
+            "Growth Models & Geometric Curve Differential Equations (Ex 9.3 Q17–Q22)"
+          ],
+          "success_criteria": "Student identifies order/degree without falling for sin(y′) vs sin(y) traps, verifies implicit solutions cleanly, separates variables, and computes C from initial conditions accurately.",
+          "common_misconceptions": [
+            "Reading the degree from the highest power anywhere in the equation instead of the power of the HIGHEST-ORDER derivative (in Ex 9.1 Q3, (ds/dt)⁴ has power 4, yet order is 2 and degree is 1!).",
+            "Forgetting to include arbitrary constant C BEFORE exponentiating (writing y = eˣ + C instead of y = C eˣ when log y = x + C₁!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Order & Degree of an ODE",
+              "definition": "Order is the order of the highest derivative present; degree (defined ONLY when the DE is a polynomial in derivatives) is the highest positive integer power of that highest-order derivative.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 308,
+              "exact_heading": "Example 6 & Exercise 9.3 Q16 (Particular Solution via Variable Separation)",
+              "problem": "For xy(dy/dx) = (x + 2)(y + 2), find the solution curve passing through (1, −1).",
+              "given": "xy(dy/dx) = (x + 2)(y + 2); initial point (1, −1).",
+              "formula": "Separate into [y ÷ (y + 2)] dy = [(x + 2) ÷ x] dx and split both fractions before integrating.",
+              "substitution": "[1 − 2 ÷ (y + 2)] dy = (1 + 2 ÷ x) dx.",
+              "calculation": "Integrate: y − 2 log|y + 2| = x + 2 log|x| + C ⇒ y − x − 2 = log[x²(y + 2)²] + C′ (let's plug (1, −1) directly into y − 2 log|y + 2| = x + 2 log|x| + C: −1 − 2 log(1) = 1 + 2 log(1) + C ⇒ C = −2). Thus y − x + 2 = log[x²(y + 2)²].",
+              "finalAnswer": "y − x + 2 = log[x²(y + 2)²]",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 312,
+              "exact_heading": "Exercise 9.3 Q22 (Bacterial Culture Exponential Growth Model)",
+              "problem": "A bacteria culture starts at 1,00,000 and increases by 10% in 2 hours. If growth rate is proportional to present count, find the time to reach 2,00,000.",
+              "given": "dN/dt = kN; N(0) = 1,00,000; N(2) = 1,10,000; target N(T) = 2,00,000.",
+              "formula": "∫ dN ÷ N = ∫ k dt ⇒ N(t) = N₀ eᵏᵗ.",
+              "substitution": "At t = 2: 1,10,000 = 1,00,000 e²ᵏ ⇒ e²ᵏ = 11 ÷ 10 ⇒ k = (1 ÷ 2) log(11 ÷ 10).",
+              "calculation": "At t = T: 2,00,000 = 1,00,000 eᵏᵀ ⇒ eᵏᵀ = 2 ⇒ kT = log 2 ⇒ T = log 2 ÷ [(1 ÷ 2) log(11 ÷ 10)] = 2 log 2 ÷ log(11 ÷ 10) hours.",
+              "finalAnswer": "2 log 2 ÷ log(11 ÷ 10)",
+              "unit": "hours"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Order, Degree & Arbitrary Constant Count Rules (Ex 9.1–9.2)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 306,
+                  "type": "proof",
+                  "question": "Verify that xy = log y + C solves y′ = y² ÷ (1 − xy) (Ex 9.2 Q7) and x + y = tan⁻¹y solves y²y′ + y² + 1 = 0 (Q9)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Variable Separable DEs: General & Particular Solutions (Ex 9.3 Q1–Q16)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 311,
+                  "type": "numerical",
+                  "question": "Find particular solutions for (x³ + x² + x + 1)(dy/dx) = 2x² + x with y(0) = 1 (Ex 9.3 Q11 — factor denominator (x + 1)(x² + 1) & use partial fractions!) and Misc Example 20 (log(dy/dx) = 3x + 4y)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Growth Models & Geometric Curve Differential Equations (Ex 9.3 Q17–Q22)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 311,
+                  "type": "competency",
+                  "question": "A spherical balloon inflates at constant volume rate (r = 3 at t = 0, r = 6 at t = 3 s); find r(t) (Ex 9.3 Q19: (63t + 27)¹⁄³), and solve Ex 9.3 Q18 (curve through (−2, 1))."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Order, Degree & Arbitrary Constant Count Rules (Ex 9.1–9.2)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "order and degree of differential equation",
+              "search_video_query": "animated short video order and degree differential equations",
+              "diagram_type": "table",
+              "what_to_make": "Trap-busting table contrasting 5 classic DEs: (ds/dt)⁴ + 3s(d²s/dt²) = 0 (2, 1), y″ + 2y′ + sin y = 0 (2, 1), y′ + sin(y′) = 0 (1, Undefined), y‴ + y² + exp(y′) = 0 (3, Undefined)."
+            },
+            {
+              "concept_title": "Variable Separable DEs: General & Particular Solutions (Ex 9.3 Q1–Q16)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "family of integral curves particular solution",
+              "search_video_query": "general versus particular solution differential equation graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot family y = x² + log|x| + C (Example 7) for C = −2, 0, 2 (parallel vertical shifts), highlighting the unique particular curve C = 0 passing through (1, 1)."
+            },
+            {
+              "concept_title": "Growth Models & Geometric Curve Differential Equations (Ex 9.3 Q17–Q22)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "exponential growth curve doubling time bank",
+              "search_video_query": "variable separable exponential growth applications class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Example 9 compound growth P(t) = 1000 exp(t ÷ 20) from t = 0 to 20 years, marking initial (0, 1000) and doubling point (20 log 2 ≈ 13.86 yr, 2000)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-14",
+          "title": "Session 2: Homogeneous Differential Equations (y = vx & x = vy)",
+          "description": "Proving degree-0 homogeneity via F(λx, λy) = λ⁰F(x, y), converting homogeneous DEs into separable equations using y = vx or x = vy, and solving all trigonometric and exponential homogeneous DEs (Examples 10–13, Ex 9.4 & Misc Example 21).",
+          "subtopics": [
+            "9.4.2 Testing Homogeneity of Degree 0: F(λx, λy) = λ⁰ F(x, y) (or g(y ÷ x) / h(x ÷ y))",
+            "Standard Substitution y = vx ⇒ dy/dx = v + x(dv/dx) (Examples 10–11, 13, Ex 9.4 Q1–Q9, Q11–Q15)",
+            "Flipped Substitution x = vy ⇒ dx/dy = v + y(dv/dy) for exp(x ÷ y) Forms (Example 12, Ex 9.4 Q10, Q16)",
+            "High-Yield Miscellaneous Homogeneous DEs (Misc Example 21, Misc Ex Q3, Q8)"
+          ],
+          "key_concepts": [
+            "Proving Degree-0 Homogeneity & Choosing y = vx vs x = vy",
+            "Solving Algebraic & Trigonometric Homogeneous DEs (y = vx)",
+            "Solving Exponential Homogeneous DEs via Flipped x = vy (Example 12, Ex 9.4 Q10)"
+          ],
+          "success_criteria": "Student always writes the formal 1-line proof F(λx, λy) = λ⁰F(x, y) (earns 1 board mark!), chooses x = vy whenever x ÷ y sits inside exp(x ÷ y) or trig/log, and substitutes back v = y ÷ x (or x ÷ y) before finding C.",
+          "common_misconceptions": [
+            "Skipping the 'show that the DE is homogeneous' verification step when explicitly asked in the question (costs 1 board mark!).",
+            "Leaving the final answer in terms of v instead of restoring v = y ÷ x (or x ÷ y)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Homogeneous Differential Equation",
+              "definition": "A first-order DE dy/dx = F(x, y) (or dx/dy = F(x, y)) where F(λx, λy) = λ⁰ F(x, y) = F(x, y) for all λ ≠ 0.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 321,
+              "exact_heading": "Exercise 9.4 Q10 (Flipped Homogeneous DE with exp(x ÷ y))",
+              "problem": "Show that (1 + exp(x ÷ y)) dx + exp(x ÷ y)(1 − x ÷ y) dy = 0 is homogeneous and solve it.",
+              "given": "dx/dy = −exp(x ÷ y)(1 − x ÷ y) ÷ [1 + exp(x ÷ y)] = F(x, y).",
+              "formula": "F(λx, λy) = λ⁰ F(x, y) ⇒ homogeneous of degree 0; substitute x = vy ⇒ dx/dy = v + y(dv/dy).",
+              "substitution": "v + y(dv/dy) = [eᵛ(v − 1)] ÷ (1 + eᵛ) ⇒ y(dv/dy) = [v eᵛ − eᵛ − v − v eᵛ] ÷ (1 + eᵛ) = −(v + eᵛ) ÷ (1 + eᵛ).",
+              "calculation": "Separate: [(1 + eᵛ) ÷ (v + eᵛ)] dv = −dy ÷ y. Notice numerator (1 + eᵛ) is the EXACT derivative of denominator (v + eᵛ)! Integrate: log|v + eᵛ| = −log|y| + log|C| ⇒ |(v + eᵛ) · y| = C ⇒ x + y exp(x ÷ y) = C.",
+              "finalAnswer": "x + y exp(x ÷ y) = C",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 321,
+              "exact_heading": "Exercise 9.4 Q13 (Trigonometric Homogeneous Particular Solution)",
+              "problem": "Find the particular solution of [x sin²(y ÷ x) − y] dx + x dy = 0 given y = π ÷ 4 when x = 1.",
+              "given": "dy/dx = y ÷ x − sin²(y ÷ x) (clearly g(y ÷ x) ⇒ homogeneous of degree 0).",
+              "formula": "Put y = vx ⇒ v + x(dv/dx) = v − sin²v ⇒ x(dv/dx) = −sin²v.",
+              "substitution": "Separate: cosec²v dv = −dx ÷ x.",
+              "calculation": "Integrate: −cot v = −log|x| + C ⇒ cot(y ÷ x) = log|x| − C. Put x = 1, y = π ÷ 4: cot(π ÷ 4) = log 1 − C ⇒ 1 = 0 − C ⇒ C = −1. Thus cot(y ÷ x) = log|x| + 1.",
+              "finalAnswer": "cot(y ÷ x) = log|x| + 1",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Proving Degree-0 Homogeneity & Choosing y = vx vs x = vy",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 322,
+                  "type": "conceptual",
+                  "question": "Identify which DE in Ex 9.4 Q17 is homogeneous (Option D: y² dx + (x² − xy − y²) dy = 0, every term degree 2!) and explain why options A, B, C fail."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Solving Algebraic & Trigonometric Homogeneous DEs (y = vx)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 321,
+                  "type": "numerical",
+                  "question": "Solve x dy − y dx = √(x² + y²) dx (Ex 9.4 Q6: y + √(x² + y²) = Cx²) and Misc Example 21 (sec(y ÷ x) = Cxy)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Solving Exponential Homogeneous DEs via Flipped x = vy (Example 12, Ex 9.4 Q10)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 318,
+                  "type": "numerical",
+                  "question": "Solve Example 12 (2y exp(x ÷ y) dx + (y − 2x exp(x ÷ y)) dy = 0 with x = 0, y = 1 → 2 exp(x ÷ y) + log|y| = 2) and Ex 9.4 Q9."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Proving Degree-0 Homogeneity & Choosing y = vx vs x = vy",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "homogeneous differential equation y vx x",
+              "search_video_query": "animated short video homogeneous differential equations class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Decision flow: Check F(λx, λy) = λ⁰F(x, y) → Does x÷y sit inside exp/trig/log? (YES → dx/dy form & x = vy; NO → dy/dx form & y = vx) → Separate v and x (or y) → Integrate → Restore v!"
+            },
+            {
+              "concept_title": "Solving Algebraic & Trigonometric Homogeneous DEs (y = vx)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "homogeneous de substitution algebra simplification examples",
+              "search_video_query": "solving homogeneous differential equations examples class 12",
+              "diagram_type": "table",
+              "what_to_make": "Worked comparison table of 3 classic y = vx integrals: Example 10 ((v − 1) ÷ (v² + v + 1)), Example 11 (cos v dv = dx ÷ x), and Ex 9.4 Q13 (cosec²v dv = −dx ÷ x)."
+            },
+            {
+              "concept_title": "Solving Exponential Homogeneous DEs via Flipped x = vy (Example 12, Ex 9.4 Q10)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "dx dy homogeneous substitution comparison card",
+              "search_video_query": "homogeneous differential equation x equals vy method",
+              "diagram_type": "shape",
+              "what_to_make": "Visual cue card highlighting red-flag terms exp(x ÷ y), cos(x ÷ y), log(x ÷ y) pointing straight to x = vy, dx/dy = v + y(dv/dy)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-15",
+          "title": "Session 3: Linear Differential Equations (Type I & Type II) & Miscellaneous Strategy",
+          "description": "Deriving and applying the Integrating Factor formula for both Type I (dy/dx + Py = Q) and Type II (dx/dy + P₁x = Q₁) linear DEs (Examples 14–18, 22, Ex 9.5) and classifying mixed Misc DEs rapidly.",
+          "subtopics": [
+            "9.4.3 Derivation of Integrating Factor IF = exp(∫P dx) & Solution y(IF) = ∫(Q · IF) dx + C",
+            "Linear DEs Type I: Standardising Leading Coefficient to 1 & Solving (Examples 14–15, 17–18, Ex 9.5 Q1–Q9, Q13–Q17)",
+            "Linear DEs Type II: dx/dy + P₁x = Q₁ (Example 16, Misc Example 22, Ex 9.5 Q10–Q12, Q19)",
+            "Master DE Classifier & Miscellaneous Exercise Strategy (Misc Ex Q4–Q15)"
+          ],
+          "key_concepts": [
+            "Linear DE Type I (dy/dx + Py = Q) & Integrating Factor Mastery",
+            "Linear DE Type II (dx/dy + P₁x = Q₁) Flipping Strategy",
+            "3-Method Master Classifier (Separable vs Homogeneous vs Linear — Misc Ex)"
+          ],
+          "success_criteria": "Student standardises any linear DE to unit leading derivative coefficient, computes IF cleanly using exp(log f(x)) = f(x), knows instantly when to flip to dx/dy, and classifies any unseen 1st-order DE in 10 seconds.",
+          "common_misconceptions": [
+            "Forgetting to include the negative sign inside P(x) (in dy/dx − 3y cot x = sin 2x, P = −3 cot x ⇒ IF = cosec³x, NOT sin³x! — Ex 9.5 Q15!).",
+            "Writing + C BEFORE multiplying by IF instead of integrating Q · IF + C (dropping the C ÷ IF term completely!).",
+            "Sticking stubbornly to dy/dx on (x + 3y²)(dy/dx) = y instead of flipping immediately to dx/dy − x ÷ y = 3y (3-line linear DE!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Integrating Factor (IF)",
+              "definition": "The multiplier IF = exp(∫P dx) (for dy/dx + Py = Q) or exp(∫P₁ dy) (for dx/dy + P₁x = Q₁) that transforms the LHS into the exact product derivative d/dx[y · IF] (or d/dy[x · IF]).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 329,
+              "exact_heading": "Exercise 9.5 Q14 (Particular Solution of Linear DE Type I)",
+              "problem": "Find the particular solution of (1 + x²)(dy/dx) + 2xy = 1 ÷ (1 + x²) given y = 0 when x = 1.",
+              "given": "Divide by (1 + x²): dy/dx + [2x ÷ (1 + x²)] y = 1 ÷ (1 + x²)²; P = 2x ÷ (1 + x²), Q = 1 ÷ (1 + x²)².",
+              "formula": "IF = exp(∫P dx); y · IF = ∫(Q · IF) dx + C.",
+              "substitution": "∫ [2x ÷ (1 + x²)] dx = log(1 + x²) ⇒ IF = 1 + x². Q · IF = 1 ÷ (1 + x²).",
+              "calculation": "y(1 + x²) = ∫ dx ÷ (1 + x²) + C = tan⁻¹x + C. Plug x = 1, y = 0: 0 = tan⁻¹(1) + C = π ÷ 4 + C ⇒ C = −π ÷ 4. Hence y(1 + x²) = tan⁻¹x − π ÷ 4.",
+              "finalAnswer": "y(1 + x²) = tan⁻¹x − π ÷ 4",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 335,
+              "exact_heading": "Miscellaneous Exercise Q10 & Q11 (Hidden Linear DE & Trig Linear Particular Solution)",
+              "problem": "(a) Solve [exp(−2√x) ÷ √x − y ÷ √x](dx/dy) = 1 (x ≠ 0). (b) Solve dy/dx + y cot x = 4x cosec x with y(π ÷ 2) = 0.",
+              "given": "(a) Invert dx/dy to get dy/dx + y ÷ √x = exp(−2√x) ÷ √x! (b) P = cot x, Q = 4x cosec x.",
+              "formula": "(a) IF = exp(∫ x⁻¹⁄² dx) = exp(2√x); (b) IF = exp(log sin x) = sin x.",
+              "substitution": "(a) y · exp(2√x) = ∫ [exp(−2√x) ÷ √x] · exp(2√x) dx + C = ∫ x⁻¹⁄² dx + C. (b) y sin x = ∫ (4x cosec x) sin x dx + C = ∫ 4x dx + C.",
+              "calculation": "(a) y exp(2√x) = 2√x + C. (b) y sin x = 2x² + C. Put x = π ÷ 2, y = 0: 0 = 2(π² ÷ 4) + C ⇒ C = −π² ÷ 2 ⇒ y sin x = 2x² − π² ÷ 2.",
+              "finalAnswer": "(a) y exp(2√x) = 2√x + C; (b) y sin x = 2x² − π² ÷ 2",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Linear DE Type I (dy/dx + Py = Q) & Integrating Factor Mastery",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 328,
+                  "type": "numerical",
+                  "question": "Solve cos²x (dy/dx) + y = tan x (Ex 9.5 Q5: IF = exp(tan x) → y = tan x − 1 + C exp(−tan x)) and x log x (dy/dx) + y = (2 ÷ x) log x (Q7: IF = log x!)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Linear DE Type II (dx/dy + P₁x = Q₁) Flipping Strategy",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 329,
+                  "type": "numerical",
+                  "question": "Solve (x + y)(dy/dx) = 1 (Ex 9.5 Q10: flip to dx/dy − x = y → x = −y − 1 + C eʸ) and (x + 3y²)(dy/dx) = y (Q12: flip to dx/dy − x ÷ y = 3y → x = 3y² + Cy)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "3-Method Master Classifier (Separable vs Homogeneous vs Linear — Misc Ex)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 334,
+                  "type": "competency",
+                  "question": "Classify and solve Misc Ex Q4 (separable → sin⁻¹y + sin⁻¹x = C), Q9 (substitute x − y = t!), and Q12 ((x + 1)(dy/dx) = 2e⁻ʸ − 1 → separable!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Linear DE Type I (dy/dx + Py = Q) & Integrating Factor Mastery",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "linear differential equation integrating factor step",
+              "search_video_query": "animated short video linear differential equation integrating factor",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-step Linear DE recipe: (1) Divide leading coeff → dy/dx + P(x)y = Q(x) (keep P's sign!) → (2) IF = exp(∫P dx) (simplify exp(k log u) = uᵏ) → (3) y · IF = ∫(Q · IF) dx + C → (4) Plug (x₀, y₀) if particular solution."
+            },
+            {
+              "concept_title": "Linear DE Type II (dx/dy + P₁x = Q₁) Flipping Strategy",
+              "preferred_tool": "draw_table",
+              "search_image_query": "type 1 versus type 2 linear",
+              "search_video_query": "linear differential equation dx by dy form",
+              "diagram_type": "table",
+              "what_to_make": "Side-by-side comparison of Type I (linear in y: only ONE y term & dy/dx) vs Type II (linear in x: only ONE x term & dx/dy, e.g., (tan⁻¹y − x) dy = (1 + y²) dx, (x + 3y²)(dy/dx) = y)."
+            },
+            {
+              "concept_title": "3-Method Master Classifier (Separable vs Homogeneous vs Linear — Misc Ex)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "first order differential equation method selection",
+              "search_video_query": "how to identify differential equation type class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Master 10-Second Classifier: (1) Can x & y factor apart? → Variable Separable! (2) Same total degree in every term or y÷x / x÷y? → Homogeneous! (3) Linear in y (or x)? → Linear IF! (4) ax + by repeated? → Put ax + by = t!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 10,
+      "chapter_title": "Vector Algebra",
+      "session_count": 3,
+      "ncert_pdf_filename": "lemh204.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-16",
+          "2027-01-18",
+          "2027-01-19"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Position Vector, Direction Cosines (l² + m² + n² = 1) & DRs",
+          "Types of Vectors, Triangle/Parallelogram Laws & Section Formula",
+          "Scalar (Dot) Product, Orthogonality (a⃗ · b⃗ = 0) & Projection",
+          "Magnitude Identities (|a⃗ ± b⃗|², |a⃗ + b⃗ + c⃗|²) & Cauchy-Schwarz",
+          "Vector (Cross) Product Determinant, Anti-Commutativity & Unit Normal",
+          "Area of Triangle (½|a⃗ × b⃗|) & Parallelogram (|a⃗ × b⃗|)"
+        ],
+        "summary_60s": [
+          "Position vector of P(x, y, z) is r⃗ = xî + yĵ + zk̂ with magnitude |r⃗| = √(x² + y² + z²); unit vector â = a⃗ ÷ |a⃗|; vector joining P₁ to P₂ is P₁P₂⃗ = (x₂ − x₁)î + (y₂ − y₁)ĵ + (z₂ − z₁)k̂. Direction cosines l = cos α = x ÷ r, m = y ÷ r, n = z ÷ r ALWAYS satisfy l² + m² + n² = 1.",
+          "Two vectors are collinear iff b⃗ = λa⃗ (proportional components b₁÷a₁ = b₂÷a₂ = b₃÷a₃). Section formula for R dividing PQ in ratio m : n: Internally r⃗ = (mb⃗ + na⃗) ÷ (m + n); Externally r⃗ = (mb⃗ − na⃗) ÷ (m − n); Midpoint (a⃗ + b⃗) ÷ 2.",
+          "Dot (Scalar) Product: a⃗ · b⃗ = |a⃗||b⃗| cos θ = a₁b₁ + a₂b₂ + a₃b₃ (commutative!). Non-zero a⃗ ⊥ b⃗ ⇔ a⃗ · b⃗ = 0; a⃗ · a⃗ = |a⃗|²; angle cos θ = (a⃗ · b⃗) ÷ (|a⃗||b⃗|).",
+          "Scalar Projection of a⃗ ON b⃗ = (a⃗ · b⃗) ÷ |b⃗| = a⃗ · b̂ (NOTE: divide by the magnitude of the vector you project ONTO!); Projection vector = [(a⃗ · b⃗) ÷ |b⃗|²] b⃗.",
+          "Cross (Vector) Product: a⃗ × b⃗ = |a⃗||b⃗| sin θ n̂ = det([[î, ĵ, k̂], [a₁, a₂, a₃], [b₁, b₂, b₃]]). ANTI-COMMUTATIVE: a⃗ × b⃗ = −(b⃗ × a⃗); non-zero a⃗ ∥ b⃗ ⇔ a⃗ × b⃗ = 0⃗; unit vectors perpendicular to BOTH a⃗ and b⃗ are ±(a⃗ × b⃗) ÷ |a⃗ × b⃗|.",
+          "Geometric Areas: Area of parallelogram with adjacent sides a⃗, b⃗ = |a⃗ × b⃗| (with diagonals d⃗₁, d⃗₂ = (1 ÷ 2)|d⃗₁ × d⃗₂|); Area of triangle with adjacent sides AB⃗, AC⃗ = (1 ÷ 2)|AB⃗ × AC⃗|."
+        ],
+        "flashcards": [
+          {
+            "front": "If a unit vector a⃗ makes angles π ÷ 3 with î, π ÷ 4 with ĵ, and acute angle θ with k̂, find θ and components of a⃗ (Ex 10.4 Q3).",
+            "back": "cos²(π ÷ 3) + cos²(π ÷ 4) + cos²θ = 1 ⇒ 1 ÷ 4 + 1 ÷ 2 + cos²θ = 1 ⇒ cos²θ = 1 ÷ 4 ⇒ cos θ = +1 ÷ 2 (acute!) ⇒ θ = π ÷ 3; components: (1 ÷ 2, 1 ÷ √2, 1 ÷ 2).",
+            "tag": "Direction Cosine Favorite"
+          },
+          {
+            "front": "If a⃗, b⃗, c⃗ are unit vectors with a⃗ + b⃗ + c⃗ = 0⃗, find a⃗ · b⃗ + b⃗ · c⃗ + c⃗ · a⃗ (Ex 10.3 Q13 & Example 29).",
+            "back": "Square |a⃗ + b⃗ + c⃗|² = 0 ⇒ |a⃗|² + |b⃗|² + |c⃗|² + 2(a⃗·b⃗ + b⃗·c⃗ + c⃗·a⃗) = 0 ⇒ 1 + 1 + 1 + 2μ = 0 ⇒ μ = −3 ÷ 2! (For |a⃗|=3, |b⃗|=4, |c⃗|=2: μ = −29 ÷ 2!)",
+            "tag": "Board 3-Marker"
+          },
+          {
+            "front": "If |a⃗| = 3, |b⃗| = 4, |c⃗| = 5 and each is perpendicular to the sum of the other two, find |a⃗ + b⃗ + c⃗| (Misc Example 28).",
+            "back": "|a⃗ + b⃗ + c⃗|² = |a⃗|² + |b⃗|² + |c⃗|² + a⃗·(b⃗+c⃗) + b⃗·(c⃗+a⃗) + c⃗·(a⃗+b⃗) = 9 + 16 + 25 + 0 = 50 ⇒ |a⃗ + b⃗ + c⃗| = √50 = 5√2!",
+            "tag": "Board Favorite"
+          },
+          {
+            "front": "If a⃗ and b⃗ are unit vectors and a⃗ + b⃗ is ALSO a unit vector, find the angle θ between them (Misc Ex Q17).",
+            "back": "|a⃗ + b⃗|² = 1 ⇒ 1 + 1 + 2(1)(1) cos θ = 1 ⇒ cos θ = −1 ÷ 2 ⇒ θ = 2π ÷ 3 (120°)!",
+            "tag": "Board MCQ Favorite"
+          },
+          {
+            "front": "What is the value of î · (ĵ × k̂) + ĵ · (î × k̂) + k̂ · (î × ĵ) (Misc Ex Q18)?",
+            "back": "î · î + ĵ · (−ĵ) + k̂ · k̂ = 1 − 1 + 1 = 1! (Watch the anti-cyclic î × k̂ = −ĵ!)",
+            "tag": "Cyclic Sign Trap"
+          },
+          {
+            "front": "If a⃗ · b⃗ = 0 AND a⃗ × b⃗ = 0⃗, what can you conclude about a⃗ and b⃗ (Ex 10.4 Q6)?",
+            "back": "At least one of a⃗ or b⃗ MUST be the zero vector 0⃗! (Because two non-zero vectors cannot be simultaneously perpendicular AND parallel!)",
+            "tag": "Conceptual Gem"
+          },
+          {
+            "front": "When does |a⃗ · b⃗| = |a⃗ × b⃗| for non-zero vectors a⃗, b⃗ (Misc Ex Q19)?",
+            "back": "|a⃗||b⃗||cos θ| = |a⃗||b⃗| sin θ ⇒ tan θ = 1 ⇒ θ = π ÷ 4 (or 3π ÷ 4, acute answer π ÷ 4).",
+            "tag": "Board MCQ"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find a vector of magnitude 8 units in the direction of 5î − ĵ + 2k̂ (Ex 10.2 Q10).",
+            "answer": "|a⃗| = √(25 + 1 + 4) = √30 ⇒ 8â = (40 ÷ √30)î − (8 ÷ √30)ĵ + (16 ÷ √30)k̂.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "|a⃗| = √30 (0.5m)",
+              "8(5î − ĵ + 2k̂) ÷ √30 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the projection of î + 3ĵ + 7k̂ on 7î − ĵ + 8k̂ (Ex 10.3 Q4).",
+            "answer": "(1(7) + 3(−1) + 7(8)) ÷ √(49 + 1 + 64) = (7 − 3 + 56) ÷ √114 = 60 ÷ √114.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Dot product = 60 (0.5m)",
+              "Divides by |b⃗| = √114 → 60 ÷ √114 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find λ if a⃗ + λb⃗ is perpendicular to c⃗, where a⃗ = 2î + 2ĵ + 3k̂, b⃗ = −î + 2ĵ + k̂, c⃗ = 3î + ĵ (Ex 10.3 Q10).",
+            "answer": "(2 − λ)(3) + (2 + 2λ)(1) + (3 + λ)(0) = 0 ⇒ 6 − 3λ + 2 + 2λ = 0 ⇒ λ = 8.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets (a⃗ + λb⃗) · c⃗ = 0 (0.5m)",
+              "λ = 8 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find λ and μ if (2î + 6ĵ + 27k̂) × (î + λĵ + μk̂) = 0⃗ (Ex 10.4 Q5).",
+            "answer": "Cross product zero ⇒ proportional components: 2 ÷ 1 = 6 ÷ λ = 27 ÷ μ ⇒ λ = 3, μ = 27 ÷ 2.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Uses collinearity ratio 2 : 1 (0.5m)",
+              "λ = 3, μ = 27 ÷ 2 (0.5m)"
+            ]
+          },
+          {
+            "question": "If |a⃗| = 3 and |b⃗| = √2 ÷ 3, find θ so that a⃗ × b⃗ is a unit vector (Ex 10.4 Q11).",
+            "answer": "|a⃗ × b⃗| = 3 · (√2 ÷ 3) sin θ = 1 ⇒ sin θ = 1 ÷ √2 ⇒ θ = π ÷ 4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "√2 sin θ = 1 (0.5m)",
+              "θ = π ÷ 4 (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-16",
+          "title": "Session 1: Vector Fundamentals, Components, Direction Cosines & Section Formula",
+          "description": "Distinguishing types of vectors (Ex 10.1), applying triangle/parallelogram laws, computing unit vectors, direction ratios/cosines, vectors joining two points, collinearity, and internal/external section formulas (Ex 10.2).",
+          "subtopics": [
+            "10.1–10.3 Scalars vs Vectors, Position Vector, Direction Angles/Cosines (l² + m² + n² = 1) & Types of Vectors (Ex 10.1)",
+            "10.4–10.5 Triangle & Parallelogram Addition Laws, Scalar Multiplication & Unit Vector â = a⃗ ÷ |a⃗|",
+            "10.5.1–10.5.2 Components (î, ĵ, k̂), Vector Joining Two Points & Collinearity Test (Examples 4–10)",
+            "10.5.3 Internal & External Section Formula & Right-Angled Triangle Proofs (Examples 11–12, Ex 10.2)"
+          ],
+          "key_concepts": [
+            "Direction Cosines (l, m, n), Direction Ratios & Unit Vectors",
+            "Component Algebra, Two-Point Vectors & Collinearity Check",
+            "Internal & External Section Formula (Ex 10.2 Q15–Q16 & Misc Q8–Q9)"
+          ],
+          "success_criteria": "Student finds DCs of any vector/segment cleanly, constructs vectors of prescribed magnitude along a given direction, proves 3 points collinear and computes division ratios.",
+          "common_misconceptions": [
+            "Assuming two collinear vectors of equal magnitude MUST be equal (FALSE — they can point in OPPOSITE directions: a⃗ and −a⃗! Ex 10.1 Q5 iv).",
+            "Swapping m and n in the section formula: R dividing P(a⃗) to Q(b⃗) in ratio m : n puts m with b⃗ (far point) and n with a⃗ → (mb⃗ ± na⃗) ÷ (m ± n)!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Direction Cosines (l, m, n)",
+              "definition": "The cosines of the angles α, β, γ that a directed vector r⃗ = xî + yĵ + zk̂ makes with the positive X, Y, Z axes: l = x ÷ |r⃗|, m = y ÷ |r⃗|, n = z ÷ |r⃗|, satisfying l² + m² + n² = 1.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 372,
+              "exact_heading": "Miscellaneous Exercise Q8 (Collinearity & Exact Division Ratio of B on AC)",
+              "problem": "Show that A(1, −2, −8), B(5, 0, −2), and C(11, 3, 7) are collinear, and find the ratio in which B divides AC.",
+              "given": "A(1, −2, −8), B(5, 0, −2), C(11, 3, 7).",
+              "formula": "Compute AB⃗ and BC⃗; show AB⃗ = λ BC⃗ (same ratio across x, y, z) and use |AB⃗| : |BC⃗|.",
+              "substitution": "AB⃗ = (5−1)î + (0+2)ĵ + (−2+8)k̂ = 4î + 2ĵ + 6k̂; BC⃗ = (11−5)î + (3−0)ĵ + (7+2)k̂ = 6î + 3ĵ + 9k̂.",
+              "calculation": "Notice AB⃗ = 2(2î + ĵ + 3k̂) and BC⃗ = 3(2î + ĵ + 3k̂) ⇒ AB⃗ = (2 ÷ 3) BC⃗ with common point B ⇒ A, B, C are collinear! Moreover, 3 AB⃗ = 2 BC⃗ ⇒ B divides AC internally in the ratio 2 : 3.",
+              "finalAnswer": "Collinear; B divides AC internally in ratio 2 : 3.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Direction Cosines (l, m, n), Direction Ratios & Unit Vectors",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 354,
+                  "type": "proof",
+                  "question": "Prove î + ĵ + k̂ is equally inclined to OX, OY, OZ (Ex 10.2 Q14: cos α = cos β = cos γ = 1 ÷ √3) and show DCs of ANY equally inclined vector are ±(1 ÷ √3, 1 ÷ √3, 1 ÷ √3) (Misc Q11)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Component Algebra, Two-Point Vectors & Collinearity Check",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 355,
+                  "type": "numerical",
+                  "question": "Prove A(3î − 4ĵ − 4k̂), B(2î − ĵ + k̂), C(î − 3ĵ − 5k̂) form a right-angled triangle (Ex 10.2 Q17) and find the girl's net displacement in Misc Ex Q3 (−5÷2 î + 3√3÷2 ĵ)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Internal & External Section Formula (Ex 10.2 Q15–Q16 & Misc Q8–Q9)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 372,
+                  "type": "proof",
+                  "question": "Find R dividing P(2a⃗ + b⃗) and Q(a⃗ − 3b⃗) externally in ratio 1 : 2 (Misc Ex Q9: r⃗ = 3a⃗ + 5b⃗) and prove P is the midpoint of RQ."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Direction Cosines (l, m, n), Direction Ratios & Unit Vectors",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "3d position vector direction angles alpha",
+              "search_video_query": "animated short video direction cosines ratios vector 3d",
+              "diagram_type": "shape",
+              "what_to_make": "Reproduce Fig. 10.3: 3D cuboid from O to P(x, y, z) showing right triangle △OAP (∠OAP = 90°) where cos α = x ÷ r, cos β = y ÷ r, cos γ = z ÷ r and l² + m² + n² = 1."
+            },
+            {
+              "concept_title": "Component Algebra, Two-Point Vectors & Collinearity Check",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "triangle law parallelogram law vector addition",
+              "search_video_query": "animated short video triangle parallelogram law vectors",
+              "diagram_type": "shape",
+              "what_to_make": "Reproduce Figs. 10.8–10.9: Head-to-tail triangle sum a⃗ + b⃗, reversed −b⃗ giving a⃗ − b⃗, and parallelogram diagonal equivalence OA⃗ + OB⃗ = OC⃗."
+            },
+            {
+              "concept_title": "Internal & External Section Formula (Ex 10.2 Q15–Q16 & Misc Q8–Q9)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "vector section formula internal external division",
+              "search_video_query": "section formula in vectors internal external class 12",
+              "diagram_type": "shape",
+              "what_to_make": "Paired diagrams (Figs. 10.16–10.17): Origin O radiating a⃗, b⃗, r⃗ to P, Q, R with internal ratio m : n (r⃗ = (mb⃗ + na⃗) ÷ (m + n)) vs external ratio m : n (r⃗ = (mb⃗ − na⃗) ÷ (m − n))."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-18",
+          "title": "Session 2: Scalar (Dot) Product, Angles, Orthogonality, Projections & Vector Identities",
+          "description": "Computing scalar products algebraically and geometrically, finding angles between vectors and triangle vertices, evaluating scalar & vector projections, decomposing β⃗ = β⃗₁ + β⃗₂ (parallel + perpendicular), and proving magnitude identities (Ex 10.3).",
+          "subtopics": [
+            "10.6.1 Dot Product a⃗ · b⃗ = |a⃗||b⃗| cos θ = a₁b₁ + a₂b₂ + a₃b₃ & Orthogonality Test (Examples 13–15)",
+            "10.6.2 Scalar Projection (a⃗ · b̂) & Parallel + Perpendicular Decomposition (Example 16, Misc Example 30)",
+            "Magnitude Expansion Identities: |a⃗ ± b⃗|², (a⃗ + b⃗)·(a⃗ − b⃗) = |a⃗|² − |b⃗|², Cauchy-Schwarz & Triangle Inequality (Examples 17–20)",
+            "High-Yield Dot-Product Proofs & Word Problems (Ex 10.3 Q1–Q18, Misc Examples 27–29, Misc Ex Q13–Q17)"
+          ],
+          "key_concepts": [
+            "Dot Product, Angle Formula & Perpendicularity Condition (a⃗ · b⃗ = 0)",
+            "Scalar Projection & Orthogonal Decomposition (β⃗ = β⃗₁ + β⃗₂)",
+            "Dot-Product Magnitude Identities (|a⃗ + b⃗ + c⃗|² & |a⃗ ± b⃗|²)"
+          ],
+          "success_criteria": "Student computes angles and projections without swapping 'of' and 'on', decomposes any vector into parallel + perpendicular parts, and expands squared magnitudes effortlessly.",
+          "common_misconceptions": [
+            "Computing angle ∠ABC of triangle ABC using AB⃗ · BC⃗ instead of BA⃗ · BC⃗ (tails MUST meet at vertex B! Using AB⃗ gives the supplementary exterior angle π − ∠ABC — Ex 10.3 Q15!).",
+            "Dividing by |a⃗| instead of |b⃗| when finding the projection of a⃗ ON b⃗."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Scalar (Dot) Product & Projection",
+              "definition": "a⃗ · b⃗ = |a⃗||b⃗| cos θ = a₁b₁ + a₂b₂ + a₃b₃ (a real number); the scalar projection of a⃗ on b⃗ is (a⃗ · b⃗) ÷ |b⃗|.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 371,
+              "exact_heading": "Miscellaneous Example 30 (Decomposing β⃗ = β⃗₁ + β⃗₂ Parallel & Perpendicular to α⃗)",
+              "problem": "Given α⃗ = 3î − ĵ and β⃗ = 2î + ĵ − 3k̂, express β⃗ = β⃗₁ + β⃗₂ where β⃗₁ ∥ α⃗ and β⃗₂ ⊥ α⃗.",
+              "given": "α⃗ = 3î − ĵ, β⃗ = 2î + ĵ − 3k̂.",
+              "formula": "Set β⃗₁ = λα⃗, then β⃗₂ = β⃗ − λα⃗, and solve α⃗ · β⃗₂ = 0 for λ.",
+              "substitution": "β⃗₁ = 3λî − λĵ; β⃗₂ = (2 − 3λ)î + (1 + λ)ĵ − 3k̂. Dot with α⃗: 3(2 − 3λ) + (−1)(1 + λ) + 0 = 0.",
+              "calculation": "6 − 9λ − 1 − λ = 0 ⇒ 5 − 10λ = 0 ⇒ λ = 1 ÷ 2. Therefore β⃗₁ = (3 ÷ 2)î − (1 ÷ 2)ĵ and β⃗₂ = (1 ÷ 2)î + (3 ÷ 2)ĵ − 3k̂. Check sum: β⃗₁ + β⃗₂ = 2î + ĵ − 3k̂ = β⃗ ✓!",
+              "finalAnswer": "β⃗₁ = (3 ÷ 2)î − (1 ÷ 2)ĵ; β⃗₂ = (1 ÷ 2)î + (3 ÷ 2)ĵ − 3k̂",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 362,
+              "exact_heading": "Exercise 10.3 Q15 (Interior Angle ∠ABC of 3D Triangle)",
+              "problem": "Find ∠ABC for triangle with vertices A(1, 2, 3), B(−1, 0, 0), and C(0, 1, 2).",
+              "given": "A(1, 2, 3), B(−1, 0, 0), C(0, 1, 2); vertex is B, so both rays must originate at B: BA⃗ and BC⃗.",
+              "formula": "cos(∠ABC) = (BA⃗ · BC⃗) ÷ (|BA⃗| |BC⃗|).",
+              "substitution": "BA⃗ = (1 − (−1))î + (2 − 0)ĵ + (3 − 0)k̂ = 2î + 2ĵ + 3k̂; BC⃗ = (0 − (−1))î + (1 − 0)ĵ + (2 − 0)k̂ = î + ĵ + 2k̂.",
+              "calculation": "BA⃗ · BC⃗ = 2(1) + 2(1) + 3(2) = 10; |BA⃗| = √(4 + 4 + 9) = √17; |BC⃗| = √(1 + 1 + 4) = √6. Hence cos(∠ABC) = 10 ÷ √102 ⇒ ∠ABC = cos⁻¹(10 ÷ √102).",
+              "finalAnswer": "cos⁻¹(10 ÷ √102)",
+              "unit": "rad"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Dot Product, Angle Formula & Perpendicularity Condition (a⃗ · b⃗ = 0)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 362,
+                  "type": "proof",
+                  "question": "Prove |a⃗|b⃗ + |b⃗|a⃗ is perpendicular to |a⃗|b⃗ − |b⃗|a⃗ for any two non-zero vectors (Ex 10.3 Q11) and prove Misc Ex Q14 (a⃗ + b⃗ + c⃗ is equally inclined to mutually perpendicular equal-magnitude a⃗, b⃗, c⃗)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Scalar Projection & Orthogonal Decomposition (β⃗ = β⃗₁ + β⃗₂)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 372,
+                  "type": "numerical",
+                  "question": "If the dot product of î + ĵ + k̂ with the unit vector along (2î + 4ĵ − 5k̂) + (λî + 2ĵ + 3k̂) equals 1, find λ (Misc Ex Q13: λ = 1!)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Dot-Product Magnitude Identities (|a⃗ + b⃗ + c⃗|² & |a⃗ ± b⃗|²)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 362,
+                  "type": "numerical",
+                  "question": "Find |a⃗| and |b⃗| if (a⃗ + b⃗) · (a⃗ − b⃗) = 8 and |a⃗| = 8|b⃗| (Ex 10.3 Q6: |b⃗| = 2√2 ÷ 3√7, |a⃗| = 16√2 ÷ 3√7) and prove Cauchy-Schwarz & Triangle Inequality (Examples 19–20)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Dot Product, Angle Formula & Perpendicularity Condition (a⃗ · b⃗ = 0)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "angle between vectors tail to tail",
+              "search_video_query": "animated short video dot product angle perpendicular vectors",
+              "diagram_type": "shape",
+              "what_to_make": "Three angle regimes for a⃗ · b⃗: Acute (0 ≤ θ < π÷2 ⇒ a⃗·b⃗ > 0), Right (θ = π÷2 ⇒ a⃗·b⃗ = 0), Obtuse (π÷2 < θ ≤ π ⇒ a⃗·b⃗ < 0), highlighting tail-to-tail alignment at vertex B."
+            },
+            {
+              "concept_title": "Scalar Projection & Orthogonal Decomposition (β⃗ = β⃗₁ + β⃗₂)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "vector projection on line right triangle",
+              "search_video_query": "animated short video projection of vector on line",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 10.20 + Example 30: Right triangle decomposing β⃗ into horizontal shadow β⃗₁ = λα⃗ along α⃗ and vertical drop β⃗₂ = β⃗ − β⃗₁ perpendicular to α⃗."
+            },
+            {
+              "concept_title": "Dot-Product Magnitude Identities (|a⃗ + b⃗ + c⃗|² & |a⃗ ± b⃗|²)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "vector magnitude dot product identities cheat",
+              "search_video_query": "vector dot product identities class 12 maths",
+              "diagram_type": "table",
+              "what_to_make": "Identity sheet: |a⃗ ± b⃗|² = |a⃗|² + |b⃗|² ± 2a⃗·b⃗; (a⃗ + b⃗)·(a⃗ − b⃗) = |a⃗|² − |b⃗|²; |a⃗ + b⃗ + c⃗|² = ∑|a⃗|² + 2∑a⃗·b⃗; |a⃗ · b⃗| ≤ |a⃗||b⃗|."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-19",
+          "title": "Session 3: Vector (Cross) Product, Perpendicular Unit Vectors & Geometric Areas",
+          "description": "Computing cross products via 3 × 3 determinants, applying right-hand screw rule & anti-commutativity, finding unit vectors perpendicular to two vectors, calculating triangle/parallelogram/rectangle areas, and solving Misc Ex Q10 & Q12.",
+          "subtopics": [
+            "10.6.3 Cross Product Definition (a⃗ × b⃗ = |a⃗||b⃗| sin θ n̂), Right-Hand Rule, Cyclic î, ĵ, k̂ & Anti-Commutativity",
+            "3 × 3 Determinant Formula & Parallelism Condition (a⃗ × b⃗ = 0⃗) (Example 22, Ex 10.4 Q1, Q4–Q8)",
+            "Unit Vector Perpendicular to Both a⃗ and b⃗: ±(a⃗ × b⃗) ÷ |a⃗ × b⃗| & Condition c⃗ · d⃗ = 15 (Example 23, Ex 10.4 Q2, Misc Q12)",
+            "Area of Triangle (½|AB⃗ × AC⃗|), Parallelogram (|a⃗ × b⃗|) & Rectangle (Examples 24–25, Ex 10.4 Q9–Q12, Misc Q10)"
+          ],
+          "key_concepts": [
+            "Cross Product Determinant, Right-Hand Rule & Anti-Commutativity",
+            "Finding Perpendicular Vectors & Scaling via Dot-Product Constraint (Misc Q12)",
+            "Areas of Triangles, Parallelograms & Rectangles Using Cross Product"
+          ],
+          "success_criteria": "Student evaluates 3 × 3 cross-product determinants with zero ĵ-sign slips, remembers ± when finding unit perpendicular vectors, and applies Misc Ex Q12 (d⃗ = λ(a⃗ × b⃗)) cleanly.",
+          "common_misconceptions": [
+            "Forgetting the MINUS sign on the middle ĵ-cofactor when expanding det([[î, ĵ, k̂], [a₁, a₂, a₃], [b₁, b₂, b₃]])!",
+            "Taking cross product of POSITION vectors OA⃗ × OB⃗ instead of EDGE vectors AB⃗ × AC⃗ when given triangle vertices A, B, C (Example 24 & Ex 10.4 Q9!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Vector (Cross) Product",
+              "definition": "For non-zero a⃗, b⃗ with angle θ ∈ [0, π], a⃗ × b⃗ = |a⃗||b⃗| sin θ n̂, where n̂ is the unit vector perpendicular to both a⃗ and b⃗ following the right-hand screw rule.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 372,
+              "exact_heading": "Miscellaneous Exercise Q12 (Board 3/5-Marker: d⃗ ⊥ a⃗, d⃗ ⊥ b⃗, c⃗ · d⃗ = 15)",
+              "problem": "Given a⃗ = î + 4ĵ + 2k̂, b⃗ = 3î − 2ĵ + 7k̂, and c⃗ = 2î − ĵ + 4k̂, find a vector d⃗ perpendicular to both a⃗ and b⃗ such that c⃗ · d⃗ = 15.",
+              "given": "d⃗ ⊥ a⃗ and d⃗ ⊥ b⃗ ⇒ d⃗ is parallel to a⃗ × b⃗, so d⃗ = λ(a⃗ × b⃗).",
+              "formula": "Compute a⃗ × b⃗ by 3 × 3 determinant, substitute d⃗ = λ(a⃗ × b⃗) into c⃗ · d⃗ = 15, solve for λ.",
+              "substitution": "a⃗ × b⃗ = det([[î, ĵ, k̂], [1, 4, 2], [3, −2, 7]]) = î(28 − (−4)) − ĵ(7 − 6) + k̂(−2 − 12) = 32î − ĵ − 14k̂.",
+              "calculation": "d⃗ = λ(32î − ĵ − 14k̂). Plug into c⃗ · d⃗ = 15: λ[2(32) + (−1)(−1) + 4(−14)] = 15 ⇒ λ[64 + 1 − 56] = 15 ⇒ 9λ = 15 ⇒ λ = 5 ÷ 3. Hence d⃗ = (1 ÷ 3)(160î − 5ĵ − 70k̂).",
+              "finalAnswer": "(1 ÷ 3)(160î − 5ĵ − 70k̂)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 372,
+              "exact_heading": "Miscellaneous Exercise Q10 (Parallelogram Diagonal Unit Vector & Area)",
+              "problem": "Two adjacent sides of a parallelogram are a⃗ = 2î − 4ĵ + 5k̂ and b⃗ = î − 2ĵ − 3k̂. Find the unit vector parallel to its diagonal and its area.",
+              "given": "Adjacent sides a⃗ = 2î − 4ĵ + 5k̂, b⃗ = î − 2ĵ − 3k̂.",
+              "formula": "Diagonal d⃗ = a⃗ + b⃗ → unit vector d̂ = d⃗ ÷ |d⃗|; Area = |a⃗ × b⃗|.",
+              "substitution": "d⃗ = 3î − 6ĵ + 2k̂ ⇒ |d⃗| = √(9 + 36 + 4) = 7. a⃗ × b⃗ = det([[î, ĵ, k̂], [2, −4, 5], [1, −2, −3]]).",
+              "calculation": "Unit diagonal vector d̂ = (3 ÷ 7)î − (6 ÷ 7)ĵ + (2 ÷ 7)k̂. Cross product = î(12 − (−10)) − ĵ(−6 − 5) + k̂(−4 − (−4)) = 22î + 11ĵ + 0k̂ = 11(2î + ĵ) ⇒ Area = 11√(4 + 1) = 11√5 sq units.",
+              "finalAnswer": "d̂ = (3÷7)î − (6÷7)ĵ + (2÷7)k̂; Area = 11√5 sq units",
+              "unit": "sq units"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Cross Product Determinant, Right-Hand Rule & Anti-Commutativity",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 368,
+                  "type": "proof",
+                  "question": "Prove (a⃗ − b⃗) × (a⃗ + b⃗) = 2(a⃗ × b⃗) using distributivity & anti-commutativity (Ex 10.4 Q4), and give a non-zero counterexample showing a⃗ × b⃗ = 0⃗ does NOT force a⃗ = 0⃗ or b⃗ = 0⃗ (Q8)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Finding Perpendicular Vectors & Scaling via Dot-Product Constraint (Misc Q12)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 368,
+                  "type": "numerical",
+                  "question": "Find a unit vector perpendicular to both a⃗ + b⃗ and a⃗ − b⃗ for a⃗ = 3î + 2ĵ + 2k̂ and b⃗ = î + 2ĵ − 2k̂ (Ex 10.4 Q2: ±(2÷3 î − 2÷3 ĵ − 1÷3 k̂))."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Areas of Triangles, Parallelograms & Rectangles Using Cross Product",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 368,
+                  "type": "numerical",
+                  "question": "Find the area of △ABC with A(1, 1, 2), B(2, 3, 5), C(1, 5, 5) (Ex 10.4 Q9: √61 ÷ 2 sq units) and the rectangle ABCD in Ex 10.4 Q12 (Area = 2 sq units)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Cross Product Determinant, Right-Hand Rule & Anti-Commutativity",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "right hand rule cyclic cross product",
+              "search_video_query": "animated short video cross product right hand rule",
+              "diagram_type": "shape",
+              "what_to_make": "Cyclic circle î → ĵ → k̂ → î (clockwise = +, counterclockwise = −) beside Fig. 10.23 showing a⃗ × b⃗ pointing up along +n̂ and b⃗ × a⃗ pointing down along −n̂."
+            },
+            {
+              "concept_title": "Finding Perpendicular Vectors & Scaling via Dot-Product Constraint (Misc Q12)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "perpendicular vector cross product scalar constraint",
+              "search_video_query": "unit vector perpendicular to two vectors class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "3-step workflow: Compute n⃗ = a⃗ × b⃗ → If unit vector needed: ±n⃗ ÷ |n⃗| | If c⃗ · d⃗ = k given: set d⃗ = λn⃗, solve λ(c⃗ · n⃗) = k, multiply back!"
+            },
+            {
+              "concept_title": "Areas of Triangles, Parallelograms & Rectangles Using Cross Product",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "parallelogram triangle area cross product base",
+              "search_video_query": "area of triangle parallelogram cross product class 12",
+              "diagram_type": "shape",
+              "what_to_make": "Reproduce Figs. 10.26–10.27: Triangle ABC (height |a⃗| sin θ → Area = ½|a⃗ × b⃗|) beside Parallelogram ABCD (Area = |a⃗ × b⃗|)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 11,
+      "chapter_title": "Three Dimensional Geometry",
+      "session_count": 2,
+      "ncert_pdf_filename": "lemh205.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-20",
+          "2027-01-21"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Direction Cosines & Direction Ratios of a 3D Line",
+          "Vector & Cartesian Equations of a Line in Space",
+          "Standardising Non-Standard Cartesian Lines (x − x₁) ÷ a",
+          "Angle Between Two Lines, Parallelism & Perpendicularity",
+          "Shortest Distance Between Skew Lines (Vector & Determinant Form)",
+          "Distance Between Parallel Lines"
+        ],
+        "summary_60s": [
+          "A line in 3D space has two opposite sets of direction cosines ±(l, m, n) satisfying l² + m² + n² = 1; from direction ratios (a, b, c), l = ±a ÷ √(a² + b² + c²). For a line through P(x₁, y₁, z₁) and Q(x₂, y₂, z₂), DRs are (x₂ − x₁, y₂ − y₁, z₂ − z₁).",
+          "Equation of line through point a⃗(x₁, y₁, z₁) parallel to b⃗ = aî + bĵ + ck̂: Vector form r⃗ = a⃗ + λb⃗; Cartesian form (x − x₁) ÷ a = (y − y₁) ÷ b = (z − z₁) ÷ c. ALWAYS standardise coefficients of x, y, z to +1 FIRST (e.g., (1 − x) ÷ 3 = (x − 1) ÷ (−3)!) before reading DRs!",
+          "Acute angle θ between lines with DRs (a₁, b₁, c₁) and (a₂, b₂, c₂): cos θ = |b⃗₁ · b⃗₂| ÷ (|b⃗₁||b⃗₂|) = |a₁a₂ + b₁b₂ + c₁c₂| ÷ [√(∑a₁²) √(∑a₂²)]. Perpendicular ⇔ a₁a₂ + b₁b₂ + c₁c₂ = 0; Parallel ⇔ a₁÷a₂ = b₁÷b₂ = c₁÷c₂.",
+          "Skew Lines = non-parallel AND non-intersecting lines in 3D space (lie in different planes). Shortest distance between skew lines r⃗ = a⃗₁ + λb⃗₁ and r⃗ = a⃗₂ + μb⃗₂ is d = |[(b⃗₁ × b⃗₂) · (a⃗₂ − a⃗₁)] ÷ |b⃗₁ × b⃗₂|| (if numerator = 0 and b⃗₁ × b⃗₂ ≠ 0⃗, the lines INTERSECT!).",
+          "Parallel Lines (same or proportional direction vector b⃗, where b⃗₁ × b⃗₂ = 0⃗!): NEVER plug into the skew formula (0 ÷ 0)! Use d = |b⃗ × (a⃗₂ − a⃗₁)| ÷ |b⃗| instead!",
+          "Line perpendicular to two given lines (Misc Ex Q5): Its direction vector is simply b⃗ = b⃗₁ × b⃗₂!"
+        ],
+        "flashcards": [
+          {
+            "front": "Find the direction cosines of a line making equal angles with all three coordinate axes (Ex 11.1 Q2).",
+            "back": "l = m = n ⇒ 3l² = 1 ⇒ l = m = n = ±1 ÷ √3. So DCs are (±1 ÷ √3, ±1 ÷ √3, ±1 ÷ √3) (both signs valid for undirected line!).",
+            "tag": "Board 2-Marker"
+          },
+          {
+            "front": "SPOT THE TRAP! What are the TRUE direction ratios of (1 − x) ÷ 3 = (7y − 14) ÷ 2p = (z − 3) ÷ 2 (Ex 11.2 Q10)?",
+            "back": "Standardise x, y, z coefficients to +1: (x − 1) ÷ (−3) = (y − 2) ÷ (2p ÷ 7) = (z − 3) ÷ 2 ⇒ TRUE DRs are (−3, 2p ÷ 7, 2), NOT (3, 2p, 2)!",
+            "tag": "Mega Exam Trap"
+          },
+          {
+            "front": "What happens if you plug two PARALLEL lines into the skew-line shortest distance formula?",
+            "back": "You get 0 ÷ 0 because b⃗₁ × b⃗₂ = 0⃗! Always check first whether b⃗₁ and b⃗₂ are proportional; if parallel, use d = |b⃗ × (a⃗₂ − a⃗₁)| ÷ |b⃗| (Example 10)!",
+            "tag": "Parallel vs Skew Trap"
+          },
+          {
+            "front": "How do you rewrite r⃗ = (1 − t)î + (t − 2)ĵ + (3 − 2t)k̂ into standard r⃗ = a⃗ + t b⃗ form (Ex 11.2 Q15)?",
+            "back": "Group parameter-free terms into a⃗ and t-terms into b⃗: r⃗ = (î − 2ĵ + 3k̂) + t(−î + ĵ − 2k̂)!",
+            "tag": "Standardising Trick"
+          },
+          {
+            "front": "Find the angle between two lines with direction ratios (a, b, c) and (b − c, c − a, a − b) (Misc Ex Q1).",
+            "back": "Dot product = a(b − c) + b(c − a) + c(a − b) = ab − ac + bc − ab + ca − bc = 0 ⇒ Perpendicular, θ = π ÷ 2 (90°)!",
+            "tag": "Board Favorite"
+          },
+          {
+            "front": "What is the Cartesian and Vector equation of the X-axis (Misc Ex Q2)?",
+            "back": "Passes through (0, 0, 0) with DCs (1, 0, 0): Vector r⃗ = λî; Cartesian x ÷ 1 = y ÷ 0 = z ÷ 0 (i.e., y = 0, z = 0).",
+            "tag": "Coordinate Axis Line"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find DCs of a line making angles 90°, 135°, 45° with positive X, Y, Z axes (Ex 11.1 Q1).",
+            "answer": "(cos 90°, cos 135°, cos 45°) = (0, −1 ÷ √2, 1 ÷ √2).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "cos 90° = 0, cos 45° = 1 ÷ √2 (0.5m)",
+              "cos 135° = −1 ÷ √2 (0.5m)"
+            ]
+          },
+          {
+            "question": "Write the vector form of the Cartesian line (x − 5) ÷ 3 = (y + 4) ÷ 7 = (z − 6) ÷ 2 (Ex 11.2 Q7).",
+            "answer": "Point (5, −4, 6), DRs (3, 7, 2) ⇒ r⃗ = (5î − 4ĵ + 6k̂) + λ(3î + 7ĵ + 2k̂).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "a⃗ = 5î − 4ĵ + 6k̂ (note y + 4 → −4!) (0.5m)",
+              "b⃗ = 3î + 7ĵ + 2k̂ (0.5m)"
+            ]
+          },
+          {
+            "question": "Find k if (x − 1) ÷ (−3) = (y − 2) ÷ 2k = (z − 3) ÷ 2 and (x − 1) ÷ 3k = (y − 1) ÷ 1 = (z − 6) ÷ (−5) are perpendicular (Misc Ex Q3).",
+            "answer": "(−3)(3k) + (2k)(1) + (2)(−5) = 0 ⇒ −7k − 10 = 0 ⇒ k = −10 ÷ 7.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets a₁a₂ + b₁b₂ + c₁c₂ = 0 (0.5m)",
+              "k = −10 ÷ 7 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the shortest distance between parallel lines r⃗ = (î + 2ĵ − 4k̂) + λ(2î + 3ĵ + 6k̂) and r⃗ = (3î + 3ĵ − 5k̂) + μ(2î + 3ĵ + 6k̂) (Example 10).",
+            "answer": "a⃗₂ − a⃗₁ = 2î + ĵ − k̂; b⃗ × (a⃗₂ − a⃗₁) = −9î + 14ĵ − 4k̂; |b⃗| = 7 ⇒ d = √(81 + 196 + 16) ÷ 7 = √293 ÷ 7.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Computes b⃗ × (a⃗₂ − a⃗₁) = −9î + 14ĵ − 4k̂ (0.5m)",
+              "d = √293 ÷ 7 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the direction cosines of a line having direction ratios −18, 12, −4 (Ex 11.1 Q3).",
+            "answer": "√(324 + 144 + 16) = √484 = 22 ⇒ DCs = (−9 ÷ 11, 6 ÷ 11, −2 ÷ 11) (or opposite signs).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Magnitude = 22 (0.5m)",
+              "(−9 ÷ 11, 6 ÷ 11, −2 ÷ 11) (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-20",
+          "title": "Session 1: Direction Cosines/Ratios, Line Equations (Vector & Cartesian) & Angles",
+          "description": "Computing direction cosines and ratios for 3D lines and two-point segments (Ex 11.1), converting effortlessly between vector and Cartesian line forms, standardising tricky Cartesian lines, and calculating angles and orthogonality (Ex 11.2 Q1–Q11).",
+          "subtopics": [
+            "11.2 Direction Cosines (l² + m² + n² = 1), Direction Ratios & Two-Point Segment DCs (Examples 1–5, Ex 11.1)",
+            "11.3 Vector (r⃗ = a⃗ + λb⃗) & Cartesian [(x − x₁) ÷ a = (y − y₁) ÷ b = (z − z₁) ÷ c] Line Equations (Example 6, Ex 11.2 Q4–Q7)",
+            "11.4 Acute Angle Between Two Lines, Parallelism & Perpendicularity + Non-Standard Line Traps (Examples 7–8, Ex 11.2 Q1–Q3, Q8–Q11, Misc Q1–Q3)"
+          ],
+          "key_concepts": [
+            "Direction Cosines, Direction Ratios & Collinearity of Three 3D Points",
+            "Vector & Cartesian Equations of 3D Lines (Standardisation Rule)",
+            "Angle Between Two Lines, Parallelism & Perpendicularity Conditions"
+          ],
+          "success_criteria": "Student converts vector ↔ Cartesian forms cleanly, ALWAYS rewrites non-standard forms like (7 − 7x) ÷ 3p before extracting DRs, and finds angles and unknown perpendicularity parameters p, k accurately.",
+          "common_misconceptions": [
+            "Reading the point on (x + 3) ÷ 3 = (y − 1) ÷ 5 = (z + 3) ÷ 4 as (3, −1, 3) instead of (−3, 1, −3) (flip the signs!).",
+            "Forgetting the absolute-value bars in cos θ = |b⃗₁ · b⃗₂| ÷ (|b⃗₁||b⃗₂|) when finding the ACUTE angle between two undirected lines."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Vector & Cartesian Line Equations",
+              "definition": "A line through A(x₁, y₁, z₁) with direction ratios (a, b, c) has vector form r⃗ = a⃗ + λb⃗ and Cartesian form (x − x₁) ÷ a = (y − y₁) ÷ b = (z − z₁) ÷ c.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 390,
+              "exact_heading": "Exercise 11.2 Q10 (Non-Standard Cartesian Lines at Right Angles)",
+              "problem": "Find p so that the lines (1 − x) ÷ 3 = (7y − 14) ÷ 2p = (z − 3) ÷ 2 and (7 − 7x) ÷ 3p = (y − 5) ÷ 1 = (6 − z) ÷ 5 are perpendicular.",
+              "given": "Two non-standard Cartesian lines with negative/scaled variable coefficients.",
+              "formula": "Standardise EVERY fraction to (variable − const) ÷ DR, then set a₁a₂ + b₁b₂ + c₁c₂ = 0.",
+              "substitution": "Line 1: (x − 1) ÷ (−3) = (y − 2) ÷ (2p ÷ 7) = (z − 3) ÷ 2 ⇒ DRs = (−3, 2p ÷ 7, 2). Line 2: (x − 1) ÷ (−3p ÷ 7) = (y − 5) ÷ 1 = (z − 6) ÷ (−5) ⇒ DRs = (−3p ÷ 7, 1, −5).",
+              "calculation": "Dot product = 0: (−3)(−3p ÷ 7) + (2p ÷ 7)(1) + (2)(−5) = 0 ⇒ 9p ÷ 7 + 2p ÷ 7 = 10 ⇒ 11p ÷ 7 = 10 ⇒ p = 70 ÷ 11.",
+              "finalAnswer": "p = 70 ÷ 11",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Direction Cosines, Direction Ratios & Collinearity of Three 3D Points",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 381,
+                  "type": "numerical",
+                  "question": "Find the direction cosines of all three sides of △ABC with vertices (3, 5, −4), (−1, 1, 2), and (−5, −5, −2) (Ex 11.1 Q5) and verify collinearity in Q4."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Vector & Cartesian Equations of 3D Lines (Standardisation Rule)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 389,
+                  "type": "numerical",
+                  "question": "Write the Cartesian equation of the line through (−2, 4, −5) parallel to (x + 3) ÷ 3 = (y − 4) ÷ 5 = (z + 8) ÷ 6 (Ex 11.2 Q6)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Angle Between Two Lines, Parallelism & Perpendicularity Conditions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 391,
+                  "type": "numerical",
+                  "question": "Find the vector equation of the line through (1, 2, −4) perpendicular to (x − 8) ÷ 3 = (y + 19) ÷ (−16) = (z − 10) ÷ 7 and (x − 15) ÷ 3 = (y − 29) ÷ 8 = (z − 5) ÷ (−5) (Misc Ex Q5: b⃗₁ × b⃗₂ ∥ 2î + 3ĵ + 6k̂!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Direction Cosines, Direction Ratios & Collinearity of Three 3D Points",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "3d line direction cosines two points",
+              "search_video_query": "animated short video direction cosines of line 3d",
+              "diagram_type": "shape",
+              "what_to_make": "Reproduce Fig. 11.2: 3D segment PQ between (x₁, y₁, z₁) and (x₂, y₂, z₂) with right triangle △PNQ illustrating cos γ = (z₂ − z₁) ÷ PQ."
+            },
+            {
+              "concept_title": "Vector & Cartesian Equations of 3D Lines (Standardisation Rule)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "3d line through point parallel to",
+              "search_video_query": "vector and cartesian equation of line 3d geometry",
+              "diagram_type": "shape",
+              "what_to_make": "Reproduce Fig. 11.3: Origin O, fixed point A(a⃗), moving point P(r⃗) along line l parallel to b⃗ showing AP⃗ = λb⃗ ⇒ r⃗ = a⃗ + λb⃗ + standardisation alert for (1 − x) ÷ 3."
+            },
+            {
+              "concept_title": "Angle Between Two Lines, Parallelism & Perpendicularity Conditions",
+              "preferred_tool": "draw_table",
+              "search_image_query": "angle parallel perpendicular 3d lines formulas",
+              "search_video_query": "angle between two lines in 3d class 12",
+              "diagram_type": "table",
+              "what_to_make": "Compact comparison table of Angle (cos θ = |b⃗₁·b⃗₂| ÷ |b⃗₁||b⃗₂|), Perpendicularity (a₁a₂ + b₁b₂ + c₁c₂ = 0), and Parallelism (a₁÷a₂ = b₁÷b₂ = c₁÷c₂) in both Vector and Cartesian forms."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-21",
+          "title": "Session 2: Skew Lines, Shortest Distance (Skew & Parallel) & 5-Mark Board Mastery",
+          "description": "Visualising skew lines in 3D space (room-diagonal model), deriving and computing shortest distances between skew lines (vector & Cartesian forms) and parallel lines, and mastering all 5-mark board variants (Examples 9–10, Ex 11.2 Q12–Q15, Misc Q4–Q5).",
+          "subtopics": [
+            "11.5 Skew Lines vs Intersecting vs Parallel Lines in 3D Space (Fig. 11.5 Room Model)",
+            "11.5.1 Shortest Distance Between Skew Lines: Vector Formula & 3 × 3 Determinant Cartesian Form (Example 9, Ex 11.2 Q12–Q15)",
+            "11.5.2 Distance Between Parallel Lines: d = |b⃗ × (a⃗₂ − a⃗₁)| ÷ |b⃗| (Example 10)",
+            "Board 5-Mark Variations: Rewriting Combined t/s Forms & Checking Intersection (d = 0) (Ex 11.2 Q15, Misc Q4)"
+          ],
+          "key_concepts": [
+            "Skew Lines & Shortest Distance Formula (Vector & Cartesian Forms)",
+            "Parallel Lines Distance Formula & Avoiding the 0 ÷ 0 Trap",
+            "Standardising Parameter-Mixed Lines & 5-Mark Shortest-Distance Drills"
+          ],
+          "success_criteria": "Student checks b⃗₁ ∥ b⃗₂ first, executes both skew-line and parallel-line distance calculations cleanly without sign slips in a⃗₂ − a⃗₁ or b⃗₁ × b⃗₂, and interprets d = 0 as intersecting lines.",
+          "common_misconceptions": [
+            "Assuming two non-parallel lines in 3D space MUST intersect (true in 2D, FALSE in 3D — most non-parallel 3D lines are SKEW!).",
+            "Forgetting to separate parameter t or s cleanly in Ex 11.2 Q15 before reading a⃗₁, b⃗₁, a⃗₂, b⃗₂."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Skew Lines",
+              "definition": "Two lines in 3D space that are neither parallel nor intersecting (non-coplanar); their shortest distance segment is uniquely perpendicular to both lines.",
+              "si_units": "units"
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 390,
+              "exact_heading": "Exercise 11.2 Q13 (Cartesian Shortest Distance Between Skew Lines)",
+              "problem": "Find the shortest distance between (x + 1) ÷ 7 = (y + 1) ÷ (−6) = (z + 1) ÷ 1 and (x − 3) ÷ 1 = (y − 5) ÷ (−2) = (z − 7) ÷ 1.",
+              "given": "a⃗₁ = −î − ĵ − k̂, b⃗₁ = 7î − 6ĵ + k̂; a⃗₂ = 3î + 5ĵ + 7k̂, b⃗₂ = î − 2ĵ + k̂.",
+              "formula": "d = |[(b⃗₁ × b⃗₂) · (a⃗₂ − a⃗₁)] ÷ |b⃗₁ × b⃗₂||.",
+              "substitution": "a⃗₂ − a⃗₁ = 4î + 6ĵ + 8k̂; b⃗₁ × b⃗₂ = det([[î, ĵ, k̂], [7, −6, 1], [1, −2, 1]]) = −4î − 6ĵ − 8k̂.",
+              "calculation": "|b⃗₁ × b⃗₂| = √(16 + 36 + 64) = √116 = 2√29. Numerator = |(−4)(4) + (−6)(6) + (−8)(8)| = |−16 − 36 − 64| = 116. Thus d = 116 ÷ (2√29) = 58 ÷ √29 = 2√29 units!",
+              "finalAnswer": "2√29",
+              "unit": "units"
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 390,
+              "exact_heading": "Exercise 11.2 Q15 (Board 5-Marker: Separating Parameters t and s Before Shortest Distance)",
+              "problem": "Find shortest distance between r⃗ = (1 − t)î + (t − 2)ĵ + (3 − 2t)k̂ and r⃗ = (s + 1)î + (2s − 1)ĵ − (2s + 1)k̂.",
+              "given": "Rewrite: L₁: a⃗₁ = î − 2ĵ + 3k̂, b⃗₁ = −î + ĵ − 2k̂; L₂: a⃗₂ = î − ĵ − k̂, b⃗₂ = î + 2ĵ − 2k̂.",
+              "formula": "d = |[(b⃗₁ × b⃗₂) · (a⃗₂ − a⃗₁)] ÷ |b⃗₁ × b⃗₂||.",
+              "substitution": "a⃗₂ − a⃗₁ = 0î + ĵ − 4k̂; b⃗₁ × b⃗₂ = det([[î, ĵ, k̂], [−1, 1, −2], [1, 2, −2]]) = î(−2 − (−4)) − ĵ(2 − (−2)) + k̂(−2 − 1) = 2î − 4ĵ − 3k̂.",
+              "calculation": "|b⃗₁ × b⃗₂| = √(4 + 16 + 9) = √29. Numerator = |2(0) + (−4)(1) + (−3)(−4)| = |0 − 4 + 12| = 8. Hence d = 8 ÷ √29 units.",
+              "finalAnswer": "8 ÷ √29",
+              "unit": "units"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Skew Lines & Shortest Distance Formula (Vector & Cartesian Forms)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 390,
+                  "type": "numerical",
+                  "question": "Compute shortest distance in Ex 11.2 Q12 (3 ÷ √2), Ex 11.2 Q14 (3 ÷ √19), and Misc Ex Q4 (9 units)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Parallel Lines Distance Formula & Avoiding the 0 ÷ 0 Trap",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 388,
+                  "type": "conceptual",
+                  "question": "Derive d = |b⃗ × (a⃗₂ − a⃗₁)| ÷ |b⃗| from Fig. 11.7 (PT = ST sin θ) and explain how to tell instantly whether two lines are parallel, intersecting, or skew."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Standardising Parameter-Mixed Lines & 5-Mark Shortest-Distance Drills",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 391,
+                  "type": "competency",
+                  "question": "If the shortest distance numerator (b⃗₁ × b⃗₂) · (a⃗₂ − a⃗₁) equals 0 while b⃗₁ × b⃗₂ ≠ 0⃗, what does this prove geometrically, and how do you find the point of intersection?"
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Skew Lines & Shortest Distance Formula (Vector & Cartesian Forms)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "skew lines shortest distance common perpendicular",
+              "search_video_query": "animated short video shortest distance between skew lines",
+              "diagram_type": "shape",
+              "what_to_make": "Reproduce Figs. 11.5–11.6: 3D room cuboid with ceiling diagonal GE and wall diagonal DB (skew!), plus common perpendicular PQ = projection of ST = a⃗₂ − a⃗₁ onto n̂ = (b⃗₁ × b⃗₂) ÷ |b⃗₁ × b⃗₂|."
+            },
+            {
+              "concept_title": "Parallel Lines Distance Formula & Avoiding the 0 ÷ 0 Trap",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "3d pair of lines classification distance",
+              "search_video_query": "shortest distance skew versus parallel lines class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Decision tree: Compute b⃗₁ × b⃗₂ → If = 0⃗ (PARALLEL): use d = |b⃗ × (a⃗₂ − a⃗₁)| ÷ |b⃗| | If ≠ 0⃗ (NON-PARALLEL): compute |(b⃗₁ × b⃗₂)·(a⃗₂ − a⃗₁)| ÷ |b⃗₁ × b⃗₂| (if 0 ⇒ INTERSECTING; if > 0 ⇒ SKEW!)."
+            },
+            {
+              "concept_title": "Standardising Parameter-Mixed Lines & 5-Mark Shortest-Distance Drills",
+              "preferred_tool": "draw_table",
+              "search_image_query": "shortest distance formula vector cartesian comparison",
+              "search_video_query": "shortest distance between two lines 3d geometry",
+              "diagram_type": "table",
+              "what_to_make": "Board-exam formula sheet listing Skew Vector, Skew Cartesian 3×3 Determinant, Parallel Vector, and Parameter-Extraction Template for Ex 11.2 Q15."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 12,
+      "chapter_title": "Linear Programming",
+      "session_count": 2,
+      "ncert_pdf_filename": "lemh206.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-22",
+          "2027-01-23"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Decision Variables, Objective Function & Non-Negative Constraints",
+          "Feasible Region, Convex Polygon & Corner Point Method",
+          "Bounded Feasible Region (Guaranteed Max & Min — Theorem 2)",
+          "Multiple Optimal Solutions (Entire Boundary Edge)",
+          "Unbounded Feasible Region & Open Half-Plane Verification Test",
+          "Infeasible Systems (Empty Feasible Region)"
+        ],
+        "summary_60s": [
+          "An LPP optimises (maximises or minimises) a linear Objective Function Z = ax + by subject to linear inequality Constraints and non-negativity x ≥ 0, y ≥ 0 (confining the Feasible Region strictly to Quadrant I).",
+          "Corner Point Theorems (Theorems 1–2): Every feasible region is a convex polygon. Whenever an optimal value of Z exists, it MUST occur at a corner point (vertex). If the region is BOUNDED, BOTH maximum and minimum values are guaranteed to exist at vertices!",
+          "Multiple Optimal Solutions: If two adjacent corner points C and D yield the SAME optimal value M (or m) (e.g., Z = 3x + 9y parallel to constraint x + 3y = 60 in Example 3), then EVERY point on the entire line segment CD is an optimal solution!",
+          "Unbounded Feasible Region Verification (CRITICAL 5-MARK STEP!): After finding largest vertex value M (for Max) or smallest m (for Min), graph the STRICT open half-plane ax + by > M (for Max) or ax + by < m (for Min) with a DASHED line. If it has NO point in common with the feasible region → M/m IS optimal; if ANY overlap exists → NO optimal value exists!",
+          "Infeasible LPP (Example 5, Ex 12.1 Q10): When constraint half-planes share zero common points (e.g., x + y ≥ 8 and 3x + 5y ≤ 15 in Q-I), the feasible region is EMPTY and NO feasible solution exists."
+        ],
+        "flashcards": [
+          {
+            "front": "What is the #1 mark-losing mistake students make on UNBOUNDED LPP problems (Example 4 & Ex 12.1 Q4, Q6, Q9)?",
+            "back": "Stopping right after the corner-point table! On an unbounded region, you MUST draw the dashed open half-plane ax + by > M (for Max) or ax + by < m (for Min) and explicitly check whether it overlaps the feasible region!",
+            "tag": "5-Mark Board Rule"
+          },
+          {
+            "front": "How do you decide which side of a line through the ORIGIN (like x − 2y ≥ 0 or 2x − y ≤ 0) to shade?",
+            "back": "Never test (0, 0) since it lies ON the line! Pick an off-line test point like (10, 0) or (0, 10) instead: for x − 2y ≥ 0, (10, 0) gives 10 ≥ 0 (TRUE → shade below/right toward x-axis!).",
+            "tag": "Origin-Line Trap"
+          },
+          {
+            "front": "If Z = x + 2y attains its minimum 6 at BOTH (0, 3) and (6, 0) on an unbounded region (Ex 12.1 Q6), how many optimal solutions exist?",
+            "back": "INFINITELY MANY! Every point on the entire boundary segment joining (0, 3) and (6, 0) yields Z = 6 (and x + 2y < 6 does not enter the region x + 2y ≥ 6!).",
+            "tag": "Multiple Optima"
+          },
+          {
+            "front": "Why does Maximise Z = x + y subject to x − y ≤ −1, −x + y ≤ 0, x, y ≥ 0 have NO solution (Ex 12.1 Q10)?",
+            "back": "Constraint 1 demands y ≥ x + 1 while Constraint 2 demands y ≤ x — impossible simultaneously! The two half-planes are strictly parallel and disjoint (empty feasible region).",
+            "tag": "Infeasible LPP"
+          },
+          {
+            "front": "In the Furniture Dealer LPP (₹50,000 capital, ≤ 60 pieces, table ₹2500 / profit ₹250, chair ₹500 / profit ₹75), what strategy maximises profit?",
+            "back": "Corner points (0, 0), (20, 0), (10, 50), (0, 60) give Z = 0, ₹5000, ₹6250, ₹4500 → Optimal strategy = 10 tables & 50 chairs (max profit ₹6250).",
+            "tag": "Intro Model"
+          },
+          {
+            "front": "Does an unbounded feasible region ALWAYS mean there is no minimum or no maximum?",
+            "back": "NO! In Ex 12.1 Q4 (Minimise Z = 3x + 5y with x + 3y ≥ 3, x + y ≥ 2, x, y ≥ 0), the region IS unbounded in Q-I, yet Z = 3x + 5y DOES have a valid minimum 7 at (3÷2, 1÷2) because 3x + 5y < 7 never enters the region! (It just has NO maximum!)",
+            "tag": "Conceptual Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Maximise Z = 3x + 4y subject to x + y ≤ 4, x ≥ 0, y ≥ 0 (Ex 12.1 Q1).",
+            "answer": "Corner points (0,0)→0, (4,0)→12, (0,4)→16 (bounded) ⇒ Max Z = 16 at (0, 4).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Vertices (0,0), (4,0), (0,4) (0.5m)",
+              "Max Z = 16 at (0, 4) (0.5m)"
+            ]
+          },
+          {
+            "question": "Minimise Z = −3x + 4y subject to x + 2y ≤ 8, 3x + 2y ≤ 12, x, y ≥ 0 (Ex 12.1 Q2).",
+            "answer": "Bounded vertices (0,0)→0, (4,0)→−12, (2,3)→6, (0,4)→16 ⇒ Min Z = −12 at (4, 0).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Intersection (2, 3) & boundary vertices (0.5m)",
+              "Min Z = −12 at (4, 0) (0.5m)"
+            ]
+          },
+          {
+            "question": "Maximise Z = 3x + 2y subject to x + 2y ≤ 10, 3x + y ≤ 15, x, y ≥ 0 (Ex 12.1 Q5).",
+            "answer": "Vertices (0,0)→0, (5,0)→15, (4,3)→18, (0,5)→10 ⇒ Max Z = 18 at (4, 3).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Intersection (4, 3) (0.5m)",
+              "Max Z = 18 at (4, 3) (0.5m)"
+            ]
+          },
+          {
+            "question": "Maximise Z = −x + 2y subject to x ≥ 3, x + y ≥ 5, x + 2y ≥ 6, y ≥ 0 (Ex 12.1 Q9).",
+            "answer": "Unbounded region with corners (6,0)→−6, (4,1)→−2, (3,2)→1; open half-plane −x + 2y > 1 enters the unbounded region (e.g. (3, 10) gives 17 > 1!) ⇒ NO maximum value exists!",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identifies unbounded region & largest corner Z = 1 (0.5m)",
+              "Open half-plane −x + 2y > 1 overlaps ⇒ No maximum (0.5m)"
+            ]
+          },
+          {
+            "question": "State the two exact conditions for a point (x₀, y₀) to be a 'feasible solution' of an LPP.",
+            "answer": "It must satisfy ALL linear constraints AND the non-negativity restrictions x₀ ≥ 0, y₀ ≥ 0 (lying inside or on the boundary of the feasible region).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Satisfies all linear constraints (0.5m)",
+              "Satisfies x ≥ 0, y ≥ 0 (inside/boundary) (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-22",
+          "title": "Session 1: LPP Terminology, Bounded Feasible Regions & Multiple Optimal Solutions",
+          "description": "Understanding LPP formulation vocabulary, graphing systems of linear inequalities cleanly in Quadrant I, locating corner points algebraically, and applying the Corner Point Method to bounded regions including multiple-optima edges (Examples 1–3, Ex 12.1 Q1–Q3, Q5, Q7–Q8).",
+          "subtopics": [
+            "12.1–12.2 Objective Function, Decision Variables, Constraints, Feasible vs Infeasible Regions (Furniture Dealer Model)",
+            "12.2.2 Corner Point Method & Theorems 1–2 for Bounded Convex Polygons (Examples 1–2, Ex 12.1 Q1–Q3, Q5)",
+            "Handling Lines Through the Origin (x ≤ y, x − 2y ≥ 0) & Multiple Optimal Solutions Along an Edge (Example 3, Ex 12.1 Q7–Q8)"
+          ],
+          "key_concepts": [
+            "Graphing Constraints, Quadrant-I Shading & Algebraic Vertex Finding",
+            "Corner Point Table Evaluation for Bounded Regions (Examples 1–2)",
+            "Multiple Optimal Solutions Along a Parallel Boundary Edge (Example 3 & Ex 12.1 Q7–Q8)"
+          ],
+          "success_criteria": "Student plots boundary intercepts with crisp scales, solves exact intersections algebraically, evaluates Z in a clean table, and correctly identifies entire optimal edges when two vertices tie.",
+          "common_misconceptions": [
+            "Reading intersection coordinates visually off a rough sketch instead of solving the two boundary line equations algebraically (causes rounding/fraction errors like (20÷19, 45÷19) in Ex 12.1 Q3!).",
+            "Forgetting to include the origin (0, 0) or axis intercepts in the corner-point table when they form vertices of the bounded polygon."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Feasible Region & Optimal Solution",
+              "definition": "The feasible region is the common convex region satisfying all constraints including x ≥ 0, y ≥ 0; an optimal solution is a feasible point achieving the maximum or minimum of Z = ax + by.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 401,
+              "exact_heading": "Example 3 (Bounded Region with Multiple Optimal Solutions)",
+              "problem": "Minimise and Maximise Z = 3x + 9y subject to x + 3y ≤ 60, x + y ≥ 10, x ≤ y, x ≥ 0, y ≥ 0.",
+              "given": "Boundary lines: L₁: x + 3y = 60, L₂: x + y = 10, L₃: x = y, and y-axis x = 0.",
+              "formula": "Shade bounded polygon ABCD, find exact intersections, and evaluate Z = 3x + 9y at all 4 vertices.",
+              "substitution": "A = L₂ ∩ (x=0) = (0, 10); B = L₂ ∩ L₃ ⇒ 2x = 10 ⇒ (5, 5); C = L₁ ∩ L₃ ⇒ 4x = 60 ⇒ (15, 15); D = L₁ ∩ (x=0) = (0, 20).",
+              "calculation": "Z(0, 10) = 90; Z(5, 5) = 15 + 45 = 60 (Minimum!); Z(15, 15) = 45 + 135 = 180 (Maximum!); Z(0, 20) = 0 + 180 = 180 (Maximum!). Since C and D both yield 180, every point on segment CD gives maximum 180!",
+              "finalAnswer": "Min Z = 60 at (5, 5); Max Z = 180 at every point on line segment joining (15, 15) and (0, 20).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 404,
+              "exact_heading": "Exercise 12.1 Q7 (Three-Constraint Bounded Polygon with Origin Line x − 2y ≥ 0)",
+              "problem": "Minimise and Maximise Z = 5x + 10y subject to x + 2y ≤ 120, x + y ≥ 60, x − 2y ≥ 0, x, y ≥ 0.",
+              "given": "L₁: x + 2y = 120; L₂: x + y = 60; L₃: x = 2y (test (60, 0) ⇒ 60 ≥ 0 TRUE → below L₃).",
+              "formula": "Compute all 4 vertices of bounded quadrilateral and test Z = 5x + 10y.",
+              "substitution": "A = L₂ ∩ (y=0) = (60, 0); B = L₁ ∩ (y=0) = (120, 0); C = L₁ ∩ L₃ (4y = 120 ⇒ y = 30, x = 60) = (60, 30); D = L₂ ∩ L₃ (3y = 60 ⇒ y = 20, x = 40) = (40, 20).",
+              "calculation": "Z(60, 0) = 300 (Min!); Z(120, 0) = 600 (Max!); Z(60, 30) = 300 + 300 = 600 (Max!); Z(40, 20) = 200 + 200 = 400. Max occurs along entire segment BC!",
+              "finalAnswer": "Min Z = 300 at (60, 0); Max Z = 600 at all points on segment joining (120, 0) and (60, 30).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Graphing Constraints, Quadrant-I Shading & Algebraic Vertex Finding",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 404,
+                  "type": "numerical",
+                  "question": "Solve Ex 12.1 Q3 (Maximise Z = 5x + 3y with 3x + 5y ≤ 15, 5x + 2y ≤ 10, x, y ≥ 0 → Max = 235 ÷ 19 at (20 ÷ 19, 45 ÷ 19))."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Corner Point Table Evaluation for Bounded Regions (Examples 1–2)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 400,
+                  "type": "numerical",
+                  "question": "Verify Example 2 (Minimise Z = 200x + 500y with x + 2y ≥ 10, 3x + 4y ≤ 24, x, y ≥ 0 → bounded triangle vertices (0, 5), (4, 3), (0, 6); Min = 2300 at (4, 3))."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Multiple Optimal Solutions Along a Parallel Boundary Edge (Example 3 & Ex 12.1 Q7–Q8)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 404,
+                  "type": "numerical",
+                  "question": "Solve Ex 12.1 Q8 (Minimise & Maximise Z = x + 2y with x + 2y ≥ 100, 2x − y ≤ 0, 2x + y ≤ 200, x, y ≥ 0 → Min = 100 on segment (0, 50)–(20, 40), Max = 400 at (0, 200))."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Graphing Constraints, Quadrant-I Shading & Algebraic Vertex Finding",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "bounded feasible region polygon corner points",
+              "search_video_query": "animated short video graphical method linear programming",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 12.1 (Furniture Dealer): Lines 5x + y = 100 and x + y = 60 in Q-I enclosing shaded bounded polygon O(0,0), A(20,0), B(10,50), C(0,60)."
+            },
+            {
+              "concept_title": "Corner Point Table Evaluation for Bounded Regions (Examples 1–2)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "bounded triangle feasible region minimum cost",
+              "search_video_query": "corner point method linear programming class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 12.3: Lines x + 2y = 10 and 3x + 4y = 24 shading bounded triangle A(0, 5), B(4, 3), C(0, 6) with Z = 2300 minimum callout at B(4, 3)."
+            },
+            {
+              "concept_title": "Multiple Optimal Solutions Along a Parallel Boundary Edge (Example 3 & Ex 12.1 Q7–Q8)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "multiple optimal solutions feasible region edge",
+              "search_video_query": "multiple optimal solutions linear programming class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 12.4: Shaded quadrilateral A(0,10), B(5,5), C(15,15), D(0,20) with bold highlighted top edge CD (x + 3y = 60) where Z = 3x + 9y = 180 everywhere."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-23",
+          "title": "Session 2: Unbounded Feasible Regions, Open Half-Plane Test & Infeasible LPPs",
+          "description": "Mastering the dashed open half-plane verification test for unbounded feasible regions (both existing optima and non-existent optima — Example 4, Ex 12.1 Q4, Q6, Q9) and diagnosing empty/infeasible systems (Example 5, Ex 12.1 Q10).",
+          "subtopics": [
+            "Unbounded Feasible Region with Valid Minimum (Ex 12.1 Q4 & Q6: Open Half-Plane Disjoint from Region)",
+            "Unbounded Feasible Region with NO Optimal Value (Example 4 & Ex 12.1 Q9: Open Half-Plane Overlaps Region)",
+            "Infeasible Systems with Empty Feasible Region (Example 5 & Ex 12.1 Q10)"
+          ],
+          "key_concepts": [
+            "Open Half-Plane Test (ax + by > M / < m) on Unbounded Regions",
+            "Distinguishing Valid vs Non-Existent Extrema on Unbounded Regions",
+            "Diagnosing Infeasible LPP Constraints Graphically (Example 5 & Q10)"
+          ],
+          "success_criteria": "Student draws the dashed test line ax + by = M (or m) passing through the candidate corner point, checks overlap explicitly, and writes the exact CBSE justification sentence for full marks.",
+          "common_misconceptions": [
+            "Drawing the open half-plane test line as a SOLID line instead of a DASHED line (strict inequalities > or < exclude boundary points!).",
+            "Thinking 'touching ONLY at the corner point' counts as overlapping the open half-plane (an OPEN half-plane strictly excludes the boundary line, so touching only at the vertex means NO common points → optimum EXISTS!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Unbounded Feasible Region Optimality Test",
+              "definition": "For an unbounded region, candidate max M (or min m) is optimal iff the open half-plane ax + by > M (or ax + by < m) shares NO point with the feasible region.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 402,
+              "exact_heading": "Example 4 (Unbounded Region — Open Half-Plane Overlaps ⇒ NO Minimum)",
+              "problem": "Determine graphically the minimum value of Z = −50x + 20y subject to 2x − y ≥ −5, 3x + y ≥ 3, 2x − 3y ≤ 12, x, y ≥ 0.",
+              "given": "Unbounded feasible region in Q-I with corners (0, 5), (0, 3), (1, 0), and (6, 0).",
+              "formula": "Evaluate Z at all 4 vertices to get smallest m = −300 at (6, 0); test open half-plane −50x + 20y < −300 (i.e., −5x + 2y < −30).",
+              "substitution": "Z(0, 5) = 100; Z(0, 3) = 60; Z(1, 0) = −50; Z(6, 0) = −300 (smallest). Dashed line −5x + 2y = −30 passes through (6, 0) and (8, 5).",
+              "calculation": "Test point (9, 2) inside the feasible region (check: 18 − 2 = 16 ≥ −5, 27 + 2 = 29 ≥ 3, 18 − 6 = 12 ≤ 12 ✓): −5(9) + 2(2) = −41 < −30 (Z = −410 < −300!). Thus the open half-plane shares common points with the feasible region ⇒ NO minimum value exists!",
+              "finalAnswer": "Z has NO minimum value.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 404,
+              "exact_heading": "Exercise 12.1 Q4 (Unbounded Region — Open Half-Plane Disjoint ⇒ Valid Minimum)",
+              "problem": "Minimise Z = 3x + 5y subject to x + 3y ≥ 3, x + y ≥ 2, x, y ≥ 0.",
+              "given": "Unbounded region above both lines in Q-I.",
+              "formula": "Find vertices, compute smallest m, and verify dashed open half-plane 3x + 5y < m stays completely below the feasible region.",
+              "substitution": "Vertices: (0, 2) → Z = 10; intersection (x + 3y = 3, x + y = 2 ⇒ y = 1 ÷ 2, x = 3 ÷ 2) → Z(3÷2, 1÷2) = 9÷2 + 5÷2 = 7 (smallest!); (3, 0) → Z = 9.",
+              "calculation": "Draw dashed line 3x + 5y = 7 passing through (3÷2, 1÷2), (7÷3, 0), (0, 7÷5). Since (0, 0) satisfies 0 < 7, the open half-plane 3x + 5y < 7 lies strictly BELOW the feasible region with ZERO common points ⇒ Minimum value Z = 7 at (3 ÷ 2, 1 ÷ 2)!",
+              "finalAnswer": "Minimum Z = 7 at (3 ÷ 2, 1 ÷ 2)",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Open Half-Plane Test (ax + by > M / < m) on Unbounded Regions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 404,
+                  "type": "numerical",
+                  "question": "Solve Ex 12.1 Q6 (Minimise Z = x + 2y with 2x + y ≥ 3, x + 2y ≥ 6, x, y ≥ 0) and prove Z attains its minimum 6 at infinitely many points along the segment joining (0, 3) and (6, 0)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Distinguishing Valid vs Non-Existent Extrema on Unbounded Regions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 404,
+                  "type": "competency",
+                  "question": "In Example 4 (p. 403), test whether Z = −50x + 20y has a MAXIMUM value of 100 at (0, 5) by graphing −50x + 20y > 100 (overlaps at e.g. (1, 8)? Wait: 2(1) − 8 = −6 < −5 outside! Check slope of 2x − y = −5 [m = 2] vs −5x + 2y = 10 [m = 2.5 > 2] ⇒ −5x + 2y > 10 stays strictly LEFT of 2x − y = −5 in Q-I ⇒ Max = 100 DOES exist at (0, 5)!)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Diagnosing Infeasible LPP Constraints Graphically (Example 5 & Q10)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 404,
+                  "type": "conceptual",
+                  "question": "Graph Example 5 (x + y ≥ 8 and 3x + 5y ≤ 15) and Ex 12.1 Q10 (x − y ≤ −1 and −x + y ≤ 0) in Q-I to demonstrate empty feasible regions."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Open Half-Plane Test (ax + by > M / < m) on Unbounded Regions",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "unbounded feasible region dashed open half",
+              "search_video_query": "animated short video unbounded feasible region linear programming",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 12.5 (Example 4): Unbounded region bounded by 2x − y = −5, 3x + y = 3, 2x − 3y = 12 with dashed line −5x + 2y = −30 slicing RIGHT THROUGH the feasible region (darker overlap proving NO minimum!)."
+            },
+            {
+              "concept_title": "Distinguishing Valid vs Non-Existent Extrema on Unbounded Regions",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "bounded versus unbounded lpp corner point",
+              "search_video_query": "corner point method bounded unbounded cases class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Complete Corner-Point Decision Tree: Region Empty? → Infeasible | Bounded? → M & m guaranteed optimal | Unbounded? → Plot dashed ax + by > M (or < m) → Overlap? (YES → No Optimum; NO → M/m IS Optimal!)."
+            },
+            {
+              "concept_title": "Diagnosing Infeasible LPP Constraints Graphically (Example 5 & Q10)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "infeasible linear programming disjoint parallel half",
+              "search_video_query": "infeasible solution linear programming graph class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 12.6: Line 3x + 5y = 15 shaded downward to origin and line x + y = 8 shaded upward/outward with a clear white empty gap between them proving zero common points."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 13,
+      "chapter_title": "Probability",
+      "session_count": 3,
+      "ncert_pdf_filename": "lemh207.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-25",
+          "2027-01-26",
+          "2027-01-28"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Conditional Probability P(E|F) & Reduced Sample Space",
+          "Properties of Conditional Probability & Tree Diagrams",
+          "Multiplication Theorem (Without Replacement Draws)",
+          "Independent vs Mutually Exclusive Events & At-Least-One Rule",
+          "Law of Total Probability Over a Partition {E₁, ..., Eₙ}",
+          "Bayes' Theorem (Reverse/Posterior Probability — 5-Mark Classic)"
+        ],
+        "summary_60s": [
+          "Conditional Probability: P(E|F) = P(E ∩ F) ÷ P(F) (requires P(F) > 0; undefined when P(F) = 0!). Reduces sample space to F. Properties: P(S|F) = P(F|F) = 1; P(E′|F) = 1 − P(E|F); P((A ∪ B)|F) = P(A|F) + P(B|F) − P((A ∩ B)|F).",
+          "Multiplication Rule (sequential dependent draws without replacement): P(E ∩ F) = P(E) · P(F|E) = P(F) · P(E|F); for three events P(E ∩ F ∩ G) = P(E) · P(F|E) · P(G|EF).",
+          "Independent Events: E and F are independent iff P(E ∩ F) = P(E) · P(F) (⇔ P(E|F) = P(E)). If E, F are independent, so are (E, F′), (E′, F), and (E′, F′). NEVER confuse Independent with Mutually Exclusive (two non-zero mutually exclusive events have P(E ∩ F) = 0 ≠ P(E)P(F), so they can NEVER be independent!).",
+          "At-Least-One Shortcut for Independent Events: P(at least one of A, B) = P(A ∪ B) = 1 − P(A′) · P(B′); P(exactly one solves) = P(A)P(B′) + P(A′)P(B).",
+          "Theorem of Total Probability: If {E₁, E₂, ..., Eₙ} partition S (pairwise disjoint, exhaustive, P(E_i) > 0), then P(A) = ∑ P(E_j) · P(A|E_j) (sum of all tree branches leading to observed event A).",
+          "Bayes' Theorem (Reverse Probability of Cause E_i given observed effect A): P(E_i|A) = [P(E_i) · P(A|E_i)] ÷ [∑ P(E_j) · P(A|E_j)]. Guaranteed 4- or 5-mark CBSE board question (bags/urns, defective machines, medical false positives, truth-telling, lost card)!"
+        ],
+        "flashcards": [
+          {
+            "front": "A family has 2 children. Contrast P(both girls | youngest is a girl) vs P(both girls | at least one is a girl) (Ex 13.1 Q12).",
+            "back": "Sample space {BB, BG, GB, GG}: (i) Youngest is girl → {BG, GG} (2 cases) ⇒ P = 1 ÷ 2. (ii) At least one is girl → {BG, GB, GG} (3 cases) ⇒ P = 1 ÷ 3! Never confuse them!",
+            "tag": "Classic 2-Child Trap"
+          },
+          {
+            "front": "Can two non-zero-probability events be BOTH Mutually Exclusive AND Independent?",
+            "back": "NEVER! Mutually exclusive forces P(A ∩ B) = 0, whereas independence with P(A) > 0, P(B) > 0 forces P(A ∩ B) = P(A)P(B) > 0 — a direct contradiction!",
+            "tag": "Mega Conceptual Trap"
+          },
+          {
+            "front": "A and B try to solve a problem independently with probabilities 1 ÷ 2 and 1 ÷ 3. Find P(solved) and P(exactly one solves) (Ex 13.2 Q14).",
+            "back": "P(solved) = 1 − P(A′)P(B′) = 1 − (1 ÷ 2)(2 ÷ 3) = 2 ÷ 3. P(exactly one) = (1÷2)(2÷3) + (1÷2)(1÷3) = 1 ÷ 2.",
+            "tag": "Board 3-Marker"
+          },
+          {
+            "front": "In the HIV / Medical Test Bayes problem (0.1% prevalence, 90% sensitivity, 1% false positive — Example 18), why is P(HIV | Test +) only ~8.3%?",
+            "back": "P(E|A) = (0.001 × 0.9) ÷ (0.001 × 0.9 + 0.999 × 0.01) = 90 ÷ 1089 ≈ 0.083 — because the healthy population (99.9%) is so huge that 1% false positives outnumber true positives!",
+            "tag": "Bayes' Paradox"
+          },
+          {
+            "front": "A card is lost from a 52-card pack; 2 cards drawn from the remaining 51 are BOTH diamonds. Find P(lost card was a diamond) (Ex 13.3 Q12).",
+            "back": "E₁ (lost diamond, P = 1÷4): P(A|E₁) = (12÷51)(11÷50). E₂ (lost non-diamond, P = 3÷4): P(A|E₂) = (13÷51)(12÷50). Bayes ⇒ [1×12×11] ÷ [1×12×11 + 3×13×12] = 11 ÷ (11 + 39) = 11 ÷ 50!",
+            "tag": "5-Star Board Classic"
+          },
+          {
+            "front": "A and B throw a die alternately until someone gets a 6; A starts first. Find P(A wins) and P(B wins) (Misc Example 23).",
+            "back": "P(A wins) = (1÷6) + (5÷6)²(1÷6) + (5÷6)⁴(1÷6) + ... = (1 ÷ 6) ÷ (1 − 25 ÷ 36) = 6 ÷ 11; P(B wins) = 1 − 6 ÷ 11 = 5 ÷ 11.",
+            "tag": "Infinite GP Classic"
+          },
+          {
+            "front": "If P(A|B) > P(A), what follows for P(B|A) (Misc Ex Q12)?",
+            "back": "P(A ∩ B) ÷ P(B) > P(A) ⇒ P(A ∩ B) > P(A)P(B) ⇒ P(A ∩ B) ÷ P(A) > P(B) ⇒ P(B|A) > P(B)!",
+            "tag": "Board MCQ"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If P(A) = 1 ÷ 2 and P(B) = 0, what is P(A|B) (Ex 13.1 Q16)?",
+            "answer": "Not defined (division by P(B) = 0 is impossible).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Notes P(B) = 0 in denominator (0.5m)",
+              "Not defined (0.5m)"
+            ]
+          },
+          {
+            "question": "P(A) = 1 ÷ 2, P(A ∪ B) = 3 ÷ 5, P(B) = p. Find p if A, B are (i) mutually exclusive, (ii) independent (Ex 13.2 Q7).",
+            "answer": "(i) 3÷5 = 1÷2 + p ⇒ p = 1 ÷ 10. (ii) 3÷5 = 1÷2 + p − (1÷2)p ⇒ 1÷10 = p ÷ 2 ⇒ p = 1 ÷ 5.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Mutually exclusive → p = 1 ÷ 10 (0.5m)",
+              "Independent → p = 1 ÷ 5 (0.5m)"
+            ]
+          },
+          {
+            "question": "A die is tossed thrice. Find the probability of getting an odd number at least once (Ex 13.2 Q12).",
+            "answer": "1 − P(all three even) = 1 − (1 ÷ 2)³ = 1 − 1 ÷ 8 = 7 ÷ 8.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Uses complement 1 − P(none odd) (0.5m)",
+              "7 ÷ 8 (0.5m)"
+            ]
+          },
+          {
+            "question": "A man speaks truth 3 out of 4 times. He rolls a die and reports a 6. Find P(it is actually 6) (Example 21).",
+            "answer": "[(1÷6)(3÷4)] ÷ [(1÷6)(3÷4) + (5÷6)(1÷4)] = 3 ÷ (3 + 5) = 3 ÷ 8.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets up Bayes with 1÷6 & 5÷6 priors (0.5m)",
+              "3 ÷ 8 (0.5m)"
+            ]
+          },
+          {
+            "question": "If A ⊂ B and P(B) ≠ 0, how does P(A|B) compare with P(A) (Ex 13.3 Q14)?",
+            "answer": "A ∩ B = A ⇒ P(A|B) = P(A) ÷ P(B); since 0 < P(B) ≤ 1, P(A|B) ≥ P(A)!",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "P(A|B) = P(A) ÷ P(B) (0.5m)",
+              "P(B) ≤ 1 ⇒ P(A|B) ≥ P(A) (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-25",
+          "title": "Session 1: Conditional Probability, Properties & Non-Uniform Tree Diagrams",
+          "description": "Computing conditional probabilities P(E|F) via reduced sample spaces and formula P(E ∩ F) ÷ P(F), verifying properties, and handling unequal-probability two-stage tree diagrams (Examples 1–7, Ex 13.1).",
+          "subtopics": [
+            "13.1–13.2 Conditional Probability P(E|F) = P(E ∩ F) ÷ P(F) & Reduced Sample Space (Examples 1–6)",
+            "13.2.1 Three Properties of Conditional Probability (Union, Complement, Certainty)",
+            "Non-Equally-Likely Outcomes via Probability Tree Diagrams (Example 7, Ex 13.1 Q15)",
+            "Two-Dice, Family-Children, Question-Bank & Algebra Drills (Ex 13.1 Q1–Q17)"
+          ],
+          "key_concepts": [
+            "Conditional Probability Formula P(E|F) & Algebra Identities",
+            "Reduced Sample Space for Coins, Dice & Two-Child Problems",
+            "Non-Uniform Probability Trees (Example 7 & Ex 13.1 Q15)"
+          ],
+          "success_criteria": "Student identifies the GIVEN conditioning event F cleanly (always placed in denominator!), builds non-uniform branch probabilities accurately (summing to 1), and applies P(A ∪ B | F) without errors.",
+          "common_misconceptions": [
+            "Swapping P(E|F) and P(F|E) (read carefully: the phrase after 'given that' or 'if it is known that' ALWAYS goes in the denominator!).",
+            "Treating the 8 outcomes of Example 7 ({HH, HT, T1, T2, ..., T6}) as equally likely 1 ÷ 8 each (HH and HT have probability 1 ÷ 4 while each T_i has 1 ÷ 12!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Conditional Probability P(E|F)",
+              "definition": "The probability of event E occurring given that event F (with P(F) > 0) has already occurred: P(E|F) = P(E ∩ F) ÷ P(F).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 412,
+              "exact_heading": "Example 7 (Non-Uniform Coin-Die Tree Diagram Conditional Probability)",
+              "problem": "Toss a coin: if Head, toss again; if Tail, roll a die. Find P(die shows > 4 | at least one tail).",
+              "given": "P(HH) = P(HT) = 1 ÷ 4; P(T, i) = (1 ÷ 2)(1 ÷ 6) = 1 ÷ 12 for i = 1, ..., 6.",
+              "formula": "P(E|F) = P(E ∩ F) ÷ P(F), summing exact branch weights (NOT equal counts!).",
+              "substitution": "F = {HT, T1, T2, T3, T4, T5, T6} ⇒ P(F) = 1 − P(HH) = 1 − 1 ÷ 4 = 3 ÷ 4. E ∩ F = {T5, T6} ⇒ P(E ∩ F) = 1 ÷ 12 + 1 ÷ 12 = 1 ÷ 6.",
+              "calculation": "P(E|F) = (1 ÷ 6) ÷ (3 ÷ 4) = (1 ÷ 6) × (4 ÷ 3) = 4 ÷ 18 = 2 ÷ 9.",
+              "finalAnswer": "2 ÷ 9",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Conditional Probability Formula P(E|F) & Algebra Identities",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 413,
+                  "type": "numerical",
+                  "question": "Evaluate P(A ∪ B) if 2P(A) = P(B) = 5 ÷ 13 and P(A|B) = 2 ÷ 5 (Ex 13.1 Q4: 11 ÷ 26) and solve the 1400-question MCQ bank problem (Ex 13.1 Q13: 500 ÷ 900 = 5 ÷ 9)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Reduced Sample Space for Coins, Dice & Two-Child Problems",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 414,
+                  "type": "numerical",
+                  "question": "Given two dice show different numbers (30 outcomes), find P(sum = 4) (Ex 13.1 Q14: {(1, 3), (3, 1)} → 2 ÷ 30 = 1 ÷ 15), and solve the black/red dice problem (Q10)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Non-Uniform Probability Trees (Example 7 & Ex 13.1 Q15)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 414,
+                  "type": "competency",
+                  "question": "Roll a die: if multiple of 3, roll again; else toss a coin. Find P(coin shows tail | at least one die shows 3) (Ex 13.1 Q15: 0! Since getting a 3 triggers a second DIE roll, never a coin toss!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Conditional Probability Formula P(E|F) & Algebra Identities",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "venn diagram conditional probability reduced sample",
+              "search_video_query": "animated short video conditional probability venn diagram",
+              "diagram_type": "shape",
+              "what_to_make": "Venn diagram showing sample space S shrinking to circle F (denominator) with shaded overlap E ∩ F (numerator), illustrating P(E|F) = P(E ∩ F) ÷ P(F)."
+            },
+            {
+              "concept_title": "Reduced Sample Space for Coins, Dice & Two-Child Problems",
+              "preferred_tool": "draw_table",
+              "search_image_query": "two dice 6x6 sample space conditional",
+              "search_video_query": "conditional probability dice and two children examples",
+              "diagram_type": "table",
+              "what_to_make": "6 × 6 dice matrix highlighting the 5-outcome diagonal F (sum = 6) and circling the 2 favourable cells (2, 4), (4, 2) for Example 6 (P = 2 ÷ 5)."
+            },
+            {
+              "concept_title": "Non-Uniform Probability Trees (Example 7 & Ex 13.1 Q15)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "coin and die probability tree branch",
+              "search_video_query": "probability tree diagram conditional probability class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Reproduce Fig. 13.2: Root splits H(1÷2) → HH(1÷4), HT(1÷4) and T(1÷2) → T1..T6 (each 1÷12), circling F (sum 3÷4) and E ∩ F (sum 1÷6)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-26",
+          "title": "Session 2: Multiplication Theorem, Independent Events & Alternating Games",
+          "description": "Applying the Multiplication Rule to sequential without-replacement draws (Examples 8–9), testing pairwise and mutual independence (Examples 10–14), contrasting independence with mutual exclusivity, and solving problem-solving & alternating-game problems (Ex 13.2 & Misc Example 23).",
+          "subtopics": [
+            "13.3 Multiplication Rule for 2 & 3 Sequential Dependent Events (Examples 8–9, Ex 13.2 Q2–Q3)",
+            "13.4 Independent Events P(E ∩ F) = P(E)P(F), Complements Independence & Mutual Independence (Examples 10–13)",
+            "Independence vs Mutually Exclusive Events & 'At Least One' Rule 1 − P(A′)P(B′) (Example 14, Ex 13.2 Q4–Q18)",
+            "Alternating-Turn Infinite GP Games & Determinant Probability (Misc Example 23, Misc Ex Q8–Q9)"
+          ],
+          "key_concepts": [
+            "Multiplication Rule for Without-Replacement Sequential Draws",
+            "Testing Independence, Complement Properties & Mutually Exclusive Contrast",
+            "Problem-Solving ('At Least One' / 'Exactly One') & Alternating-Turn Games"
+          ],
+          "success_criteria": "Student updates denominators on without-replacement draws cleanly, verifies independence numerically via P(A ∩ B) = P(A)P(B), and computes 'at least one' and 'exactly one' probabilities effortlessly.",
+          "common_misconceptions": [
+            "Using replacement probabilities (4 ÷ 52 × 4 ÷ 52) on without-replacement card/orange draws instead of decreasing totals (4 ÷ 52 × 3 ÷ 51!).",
+            "Forgetting both orders (Black-then-Red AND Red-then-Black) in 'one black and one red' draws (Ex 13.2 Q13 iii: 2 × (10÷18)(8÷18) = 40 ÷ 81!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Independent Events",
+              "definition": "Events E and F are independent if P(E ∩ F) = P(E) · P(F) (equivalently P(E|F) = P(E) when P(F) > 0); three events A, B, C are mutually independent if all three pairs AND P(A ∩ B ∩ C) = P(A)P(B)P(C) hold.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 422,
+              "exact_heading": "Exercise 13.2 Q10 & Q16 (De Morgan Independence Test & Hostel Newspapers)",
+              "problem": "(a) If P(A) = 1 ÷ 2, P(B) = 7 ÷ 12, and P(not A or not B) = 1 ÷ 4, check if A, B are independent. (b) In a hostel, 60% read Hindi, 40% read English, 20% read both. Find P(neither), P(E|H), and P(H|E).",
+              "given": "(a) P(A′ ∪ B′) = 1 ÷ 4. (b) P(H) = 0.6, P(E) = 0.4, P(H ∩ E) = 0.2.",
+              "formula": "(a) De Morgan's Law: P(A′ ∪ B′) = 1 − P(A ∩ B). (b) P(H′ ∩ E′) = 1 − P(H ∪ E).",
+              "substitution": "(a) P(A ∩ B) = 1 − 1 ÷ 4 = 3 ÷ 4; compare against P(A) · P(B) = (1 ÷ 2)(7 ÷ 12) = 7 ÷ 24. (b) P(H ∪ E) = 0.6 + 0.4 − 0.2 = 0.8.",
+              "calculation": "(a) 3 ÷ 4 ≠ 7 ÷ 24 ⇒ A and B are NOT independent! (b) P(neither) = 1 − 0.8 = 0.2 (1 ÷ 5); P(E|H) = 0.2 ÷ 0.6 = 1 ÷ 3; P(H|E) = 0.2 ÷ 0.4 = 1 ÷ 2.",
+              "finalAnswer": "(a) Not independent; (b) 1 ÷ 5, 1 ÷ 3, 1 ÷ 2",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Multiplication Rule for Without-Replacement Sequential Draws",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 421,
+                  "type": "numerical",
+                  "question": "Find the probability a box of 15 oranges (12 good, 3 bad) passes a 3-orange without-replacement inspection (Ex 13.2 Q3: (12÷15)(11÷14)(10÷13) = 44 ÷ 91)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Testing Independence, Complement Properties & Mutually Exclusive Contrast",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 420,
+                  "type": "proof",
+                  "question": "Prove that if E and F are independent, then (E, F′) and (E′, F′) are also independent (Example 13 & Ex 13.2 Q18), and check all 3 pairs in Example 12."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Problem-Solving ('At Least One' / 'Exactly One') & Alternating-Turn Games",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 436,
+                  "type": "competency",
+                  "question": "Each entry of a 2 × 2 determinant is independently 0 or 1 (prob 1 ÷ 2). Find P(det > 0) (Misc Ex Q8: only 3 of 16 matrices give +1 → 3 ÷ 16!) and solve the electronic subsystem problem (Misc Ex Q9)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Multiplication Rule for Without-Replacement Sequential Draws",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "sequential cards without replacement multiplication rule",
+              "search_video_query": "animated short video multiplication theorem probability class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Chain diagram (Example 9): Draw 1 King (4 ÷ 52) → Draw 2 King (3 ÷ 51) → Draw 3 Ace (4 ÷ 50) → Multiply = 2 ÷ 5525."
+            },
+            {
+              "concept_title": "Testing Independence, Complement Properties & Mutually Exclusive Contrast",
+              "preferred_tool": "draw_table",
+              "search_image_query": "independent versus mutually exclusive events comparison",
+              "search_video_query": "independent vs mutually exclusive events class 12",
+              "diagram_type": "table",
+              "what_to_make": "Side-by-side table contrasting Mutually Exclusive (set property: A ∩ B = ∅, P(A ∩ B) = 0, disjoint circles) vs Independent (probability property: P(A ∩ B) = P(A)P(B) > 0, overlapping circles)."
+            },
+            {
+              "concept_title": "Problem-Solving ('At Least One' / 'Exactly One') & Alternating-Turn Games",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "venn diagram four disjoint regions independent",
+              "search_video_query": "at least one exactly one independent probability",
+              "diagram_type": "shape",
+              "what_to_make": "Reproduce Fig. 13.3: Venn diagram splitting S into 4 regions (A ∩ B′, A ∩ B, A′ ∩ B, A′ ∩ B′) showing 'At least one' = 1 − P(A′)P(B′) and 'Exactly one' = P(A)P(B′) + P(A′)P(B)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-28",
+          "title": "Session 3: Law of Total Probability & Bayes' Theorem (5-Mark Board Mastery)",
+          "description": "Partitioning sample spaces, computing forward probabilities via the Law of Total Probability (Example 15, Ex 13.3 Q1), and mastering all 6 CBSE 5-mark Bayes' Theorem archetypes (bags, machines, medical tests, truth-telling, ball-transfer, lost card — Examples 16–22, 24, Ex 13.3 & Misc Ex).",
+          "subtopics": [
+            "13.5.1–13.5.2 Partition of Sample Space & Law of Total Probability (Example 15, Ex 13.3 Q1)",
+            "Bayes' Theorem Derivation & Terminology: Hypotheses E_i, Priors P(E_i), Likelihoods P(A|E_i), Posteriors P(E_i|A)",
+            "Core Archetypes: Urns/Boxes (Examples 16–17, 22, Ex 13.3 Q2, Q6), Machines/Insurance (Example 19, Q7–Q9, Q11) & Medical False Positives (Example 18, Q5)",
+            "Advanced 5-Mark Board Favorites: Truth-Telling (Example 21, Q13), Two-Stage Coin-Die (Q10), Lost Card (Q12), Ball Transfer (Misc Q10) & Heart-Attack Risk (Misc Q7)"
+          ],
+          "key_concepts": [
+            "Partition of Sample Space & Law of Total Probability",
+            "Bayes' Theorem Formula & Standard 4-Step Board Presentation",
+            "Advanced 5-Mark Bayes' Archetypes (Ball Transfer, Lost Card, Two-Stage Machine)"
+          ],
+          "success_criteria": "Student clearly defines E₁, E₂, ..., Eₙ and observed event A, lists all priors & likelihoods in a neat table/tree, writes Bayes' formula explicitly, and simplifies fractional ratios cleanly without arithmetic errors.",
+          "common_misconceptions": [
+            "Forgetting to scale the heart-attack risk reduction correctly in Misc Ex Q7 (meditation reduces 40% risk BY 30% ⇒ new risk = 40% × 0.70 = 28%, NOT 40% − 30% = 10%!).",
+            "Cancelling equal priors P(E_i) carelessly when the priors are ACTUALLY UNEQUAL (like 2000 : 4000 : 6000 drivers in Ex 13.3 Q7 or 1÷4 vs 3÷4 in the lost-card Q12!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Bayes' Theorem",
+              "definition": "For a partition {E₁, ..., Eₙ} of S and observed event A with P(A) > 0: P(E_i|A) = [P(E_i) · P(A|E_i)] ÷ [∑(j=1 to n) P(E_j) · P(A|E_j)].",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 436,
+              "exact_heading": "Miscellaneous Exercise Q10 (Bag-to-Bag Ball Transfer Bayes' Problem)",
+              "problem": "Bag I has 3 red, 4 black balls; Bag II has 4 red, 5 black balls. One ball is transferred from Bag I to Bag II, then a ball drawn from Bag II is red. Find P(transferred ball was black).",
+              "given": "E₁ = transferred ball is Red (P = 3 ÷ 7); E₂ = transferred ball is Black (P = 4 ÷ 7); A = ball drawn from Bag II is Red.",
+              "formula": "P(E₂|A) = [P(E₂)P(A|E₂)] ÷ [P(E₁)P(A|E₁) + P(E₂)P(A|E₂)].",
+              "substitution": "If E₁ (Red moved): Bag II has 5R, 5B (10 total) ⇒ P(A|E₁) = 5 ÷ 10. If E₂ (Black moved): Bag II has 4R, 6B (10 total) ⇒ P(A|E₂) = 4 ÷ 10.",
+              "calculation": "P(E₂|A) = [(4 ÷ 7)(4 ÷ 10)] ÷ [(3 ÷ 7)(5 ÷ 10) + (4 ÷ 7)(4 ÷ 10)] = 16 ÷ (15 + 16) = 16 ÷ 31.",
+              "finalAnswer": "16 ÷ 31",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 432,
+              "exact_heading": "Exercise 13.3 Q10 (Two-Stage Die-to-Coin Bayes' Theorem)",
+              "problem": "A girl rolls a die: if 5 or 6, she tosses a coin 3 times; if 1, 2, 3, or 4, she tosses a coin once. Given she obtained EXACTLY ONE head, find P(she threw 1, 2, 3, or 4).",
+              "given": "E₁ = {5, 6} (P = 2 ÷ 6 = 1 ÷ 3); E₂ = {1, 2, 3, 4} (P = 4 ÷ 6 = 2 ÷ 3); A = exactly 1 head.",
+              "formula": "P(E₂|A) = [P(E₂)P(A|E₂)] ÷ [P(E₁)P(A|E₁) + P(E₂)P(A|E₂)].",
+              "substitution": "Given E₁ (3 tosses): {HTT, THT, TTH} ⇒ P(A|E₁) = 3 ÷ 8. Given E₂ (1 toss): {H} ⇒ P(A|E₂) = 1 ÷ 2.",
+              "calculation": "P(E₂|A) = [(2 ÷ 3)(1 ÷ 2)] ÷ [(1 ÷ 3)(3 ÷ 8) + (2 ÷ 3)(1 ÷ 2)] = (1 ÷ 3) ÷ (1 ÷ 8 + 1 ÷ 3) = (1 ÷ 3) ÷ (11 ÷ 24) = 8 ÷ 11.",
+              "finalAnswer": "8 ÷ 11",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 436,
+              "exact_heading": "Miscellaneous Exercise Q7 (Heart-Attack Risk Reduction Bayes' Problem)",
+              "problem": "Baseline heart-attack chance is 40%. Meditation/yoga cuts risk by 30%; a drug cuts risk by 25%. A patient picks either equally likely and suffers a heart attack. Find P(followed meditation/yoga).",
+              "given": "E₁ = meditation/yoga (P = 1 ÷ 2); E₂ = drug (P = 1 ÷ 2); A = suffers heart attack.",
+              "formula": "Reduced risk = Baseline × (1 − reduction fraction); apply Bayes' Theorem.",
+              "substitution": "P(A|E₁) = 0.40 × (1 − 0.30) = 0.28; P(A|E₂) = 0.40 × (1 − 0.25) = 0.30.",
+              "calculation": "P(E₁|A) = [(1 ÷ 2)(0.28)] ÷ [(1 ÷ 2)(0.28) + (1 ÷ 2)(0.30)] = 28 ÷ (28 + 30) = 28 ÷ 58 = 14 ÷ 29.",
+              "finalAnswer": "14 ÷ 29",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Partition of Sample Space & Law of Total Probability",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 431,
+                  "type": "numerical",
+                  "question": "An urn has 5 red & 5 black balls; one ball is drawn, returned with 2 extra balls of the SAME colour, and a 2nd ball is drawn. Prove P(2nd is red) = 1 ÷ 2 (Ex 13.3 Q1 — Polya's Urn symmetry!)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Bayes' Theorem Formula & Standard 4-Step Board Presentation",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 431,
+                  "type": "numerical",
+                  "question": "Solve Ex 13.3 Q4 (student knows vs guesses MCQ → 12 ÷ 13), Q7 (insured scooter/car/truck drivers → 1 ÷ 52), and Misc Example 24 (machine produces 2 acceptable items → 81 ÷ 85 ≈ 0.95)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Advanced 5-Mark Bayes' Archetypes (Ball Transfer, Lost Card, Two-Stage Machine)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 432,
+                  "type": "numerical",
+                  "question": "Solve Ex 13.3 Q12 (lost card from 52-card pack, 2 diamonds drawn → 11 ÷ 50) and Example 17 (3 gold/silver coin boxes → 2 ÷ 3, NOT 1 ÷ 2!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Partition of Sample Space & Law of Total Probability",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "partition of sample space total probability",
+              "search_video_query": "animated short video total probability theorem class 12",
+              "diagram_type": "shape",
+              "what_to_make": "Reproduce Fig. 13.4: Sample space rectangle S sliced into disjoint regions E₁, E₂, ..., Eₙ with oval A cutting across them: A = (A ∩ E₁) ∪ (A ∩ E₂) ∪ ... ∪ (A ∩ Eₙ)."
+            },
+            {
+              "concept_title": "Bayes' Theorem Formula & Standard 4-Step Board Presentation",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "bayes theorem probability tree prior likelihood",
+              "search_video_query": "animated short video bayes theorem class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Two-stage Bayes tree (Example 19 Bolts): Root → Machines A(0.25), B(0.35), C(0.40) → Defective branches 0.05, 0.04, 0.02 → Highlight target path B ÷ Sum of all 3 Defective paths = 28 ÷ 69."
+            },
+            {
+              "concept_title": "Advanced 5-Mark Bayes' Archetypes (Ball Transfer, Lost Card, Two-Stage Machine)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "bayes theorem board exam problem types",
+              "search_video_query": "bayes theorem important board questions class 12",
+              "diagram_type": "table",
+              "what_to_make": "6-Archetype Board Blueprint Table (Bags/Boxes, Machines/Drivers, Medical False Positive, Truth-Telling, Lost Card, Ball Transfer) mapping Hypotheses E_i, Priors P(E_i), and Likelihoods P(A|E_i)."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,645 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Accountancy",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Recording of Transactions - II",
+      "session_count": 4,
+      "ncert_pdf_filename": "keac104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "board_weightage_marks": 12,
+        "high_yield_tags": [
+          "Single & Double Column Cash Book",
+          "Contra Entries (Cash & Bank)",
+          "Cheque Crossing, Dishonour & Bank Overdraft",
+          "Petty Cash Book & Imprest System",
+          "Purchases & Purchases Return Books (Debit Note)",
+          "Sales & Sales Return Books (Credit Note)",
+          "Journal Proper & Balancing of Accounts"
+        ],
+        "summary_60s": [
+          "When business transactions become large and repetitive, the Journal is sub-divided into special journals (daybooks or subsidiary books): Cash Book, Purchases Book, Purchases Return Book, Sales Book, Sales Return Book, and Journal Proper.",
+          "The Cash Book serves as both a book of original entry (Journal) and a Ledger account; when maintained, no separate Cash or Bank account is opened in the Ledger.",
+          "In a Double Column Cash Book, transactions affecting both Cash and Bank (depositing cash into bank or withdrawing cash for office use) are Contra Entries marked 'C' in the L.F. column and are not posted to the Ledger.",
+          "The Petty Cash Book operates on the Imprest System: a fixed imprest amount is given at the start of a period, small payments are recorded analytically, and the exact amount spent is reimbursed at period-end.",
+          "Purchases, Purchases Return, Sales, and Sales Return Books record ONLY credit transactions of goods (net of trade discount); cash transactions go to the Cash Book, and credit purchases or sales of assets go to Journal Proper.",
+          "Balancing an account means totalling both sides and writing 'Balance c/d' on the shorter side; nominal accounts (expenses, losses, revenues, gains) are not balanced but closed by transfer to Trading and Profit and Loss Account."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why is the Cash Book called both a journal and a ledger?",
+            "answer": "Cash transactions are recorded first in the Cash Book directly from source documents in chronological order (hence it is a book of original entry or journal), and it also shows the cash and bank balances just like a ledger account, eliminating the need to open separate Cash and Bank accounts in the ledger.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for explaining chronological original-entry recording (journal); 1 mark for explaining ledger-format balancing and elimination of separate Cash/Bank ledger accounts."
+          },
+          {
+            "question": "What is a Contra Entry in a Double Column Cash Book, and why is it marked 'C'?",
+            "answer": "A Contra Entry is a transaction that affects both Cash and Bank columns simultaneously on opposite sides of the Cash Book (cash deposited into bank, or cash withdrawn from bank for office use, or a previously received cheque deposited later). It is marked 'C' in the L.F. column to indicate that both aspects are already complete within the Cash Book and must not be posted to the Ledger.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for defining simultaneous Cash and Bank effect; 1 mark for stating 'C' prevents duplicate posting to the Ledger."
+          },
+          {
+            "question": "Distinguish between a Debit Note and a Credit Note.",
+            "answer": "A Debit Note is prepared by the buyer when returning defective or unsatisfactory goods to a supplier (or when recovering additional dues), serving as the source document for the Purchases Return Book. A Credit Note is prepared by the seller on receiving returned goods from a customer (commonly in red ink), serving as the source document for the Sales Return Book.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Debit Note (buyer, Purchases Return Book); 1 mark for Credit Note (seller, Sales Return Book)."
+          },
+          {
+            "question": "Explain the Imprest System of Petty Cash Book.",
+            "answer": "Under the Imprest System, a definite sum (imprest amount) is given to the petty cashier at the beginning of a period. The petty cashier makes small repetitive payments out of this sum and, at the end of the period, gets reimbursed by the head cashier for the exact amount spent so the balance is restored to the original imprest amount.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for fixed initial imprest advance; 1 mark for exact reimbursement of amount spent to restore the imprest balance."
+          },
+          {
+            "question": "State four types of transactions recorded in the Journal Proper.",
+            "answer": "1. Opening entries at the start of a new accounting year. 2. Adjustment entries (outstanding rent, prepaid insurance, depreciation). 3. Rectification entries for accounting errors. 4. Transfer/closing entries and other entries such as credit purchase or sale of fixed assets, goods withdrawn for personal use, and loss of goods by fire or theft.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for each valid category (4 × 0.5 = 2 marks)."
+          },
+          {
+            "question": "Why can the Cash column of a Cash Book never show a credit balance, whereas the Bank column can?",
+            "answer": "Cash payments can never exceed the opening cash in hand plus cash receipts, so the Cash column always has a debit (or nil) balance. However, a firm can withdraw more money from the bank than its deposit under a bank overdraft facility, resulting in a credit balance in the Bank column.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for cash payment ≤ cash available (always debit balance); 1 mark for bank overdraft causing credit balance in Bank column."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Special Purpose Books, Single Column & Double Column Cash Book",
+          "description": "Covers the need for sub-dividing the Journal into Special Purpose (Subsidiary) Books, preparation and ledger posting of Single Column Cash Book, and Double Column Cash Book (Cash and Bank columns) including cheque types, contra entries, bank overdraft, and cheque dishonour.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Sub-division of Journal into Special Journals (Daybooks / Subsidiary Books) for repetitive transactions",
+            "Cash Book as both a Book of Original Entry (Journal) and a Ledger Account",
+            "Single Column Cash Book format, recording, balancing, and ledger posting",
+            "Double Column Cash Book (Cash and Bank columns), Pay-in-slip, Bearer, Order, and Crossed Cheques",
+            "Contra Entries ('C'), Bank Overdraft (credit opening/closing bank balance), Cheque deposited on a later date, and Dishonour of Cheque"
+          ],
+          "subtopics": [
+            "Need for Special Purpose Books (Section 4, Page 1)",
+            "Cash Book Overview (Section 4.1, Page 2)",
+            "Single Column Cash Book & Posting (Section 4.1.1, Pages 2–5)",
+            "Double Column Cash Book & Banking Instruments (Section 4.1.2, Pages 5–11)",
+            "Illustrations 1 to 4 & Practice Problems (Pages 16–27, 55–58)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Special Journals (Subsidiary Books / Daybooks)",
+              "definition": "Special purpose books into which the Journal is sub-divided so that repetitive transactions of a similar nature (such as cash, credit purchases, credit sales) are recorded economically and efficiently, enabling division of labour.",
+              "si_units": "Amount in ₹ (Indian Rupees)"
+            },
+            {
+              "concept": "Cash Book",
+              "definition": "A book of original entry in which all transactions relating to cash receipts and cash payments are recorded chronologically. It serves the purpose of both a journal and the cash (and bank) ledger account.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Single Column Cash Book",
+              "definition": "A cash book containing only one amount column on each (debit and credit) side to record all cash receipts and cash payments in chronological order.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Double Column Cash Book",
+              "definition": "A cash book containing two amount columns on each side—one for Cash and one for Bank—to record both cash and banking transactions.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Pay-in-slip",
+              "definition": "A bank form filled when depositing cash or cheques into a bank account; its counterfoil signed by the cashier serves as a receipt for the depositor.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Bearer Cheque vs. Order Cheque",
+              "definition": "A bearer cheque is payable to the person named after 'Pay' or to the bearer by mere delivery. When the word 'bearer' is struck off, it becomes an order cheque, payable only to the named person or to their order after proper identification and endorsement.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Crossed Cheque",
+              "definition": "A cheque across which two parallel lines are drawn so that payment cannot be made directly across the counter and must be credited only through a bank account ('A/c Payee Only' restricts deposit to the payee's account; writing a bank's name makes it a special crossing).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Contra Entry",
+              "definition": "An entry recorded on both the debit and credit sides of the Double Column Cash Book when cash is deposited into the bank or withdrawn from the bank for office use (or a previously received cheque is deposited later). Marked 'C' in the L.F. column and not posted to the ledger.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Bank Overdraft",
+              "definition": "A situation when money withdrawn from the bank exceeds the amount deposited in the current account, shown as a credit balance in the Bank column of the Cash Book.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Dishonour of a Cheque",
+              "definition": "Return of a deposited cheque unpaid by the bank, generally due to insufficient funds in the customer's account; recorded on the credit side (Bank column) of the Cash Book with the customer's name.",
+              "si_units": "Amount in ₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Recording Cash Discount in Single or Double Column Cash Book: NCERT Single and Double Column Cash Books do NOT have a Discount column; only the net cash/cheque received or paid is entered, while discount allowed/received is recorded in the Journal Proper.",
+            "Treating cash withdrawn for personal use as a Contra Entry: Withdrawing cash from the bank for personal use is Drawings (credited in Bank column only, posted to Drawings A/c Dr.), NOT a Contra Entry; only office-use withdrawals are Contra Entries.",
+            "Posting Contra Entries to the Ledger: Entries marked 'C' in the L.F. column already complete both debit and credit aspects inside the Cash Book and must NEVER be posted to the Ledger.",
+            "Recording a cheque received and held for later deposit directly in the Bank column: If a cheque is not deposited on the same day, NCERT treats it as Cash received (Dr. Cash column) on the date of receipt, and passes a Contra Entry (Dr. Bank, Cr. Cash) on the date of deposit."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Illustration 1",
+              "pdf_page": 16,
+              "exact_heading": "Illustration 1",
+              "problem": "Prepare the Single Column Cash Book of M/s Kuntia Traders for September 2017 from the given cash transactions (opening cash ₹ 40,000; bank deposit ₹ 16,000; received from Puneet ₹ 11,700 in full settlement of ₹ 12,000; paid Rukmani ₹ 6,850 in full settlement of ₹ 7,000; cash sales ₹ 14,800, ₹ 23,000, ₹ 15,600; insurance on proprietor's wife ₹ 2,740; office furniture ₹ 8,000; stationery ₹ 1,700; cartage ₹ 120; paid Kamal ₹ 6,800; received from Gurmeet ₹ 14,500; household drawings ₹ 5,000; electricity ₹ 1,160; cash purchases ₹ 17,000 and ₹ 11,000; telephone ₹ 2,300; postage ₹ 520; rent ₹ 4,200; wages & salary ₹ 8,250).",
+              "given": "Opening Balance b/d (Sept 01) = ₹ 40,000; Receipts: Puneet ₹ 11,700, Sales ₹ 14,800 + ₹ 23,000 + ₹ 15,600, Gurmeet ₹ 14,500. Payments: Bank ₹ 16,000, Rukmani ₹ 6,850, Drawings (wife's policy ₹ 2,740 + household ₹ 5,000), Office furniture ₹ 8,000, Stationery ₹ 1,700, Cartage ₹ 120, Kamal ₹ 6,800, Electric charges ₹ 1,160, Purchases ₹ 17,000 + ₹ 11,000, Telephone ₹ 2,300, Postal ₹ 520, Rent ₹ 4,200, Wages & Salary ₹ 8,250.",
+              "formula": "Closing Cash Balance c/d = Total Debit (Receipts including Opening Balance) − Total Credit (Payments)",
+              "substitution": "Total Receipts (Dr.) = ₹ 40,000 + ₹ 11,700 + ₹ 14,800 + ₹ 14,500 + ₹ 23,000 + ₹ 15,600; Total Payments (Cr.) = ₹ 16,000 + ₹ 6,850 + ₹ 2,740 + ₹ 8,000 + ₹ 1,700 + ₹ 120 + ₹ 6,800 + ₹ 5,000 + ₹ 1,160 + ₹ 17,000 + ₹ 2,300 + ₹ 520 + ₹ 4,200 + ₹ 8,250 + ₹ 11,000",
+              "calculation": "Total Receipts (Dr.) = ₹ 1,19,600. Total Payments (Cr.) = ₹ 91,640. Closing Balance c/d (Sept 30) = ₹ 1,19,600 − ₹ 91,640 = ₹ 27,960. Brought down as Oct 01 Balance b/d = ₹ 27,960. Note: Insurance on proprietor's wife (₹ 2,740) is recorded as Drawings; discounts (₹ 300 and ₹ 150, ₹ 200, ₹ 500) are excluded from the Single Column Cash Book.",
+              "finalAnswer": "₹ 27,960 (Dr. Balance b/d on Oct 01)",
+              "unit": "₹",
+              "visual_cue": "Debit side totals ₹ 1,19,600; Credit side payments total ₹ 91,640; Balance c/d = ₹ 27,960 on Credit side, carried to Oct 01 Debit as Balance b/d."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Illustration 2",
+              "pdf_page": 18,
+              "exact_heading": "Illustration 2",
+              "problem": "Record the August 2017 transactions in a Double Column Cash Book and balance it: Aug 01 Cash ₹ 15,000, Bank ₹ 10,000; Aug 03 Insurance by cheque ₹ 4,200; Aug 08 Cash sales ₹ 22,000 (cash discount ₹ 750); Aug 09 Cash purchases ₹ 21,000 (cash discount ₹ 700); Aug 09 Cash deposited in bank ₹ 15,000; Aug 10 Telephone bill by cheque ₹ 2,300; Aug 14 Withdrawn from bank for personal use ₹ 6,000; Aug 16 Withdrawn from bank for office use ₹ 14,500; Aug 20 Cheque from John deposited same day ₹ 10,700; Aug 23 Cash from Michael ₹ 6,850 (discount ₹ 150); Aug 24 Stationery cash ₹ 1,800; Aug 25 Cartage cash ₹ 350; Aug 25 Cheque from Kumar ₹ 4,500; Aug 28 Kumar's cheque deposited in bank ₹ 4,500; Aug 31 Kumar's cheque dishonoured; Aug 31 Rent by cheque ₹ 4,000; Wages cash ₹ 3,000; Postage cash ₹ 220.",
+              "given": "Opening Cash = ₹ 15,000, Bank = ₹ 10,000. Contra entries on Aug 09 (₹ 15,000 deposit), Aug 16 (₹ 14,500 office withdrawal), Aug 28 (₹ 4,500 Kumar's cheque deposited). Cheque dishonour on Aug 31 (₹ 4,500 Cr. Bank).",
+              "formula": "Cash Closing Balance = Total Cash Dr. − Total Cash Cr.; Bank Closing Balance = Total Bank Dr. − Total Bank Cr.",
+              "substitution": "Cash Dr. = 15,000 + 22,000 + 14,500 + 6,850 + 4,500; Cash Cr. = 21,000 + 15,000 + 1,800 + 350 + 4,500 + 3,000 + 220. Bank Dr. = 10,000 + 15,000 + 10,700 + 4,500; Bank Cr. = 4,200 + 2,300 + 6,000 + 14,500 + 4,500 + 4,000.",
+              "calculation": "Cash Dr. = ₹ 62,850; Cash Cr. = ₹ 45,870 → Cash Balance c/d = ₹ 62,850 − ₹ 45,870 = ₹ 16,980. Bank Dr. = ₹ 40,200; Bank Cr. = ₹ 35,500 → Bank Balance c/d = ₹ 40,200 − ₹ 35,500 = ₹ 4,700. Note: Aug 25 Kumar's cheque is debited to Cash (₹ 4,500), then contra-entered on Aug 28 (Dr. Bank ₹ 4,500, Cr. Cash ₹ 4,500), and reversed on Aug 31 dishonour (Cr. Bank ₹ 4,500).",
+              "finalAnswer": "Cash Balance = ₹ 16,980; Bank Balance = ₹ 4,700",
+              "unit": "₹",
+              "visual_cue": "Mark 'C' in L.F. for Aug 09, Aug 16, and Aug 28; show Aug 14 Drawings in Bank Cr. without 'C'."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Illustration 3",
+              "pdf_page": 19,
+              "exact_heading": "Illustration 3",
+              "problem": "Prepare Bank Column Cash Book of M/s Laser Zone for January 2017 and post to related ledger accounts: Jan 01 Cash in hand ₹ 4,000, Bank overdraft ₹ 3,200; Jan 04 Wages ₹ 400; Jan 05 Cash sales ₹ 7,000; Jan 07 Purchases by cheque ₹ 2,000; Jan 09 Furniture cash ₹ 2,200; Jan 11 Cash to Rohit ₹ 2,000; Jan 13 Cash sales ₹ 4,500; Jan 14 Deposited into bank ₹ 7,000; Jan 16 Bank charged overdraft interest ₹ 200; Jan 20 Telephone bill by cheque ₹ 600; Jan 25 Sales by cheque deposited same day ₹ 3,000; Jan 27 Rent cash ₹ 800; Jan 29 Personal drawings cash ₹ 500; Jan 30 Salary cash ₹ 1,000; Jan 31 Interest collected by bank ₹ 1,700.",
+              "given": "Opening Cash Dr. = ₹ 4,000; Opening Bank Overdraft Cr. = ₹ 3,200. Contra entry on Jan 14 (₹ 7,000 deposited into bank).",
+              "formula": "Cash Balance = Cash Dr. − Cash Cr.; Bank Balance = Bank Dr. − Bank Cr.",
+              "substitution": "Cash Dr. = 4,000 + 7,000 + 4,500; Cash Cr. = 400 + 2,200 + 2,000 + 7,000 + 800 + 500 + 1,000. Bank Dr. = 7,000 + 3,000 + 1,700; Bank Cr. = 3,200 + 2,000 + 200 + 600.",
+              "calculation": "Cash Dr. = ₹ 15,500; Cash Cr. = ₹ 13,900 → Cash Balance c/d = ₹ 1,600. Bank Dr. = ₹ 11,700; Bank Cr. = ₹ 6,000 → Bank Balance c/d = ₹ 5,700 (favourable debit balance). All non-contra entries are posted to individual ledger accounts (Wages Dr. ₹ 400, Sales Cr. ₹ 14,500, Purchases Dr. ₹ 2,000, Furniture Dr. ₹ 2,200, Rohit Dr. ₹ 2,000, Overdraft Interest Dr. ₹ 200, Telephone Dr. ₹ 600, Rent Dr. ₹ 800, Drawings Dr. ₹ 500, Salary Dr. ₹ 1,000, Interest Received Cr. ₹ 1,700).",
+              "finalAnswer": "Cash Balance = ₹ 1,600 (Dr.); Bank Balance = ₹ 5,700 (Dr.)",
+              "unit": "₹",
+              "visual_cue": "Place Jan 01 Bank Overdraft ₹ 3,200 on Credit side Bank column; after deposits and interest collected, Bank ends with a Debit balance of ₹ 5,700."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Numerical Question 5",
+              "pdf_page": 56,
+              "exact_heading": "Numerical Questions — Bank Column Cash Book, Q5",
+              "problem": "Prepare a double column cash book for December 2016: Dec 01 Started business with cash ₹ 1,20,000; Dec 03 Cash paid into bank ₹ 50,000; Dec 05 Purchased goods from Sushmita ₹ 20,000; Dec 06 Sold goods to Dinker and received a cheque ₹ 20,000; Dec 10 Paid to Sushmita cash ₹ 20,000; Dec 14 Cheque received on Dec 06 deposited into bank; Dec 18 Sold goods to Rani ₹ 12,000; Dec 20 Cartage paid in cash ₹ 500; Dec 22 Received cash from Rani ₹ 12,000; Dec 27 Commission received ₹ 5,000; Dec 30 Drew cash for personal use ₹ 2,000.",
+              "given": "Credit purchase from Sushmita (Dec 05) and credit sale to Rani (Dec 18) are non-cash transactions and are excluded from the Cash Book. Dec 06 cheque from Dinker is held until Dec 14.",
+              "formula": "Closing Cash = Cash Dr. − Cash Cr.; Closing Bank = Bank Dr. − Bank Cr.",
+              "substitution": "Cash Dr. = 1,20,000 (Capital) + 20,000 (Dinker cheque) + 12,000 (Rani) + 5,000 (Commission); Cash Cr. = 50,000 (Bank C) + 20,000 (Sushmita) + 20,000 (Bank C on Dec 14) + 500 (Cartage) + 2,000 (Drawings). Bank Dr. = 50,000 (Cash C) + 20,000 (Cash C).",
+              "calculation": "Cash Dr. = ₹ 1,57,000; Cash Cr. = ₹ 92,500 → Closing Cash in hand = ₹ 1,57,000 − ₹ 92,500 = ₹ 64,500. Bank Dr. = ₹ 70,000; Bank Cr. = ₹ 0 → Closing Cash at bank = ₹ 70,000.",
+              "finalAnswer": "Cash in hand = ₹ 64,500; Cash at bank = ₹ 70,000",
+              "unit": "₹",
+              "visual_cue": "Exclude Dec 05 and Dec 18 credit entries; record Dinker's cheque in Cash Dr. on Dec 06 and contra-transfer to Bank on Dec 14."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Numerical Question 7",
+              "pdf_page": 56,
+              "exact_heading": "Numerical Questions — Bank Column Cash Book, Q7",
+              "problem": "Prepare double column cash book for July 2017: July 01 Cash in hand ₹ 7,500, Bank overdraft ₹ 3,500; July 03 Paid wages ₹ 200; July 05 Cash sales ₹ 7,000; July 10 Cash deposited into bank ₹ 4,000; July 15 Goods purchased and paid by cheque ₹ 2,000; July 20 Paid rent ₹ 500; July 25 Drew from bank for personal use ₹ 400; July 30 Salary paid ₹ 1,000.",
+              "given": "Opening Cash Dr. = ₹ 7,500; Opening Bank Overdraft Cr. = ₹ 3,500; Contra deposit July 10 = ₹ 4,000.",
+              "formula": "Cash Balance = Cash Dr. − Cash Cr.; Bank Overdraft (Cr.) = Bank Cr. − Bank Dr.",
+              "substitution": "Cash Dr. = 7,500 + 7,000; Cash Cr. = 200 + 4,000 + 500 + 1,000. Bank Dr. = 4,000; Bank Cr. = 3,500 + 2,000 + 400.",
+              "calculation": "Cash Dr. = ₹ 14,500; Cash Cr. = ₹ 5,700 → Cash Balance c/d = ₹ 8,800 (Dr.). Bank Dr. = ₹ 4,000; Bank Cr. = ₹ 5,900 → Credit exceeds Debit by ₹ 1,900, so Balance c/d appears on Debit side Bank column as ₹ 1,900, and Balance b/d on Aug 01 is ₹ 1,900 (Cr. / Bank Overdraft).",
+              "finalAnswer": "Cash in hand = ₹ 8,800 (Dr.); Bank overdraft = ₹ 1,900 (Cr.)",
+              "unit": "₹",
+              "visual_cue": "Show Bank Balance c/d ₹ 1,900 on Debit side to close, and bring down as Credit Balance b/d ₹ 1,900 on Aug 01."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Numerical Question 10",
+              "pdf_page": 57,
+              "exact_heading": "Numerical Questions — Bank Column Cash Book, Q10",
+              "problem": "Prepare bank column cash book of M/s Ruchi Traders for July 2017: July 01 Cash in hand ₹ 1,354, Bank current account ₹ 7,560; July 03 Cash sales ₹ 2,300; July 05 Purchases by cheque ₹ 6,000; July 08 Cash sales ₹ 10,000; July 12 Trade expenses ₹ 700; July 15 Sales by cheque deposited same day ₹ 20,000; July 18 Motor car purchased by cheque ₹ 15,000; July 20 Cheque from Manisha deposited same day ₹ 10,000; July 22 Cash sales ₹ 7,000; July 25 Manisha's cheque returned dishonoured; July 28 Paid rent ₹ 2,000; July 29 Telephone expenses by cheque ₹ 500; July 31 Cash withdrawn for personal use ₹ 2,000.",
+              "given": "Opening Cash = ₹ 1,354, Bank = ₹ 7,560. Manisha's cheque (₹ 10,000) is deposited on July 20 (Bank Dr.) and dishonoured on July 25 (Bank Cr.).",
+              "formula": "Closing Cash = Cash Dr. − Cash Cr.; Closing Bank = Bank Dr. − Bank Cr.",
+              "substitution": "Cash Dr. = 1,354 + 2,300 + 10,000 + 7,000; Cash Cr. = 700 + 2,000 + 2,000. Bank Dr. = 7,560 + 20,000 + 10,000; Bank Cr. = 6,000 + 15,000 + 10,000 + 500.",
+              "calculation": "Cash Dr. = ₹ 20,654; Cash Cr. = ₹ 4,700 → Cash in hand = ₹ 20,654 − ₹ 4,700 = ₹ 15,954. Bank Dr. = ₹ 37,560; Bank Cr. = ₹ 31,500 → Cash at bank = ₹ 37,560 − ₹ 31,500 = ₹ 6,060.",
+              "finalAnswer": "Cash in hand = ₹ 15,954; Cash at bank = ₹ 6,060",
+              "unit": "₹",
+              "visual_cue": "July 20 Manisha ₹ 10,000 in Bank Dr. is offset by July 25 Manisha ₹ 10,000 in Bank Cr. upon dishonour."
+            }
+          ],
+          "concept_questions": [
+            "Explain why no separate Cash Account or Bank Account is opened in the Ledger when a Double Column Cash Book is maintained.",
+            "How is a cheque received from a customer treated in the Double Column Cash Book if (a) it is deposited on the same day, and (b) it is deposited on a later date?",
+            "What entry is passed in the Double Column Cash Book when a customer's deposited cheque is dishonoured by the bank?",
+            "Distinguish between 'A/c Payee Only' crossing and Special Crossing on a cheque.",
+            "Give two examples of transactions that are recorded as Contra Entries and one example of a bank withdrawal that is NOT a Contra Entry."
+          ],
+          "success_criteria": [
+            "Accurately prepare a Single Column and Double Column Cash Book with proper Date, Particulars, L.F., Cash, and Bank columns.",
+            "Correctly identify and mark Contra Entries ('C') and exclude non-cash/credit transactions and cash discounts.",
+            "Handle opening Bank Overdraft balances, delayed cheque deposits, and cheque dishonour entries without error.",
+            "Post non-contra Cash Book entries to their respective Ledger accounts on the correct sides."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Petty Cash Book (Imprest System) & Balancing of Cash Book",
+          "description": "Covers the purpose and analytical format of the Petty Cash Book, working of the Imprest System and reimbursement, advantages of maintaining a Petty Cash Book, posting totals to the Ledger, and rules for balancing the Cash Book and filing vouchers.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Purpose of Petty Cash Book for small, repetitive expenses (conveyance, cartage, postage, stationery)",
+            "Imprest System: fixed imprest amount, periodic expenditure, and exact reimbursement",
+            "Analytical Petty Cash Book columns (Receipts, Date, Particulars, Voucher No., Total Paid, Analysis columns, Miscellaneous)",
+            "Advantages: Saving chief cashier's time, effective cash control, convenient recording under Materiality Principle",
+            "Posting from Petty Cash Book (debiting individual expense accounts with periodic totals, crediting Petty Cash A/c) and Balancing of Cash Book"
+          ],
+          "subtopics": [
+            "Petty Cash Book & Imprest System (Section 4.1.3, Pages 11–13)",
+            "Advantages of Maintaining Petty Cash Book (Box 1, Page 12)",
+            "Posting from Petty Cash Book to Ledger (Pages 13–16)",
+            "Balancing of Cash Book & Vouchers (Section 4.1.4, Page 16)",
+            "Simple Cash Book & Petty Cash Practice Questions (Pages 55, 58)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Petty Cash Book",
+              "definition": "A separate cash book maintained by a petty cashier to record a large number of small, repetitive payments such as conveyance, cartage, postage, telegrams, and miscellaneous expenses.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Imprest System",
+              "definition": "A system under which a definite sum (imprest amount) is given to the petty cashier at the beginning of a period; after spending a substantial portion, the petty cashier is reimbursed by the head cashier for the exact amount spent, restoring the full imprest amount for the next period.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Imprest Amount",
+              "definition": "The fixed sum of money advanced to the petty cashier at the start of a period (weekly, fortnightly, or monthly) to meet small routine expenses.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Voucher",
+              "definition": "Any documentary evidence (invoice, bill, cash receipt, etc.) on the basis of which a payment has been made, serially numbered and filed separately for future reference and verification.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Posting every individual petty cash payment to the Ledger: Only the periodic column totals (e.g., total Postage, total Conveyance) are debited to the respective expense accounts, and the grand total spent is credited to Petty Cash Account as 'Sundries as per petty cash book'.",
+            "Treating Petty Cash Book balance as an expense: The closing balance in the Petty Cash Book (Balance c/d) is cash still in the hands of the petty cashier, so it is an Asset for the firm.",
+            "Reimbursing the full imprest amount again instead of the amount spent: Under the Imprest System, the head cashier reimburses ONLY the amount actually spent during the period so that Closing Balance + Reimbursement = Original Imprest Amount."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Section 4.1.3 Textbook Example (Samaira Traders)",
+              "pdf_page": 12,
+              "exact_heading": "4.1.3 Petty Cash Book — Samaira Traders",
+              "problem": "Mr. Mohit, petty cashier of M/s Samaira Traders, received ₹ 2,000 on May 01, 2017 from the Head Cashier. Prepare the Analytical Petty Cash Book for May 2017, pass Journal entries, and show Ledger posting for petty expenses: Auto fare ₹ 55 + ₹ 60; Courier ₹ 40 + ₹ 40; Postal stamps ₹ 105; Stationery ₹ 225 + ₹ 165; Speed post ₹ 98; Taxi fare ₹ 195; Refreshments ₹ 85 + ₹ 45; Registered post ₹ 42; Telegram ₹ 34; Cartage ₹ 25; Bus fare ₹ 24 + ₹ 15; STD call ₹ 87; Office sanitation ₹ 60; Photostating ₹ 47; Unloading charges ₹ 40.",
+              "given": "Imprest Amount = ₹ 2,000 (May 01). Analysis columns: Postage, Telephone & Telegram, Conveyance, Stationery, Miscellaneous.",
+              "formula": "Closing Balance c/d = Imprest Amount − Total Amount Paid; Reimbursement = Total Amount Paid",
+              "substitution": "Postage = 40 + 105 + 98 + 42 + 40; Telephone & Telegram = 34 + 87; Conveyance = 55 + 195 + 60 + 24 + 15; Stationery = 225 + 165; Misc. = 85 + 25 + 60 + 45 + 47 + 40.",
+              "calculation": "Column totals: Postage = ₹ 325; Telephone & Telegram = ₹ 121; Conveyance = ₹ 349; Stationery = ₹ 390; Misc. = ₹ 302. Total Paid = 325 + 121 + 349 + 390 + 302 = ₹ 1,487. Closing Balance c/d (May 31) = ₹ 2,000 − ₹ 1,487 = ₹ 513. On June 01: Balance b/d ₹ 513 + Cash received (reimbursement) ₹ 1,487 = ₹ 2,000. Journal entry on May 31 debits all 5 expense accounts and credits Petty Cash A/c ₹ 1,487.",
+              "finalAnswer": "Total Spent = ₹ 1,487; Closing Balance c/d = ₹ 513; Reimbursement = ₹ 1,487",
+              "unit": "₹",
+              "visual_cue": "Verify cross-footing: Total Paid column (₹ 1,487) must equal the sum of all five analysis column totals (325 + 121 + 349 + 390 + 302)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Numerical Question 11",
+              "pdf_page": 58,
+              "exact_heading": "Numerical Questions — Petty Cash Book, Q11",
+              "problem": "Prepare a Petty Cash Book for January 2017 with an imprest amount of ₹ 2,000: Jan 01 Cartage ₹ 50; Jan 02 STD charges ₹ 40; Jan 02 Bus fare ₹ 20; Jan 03 Postage ₹ 30; Jan 04 Refreshment for employees ₹ 80; Jan 06 Courier charges ₹ 30; Jan 08 Refreshment of customer ₹ 50; Jan 10 Cartage ₹ 35; Jan 15 Taxi fare to manager ₹ 70; Jan 18 Stationery ₹ 65; Jan 20 Bus fare ₹ 10; Jan 22 Fax charges ₹ 30; Jan 25 Telegrams ₹ 35; Jan 27 Postage stamps ₹ 200; Jan 29 Repair on furniture ₹ 105; Jan 30 Laundry expenses ₹ 115; Jan 31 Miscellaneous expenses ₹ 100.",
+              "given": "Imprest received = ₹ 2,000. Payments span Cartage, Postage & Courier, Telephone/STD/Fax/Telegram, Conveyance (Bus/Taxi), Stationery, and Miscellaneous (Refreshments, Repairs, Laundry, Misc.).",
+              "formula": "Closing Cash Balance = Imprest Amount − Total Petty Payments",
+              "substitution": "Total Payments = 50 + 40 + 20 + 30 + 80 + 30 + 50 + 35 + 70 + 65 + 10 + 30 + 35 + 200 + 105 + 115 + 100",
+              "calculation": "Sum of all 17 petty payments = ₹ 1,065. Closing Cash Balance c/d (Jan 31) = ₹ 2,000 − ₹ 1,065 = ₹ 935. Reimbursement on Feb 01 = ₹ 1,065 to restore imprest to ₹ 2,000.",
+              "finalAnswer": "₹ 935",
+              "unit": "₹",
+              "visual_cue": "Check column sum: Cartage (85) + Postage/Courier (260) + Telephone/Telegraph (105) + Conveyance (100) + Stationery (65) + Misc. (450) = ₹ 1,065."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Numerical Question 12",
+              "pdf_page": 58,
+              "exact_heading": "Numerical Questions — Petty Cash Book, Q12",
+              "problem": "Record the following transactions during the week with a weekly imprest of ₹ 500: Jan 24 Stationery ₹ 100; Jan 25 Bus fare ₹ 12; Jan 25 Cartage ₹ 40; Jan 26 Taxi fare ₹ 80; Jan 27 Wages to casual labour ₹ 90; Jan 29 Postage ₹ 80.",
+              "given": "Weekly Imprest Amount = ₹ 500.",
+              "formula": "Closing Cash Balance = Weekly Imprest − Total Weekly Payments",
+              "substitution": "Total Weekly Payments = 100 + 12 + 40 + 80 + 90 + 80",
+              "calculation": "Total Weekly Payments = ₹ 402. Closing Cash Balance c/d = ₹ 500 − ₹ 402 = ₹ 98. Weekly reimbursement = ₹ 402.",
+              "finalAnswer": "₹ 98",
+              "unit": "₹",
+              "visual_cue": "Receipts column shows ₹ 500; Payments total ₹ 402; Balance c/d = ₹ 98."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Numerical Question 1",
+              "pdf_page": 55,
+              "exact_heading": "Numerical Questions — Simple Cash Book, Q1",
+              "problem": "Enter the following transactions in a Simple Cash Book for December 2016: Dec 01 Cash in hand ₹ 12,000; Dec 05 Cash received from Bhanu ₹ 4,000; Dec 07 Rent paid ₹ 2,000; Dec 10 Purchased goods from Murari for cash ₹ 6,000; Dec 15 Sold goods for cash ₹ 9,000; Dec 18 Purchased stationery ₹ 300; Dec 22 Cash paid to Rahul on account ₹ 2,000; Dec 28 Paid salary ₹ 1,000; Dec 30 Paid rent ₹ 500.",
+              "given": "Opening Balance b/d = ₹ 12,000; Receipts = Bhanu ₹ 4,000 + Sales ₹ 9,000; Payments = Rent ₹ 2,000 + Purchases ₹ 6,000 + Stationery ₹ 300 + Rahul ₹ 2,000 + Salary ₹ 1,000 + Rent ₹ 500.",
+              "formula": "Closing Cash in hand = Total Receipts − Total Payments",
+              "substitution": "Total Receipts = 12,000 + 4,000 + 9,000; Total Payments = 2,000 + 6,000 + 300 + 2,000 + 1,000 + 500",
+              "calculation": "Total Receipts (Dr.) = ₹ 25,000; Total Payments (Cr.) = ₹ 11,800. Closing Balance c/d (Dec 31) = ₹ 25,000 − ₹ 11,800 = ₹ 13,200.",
+              "finalAnswer": "₹ 13,200",
+              "unit": "₹",
+              "visual_cue": "Debit total ₹ 25,000; Credit payments ₹ 11,800; Balance c/d ₹ 13,200."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Numerical Question 4",
+              "pdf_page": 55,
+              "exact_heading": "Numerical Questions — Bank Column Cash Book, Q4",
+              "problem": "Record the following transactions in a Bank Column Cash Book for December 2016: Dec 01 Started business with cash ₹ 80,000; Dec 04 Deposited in bank ₹ 50,000; Dec 10 Received cash from Rahul ₹ 1,000; Dec 15 Bought goods for cash ₹ 8,000; Dec 22 Bought goods by cheque ₹ 10,000; Dec 25 Paid to Shyam by cash ₹ 20,000; Dec 30 Drew from bank for office use ₹ 2,000; Dec 31 Rent paid by cheque ₹ 1,000.",
+              "given": "Opening Capital in Cash Dr. = ₹ 80,000; Contra entries on Dec 04 (₹ 50,000 deposit) and Dec 30 (₹ 2,000 office withdrawal).",
+              "formula": "Cash Balance = Cash Dr. − Cash Cr.; Bank Balance = Bank Dr. − Bank Cr.",
+              "substitution": "Cash Dr. = 80,000 + 1,000 + 2,000; Cash Cr. = 50,000 + 8,000 + 20,000. Bank Dr. = 50,000; Bank Cr. = 10,000 + 2,000 + 1,000.",
+              "calculation": "Cash Dr. = ₹ 83,000; Cash Cr. = ₹ 78,000 → Cash in hand = ₹ 5,000. Bank Dr. = ₹ 50,000; Bank Cr. = ₹ 13,000 → Cash at bank = ₹ 37,000.",
+              "finalAnswer": "Cash in hand = ₹ 5,000; Cash at bank = ₹ 37,000",
+              "unit": "₹",
+              "visual_cue": "Mark 'C' in L.F. for Dec 04 (Bank Dr. / Cash Cr. ₹ 50,000) and Dec 30 (Cash Dr. / Bank Cr. ₹ 2,000)."
+            }
+          ],
+          "concept_questions": [
+            "Explain three advantages of maintaining a Petty Cash Book.",
+            "How does the Materiality Principle justify maintaining a separate Petty Cash Book?",
+            "Describe the step-by-step procedure for posting entries from an Analytical Petty Cash Book to the Ledger.",
+            "Why does the Cash column of a Cash Book always show a debit balance?",
+            "What is the role of numbered vouchers in Cash Book and Petty Cash Book verification?"
+          ],
+          "success_criteria": [
+            "Construct an Analytical Petty Cash Book with appropriate expense columns and verify cross-footing of column totals.",
+            "Calculate closing petty cash balance and exact reimbursement under the Imprest System.",
+            "Pass journal entries and post periodic totals from the Petty Cash Book to the Petty Cash Account and Expense Accounts.",
+            "Balance Simple and Double Column Cash Books accurately and carry forward opening balances."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Purchases, Purchases Return, Sales & Sales Return Books",
+          "description": "Covers recording of credit purchases and credit sales of goods (net of trade discount), purchases returns and sales returns, Debit Notes and Credit Notes, daily individual posting vs. periodic total posting to the Ledger, and analytical subsidiary books with GST (CGST, SGST, IGST).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Purchases (Journal) Book: credit purchases of goods only (excluding cash purchases and credit purchases of fixed assets)",
+            "Purchases Return (Return Outwards) Book & Debit Note as source document",
+            "Sales (Journal) Book: credit sales of merchandise only (excluding cash sales and credit sales of fixed assets)",
+            "Sales Return (Return Inwards) Book & Credit Note as source document",
+            "Trade Discount calculation (deducted before recording net invoice amount) and Analytical Subsidiary Books with CGST, SGST, and IGST"
+          ],
+          "subtopics": [
+            "Purchases (Journal) Book & Posting (Section 4.2, Pages 27–29)",
+            "Purchases Return (Journal) Book & Debit Note (Section 4.3 & Box 2, Pages 29–31)",
+            "Sales (Journal) Book & Posting (Section 4.4, Pages 31–33)",
+            "Sales Return (Journal) Book & Credit Note (Section 4.5, Pages 33–34)",
+            "Illustrations 5 to 8 (with GST) & Questions 13–16 (Pages 34–41, 58–60)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Purchases (Journal) Book",
+              "definition": "A special journal in which all credit purchases of goods are recorded at the net invoice amount (after deducting trade discount), using supplier invoices or bills as source documents.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Purchases Return (Return Outwards) Book",
+              "definition": "A special journal in which returns of goods purchased on credit to suppliers (due to defects or non-conformity with quality) are recorded, using a Debit Note as the source document.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Debit Note",
+              "definition": "A serially numbered document prepared in duplicate by the buyer evidencing a debit raised against a supplier for goods returned (or against a customer for additional dues); the original is sent to the supplier.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Sales (Journal) Book",
+              "definition": "A special journal in which all credit sales of merchandise are recorded, using copies of sales invoices or bills issued to customers as source documents.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Sales Return (Return Inwards) Book",
+              "definition": "A special journal used to record returns of goods sold on credit by customers, using a Credit Note as the source document.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Credit Note",
+              "definition": "A serially numbered document prepared in duplicate by the seller (commonly in red ink) when a party is given credit for goods returned by a customer.",
+              "si_units": "Amount in ₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Recording credit purchase of furniture or machinery in the Purchases Book: Only credit purchases of goods meant for resale are recorded in the Purchases Book; credit purchases of fixed assets go to the Journal Proper.",
+            "Recording cash purchases or cash sales in Purchases/Sales Books: Cash purchases and cash sales are recorded exclusively in the Cash Book.",
+            "Forgetting to deduct Trade Discount on Returns: If goods were purchased or sold subject to a trade discount (e.g., 10%), any subsequent return of those goods must also have the same trade discount deducted from the list price.",
+            "Confusing Debit vs. Credit posting of Periodic Totals: Purchases Book total → Purchases A/c Dr.; Purchases Return Book total → Purchases Return A/c Cr.; Sales Book total → Sales A/c Cr.; Sales Return Book total → Sales Return A/c Dr."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Illustration 5",
+              "pdf_page": 34,
+              "exact_heading": "Illustration 5",
+              "problem": "Enter the September 2017 transactions of M/s Hi-Life Fashions in Purchases and Purchases Return Books and post to Ledger: Sept 01 Bought from Ratana Traders (Inv 714): 25 Shirts @ ₹ 300, 20 Pants @ ₹ 700, less 10% trade discount; Sept 08 Bought from Bombay Fashion House (Inv 327): 10 Fancy Trousers @ ₹ 500, 20 Fancy Hats @ ₹ 100, less 5% trade discount; Sept 10 Returned to Ratana Traders (DN 102): 3 Shirts @ ₹ 300, 1 Pant @ ₹ 700, less 10% trade discount; Sept 15 Bought from Zolta Fashions (Inv 6781): 10 Jackets @ ₹ 1,000, 5 Plain Shirts @ ₹ 200, less 15% trade discount; Sept 20 Bought from Bride Palace (Inv 1076): 10 Fancy Lengha @ ₹ 2,000, less 5% trade discount; Sept 24 Returned to Bombay Fashion House (DN 103): 2 Fancy Trousers @ ₹ 500, 4 Fancy Hats @ ₹ 100, less 5% trade discount; Sept 28 Returned to Bride Palace (DN 105): 1 Fancy Lengha @ ₹ 2,000, less 5% trade discount.",
+              "given": "Credit purchases with trade discounts (10%, 5%, 15%, 5%) and corresponding returns with identical trade discount rates.",
+              "formula": "Net Invoice Amount = Gross Amount − (Gross Amount × Trade Discount Rate)",
+              "substitution": "Purchases: Sept 01 = (7,500 + 14,000) × 0.90; Sept 08 = (5,000 + 2,000) × 0.95; Sept 15 = (10,000 + 1,000) × 0.85; Sept 20 = 20,000 × 0.95. Returns: Sept 10 = (900 + 700) × 0.90; Sept 24 = (1,000 + 400) × 0.95; Sept 28 = 2,000 × 0.95.",
+              "calculation": "Purchases Book: Ratana Traders ₹ 19,350 + Bombay Fashion House ₹ 6,650 + Zolta Fashions ₹ 9,350 + Bride Palace ₹ 19,000 = ₹ 54,350 (debited to Purchases A/c). Purchases Return Book: Ratana Traders ₹ 1,440 + Bombay Fashion House ₹ 1,330 + Bride Palace ₹ 1,900 = ₹ 4,670 (credited to Purchases Return A/c). Suppliers' accounts are credited for purchases and debited for returns.",
+              "finalAnswer": "Purchases Book Total = ₹ 54,350; Purchases Return Book Total = ₹ 4,670",
+              "unit": "₹",
+              "visual_cue": "Post individual supplier amounts daily (Cr. for purchases, Dr. for returns) and monthly totals on Sept 30."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Illustration 6",
+              "pdf_page": 37,
+              "exact_heading": "Illustration 6",
+              "problem": "Enter the December 2017 transactions in the Sales and Sales Return Book of M/s Vineet Stores: Dec 01 Sold to Rohit Stores (Inv 325): 30 Kids Books @ ₹ 60, 20 Animal Books @ ₹ 50; Dec 05 Sold to Mera Stores (Inv 328): 100 Greeting Cards @ ₹ 12, 50 Musical Cards @ ₹ 50, less 5% trade discount; Dec 10 Sold to Mega Stationers (Inv 329): 50 Writing Pads @ ₹ 20, 50 Colour Books @ ₹ 30, 20 Ink Pads @ ₹ 16; Dec 15 Returned from Rohit Stores (CN 201): 2 Kids Books @ ₹ 60, 1 Animal Book @ ₹ 50; Dec 19 Sold to Abha Traders (Inv 335): 100 Card Books @ ₹ 10, 50 Note Books @ ₹ 35, less 5% trade discount; Dec 22 Returned from Mega Stationers (CN 204): 2 Colour Books @ ₹ 30; Dec 26 Sold to Bharti Stores (Inv 340): 100 Greeting Cards @ ₹ 20, 100 Fancy Envelopes @ ₹ 5; Dec 30 Returned from Abha Traders (CN 207): 20 Card Books @ ₹ 10, 5 Note Books @ ₹ 35, less 5% trade discount.",
+              "given": "Credit sales and returns of stationery items, with 5% trade discount on Dec 05, Dec 19, and Dec 30.",
+              "formula": "Net Sales Amount = Gross Amount − (Gross Amount × Trade Discount Rate)",
+              "substitution": "Sales: Dec 01 = 1,800 + 1,000; Dec 05 = (1,200 + 2,500) × 0.95; Dec 10 = 1,000 + 1,500 + 320; Dec 19 = (1,000 + 1,750) × 0.95; Dec 26 = 2,000 + 500. Returns: Dec 15 = 120 + 50; Dec 22 = 2 × 30; Dec 30 = (200 + 175) × 0.95.",
+              "calculation": "Sales Book: Rohit ₹ 2,800 + Mera ₹ 3,515 + Mega ₹ 2,820 + Abha ₹ 2,375 (note: 2,750 × 0.95 = 2,612.50, while NCERT table prints ₹ 2,375) + Bharti ₹ 2,500 = ₹ 14,010 (as per NCERT table). Sales Return Book: Rohit ₹ 170 + Mega ₹ 60 (2 Colour Books @ ₹ 30; NCERT prints ₹ 150) + Abha ₹ 356.25 (375 × 0.95; NCERT prints ₹ 333). Customer accounts are debited for sales and credited for returns.",
+              "finalAnswer": "Sales Book Total (NCERT) = ₹ 14,010; Sales Return Book Total (NCERT) = ₹ 653",
+              "unit": "₹",
+              "visual_cue": "Debit individual customer accounts for sales and credit them for returns; credit Sales A/c and debit Sales Return A/c with monthly totals."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Illustration 7",
+              "pdf_page": 39,
+              "exact_heading": "Illustration 7",
+              "problem": "Prepare Analytical Purchases Book and Purchases Return Book with GST: Aug 05 Purchased from M/s Ramakant, Delhi (Inv 6780, intra-state): 20 Televisions @ ₹ 15,000 each, 5 DVD Players @ ₹ 10,000 each, trade discount @ 10%; Aug 07 Returned 2 Televisions to M/s Ramakant, Delhi (Debit Note No. 211); Aug 20 Bought from M/s Samay Electronics, Haryana (Inv 1011, inter-state): 10 Washing Machines @ ₹ 5,000 each, 5 Televisions @ ₹ 25,000 each, trade discount @ 5%. GST rates: CGST @ 9%, SGST @ 9%, IGST @ 18%.",
+              "given": "Intra-state purchase (Delhi) attracts CGST 9% + SGST 9%; Inter-state purchase (Haryana) attracts IGST 18%. GST is calculated on net value after trade discount.",
+              "formula": "Total Invoice = Net Purchases + CGST + SGST + IGST",
+              "substitution": "Aug 05: Gross = 3,00,000 + 50,000 = 3,50,000; Less 10% TD (35,000) = 3,15,000; CGST 9% = 28,350; SGST 9% = 28,350. Aug 20: Gross = 50,000 + 1,25,000 = 1,75,000; Less 5% TD (8,750) = 1,66,250; IGST 18% = 29,925. Aug 07 Return: Gross = 30,000; Less 10% TD (3,000) = 27,000; CGST 9% = 2,430; SGST 9% = 2,430.",
+              "calculation": "Purchases Book: Ramakant Total = 3,15,000 + 28,350 + 28,350 = ₹ 3,71,700; Samay Electronics Total = 1,66,250 + 29,925 = ₹ 1,96,175. Grand Totals: Total = ₹ 5,67,875 (Purchases ₹ 4,81,250, CGST ₹ 28,350, SGST ₹ 28,350, IGST ₹ 29,925). Purchases Return Book Total = ₹ 31,860 (Purchases Return ₹ 27,000, CGST ₹ 2,430, SGST ₹ 2,430).",
+              "finalAnswer": "Purchases Book Total = ₹ 5,67,875; Purchases Return Total = ₹ 31,860",
+              "unit": "₹",
+              "visual_cue": "Show separate analytical columns: Total, Purchases, CGST, SGST, and IGST."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Numerical Question 13",
+              "pdf_page": 58,
+              "exact_heading": "Numerical Questions — Other Subsidiary Books, Q13",
+              "problem": "Enter the following transactions in the Purchase Journal (Book) of M/s Gupta Traders for July 2017: July 01 Bought from Rahul Traders (Inv 20041): 40 Registers @ ₹ 60, 80 Gel Pens @ ₹ 15, 50 Notebooks @ ₹ 20, Trade Discount 10%; July 15 Bought from Global Stationers (Inv 1132): 40 Ink Pads @ ₹ 8, 50 Files @ ₹ 10, 20 Colour Books @ ₹ 20, Trade Discount 5%; July 23 Purchased from Lamba Furniture (Inv 3201): 2 Chairs @ ₹ 600, 1 Table @ ₹ 1,000; July 25 Bought from Mumbai Traders (Inv 1111): 10 Paper Rims @ ₹ 100, 400 Drawing Sheets @ ₹ 3, 20 Packets Water Colour @ ₹ 40.",
+              "given": "Gupta Traders deals in stationery items. Note that July 23 purchase of Chairs and Table from Lamba Furniture (₹ 2,200) is a credit purchase of fixed assets (furniture), NOT goods, so it is excluded from the Purchases Book and recorded in Journal Proper.",
+              "formula": "Purchases Book Total = Sum of Net Credit Purchases of Goods",
+              "substitution": "July 01 = (2,400 + 1,200 + 1,000) × 0.90; July 15 = (320 + 500 + 400) × 0.95; July 25 = 1,000 + 1,200 + 800",
+              "calculation": "July 01 (Rahul Traders) = 4,600 × 0.90 = ₹ 4,140. July 15 (Global Stationers) = 1,220 × 0.95 = ₹ 1,159. July 25 (Mumbai Traders) = ₹ 3,000. Total of Purchases Book = 4,140 + 1,159 + 3,000 = ₹ 8,299.",
+              "finalAnswer": "₹ 8,299",
+              "unit": "₹",
+              "visual_cue": "Exclude July 23 Lamba Furniture (₹ 2,200) from Purchases Book as furniture is an asset, not merchandise."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Numerical Question 14",
+              "pdf_page": 59,
+              "exact_heading": "Numerical Questions — Other Subsidiary Books, Q14",
+              "problem": "Enter the following transactions in Sales (Journal) Book of M/s Bansal Electronics for September 2014: Sept 01 Sold to Amit Traders (Bill 4321): 20 Pocket Radios @ ₹ 70, 2 B&W T.V. sets @ ₹ 800; Sept 10 Sold to Arun Electronics (Bill 4351): 5 B&W T.V. sets @ ₹ 3,000, 2 Colour T.V. sets @ ₹ 4,800; Sept 22 Sold to Handa Electronics (Bill 4399): 10 Tape Recorders @ ₹ 600, 5 Walkmans @ ₹ 300; Sept 28 Sold to Harish Traders (Bill 4430): 10 Mixer Juicer Grinders @ ₹ 800.",
+              "given": "All four transactions are credit sales of electronic goods.",
+              "formula": "Sales Book Total = Sum of all Credit Sales Invoices",
+              "substitution": "Sept 01 = (20 × 70) + (2 × 800); Sept 10 = (5 × 3,000) + (2 × 4,800); Sept 22 = (10 × 600) + (5 × 300); Sept 28 = 10 × 800",
+              "calculation": "Sept 01 (Amit Traders) = 1,400 + 1,600 = ₹ 3,000. Sept 10 (Arun Electronics) = 15,000 + 9,600 = ₹ 24,600. Sept 22 (Handa Electronics) = 6,000 + 1,500 = ₹ 7,500. Sept 28 (Harish Traders) = ₹ 8,000. Total = 3,000 + 24,600 + 7,500 + 8,000 = ₹ 43,100.",
+              "finalAnswer": "₹ 43,100",
+              "unit": "₹",
+              "visual_cue": "Debit each customer's ledger account and credit Sales Account with ₹ 43,100 on Sept 30."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Numerical Question 16",
+              "pdf_page": 60,
+              "exact_heading": "Numerical Questions — Other Subsidiary Books, Q16",
+              "problem": "Prepare Return Inward Journal (Sales Return Book) of M/s Bansal Electronics for July 2017: July 04 M/s Gupta Traders returned goods ₹ 1,500; July 10 Goods returned from M/s Harish Traders ₹ 800; July 18 M/s Rahul Traders returned goods not as per specifications ₹ 1,200; July 28 Goods returned from Sushil Traders ₹ 1,000.",
+              "given": "Four credit sales returns recorded via Credit Notes.",
+              "formula": "Sales Return Book Total = Sum of Credit Notes Issued",
+              "substitution": "Total = 1,500 + 800 + 1,200 + 1,000",
+              "calculation": "1,500 + 800 + 1,200 + 1,000 = ₹ 4,500. Credit each customer's account individually and debit Sales Return Account with ₹ 4,500.",
+              "finalAnswer": "₹ 4,500",
+              "unit": "₹",
+              "visual_cue": "Credit customer accounts (Gupta ₹ 1,500, Harish ₹ 800, Rahul ₹ 1,200, Sushil ₹ 1,000) and debit Sales Return A/c ₹ 4,500."
+            }
+          ],
+          "concept_questions": [
+            "Why are fixed assets purchased on credit not recorded in the Purchases Book?",
+            "Distinguish between Return Inwards Book and Return Outwards Book with respect to source documents and ledger posting.",
+            "How is Trade Discount treated in the Purchases Book and Purchases Return Book?",
+            "State the rule for applying CGST, SGST, and IGST in Analytical Purchases and Sales Books.",
+            "How often are individual customer/supplier accounts posted from the Sales/Purchases Books compared to the periodic totals?"
+          ],
+          "success_criteria": [
+            "Accurately filter credit purchases/sales of goods from cash transactions and fixed asset transactions.",
+            "Compute net invoice and return amounts after deducting trade discounts and adding CGST/SGST or IGST where applicable.",
+            "Prepare Purchases, Purchases Return, Sales, and Sales Return Books in proper NCERT format.",
+            "Post daily party entries and monthly totals to the correct sides of Ledger accounts."
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Journal Proper, Complete Ledger Posting & Balancing of Accounts",
+          "description": "Covers the five categories of transactions recorded in the Journal Proper (Journal Residual), complete integration of all subsidiary books into the Ledger, and the procedure for balancing personal, real, and nominal accounts.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Journal Proper (Journal Residual): Opening entries, Adjustment entries, Rectification entries, Transfer/Closing entries, and Other entries",
+            "Other entries in Journal Proper: discount cancellation on cheque dishonour, credit purchase/sale of assets, drawings of goods, free samples, bills of exchange, consignment/joint venture, loss by fire/theft",
+            "Integration of Cash Book, Purchases/Sales Books, Return Books, and Journal Proper into Ledger",
+            "Balancing of Accounts: 'Balance c/d' on shorter side and 'Balance b/d' on opposite side",
+            "Debit Balance vs. Credit Balance; why Expense/Loss and Revenue/Gain accounts are closed rather than balanced"
+          ],
+          "subtopics": [
+            "Journal Proper & Its Five Entry Categories (Section 4.6, Pages 41–42)",
+            "Balancing the Accounts (Section 4.7, Pages 43–44)",
+            "Comprehensive Multi-Book Example & Ledger Balancing (Pages 44–53)",
+            "Recording, Posting and Balancing Exercises Q17 & Q18 (Pages 60–61)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Journal Proper (Journal Residual)",
+              "definition": "A book maintained to record residual transactions that do not find a place in any of the special journals (Cash Book, Purchases Book, Sales Book, Purchases Return Book, Sales Return Book).",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Opening Entry",
+              "definition": "An entry passed in the Journal Proper at the beginning of a new accounting year to record the opening balances of assets, liabilities, and capital.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Adjustment Entries",
+              "definition": "Entries made in the Journal Proper at the end of an accounting period to update ledger accounts on an accrual basis, such as outstanding rent, prepaid insurance, depreciation, and commission received in advance.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Transfer / Closing Entries",
+              "definition": "Entries passed at the end of the accounting year to transfer Drawing A/c to Capital A/c and to close nominal accounts (Sales, Purchases, Expenses, Revenues) by transferring their totals/balances to the Trading and Profit and Loss Account.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Balancing of an Account",
+              "definition": "The process of totalling the debit and credit sides of a ledger account and writing the difference ('Balance c/d') on the shorter side to make both totals equal, then bringing down ('Balance b/d') the balance to the next period.",
+              "si_units": "Amount in ₹"
+            },
+            {
+              "concept": "Debit Balance vs. Credit Balance",
+              "definition": "When the debit side of an account exceeds the credit side, the difference written on the credit side as 'Balance c/d' is a Debit Balance; when the credit side exceeds the debit side, the difference written on the debit side is a Credit Balance.",
+              "si_units": "Amount in ₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Balancing Nominal (Expense and Revenue) Accounts with 'Balance c/d': Accounts of expenses, losses, gains, and revenues are NOT balanced and carried forward; they are totalled and closed at year-end by transferring to Trading and Profit and Loss Account.",
+            "Confusing 'Balance c/d' side with the nature of the balance: A Debit Balance has 'Balance c/d' written on the Credit (shorter) side, and is brought down as 'Balance b/d' on the Debit side.",
+            "Recording cash discount allowed/received in the Purchases/Sales Book: Cash discounts allowed or received are recorded in the Journal Proper (when a Double Column Cash Book without discount column is used).",
+            "Recording credit purchase of stationery or furniture in the Purchases Book: If the business does not trade in stationery or furniture, buying them on credit must be recorded in the Journal Proper."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Section 4.7 Comprehensive Example",
+              "pdf_page": 44,
+              "exact_heading": "4.7 Balancing the Accounts — Comprehensive Illustration",
+              "problem": "Record April 2017 transactions in Subsidiary Books, Journal Proper, and Double Column Cash Book, post to Ledger, and balance accounts (including: Apr 01 Cash ₹ 1,00,000; Apr 02 Bank deposit ₹ 40,000; Apr 15 Credit purchase of furniture from Quality Furniture Ltd. ₹ 8,000; Apr 25 Full settlement to Burari Ltd. by cheque ₹ 7,728, discount ₹ 320; Apr 26 Credit purchase of stationery from Mohit Mart ₹ 3,200; Apr 30 Paid Kochhar & Co. ₹ 28,000 by cheque, discount ₹ 1,280).",
+              "given": "Purchases Book total = ₹ 40,410 (Handa ₹ 2,450, Burari ₹ 6,400 + ₹ 2,280, Kochhar ₹ 29,280); Sales Book total = ₹ 10,410; Purchases Return = ₹ 632 (Burari); Sales Return = ₹ 440 (Ramneek).",
+              "formula": "Journal Proper Total = Sum of residual entries; Ledger Account Balance = Larger Side Total − Shorter Side Total",
+              "substitution": "Journal Proper: Apr 15 Furniture Dr. 8,000 / To Quality Furniture 8,000; Apr 25 Burari Ltd. Dr. 320 / To Discount 320; Apr 26 Stationery Dr. 3,200 / To Mohit Mart 3,200; Apr 30 Kochhar Dr. 1,280 / To Discount 1,280.",
+              "calculation": "Journal Proper Total = ₹ 12,800. Cash Book closing balances: Cash = ₹ 4,655 (Dr.), Bank = ₹ 10,222 (Dr.). Ledger balancing: Capital A/c Cr. ₹ 1,00,000; 6% Loan Cr. ₹ 25,000; Furniture A/c Dr. ₹ 14,000 (₹ 6,000 cash + ₹ 8,000 credit); Ramneek A/c settled (₹ 4,140 = ₹ 440 return + ₹ 3,700 cash); Burari Ltd. settled (₹ 8,680 = ₹ 632 return + ₹ 7,728 bank + ₹ 320 discount); Nominal accounts (Sales ₹ 24,910, Purchases ₹ 61,335, Discount Received ₹ 1,600, Rent ₹ 4,000) are totalled without 'Balance c/d'.",
+              "finalAnswer": "Cash ₹ 4,655; Bank ₹ 10,222; Purchases ₹ 40,410; Sales ₹ 10,410; Journal Proper ₹ 12,800",
+              "unit": "₹",
+              "visual_cue": "Show 'Balance c/d' only on Asset, Liability, Capital, and Debtor/Creditor accounts; leave Expense and Revenue accounts totalled for Trading/P&L transfer."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Numerical Question 17",
+              "pdf_page": 60,
+              "exact_heading": "Numerical Questions — Recording, Posting and Balancing, Q17",
+              "problem": "Prepare proper subsidiary books and post them to the ledger for February 2017: Feb 01 Sold to Sachin ₹ 5,000; Feb 04 Purchased from Kushal Traders ₹ 2,480; Feb 06 Sold to Manish Traders ₹ 2,100; Feb 07 Sachin returned ₹ 600; Feb 08 Returned to Kushal Traders ₹ 280; Feb 10 Sold to Mukesh ₹ 3,300; Feb 14 Purchased from Kunal Traders ₹ 5,200; Feb 15 Furniture purchased from Tarun ₹ 3,200; Feb 17 Bought of Naresh ₹ 4,060; Feb 20 Return to Kunal Traders ₹ 200; Feb 22 Return inwards from Mukesh ₹ 250; Feb 24 Purchased from Kirit & Co. list price ₹ 5,700 less 10% TD; Feb 25 Sold to Shri Chand ₹ 6,600 less 5% TD; Feb 26 Sold to Ramesh Brothers ₹ 4,000; Feb 28 Return outwards to Kirit & Co. ₹ 1,000 less 10% TD; Feb 28 Ramesh Brothers returned ₹ 500.",
+              "given": "Feb 15 Furniture purchased from Tarun (₹ 3,200) goes to Journal Proper (Furniture A/c Dr. ₹ 3,200 / To Tarun A/c ₹ 3,200). Trade discounts: Kirit & Co. 10%, Shri Chand 5%.",
+              "formula": "Net Amount = Gross − Trade Discount",
+              "substitution": "Sales Book = 5,000 + 2,100 + 3,300 + (6,600 × 0.95) + 4,000; Purchases Book = 2,480 + 5,200 + 4,060 + (5,700 × 0.90); Purchases Return = 280 + 200 + (1,000 × 0.90); Sales Return = 600 + 250 + 500.",
+              "calculation": "Sales Book = 5,000 + 2,100 + 3,300 + 6,270 + 4,000 = ₹ 20,670. Purchases Book = 2,480 + 5,200 + 4,060 + 5,130 = ₹ 16,870. Purchases Return Book = 280 + 200 + 900 = ₹ 1,380. Sales Return Book = 600 + 250 + 500 = ₹ 1,350.",
+              "finalAnswer": "Sales ₹ 20,670; Purchases ₹ 16,870; Purchases Return ₹ 1,380; Sales Return ₹ 1,350",
+              "unit": "₹",
+              "visual_cue": "Route Feb 15 Furniture from Tarun (₹ 3,200) to Journal Proper, not Purchases Book."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 4, Numerical Question 18",
+              "pdf_page": 60,
+              "exact_heading": "Numerical Questions — Recording, Posting and Balancing, Q18",
+              "problem": "Given April 01, 2017 opening balances of M/s Marble Traders (Cash ₹ 6,000, Bank ₹ 12,000, Bills Receivable ₹ 7,000, Stock ₹ 5,400, Rahul Dr. ₹ 9,700, Himanshu Dr. ₹ 10,000; Ramesh Cr. ₹ 3,000, Bills Payable ₹ 2,000), pass the opening journal entry, journalise April transactions, and post/balance the Ledger (specifically verify Capital and Ramesh's Account).",
+              "given": "Total Opening Assets = 6,000 + 12,000 + 7,000 + 5,400 + 9,700 + 10,000; Total Opening Liabilities = 3,000 + 2,000. Transactions with Ramesh: Opening Cr. ₹ 3,000; Apr 02 Credit purchase ₹ 8,000; Apr 06 Paid by cheque ₹ 6,000; Apr 14 Goods returned ₹ 1,000; Apr 15 Cash paid ₹ 3,700 + Discount received ₹ 300.",
+              "formula": "Opening Capital = Total Opening Assets − Total Opening Liabilities",
+              "substitution": "Opening Capital = 50,100 − 5,000; Ramesh Cr. = 3,000 + 8,000; Ramesh Dr. = 6,000 + 1,000 + 3,700 + 300.",
+              "calculation": "Opening Capital = ₹ 45,100. In Ramesh's Account: Credit total = ₹ 3,000 + ₹ 8,000 = ₹ 11,000; Debit total = ₹ 6,000 + ₹ 1,000 + ₹ 3,700 + ₹ 300 = ₹ 11,000 (fully settled, nil balance). Cash Account receipts = ₹ 6,000 + ₹ 9,200 + ₹ 4,000 + ₹ 3,000 + ₹ 6,000 + ₹ 6,000 = ₹ 34,200; Cash payments = ₹ 3,700 + ₹ 200 + ₹ 1,000 + ₹ 100 + ₹ 60 + ₹ 2,500 = ₹ 7,560 → Closing Cash = ₹ 26,640.",
+              "finalAnswer": "Opening Capital = ₹ 45,100; Ramesh A/c settled (₹ 11,000); Closing Cash = ₹ 26,640",
+              "unit": "₹",
+              "visual_cue": "Pass Opening Entry in Journal Proper first to establish Opening Capital (₹ 45,100) before posting April transactions."
+            }
+          ],
+          "concept_questions": [
+            "List the five main types of entries recorded in the Journal Proper with one example of each.",
+            "Why are nominal accounts (expenses, losses, revenues, gains) not balanced at the end of the accounting year?",
+            "Explain the meaning of 'Balance c/d' and 'Balance b/d' in ledger balancing.",
+            "Which book of original entry records: (a) goods withdrawn by the proprietor for personal use, (b) credit purchase of office computer, and (c) loss of goods by fire?",
+            "How is the opening Capital calculated if only opening balances of Assets and Liabilities are given?"
+          ],
+          "success_criteria": [
+            "Classify residual transactions accurately into Opening, Adjustment, Rectification, Transfer/Closing, and Other entries in Journal Proper.",
+            "Post entries from all six subsidiary books into the Ledger without omissions or side reversals.",
+            "Balance Personal and Real accounts using 'Balance c/d' and 'Balance b/d', and close Nominal accounts properly.",
+            "Solve comprehensive multi-book problems like NCERT Q17 and Q18 with full accuracy."
+          ]
+        }
+      ]
+    }
+  ]
+}

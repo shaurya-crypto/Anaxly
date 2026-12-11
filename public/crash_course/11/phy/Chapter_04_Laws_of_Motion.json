@@ -1,0 +1,678 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Laws of Motion",
+      "session_count": 3,
+      "ncert_pdf_filename": "keph104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-07-21",
+          "2026-07-23",
+          "2026-07-25"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Newton's Three Laws & Impulse",
+          "Conservation of Linear Momentum",
+          "Static, Kinetic & Rolling Friction",
+          "Banking of Roads (v_max & v_o)"
+        ],
+        "summary_60s": [
+          "Newton's First Law (Law of Inertia): Net external force F = 0 ⇔ acceleration a = 0 (state of rest and uniform straight-line motion are equivalent).",
+          "Newton's Second Law: F = dp ÷ dt = ma (1 N = 1 kg m s⁻²); Impulse J = F Δt = Δp = area under F-t graph.",
+          "Newton's Third Law: Mutual forces occur in simultaneous equal and opposite pairs on DIFFERENT bodies (F_AB = −F_BA), leading to conservation of total momentum in an isolated system.",
+          "Friction opposes impending or actual relative motion: f_s ≤ (f_s)_max = μ_s N, f_k = μ_k N (μ_k < μ_s), and rolling friction is 2–3 orders of magnitude smaller.",
+          "Circular turn on a level road: v_max = √(μ_s Rg); on a banked road of angle θ: v_max = √[Rg(μ_s + tan θ) ÷ (1 − μ_s tan θ)], and optimum zero-wear speed v_o = √(Rg tan θ)."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Laws of Motion))\n    Newton's Laws\n      Galileo Inertia & First Law F = 0 <-> a = 0\n      Second Law F = dp ÷ dt = ma & Impulse\n      Third Law F_AB = -F_BA on Different Bodies\n    Momentum & Equilibrium\n      Conservation of Linear Momentum\n      Concurrent Force Equilibrium ∑F = 0\n    Friction\n      Static Friction f_s ≤ μ_s N\n      Kinetic Friction f_k = μ_k N\n      Rolling Friction & Lubrication\n    Circular Dynamics\n      Level Road v_max = √(μ_s Rg)\n      Banked Road v_max & Optimum Speed v_o = √(Rg tan θ)",
+        "exam_blitz_questions": [
+          {
+            "question": "Why does a seasoned cricketer draw his hands backwards while catching a fast-moving cricket ball?",
+            "answer": "Drawing hands backwards increases the time interval Δt taken to reduce the ball's momentum to zero, thereby reducing the average retarding force F = Δp ÷ Δt exerted on his hands.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for increasing impact duration Δt",
+              "0.5m for F = Δp ÷ Δt reducing force"
+            ]
+          },
+          {
+            "question": "A book rests on a horizontal table. Are its weight mg and the normal reaction N an action-reaction pair according to Newton's Third Law? Explain.",
+            "answer": "No. Action and reaction act on two different bodies, whereas both mg (by Earth) and N (by table) act on the same book.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for No",
+              "0.5m for both forces acting on the same body"
+            ]
+          },
+          {
+            "question": "Write the expression for the optimum speed v_o of a vehicle on a banked circular road of radius R and banking angle θ so that friction is not needed.",
+            "answer": "v_o = √(Rg tan θ).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1.0m for exact formula v_o = √(Rg tan θ)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "4.1–4.7 Newton's Three Laws, Impulse & Conservation of Momentum",
+          "description": "Overturns Aristotle's fallacy using Galileo's inclined-plane inertia experiments and formalizes Newton's three laws of motion. Connects impulse to momentum change and derives the Law of Conservation of Linear Momentum for isolated systems.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Galileo's Law of Inertia & Newton's First Law",
+            "Newton's Second Law (F = dp ÷ dt = ma) & Impulse",
+            "Newton's Third Law & Conservation of Linear Momentum"
+          ],
+          "subtopics": [
+            "4.2 Aristotle's fallacy",
+            "4.3 The law of inertia",
+            "4.4 Newton's first law of motion",
+            "4.5 Newton's second law of motion & Impulse",
+            "4.6 Newton's third law of motion",
+            "4.7 Conservation of momentum"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Galileo's Law of Inertia & Newton's First Law",
+              "diagram_title": "Evolution from Aristotle's Fallacy to Newtonian Inertia",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Aristotle's Fallacy: External force needed to sustain uniform motion\"] -->|\"Refuted by Galileo\"| G[\"Double Inclined Plane: Zero slope -> frictionless body moves forever\"]\n  G --> N1[\"Newton's 1st Law: F_ext = 0 <-> a = 0\"]\n  N1 --> R[\"State of Rest = State of Uniform Linear Motion\"]",
+              "what_to_explain": "Trace how Galileo accounted for hidden friction to show that net external force is required only to change velocity, not sustain it.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Newton's Second Law (F = dp ÷ dt = ma) & Impulse",
+              "diagram_title": "Force, Momentum Rate & Impulsive Force Chain",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  P[\"Linear Momentum p = m × v (kg m s⁻¹)\"] --> N2[\"Newton's 2nd Law: F = dp ÷ dt\"]\n  N2 -->|\"Constant mass m\"| MA[\"F = m × a (1 N = 1 kg m s⁻²)\"]\n  N2 -->|\"Large F for short Δt\"| IMP[\"Impulse J = F × Δt = Δp = p_f - p_i\"]\n  IMP --> EX[\"Catching Ball: Larger Δt -> Smaller F on hands\"]",
+              "what_to_explain": "Link momentum rate dp ÷ dt both to F = ma and to impulse J = Δp for short-duration collisions.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Newton's Third Law & Conservation of Linear Momentum",
+              "diagram_title": "Two-Body Collision & Momentum Conservation Sequence",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant A as Body A (p_A)\n  participant B as Body B (p_B)\n  Note over A,B: Isolated System (F_ext = 0)\n  A->>B: Exerts force F_BA for contact time Δt\n  B->>A: Exerts simultaneous force F_AB = -F_BA for Δt\n  Note over A: Δp_A = F_AB × Δt\n  Note over B: Δp_B = F_BA × Δt = -Δp_A\n  Note over A,B: Total Momentum Conserved: p'_A + p'_B = p_A + p_B",
+              "what_to_explain": "Show how equal and opposite impulses on A and B cancel out when summed over the isolated system.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Newton's First Law of Motion",
+              "definition": "Every body continues to be in its state of rest or of uniform motion in a straight line unless compelled by some external force to act otherwise.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Newton's Second Law of Motion",
+              "definition": "The rate of change of momentum of a body is directly proportional to the applied force and takes place in the direction in which the force acts: F = dp ÷ dt = ma.",
+              "si_units": "newton (N = kg m s⁻²)"
+            },
+            {
+              "concept": "Impulse",
+              "definition": "The product of force and time duration, which equals the finite change in momentum of the body: Impulse = F × Δt = Δp.",
+              "si_units": "N s or kg m s⁻¹"
+            },
+            {
+              "concept": "Newton's Third Law of Motion",
+              "definition": "To every action, there is always an equal and opposite reaction; forces always occur in simultaneous mutual pairs acting on different bodies (F_AB = −F_BA).",
+              "si_units": "N"
+            },
+            {
+              "concept": "Law of Conservation of Momentum",
+              "definition": "The total momentum of an isolated system of interacting particles is conserved (p'_A + p'_B = p_A + p_B).",
+              "si_units": "kg m s⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "Action and reaction forces NEVER cancel each other out when analyzing a single body because they act on two DIFFERENT bodies.",
+            "Acceleration at any instant depends ONLY on the net external force at that exact instant, NOT on the past motion history of the body (a stone dropped from an accelerating train immediately has zero horizontal acceleration).",
+            "When a ball bounces off a wall, momentum is a vector: Δp = m(−v) − m(+v) = −2mv, NOT zero."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 55,
+              "exact_heading": "Example 4.2",
+              "problem": "A bullet of mass 0.04 kg moving with a speed of 90 m s⁻¹ enters a heavy wooden block and is stopped after a distance of 60 cm. What is the average resistive force exerted by the block on the bullet?",
+              "given": "Mass m = 0.04 kg, initial speed u = 90 m s⁻¹, final speed v = 0, stopping distance s = 60 cm = 0.60 m.",
+              "formula": "v² = u² + 2as; F = ma",
+              "substitution": "0² = 90² + 2a(0.60); F = 0.04 × a",
+              "calculation": "a = −8100 ÷ 1.2 = −6750 m s⁻². Magnitude of retarding force F = 0.04 kg × 6750 m s⁻² = 270 N.",
+              "finalAnswer": "270",
+              "unit": "N",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Finds uniform retardation inside the block first, then multiplies by mass to get average resistive force.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  G[\"m = 0.04 kg, u = 90 m s⁻¹, s = 0.6 m\"] --> A[\"a = -90² ÷ (2×0.6) = -6750 m s⁻²\"]\n  A --> F[\"F = m|a| = 0.04 × 6750 = 270 N\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 57,
+              "exact_heading": "Example 4.5",
+              "problem": "Two identical billiard balls strike a rigid wall with the same speed but at different angles, and get reflected without any change in speed: (a) normal incidence, (b) at 30° to the normal. What is (i) the direction of the force on the wall due to each ball? (ii) the ratio of the magnitudes of impulses imparted to the balls by the wall?",
+              "given": "Mass of each ball = m, speed before and after collision = u; wall lies along y-axis, normal along +x-axis.",
+              "formula": "Impulse J = Δp = p_final − p_initial; Newton's Third Law F_wall = −F_ball",
+              "substitution": "Case (a): Δpₓ = −mu − mu = −2mu, Δpᵧ = 0. Case (b): Δpₓ = −mu cos 30° − mu cos 30° = −2mu cos 30°, Δpᵧ = −mu sin 30° − (−mu sin 30°) = 0.",
+              "calculation": "(i) In both cases, impulse on ball is along −x (normal into ball), so by Newton's third law, force on wall is normal to the wall along +x in BOTH cases. (ii) Ratio of impulse magnitudes = 2mu ÷ (2mu cos 30°) = 1 ÷ (√3 ÷ 2) = 2 ÷ √3 ≈ 1.15 ≈ 1.2.",
+              "finalAnswer": "(i) Normal to the wall (+x direction) in both cases; (ii) 2 : √3 (≈ 1.2)",
+              "unit": "Dimensionless ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows tangential momentum cancelling out in both collisions, leaving purely normal impulse.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  A[\"Case (a) Normal: Δpₓ = -2mu, Δpᵧ = 0\"] --> N[\"Force on Wall: Normal (+x) in BOTH\"]\n  B[\"Case (b) 30° Angle: Δpₓ = -2mu cos 30°, Δpᵧ = 0\"] --> N\n  A --> R[\"Impulse Ratio = 2mu ÷ (2mu cos 30°) = 2 ÷ √3 ≈ 1.2\"]\n  B --> R",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 70,
+              "exact_heading": "Exercise 4.20",
+              "problem": "A batsman deflects a ball by an angle of 45° without changing its initial speed which is equal to 54 km/h. What is the impulse imparted to the ball? (Mass of the ball is 0.15 kg.)",
+              "given": "Mass m = 0.15 kg; speed v = 54 km/h = 54 × (5 ÷ 18) = 15 m s⁻¹; deflection angle = 45° (half-angle θ = 22.5°).",
+              "formula": "Impulse J = |Δp| = |p_f − p_i| = 2mv cos(45° ÷ 2) = 2mv cos 22.5°",
+              "substitution": "J = 2 × 0.15 kg × 15 m s⁻¹ × cos 22.5°",
+              "calculation": "2 × 0.15 × 15 = 4.5 kg m s⁻¹; cos 22.5° = 0.9239 → J = 4.5 × 0.9239 = 4.16 N s (along the bisector of the deflection angle).",
+              "finalAnswer": "4.16",
+              "unit": "N s",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Resolves initial and final momentum vectors symmetrically about the bisector to find Δp.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  V[\"v = 54 km/h = 15 m s⁻¹, m = 0.15 kg\"] --> P[\"p = mv = 2.25 kg m s⁻¹\"]\n  P --> J[\"J = 2p cos(22.5°) = 4.5 × 0.9239 = 4.16 N s\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "State Newton's Second Law in momentum form and derive F = ma for a body of constant mass.",
+            "In Example 4.5, why is the force exerted on the wall normal to the wall even when the ball strikes at 30°?",
+            "How does the Law of Conservation of Linear Momentum follow from Newton's Second and Third Laws?",
+            "A shell of mass 0.020 kg is fired from a 100 kg gun at 80 m s⁻¹. Calculate the recoil speed of the gun."
+          ],
+          "success_criteria": "Student applies Newton's three laws, calculates vector impulse, and solves momentum conservation problems cleanly."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "4.8–4.9 Equilibrium of a Particle & Friction",
+          "description": "Establishes translational equilibrium of concurrent forces (∑F = 0) and analyzes contact forces—normal reaction, static friction, kinetic friction, and rolling friction. Covers angle of repose and multi-body pulley-trolley systems.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Equilibrium of Concurrent Forces (∑Fₓ = 0, ∑Fᵧ = 0, ∑F_z = 0)",
+            "Static Friction (Self-Adjusting), Limiting Friction & Kinetic Friction",
+            "Angle of Repose & Rolling Friction"
+          ],
+          "subtopics": [
+            "4.8 Equilibrium of a particle",
+            "4.9 Common forces in mechanics (Weight, Normal reaction, Tension, Spring force)",
+            "4.9.1 Friction (Static, Kinetic, Rolling friction, Lubrication)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Equilibrium of Concurrent Forces (∑Fₓ = 0, ∑Fᵧ = 0, ∑F_z = 0)",
+              "diagram_title": "Concurrent Force Equilibrium & Lami/Component Check",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  E[\"Particle in Equilibrium: a = 0\"] --> V[\"Vector Condition: F₁ + F₂ + F₃ = 0\"]\n  V --> G[\"Geometric Check: Forces form a closed triangle/polygon in same sense\"]\n  V --> C[\"Component Check: ∑Fₓ = 0, ∑Fᵧ = 0, ∑F_z = 0\"]",
+              "what_to_explain": "Show that equilibrium under three concurrent forces means either closing a vector triangle or vanishing x, y, z force sums.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Static Friction (Self-Adjusting), Limiting Friction & Kinetic Friction",
+              "diagram_title": "Frictional Force vs Applied Force Regime Transitions",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "plot_mathematical_graph",
+              "mermaid_kind": null,
+              "what_to_make": "Plots frictional force f vs applied force F: linear 45° ramp f_s = F up to peak limiting friction (f_s)_max = μ_s N, followed by a slight drop to constant kinetic friction f_k = μ_k N.",
+              "what_to_explain": "Walk through the static self-adjusting ramp (f_s = F), the breakaway peak μ_s N, and the lower constant sliding plateau μ_k N.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  8
+                ],
+                "formulas": [],
+                "points": [
+                  {
+                    "x": 6,
+                    "y": 6,
+                    "label": "(f_s)_max = μ_s N"
+                  },
+                  {
+                    "x": 6,
+                    "y": 4.5,
+                    "label": "f_k = μ_k N"
+                  }
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      6,
+                      6
+                    ],
+                    "color": "#2563eb"
+                  },
+                  {
+                    "from": [
+                      6,
+                      6
+                    ],
+                    "to": [
+                      6,
+                      4.5
+                    ],
+                    "color": "#dc2626"
+                  },
+                  {
+                    "from": [
+                      6,
+                      4.5
+                    ],
+                    "to": [
+                      10,
+                      4.5
+                    ],
+                    "color": "#16a34a"
+                  }
+                ],
+                "vectors": [],
+                "bars": []
+              }
+            },
+            {
+              "concept_title": "Angle of Repose & Rolling Friction",
+              "diagram_title": "Comparison of Static, Kinetic & Rolling Friction",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "mermaid_kind": null,
+              "what_to_make": "| Friction Type | When It Acts | Governing Formula | Key Physical Property |\n|---|---|---|---|\n| Static Friction (f_s) | Impending relative motion (body at rest) | f_s ≤ (f_s)_max = μ_s N | Self-adjusting in magnitude and direction |\n| Kinetic Friction (f_k) | Actual sliding relative motion | f_k = μ_k N (μ_k < μ_s) | Independent of contact area and sliding speed |\n| Rolling Friction | Wheel/sphere rolling without slipping | f_r ≪ f_k (100× to 1000× smaller) | Arises from slight momentary surface deformation |",
+              "what_to_explain": "Highlight why μ_k < μ_s and why ball bearings exploit rolling friction to cut power dissipation.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Equilibrium of a Particle",
+              "definition": "A state in which the net external force on the particle is zero (∑F = 0), meaning the particle is either at rest or in uniform linear motion.",
+              "si_units": "N"
+            },
+            {
+              "concept": "Law of Static Friction",
+              "definition": "Static friction opposes impending relative motion and is self-adjusting up to a limiting value proportional to normal reaction: f_s ≤ (f_s)_max = μ_s N.",
+              "si_units": "μ_s is dimensionless"
+            },
+            {
+              "concept": "Law of Kinetic Friction",
+              "definition": "Kinetic (sliding) friction opposes actual relative motion between surfaces in contact and is proportional to normal reaction: f_k = μ_k N, where μ_k < μ_s.",
+              "si_units": "μ_k is dimensionless"
+            }
+          ],
+          "common_misconceptions": [
+            "NEVER substitute f_s = μ_s N blindly! Static friction equals μ_s N ONLY at the verge of sliding; otherwise f_s simply equals the applied force trying to cause sliding.",
+            "Friction opposes RELATIVE motion (impending or actual) between surfaces in contact, NOT motion itself—static friction is the forward external force that accelerates a box inside a moving train or accelerates a car on a road."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 58,
+              "exact_heading": "Example 4.6",
+              "problem": "A mass of 6 kg is suspended by a rope of length 2 m from the ceiling. A force of 50 N in the horizontal direction is applied at the mid-point P of the rope. What is the angle the rope makes with the vertical in equilibrium? (Take g = 10 m s⁻²). Neglect the mass of the rope.",
+              "given": "Mass m = 6 kg, g = 10 m s⁻² → weight W = 60 N; horizontal force F = 50 N at midpoint P.",
+              "formula": "Concurrent equilibrium at P: ∑Fₓ = 0 and ∑Fᵧ = 0",
+              "substitution": "Vertical balance of weight: T₂ = 60 N. At knot P: T₁ cos θ = T₂ = 60 N and T₁ sin θ = 50 N.",
+              "calculation": "Dividing the two equations: tan θ = (T₁ sin θ) ÷ (T₁ cos θ) = 50 ÷ 60 = 5 ÷ 6 = 0.8333 → θ = tan⁻¹(5 ÷ 6) ≈ 40°.",
+              "finalAnswer": "40° (tan⁻¹(5/6))",
+              "unit": "degrees",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Free-body diagram of knot P showing upper tension T₁ at angle θ to vertical, downward tension T₂ = 60 N, and rightward force 50 N.",
+                "mermaid_kind": null,
+                "mermaid_code": null,
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Concurrent force diagram at point P: upward-left vector T₁ making angle θ with dashed vertical line, downward vector T₂ = 60 N, and rightward horizontal vector 50 N; components T₁ cos θ = 60 N and T₁ sin θ = 50 N."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 61,
+              "exact_heading": "Example 4.8",
+              "problem": "A mass of 4 kg rests on a horizontal plane. The plane is gradually inclined until at an angle θ = 15° with the horizontal, the mass just begins to slide. What is the coefficient of static friction between the block and the surface?",
+              "given": "Mass m = 4 kg, angle of repose θ_max = 15°.",
+              "formula": "At verge of sliding: N = mg cos θ_max and (f_s)_max = mg sin θ_max = μ_s N → μ_s = tan θ_max",
+              "substitution": "μ_s = tan 15°",
+              "calculation": "tan 15° = 0.2679 ≈ 0.27 (independent of the 4 kg mass).",
+              "finalAnswer": "0.27",
+              "unit": "Dimensionless",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows how mass cancels out when equating mg sin θ to μ_s mg cos θ.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  W[\"Weight mg on 15° Incline\"] --> N[\"Normal N = mg cos 15°\"]\n  W --> F[\"Down-slope mg sin 15° = μ_s N\"]\n  N --> M[\"μ_s = tan 15° = 0.27\"]\n  F --> M",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 61,
+              "exact_heading": "Example 4.9",
+              "problem": "What is the acceleration of the block and trolley system if the coefficient of kinetic friction between the trolley (20 kg) and the surface is 0.04? What is the tension in the string? (Hanging block = 3 kg, g = 10 m s⁻²). Neglect the mass of the string.",
+              "given": "m_trolley = 20 kg, m_block = 3 kg, μ_k = 0.04, g = 10 m s⁻².",
+              "formula": "For hanging block: m_block g − T = m_block a; For trolley: T − f_k = m_trolley a, where f_k = μ_k N = μ_k m_trolley g",
+              "substitution": "30 − T = 3a; T − (0.04 × 20 × 10) = 20a → T − 8 = 20a",
+              "calculation": "Adding both equations: 30 − 8 = (3 + 20)a → 22 = 23a → a = 22 ÷ 23 = 0.9565 m s⁻² ≈ 0.96 m s⁻². Substituting back: T = 8 + 20 × (22 ÷ 23) = 8 + 19.13 = 27.13 N ≈ 27.1 N.",
+              "finalAnswer": "Acceleration = 0.96 m s⁻², Tension = 27.1 N",
+              "unit": "m s⁻² and N",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Couples the free-body equations of the 3 kg hanging block and 20 kg trolley via common tension T and acceleration a.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  B[\"3 kg Block FBD: 30 - T = 3a\"] --> S[\"Add Equations: 30 - 8 = 23a\"]\n  T[\"20 kg Trolley FBD: T - f_k = 20a (f_k = 8 N)\"] --> S\n  S --> A[\"a = 22 ÷ 23 = 0.96 m s⁻²\"]\n  A --> TN[\"T = 8 + 20(0.9565) = 27.1 N\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is it easier to pull a lawn mower than to push it at the same angle θ to the horizontal?",
+            "Prove that the angle of repose θ_max equals tan⁻¹(μ_s) and is independent of the block's mass.",
+            "Why does static friction have no fixed formula like f_k = μ_k N?",
+            "How do ball bearings and compressed air cushions reduce friction in machinery?"
+          ],
+          "success_criteria": "Student draws clean free-body diagrams for concurrent forces and coupled block-pulley systems with friction."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "4.10–4.11 Circular Motion Dynamics & Solving Mechanics Problems",
+          "description": "Applies Newton's Second Law to circular motion, deriving maximum safe speed on level roads and both maximum and optimum speeds on banked roads. Synthesizes the 5-step free-body diagram methodology including accelerated lift apparent weight.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Centripetal Force & Car on a Level Circular Road (v_max = √(μ_s Rg))",
+            "Car on a Banked Road: Maximum Speed v_max & Optimum Speed v_o",
+            "5-Step Free-Body Diagram Protocol & Apparent Weight in Lifts"
+          ],
+          "subtopics": [
+            "4.10 Circular motion (Level road and Banked road)",
+            "4.11 Solving problems in mechanics (System vs Environment, FBDs)",
+            "Apparent weight in an accelerating lift (Exercise 4.13)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Centripetal Force & Car on a Level Circular Road (v_max = √(μ_s Rg))",
+              "diagram_title": "Force Balance on a Level vs Banked Circular Turn",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  R[\"Circular Turn of Radius R\"] --> T{\"Road Geometry\"}\n  T -->|\"Level Road (θ = 0°)\"| L[\"Friction Alone Provides mv² ÷ R -> v_max = √(μ_s Rg)\"]\n  T -->|\"Banked Road (Angle θ)\"| B[\"N sin θ + f cos θ = mv² ÷ R & N cos θ = mg + f sin θ\"]\n  B --> O[\"Optimum Zero-Wear Speed (f = 0): v_o = √(Rg tan θ)\"]\n  B --> M[\"Max Safe Speed (f = μ_s N): v_max = √[Rg(μ_s + tan θ) ÷ (1 - μ_s tan θ)]\"]",
+              "what_to_explain": "Compare level vs banked road equations side by side so students see how banking recruits normal reaction N sin θ to assist friction.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Car on a Banked Road: Maximum Speed v_max & Optimum Speed v_o",
+              "diagram_title": "Free-Body Force Resolution on a Banked Track",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "render_svg_diagram",
+              "mermaid_kind": null,
+              "what_to_make": "Cross-section of a car on a road inclined at angle θ to the horizontal: vertical downward weight mg; normal reaction N perpendicular to incline resolved into upward N cos θ and inward horizontal N sin θ; static friction f down the incline resolved into downward f sin θ and inward horizontal f cos θ; net inward radial force = mv² ÷ R.",
+              "what_to_explain": "Walk through the horizontal centripetal sum (N sin θ + f cos θ = mv² ÷ R) and vertical balance (N cos θ = mg + f sin θ).",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "5-Step Free-Body Diagram Protocol & Apparent Weight in Lifts",
+              "diagram_title": "Apparent Weight (Scale Reading R) Across Lift States",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> LiftMotion\n  LiftMotion --> UniformVel: a = 0 -> R = mg (True Weight)\n  LiftMotion --> AccelUp: a Upward -> R = m(g + a) (Heavier)\n  LiftMotion --> AccelDown: a Downward -> R = m(g - a) (Lighter)\n  LiftMotion --> FreeFall: Cable Breaks (a = g Down) -> R = 0 (Weightlessness)",
+              "what_to_explain": "Use this state diagram to show how normal reaction R on a weighing scale varies with lift acceleration.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Centripetal Force",
+              "definition": "The net force directed towards the centre of the circle required to provide centripetal acceleration: f_c = mv² ÷ R (provided by a real interaction such as tension, gravity, or friction).",
+              "si_units": "N"
+            },
+            {
+              "concept": "Optimum Speed on a Banked Road",
+              "definition": "The speed v_o = √(Rg tan θ) at which the horizontal component of normal reaction alone provides the required centripetal force without needing friction, minimizing tyre wear.",
+              "si_units": "m s⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "Centripetal force is NOT a new fundamental force; never draw mv² ÷ R as an extra outward or inward arrow on a free-body diagram—it is the RESULTANT of actual forces like N, mg, T, or f.",
+            "When a string whirling a stone in a horizontal circle breaks, the stone flies off TANGENTIALLY along its instantaneous velocity vector, NOT radially outwards."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 64,
+              "exact_heading": "Example 4.11",
+              "problem": "A circular racetrack of radius 300 m is banked at an angle of 15°. If the coefficient of friction between the wheels of a race-car and the road is 0.2, what is the (a) optimum speed of the race-car to avoid wear and tear on its tyres, and (b) maximum permissible speed to avoid slipping?",
+              "given": "R = 300 m, θ = 15°, μ_s = 0.2, g = 9.8 m s⁻², tan 15° = 0.2679.",
+              "formula": "(a) v_o = √(Rg tan θ); (b) v_max = √[Rg(μ_s + tan θ) ÷ (1 − μ_s tan θ)]",
+              "substitution": "(a) v_o = √(300 × 9.8 × tan 15°); (b) v_max = √[300 × 9.8 × (0.2 + 0.2679) ÷ (1 − 0.2 × 0.2679)]",
+              "calculation": "(a) v_o = √(2940 × 0.2679) = √787.6 = 28.06 m s⁻¹ ≈ 28.1 m s⁻¹. (b) v_max = √[2940 × 0.4679 ÷ (1 − 0.05358)] = √(1375.6 ÷ 0.9464) = √1453.5 = 38.12 m s⁻¹ ≈ 38.1 m s⁻¹.",
+              "finalAnswer": "(a) 28.1 m s⁻¹, (b) 38.1 m s⁻¹",
+              "unit": "m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Separates friction-free optimum speed v_o from friction-assisted maximum speed v_max.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  G[\"R = 300 m, θ = 15°, μ_s = 0.2\"] --> VO[\"Optimum (f = 0): v_o = √(Rg tan 15°) = 28.1 m s⁻¹\"]\n  G --> VM[\"Max (f = μ_s N): v_max = √(Rg(μ_s+tan 15°)÷(1-μ_s tan 15°)) = 38.1 m s⁻¹\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 65,
+              "exact_heading": "Example 4.12",
+              "problem": "A wooden block of mass 2 kg rests on a soft horizontal floor. When an iron cylinder of mass 25 kg is placed on top of the block, the floor yields steadily and the block and the cylinder together go down with an acceleration of 0.1 m s⁻². What is the action of the block on the floor (a) before and (b) after the floor yields? Take g = 10 m s⁻².",
+              "given": "m_block = 2 kg, m_cylinder = 25 kg, total mass M = 27 kg, downward acceleration a = 0.1 m s⁻², g = 10 m s⁻².",
+              "formula": "(a) R − m_block g = 0; (b) Mg − R' = Ma; Action on floor = Normal reaction by floor (Newton's 3rd Law)",
+              "substitution": "(a) R − 20 = 0; (b) 270 − R' = 27 × 0.1",
+              "calculation": "(a) R = 20 N upwards → action on floor = 20 N downwards. (b) 270 − R' = 2.7 → R' = 267.3 N upwards → action on floor = 267.3 N downwards.",
+              "finalAnswer": "(a) 20 N downwards, (b) 267.3 N downwards",
+              "unit": "N",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Contrasts static equilibrium before yielding against downward acceleration of the combined 27 kg system.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  B1[\"Before: 2 kg at rest -> R = 20 N\"] --> A1[\"Action on Floor = 20 N Down\"]\n  B2[\"After: 27 kg accelerates down at 0.1 m s⁻²\"] --> E2[\"270 - R' = 27 × 0.1 -> R' = 267.3 N\"]\n  E2 --> A2[\"Action on Floor = 267.3 N Down\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 69,
+              "exact_heading": "Exercise 4.13",
+              "problem": "A man of mass 70 kg stands on a weighing scale in a lift which is moving (a) upwards with a uniform speed of 10 m s⁻¹, (b) downwards with a uniform acceleration of 5 m s⁻², (c) upwards with a uniform acceleration of 5 m s⁻¹. What would be the readings on the scale in each case? (d) What would be the reading if the lift mechanism failed and it hurtled down freely under gravity? (Take g = 10 m s⁻²).",
+              "given": "m = 70 kg, g = 10 m s⁻²; scale reading in kg = R ÷ g.",
+              "formula": "(a) R = mg; (b) R = m(g − a); (c) R = m(g + a); (d) R = m(g − g) = 0",
+              "substitution": "(a) R = 70 × 10; (b) R = 70 × (10 − 5); (c) R = 70 × (10 + 5); (d) R = 70 × (10 − 10)",
+              "calculation": "(a) R = 700 N → 70 kg; (b) R = 350 N → 35 kg; (c) R = 1050 N → 105 kg; (d) R = 0 N → 0 kg.",
+              "finalAnswer": "(a) 700 N (70 kg), (b) 350 N (35 kg), (c) 1050 N (105 kg), (d) 0 N (0 kg)",
+              "unit": "N (and kg reading)",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Evaluates normal reaction R across all four lift acceleration cases.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  M[\"m = 70 kg, g = 10 m s⁻²\"] --> A[\"(a) a=0: R = 700 N (70 kg)\"]\n  M --> B[\"(b) a=5 down: R = 350 N (35 kg)\"]\n  M --> C[\"(c) a=5 up: R = 1050 N (105 kg)\"]\n  M --> D[\"(d) Free fall: R = 0 N (0 kg)\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Derive the expression for the maximum permissible speed of a car on a banked circular road with friction.",
+            "Why is there an upper speed limit even on a banked road if friction is present?",
+            "What happens to the reading of a weighing scale under a passenger if a lift cable snaps?",
+            "In Example 4.12(b), why are internal contact forces between the iron cylinder and wooden block excluded from the system FBD?"
+          ],
+          "success_criteria": "Student derives level and banked road speed limits and solves multi-body FBD problems using Newton's laws."
+        }
+      ]
+    }
+  ]
+}

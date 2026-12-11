@@ -1,0 +1,643 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 7,
+      "chapter_title": "Gravitation",
+      "session_count": 3,
+      "ncert_pdf_filename": "keph107.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-08-13",
+          "2026-08-18",
+          "2026-08-20"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Kepler's Three Laws & Area Law Proof",
+          "Universal Law & Variation of g (h and d)",
+          "Gravitational PE & Escape Speed",
+          "Orbital Velocity, Time Period & Satellite Energy"
+        ],
+        "summary_60s": [
+          "Kepler's Laws: (1) Elliptical orbits with Sun at one focus; (2) Areal velocity dA ÷ dt = L ÷ (2m) = constant (consequence of angular momentum conservation); (3) T² ∝ a³.",
+          "Universal Law of Gravitation: F = G m₁m₂ ÷ r² (G = 6.67 × 10⁻¹¹ N m² kg⁻²); acceleration due to gravity on Earth's surface g = GM_E ÷ R_E² ≈ 9.8 m s⁻².",
+          "Variation of g: At altitude h, g(h) = GM_E ÷ (R_E + h)² ≈ g(1 − 2h ÷ R_E) for h ≪ R_E; at depth d, g(d) = g(1 − d ÷ R_E) (g is maximum at Earth's surface and zero at centre).",
+          "Gravitational potential energy V(r) = −GMm ÷ r (with V = 0 at ∞); escape speed from Earth's surface v_e = √(2GM_E ÷ R_E) = √(2gR_E) ≈ 11.2 km s⁻¹.",
+          "For a satellite in circular orbit at radius r = R_E + h: orbital speed v_o = √(GM_E ÷ r), K = GM_E m ÷ (2r), V = −GM_E m ÷ r, and total energy E = −GM_E m ÷ (2r) = −K."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Gravitation))\n    Kepler's Laws\n      Law of Orbits (Elliptical)\n      Law of Areas (dA ÷ dt = L ÷ 2m)\n      Law of Periods (T² ∝ a³)\n    Newton's Law & Variation of g\n      F = Gm₁m₂ ÷ r² & Shell Theorem\n      Surface g = GM_E ÷ R_E²\n      Altitude g(h) ≈ g(1 - 2h ÷ R_E)\n      Depth g(d) = g(1 - d ÷ R_E)\n    Potential Energy & Escape Speed\n      V(r) = -GMm ÷ r & Potential U = -GM ÷ r\n      Escape Speed v_e = √(2gR_E) = 11.2 km/s\n    Earth Satellites\n      Orbital Speed v_o = √(GM_E ÷ (R_E + h))\n      Energy E = K + V = -GM_E m ÷ (2r)",
+        "exam_blitz_questions": [
+          {
+            "question": "Which physical conservation law underlies Kepler's second law of planetary motion (Law of Areas)?",
+            "answer": "Conservation of angular momentum, because gravitational force is a central force exerting zero torque about the Sun (dA ÷ dt = L ÷ 2m = constant).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for conservation of angular momentum",
+              "0.5m for central force / zero torque"
+            ]
+          },
+          {
+            "question": "Where is the acceleration due to gravity of the Earth maximum, and what is its value at the centre of the Earth?",
+            "answer": "g is maximum on the surface of the Earth, and zero at the centre of the Earth (where depth d = R_E).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for maximum at surface",
+              "0.5m for zero at centre"
+            ]
+          },
+          {
+            "question": "Write the ratio of escape speed v_e to near-Earth orbital speed v_o.",
+            "answer": "v_e ÷ v_o = √2 (since v_e = √(2gR_E) and v_o = √(gR_E)).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1.0m for √2"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "7.1–7.6 Kepler's Laws, Universal Law of Gravitation & Variation of g",
+          "description": "Presents Kepler's three laws of planetary motion and proves the Law of Areas via angular momentum conservation. Derives Newton's Universal Law of Gravitation, shell theorem results, and exact/approximate variations of g with altitude h and depth d.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Kepler's Three Laws & Angular Momentum Proof of Law of Areas",
+            "Universal Law of Gravitation & Spherical Shell Theorem",
+            "Variation of Acceleration Due to Gravity with Altitude (h) and Depth (d)"
+          ],
+          "subtopics": [
+            "7.2 Kepler's laws",
+            "7.3 Universal law of gravitation & Superposition",
+            "7.4 The gravitational constant (Cavendish experiment)",
+            "7.5 Acceleration due to gravity of the earth",
+            "7.6 Acceleration due to gravity below and above the surface of earth"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Kepler's Three Laws & Angular Momentum Proof of Law of Areas",
+              "diagram_title": "Kepler's Three Laws of Planetary Motion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Kepler's Laws))\n    1st Law: Law of Orbits\n      All planets move in elliptical orbits\n      Sun is situated at one of the foci\n    2nd Law: Law of Areas\n      Line joining Sun to planet sweeps equal areas in equal times\n      dA ÷ dt = L ÷ (2m) = Constant (Central Force -> L conserved)\n      Faster at Perihelion, Slower at Aphelion\n    3rd Law: Law of Periods\n      T² ∝ a³ (Square of period ∝ cube of semi-major axis)\n      T² = (4π² ÷ GM_s) a³",
+              "what_to_explain": "Connect Kepler's 2nd Law directly to L = r × p conservation and show how 3rd Law determines planetary/solar masses.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Universal Law of Gravitation & Spherical Shell Theorem",
+              "diagram_title": "Gravitational Force Inside vs Outside a Uniform Spherical Shell",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  S[\"Uniform Hollow Spherical Shell (Mass M, Radius R)\"] --> L{\"Location of Point Mass m at distance r\"}\n  L -->|\"Outside Shell (r > R)\"| O[\"Attracted as if entire mass M is at centre: F = GMm ÷ r²\"]\n  L -->|\"Inside Shell (r < R)\"| I[\"Forces from all shell regions cancel completely: F = 0\"]\n  I --> D[\"Application to Solid Earth at Depth d: Outer shell exerts 0 force; only inner sphere of radius (R_E - d) pulls m\"]",
+              "what_to_explain": "Use the shell theorem to explain intuitively why g decreases linearly inside the Earth as only the interior sphere of radius R_E − d contributes.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Variation of Acceleration Due to Gravity with Altitude (h) and Depth (d)",
+              "diagram_title": "Variation of g(r) from Earth's Centre (r = 0) to Space (r > R_E)",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "plot_mathematical_graph",
+              "mermaid_kind": null,
+              "what_to_make": "Plots normalized gravity g(r) ÷ g vs normalized radial distance r ÷ R_E: linear rise g(r) = g(r ÷ R_E) from r = 0 to peak 1 at surface r = R_E, followed by inverse-square decay 1 ÷ (r ÷ R_E)² for r > R_E.",
+              "what_to_explain": "Show that g increases linearly inside the Earth, peaks at the surface r = R_E, and falls off as 1 ÷ r² outside.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  0,
+                  1.3
+                ],
+                "formulas": [],
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0,
+                    "label": "Centre (g=0)"
+                  },
+                  {
+                    "x": 1,
+                    "y": 1,
+                    "label": "Surface (g_max)"
+                  }
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      1
+                    ],
+                    "color": "#2563eb"
+                  },
+                  {
+                    "from": [
+                      1,
+                      1
+                    ],
+                    "to": [
+                      1.5,
+                      0.444
+                    ],
+                    "color": "#16a34a"
+                  },
+                  {
+                    "from": [
+                      1.5,
+                      0.444
+                    ],
+                    "to": [
+                      2,
+                      0.25
+                    ],
+                    "color": "#16a34a"
+                  },
+                  {
+                    "from": [
+                      2,
+                      0.25
+                    ],
+                    "to": [
+                      3,
+                      0.111
+                    ],
+                    "color": "#16a34a"
+                  }
+                ],
+                "vectors": [],
+                "bars": []
+              }
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Newton's Universal Law of Gravitation",
+              "definition": "Every body in the universe attracts every other body with a force which is directly proportional to the product of their masses and inversely proportional to the square of the distance between them: F = G m₁m₂ ÷ r².",
+              "si_units": "G = 6.67 × 10⁻¹¹ N m² kg⁻²"
+            },
+            {
+              "concept": "Kepler's Law of Areas",
+              "definition": "The line that joins any planet to the Sun sweeps equal areas in equal intervals of time (dA ÷ dt = L ÷ 2m = constant).",
+              "si_units": "m² s⁻¹"
+            },
+            {
+              "concept": "Kepler's Law of Periods",
+              "definition": "The square of the time period of revolution of a planet is proportional to the cube of the semi-major axis of the ellipse traced out by the planet (T² ∝ a³).",
+              "si_units": "s² and m³"
+            }
+          ],
+          "common_misconceptions": [
+            "Use the binomial approximation g(h) ≈ g(1 − 2h ÷ R_E) ONLY when h ≪ R_E; when h is comparable to R_E (e.g., h = R_E ÷ 2 in Exercise 7.15), ALWAYS use the exact formula g(h) = g R_E² ÷ (R_E + h)².",
+            "A hollow spherical shell exerts zero gravitational force on a particle inside it, but it does NOT shield the particle from external bodies outside the shell—gravitational shielding is impossible."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 131,
+              "exact_heading": "Example 7.2",
+              "problem": "Three equal masses of m kg each are fixed at the vertices of an equilateral triangle ABC. (a) What is the force acting on a mass 2m placed at the centroid G of the triangle? (b) What is the force if the mass at the vertex A is doubled? Take AG = BG = CG = 1 m.",
+              "given": "m_A = m_B = m_C = m, central mass at G = 2m, AG = BG = CG = 1 m; A lies along +y, GC is 30° below +x, GB is 30° below −x.",
+              "formula": "F = G m₁m₂ ÷ r² and Principle of Superposition F_R = F_GA + F_GB + F_GC",
+              "substitution": "F_GA = 2Gm² ĵ; F_GB = 2Gm²(−cos 30° î − sin 30° ĵ); F_GC = 2Gm²(+cos 30° î − sin 30° ĵ)",
+              "calculation": "(a) F_R = 2Gm² ĵ + 2Gm²(−cos 30° + cos 30°)î + 2Gm²(−½ − ½)ĵ = 2Gm² ĵ − 2Gm² ĵ = 0. (b) When mass at A becomes 2m, F'_GA = 4Gm² ĵ while F_GB + F_GC = −2Gm² ĵ → F'_R = 4Gm² ĵ − 2Gm² ĵ = 2Gm² ĵ.",
+              "finalAnswer": "(a) 0, (b) 2Gm² ĵ",
+              "unit": "N",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Resolves symmetric centroid forces and shows the net upward resultant when vertex A mass doubles.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  A[\"(a) Symmetric m, m, m at A, B, C\"] --> Z[\"F_GA + F_GB + F_GC = 2Gm² ĵ - 2Gm² ĵ = 0\"]\n  B[\"(b) Mass at A = 2m\"] --> R[\"F'_R = 4Gm² ĵ - 2Gm² ĵ = 2Gm² ĵ\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 137,
+              "exact_heading": "Example 7.5",
+              "problem": "The planet Mars has two moons, Phobos and Deimos. (i) Phobos has a period 7 hours, 39 minutes and an orbital radius of 9.4 × 10³ km. Calculate the mass of Mars. (ii) Assume that Earth and Mars move in circular orbits around the Sun, with the Martian orbit being 1.52 times the orbital radius of the Earth. What is the length of the Martian year in days?",
+              "given": "(i) T = 7 h 39 min = 459 min = 459 × 60 = 27540 s; R = 9.4 × 10³ km = 9.4 × 10⁶ m; G = 6.67 × 10⁻¹¹ N m² kg⁻². (ii) R_MS ÷ R_ES = 1.52; T_E = 365 days.",
+              "formula": "(i) T² = (4π² ÷ GM_m)R³ → M_m = 4π²R³ ÷ (GT²); (ii) T_M² ÷ T_E² = R_MS³ ÷ R_ES³",
+              "substitution": "(i) M_m = [4 × (3.14)² × (9.4 × 10⁶)³] ÷ [6.67 × 10⁻¹¹ × (27540)²]; (ii) T_M = (1.52)³⁄₂ × 365",
+              "calculation": "(i) M_m = (39.438 × 830.584 × 10¹⁸) ÷ (6.67 × 10⁻¹¹ × 7.5845 × 10⁸) = 3.2757 × 10²² ÷ 5.0589 × 10⁻² = 6.48 × 10²³ kg. (ii) T_M = 1.874 × 365 = 684 days.",
+              "finalAnswer": "(i) 6.48 × 10²³ kg, (ii) 684 days",
+              "unit": "kg and days",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Applies Kepler's Third Law twice: first to weigh Mars from Phobos, then to scale Mars's orbital period.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  P1[\"Phobos: T = 27540 s, R = 9.4 × 10⁶ m\"] --> M[\"M_Mars = 4π²R³ ÷ (GT²) = 6.48 × 10²³ kg\"]\n  P2[\"Orbit Ratio: R_MS ÷ R_ES = 1.52\"] --> T[\"T_Mars = (1.52)³⁄₂ × 365 = 684 days\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 142,
+              "exact_heading": "Exercise 7.15 & 7.16",
+              "problem": "A body weighs 63 N on the surface of the Earth. (a) What is the gravitational force on it due to the Earth at a height equal to half the radius of the Earth? (b) How much would a body weighing 250 N on the surface weigh halfway down to the centre of the Earth?",
+              "given": "(a) Surface weight mg = 63 N, height h = R_E ÷ 2 → r = R_E + R_E ÷ 2 = (3 ÷ 2)R_E. (b) Surface weight mg = 250 N, depth d = R_E ÷ 2.",
+              "formula": "(a) g(h) = g R_E² ÷ (R_E + h)²; (b) g(d) = g(1 − d ÷ R_E)",
+              "substitution": "(a) W(h) = 63 × [R_E ÷ (1.5 R_E)]² = 63 × (2 ÷ 3)²; (b) W(d) = 250 × (1 − ½)",
+              "calculation": "(a) W(h) = 63 × (4 ÷ 9) = 28 N. (b) W(d) = 250 × 0.5 = 125 N.",
+              "finalAnswer": "(a) 28 N, (b) 125 N",
+              "unit": "N",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Contrasts inverse-square reduction at h = R_E/2 with linear reduction at d = R_E/2.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  H[\"Height h = R_E/2: W(h) = 63 × (2/3)² = 28 N\"]\n  D[\"Depth d = R_E/2: W(d) = 250 × (1 - 1/2) = 125 N\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Prove Kepler's second law of areas from the conservation of angular momentum.",
+            "At what depth below the Earth's surface does the value of g reduce to one-fourth of its surface value?",
+            "Why is the tidal effect of the Moon on Earth greater than that of the Sun even though the Sun pulls Earth with a stronger gravitational force?",
+            "How did Cavendish's torsion-balance measurement of G enable scientists to 'weigh the Earth'?"
+          ],
+          "success_criteria": "Student proves Kepler's area law and calculates exact variations of g with altitude and depth."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "7.7–7.8 Gravitational Potential Energy, Potential & Escape Speed",
+          "description": "Derives gravitational potential energy V(r) = −GMm ÷ r by integrating inverse-square gravitational work from infinity, and defines gravitational potential U(r) = −GM ÷ r. Applies energy conservation to derive Earth's escape speed v_e = √(2gR_E) = 11.2 km s⁻¹.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Gravitational Potential Energy V(r) = −GMm ÷ r & Superposition",
+            "Gravitational Potential U(r) = −GM ÷ r vs Potential Energy",
+            "Derivation of Escape Speed v_e = √(2GM_E ÷ R_E) = √(2gR_E)"
+          ],
+          "subtopics": [
+            "7.7 Gravitational potential energy & Gravitational potential",
+            "Superposition of potential energy for multi-particle systems (Example 7.3)",
+            "7.8 Escape speed (Earth vs Moon atmosphere)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Gravitational Potential Energy V(r) = −GMm ÷ r & Superposition",
+              "diagram_title": "Calculus Derivation of Gravitational Potential Energy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  F[\"Attractive Force F(r) = GM_E m ÷ r²\"] -->|\"Integrate r₁ to r₂\"| W[\"W₁₂ = -GM_E m (1÷r₂ - 1÷r₁)\"]\n  W -->|\"Set V(∞) = 0\"| V[\"V(r) = -GM_E m ÷ r (Always Negative for Bound States)\"]\n  V -->|\"Near Surface r = R_E + h\"| A[\"ΔV ≈ mgh (Valid only for h ≪ R_E)\"]",
+              "what_to_explain": "Show why V(r) is negative when zero is chosen at infinity and how ΔV reduces to mgh near Earth's surface.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Gravitational Potential U(r) = −GM ÷ r vs Potential Energy",
+              "diagram_title": "Comparison of Gravitational Field, Potential & Potential Energy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  M[\"Source Mass M\"] --> G[\"Gravitational Field g = GM ÷ r² (Vector, N kg⁻¹)\"]\n  M --> U[\"Gravitational Potential U = -GM ÷ r (Scalar, J kg⁻¹)\"]\n  U -->|\"Multiply by Test Mass m\"| V[\"Gravitational Potential Energy V = -GMm ÷ r (Scalar, J)\"]",
+              "what_to_explain": "Highlight that gravitational potential U(r) is the potential energy per unit test mass (V ÷ m).",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Derivation of Escape Speed v_e = √(2GM_E ÷ R_E) = √(2gR_E)",
+              "diagram_title": "Energy Conservation Condition for Escaping Earth's Gravity",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  I[\"Surface Energy (r = R_E): E_i = ½mv_i² - GM_E m ÷ R_E\"] --> C{\"Can Reach ∞ with v_f ≥ 0?\"}\n  C -->|\"Minimum Escape Condition (v_f = 0 at ∞)\"| E[\"E_final(∞) = 0 + 0 = 0\"]\n  E --> S[\"½mv_e² - GM_E m ÷ R_E = 0\"]\n  S --> V[\"v_e = √(2GM_E ÷ R_E) = √(2gR_E) = 11.2 km s⁻¹\"]",
+              "what_to_explain": "Walk through setting total mechanical energy E_total = 0 to find the minimum launch speed needed to reach infinity.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Gravitational Potential Energy",
+              "definition": "The work done by an external agent in bringing a particle of mass m from infinity to a distance r from mass M without acceleration: V(r) = −GMm ÷ r (with V = 0 at r → ∞).",
+              "si_units": "joule (J)"
+            },
+            {
+              "concept": "Gravitational Potential",
+              "definition": "The gravitational potential energy of a particle of unit mass at a point in a gravitational field: U(r) = −GM ÷ r.",
+              "si_units": "J kg⁻¹"
+            },
+            {
+              "concept": "Escape Speed",
+              "definition": "The minimum initial speed required for an object projected from the surface of a planet to reach infinity and never return: v_e = √(2GM ÷ R) = √(2gR).",
+              "si_units": "m s⁻¹ (11.2 km s⁻¹ for Earth)"
+            }
+          ],
+          "common_misconceptions": [
+            "Escape speed v_e = √(2gR_E) is completely INDEPENDENT of the mass of the projected object and the angle/direction of launch (ignoring air drag).",
+            "For a system of N particles, total gravitational potential energy is the sum over ALL N(N − 1) ÷ 2 distinct pairs (e.g., 6 pairs for 4 particles at the corners of a square: 4 sides + 2 diagonals)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 135,
+              "exact_heading": "Example 7.3",
+              "problem": "Find the potential energy of a system of four particles placed at the vertices of a square of side l. Also obtain the potential at the centre of the square.",
+              "given": "Four equal masses m at corners of a square of side l; 4 side pairs separated by l; 2 diagonal pairs separated by √2 l; distance from centre to each corner r = (√2 l) ÷ 2 = l ÷ √2.",
+              "formula": "V_total = ∑ (−Gm_i m_j ÷ r_ij); U_centre = ∑ (−Gm_i ÷ r_i)",
+              "substitution": "V_total = 4 × (−Gm² ÷ l) + 2 × (−Gm² ÷ (√2 l)); U_centre = 4 × [−Gm ÷ (l ÷ √2)]",
+              "calculation": "V_total = −(2Gm² ÷ l)(2 + 1 ÷ √2) = −(2Gm² ÷ l)(2.707) = −5.41 Gm² ÷ l. U_centre = −4√2 Gm ÷ l.",
+              "finalAnswer": "V = −5.41 Gm² ÷ l; U_centre = −4√2 Gm ÷ l",
+              "unit": "J and J kg⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Counts the 4 side pairs and 2 diagonal pairs to sum gravitational potential energy.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  P[\"4 Particles on Square of Side l\"] --> S[\"4 Side Pairs (dist l): -4Gm² ÷ l\"]\n  P --> D[\"2 Diagonal Pairs (dist √2 l): -2Gm² ÷ (√2 l)\"]\n  S --> V[\"V_total = -5.41 Gm² ÷ l\"]\n  D --> V",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 136,
+              "exact_heading": "Example 7.4",
+              "problem": "Two uniform solid spheres of equal radii R, but mass M and 4M have a centre to centre separation 6R. The two spheres are held fixed. A projectile of mass m is projected from the surface of the sphere of mass M directly towards the centre of the second sphere. Obtain an expression for the minimum speed v of the projectile so that it reaches the surface of the second sphere.",
+              "given": "Sphere 1: mass M, radius R; Sphere 2: mass 4M, radius R; centre separation = 6R; launch point at r₁ = R from Sphere 1 (so 6R − R = 5R from Sphere 2).",
+              "formula": "At neutral point N (distance r from M): GMm ÷ r² = 4GMm ÷ (6R − r)²; Energy conservation from launch surface to N: E_initial = E_N",
+              "substitution": "(6R − r)² = 4r² → 6R − r = 2r → r = 2R (neutral point is 2R from M and 4R from 4M). ½mv² − GMm ÷ R − 4GMm ÷ (5R) = 0 − GMm ÷ (2R) − 4GMm ÷ (4R)",
+              "calculation": "½v² − (9 ÷ 5)(GM ÷ R) = −(3 ÷ 2)(GM ÷ R) → ½v² = (GM ÷ R)(9/5 − 3/2) = (3 ÷ 10)(GM ÷ R) → v = √[(3GM) ÷ (5R)].",
+              "finalAnswer": "v = √[(3GM) ÷ (5R)]",
+              "unit": "m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Locates the gravitational null point N first, then applies energy conservation up to N.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  N[\"Find Null Point N: GM ÷ r² = 4GM ÷ (6R - r)² -> r = 2R\"] --> E[\"Conserve Energy Surface -> N (v_N = 0)\"]\n  E --> S[\"½v² - GM/R - 4GM/(5R) = -GM/(2R) - GM/R\"]\n  S --> V[\"v = √(3GM ÷ 5R)\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 143,
+              "exact_heading": "Exercise 7.18",
+              "problem": "The escape speed of a projectile on the Earth's surface is 11.2 km s⁻¹. A body is projected out with thrice this speed. What is the speed of the body far away from the Earth? Ignore the presence of the Sun and other planets.",
+              "given": "Escape speed v_e = 11.2 km s⁻¹; launch speed v_i = 3 v_e.",
+              "formula": "Conservation of mechanical energy: ½mv_i² − ½mv_e² = ½mv_f² → v_f = √(v_i² − v_e²)",
+              "substitution": "v_f = √[(3v_e)² − v_e²] = √(8 v_e²)",
+              "calculation": "v_f = 2√2 × 11.2 km s⁻¹ = 2.8284 × 11.2 = 31.68 km s⁻¹ ≈ 31.7 km s⁻¹.",
+              "finalAnswer": "31.7",
+              "unit": "km s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Subtracts escape kinetic energy from initial kinetic energy to get residual speed at infinity.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  I[\"v_i = 3 v_e\"] --> E[\"½mv_f² = ½m(3v_e)² - ½mv_e² = ½m(8v_e²)\"]\n  E --> F[\"v_f = √8 × 11.2 = 31.7 km s⁻¹\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does the Moon have no atmosphere while the Earth retains one?",
+            "Explain why gravitational potential energy is negative when potential energy at infinity is taken as zero.",
+            "Does escape speed depend on the angle at which a rocket is launched from Earth's surface?",
+            "How much work is required to move a mass m from a distance r₁ to r₂ in Earth's gravitational field?"
+          ],
+          "success_criteria": "Student computes multi-particle potential energies and derives/applies escape velocity equations."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "7.9–7.10 Earth Satellites & Energy of an Orbiting Satellite",
+          "description": "Derives orbital speed v_o and orbital time period T for circular Earth satellites by equating gravitational attraction to centripetal force. Establishes the energy relations K = +GM_E m ÷ (2r), V = −GM_E m ÷ r, and E = −GM_E m ÷ (2r) for bound orbits.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Orbital Speed v_o = √(GM_E ÷ (R_E + h)) & Time Period of Satellites",
+            "Kinetic, Potential & Total Mechanical Energy of an Orbiting Satellite",
+            "Weightlessness in Space Satellites & Atmospheric Drag Paradox"
+          ],
+          "subtopics": [
+            "7.9 Earth satellites (Orbital speed, Time period, Near-Earth period ~85 min)",
+            "7.10 Energy of an orbiting satellite (K, V, and Total E)",
+            "Orbit transfer energy calculation (Example 7.8)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Orbital Speed v_o = √(GM_E ÷ (R_E + h)) & Time Period of Satellites",
+              "diagram_title": "Satellite Orbit Force Balance & Kepler Period Derivation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  G[\"Gravitational Pull F_g = GM_E m ÷ (R_E + h)²\"] --> EQ{\"Equate to Centripetal mv² ÷ (R_E + h)\"}\n  EQ --> VO[\"Orbital Speed v_o = √(GM_E ÷ (R_E + h))\"]\n  VO --> T[\"Period T = 2π(R_E + h) ÷ v_o = 2π √((R_E + h)³ ÷ GM_E)\"]\n  T --> NE[\"Near-Earth (h ≈ 0): T₀ = 2π √(R_E ÷ g) ≈ 85 min\"]",
+              "what_to_explain": "Walk from F_g = F_c to orbital speed v_o, period T, and the 85-minute low-Earth orbit period.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Kinetic, Potential & Total Mechanical Energy of an Orbiting Satellite",
+              "diagram_title": "Energy Ratios in a Circular Orbit of Radius r = R_E + h",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  O[\"Circular Orbit at Radius r = R_E + h\"] --> K[\"Kinetic Energy K = +GM_E m ÷ (2r) (+1x)\"]\n  O --> V[\"Potential Energy V = -GM_E m ÷ r (-2x)\"]\n  K --> E[\"Total Mechanical Energy E = K + V = -GM_E m ÷ (2r) (-1x)\"]\n  V --> E\n  E --> B[\"Escape / Binding Energy Needed = +GM_E m ÷ (2r)\"]",
+              "what_to_explain": "Drill the golden 1 : −2 : −1 ratio of (K : V : E) for every circular satellite orbit.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Weightlessness in Space Satellites & Atmospheric Drag Paradox",
+              "diagram_title": "Why Atmospheric Drag Speeds Up a Falling Satellite",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> HighOrbit: Satellite in Orbit r₁ (Total Energy E₁ = -GM_E m ÷ 2r₁)\n  HighOrbit --> DragLoss: Thin air drag dissipates energy (ΔE < 0)\n  DragLoss --> LowerOrbit: Total Energy becomes more negative -> Radius shrinks (r₂ < r₁)\n  LowerOrbit --> FasterSpeed: K = +GM_E m ÷ (2r₂) INCREASES -> Speed v_o rises!",
+              "what_to_explain": "Resolve the classic NCERT Exercise 5.5(c) / 7.6 paradox: losing total energy drops the satellite into a tighter orbit where potential energy drops twice as fast, boosting kinetic energy.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Orbital Speed of a Satellite",
+              "definition": "The uniform speed required for a satellite to maintain a circular orbit of radius r = R_E + h around the Earth: v_o = √(GM_E ÷ (R_E + h)).",
+              "si_units": "m s⁻¹ (≈ 7.92 km s⁻¹ near Earth's surface)"
+            },
+            {
+              "concept": "Total Energy of an Orbiting Satellite",
+              "definition": "The sum of kinetic and gravitational potential energies of a satellite in a circular orbit of radius r: E = K + V = GM_E m ÷ (2r) − GM_E m ÷ r = −GM_E m ÷ (2r).",
+              "si_units": "joule (J)"
+            }
+          ],
+          "common_misconceptions": [
+            "An astronaut inside an orbiting spacecraft experiences weightlessness NOT because gravity is zero at that altitude, but because both the astronaut and the spacecraft are in continuous free fall toward Earth with the exact same centripetal acceleration.",
+            "To project an already orbiting satellite out of Earth's gravitational influence requires LESS energy (+GM_E m ÷ 2r) than launching a stationary object at the same height (+GM_E m ÷ r), because the orbiting satellite already possesses kinetic energy K = GM_E m ÷ 2r."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 139,
+              "exact_heading": "Example 7.8",
+              "problem": "A 400 kg satellite is in a circular orbit of radius 2R_E about the Earth. How much energy is required to transfer it to a circular orbit of radius 4R_E? What are the changes in the kinetic and potential energies? (Take g = 9.81 m s⁻², R_E = 6.37 × 10⁶ m).",
+              "given": "m = 400 kg, r_i = 2R_E, r_f = 4R_E, g = 9.81 m s⁻², R_E = 6.37 × 10⁶ m, GM_E = g R_E².",
+              "formula": "E = −GM_E m ÷ (2r); ΔE = E_f − E_i; ΔK = −ΔE; ΔV = 2ΔE",
+              "substitution": "E_i = −GM_E m ÷ (4R_E); E_f = −GM_E m ÷ (8R_E); ΔE = E_f − E_i = +GM_E m ÷ (8R_E) = g m R_E ÷ 8",
+              "calculation": "ΔE = (9.81 × 400 × 6.37 × 10⁶) ÷ 8 = 3.124 × 10⁹ J ≈ 3.13 × 10⁹ J. Change in kinetic energy ΔK = K_f − K_i = −ΔE = −3.13 × 10⁹ J (speed decreases in higher orbit). Change in potential energy ΔV = V_f − V_i = 2ΔE = +6.25 × 10⁹ J.",
+              "finalAnswer": "Energy required ΔE = 3.13 × 10⁹ J; ΔK = −3.13 × 10⁹ J; ΔV = +6.25 × 10⁹ J",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows how raising an orbit from 2R_E to 4R_E increases total energy by ΔE, decreases KE by ΔE, and increases PE by 2ΔE.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  O[\"Orbit 2R_E -> 4R_E\"] --> DE[\"ΔE = E_f - E_i = +gmR_E ÷ 8 = +3.13 × 10⁹ J\"]\n  DE --> DK[\"ΔK = -ΔE = -3.13 × 10⁹ J\"]\n  DE --> DV[\"ΔV = +2ΔE = +6.25 × 10⁹ J\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 143,
+              "exact_heading": "Exercise 7.19",
+              "problem": "A satellite orbits the Earth at a height of 400 km above the surface. How much energy must be expended to rocket the satellite out of the Earth's gravitational influence? Mass of the satellite = 200 kg; mass of the Earth = 6.0 × 10²⁴ kg; radius of the Earth = 6.4 × 10⁶ m; G = 6.67 × 10⁻¹¹ N m² kg⁻².",
+              "given": "m = 200 kg, M_E = 6.0 × 10²⁴ kg, R_E = 6.4 × 10⁶ m, h = 400 km = 0.4 × 10⁶ m → r = R_E + h = 6.8 × 10⁶ m.",
+              "formula": "Total energy in orbit E = −GM_E m ÷ (2r); Energy needed to escape = 0 − E = +GM_E m ÷ (2r)",
+              "substitution": "Energy needed = (6.67 × 10⁻¹¹ × 6.0 × 10²⁴ × 200) ÷ (2 × 6.8 × 10⁶)",
+              "calculation": "Numerator = 8.004 × 10¹⁶; Denominator = 1.36 × 10⁷ → Energy needed = 8.004 × 10¹⁶ ÷ (1.36 × 10⁷) = 5.885 × 10⁹ J ≈ 5.89 × 10⁹ J.",
+              "finalAnswer": "5.89 × 10⁹",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Computes orbital radius r = R_E + h and evaluates binding energy |E| = GM_E m ÷ (2r).",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  R[\"r = R_E + h = 6.4×10⁶ + 0.4×10⁶ = 6.8 × 10⁶ m\"] --> E[\"Energy Needed = GM_E m ÷ (2r)\"]\n  E --> A[\"5.89 × 10⁹ J\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Show that the total energy of an orbiting satellite is negative and equal to half of its gravitational potential energy.",
+            "Why does a near-Earth satellite take approximately 85 minutes to complete one revolution?",
+            "Explain why astronauts feel weightless inside an orbiting space station.",
+            "If the radius of a satellite's circular orbit is quadrupled, by what factor does its orbital period change?"
+          ],
+          "success_criteria": "Student derives satellite orbital speed, time period, and K/V/E energy relations and solves orbit-transfer problems."
+        }
+      ]
+    }
+  ]
+}

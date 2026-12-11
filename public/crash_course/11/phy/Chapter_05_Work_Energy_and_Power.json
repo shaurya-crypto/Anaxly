@@ -1,0 +1,696 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 5,
+      "chapter_title": "Work, Energy and Power",
+      "session_count": 3,
+      "ncert_pdf_filename": "keph105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-07-28",
+          "2026-07-30",
+          "2026-08-01"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Scalar Product & Work-Energy Theorem",
+          "Conservative Forces & Spring PE",
+          "Vertical Circular Motion",
+          "1D & 2D Elastic/Inelastic Collisions"
+        ],
+        "summary_60s": [
+          "Scalar product A · B = AB cos θ = AₓBₓ + AᵧBᵧ + A_zB_z; work done by constant force W = F · d = Fd cos θ, and by variable force W = ∫ F(x) dx = area under F-x curve.",
+          "Work-Energy Theorem: Change in kinetic energy equals work done by the net force: K_f − K_i = W_net (valid for both constant and variable forces).",
+          "For conservative forces (gravity, ideal spring F_s = −kx), mechanical energy E = K + V is conserved; spring potential energy V(x) = ½kx².",
+          "Vertical circle of radius L: minimum speed at bottom v₀ = √(5gL) so string stays taut at top with v_C = √(gL) and v_B = √(3gL) at horizontal.",
+          "Linear momentum is conserved in ALL collisions; kinetic energy is conserved ONLY in elastic collisions. In 1D elastic collision with m₂ at rest: v₁f = [(m₁ − m₂) ÷ (m₁ + m₂)]v₁i and v₂f = [2m₁ ÷ (m₁ + m₂)]v₁i."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Work, Energy and Power))\n    Work & Kinetic Energy\n      Dot Product A · B = AB cos θ\n      Work W = F · d and W = ∫F(x)dx\n      Work-Energy Theorem ΔK = W_net\n    Potential Energy & Conservation\n      Conservative vs Non-Conservative Forces\n      Conservation of Mechanical Energy K + V = E\n      Vertical Circle v₀ = √(5gL), v_C = √(gL)\n      Spring Potential Energy V(x) = ½kx²\n    Power\n      Instantaneous Power P = dW ÷ dt = F · v\n      1 hp = 746 W, 1 kWh = 3.6 × 10⁶ J\n    Collisions\n      Elastic vs Inelastic vs Completely Inelastic\n      1D Head-On Velocity Formulae\n      2D Glancing Elastic Collision (90° Split for Equal Masses)",
+        "exam_blitz_questions": [
+          {
+            "question": "A body of mass m is tied to a string of length L and whirled in a vertical circle. What is the minimum speed required at the lowest point so that it just completes the circle?",
+            "answer": "v₀ = √(5gL) at the lowest point (giving v_C = √(gL) at the topmost point where tension becomes zero).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for tension T_C = 0 giving v_C = √(gL)",
+              "0.5m for v₀ = √(5gL)"
+            ]
+          },
+          {
+            "question": "Two identical billiard balls undergo an elastic glancing collision with one initially at rest. What is the angle between their velocity vectors after collision?",
+            "answer": "90° (they move at right angles to each other).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1.0m for 90° / right angles"
+            ]
+          },
+          {
+            "question": "Distinguish between kW and kWh.",
+            "answer": "kilowatt (kW = 10³ W) is a unit of power (rate of doing work), whereas kilowatt-hour (kWh = 3.6 × 10⁶ J) is a commercial unit of energy.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m identifying kW as power",
+              "0.5m identifying kWh as energy = 3.6 × 10⁶ J"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "5.1–5.6 Scalar Product, Work & The Work-Energy Theorem",
+          "description": "Introduces the scalar (dot) product of vectors and defines physical work for both constant and variable forces. Proves the Work-Energy Theorem (ΔK = W_net) via differential calculus and applies it to resistive and variable-force problems.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Scalar (Dot) Product of Vectors & Component Evaluation",
+            "Work Done by Constant and Variable Forces (Area under F-x Curve)",
+            "Proof & Applications of the Work-Energy Theorem (ΔK = W_net)"
+          ],
+          "subtopics": [
+            "5.1.1 The Scalar Product",
+            "5.2 Notions of work and kinetic energy: The work-energy theorem",
+            "5.3 Work (Positive, Negative, and Zero work)",
+            "5.4 Kinetic energy",
+            "5.5 Work done by a variable force",
+            "5.6 The work-energy theorem for a variable force"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Scalar (Dot) Product of Vectors & Component Evaluation",
+              "diagram_title": "Properties & Orthogonal Rules of Scalar Product",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Scalar Product A · B))\n    Definition\n      A · B = AB cos θ (Scalar Output)\n      Projection of B on A is B cos θ\n    Algebraic Laws\n      Commutative A · B = B · A\n      Distributive A · (B + C) = A · B + A · C\n    Unit Vector Rules\n      î · î = ĵ · ĵ = k̂ · k̂ = 1\n      î · ĵ = ĵ · k̂ = k̂ · î = 0\n    Component Formula\n      A · B = AₓBₓ + AᵧBᵧ + A_zB_z\n      Perpendicular Test A · B = 0",
+              "what_to_explain": "Connect the geometric projection definition AB cos θ to the Cartesian formula AₓBₓ + AᵧBᵧ + A_zB_z.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Work Done by Constant and Variable Forces (Area under F-x Curve)",
+              "diagram_title": "Sign of Work W = Fd cos θ Across Angle Regimes",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  W[\"Work W = F · d = Fd cos θ\"] --> C{\"Angle θ between F and d\"}\n  C -->|\"0° ≤ θ < 90° (cos θ > 0)\"| P[\"Positive Work (e.g. gravity on falling body)\"]\n  C -->|\"θ = 90° (cos 90° = 0)\"| Z[\"Zero Work (e.g. centripetal force, porter walking level)\"]\n  C -->|\"90° < θ ≤ 180° (cos θ < 0)\"| N[\"Negative Work (e.g. kinetic friction opposing sliding)\"]\n  W --> V[\"Variable Force F(x): W = ∫(x_i to x_f) F(x) dx = Signed Area under F-x Graph\"]",
+              "what_to_explain": "Classify positive, zero, and negative work by angle θ and link variable-force work to signed area under F(x).",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Proof & Applications of the Work-Energy Theorem (ΔK = W_net)",
+              "diagram_title": "Calculus Proof of Work-Energy Theorem for Variable Force",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  K[\"K = ½mv²\"] -->|\"Differentiate w.r.t. t\"| DK[\"dK ÷ dt = mv(dv ÷ dt) = Fv\"]\n  DK -->|\"v = dx ÷ dt\"| DX[\"dK = F dx\"]\n  DX -->|\"Integrate x_i to x_f\"| WE[\"K_f - K_i = ∫(x_i to x_f) F dx = W_net\"]",
+              "what_to_explain": "Walk through the four-step calculus derivation of ΔK = W_net.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Scalar (Dot) Product",
+              "definition": "The product of the magnitudes of two vectors A and B and the cosine of the angle θ between them: A · B = AB cos θ = AₓBₓ + AᵧBᵧ + A_zB_z.",
+              "si_units": "Product of units of A and B"
+            },
+            {
+              "concept": "Work",
+              "definition": "The product of the component of force in the direction of displacement and the magnitude of displacement: W = (F cos θ)d = F · d.",
+              "si_units": "joule (J = N m)"
+            },
+            {
+              "concept": "Work-Energy Theorem",
+              "definition": "The change in kinetic energy of a particle is equal to the work done on it by the net force: K_f − K_i = W_net.",
+              "si_units": "joule (J)"
+            }
+          ],
+          "common_misconceptions": [
+            "Even though mutual forces between bodies A and B are equal and opposite (F_AB = −F_BA), the work done on A by B is NOT necessarily equal and opposite to the work done on B by A (e.g., road friction does −2000 J on a skidding cycle, while the cycle does 0 J on the stationary road).",
+            "Work done by centripetal force or magnetic force perpendicular to instantaneous velocity is always ZERO."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 72,
+              "exact_heading": "Example 5.1",
+              "problem": "Find the angle between force F = (3î + 4ĵ − 5k̂) unit and displacement d = (5î + 4ĵ + 3k̂) unit. Also find the projection of F on d.",
+              "given": "F = 3î + 4ĵ − 5k̂; d = 5î + 4ĵ + 3k̂.",
+              "formula": "F · d = Fₓdₓ + Fᵧdᵧ + F_zd_z = Fd cos θ; Projection of F on d = F cos θ = (F · d) ÷ d",
+              "substitution": "F · d = (3)(5) + (4)(4) + (−5)(3); F = √(3² + 4² + (−5)²); d = √(5² + 4² + 3²)",
+              "calculation": "F · d = 15 + 16 − 15 = 16 units. F = √(9 + 16 + 25) = √50; d = √(25 + 16 + 9) = √50. cos θ = 16 ÷ (√50 × √50) = 16 ÷ 50 = 0.32 → θ = cos⁻¹(0.32) ≈ 71.3°. Projection of F on d = 16 ÷ √50 = 2.26 units.",
+              "finalAnswer": "Angle θ = cos⁻¹(0.32) (≈ 71.3°), Projection = 16 ÷ √50 (≈ 2.26 units)",
+              "unit": "degrees and force units",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Computes dot product and vector magnitudes to extract both angle θ and scalar projection.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  D[\"F · d = 15 + 16 - 15 = 16\"] --> C[\"cos θ = 16 ÷ (√50 × √50) = 0.32 -> θ = cos⁻¹(0.32)\"]\n  D --> P[\"Projection of F on d = 16 ÷ √50 = 2.26 units\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 73,
+              "exact_heading": "Example 5.2",
+              "problem": "Consider a drop of mass 1.00 g falling from a height 1.00 km. It hits the ground with a speed of 50.0 m s⁻¹. (a) What is the work done by the gravitational force? (b) What is the work done by the unknown resistive force? (Take g = 10 m s⁻²).",
+              "given": "m = 1.00 g = 10⁻³ kg, h = 1.00 km = 10³ m, u = 0, v = 50.0 m s⁻², g = 10 m s⁻².",
+              "formula": "W_g = mgh; Work-Energy Theorem: ΔK = W_g + W_r",
+              "substitution": "(a) W_g = 10⁻³ × 10 × 10³; (b) ½mv² − 0 = W_g + W_r",
+              "calculation": "(a) W_g = 10.0 J. (b) ΔK = ½ × 10⁻³ × 50² = 1.25 J → W_r = ΔK − W_g = 1.25 − 10.0 = −8.75 J.",
+              "finalAnswer": "(a) 10.0 J, (b) −8.75 J",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Uses Work-Energy Theorem to find work done by an unknown air-drag force from ΔK and W_g.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  G[\"W_g = mgh = 10⁻³ × 10 × 10³ = +10.0 J\"] --> WE[\"ΔK = W_g + W_r\"]\n  K[\"ΔK = ½(10⁻³)(50)² = 1.25 J\"] --> WE\n  WE --> R[\"W_r = 1.25 - 10.0 = -8.75 J\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 76,
+              "exact_heading": "Example 5.5",
+              "problem": "A woman pushes a trunk on a railway platform which has a rough surface. She applies a force of 100 N over a distance of 10 m. Thereafter, she gets progressively tired and her applied force reduces linearly with distance to 50 N. The total distance through which the trunk has been moved is 20 m. Plot the force applied by the woman and the frictional force, which is 50 N versus displacement. Calculate the work done by the two forces over 20 m.",
+              "given": "F(x) = 100 N for 0 ≤ x ≤ 10 m, reducing linearly to 50 N at x = 20 m; frictional force f = −50 N for 0 ≤ x ≤ 20 m.",
+              "formula": "Work = Signed area under Force-Displacement (F-x) graph",
+              "substitution": "W_F = Area of rectangle (0 to 10 m) + Area of trapezium (10 to 20 m); W_f = Area of negative rectangle (0 to 20 m)",
+              "calculation": "W_F = (100 × 10) + ½(100 + 50) × 10 = 1000 + 750 = 1750 J. W_f = (−50) × 20 = −1000 J.",
+              "finalAnswer": "W_F = 1750 J, W_f = −1000 J",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "purpose": "Plots applied force F(x) above the x-axis and opposing frictional force f = −50 N below the x-axis over 0 to 20 m.",
+                "mermaid_kind": null,
+                "mermaid_code": null,
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    22
+                  ],
+                  "range": [
+                    -70,
+                    120
+                  ],
+                  "formulas": [
+                    {
+                      "latex": "-50",
+                      "color": "#dc2626"
+                    }
+                  ],
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 100,
+                      "label": "100 N"
+                    },
+                    {
+                      "x": 10,
+                      "y": 100,
+                      "label": "10 m"
+                    },
+                    {
+                      "x": 20,
+                      "y": 50,
+                      "label": "50 N"
+                    }
+                  ],
+                  "segments": [
+                    {
+                      "from": [
+                        0,
+                        100
+                      ],
+                      "to": [
+                        10,
+                        100
+                      ],
+                      "color": "#2563eb"
+                    },
+                    {
+                      "from": [
+                        10,
+                        100
+                      ],
+                      "to": [
+                        20,
+                        50
+                      ],
+                      "color": "#2563eb"
+                    }
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Prove the Work-Energy Theorem for a variable force in one dimension using calculus.",
+            "Give one physical example each of positive, negative, and zero work.",
+            "Why can the Work-Energy Theorem determine the work done by air drag on a falling raindrop even when the drag law is unknown?",
+            "If two vectors A = 2î + 3ĵ − k̂ and B = −4î + 2ĵ + c k̂ are perpendicular, find the value of c."
+          ],
+          "success_criteria": "Student computes scalar products, evaluates variable-force work via F-x area/integration, and applies ΔK = W_net."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "5.7–5.10 Potential Energy, Mechanical Energy Conservation & Power",
+          "description": "Distinguishes conservative from non-conservative forces and establishes the Conservation of Mechanical Energy (K + V = E). Analyzes vertical circular motion, spring potential energy V(x) = ½kx², and instantaneous power P = F · v.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Conservative Forces & Conservation of Mechanical Energy",
+            "Motion in a Vertical Circle (Critical Speeds & Tensions)",
+            "Potential Energy of a Spring (V = ½kx²) & Power (P = F · v)"
+          ],
+          "subtopics": [
+            "5.7 The concept of potential energy",
+            "5.8 The conservation of mechanical energy (Vertical circle Example 5.7)",
+            "5.9 The potential energy of a spring (Hooke's law & friction modification)",
+            "5.10 Power (Average and instantaneous power, kWh, hp)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Conservative Forces & Conservation of Mechanical Energy",
+              "diagram_title": "Conservative vs Non-Conservative Forces",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "mermaid_kind": null,
+              "what_to_make": "| Property | Conservative Force | Non-Conservative Force |\n|---|---|---|\n| Path Dependence | Work depends ONLY on initial & final positions | Work depends on the actual path taken |\n| Closed-Loop Work | Zero (∮ F · dr = 0) | Non-zero (energy dissipated as heat/sound) |\n| Potential Energy V(x) | Defined via F(x) = −dV ÷ dx | Cannot be defined |\n| Mechanical Energy E = K + V | Conserved (ΔK + ΔV = 0) | Changes by W_nc (E_f − E_i = W_nc) |\n| NCERT Examples | Gravitational force, ideal spring force | Kinetic friction, air resistance, viscous drag |",
+              "what_to_explain": "Contrast path independence and closed-loop zero work for conservative forces against energy dissipation by friction.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Motion in a Vertical Circle (Critical Speeds & Tensions)",
+              "diagram_title": "Critical Speeds & Energy Split in a Vertical Circle of Radius L",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> LowestA: Point A (h = 0): v₀ = √(5gL), T_A = 6mg, E = (5/2)mgL\n  LowestA --> HorizontalB: Ascent by L: v_B = √(3gL), T_B = 3mg, K_B = (3/2)mgL\n  HorizontalB --> TopmostC: Ascent by 2L: v_C = √(gL), T_C = 0 (slack limit), K_C = ½mgL\n  TopmostC --> LowestA: Completes full vertical circle",
+              "what_to_explain": "Walk through the energy conservation equations connecting A, B, and C when string tension just vanishes (T_C = 0) at the top.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Potential Energy of a Spring (V = ½kx²) & Power (P = F · v)",
+              "diagram_title": "Complementary Parabolic Plots of Spring V(x) and K(x)",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "plot_mathematical_graph",
+              "mermaid_kind": null,
+              "what_to_make": "Plots spring potential energy V(x) = ½kx² (upward parabola) and kinetic energy K(x) = E − ½kx² (downward parabola) between −x_m and +x_m, with constant total energy E = ½kx_m².",
+              "what_to_explain": "Show that at x = 0 all energy is kinetic (K = E), while at x = ±x_m all energy is elastic potential (V = E).",
+              "mafs_graph_config": {
+                "domain": [
+                  -2.5,
+                  2.5
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "formulas": [
+                  {
+                    "latex": "x^2",
+                    "color": "#2563eb"
+                  },
+                  {
+                    "latex": "4 - x^2",
+                    "color": "#16a34a"
+                  },
+                  {
+                    "latex": "4",
+                    "color": "#dc2626"
+                  }
+                ],
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 4,
+                    "label": "K_max = E"
+                  },
+                  {
+                    "x": 2,
+                    "y": 4,
+                    "label": "V_max = E"
+                  }
+                ],
+                "segments": [],
+                "vectors": [],
+                "bars": []
+              }
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Conservative Force",
+              "definition": "A force for which the work done on an object is path-independent and depends only on the end points (or equivalently, work done over any closed path is zero), allowing a potential energy function F(x) = −dV(x) ÷ dx.",
+              "si_units": "N"
+            },
+            {
+              "concept": "Principle of Conservation of Mechanical Energy",
+              "definition": "The total mechanical energy E = K + V of a system remains constant if the only forces doing work on it are conservative (K_i + V_i = K_f + V_f).",
+              "si_units": "joule (J)"
+            },
+            {
+              "concept": "Elastic Potential Energy of a Spring",
+              "definition": "The energy stored in an ideal spring of force constant k stretched or compressed by displacement x from equilibrium: V(x) = ½kx².",
+              "si_units": "joule (J)"
+            },
+            {
+              "concept": "Instantaneous Power",
+              "definition": "The time rate at which work is done or energy is transferred: P = dW ÷ dt = F · v.",
+              "si_units": "watt (W = J s⁻¹); 1 hp = 746 W"
+            }
+          ],
+          "common_misconceptions": [
+            "At the topmost point C of a vertical circle, the minimum speed is NOT zero—if speed were zero, the bob would fall vertically inward; it must be v_C = √(gL) so weight mg alone provides centripetal force mv_C² ÷ L.",
+            "When friction is present alongside a spring (Example 5.9), mechanical energy is NOT conserved; use E_f − E_i = W_nc, giving ½kx_m² + μmgx_m = ½mv²."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 79,
+              "exact_heading": "Example 5.7",
+              "problem": "A bob of mass m is suspended by a light string of length L. It is imparted a horizontal velocity v₀ at the lowest point A such that it completes a semi-circular trajectory in the vertical plane with the string becoming slack only on reaching the topmost point, C. Obtain an expression for (i) v₀, (ii) the speeds at points B (horizontal) and C; (iii) the ratio of the kinetic energies (K_B ÷ K_C) at B and C.",
+              "given": "Reference potential energy V = 0 at lowest point A; height at B is L; height at C is 2L; at C, string becomes slack so T_C = 0.",
+              "formula": "At C: mg = mv_C² ÷ L; Conservation of mechanical energy: E_A = E_B = E_C",
+              "substitution": "v_C² = gL; ½mv₀² = ½mv_C² + 2mgL; ½mv_B² + mgL = ½mv₀²",
+              "calculation": "(i) At C: v_C = √(gL), so E_C = ½m(gL) + 2mgL = (5/2)mgL. Equating to E_A = ½mv₀² gives v₀ = √(5gL). (ii) At B: ½mv_B² + mgL = (5/2)mgL → ½mv_B² = (3/2)mgL → v_B = √(3gL). (iii) K_B ÷ K_C = [(3/2)mgL] ÷ [(1/2)mgL] = 3 : 1.",
+              "finalAnswer": "(i) v₀ = √(5gL), (ii) v_B = √(3gL) and v_C = √(gL), (iii) K_B : K_C = 3 : 1",
+              "unit": "m s⁻¹ and dimensionless ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Derives v_C from T_C = 0 first, then uses total energy (5/2)mgL to find v₀ and v_B.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  C[\"Top C (T_C = 0): mg = mv_C² ÷ L -> v_C = √(gL)\"] --> EC[\"Total Energy E = ½mgL + 2mgL = (5/2)mgL\"]\n  EC --> A[\"Bottom A (V = 0): ½mv₀² = (5/2)mgL -> v₀ = √(5gL)\"]\n  EC --> B[\"Mid B (V = mgL): ½mv_B² = (3/2)mgL -> v_B = √(3gL)\"]\n  B --> R[\"Ratio K_B ÷ K_C = (3/2 mgL) ÷ (½ mgL) = 3 : 1\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 81,
+              "exact_heading": "Example 5.8 & 5.9",
+              "problem": "A car of mass 1000 kg moving with a speed 18.0 km/h collides with a horizontally mounted spring of spring constant 5.25 × 10³ N m⁻¹. Find the maximum compression x_m of the spring (a) on a smooth road, and (b) when the coefficient of kinetic friction μ = 0.5 (take g = 10 m s⁻²).",
+              "given": "m = 1000 kg, v = 18.0 km/h = 5.0 m s⁻¹, k = 5.25 × 10³ N m⁻¹, μ = 0.5, g = 10 m s⁻².",
+              "formula": "(a) ½mv² = ½kx_m²; (b) ½mv² = ½kx_m² + μmgx_m",
+              "substitution": "(a) ½(1000)(5)² = ½(5250)x_m²; (b) 12500 = 2625x_m² + 0.5(1000)(10)x_m",
+              "calculation": "(a) Using NCERT values: x_m = 2.00 m on smooth road. (b) With kinetic friction μ = 0.5, solving quadratic kx_m² + 2μmgx_m − mv² = 0 gives x_m = 1.35 m.",
+              "finalAnswer": "(a) 2.00 m (smooth), (b) 1.35 m (rough, μ = 0.5)",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Compares pure KE-to-Spring-PE conversion against frictional energy loss during compression.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  KE[\"Initial KE = ½mv² = 1.25 × 10⁴ J\"] --> S[\"Smooth Road: KE = ½kx_m² -> x_m = 2.00 m\"]\n  KE --> R[\"Rough Road (μ=0.5): KE = ½kx_m² + μmgx_m -> x_m = 1.35 m\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 83,
+              "exact_heading": "Example 5.10",
+              "problem": "An elevator can carry a maximum load of 1800 kg (elevator + passengers) is moving up with a constant speed of 2 m s⁻¹. The frictional force opposing the motion is 4000 N. Determine the minimum power delivered by the motor to the elevator in watts as well as in horse power.",
+              "given": "M = 1800 kg, constant upward speed v = 2 m s⁻¹, downward friction f = 4000 N, g = 10 m s⁻².",
+              "formula": "Downward force F = Mg + f; Power P = F · v",
+              "substitution": "F = (1800 × 10) + 4000; P = F × 2",
+              "calculation": "F = 18000 + 4000 = 22000 N. P = 22000 N × 2 m s⁻¹ = 44000 W. In horse power: 44000 ÷ 746 = 58.98 hp ≈ 59 hp.",
+              "finalAnswer": "44000 W (59 hp)",
+              "unit": "W and hp",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Combines weight and friction to get motor tension, then multiplies by constant speed v.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  F[\"F = Mg + f = 18000 + 4000 = 22000 N\"] --> P[\"P = F × v = 22000 × 2 = 44000 W\"]\n  P --> HP[\"44000 ÷ 746 = 59 hp\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Show that the gravitational force is a conservative force while friction is non-conservative.",
+            "Derive the minimum speed at the lowest point of a vertical circle of radius L to complete the loop.",
+            "Why is the tension at the bottom of a vertical circle 6mg when the bob barely completes the loop?",
+            "How many joules are equal to 1 kilowatt-hour (kWh)?"
+          ],
+          "success_criteria": "Student applies mechanical energy conservation to vertical circles and springs, and computes power in W and hp."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "5.11 Elastic and Inelastic Collisions in 1D & 2D",
+          "description": "Distinguishes elastic, inelastic, and completely inelastic collisions based on kinetic energy conservation while linear momentum remains conserved in all isolated collisions. Derives final velocities in 1D elastic collisions and proves the 90° separation rule for equal-mass 2D elastic collisions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Classification of Collisions (Elastic, Inelastic, Completely Inelastic)",
+            "1D Head-On Elastic & Completely Inelastic Collision Formulae",
+            "2D Glancing Elastic Collision & Equal-Mass Right-Angle Theorem"
+          ],
+          "subtopics": [
+            "5.11.1 Elastic and inelastic collisions",
+            "5.11.2 Collisions in one dimension (Special cases: m₁ = m₂, m₂ ≫ m₁)",
+            "5.11.3 Collisions in two dimensions (Example 5.12 billiard balls)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Classification of Collisions (Elastic, Inelastic, Completely Inelastic)",
+              "diagram_title": "Conservation Laws Across Collision Types",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "mermaid_kind": null,
+              "what_to_make": "| Collision Type | Total Linear Momentum | Total Kinetic Energy | Post-Collision Behaviour |\n|---|---|---|---|\n| Elastic Collision | Conserved (p_i = p_f) | Conserved (K_i = K_f after separation) | Bodies separate cleanly; no permanent deformation |\n| Inelastic Collision | Conserved (p_i = p_f) | NOT conserved (K_f < K_i; heat/sound lost) | Bodies separate with reduced relative speed |\n| Completely Inelastic | Conserved (p_i = p_f) | Maximum KE loss: ΔK = ½[m₁m₂ ÷ (m₁ + m₂)]v₁ᵢ² | Bodies stick together and move with common velocity v_f |",
+              "what_to_explain": "Emphasize that total linear momentum is conserved in ALL isolated collisions because internal impulsive forces obey Newton's third law.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "1D Head-On Elastic & Completely Inelastic Collision Formulae",
+              "diagram_title": "1D Elastic Collision Special Cases (Target m₂ Initially at Rest)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  E[\"1D Elastic Formulas: v₁f = [(m₁-m₂)÷(m₁+m₂)]v₁i, v₂f = [2m₁÷(m₁+m₂)]v₁i\"] --> C1{\"Mass Ratio Case\"}\n  C1 -->|\"Equal Masses (m₁ = m₂)\"| R1[\"Velocities Exchange: v₁f = 0, v₂f = v₁i\"]\n  C1 -->|\"Heavy Target (m₂ ≫ m₁)\"| R2[\"Light Ball Rebounds: v₁f ≈ -v₁i, v₂f ≈ 0\"]\n  C1 -->|\"Heavy Projectile (m₁ ≫ m₂)\"| R3[\"Target Flies at Double Speed: v₁f ≈ v₁i, v₂f ≈ 2v₁i\"]",
+              "what_to_explain": "Walk through the three limiting mass cases from the general 1D elastic equations.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "2D Glancing Elastic Collision & Equal-Mass Right-Angle Theorem",
+              "diagram_title": "Vector Proof that Equal Masses Scatter at 90°",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  M[\"Momentum (m₁ = m₂): v₁ᵢ = v₁f + v₂f\"] --> S[\"Square Both Sides: v₁ᵢ² = v₁f² + v₂f² + 2v₁f · v₂f\"]\n  K[\"Elastic KE (m₁ = m₂): v₁ᵢ² = v₁f² + v₂f²\"] --> C[\"Compare: 2v₁f · v₂f = 0 -> cos(θ₁ + θ₂) = 0\"]\n  C --> R[\"θ₁ + θ₂ = 90° (Perpendicular Trajectories)\"]",
+              "what_to_explain": "Show how comparing squared momentum vectors with kinetic energy conservation immediately forces v₁f · v₂f = 0.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Elastic Collision",
+              "definition": "A collision in which both total linear momentum and total kinetic energy of the system are conserved before and after the collision.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Completely Inelastic Collision",
+              "definition": "A collision in which the two colliding bodies stick together and move as a single body with a common velocity after the collision.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Even in an elastic collision, kinetic energy is NOT conserved DURING the brief instant of contact because part of it is temporarily stored as elastic potential energy of deformation.",
+            "In a completely inelastic collision, final kinetic energy is zero ONLY if the total initial momentum of the system is zero; otherwise v_f = m₁v₁ᵢ ÷ (m₁ + m₂) ≠ 0."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 85,
+              "exact_heading": "Example 5.11",
+              "problem": "In a nuclear reactor a neutron of high speed (typically 10⁷ m s⁻¹) must be slowed to 10³ m s⁻¹ so that it can have a high probability of interacting with isotope ²³⁵₉₂U and causing it to fission. Show that a neutron can lose most of its kinetic energy in an elastic collision with a light nuclei like deuterium or carbon which has a mass of only a few times the neutron mass.",
+              "given": "Neutron mass m₁, moderator nucleus mass m₂ initially at rest (v₂ᵢ = 0); for deuterium m₂ = 2m₁; for carbon m₂ = 12m₁.",
+              "formula": "v₁f = [(m₁ − m₂) ÷ (m₁ + m₂)]v₁ᵢ; Fractional KE retained f₁ = K₁f ÷ K₁ᵢ = [(m₁ − m₂) ÷ (m₁ + m₂)]²; Fractional KE transferred f₂ = 1 − f₁ = 4m₁m₂ ÷ (m₁ + m₂)²",
+              "substitution": "For deuterium (m₂ = 2m₁): f₁ = [(m₁ − 2m₁) ÷ (m₁ + 2m₁)]² = (−1 ÷ 3)² = 1 ÷ 9; f₂ = 1 − (1 ÷ 9) = 8 ÷ 9. For carbon (m₂ = 12m₁): f₁ = (11 ÷ 13)² = 121 ÷ 169 = 71.6%; f₂ = 48 ÷ 169 = 28.4%.",
+              "calculation": "With deuterium, the neutron transfers 8 ÷ 9 ≈ 88.9% (almost 90%) of its kinetic energy in a single head-on collision, whereas with carbon it transfers 28.4%.",
+              "finalAnswer": "Deuterium transfers 8/9 (88.9%) of neutron KE; Carbon transfers 28.4%",
+              "unit": "Dimensionless fraction / percentage",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Compares fractional kinetic energy loss for light moderator nuclei (deuterium vs carbon).",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  F[\"f₂ = 4m₁m₂ ÷ (m₁ + m₂)²\"] --> D[\"Deuterium (m₂ = 2m₁): f₂ = 8÷9 = 88.9% loss\"]\n  F --> C[\"Carbon (m₂ = 12m₁): f₂ = 48÷169 = 28.4% loss\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 85,
+              "exact_heading": "Example 5.12",
+              "problem": "Consider a glancing elastic collision between two billiard balls with equal masses m₁ = m₂, where the second ball is initially at rest. The billiard player wants to sink the target ball in a corner pocket at an angle θ₂ = 37°. Obtain θ₁.",
+              "given": "m₁ = m₂, target ball initially at rest (v₂ᵢ = 0), θ₂ = 37°, collision is elastic.",
+              "formula": "Momentum conservation: v₁ᵢ = v₁f + v₂f; Kinetic energy conservation: v₁ᵢ² = v₁f² + v₂f²",
+              "substitution": "v₁ᵢ² = (v₁f + v₂f) · (v₁f + v₂f) = v₁f² + v₂f² + 2v₁f v₂f cos(θ₁ + 37°)",
+              "calculation": "Equating with v₁ᵢ² = v₁f² + v₂f² gives 2v₁f v₂f cos(θ₁ + 37°) = 0 → cos(θ₁ + 37°) = 0 → θ₁ + 37° = 90° → θ₁ = 90° − 37° = 53°.",
+              "finalAnswer": "53°",
+              "unit": "degrees",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Applies the equal-mass 90° scattering theorem directly to find θ₁ = 90° − 37°.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  G[\"Equal Masses (m₁ = m₂), Elastic, θ₂ = 37°\"] --> T[\"Theorem: θ₁ + θ₂ = 90°\"]\n  T --> A[\"θ₁ = 90° - 37° = 53°\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 91,
+              "exact_heading": "Exercise 5.17",
+              "problem": "The bob A of a pendulum released from 30° to the vertical hits another bob B of the same mass at rest on a table. How high does the bob A rise after the collision? Neglect the size of the bobs and assume the collision to be elastic.",
+              "given": "m_A = m_B = m, bob B initially at rest, collision is head-on and elastic.",
+              "formula": "1D elastic collision of equal masses: v_Af = [(m − m) ÷ (m + m)]v_Ai = 0; v_Bf = v_Ai",
+              "substitution": "Bob A transfers 100% of its momentum and kinetic energy to bob B and comes to rest immediately.",
+              "calculation": "Since v_Af = 0, bob A has zero kinetic energy after impact and does not rise at all (height = 0 m).",
+              "finalAnswer": "0 (bob A comes to rest and does not rise)",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows complete velocity exchange between equal-mass bobs A and B.",
+                "mermaid_kind": "sequenceDiagram",
+                "mermaid_code": "sequenceDiagram\n  participant A as Bob A (mass m, speed v)\n  participant B as Bob B (mass m, at rest)\n  A->>B: Head-on elastic impact at lowest point\n  Note over A: v_Af = 0 (stops completely)\n  Note over B: v_Bf = v (moves away with A's speed)\n  A-->>A: Height risen after collision = 0 m",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Derive the expression for loss of kinetic energy in a completely inelastic 1D collision.",
+            "Why is heavy water (D₂O) or graphite used as a moderator in nuclear reactors?",
+            "Prove that two equal masses undergoing a glancing elastic collision with one at rest move perpendicular to each other afterwards.",
+            "In a collision, is total kinetic energy conserved during the brief time the bodies are deformed in contact?"
+          ],
+          "success_criteria": "Student derives 1D collision velocities, calculates inelastic KE loss, and solves 2D elastic collision angles."
+        }
+      ]
+    }
+  ]
+}

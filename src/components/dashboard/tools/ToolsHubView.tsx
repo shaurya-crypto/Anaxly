@@ -8,6 +8,7 @@ import {
   STUDY_TOOLS_CATALOG,
   StudyToolDefinition,
   ToolCategory,
+  getArtifactOpenHref,
   getToolHref,
   listPersistedToolArtifacts,
 } from '@/lib/tools/toolsCatalog'
@@ -42,11 +43,40 @@ export function ToolsHubView({
   const [benchOpen, setBenchOpen] = useState(false)
 
   useEffect(() => {
+    let active = true
     const next: Partial<Record<CanonicalToolSlug, PersistedToolArtifact[]>> = {}
     for (const tool of STUDY_TOOLS_CATALOG) {
       next[tool.slug] = listPersistedToolArtifacts(userId, tool.slug)
     }
     setSavedMap(next)
+
+    // Hydrate from DB so saved decks, flowcharts, and practice papers appear across devices
+    fetch('/api/tools/artifacts?limit=40')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data || !Array.isArray(data.artifacts)) return
+        const merged: Partial<Record<CanonicalToolSlug, PersistedToolArtifact[]>> = {}
+        for (const tool of STUDY_TOOLS_CATALOG) {
+          const byId = new Map<string, PersistedToolArtifact>()
+          for (const localItem of next[tool.slug] || []) {
+            byId.set(localItem.id, localItem)
+          }
+          for (const dbItem of data.artifacts as PersistedToolArtifact[]) {
+            if (dbItem.toolSlug === tool.slug) {
+              byId.set(dbItem.id, dbItem)
+            }
+          }
+          merged[tool.slug] = Array.from(byId.values()).sort(
+            (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          )
+        }
+        setSavedMap(merged)
+      })
+      .catch(() => {})
+
+    return () => {
+      active = false
+    }
   }, [userId])
 
   const heroLeft = STUDY_TOOLS_CATALOG.find((t) => t.featured === 'hero-left')!
@@ -67,11 +97,6 @@ export function ToolsHubView({
     <section aria-labelledby="study-tools-heading" className="space-y-5">
       <SectionHeader
         title={<span id="study-tools-heading">Study tools</span>}
-        description={
-          compact
-            ? undefined
-            : `${classLevel || 'CBSE'} exam and visual workspaces`
-        }
         action={
           compact ? (
             <Link
@@ -87,17 +112,7 @@ export function ToolsHubView({
               <span>All tools</span>
               <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_forward</span>
             </Link>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setBenchOpen((v) => !v)}
-              aria-expanded={benchOpen}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-ink-secondary transition-colors hover:bg-canvas-soft hover:text-ink-primary active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-lg">deployed_code</span>
-              <span>{benchOpen ? 'Hide interactive desk' : 'Interactive desk figure'}</span>
-            </button>
-          )
+          ) : undefined
         }
       />
 
@@ -212,81 +227,121 @@ function ToolCard({
   const latestSaved = saved[0] || null
   const pricing = getToolTokenPricing(tool.slug)
   const plural = (n: number) => `${n} ${n === 1 ? 'token' : 'tokens'}`
-  const tokenLabel =
-    tool.slug === 'sketch-pad'
-      ? 'Free · scan 1 token'
-      : tool.slug === '3d-models'
-      ? `Free · live ${pricing.liveTokensPerMin}/min`
-      : `${plural(pricing.generateTokens)} · live ${pricing.liveTokensPerMin}/min`
+  const tokenLabel = tool.comingSoon
+    ? 'Coming soon'
+    : tool.slug === 'sketch-pad'
+    ? 'Free · scan 1 token'
+    : tool.slug === 'last-minute-revision'
+    ? `Free · live ${pricing.liveTokensPerMin}/min`
+    : tool.slug === '3d-models'
+    ? `Free · live ${pricing.liveTokensPerMin}/min`
+    : `${plural(pricing.generateTokens)} · live ${pricing.liveTokensPerMin}/min`
   // Sentence case without breaking acronyms like "3D".
-  const openLabel = `Open ${tool.shortLabel.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())}`
+  const openLabel = tool.comingSoon
+    ? 'Coming soon'
+    : `Open ${tool.shortLabel.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())}`
 
-  return (
-    <div className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_2px_rgba(31,56,82,0.04)] transition-[border-color,box-shadow] duration-150 hover:border-border-strong hover:shadow-soft">
-      <Link
-        href={href}
-        className={`flex flex-1 flex-col ${wide ? 'lg:flex-row' : ''} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-warm active:scale-[0.995] transition-transform duration-100`}
+  const cardInner = (
+    <>
+      {/* Artwork Frame */}
+      <div
+        className={`relative w-full shrink-0 overflow-hidden border-b border-border-subtle bg-canvas-soft ${
+          featured
+            ? 'aspect-[16/8.5] lg:aspect-auto lg:min-h-[240px] lg:flex-1'
+            : wide
+            ? 'aspect-[16/9] lg:aspect-[16/10] lg:w-[38%] lg:border-b-0 lg:border-r'
+            : 'aspect-[16/9]'
+        }`}
       >
-        {/* Artwork Frame */}
-        <div
-          className={`relative w-full shrink-0 overflow-hidden border-b border-border-subtle bg-canvas-soft ${
-            featured
-              ? 'aspect-[16/8.5] lg:aspect-auto lg:min-h-[240px] lg:flex-1'
-              : wide
-              ? 'aspect-[16/9] lg:aspect-[16/10] lg:w-[38%] lg:border-b-0 lg:border-r'
-              : 'aspect-[16/9]'
+        <img
+          src={tool.imageSrc}
+          alt={tool.imageAlt}
+          loading={featured ? 'eager' : 'lazy'}
+          className={`h-full w-full object-cover transition-transform duration-300 ease-out ${
+            tool.comingSoon ? 'opacity-80 grayscale-[20%]' : 'group-hover:scale-[1.025]'
           }`}
-        >
-          <img
-            src={tool.imageSrc}
-            alt={tool.imageAlt}
-            loading={featured ? 'eager' : 'lazy'}
-            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.025]"
-          />
-        </div>
+        />
+      </div>
 
-        {/* Copy Body */}
-        <div className={`flex flex-col justify-between gap-4 p-5 ${featured ? '' : 'flex-1'} ${wide ? 'lg:justify-center lg:p-8' : ''}`}>
-          <div className={`space-y-2 ${wide ? 'max-w-2xl' : ''}`}>
-            {/* Meta row sits under the artwork so labels never fight busy illustrations */}
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium text-ink-muted">
-              <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden="true" className="material-symbols-outlined text-sm text-primary">
-                  {tool.icon}
-                </span>
-                <span className="tabular-nums">{tool.metaLabel}</span>
+      {/* Copy Body */}
+      <div className={`flex flex-col justify-between gap-4 p-5 ${featured ? '' : 'flex-1'} ${wide ? 'lg:justify-center lg:p-8' : ''}`}>
+        <div className={`space-y-2 ${wide ? 'max-w-2xl' : ''}`}>
+          {/* Meta row sits under the artwork so labels never fight busy illustrations */}
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium text-ink-muted">
+            <span className="inline-flex items-center gap-1.5">
+              <span aria-hidden="true" className="material-symbols-outlined text-sm text-primary">
+                {tool.icon}
               </span>
-              <span className="rounded-md bg-canvas-soft px-2 py-0.5 tabular-nums text-ink-secondary">{tokenLabel}</span>
-            </div>
-            <h3 className={`font-editorial leading-snug text-ink-primary group-hover:text-primary transition-colors ${featured ? 'text-xl md:text-2xl' : 'text-lg'}`}>
-              {tool.title}
-            </h3>
-            <p className="text-sm leading-relaxed text-ink-secondary">{tool.description}</p>
-          </div>
-
-          <div className="flex items-center justify-between pt-1 text-sm font-medium text-primary">
-            <span>{openLabel}</span>
+              <span className="tabular-nums">{tool.metaLabel}</span>
+            </span>
             <span
-              aria-hidden="true"
-              className="material-symbols-outlined text-lg transition-transform duration-200 group-hover:translate-x-0.5"
+              className={`rounded-md px-2 py-0.5 tabular-nums ${
+                tool.comingSoon
+                  ? 'border border-border-subtle bg-canvas-soft text-ink-muted'
+                  : 'bg-canvas-soft text-ink-secondary'
+              }`}
             >
-              arrow_forward
+              {tokenLabel}
             </span>
           </div>
+          <h3
+            className={`font-editorial leading-snug text-ink-primary transition-colors ${
+              tool.comingSoon ? '' : 'group-hover:text-primary'
+            } ${featured ? 'text-xl md:text-2xl' : 'text-lg'}`}
+          >
+            {tool.title}
+          </h3>
+          <p className="text-sm leading-relaxed text-ink-secondary">{tool.description}</p>
         </div>
-      </Link>
+
+        <div className={`flex items-center justify-between pt-1 text-sm font-medium ${tool.comingSoon ? 'text-ink-muted' : 'text-primary'}`}>
+          <span>{openLabel}</span>
+          <span
+            aria-hidden="true"
+            className={`material-symbols-outlined text-lg ${
+              tool.comingSoon ? '' : 'transition-transform duration-200 group-hover:translate-x-0.5'
+            }`}
+          >
+            {tool.comingSoon ? 'schedule' : 'arrow_forward'}
+          </span>
+        </div>
+      </div>
+    </>
+  )
+
+  return (
+    <div
+      className={`group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_2px_rgba(31,56,82,0.04)] transition-[border-color,box-shadow] duration-150 ${
+        tool.comingSoon ? 'opacity-90' : 'hover:border-border-strong hover:shadow-soft'
+      }`}
+    >
+      {tool.comingSoon ? (
+        <div
+          aria-disabled="true"
+          className={`flex flex-1 flex-col cursor-not-allowed ${wide ? 'lg:flex-row' : ''}`}
+        >
+          {cardInner}
+        </div>
+      ) : (
+        <Link
+          href={href}
+          className={`flex flex-1 flex-col ${wide ? 'lg:flex-row' : ''} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-warm active:scale-[0.995] transition-transform duration-100`}
+        >
+          {cardInner}
+        </Link>
+      )}
 
       {/* Saved / Persisted Artifact Quick Link */}
-      {latestSaved && (
+      {!tool.comingSoon && latestSaved && (
         <div className="flex items-center justify-between gap-2 border-t border-border-subtle bg-canvas-soft/60 px-5 py-2.5 text-xs">
           <span className="truncate text-ink-secondary">
             Recent: <span className="font-medium text-ink-primary">{latestSaved.title.replace(/^Maths:/, 'Mathematics:')}</span>
           </span>
           <Link
-            href={getToolHref(userId, tool.slug, latestSaved.id)}
+            href={getArtifactOpenHref(userId, tool.slug, latestSaved.id)}
             className="shrink-0 font-medium text-secondary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm rounded"
           >
-            Resume ({saved.length})
+            Open ({saved.length})
           </Link>
         </div>
       )}

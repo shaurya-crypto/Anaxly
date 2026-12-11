@@ -1,0 +1,560 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Accountancy",
+      "term": "Final-Term",
+      "chapter_number": 9,
+      "chapter_title": "Financial Statements - II",
+      "session_count": 4,
+      "ncert_pdf_filename": "keac202.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-09",
+          "2027-01-10",
+          "2027-01-11",
+          "2027-01-12"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Accrual Basis & Dual Effect of Adjustments",
+          "Closing Stock & Adjusted Purchases",
+          "Outstanding, Prepaid, Accrued & Unearned Items",
+          "Depreciation & Capital vs. Revenue Adjustments",
+          "Bad Debts, Provision for Doubtful Debts & Discount on Debtors",
+          "Manager's Commission (Before & After) & Interest on Capital"
+        ],
+        "summary_60s": [
+          "Adjustments are required under the accrual basis of accounting so that revenues earned and expenses incurred during the current accounting year are matched to reflect true profit or loss and true financial position.",
+          "Every adjustment given outside the Trial Balance affects two places in Final Accounts (one in Trading or Profit and Loss A/c and one in Balance Sheet) to complete the double entry; an adjustment item already inside the Trial Balance appears at only one place.",
+          "Closing Stock outside the Trial Balance is credited to Trading A/c and shown under Current Assets; when adjusted through Purchases, Adjusted Purchases appears on the debit of Trading A/c and Closing Stock appears inside the Trial Balance (shown only in the Balance Sheet).",
+          "Outstanding expenses are added to the expense and shown as a Current Liability; Prepaid expenses are deducted from the expense and shown as a Current Asset; Accrued income is added to income and shown as a Current Asset; Unearned income is deducted from income and shown as a Current Liability.",
+          "For Debtors adjustments, deduct Further Bad Debts first, then calculate New Provision for Doubtful Debts on remaining debtors, and finally calculate Provision for Discount on Debtors on good debtors (Debtors − Further Bad Debts − New Provision). Net P&L debit = Bad Debts + Further Bad Debts + New Provision − Old Provision.",
+          "Manager's Commission before charging commission = Net Profit × (Rate ÷ 100); after charging such commission = Net Profit × (Rate ÷ (100 + Rate)). Interest on Capital is debited to P&L A/c and added to Capital in the Balance Sheet."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why are adjusting entries necessary at the time of preparing financial statements?",
+            "answer": "Under the accrual basis of accounting, profit or loss is ascertained by matching revenues earned with expenses incurred during the accounting period, irrespective of cash receipts or payments. Adjusting entries bring unpaid expenses, prepaid expenses, accrued incomes, unearned incomes, depreciation, and provisions into the books so Final Accounts present a true and fair view.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for accrual/matching basis; 1 mark for true and fair view of profit/loss and financial position."
+          },
+          {
+            "question": "How is Closing Stock treated when it appears inside the Trial Balance instead of as additional information?",
+            "answer": "When Closing Stock appears inside the Trial Balance, it means Opening and Closing Stock have already been adjusted against Purchases (Adjusted Purchases). Therefore, Closing Stock is shown only once—on the Assets side (Current Assets) of the Balance Sheet—and is not credited to the Trading Account.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for explaining adjustment through Purchases; 1 mark for showing only on Assets side of Balance Sheet."
+          },
+          {
+            "question": "What is the exact sequence for calculating Further Bad Debts, Provision for Doubtful Debts, and Provision for Discount on Debtors?",
+            "answer": "First, deduct Further Bad Debts from Sundry Debtors. Second, calculate New Provision for Doubtful Debts on the remaining debtors. Third, deduct New Provision to obtain Good Debtors, and calculate Provision for Discount on Debtors on Good Debtors.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Further Bad Debts first; 1 mark for New Provision on remaining debtors; 1 mark for Discount on Good Debtors."
+          },
+          {
+            "question": "State the formula for Manager's Commission when it is payable at 10% on net profit after charging such commission.",
+            "answer": "Manager's Commission = Net Profit before commission × 10 ÷ (100 + 10) = Net Profit before commission × 10 ÷ 110. It is debited to the Profit and Loss Account and shown as Outstanding Manager's Commission under Current Liabilities in the Balance Sheet.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Rate ÷ (100 + Rate) formula; 1 mark for P&L debit and Balance Sheet Current Liability treatment."
+          },
+          {
+            "question": "Why is Interest on Capital debited to the Profit and Loss Account and also added to Capital in the Balance Sheet?",
+            "answer": "Under the business entity concept, the business treats interest allowed on the proprietor's capital as an expense, so it is debited to the Profit and Loss Account (reducing net profit). Simultaneously, it increases the proprietor's claim against the business, so it is added to Capital in the Balance Sheet, leaving total Capital unaffected.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for expense treatment in P&L A/c; 1 mark for addition to Capital in Balance Sheet."
+          },
+          {
+            "question": "If wages of ₹4,000 paid for erection of new machinery were debited to Wages Account, what adjustment is required in Final Accounts?",
+            "answer": "It is a capital expenditure wrongly treated as revenue expenditure. Deduct ₹4,000 from Wages on the debit side of the Trading Account and add ₹4,000 to Machinery on the Assets side of the Balance Sheet (before calculating depreciation on Machinery).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for deducting from Wages in Trading A/c; 1 mark for adding to Machinery in Balance Sheet."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Need for Adjustments, Closing Stock, Outstanding & Prepaid Expenses",
+          "description": "This session establishes why adjustments are essential under the accrual basis of accounting and covers the exact journal entries and Final Accounts treatment for Closing Stock (including Adjusted Purchases), Outstanding Expenses, and Prepaid (Unexpired) Expenses.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Accrual Basis & Matching Concept in Final Accounts",
+            "Dual Effect of Adjustments Outside vs. Inside Trial Balance",
+            "Closing Stock & Adjusted Purchases Treatment",
+            "Outstanding (Unpaid) Expenses",
+            "Prepaid (Unexpired) Expenses"
+          ],
+          "subtopics": [
+            "9.1 Need for Adjustments",
+            "9.2 Closing Stock",
+            "9.3 Outstanding Expenses",
+            "9.4 Prepaid Expenses",
+            "Adjusting Entries & Final Accounts Impact"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Need for Adjustments (Accrual Basis)",
+              "definition": "According to the accrual concept of accounting, profit or loss for an accounting year is based on revenues earned and expenses incurred during that year, not merely cash received or paid; adjustments bring unrecorded current-year items and next/previous-year overlaps into books so Final Accounts reflect a true and fair view.",
+              "si_units": "Currency in ₹; every adjustment outside Trial Balance has a dual effect (Trading/P&L A/c and Balance Sheet)"
+            },
+            {
+              "concept": "Closing Stock",
+              "definition": "Closing stock represents the cost of unsold goods lying in the stores at the end of the accounting period.",
+              "si_units": "Currency in ₹; Journal: Closing Stock A/c Dr. → To Trading A/c (Credit Trading A/c & Asset in Balance Sheet)"
+            },
+            {
+              "concept": "Adjusted Purchases",
+              "definition": "When opening stock and closing stock are adjusted through the Purchases Account (Purchases A/c Dr. → To Opening Stock A/c; Closing Stock A/c Dr. → To Purchases A/c), the resulting balance is Adjusted Purchases, and Closing Stock appears inside the Trial Balance.",
+              "si_units": "Currency in ₹; Adjusted Purchases debited to Trading A/c; Closing Stock shown only in Balance Sheet"
+            },
+            {
+              "concept": "Outstanding Expenses",
+              "definition": "Expenses of an accounting period that remain unpaid at the end of the accounting period are termed as outstanding expenses.",
+              "si_units": "Currency in ₹; Journal: Concerned Expense A/c Dr. → To Outstanding Expense A/c (Added to Expense; Current Liability)"
+            },
+            {
+              "concept": "Prepaid Expenses",
+              "definition": "Expenses paid in advance whose benefits have not yet been fully received at the end of the accounting year, with a portion of benefit to be received in the next accounting year, are termed as prepaid or unexpired expenses.",
+              "si_units": "Currency in ₹; Journal: Prepaid Expense A/c Dr. → To Concerned Expense A/c (Deducted from Expense; Current Asset)"
+            }
+          ],
+          "common_misconceptions": [
+            "Showing Closing Stock on the credit side of the Trading Account even when it is already given inside the Trial Balance (if inside Trial Balance, it is already adjusted in Purchases and goes only to the Balance Sheet).",
+            "Subtracting Outstanding Expenses from the expense instead of adding them, or showing Outstanding Expenses on the Assets side instead of Current Liabilities.",
+            "Adding Prepaid Expenses to the current year's expense instead of deducting them, or forgetting to calculate time-apportioned prepaid amounts (e.g., insurance paid on July 1 for 12 months when year ends March 31 leaves 3 months = 1÷4 prepaid).",
+            "Treating an adjustment item given inside the Trial Balance (such as Outstanding Wages or Prepaid Insurance) at two places instead of only one place in the Balance Sheet."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Section 9.1–9.4 (Ankit's Example)",
+              "pdf_page": 2,
+              "exact_heading": "9.1 Need for Adjustments — 9.4 Prepaid Expenses",
+              "problem": "From Ankit's Trial Balance as on March 31, 2017: Wages ₹8,000, Salaries ₹25,000, Closing Stock (additional info) ₹15,000. Adjustments: (a) Insurance premium ₹1,200 paid on July 01, 2016 for 12 months; (b) Wages outstanding ₹500; (c) Salaries include ₹5,000 paid in advance. Show the adjusting entries and Final Accounts treatment.",
+              "given": "Wages = ₹8,000; Wages outstanding = ₹500; Salaries = ₹25,000; Prepaid salary = ₹5,000; Closing stock = ₹15,000; Insurance paid on July 01, 2016 = ₹1,200 for 12 months (accounting year ends March 31, 2017).",
+              "formula": "Expense for current year = Paid + Outstanding − Prepaid; Unexpired portion = Total × (Months after March 31 ÷ 12)",
+              "substitution": "1) Insurance expired (July 1 to March 31 = 9 months) = ₹1,200 × (9 ÷ 12) = ₹900; Prepaid (April 1 to June 30 = 3 months) = ₹1,200 × (3 ÷ 12) = ₹300. 2) Wages = ₹8,000 + ₹500 = ₹8,500. 3) Salaries = ₹25,000 − ₹5,000 = ₹20,000.",
+              "calculation": "Adjusting Entries: (i) Closing Stock A/c Dr. ₹15,000 → To Trading A/c ₹15,000; (ii) Wages A/c Dr. ₹500 → To Wages Outstanding A/c ₹500; (iii) Prepaid Salary A/c Dr. ₹5,000 → To Salary A/c ₹5,000. Trading A/c: Cr. Closing Stock ₹15,000; Dr. Wages ₹8,500. P&L A/c: Dr. Salaries ₹20,000. Balance Sheet: Assets → Closing Stock ₹15,000, Prepaid Salary ₹5,000; Liabilities → Outstanding Wages ₹500.",
+              "finalAnswer": "Wages = ₹8,500; Salaries = ₹20,000; Insurance = ₹900 (Prepaid ₹300); Closing Stock = ₹15,000",
+              "unit": "₹",
+              "visual_cue": "Highlight the dual-entry arrow: Trading/P&L A/c adjustment ↔ Balance Sheet Asset or Liability."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Illustration 1",
+              "pdf_page": 24,
+              "exact_heading": "Illustration 1",
+              "problem": "Prepare Trading and Profit and Loss Account and Balance Sheet as on March 31, 2017 from the balances: Drawings ₹6,300; Cash at bank ₹13,870; Bills receivable ₹1,860; Land and Building ₹42,580; Furniture ₹5,130; Discount allowed ₹3,960; Bank charges ₹100; Salaries ₹6,420; Purchases ₹1,99,080; Opening stock ₹60,220; Sales return ₹1,870; Carriage ₹5,170; Rent and Taxes ₹7,680; General expenses ₹3,630; Plant and Machinery ₹31,640; Book debts ₹82,740; Bad debts ₹1,250; Insurance ₹750. Credit: Capital ₹1,50,000; Discount received ₹2,980; Loans ₹15,000; Purchases return ₹1,450; Sales ₹2,81,500; Reserve for bad debts ₹4,650; Creditors ₹18,670. Adjustments: Closing stock ₹70,000; Reserve for bad and doubtful debts @ 10% on book debts; Insurance prepaid ₹50; Rent outstanding ₹150; Interest on loan due @ 6% p.a.",
+              "given": "Opening stock = ₹60,220; Net Purchases = ₹1,99,080 − ₹1,450 = ₹1,97,630; Net Sales = ₹2,81,500 − ₹1,870 = ₹2,79,630; Closing stock = ₹70,000; Book debts = ₹82,740; Old reserve = ₹4,650; Loan = ₹15,000 @ 6% p.a.",
+              "formula": "Gross Profit = (Net Sales + Closing Stock) − (Opening Stock + Net Purchases + Carriage); Net Provision P&L Charge = Bad Debts + New Provision − Old Provision",
+              "substitution": "Gross Profit = (₹2,79,630 + ₹70,000) − (₹60,220 + ₹1,97,630 + ₹5,170) = ₹3,49,630 − ₹2,63,020 = ₹86,610. Rent = ₹7,680 + ₹150 = ₹7,830. Insurance = ₹750 − ₹50 = ₹700. Interest on loan = ₹15,000 × 6 ÷ 100 = ₹900. New Provision = 10% of ₹82,740 = ₹8,274; Net Bad Debts charge = ₹1,250 + ₹8,274 − ₹4,650 = ₹4,874.",
+              "calculation": "P&L Credit = ₹86,610 + ₹2,980 = ₹89,590. P&L Debit = ₹3,960 + ₹100 + ₹6,420 + ₹7,830 + ₹3,630 + ₹700 + ₹4,874 + ₹900 = ₹28,414. Net Profit = ₹89,590 − ₹28,414 = ₹61,176. Balance Sheet: Capital ₹1,50,000 + ₹61,176 − ₹6,300 = ₹2,04,876; Loan ₹15,000 + ₹900 = ₹15,900; Creditors ₹18,670; Rent outstanding ₹150 → Total Liabilities = ₹2,39,596. Assets: Bank ₹13,870 + Net Debtors (₹82,740 − ₹8,274 = ₹74,466) + B/R ₹1,860 + L&B ₹42,580 + Furniture ₹5,130 + P&M ₹31,640 + Prepaid Insurance ₹50 + Closing Stock ₹70,000 = ₹2,39,596.",
+              "finalAnswer": "Gross Profit = ₹86,610; Net Profit = ₹61,176; Balance Sheet Total = ₹2,39,596",
+              "unit": "₹",
+              "visual_cue": "Show Trading A/c → P&L A/c → Balance Sheet flow with ₹8,274 New Provision and ₹900 Outstanding Interest."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Illustration 4",
+              "pdf_page": 30,
+              "exact_heading": "Illustration 4",
+              "problem": "Prepare Journal entries, Trading and Profit and Loss Account, and Balance Sheet of M/s Mohit Traders as on March 31, 2017. Debit: Opening stock ₹24,000; Purchases ₹1,60,000; Cash in hand ₹16,000; Cash at bank ₹32,000; Return inwards ₹4,000; Wages ₹22,000; Fuel and Power ₹18,000; Carriage inwards ₹6,000; Insurance ₹8,000; Buildings ₹1,00,000; Plant ₹80,000; Patents ₹30,000; Salaries ₹28,000; Furniture ₹12,000; Drawings ₹18,000; Rent ₹2,000; Debtors ₹80,000. Credit: Sales ₹4,00,000; Return outwards ₹2,000; Capital ₹1,50,000; Creditors ₹64,000; Bills payable ₹20,000; Commission received ₹4,000. Adjustments: (a) Salaries outstanding ₹12,000; (b) Wages outstanding ₹6,000; (c) Commission accrued ₹2,400; (d) Depreciation on building 5% and plant 3%; (e) Insurance paid in advance ₹700; (f) Closing stock ₹12,000.",
+              "given": "Net Purchases = ₹1,60,000 − ₹2,000 = ₹1,58,000; Net Sales = ₹4,00,000 − ₹4,000 = ₹3,96,000; Wages = ₹22,000 + ₹6,000 = ₹28,000; Salaries = ₹28,000 + ₹12,000 = ₹40,000; Insurance = ₹8,000 − ₹700 = ₹7,300.",
+              "formula": "Gross Profit = (Net Sales + Closing Stock) − (Opening Stock + Net Purchases + Direct Expenses); Net Profit = (Gross Profit + Other Income) − Indirect Expenses",
+              "substitution": "Gross Profit = (₹3,96,000 + ₹12,000) − (₹24,000 + ₹1,58,000 + ₹28,000 + ₹18,000 + ₹6,000) = ₹4,08,000 − ₹2,34,000 = ₹1,74,000. Depreciation: Building = 5% of ₹1,00,000 = ₹5,000; Plant = 3% of ₹80,000 = ₹2,400. Commission = ₹4,000 + ₹2,400 = ₹6,400.",
+              "calculation": "P&L Credit = ₹1,74,000 + ₹6,400 = ₹1,80,400. P&L Debit = Salaries ₹40,000 + Insurance ₹7,300 + Rent ₹2,000 + Dep. Building ₹5,000 + Dep. Plant ₹2,400 = ₹56,700. Net Profit = ₹1,80,400 − ₹56,700 = ₹1,23,700. Balance Sheet: Capital ₹1,50,000 + ₹1,23,700 − ₹18,000 = ₹2,55,700 + Creditors ₹64,000 + B/P ₹20,000 + Outstanding Salaries ₹12,000 + Outstanding Wages ₹6,000 = ₹3,57,700.",
+              "finalAnswer": "Gross Profit = ₹1,74,000; Net Profit = ₹1,23,700; Balance Sheet Total = ₹3,57,700",
+              "unit": "₹",
+              "visual_cue": "Note adjusting journal entries for Outstanding Salaries/Wages, Accrued Commission, Prepaid Insurance, and Depreciation."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Numerical Question 10",
+              "pdf_page": 61,
+              "exact_heading": "Numerical Questions — Q10",
+              "problem": "Prepare Trading and Profit and Loss Account and Balance Sheet of M/s Green House for the year ended March 31, 2017: Purchases ₹80,000; Bank balance ₹11,000; Wages ₹34,000; Debtors ₹70,300; Cash in hand ₹1,200; Legal expenses ₹4,000; Building ₹60,000; Machinery ₹1,20,000; Bills receivable ₹7,000; Office expenses ₹3,000; Opening stock ₹45,000; Gas and fuel ₹2,700; Freight and Carriage ₹3,500; Factory lighting ₹5,000; Office furniture ₹5,000; Patent right ₹18,800. Credit: Capital ₹2,10,000; Bills payable ₹6,500; Sales ₹2,00,000; Creditors ₹50,000; Return outwards ₹4,000. Adjustments: (a) Machinery depreciated at 10% and buildings at 6%; (b) Interest on capital @ 4%; (c) Outstanding wages ₹50; (d) Closing stock ₹50,000.",
+              "given": "Net Purchases = ₹80,000 − ₹4,000 = ₹76,000; Wages = ₹34,000 + ₹50 = ₹34,050; Sales = ₹2,00,000; Closing stock = ₹50,000.",
+              "formula": "Gross Profit = (Sales + Closing Stock) − (Opening Stock + Net Purchases + Wages + Gas & Fuel + Freight & Carriage + Factory Lighting)",
+              "substitution": "Trading Credit = ₹2,00,000 + ₹50,000 = ₹2,50,000. Trading Debit = ₹45,000 + ₹76,000 + ₹34,050 + ₹2,700 + ₹3,500 + ₹5,000 = ₹1,66,250. Gross Profit = ₹2,50,000 − ₹1,66,250 = ₹83,750.",
+              "calculation": "P&L Debit: Legal expenses ₹4,000 + Office expenses ₹3,000 + Dep. Machinery (10% of ₹1,20,000 = ₹12,000) + Dep. Building (6% of ₹60,000 = ₹3,600) + Interest on Capital (4% of ₹2,10,000 = ₹8,400) = ₹31,000. Net Profit = ₹83,750 − ₹31,000 = ₹52,750. Balance Sheet: Capital ₹2,10,000 + Net Profit ₹52,750 + Interest on Capital ₹8,400 = ₹2,71,150; B/P ₹6,500; Creditors ₹50,000; Outstanding Wages ₹50 → Total = ₹3,27,700.",
+              "finalAnswer": "Gross Profit = ₹83,750; Net Profit = ₹52,750; Balance Sheet Total = ₹3,27,700",
+              "unit": "₹",
+              "visual_cue": "Verify both Trading A/c direct expenses (Gas & Fuel, Factory Lighting) and Capital addition of Interest on Capital."
+            }
+          ],
+          "concept_questions": [
+            "Why is it necessary to record adjusting entries at the end of an accounting period?",
+            "Distinguish between the treatment of Closing Stock when it is given outside the Trial Balance versus inside the Trial Balance.",
+            "Explain how Outstanding Expenses and Prepaid Expenses affect both the Profit and Loss Account and the Balance Sheet.",
+            "If insurance premium of ₹16,000 per annum is prepaid for a quarter, what is the adjusting journal entry and amount?",
+            "Why are direct expenses like Factory Lighting and Gas and Fuel debited to Trading Account rather than Profit and Loss Account?"
+          ],
+          "success_criteria": [
+            "State the accrual and matching rationale for every year-end adjustment.",
+            "Record accurate adjusting journal entries for Closing Stock, Outstanding Expenses, and Prepaid Expenses.",
+            "Compute unexpired/prepaid portions accurately on a monthly pro-rata basis.",
+            "Prepare Trading Account, Profit and Loss Account, and Balance Sheet with zero double-entry omissions."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Accrued Income, Unearned Income & Depreciation Adjustments",
+          "description": "This session covers revenue-side adjustments (Accrued Income and Income Received in Advance) alongside Depreciation on fixed assets and capital-versus-revenue expenditure adjustments such as erection wages and signboards.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Accrued Income (Income Earned but Not Received)",
+            "Income Received in Advance (Unearned Income)",
+            "Depreciation on Fixed Assets (Year-End Adjustment)",
+            "Pro-rata Depreciation on Additions During the Year",
+            "Capital vs. Revenue Expenditure Adjustments"
+          ],
+          "subtopics": [
+            "9.5 Accrued Income",
+            "9.6 Income Received in Advance",
+            "9.7 Depreciation",
+            "Time-Apportioned Interest & Insurance",
+            "Correction of Capital Items in Revenue Accounts"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Accrued Income",
+              "definition": "Items of income such as interest on loan, commission, or rent that are earned during the current accounting year but have not been actually received by the end of the same year are known as accrued income.",
+              "si_units": "Currency in ₹; Journal: Accrued Income A/c Dr. → To Concerned Income A/c (Added to Income; Current Asset)"
+            },
+            {
+              "concept": "Income Received in Advance (Unearned Income)",
+              "definition": "The portion of an income received during the current year which belongs to the next accounting period is termed as income received in advance or unearned income.",
+              "si_units": "Currency in ₹; Journal: Concerned Income A/c Dr. → To Income Received in Advance A/c (Deducted from Income; Current Liability)"
+            },
+            {
+              "concept": "Depreciation",
+              "definition": "Depreciation is the decline in the value of assets on account of wear and tear and passage of time; it is treated as a business expense writing off a portion of the cost of an asset used for earning profits.",
+              "si_units": "Currency in ₹; Journal: Depreciation A/c Dr. → To Concerned Asset A/c (Debited to P&L A/c; Deducted from Asset in Balance Sheet)"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Accrued Income (an Asset) with Income Received in Advance (a Liability): Accrued income is earned and receivable (Asset), whereas advance income is received before being earned (Liability).",
+            "Charging depreciation given inside the Trial Balance again as a deduction from the asset in the Balance Sheet (if Depreciation is inside the Trial Balance, it has already been deducted from the asset and goes only to P&L A/c).",
+            "Forgetting to add capitalised erection wages to Machinery before calculating depreciation on Machinery (as in Illustration 7).",
+            "Calculating full-year interest on a loan raised mid-year (e.g., 12% Loan taken on July 1 for a year ending March 31 carries only 9 months' interest, not 12 months)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Section 9.5–9.6 (Ankit's Example)",
+              "pdf_page": 8,
+              "exact_heading": "9.5 Accrued Income & 9.6 Income Received in Advance",
+              "problem": "In Ankit's books as on March 31, 2017: Commission received in Trial Balance is ₹5,000, and ₹1,500 commission is still receivable. On March 31, 2017, Ankit also received 3 months' rent in advance (April, May, June) @ ₹1,000 per month. Pass adjusting entries and show Final Accounts impact.",
+              "given": "Commission received = ₹5,000; Accrued commission = ₹1,500; Rent received in advance = ₹1,000 × 3 months = ₹3,000.",
+              "formula": "Current Year Income = Income Received + Accrued Income − Income Received in Advance",
+              "substitution": "Commission earned = ₹5,000 + ₹1,500 = ₹6,500. Rent received in advance = ₹3,000 (belongs to next year, so excluded from current year P&L).",
+              "calculation": "Adjusting Entries: (1) Accrued Commission A/c Dr. ₹1,500 → To Commission A/c ₹1,500. (2) Rent Received A/c Dr. ₹3,000 → To Rent Received in Advance A/c ₹3,000. In P&L A/c (Cr.): Commission ₹6,500. In Balance Sheet: Assets → Accrued Commission ₹1,500; Liabilities → Rent Received in Advance ₹3,000.",
+              "finalAnswer": "Commission in P&L (Cr.) = ₹6,500; Accrued Commission (Asset) = ₹1,500; Rent Received in Advance (Liability) = ₹3,000",
+              "unit": "₹",
+              "visual_cue": "Contrast Asset vs. Liability: Accrued Income = Asset (+ to Income); Advance Income = Liability (− from Income)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Illustration 2",
+              "pdf_page": 26,
+              "exact_heading": "Illustration 2",
+              "problem": "Prepare Trading and P&L A/c and Balance Sheet of Yogita as on March 31, 2017. Debit: Cash in hand ₹540; Cash at bank ₹2,630; Purchases ₹40,675; Return inwards ₹680; Wages ₹8,480; Fuel & Power ₹4,730; Carriage on sales ₹3,200; Carriage on purchases ₹2,040; Opening stock ₹5,760; Building ₹32,000; Freehold land ₹10,000; Machinery ₹20,000; Salaries ₹15,000; Patents ₹7,500; General expenses ₹3,000; Insurance ₹600; Drawings ₹5,245; Sundry debtors ₹14,500. Credit: Sales ₹98,780; Return outwards ₹500; Capital ₹62,000; Sundry creditors ₹6,300; Rent ₹9,000. Adjustments: (a) Closing stock ₹6,800; (b) Depreciation on machinery 10%, patents 20%; (c) Salaries outstanding ₹1,500; (d) Insurance includes ₹170 on a policy expiring Sept 30, 2017; (e) Further bad debts ₹725, provision @ 5% on debtors; (f) Rent receivable ₹1,000.",
+              "given": "Net Sales = ₹98,780 − ₹680 = ₹98,100; Net Purchases = ₹40,675 − ₹500 = ₹40,175; Policy of ₹170 expires Sept 30, 2017 → 6 months (April 1 to Sept 30) unexpired = ₹170 × (6 ÷ 12) = ₹85.",
+              "formula": "Prepaid Insurance = Annual Policy × (Unexpired Months ÷ 12); New Provision = (Debtors − Further Bad Debts) × 5%",
+              "substitution": "Gross Profit = (₹98,100 + ₹6,800) − (₹5,760 + ₹40,175 + ₹8,480 + ₹4,730 + ₹2,040) = ₹1,04,900 − ₹61,185 = ₹43,715. Rent = ₹9,000 + ₹1,000 = ₹10,000. Insurance = ₹600 − ₹85 = ₹515. Debtors after further bad debts = ₹14,500 − ₹725 = ₹13,775; Provision @ 5% = ₹688.75 ≈ ₹689. Depreciation: Machinery ₹2,000, Patents ₹1,500.",
+              "calculation": "P&L Credit = ₹43,715 + ₹10,000 = ₹53,715. P&L Debit = Salaries ₹16,500 + Carriage on sales ₹3,200 + General exp. ₹3,000 + Insurance ₹515 + Bad debts & Prov. (₹725 + ₹689 = ₹1,414) + Dep. ₹3,500 = ₹28,129. Net Profit = ₹53,715 − ₹28,129 = ₹25,586. Balance Sheet Total = Capital (₹62,000 + ₹25,586 − ₹5,245 = ₹82,341) + Creditors ₹6,300 + Outstanding Salaries ₹1,500 = ₹90,141.",
+              "finalAnswer": "Gross Profit = ₹43,715; Net Profit = ₹25,586; Balance Sheet Total = ₹90,141",
+              "unit": "₹",
+              "visual_cue": "Note Carriage on purchases goes to Trading A/c whereas Carriage on sales goes to P&L A/c; policy expiring Sept 30 gives 6÷12 prepaid."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Illustration 7",
+              "pdf_page": 37,
+              "exact_heading": "Illustration 7",
+              "problem": "Prepare Trading and P&L A/c and Balance Sheet of M/s Fair Brothers Ltd. as at March 31, 2017. Debit: Cash ₹20,000; Wages ₹45,050; Return outwards (Sales return) ₹4,800; Bad debts ₹4,620; Salaries ₹16,000; Octroi ₹1,000; Charity ₹250; Machinery ₹32,000; Debtors (including dishonoured bill of ₹1,600) ₹60,000; Stock ₹81,600; Purchases ₹2,60,590; Repairs ₹3,350; Interest on loan ₹1,200; Sales tax ₹1,600; Insurance ₹2,000; Rent ₹4,000. Credit: Sales ₹3,61,000; Loan 12% (1.7.2016) ₹40,000; Discount received ₹1,060; Return (Purchase) ₹390; Creditors ₹60,610; Capital ₹75,000. Adjustments: 1. Wages include ₹4,000 for erection of new machinery on April 01, 2016; 2. Provide 5% depreciation on machinery (printed as furniture in text, applied to machinery); 3. Salaries unpaid ₹1,600; 4. Closing stock ₹81,850; 5. Provision at 5% on debtors; 6. Half the amount of bill is recoverable; 7. Rent is paid up to July 30, 2017; 8. Insurance unexpired ₹600.",
+              "given": "Wages = ₹45,050 − ₹4,000 (erection) = ₹41,050; Machinery = ₹32,000 + ₹4,000 = ₹36,000; Loan ₹40,000 @ 12% from 1.7.2016 to 31.3.2017 (9 months); Dishonoured bill = ₹1,600, half irrecoverable = ₹800 further bad debts; Rent ₹4,000 paid for 16 months (Apr 2016 to July 2017) → 4 months prepaid.",
+              "formula": "Interest on Loan (9 months) = ₹40,000 × (12 ÷ 100) × (9 ÷ 12); Prepaid Rent = ₹4,000 × (4 ÷ 16)",
+              "substitution": "1) Gross Profit = (₹3,56,200 + ₹81,850) − (₹81,600 + ₹2,60,200 + ₹41,050 + ₹1,000) = ₹4,38,050 − ₹3,83,850 = ₹54,200. 2) Interest on loan = ₹40,000 × 12% × (9 ÷ 12) = ₹3,600 (Paid ₹1,200 + Outstanding ₹2,400). 3) Further bad debts = ₹800; Remaining debtors = ₹60,000 − ₹800 = ₹59,200; New provision 5% = ₹2,960. 4) Prepaid rent = ₹4,000 × (4 ÷ 16) = ₹1,000. 5) Depreciation on Machinery = 5% of ₹36,000 = ₹1,800.",
+              "calculation": "P&L Credit = ₹54,200 + ₹1,060 = ₹55,260. P&L Debit = Salaries ₹17,600 + Repairs ₹3,350 + Bad debts & Prov. (₹4,620 + ₹800 + ₹2,960 = ₹8,380) + Interest on loan ₹3,600 + Sales tax ₹1,600 + Insurance ₹1,400 + Charity ₹250 + Rent ₹3,000 + Dep. Machinery ₹1,800 = ₹40,980. Net Profit = ₹55,260 − ₹40,980 = ₹14,280. Balance Sheet Total = Capital (₹75,000 + ₹14,280 = ₹89,280) + Creditors ₹60,610 + Outstanding Salaries ₹1,600 + Loan ₹40,000 + Outstanding Interest ₹2,400 = ₹1,93,890.",
+              "finalAnswer": "Gross Profit = ₹54,200; Net Profit = ₹14,280; Balance Sheet Total = ₹1,93,890",
+              "unit": "₹",
+              "visual_cue": "Highlight the 3 hidden time-apportionments: 9-month loan interest, 4÷16 prepaid rent, and ₹4,000 machinery erection added before 5% depreciation."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Numerical Question 4",
+              "pdf_page": 55,
+              "exact_heading": "Numerical Questions — Q4",
+              "problem": "Prepare Trading and P&L A/c for the year ended March 31, 2017 and Balance Sheet: Opening stock ₹25,000; Furniture ₹16,000; Purchases ₹5,55,300; Carriage Inwards ₹4,700; Bad debts ₹1,800; Wages ₹52,000; Debtors ₹80,000; Sales Return ₹15,000; Rent ₹24,000; Misc. Expenses ₹3,400; Salaries ₹68,000; Cash ₹8,900; Drawings ₹14,000; Buildings ₹1,60,000; Advertising ₹10,000; Interest on Bank Overdraft ₹7,000. Credit: Sales ₹7,00,000; Creditors ₹72,500; Bank Overdraft ₹50,000; Provision for bad & doubtful debts ₹2,100; Discount ₹500; Capital ₹2,00,000; Purchases Return ₹20,000. Adjustments: 1. Closing stock ₹36,000; 2. Private purchases ₹5,000 debited to purchases; 3. Provision for doubtful debts @ 5% on debtors; 4. Sign board costing ₹4,000 included in advertising; 5. Depreciate furniture by 10%.",
+              "given": "Net Purchases = ₹5,55,300 − ₹20,000 − ₹5,000 (private purchases) = ₹5,30,300; Net Sales = ₹7,00,000 − ₹15,000 = ₹6,85,000; Advertising = ₹10,000 − ₹4,000 (Signboard capitalised under Furniture/Signboard) = ₹6,000.",
+              "formula": "Depreciation on Furniture & Signboard = 10% of (₹16,000 + ₹4,000) or 10% of ₹16,000 + 10% of ₹4,000 = ₹2,000",
+              "substitution": "Gross Profit = (₹6,85,000 + ₹36,000) − (₹25,000 + ₹5,30,300 + ₹4,700 + ₹52,000) = ₹7,21,000 − ₹6,12,000 = ₹1,09,000. New Provision = 5% of ₹80,000 = ₹4,000; Bad debts charge = ₹1,800 + ₹4,000 − ₹2,100 = ₹3,700.",
+              "calculation": "P&L Credit = ₹1,09,000 + ₹500 = ₹1,09,500. P&L Debit = Rent ₹24,000 + Misc. ₹3,400 + Salaries ₹68,000 + Advertising ₹6,000 + Interest on BOD ₹7,000 + Dep. Furniture ₹1,600 + Dep. Signboard ₹400 + Bad debts & Prov. ₹3,700 = ₹1,14,100. Net Loss = ₹1,14,100 − ₹1,09,500 = ₹4,600. Balance Sheet: Capital ₹2,00,000 − Net Loss ₹4,600 − Drawings ₹14,000 − Private Purchases ₹5,000 = ₹1,76,400 + Creditors ₹72,500 + Bank Overdraft ₹50,000 = ₹2,98,900.",
+              "finalAnswer": "Gross Profit = ₹1,09,000; Net Loss = ₹4,600; Balance Sheet Total = ₹2,98,900",
+              "unit": "₹",
+              "visual_cue": "Private purchases ₹5,000 reduce Purchases in Trading A/c and are added to Drawings in Balance Sheet; Signboard ₹4,000 moves from Advertising to Fixed Assets."
+            }
+          ],
+          "concept_questions": [
+            "Why is Accrued Income shown on the Assets side while Income Received in Advance is shown on the Liabilities side of the Balance Sheet?",
+            "How is Depreciation treated if it appears inside the Trial Balance versus outside the Trial Balance?",
+            "A 12% loan of ₹40,000 was taken on July 1, 2016, and ₹1,200 interest was paid during the year ended March 31, 2017. Calculate the outstanding interest.",
+            "Why are wages paid for installation or erection of new machinery deducted from Wages Account and added to Machinery Account?",
+            "How do you treat an insurance policy of ₹1,200 paid on July 1 for 12 months when the accounting year closes on March 31?"
+          ],
+          "success_criteria": [
+            "Distinguish clearly between Accrued Income and Unearned Income in P&L A/c and Balance Sheet.",
+            "Compute pro-rata interest on loans/investments and unexpired insurance/rent accurately.",
+            "Separate capital expenditure (erection wages, signboard) from revenue accounts before computing depreciation.",
+            "Apply Depreciation to the adjusted cost of fixed assets and reflect net book value in the Balance Sheet."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Bad Debts, Provision for Doubtful Debts & Provision for Discount on Debtors",
+          "description": "This session masters the complete Debtors adjustment chain: Bad Debts inside Trial Balance, Further Bad Debts, New vs. Old Provision for Bad and Doubtful Debts, and Provision for Discount on Good Debtors.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Bad Debts (Trial Balance) vs. Further Bad Debts (Adjustment)",
+            "Provision for Bad and Doubtful Debts (Prudence Concept)",
+            "Net P&L Treatment: Bad Debts + Further Bad Debts + New Provision − Old Provision",
+            "Credit Balance in P&L when Old Provision Exceeds Requirement",
+            "Provision for Discount on Good Debtors"
+          ],
+          "subtopics": [
+            "9.8 Bad Debts",
+            "9.9 Provision for Bad and Doubtful Debts",
+            "9.10 Provision for Discount on Debtors",
+            "Ledger Accounts (Bad Debts A/c & Provision A/c)",
+            "Sequential Deduction in Balance Sheet"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Bad Debts",
+              "definition": "Bad debts refer to the amount that the firm has not been able to realise from its debtors; it is regarded as a loss. Further bad debts appearing as additional information are written off via Bad Debts A/c Dr. → To Debtors A/c.",
+              "si_units": "Currency in ₹; Further bad debts added to Bad Debts in P&L A/c and deducted from Debtors in Balance Sheet"
+            },
+            {
+              "concept": "Provision for Bad and Doubtful Debts",
+              "definition": "Since it is not possible to accurately know which current debtors will default in the future, a reasonable estimate of probable loss is created by debiting Profit and Loss Account and deducting from Sundry Debtors in the Balance Sheet.",
+              "si_units": "Currency in ₹; New Provision = (Debtors − Further Bad Debts) × Rate%"
+            },
+            {
+              "concept": "Provision for Discount on Debtors",
+              "definition": "Discount likely to be allowed to customers for prompt payment in an accounting year is estimated and provided for by creating a Provision for Discount on Debtors, calculated only on good debtors.",
+              "si_units": "Currency in ₹; Good Debtors = Debtors − Further Bad Debts − New Provision for Doubtful Debts"
+            }
+          ],
+          "common_misconceptions": [
+            "Calculating New Provision for Doubtful Debts on gross Debtors before deducting Further Bad Debts (always deduct Further Bad Debts first).",
+            "Calculating Provision for Discount on Debtors before deducting New Provision for Doubtful Debts (discount is allowed only to good debtors who actually pay, so deduct both Further Bad Debts and New Provision for Doubtful Debts first).",
+            "Forgetting to subtract Old Provision (from Trial Balance credit) when computing the net charge to Profit and Loss Account.",
+            "Showing a negative figure on the debit side of P&L A/c when Old Provision exceeds (Bad Debts + Further Bad Debts + New Provision); instead, the excess is shown on the Credit side of P&L A/c."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Section 9.9 Extract Example",
+              "pdf_page": 15,
+              "exact_heading": "9.9 Provision for Bad and Doubtful Debts",
+              "problem": "Trial Balance extract as on March 31, 2017: Sundry Debtors ₹32,000; Bad Debts ₹2,000; Provision for Doubtful Debts ₹3,500. Additional Information: Write off further bad debts ₹1,000 and create a provision for doubtful debts @ 5% on debtors. Pass Journal entries and show P&L A/c and Balance Sheet extracts.",
+              "given": "Sundry Debtors = ₹32,000; Bad Debts (TB) = ₹2,000; Old Provision = ₹3,500; Further Bad Debts = ₹1,000; New Provision rate = 5%.",
+              "formula": "Net Debtors = Debtors − Further Bad Debts; New Provision = Net Debtors × 5%; P&L Debit = Bad Debts + Further Bad Debts + New Provision − Old Provision",
+              "substitution": "Net Debtors = ₹32,000 − ₹1,000 = ₹31,000. New Provision = ₹31,000 × (5 ÷ 100) = ₹1,550. Total requirement = ₹2,000 + ₹1,000 + ₹1,550 = ₹4,550. Less Old Provision ₹3,500 = ₹1,050.",
+              "calculation": "Journal Entries: (a) Bad Debts A/c Dr. ₹1,000 → To Sundry Debtors ₹1,000; (b) Provision for Doubtful Debts A/c Dr. ₹3,000 → To Bad Debts A/c ₹3,000; (c) P&L A/c Dr. ₹1,050 → To Provision for Doubtful Debts A/c ₹1,050. Balance Sheet: Debtors ₹32,000 − Further Bad Debts ₹1,000 = ₹31,000 − New Provision ₹1,550 = ₹29,450.",
+              "finalAnswer": "P&L Debit = ₹1,050; Net Debtors in Balance Sheet = ₹29,450",
+              "unit": "₹",
+              "visual_cue": "Show the 3-step chain: ₹32,000 → (−₹1,000) → ₹31,000 → (−5% = ₹1,550) → ₹29,450."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Test Your Understanding Q1",
+              "pdf_page": 22,
+              "exact_heading": "Test Your Understanding — Q1",
+              "problem": "Rahul's Trial Balance provides: Debtors ₹80,000; Bad debts ₹2,000; Provision for doubtful debts ₹4,000. It is desired to maintain a provision for bad debts of ₹1,000. State the amount to be debited/credited in Profit and Loss Account.",
+              "given": "Old Provision = ₹4,000; Bad Debts = ₹2,000; New Provision = ₹1,000.",
+              "formula": "Net Effect = Old Provision − (Bad Debts + New Provision)",
+              "substitution": "Total requirement = ₹2,000 + ₹1,000 = ₹3,000. Since Old Provision (₹4,000) > ₹3,000, Excess = ₹4,000 − ₹3,000 = ₹1,000.",
+              "calculation": "Excess provision of ₹1,000 is written back to the Credit side of the Profit and Loss Account.",
+              "finalAnswer": "₹1,000 (Credit)",
+              "unit": "₹",
+              "visual_cue": "When Old Provision > (Bad Debts + New Provision), credit the surplus to P&L A/c."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Numerical Question 14",
+              "pdf_page": 64,
+              "exact_heading": "Numerical Questions — Q14",
+              "problem": "Trial Balance of M/s Kapil Traders as on March 31, 2017: Sundry debtors ₹30,500; Bad debts ₹500; Provision for doubtful debts ₹2,000. Adjustments: Further bad debts ₹300. Maintain provision for bad debts @ 10%. Show the adjustments in Bad Debts A/c, Provision A/c, Debtors A/c, P&L A/c, and Balance Sheet.",
+              "given": "Debtors = ₹30,500; Bad Debts = ₹500; Old Provision = ₹2,000; Further Bad Debts = ₹300; New Provision rate = 10%.",
+              "formula": "New Provision = (₹30,500 − ₹300) × 10%; P&L Debit = Bad Debts + Further Bad Debts + New Provision − Old Provision",
+              "substitution": "Net Debtors = ₹30,500 − ₹300 = ₹30,200. New Provision = ₹30,200 × 10% = ₹3,020. Total = ₹500 + ₹300 + ₹3,020 = ₹3,820. Less Old Provision ₹2,000 = ₹1,820.",
+              "calculation": "Bad Debts A/c: Dr. To Balance b/d ₹500, To Debtors ₹300; Cr. By Provision for Doubtful Debts A/c ₹800. Provision A/c: Cr. By Balance b/d ₹2,000, By P&L A/c ₹1,820; Dr. To Bad Debts ₹800, To Balance c/d ₹3,020. Balance Sheet: Debtors ₹30,500 − ₹300 = ₹30,200 − ₹3,020 = ₹27,180.",
+              "finalAnswer": "Debit Profit and Loss Account = ₹1,820; Net Debtors = ₹27,180",
+              "unit": "₹",
+              "visual_cue": "Show T-account transfer: Bad Debts ₹800 closed into Provision A/c, then P&L A/c charged ₹1,820 to reach closing balance ₹3,020."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Numerical Question 15",
+              "pdf_page": 65,
+              "exact_heading": "Numerical Questions — Q15",
+              "problem": "Prepare Bad Debts A/c, Provision A/c, P&L A/c, and Balance Sheet from: Debtors ₹80,000; Bad debts ₹2,000; Provision for doubtful debts ₹5,000. Adjustments: Further bad debts ₹500; Provision on debtors @ 3%.",
+              "given": "Debtors = ₹80,000; Bad debts = ₹2,000; Old Provision = ₹5,000; Further bad debts = ₹500; New Provision rate = 3%.",
+              "formula": "New Provision = (₹80,000 − ₹500) × 3%; P&L Credit = Old Provision − (Bad Debts + Further Bad Debts + New Provision)",
+              "substitution": "Net Debtors = ₹80,000 − ₹500 = ₹79,500. New Provision = ₹79,500 × (3 ÷ 100) = ₹2,385. Total requirement = ₹2,000 + ₹500 + ₹2,385 = ₹4,885.",
+              "calculation": "Old Provision ₹5,000 − Total Requirement ₹4,885 = ₹115 surplus credited to P&L A/c. Balance Sheet: Debtors ₹80,000 − ₹500 = ₹79,500 − ₹2,385 = ₹77,115.",
+              "finalAnswer": "Credit Profit and Loss Account = ₹115; Net Debtors = ₹77,115",
+              "unit": "₹",
+              "visual_cue": "Highlight the Credit P&L outcome when ₹5,000 Old Provision exceeds ₹4,885 total requirement."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Numerical Question 1",
+              "pdf_page": 52,
+              "exact_heading": "Numerical Questions — Q1",
+              "problem": "Prepare Trading and P&L A/c and Balance Sheet of M/s Rahul Sons as on March 31, 2017. Debit: Stock ₹50,000; Wages ₹3,000; Salary ₹8,000; Purchases ₹1,75,000; Sales return ₹3,000; Sundry Debtors ₹82,000; Discount allowed ₹1,000; Insurance ₹3,200; Rent, Rates & Taxes ₹4,300; Fixtures & fittings ₹20,000; Trade expenses ₹1,500; Bad debts ₹2,000; Drawings ₹32,000; Repair & renewals ₹1,600; Travelling expenses ₹4,200; Postage ₹300; Telegram expenses ₹200; Legal fees ₹500; Bills receivable ₹50,000; Building ₹1,10,000. Credit: Sales ₹1,80,000; Purchases return ₹2,000; Discount received ₹500; Provision for doubtful debts ₹2,500; Capital ₹3,00,000; Bills payable ₹22,000; Commission received ₹4,000; Rent ₹6,000; Loan ₹34,800. Adjustments: 1. Commission received in advance ₹1,000; 2. Rent receivable ₹2,000; 3. Salary outstanding ₹1,000 and insurance prepaid ₹800; 4. Further bad debts ₹1,000, provision for doubtful debts @ 5% on debtors, and discount on debtors @ 2%; 5. Closing stock ₹32,000; 6. Depreciation on building @ 6% p.a.",
+              "given": "Debtors = ₹82,000; Further bad debts = ₹1,000; Old Provision = ₹2,500; Bad debts = ₹2,000; New Provision = 5%; Discount on debtors = 2%; Building = ₹1,10,000 @ 6%.",
+              "formula": "Good Debtors = (Debtors − Further Bad Debts) − New Provision; Provision for Discount = Good Debtors × 2%",
+              "substitution": "1) Gross Loss = (₹50,000 + ₹1,73,000 + ₹3,000) − (₹1,77,000 + ₹32,000) = ₹2,26,000 − ₹2,09,000 = ₹17,000. 2) Debtors chain: ₹82,000 − ₹1,000 = ₹81,000; New Provision 5% = ₹4,050; Good Debtors = ₹81,000 − ₹4,050 = ₹76,950; Provision for Discount 2% = ₹1,539. 3) P&L Bad Debts = ₹2,000 + ₹1,000 + ₹4,050 − ₹2,500 = ₹4,550.",
+              "calculation": "P&L Credit: Discount ₹500 + Commission (₹4,000 − ₹1,000 = ₹3,000) + Rent (₹6,000 + ₹2,000 = ₹8,000) = ₹11,500. P&L Debit: Gross Loss ₹17,000 + Salary ₹9,000 + Discount ₹1,000 + Insurance ₹2,400 + RRT ₹4,300 + Trade exp ₹1,500 + Repair ₹1,600 + Travelling ₹4,200 + Postage ₹300 + Telegram ₹200 + Legal ₹500 + Dep. Building ₹6,600 + Bad Debts & Prov. ₹4,550 + Discount on Debtors ₹1,539 = ₹54,689. Net Loss = ₹54,689 − ₹11,500 = ₹43,189. Balance Sheet Total = Capital (₹3,00,000 − ₹43,189 − ₹32,000 = ₹2,24,811) + B/P ₹22,000 + Loan ₹34,800 + Comm. in advance ₹1,000 + Salary O/S ₹1,000 = ₹2,83,611.",
+              "finalAnswer": "Gross Loss = ₹17,000; Net Loss = ₹43,189; Balance Sheet Total = ₹2,83,611",
+              "unit": "₹",
+              "visual_cue": "Show the full 3-tier Debtors deduction in the Balance Sheet: ₹82,000 − ₹1,000 − ₹4,050 − ₹1,539 = ₹75,411."
+            }
+          ],
+          "concept_questions": [
+            "Why is Provision for Doubtful Debts created even when actual bad debts have already been written off?",
+            "In what order should Further Bad Debts, Provision for Doubtful Debts, and Provision for Discount on Debtors be deducted from Sundry Debtors?",
+            "What happens in the Profit and Loss Account when the Old Provision for Doubtful Debts is greater than the sum of Bad Debts, Further Bad Debts, and New Provision?",
+            "Why is Provision for Discount on Debtors calculated on Good Debtors rather than Gross Debtors?",
+            "Pass the adjusting journal entries to write off Further Bad Debts of ₹1,000 and adjust Bad Debts against an existing Provision."
+          ],
+          "success_criteria": [
+            "Compute New Provision for Doubtful Debts on (Debtors − Further Bad Debts).",
+            "Compute Provision for Discount on Debtors on Good Debtors (after both Further Bad Debts and New Provision).",
+            "Prepare Bad Debts Account and Provision for Doubtful Debts Account accurately.",
+            "Determine whether the net P&L impact of the provision adjustment is a Debit or a Credit."
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Manager's Commission, Interest on Capital & Comprehensive Final Accounts",
+          "description": "This final session covers Manager's Commission (both before and after charging commission), Interest on Capital (including additional capital and neutralising effect on total Capital), and full-scale Final Accounts integrating all 11 NCERT adjustments.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Manager's Commission Before Charging Such Commission",
+            "Manager's Commission After Charging Such Commission",
+            "Interest on Capital & Additional Capital",
+            "Interest on Drawings",
+            "Master Integration of All 11 Adjustments (Fig. 9.2)"
+          ],
+          "subtopics": [
+            "9.11 Manager's Commission",
+            "9.12 Interest on Capital",
+            "Fig. 9.2 Complete Adjustment Matrix",
+            "Goods Withdrawn for Personal Use & Sale on Return Basis",
+            "Full-Marks Final Accounts Presentation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Manager's Commission (Before Charging Commission)",
+              "definition": "When the manager is entitled to a percentage of net profit before charging such commission (also the default assumption if not specified), commission is calculated directly on the net profit prior to commission.",
+              "si_units": "Currency in ₹; Formula: Net Profit before commission × (Rate ÷ 100); P&L Debit & Current Liability"
+            },
+            {
+              "concept": "Manager's Commission (After Charging Commission)",
+              "definition": "When the manager is entitled to a percentage of net profit after charging such commission, the profit before commission equals (100 + Rate)% of the final net profit, so commission is divided by (100 + Rate).",
+              "si_units": "Currency in ₹; Formula: Net Profit before commission × (Rate ÷ (100 + Rate)); P&L Debit & Current Liability"
+            },
+            {
+              "concept": "Interest on Capital",
+              "definition": "Interest calculated at a given rate on opening capital (and pro-rata on any additional capital introduced during the year) to ascertain true business profit after rewarding capital.",
+              "si_units": "Currency in ₹; Journal: Interest on Capital A/c Dr. → To Capital A/c (P&L Debit & Added to Capital in Balance Sheet)"
+            }
+          ],
+          "common_misconceptions": [
+            "Using Rate ÷ 100 instead of Rate ÷ (100 + Rate) when the question specifies 'after charging such commission'.",
+            "Calculating Manager's Commission on Gross Profit instead of Net Profit (all other P&L incomes and expenses must be adjusted first to arrive at Net Profit before commission).",
+            "Deducting Interest on Capital from Capital instead of adding it to Capital in the Balance Sheet (remember: it reduces Net Profit in P&L A/c, and is added back to Capital in the Balance Sheet).",
+            "Forgetting to reduce both Sales and Debtors by the selling price (₹1,400) when goods are sent on 'sale on return basis' and wrongly recorded as actual sales (as in Illustration 10)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Section 9.11–9.12 (Ankit's Example)",
+              "pdf_page": 19,
+              "exact_heading": "9.11 Manager's Commission & 9.12 Interest on Capital",
+              "problem": "Ankit's Net Profit before Manager's Commission is ₹20,623. Calculate Manager's Commission @ 10% (i) before charging such commission, and (ii) after charging such commission. Also show the effect if Ankit allows 5% Interest on Capital of ₹12,000 (under case i).",
+              "given": "Net Profit before commission = ₹20,623; Commission rate = 10%; Opening Capital = ₹12,000; Interest on Capital rate = 5%.",
+              "formula": "(i) Before = Net Profit × (10 ÷ 100); (ii) After = Net Profit × (10 ÷ (100 + 10)); Interest on Capital = Capital × (5 ÷ 100)",
+              "substitution": "(i) Before charging commission = ₹20,623 × (10 ÷ 100) = ₹2,062.30 ≈ ₹2,062; Remaining Net Profit = ₹20,623 − ₹2,062 = ₹18,561. (ii) After charging commission = ₹20,623 × (10 ÷ 110) = ₹1,874.82 ≈ ₹1,875; Remaining Net Profit = ₹20,623 − ₹1,875 = ₹18,748.",
+              "calculation": "Interest on Capital = ₹12,000 × 5% = ₹600. In P&L A/c (Dr.), Interest on Capital ₹600 reduces Net Profit from ₹18,561 to ₹17,961. In Balance Sheet: Capital ₹12,000 + Net Profit ₹17,961 + Interest on Capital ₹600 = ₹30,561 (exact same closing capital as ₹12,000 + ₹18,561).",
+              "finalAnswer": "Before = ₹2,062 (NP ₹18,561); After = ₹1,875 (NP ₹18,748); Interest on Capital = ₹600 (neutralised in Capital)",
+              "unit": "₹",
+              "visual_cue": "Verify the 'after charging' check: 10% of ₹18,748 = ₹1,874.80 ≈ ₹1,875!"
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Illustration 3",
+              "pdf_page": 28,
+              "exact_heading": "Illustration 3",
+              "problem": "Prepare Trading and P&L A/c and Balance Sheet of Shri R. Lal on March 31, 2017. Capital ₹1,00,000; Drawings ₹17,600; Purchases ₹80,000; Sales ₹1,40,370; Purchases return ₹2,820; Opening stock ₹11,460; Bad debts ₹1,400; Doubtful debts reserve (1.4.2016) ₹3,240; Rates & Insurance ₹1,300; Discount (Cr.) ₹190; Bills receivable ₹1,240; Sales returns ₹4,240; Wages ₹6,280; Buildings ₹25,000; Rent (Cr.) ₹2,100; Railway freight on sales ₹16,940; Carriage inwards ₹2,310; Office expenses ₹1,340; Printing & Stationery ₹660; Postage & Telegram ₹820; Sundry debtors ₹62,070; Sundry creditors ₹18,920; Cash in bank ₹12,400; Cash in hand ₹2,210; Office furniture ₹3,500; Salaries & Commission ₹9,870; Addition to buildings ₹7,000. Adjustments: (i) Depreciate old building by ₹625, addition to building at 2%, office furniture at 5%; (ii) Further bad debts ₹570; (iii) Increase bad debts reserve to 6% of debtors; (iv) Salary outstanding ₹570; (v) Rent receivable ₹200; (vi) Interest on capital at 5%; (vii) Unexpired insurance ₹240; (viii) Closing stock ₹14,290.",
+              "given": "Net Sales = ₹1,40,370 − ₹4,240 = ₹1,36,130; Net Purchases = ₹80,000 − ₹2,820 = ₹77,180; Debtors after further bad debts = ₹62,070 − ₹570 = ₹61,500; New Provision 6% = ₹3,690; Interest on capital = 5% of ₹1,00,000 = ₹5,000.",
+              "formula": "P&L Bad Debts Charge = ₹1,400 + ₹570 + ₹3,690 − ₹3,240; Depreciation = ₹625 + (2% of ₹7,000) + (5% of ₹3,500)",
+              "substitution": "Gross Profit = (₹1,36,130 + ₹14,290) − (₹11,460 + ₹77,180 + ₹2,310 + ₹6,280) = ₹1,50,420 − ₹97,230 = ₹53,190. Depreciation: Old building ₹625 + Addition ₹140 + Furniture ₹175 = ₹940. Bad Debts charge = ₹5,660 − ₹3,240 = ₹2,420. Rent = ₹2,100 + ₹200 = ₹2,300.",
+              "calculation": "P&L Credit = ₹53,190 + ₹2,300 + ₹190 = ₹55,680. P&L Debit = ₹16,940 + ₹1,340 + ₹820 + ₹660 + ₹10,440 + ₹1,060 + ₹2,420 + ₹5,000 + ₹940 = ₹39,620. Net Profit = ₹55,680 − ₹39,620 = ₹16,060. Balance Sheet: Capital ₹1,00,000 + Net Profit ₹16,060 + Interest on Capital ₹5,000 − Drawings ₹17,600 = ₹1,03,460 + Creditors ₹18,920 + Outstanding Salaries ₹570 = ₹1,22,950.",
+              "finalAnswer": "Gross Profit = ₹53,190; Net Profit = ₹16,060; Balance Sheet Total = ₹1,22,950",
+              "unit": "₹",
+              "visual_cue": "Note Railway freight on sales (₹16,940) is an indirect selling expense in P&L A/c, while Carriage inwards (₹2,310) is in Trading A/c."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Illustration 10",
+              "pdf_page": 43,
+              "exact_heading": "Illustration 10",
+              "problem": "Prepare Trading and P&L A/c and Balance Sheet of M/s Roni Plastic Ltd. as at March 31, 2017. Debit: Drawings ₹6,000; Sundry debtors ₹38,200; Carriage outwards ₹2,808; Establishment expenses ₹16,194; Interest on loan ₹400; Cash in hand ₹6,100; Stock ₹11,678; Motor car ₹18,000; Cash at bank ₹9,110; Land & Buildings ₹24,000; Bad debts ₹1,250; Purchases ₹1,34,916; Sales return ₹15,642; Advertisement ₹4,528; Carriage inward ₹7,858; Rates, taxes, insurance ₹7,782; General expenses ₹8,978; Bills receivable ₹13,764. Credit: Creditors ₹16,802; Capital ₹60,000; Loan on mortgage ₹17,000; Bad debts provision ₹1,420; Sales ₹2,22,486; Purchases return ₹2,692; Discount ₹880; Bills payable ₹5,428; Rent received ₹500. Adjustments: 1. Depreciation on L&B @ 5%, Motor car @ 15%; 2. Interest on loan @ 5% taken on April 01, 2016; 3. Goods costing ₹1,200 sent on sale on return basis for ₹1,400 recorded as actual sales; 4. Salaries due ₹1,400 and Rates due ₹800; 5. Bad debts provision @ 5% on debtors; 6. Closing stock ₹13,700; 7. Goods costing ₹1,000 taken by proprietor for personal use; 8. Insurance prepaid ₹350; 9. Manager's commission @ 5% on Net Profit after charging such commission.",
+              "given": "Net Sales = ₹2,22,486 − ₹15,642 − ₹1,400 (sale on return) = ₹2,05,444; Net Purchases = ₹1,34,916 − ₹2,692 − ₹1,000 (drawings in goods) = ₹1,31,224; Debtors = ₹38,200 − ₹1,400 = ₹36,800; New Provision = 5% of ₹36,800 = ₹1,840; Interest on loan = 5% of ₹17,000 = ₹850 (Paid ₹400 + O/S ₹450).",
+              "formula": "Manager's Commission = Net Profit before commission × (5 ÷ (100 + 5))",
+              "substitution": "Gross Profit = (₹2,05,444 + ₹13,700) − (₹11,678 + ₹1,31,224 + ₹7,858) = ₹2,19,144 − ₹1,50,760 = ₹68,384. P&L Credit = ₹68,384 + ₹880 + ₹500 = ₹69,764. P&L Debit before commission = ₹1,400 + ₹2,808 + ₹16,194 + (₹1,250 + ₹1,840 − ₹1,420 = ₹1,670) + (₹7,782 − ₹350 + ₹800 = ₹8,232) + ₹4,528 + ₹850 + ₹8,978 + ₹1,200 + ₹2,700 = ₹48,560. Net Profit before commission = ₹69,764 − ₹48,560 = ₹21,204.",
+              "calculation": "Manager's Commission = ₹21,204 × (5 ÷ 105) = ₹1,009.71 ≈ ₹1,010. Net Profit = ₹21,204 − ₹1,010 = ₹20,194. Balance Sheet: Capital ₹60,000 + ₹20,194 − ₹6,000 − ₹1,000 = ₹73,194 + Loan ₹17,450 + B/P ₹5,428 + Creditors ₹16,802 + O/S Salaries ₹1,400 + O/S Rates ₹800 + Manager's Commission ₹1,010 = ₹1,16,084.",
+              "finalAnswer": "Gross Profit = ₹68,384; Manager's Commission = ₹1,010; Net Profit = ₹20,194; Balance Sheet Total = ₹1,16,084",
+              "unit": "₹",
+              "visual_cue": "Notice how ₹1,400 sale-on-return reduces both Sales and Debtors before calculating the 5% Provision for Doubtful Debts."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Numerical Question 5",
+              "pdf_page": 56,
+              "exact_heading": "Numerical Questions — Q5",
+              "problem": "Prepare Trading and P&L A/c and Balance Sheet of M/s Indian Sports House for the year ended March 31, 2017. Debit: Drawings ₹20,000; Sundry debtors ₹80,000; Bad debts ₹1,000; Trade expenses ₹2,400; Printing & Stationery ₹2,000; Rent, Rates & Taxes ₹5,000; Freight ₹4,000; Return inwards ₹7,000; Opening stock ₹25,000; Purchases ₹1,80,000; Furniture & Fixture ₹20,000; Plant & Machinery ₹1,00,000; Bills receivable ₹14,000; Wages ₹10,000; Cash in hand ₹6,000; Discount allowed ₹2,000; Investments ₹40,000; Motor car ₹51,000. Credit: Capital ₹2,00,000; Return outwards ₹2,000; Bank overdraft ₹12,000; Provision for bad debts ₹4,000; Sundry creditors ₹60,000; Bills payable ₹15,400; Sales ₹2,76,000. Adjustments: 1. Closing stock ₹45,000; 2. Provision for doubtful debts @ 2% on debtors; 3. Depreciation: Furniture 5%, Plant & Machinery 6%, Motor car 10%; 4. A Machine of ₹30,000 was purchased on October 01, 2016; 5. Manager's commission @ 10% of net profit after charging such commission.",
+              "given": "Net Sales = ₹2,76,000 − ₹7,000 = ₹2,69,000; Net Purchases = ₹1,80,000 − ₹2,000 = ₹1,78,000; Old Provision = ₹4,000; New Provision = 2% of ₹80,000 = ₹1,600; Machine ₹1,00,000 splits into ₹70,000 (full year) + ₹30,000 (6 months from Oct 1 to Mar 31).",
+              "formula": "Dep. on Plant & Machinery = (₹70,000 × 6%) + (₹30,000 × 6% × 6 ÷ 12); Manager's Commission = NP before commission × (10 ÷ 110)",
+              "substitution": "Gross Profit = (₹2,69,000 + ₹45,000) − (₹25,000 + ₹1,78,000 + ₹10,000) = ₹3,14,000 − ₹2,13,000 = ₹1,01,000 (Freight ₹4,000 taken to P&L A/c). Bad debts & Provision: Old ₹4,000 − (Bad debts ₹1,000 + New Prov. ₹1,600) = ₹1,400 surplus credited to P&L A/c. Depreciation: Furniture ₹1,000; Plant & Machinery = ₹4,200 + ₹900 = ₹5,100; Motor Car ₹5,100.",
+              "calculation": "P&L Credit = ₹1,01,000 + ₹1,400 = ₹1,02,400. P&L Debit before commission = Trade exp ₹2,400 + Printing ₹2,000 + RRT ₹5,000 + Freight ₹4,000 + Discount ₹2,000 + Dep. Furniture ₹1,000 + Dep. P&M ₹5,100 + Dep. Motor Car ₹5,100 = ₹26,600. Net Profit before commission = ₹1,02,400 − ₹26,600 = ₹75,800. Manager's Commission = ₹75,800 × (10 ÷ 110) = ₹6,890.91 ≈ ₹6,891. Net Profit = ₹75,800 − ₹6,891 = ₹68,909. Balance Sheet Total = ₹3,43,200.",
+              "finalAnswer": "Gross Profit = ₹1,01,000; Manager's Commission = ₹6,891; Net Profit = ₹68,909; Balance Sheet Total = ₹3,43,200",
+              "unit": "₹",
+              "visual_cue": "Highlight the split depreciation on Plant & Machinery (₹70,000 for 12 months + ₹30,000 for 6 months = ₹5,100)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 9, Numerical Question 7",
+              "pdf_page": 58,
+              "exact_heading": "Numerical Questions — Q7",
+              "problem": "Prepare Trading and P&L A/c and Balance Sheet of M/s Keshav Electronics Ltd. as on March 31, 2017. Debit: Opening stock ₹2,26,000; Purchases ₹4,40,000; Drawings ₹75,000; Buildings ₹1,00,000; Motor van ₹30,000; Freight inwards ₹3,400; Sales return ₹10,000; Trade expense ₹3,300; Heat & Power ₹8,000; Salary & Wages ₹5,000; Legal expense ₹3,000; Postage & Telegram ₹1,000; Bad debts ₹6,500; Cash in hand ₹79,000; Cash at bank ₹98,000; Sundry debtors ₹25,000; Investments ₹40,000; Insurance ₹3,500; Machinery ₹22,000. Credit: Sales ₹6,80,000; Return outwards ₹15,000; Creditors ₹50,000; Bills payable ₹63,700; Interest received ₹20,000; Capital ₹3,50,000. Adjustments: 1. Closing stock ₹30,000; 2. Depreciation: Building 5%, Motor van 10%; 3. Provision for doubtful debts 5% on debtors; 4. Unexpired insurance ₹600; 5. Manager's commission @ 5% on net profit after charging such commission.",
+              "given": "Net Sales = ₹6,80,000 − ₹10,000 = ₹6,70,000; Net Purchases = ₹4,40,000 − ₹15,000 = ₹4,25,000; Closing stock = ₹30,000.",
+              "formula": "Manager's Commission = Net Profit before commission × (5 ÷ 105)",
+              "substitution": "Gross Profit = (₹6,70,000 + ₹30,000) − (₹2,26,000 + ₹4,25,000 + ₹3,400 + ₹8,000) = ₹7,00,000 − ₹6,62,400 = ₹37,600 (Salary & Wages ₹5,000 goes to P&L A/c). P&L Credit = ₹37,600 + ₹20,000 = ₹57,600. P&L Debit before commission = Trade exp ₹3,300 + Salary & Wages ₹5,000 + Legal ₹3,000 + Postage ₹1,000 + Bad debts ₹6,500 + New Prov. (5% of ₹25,000 = ₹1,250) + Insurance (₹3,500 − ₹600 = ₹2,900) + Dep. Building ₹5,000 + Dep. Motor van ₹3,000 = ₹30,950.",
+              "calculation": "Net Profit before commission = ₹57,600 − ₹30,950 = ₹26,650. Manager's Commission = ₹26,650 × (5 ÷ 105) = ₹1,269.05 ≈ ₹1,269. Net Profit = ₹26,650 − ₹1,269 = ₹25,381. Balance Sheet: Capital ₹3,50,000 + ₹25,381 − ₹75,000 = ₹3,00,381 + Creditors ₹50,000 + B/P ₹63,700 + Manager's Commission ₹1,269 = ₹4,15,350.",
+              "finalAnswer": "Gross Profit = ₹37,600; Manager's Commission = ₹1,269; Net Profit = ₹25,381; Balance Sheet Total = ₹4,15,350",
+              "unit": "₹",
+              "visual_cue": "Remember: 'Salary and Wages' (Salary first) is debited to P&L A/c, whereas 'Wages and Salaries' goes to Trading A/c."
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between Manager's Commission payable 'before charging such commission' and 'after charging such commission' with formulas.",
+            "Why does Interest on Capital have zero net effect on the total Capital figure in the Balance Sheet?",
+            "How is Interest on Drawings treated in the Profit and Loss Account and the Balance Sheet?",
+            "What is the accounting treatment when goods costing ₹1,200 are sent to a customer on 'sale on return basis' for ₹1,400 and recorded as actual sales?",
+            "When a new machine is purchased mid-year (e.g., October 1), how is depreciation calculated for the year ending March 31?"
+          ],
+          "success_criteria": [
+            "Compute Manager's Commission accurately under both 'before' and 'after' charging clauses.",
+            "Record Interest on Capital and Interest on Drawings correctly in P&L A/c and Balance Sheet.",
+            "Handle special adjustments like goods withdrawn for personal use and goods sent on sale-on-return basis.",
+            "Prepare complete, balanced Final Accounts integrating all 11 standard NCERT adjustments."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,595 @@
+{
+  "course_mode": "crash_course",
+  "board": "CBSE",
+  "class_level": "Class 11",
+  "subject": "Economics",
+  "term": "Mid-Term",
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Collection of Data",
+      "session_count": 2,
+      "ncert_pdf_filename": "kest102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-16",
+          "2026-12-17"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Primary vs Secondary Data",
+          "Qualities of a Good Questionnaire",
+          "Personal vs Mailing vs Telephone Interviews",
+          "Pilot Survey",
+          "Census vs Sample Survey",
+          "Random vs Non-Random Sampling",
+          "Sampling vs Non-Sampling Errors",
+          "Census of India & NSSO"
+        ],
+        "summary_60s": "Chapter 2 explains how economic data are collected to provide evidence for solving problems. Data come from two sources: Primary Data (first-hand data collected by the investigator through surveys) and Secondary Data (pre-collected and processed data from published or unpublished sources such as government reports, websites, or journals). Surveys rely on a well-designed questionnaire or interview schedule (moving from general to specific, avoiding ambiguity, double negatives, leading questions, and indicated alternatives) and are conducted via Personal Interviews, Mailing Questionnaires, or Telephone Interviews, ideally preceded by a Pilot Survey. Investigations can cover every unit of the population (Census or Complete Enumeration) or a representative subset (Sample Survey). Samples are drawn using Random Sampling (equal chance for every unit, e.g., lottery method or random number tables) or Non-Random Sampling (judgment, convenience, quota, or purpose). Sampling Error is the difference between a sample estimate and the true population parameter and decreases with a larger sample, whereas Non-Sampling Errors (sampling bias, non-response, and data acquisition errors) are more serious because they persist even in a Census. In India, key national data agencies include the Census of India (decennial since 1881) and the National Sample Survey (NSS), which publishes reports and Sarvekshana.",
+        "exam_blitz_questions": [
+          {
+            "question": "Distinguish between Primary Data and Secondary Data with one example of each.",
+            "marks": 3,
+            "pdf_page": 2,
+            "answer_key": "1. Meaning: Primary data are first-hand data collected directly by the researcher for a specific enquiry, whereas secondary data have already been collected and processed (scrutinised and tabulated) by some other agency. 2. Cost and Time: Collecting primary data requires more time and money, while using secondary data saves time and cost. 3. Example: Surveying school students directly to find the popularity of a filmstar gives primary data; using that published report later for another study makes it secondary data."
+          },
+          {
+            "question": "State any four qualities of a good questionnaire.",
+            "marks": 4,
+            "pdf_page": 3,
+            "answer_key": "1. Short and concise: The number of questions should be kept to a minimum. 2. General to specific order: Questions should start with general items and move to specific ones so the respondent feels comfortable. 3. Precise and clear: Questions must use simple words and avoid ambiguity. 4. Free from bias: Avoid double negatives (such as 'Don't you'), leading questions, and questions that indicate alternatives."
+          },
+          {
+            "question": "Why are non-sampling errors considered more serious than sampling errors?",
+            "marks": 3,
+            "pdf_page": 10,
+            "answer_key": "1. Sampling error is the difference between the sample estimate and the true population parameter, and its magnitude can be reduced simply by taking a larger sample. 2. Non-sampling errors (such as sampling bias, non-response errors, and errors in data acquisition or recording) cannot be minimised merely by increasing the sample size. 3. Non-sampling errors can occur even in a complete Census enumeration, making them far more serious."
+          },
+          {
+            "question": "Explain any three advantages of a Sample Survey over a Census Survey.",
+            "marks": 3,
+            "pdf_page": 8,
+            "answer_key": "1. Lower cost and shorter time: Surveying a smaller representative group costs much less and finishes faster than covering every unit of the population. 2. Intensive and detailed enquiry: Because fewer units are studied, more detailed information can be collected. 3. Easier training and supervision: A smaller team of enumerators is needed, making training and field supervision more effective."
+          },
+          {
+            "question": "Write a brief note on the Census of India and the National Sample Survey (NSS).",
+            "marks": 4,
+            "pdf_page": 11,
+            "answer_key": "1. Census of India: Conducted regularly every 10 years since 1881 (first post-Independence Census in 1951; 2011 population was 121.09 crore), it is published by the Registrar General of India and provides demographic records on population size, density, sex ratio, literacy, migration, and rural-urban distribution. 2. National Sample Survey (NSS): Established by the Government of India to conduct continuous nationwide socio-economic surveys in successive rounds, releasing findings through reports and its quarterly journal Sarvekshana on literacy, employment, unemployment, healthcare (60th round, 2004), and consumer expenditure (68th round, 2011-12)."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1",
+          "title": "Sources of Data, Questionnaire Design & Modes of Data Collection",
+          "description": "Covers variables, observations, primary vs secondary data, designing a survey questionnaire, modes of data collection (personal, mailing, telephone), and pilot surveys.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            {
+              "name": "Variable, Observation, and Data",
+              "explanation": "A variable (denoted by X, Y, or Z) is a quantity whose value varies across items or over time, such as food grain production across years. Each individual value of a variable is an observation, and the collection of values forms data used to understand economic problems.",
+              "pdf_page": 2
+            },
+            {
+              "name": "Primary Data vs Secondary Data",
+              "explanation": "Primary data are collected first-hand by the researcher through an enquiry for a specific purpose. Secondary data have already been collected, scrutinised, and tabulated by another agency and are obtained from published reports, newspapers, books, or websites, saving time and cost.",
+              "pdf_page": 2
+            },
+            {
+              "name": "Questionnaire Design Principles",
+              "explanation": "A good questionnaire is brief, uses simple language, moves from general to specific questions, is precise and unambiguous, and avoids double negatives, leading clues, and indicated alternatives. Questions may be closed-ended (two-way Yes/No or multiple choice with an 'Any Other' option) or open-ended.",
+              "pdf_page": 3
+            },
+            {
+              "name": "Modes of Data Collection",
+              "explanation": "Surveys are conducted through Personal Interviews (highest response rate, allows clarification and observing reactions, but expensive and time-consuming), Mailing Questionnaires (least expensive, reaches remote areas, no interviewer influence, best for sensitive questions, but low response rate and unsuitable for illiterates), or Telephone Interviews (cheaper and faster than personal interviews, allows clarification, but limited to telephone owners and reactions cannot be observed).",
+              "pdf_page": 5
+            },
+            {
+              "name": "Pilot Survey (Pre-testing)",
+              "explanation": "A try-out of the prepared questionnaire on a small group before the main survey. It identifies shortcomings in questions, checks clarity of instructions, evaluates enumerator performance, and estimates the time and cost of the actual survey.",
+              "pdf_page": 6
+            }
+          ],
+          "subtopics": [
+            {
+              "title": "Purpose of Data Collection, Variables, and Observations",
+              "pdf_page": 1,
+              "summary": "Data provide numerical evidence for reaching sound solutions to economic problems. Values that change over time or across items are variables (X, Y, Z), and each recorded value is an observation (illustrated by Table 2.1 on India's food grain production rising from 108 million tonnes in 1970-71 to 272 million tonnes in 2016-17)."
+            },
+            {
+              "title": "Sources of Data: Primary and Secondary",
+              "pdf_page": 2,
+              "summary": "Data are primary to the agency that collects and processes them for the first time and secondary to all subsequent users. Secondary sources include government reports, documents, newspapers, books, and websites."
+            },
+            {
+              "title": "Preparation of Instrument (Questionnaire / Interview Schedule)",
+              "pdf_page": 3,
+              "summary": "Covers self-administered questionnaires and enumerator-administered interview schedules, sequencing from general to specific, avoiding double negatives and leading questions, and choosing between closed-ended (two-way or multiple-choice) and open-ended questions."
+            },
+            {
+              "title": "Modes of Data Collection and Pilot Survey",
+              "pdf_page": 5,
+              "summary": "Compares Personal Interviews, Mailing (Questionnaire) Surveys (including online and SMS surveys), and Telephone Interviews across cost, response rate, reach, interviewer bias, and suitability, followed by pre-testing via a Pilot Survey."
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "term": "Variable",
+              "definition": "A quantity or characteristic whose values vary from item to item or year to year, generally represented by letters such as X, Y, or Z.",
+              "pdf_page": 2
+            },
+            {
+              "term": "Observation",
+              "definition": "Each individual value of a variable.",
+              "pdf_page": 2
+            },
+            {
+              "term": "Data",
+              "definition": "Economic facts expressed in terms of numbers; a tool which helps in understanding problems by providing information.",
+              "pdf_page": 2
+            },
+            {
+              "term": "Primary Data",
+              "definition": "Data collected directly by the researcher by conducting an enquiry, based on first-hand information.",
+              "pdf_page": 2
+            },
+            {
+              "term": "Secondary Data",
+              "definition": "Data that have already been collected and processed (scrutinised and tabulated) by some other agency and obtained from published or unpublished sources.",
+              "pdf_page": 2
+            },
+            {
+              "term": "Survey",
+              "definition": "A method of gathering information from individuals by asking questions about particular characteristics such as price, quality, or popularity.",
+              "pdf_page": 3
+            },
+            {
+              "term": "Pilot Survey",
+              "definition": "A try-out of the questionnaire with a small group (pre-testing) to identify shortcomings and assess suitability, clarity, enumerator performance, cost, and time.",
+              "pdf_page": 6
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "A dataset is permanently either primary or secondary data.",
+              "correction": "The same data are primary to the agency that collects and processes them for the first time, and become secondary for every other user who later uses those published or tabulated data.",
+              "pdf_page": 2
+            },
+            {
+              "misconception": "Telephone surveys are the best method when respondents are literate and spread over a large area.",
+              "correction": "When the population is literate and spread over a large or remote area, a Mailing Questionnaire Survey is most suitable because it reaches remote areas at low cost and gives respondents time to answer thoughtfully, whereas many people may not own telephones.",
+              "pdf_page": 5
+            },
+            {
+              "misconception": "Closed-ended multiple-choice questions never restrict respondents' true opinions.",
+              "correction": "Multiple-choice questions can restrict answers if the respondent's true option is missing; therefore, good questionnaires include an 'Any Other (please specify)' choice.",
+              "pdf_page": 4
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Identifying and Correcting Flawed Survey Questions (NCERT Exercise 4)",
+              "problem": "Examine the following questions and explain the problem with each: (a) 'If plastic bags are only 5 per cent of our garbage, should it be banned?' (b) 'Wouldn't you be opposed to increase in price of petrol?' (c) 'How far do you live from the closest market?' (d) 'Do you use fertilisers in your fields?'",
+              "given": "NCERT Class 11 Statistics Chapter 2",
+              "formula": "Statistical Data Collection Principle",
+              "substitution": "Each question violates questionnaire design principles (leading framing, negative wording, ambiguity, or improper sequencing) and must be rewritten to be neutral, clear, and properly ordered.",
+              "calculation": "Each question violates questionnaire design principles (leading framing, negative wording, ambiguity, or improper sequencing) and must be rewritten to be neutral, clear, and properly ordered.",
+              "finalAnswer": "Each question violates questionnaire design principles (leading framing, negative wording, ambiguity, or improper sequencing) and must be rewritten to be neutral, clear, and properly ordered.",
+              "unit": "Statistical method",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Summary table illustrating the data collection method and its suitability."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Framing Multiple-Choice and Two-Way Questions (NCERT Exercises 1 & 2)",
+              "problem": "Frame four appropriate multiple-choice options for 'What is the monthly income of your family?' and frame two examples of two-way ('Yes' or 'No') questions.",
+              "given": "NCERT Class 11 Statistics Chapter 2",
+              "formula": "Statistical Data Collection Principle",
+              "substitution": "Non-overlapping income slabs provide clear multiple-choice coding, and direct binary questions yield clean Yes/No responses.",
+              "calculation": "Non-overlapping income slabs provide clear multiple-choice coding, and direct binary questions yield clean Yes/No responses.",
+              "finalAnswer": "Non-overlapping income slabs provide clear multiple-choice coding, and direct binary questions yield clean Yes/No responses.",
+              "unit": "Statistical method",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Summary table illustrating the data collection method and its suitability."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Selecting the Right Mode of Data Collection (NCERT Activity)",
+              "problem": "You have to collect information from a person who lives in a remote village of India. Which mode of data collection will be appropriate and why? Also, what problem arises if you interview parents about teaching quality in a school while the Principal is present?",
+              "given": "NCERT Class 11 Statistics Chapter 2",
+              "formula": "Statistical Data Collection Principle",
+              "substitution": "Use a Mailing Questionnaire for remote literate respondents; conduct parent interviews privately without the Principal present to avoid respondent inhibition.",
+              "calculation": "Use a Mailing Questionnaire for remote literate respondents; conduct parent interviews privately without the Principal present to avoid respondent inhibition.",
+              "finalAnswer": "Use a Mailing Questionnaire for remote literate respondents; conduct parent interviews privately without the Principal present to avoid respondent inhibition.",
+              "unit": "Statistical method",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Summary table illustrating the data collection method and its suitability."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What is meant by a Pilot Survey? State two uses of conducting a pilot survey.",
+              "type": "short_answer",
+              "marks": 3,
+              "pdf_page": 6,
+              "answer": "A Pilot Survey is a try-out (pre-testing) of the questionnaire on a small group before the main survey. Uses: (1) It identifies shortcomings and drawbacks of the questions and checks clarity of instructions. (2) It helps assess the performance of enumerators and estimate the cost and time required for the actual survey."
+            },
+            {
+              "question": "State whether True or False: 'Data collected by an investigator is called secondary data.' Give a reason.",
+              "type": "true_false",
+              "marks": 1,
+              "pdf_page": 12,
+              "answer": "False. Data collected first-hand by an investigator for a specific enquiry are called primary data, not secondary data."
+            },
+            {
+              "question": "Distinguish between closed-ended and open-ended questions with one example each.",
+              "type": "short_answer",
+              "marks": 3,
+              "pdf_page": 4,
+              "answer": "Closed-ended (structured) questions restrict answers to given options (two-way Yes/No or multiple choice) and are easy to score and codify, e.g., 'Why did you sell your land?' with four listed choices. Open-ended (unstructured) questions allow individualised answers without preset options and are harder to score, e.g., 'What is your view about globalisation?'"
+            },
+            {
+              "question": "Give two merits and two demerits of Personal Interviews.",
+              "type": "short_answer",
+              "marks": 4,
+              "pdf_page": 5,
+              "answer": "Merits: (1) Highest response rate and allows clarification of ambiguous questions. (2) Interviewer can watch respondent reactions for supplementary information. Demerits: (1) Most expensive and time-consuming as it requires trained interviewers. (2) Presence of the interviewer may influence or inhibit respondents."
+            }
+          ],
+          "success_criteria": [
+            "Differentiate clearly between variable, observation, primary data, and secondary data with textbook examples.",
+            "Identify and rewrite flawed survey questions (leading, double negative, ambiguous, or poorly ordered).",
+            "Compare Personal Interviews, Mailing Questionnaires, and Telephone Interviews on cost, reach, response rate, and bias.",
+            "Explain the purpose and benefits of a Pilot Survey."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2",
+          "title": "Census vs Sample Surveys, Sampling Methods, Errors & National Agencies",
+          "description": "Covers Census vs Sample Surveys, population and sampling frame, random vs non-random sampling, sampling vs non-sampling errors, and Census of India & NSSO.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            {
+              "name": "Census (Complete Enumeration) vs Sample Survey",
+              "explanation": "A Census covers every single element of the population (universe), such as the decennial Census of India. A Sample Survey studies a smaller, representative group selected from the population to obtain reasonably accurate estimates at lower cost, in shorter time, and with easier supervision.",
+              "pdf_page": 7
+            },
+            {
+              "name": "Random Sampling",
+              "explanation": "A sampling method in which every unit in the sampling frame has an equal chance of being selected. Common techniques include the Lottery Method (drawing slips one by one after mixing), Random Number Tables, and computer programmes. Exit polls also use random samples of voters leaving polling booths.",
+              "pdf_page": 8
+            },
+            {
+              "name": "Non-Random Sampling",
+              "explanation": "A sampling method where all units of the population do not get an equal chance of selection; instead, selection depends on the judgment, purpose, convenience, or quota of the investigator, introducing potential bias.",
+              "pdf_page": 9
+            },
+            {
+              "name": "Sampling Error",
+              "explanation": "The difference between the sample estimate and the actual value of the population parameter (such as population average income). Its magnitude can be reduced by taking a larger sample.",
+              "pdf_page": 10
+            },
+            {
+              "name": "Non-Sampling Errors",
+              "explanation": "Errors that arise even in a Census and cannot be minimised merely by increasing sample size. They include Sampling Bias (some target members cannot be included), Non-Response Errors (refusal or inability to contact), and Errors in Data Acquisition (incorrect measurement or transcription mistakes like writing 13 instead of 31).",
+              "pdf_page": 10
+            },
+            {
+              "name": "Census of India and NSSO",
+              "explanation": "The Census of India (conducted every 10 years since 1881; first post-Independence in 1951; 2011 population 121.09 crore) provides demographic records published by the Registrar General of India. The National Sample Survey (NSS) conducts continuous nationwide socio-economic survey rounds published via reports and Sarvekshana (e.g., 60th round on morbidity and healthcare, 68th round on consumer expenditure).",
+              "pdf_page": 11
+            }
+          ],
+          "subtopics": [
+            {
+              "title": "Census, Population (Universe), and Representative Sample",
+              "pdf_page": 7,
+              "summary": "Defines Population as the totality of items under study and Sample as a smaller representative subset. Explains why sample surveys are preferred over census for cost, time, intensive enquiry, and enumerator supervision."
+            },
+            {
+              "title": "Random vs Non-Random Sampling Techniques",
+              "pdf_page": 8,
+              "summary": "Explains equal-probability selection in Random Sampling (lottery method, random number tables, computer programmes, exit polls) versus judgment, convenience, purpose, or quota selection in Non-Random Sampling."
+            },
+            {
+              "title": "Sampling Errors and Non-Sampling Errors",
+              "pdf_page": 10,
+              "summary": "Distinguishes Sampling Error (sample estimate minus population parameter, reducible by larger samples) from Non-Sampling Errors (sampling bias, non-response, and data acquisition/transcription errors), explaining why non-sampling errors are more serious."
+            },
+            {
+              "title": "National Statistical Agencies: Census of India and NSSO",
+              "pdf_page": 11,
+              "summary": "Covers key national agencies (Census of India, NSS, CSO, RGI, DGCIS, Labour Bureau), Census demographic indicators (1901, 2001, 2011 figures and growth rates), and NSS rounds and Sarvekshana."
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "term": "Census (Method of Complete Enumeration)",
+              "definition": "A survey which includes every element of the population.",
+              "pdf_page": 7
+            },
+            {
+              "term": "Population (Universe)",
+              "definition": "The totality of the items under study; all individuals or items possessing certain characteristics according to the purpose of the survey.",
+              "pdf_page": 7
+            },
+            {
+              "term": "Sample",
+              "definition": "A group or section of the population from which information is to be obtained.",
+              "pdf_page": 7
+            },
+            {
+              "term": "Random Sampling",
+              "definition": "A method of sampling in which individual units from the population are selected at random so that every individual has an equal chance of being selected.",
+              "pdf_page": 8
+            },
+            {
+              "term": "Non-Random Sampling",
+              "definition": "A method of sampling in which all units of the population do not have an equal chance of being selected and convenience or judgment of the investigator plays an important role.",
+              "pdf_page": 9
+            },
+            {
+              "term": "Sampling Error",
+              "definition": "The difference between the sample estimate and the corresponding population parameter (actual value of the characteristic of the population).",
+              "pdf_page": 10
+            },
+            {
+              "term": "Sampling Bias",
+              "definition": "A non-sampling error that occurs when the sampling plan is such that some members of the target population could not possibly be included in the sample.",
+              "pdf_page": 10
+            },
+            {
+              "term": "Non-Response Error",
+              "definition": "A non-sampling error that occurs if an interviewer is unable to contact a person listed in the sample or a person from the sample refuses to respond.",
+              "pdf_page": 10
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "A larger sample eliminates all types of survey errors.",
+              "correction": "Taking a larger sample reduces only the Sampling Error. Non-sampling errors (such as bias, non-response, and recording mistakes) are difficult to minimise even with a large sample and can occur even in a complete Census.",
+              "pdf_page": 10
+            },
+            {
+              "misconception": "The lottery method always guarantees a representative random sample.",
+              "correction": "The lottery method gives a random sample only when all slips are of identical size, shape, and paper, are thoroughly mixed, and every unit in the sampling frame is included without bias; otherwise, selection ceases to be truly random.",
+              "pdf_page": 13
+            },
+            {
+              "misconception": "Sample surveys always give better results than a Census.",
+              "correction": "A Census gives exact results for the entire population when the population is small or complete accuracy is needed (provided non-sampling errors are controlled), whereas a Sample Survey is preferred when the population is very large, time or budget is limited, or intensive study is required.",
+              "pdf_page": 13
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Calculating Sampling Error (NCERT Example: 5 Farmers of Manipur)",
+              "problem": "Consider the incomes (in ₹) of 5 farmers of Manipur: 500, 550, 600, 650, 700. If a sample of two farmers with incomes 500 and 600 is selected, calculate the population average, sample average, and sampling error.",
+              "given": "NCERT Class 11 Statistics Chapter 2",
+              "formula": "Statistical Data Collection Principle",
+              "substitution": "Population average = ₹ 600, Sample average = ₹ 550, Sampling Error = ₹ 50.",
+              "calculation": "Population average = ₹ 600, Sample average = ₹ 550, Sampling Error = ₹ 50.",
+              "finalAnswer": "Population average = ₹ 600, Sample average = ₹ 550, Sampling Error = ₹ 50.",
+              "unit": "Statistical method",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Summary table illustrating the data collection method and its suitability."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Identifying Population and Sample Size (NCERT Exercise 6)",
+              "problem": "In a village of 200 farms, a study was conducted to find the cropping pattern. Out of the 50 farms surveyed, 50% grew only wheat. Identify the population and the sample size.",
+              "given": "NCERT Class 11 Statistics Chapter 2",
+              "formula": "Statistical Data Collection Principle",
+              "substitution": "Population = 200 farms in the village; Sample size = 50 farms.",
+              "calculation": "Population = 200 farms in the village; Sample size = 50 farms.",
+              "finalAnswer": "Population = 200 farms in the village; Sample size = 50 farms.",
+              "unit": "Statistical method",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Summary table illustrating the data collection method and its suitability."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Number of Possible Samples & Lottery Selection (NCERT Exercises 10 & 11)",
+              "problem": "Suppose there are 10 students in your class and you want to select 3 out of them. How many samples are possible, and how would you select 3 students using the lottery method?",
+              "given": "NCERT Class 11 Statistics Chapter 2",
+              "formula": "Statistical Data Collection Principle",
+              "substitution": "120 possible samples of 3 students can be formed; the lottery method draws 3 identical, thoroughly mixed slips one by one.",
+              "calculation": "120 possible samples of 3 students can be formed; the lottery method draws 3 identical, thoroughly mixed slips one by one.",
+              "finalAnswer": "120 possible samples of 3 students can be formed; the lottery method draws 3 identical, thoroughly mixed slips one by one.",
+              "unit": "Statistical method",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Summary table illustrating the data collection method and its suitability."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Selecting a Random Sample Using Random Number Tables (NCERT Exercise 13)",
+              "problem": "Explain the procedure for selecting a random sample of 3 students out of 10 in your class by using random number tables.",
+              "given": "NCERT Class 11 Statistics Chapter 2",
+              "formula": "Statistical Data Collection Principle",
+              "substitution": "Assign serial numbers 01–10 to the 10 students and pick the first 3 distinct numbers in that range from a random number table.",
+              "calculation": "Assign serial numbers 01–10 to the 10 students and pick the first 3 distinct numbers in that range from a random number table.",
+              "finalAnswer": "Assign serial numbers 01–10 to the 10 students and pick the first 3 distinct numbers in that range from a random number table.",
+              "unit": "Statistical method",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Summary table illustrating the data collection method and its suitability."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Which error is more serious: Sampling Error or Non-Sampling Error? Give two reasons.",
+              "type": "short_answer",
+              "marks": 3,
+              "pdf_page": 10,
+              "answer": "Non-sampling error is more serious than sampling error because: (1) Sampling error can be reduced by taking a larger sample, whereas non-sampling error cannot be minimised simply by increasing sample size. (2) Non-sampling errors (bias, non-response, recording mistakes) can occur even in a complete Census."
+            },
+            {
+              "question": "State whether True or False: (a) There is a certain bias involved in the non-random selection of samples. (b) Non-sampling errors can be minimised by taking large samples.",
+              "type": "true_false",
+              "marks": 2,
+              "pdf_page": 12,
+              "answer": "(a) True — non-random sampling relies on the investigator's judgment, convenience, or quota, so not every unit has an equal chance of selection. (b) False — only sampling errors can be reduced by taking larger samples; non-sampling errors cannot."
+            },
+            {
+              "question": "Mention any four types of data collected by the Census of India and name the quarterly journal published by the NSS.",
+              "type": "short_answer",
+              "marks": 3,
+              "pdf_page": 11,
+              "answer": "The Census of India collects data on population size, density, sex ratio, literacy, migration, and rural-urban distribution (any four). The National Sample Survey (NSS) releases its survey data through reports and its quarterly journal Sarvekshana."
+            },
+            {
+              "question": "Define Sampling Frame and explain how Exit Polls use random sampling.",
+              "type": "short_answer",
+              "marks": 3,
+              "pdf_page": 8,
+              "answer": "A sampling frame is the complete list of all sampling units in the population from which a sample is drawn. In exit polls, television networks ask a random sample of voters exiting polling booths whom they voted for and use that sample data to predict election results."
+            }
+          ],
+          "success_criteria": [
+            "Distinguish between Census and Sample Survey and justify when a sample survey is preferred.",
+            "Compare Random Sampling (lottery method, random number tables) and Non-Random Sampling with examples.",
+            "Compute Sampling Error from given population and sample values and classify Non-Sampling Errors.",
+            "Describe the roles, periodicity, and key publications of the Census of India and NSSO."
+          ]
+        }
+      ]
+    }
+  ]
+}

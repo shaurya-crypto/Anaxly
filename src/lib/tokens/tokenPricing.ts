@@ -44,10 +44,10 @@ export const TOOL_TOKEN_COSTS: Record<CanonicalToolSlug, ToolTokenPricing> = {
   },
   'last-minute-revision': {
     slug: 'last-minute-revision',
-    generateTokens: 1,
+    generateTokens: 0,
     liveTokensPerMin: LIVE_TOOL_EXPLANATION_TOKENS_PER_MIN,
-    tierLabel: 'Tier 1 · Revision sheet',
-    costReason: '1 token per 60s revision sheet · 1 token/min live recap',
+    tierLabel: 'Live crash revision',
+    costReason: '0 tokens to launch fast-paced live classroom · 1 token/min live tutor',
   },
   'chapter-flowcharts': {
     slug: 'chapter-flowcharts',
@@ -56,26 +56,19 @@ export const TOOL_TOKEN_COSTS: Record<CanonicalToolSlug, ToolTokenPricing> = {
     tierLabel: 'Tier 2 · Concept graph',
     costReason: '2 tokens per chapter map · 1 token/min live walkthrough',
   },
-  'question-generator': {
-    slug: 'question-generator',
-    generateTokens: 2,
-    liveTokensPerMin: LIVE_TOOL_EXPLANATION_TOKENS_PER_MIN,
-    tierLabel: 'Tier 2 · Worked solutions',
-    costReason: '2 tokens per solved question set · 1 token/min live coaching',
-  },
   'practice-paper': {
     slug: 'practice-paper',
     generateTokens: 3,
     liveTokensPerMin: LIVE_TOOL_EXPLANATION_TOKENS_PER_MIN,
-    tierLabel: 'Tier 3 · 5-stage blueprint',
-    costReason: '3 tokens per full chapter paper · 1 token/min live grading',
+    tierLabel: 'Tier 3 · CBSE PDF bank',
+    costReason: '3 tokens per PDF-grounded chapter paper · 1 token/min live grading',
   },
   'mock-test': {
     slug: 'mock-test',
-    generateTokens: 5,
+    generateTokens: 0,
     liveTokensPerMin: LIVE_TOOL_EXPLANATION_TOKENS_PER_MIN,
-    tierLabel: 'Tier 4 · Full 80m board paper',
-    costReason: '5 tokens per 3-hour mock exam · 1 token/min live examiner',
+    tierLabel: 'Coming soon',
+    costReason: 'Full 3-hour board mock tests are launching soon',
   },
 }
 

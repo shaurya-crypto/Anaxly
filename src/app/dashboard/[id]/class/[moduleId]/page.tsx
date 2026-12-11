@@ -5732,7 +5732,25 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
       let persisted =
         (resolvedMode.artifactId
           ? getPersistedToolArtifact(userId, resolvedMode.toolSlug, resolvedMode.artifactId)
-          : null) || listPersistedToolArtifacts(userId, resolvedMode.toolSlug)[0] || null
+          : null) || null
+
+      if (!persisted && resolvedMode.artifactId) {
+        try {
+          const dbRes = await fetch(
+            `/api/tools/artifacts?id=${encodeURIComponent(resolvedMode.artifactId)}`
+          )
+          if (dbRes.ok) {
+            const dbJson = await dbRes.json()
+            if (dbJson?.artifact) {
+              persisted = dbJson.artifact
+            }
+          }
+        } catch {}
+      }
+
+      if (!persisted) {
+        persisted = listPersistedToolArtifacts(userId, resolvedMode.toolSlug)[0] || null
+      }
 
       if (resolvedMode.toolSlug === 'sketch-pad' && persisted) {
         const spPayload = ((persisted.payload || {}) as SketchPadArtifactPayload)

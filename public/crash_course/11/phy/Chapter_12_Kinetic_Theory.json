@@ -1,0 +1,356 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Final-Term",
+      "chapter_number": 12,
+      "chapter_title": "Kinetic Theory",
+      "session_count": 2,
+      "ncert_pdf_filename": "keph205.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-11-17",
+          "2026-11-19"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "Ideal Gas & Dalton's Partial Pressure",
+          "Kinetic Pressure P = ⅓nmv̄² & v_rms",
+          "Law of Equipartition of Energy",
+          "Specific Heats (Monatomic, Diatomic, Polyatomic) & Mean Free Path"
+        ],
+        "summary_60s": [
+          "Ideal gas equation: PV = μRT = k_B NT (R = 8.314 J mol⁻¹ K⁻¹, k_B = R ÷ N_A = 1.38 × 10⁻²³ J K⁻¹); real gases approach ideal behaviour at low pressure and high temperature.",
+          "Kinetic pressure of an ideal gas: P = ⅓ n m v̄²; average translational KE per molecule = ½ m v̄² = (3 ÷ 2) k_B T, giving v_rms = √(3k_B T ÷ m) = √(3RT ÷ M₀).",
+          "Law of Equipartition of Energy: In thermal equilibrium at temperature T, each quadratic degree of freedom contributes ½ k_B T to average molecular energy (vibrational mode contributes 2 × ½ k_B T = k_B T).",
+          "Molar specific heats (ignoring vibration): Monatomic (f = 3): C_v = (3 ÷ 2)R, C_p = (5 ÷ 2)R, γ = 5 ÷ 3; Rigid Diatomic (f = 5): C_v = (5 ÷ 2)R, C_p = (7 ÷ 2)R, γ = 7 ÷ 5; Polyatomic (f = 6 + vib): C_v = (3 + f_vib)R; Solids: C = 3R.",
+          "Mean free path l = 1 ÷ (√2 n π d²), where n is molecular number density and d is molecular diameter."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Kinetic Theory))\n    Behaviour of Gases\n      Ideal Gas PV = μRT = k_B NT\n      Avogadro's Hypothesis & Dalton's Law\n    Kinetic Pressure & Temperature\n      P = ⅓ n m v̄²\n      Kinetic Interpretation ½ m v̄² = (3/2) k_B T\n      RMS Speed v_rms = √(3k_B T ÷ m)\n    Equipartition & Specific Heats\n      Each Quadratic Mode = ½ k_B T\n      Monatomic γ = 5/3, Diatomic γ = 7/5\n      Solids Dulong-Petit C = 3R\n    Mean Free Path\n      l = 1 ÷ (√2 n π d²)",
+        "exam_blitz_questions": [
+          {
+            "question": "A flask contains argon (monatomic) and chlorine (diatomic) at the same temperature of 27 °C. What is the ratio of the average translational kinetic energy per molecule of the two gases?",
+            "answer": "1 : 1, because average translational kinetic energy per molecule = (3 ÷ 2)k_B T depends ONLY on absolute temperature T.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for 1 : 1",
+              "0.5m for E_trans = (3/2)k_B T independent of gas nature"
+            ]
+          },
+          {
+            "question": "Why does a vibrational mode contribute k_B T rather than ½ k_B T to the average energy of a molecule?",
+            "answer": "Because a one-dimensional harmonic vibration involves TWO quadratic energy terms—kinetic energy ½m(dy ÷ dt)² and potential energy ½ky²—each contributing ½ k_B T.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for kinetic + potential energy modes",
+              "0.5m for 2 × ½k_B T = k_B T"
+            ]
+          },
+          {
+            "question": "Write the formula for the mean free path l of gas molecules of diameter d and number density n.",
+            "answer": "l = 1 ÷ (√2 n π d²).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1.0m for exact formula 1 ÷ (√2 n π d²)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "12.1–12.4 Molecular Nature of Matter, Gas Laws & Kinetic Interpretation of Temperature",
+          "description": "Connects macroscopic gas laws (Boyle's, Charles', Avogadro's, Dalton's) to molecular collisions. Derives kinetic pressure P = ⅓ n m v̄² and establishes temperature as a direct measure of average molecular kinetic energy ½ m v̄² = (3/2) k_B T.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Ideal Gas Equation (PV = k_B NT), Real Gas Deviations & Dalton's Law",
+            "Derivation of Kinetic Pressure P = ⅓ n m v̄²",
+            "Kinetic Interpretation of Temperature & RMS Speed v_rms"
+          ],
+          "subtopics": [
+            "12.2 Molecular nature of matter",
+            "12.3 Behaviour of gases (Boyle's, Charles', Avogadro's, Dalton's laws)",
+            "12.4.1 Pressure of an ideal gas (Derivation)",
+            "12.4.2 Kinetic interpretation of temperature (v_rms)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Ideal Gas Equation (PV = k_B NT), Real Gas Deviations & Dalton's Law",
+              "diagram_title": "Microscopic & Macroscopic Forms of the Ideal Gas Law",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Ideal Gas Relations))\n    Molar Form\n      PV = μRT (R = 8.314 J mol⁻¹ K⁻¹)\n      Density Form P = ρRT ÷ M₀\n    Molecular Form\n      PV = k_B NT or P = k_B n T\n      k_B = R ÷ N_A = 1.38 × 10⁻²³ J K⁻¹\n    Gas Mixture\n      Dalton's Law: P = P₁ + P₂ + ... = (n₁ + n₂ + ...)k_B T\n    Real Gas Limit\n      Approaches ideal gas at Low Pressure & High Temperature",
+              "what_to_explain": "Connect molar R to molecular Boltzmann constant k_B and highlight the low-P, high-T condition for ideal gas behaviour.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Derivation of Kinetic Pressure P = ⅓ n m v̄²",
+              "diagram_title": "Wall-Collision Momentum Transfer Derivation of P",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  C[\"Elastic Wall Hit: Δp_molecule = -2mvₓ -> Momentum to Wall = +2mvₓ\"] --> N[\"Molecules Hitting Area A in Δt = ½ n A vₓ Δt\"]\n  N --> F[\"Total Momentum Q = (2mvₓ)(½ n A vₓ Δt) = n m A vₓ² Δt\"]\n  F --> P[\"Pressure P = Q ÷ (A Δt) = n m v̄ₓ²\"]\n  P -->|\"Isotropic Motion v̄ₓ² = v̄ᵧ² = v̄_z² = ⅓ v̄²\"| R[\"P = ⅓ n m v̄²\"]",
+              "what_to_explain": "Walk through the four kinetic-theory steps from a single elastic wall rebound to P = ⅓ n m v̄².",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Kinetic Interpretation of Temperature & RMS Speed v_rms",
+              "diagram_title": "Temperature Dependence of Molecular Kinetic Energy & v_rms",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  K[\"Combine PV = ⅓ N m v̄² and PV = k_B N T\"] --> E[\"Average Translational KE: ½ m v̄² = (3 ÷ 2) k_B T\"]\n  E --> V[\"RMS Speed: v_rms = √(3k_B T ÷ m) = √(3RT ÷ M₀)\"]\n  V --> M[\"At fixed T: Lighter gas moves faster (v_rms ∝ 1 ÷ √M₀)\"]",
+              "what_to_explain": "Emphasize that absolute temperature T directly measures average molecular translational KE, while lighter molecules have higher v_rms.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Ideal Gas",
+              "definition": "A theoretical gas whose molecules have negligible size and zero intermolecular forces except during elastic collisions, obeying PV = μRT = k_B NT at all pressures and temperatures.",
+              "si_units": "R = 8.314 J mol⁻¹ K⁻¹; k_B = 1.38 × 10⁻²³ J K⁻¹"
+            },
+            {
+              "concept": "Root Mean Square (rms) Speed (v_rms)",
+              "definition": "The square root of the mean of squared speeds of gas molecules: v_rms = √(v̄²) = √(3k_B T ÷ m) = √(3RT ÷ M₀).",
+              "si_units": "m s⁻¹"
+            },
+            {
+              "concept": "Dalton's Law of Partial Pressures",
+              "definition": "The total pressure of a mixture of non-interacting ideal gases is the sum of the partial pressures each gas would exert if it alone occupied the container: P = P₁ + P₂ + ...",
+              "si_units": "Pa"
+            }
+          ],
+          "common_misconceptions": [
+            "Root mean square speed √(v̄²) is NOT equal to average speed v̄ (the square root of the average of squares exceeds the average itself).",
+            "In a gas mixture at thermal equilibrium (Example 12.5), average translational KE per molecule is IDENTICAL (1 : 1) for all gases regardless of molar mass, whereas v_rms scales as 1 ÷ √M."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 250,
+              "exact_heading": "Example 12.5",
+              "problem": "A flask contains argon and chlorine in the ratio of 2 : 1 by mass. The temperature of the mixture is 27 °C. Obtain the ratio of (i) average kinetic energy per molecule, and (ii) root mean square speed v_rms of the molecules of the two gases. (Atomic mass of Ar = 39.9 u; Molecular mass of Cl₂ = 70.9 u).",
+              "given": "T = 27 °C = 300 K (same for both gases); M_Ar = 39.9 u, M_Cl = 70.9 u.",
+              "formula": "(i) E_avg = (3 ÷ 2) k_B T; (ii) ½ m v_rms² = (3 ÷ 2) k_B T → (v_rms)_Ar ÷ (v_rms)_Cl = √(M_Cl ÷ M_Ar)",
+              "substitution": "(i) E_Ar ÷ E_Cl = [(3/2)k_B T] ÷ [(3/2)k_B T]; (ii) (v_rms)_Ar ÷ (v_rms)_Cl = √(70.9 ÷ 39.9)",
+              "calculation": "(i) Ratio of average kinetic energy per molecule = 1 : 1 (independent of mass ratio 2 : 1 and molecular mass). (ii) (v_rms)²_Ar ÷ (v_rms)²_Cl = 70.9 ÷ 39.9 = 1.777 → (v_rms)_Ar ÷ (v_rms)_Cl = √1.777 = 1.33.",
+              "finalAnswer": "(i) 1 : 1, (ii) 1.33",
+              "unit": "Dimensionless ratios",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows equal temperature locking KE ratio at 1 : 1 while inverse-square-root mass scales v_rms.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  T[\"Same Temp T = 300 K\"] --> K[\"(i) KE Ratio = 1 : 1\"]\n  T --> V[\"(ii) v_rms(Ar) ÷ v_rms(Cl₂) = √(70.9 ÷ 39.9) = 1.33\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 258,
+              "exact_heading": "Exercise 12.9",
+              "problem": "At what temperature is the root mean square speed of an atom in an argon gas cylinder equal to the rms speed of a helium gas atom at −20 °C? (Atomic mass of Ar = 39.9 u, of He = 4.0 u).",
+              "given": "T_He = −20 °C = −20 + 273 = 253 K (or 253.15 K), M_He = 4.0 u, M_Ar = 39.9 u.",
+              "formula": "v_rms = √(3RT ÷ M) → T_Ar ÷ M_Ar = T_He ÷ M_He",
+              "substitution": "T_Ar ÷ 39.9 = 253 ÷ 4.0",
+              "calculation": "T_Ar = (253 × 39.9) ÷ 4.0 = 10094.7 ÷ 4.0 = 2523.7 K ≈ 2.52 × 10³ K.",
+              "finalAnswer": "2.52 × 10³ K",
+              "unit": "K",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Equates v_rms for Ar and He to scale temperature directly with atomic mass.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  E[\"v_rms(Ar) = v_rms(He) -> T_Ar ÷ M_Ar = T_He ÷ M_He\"] --> C[\"T_Ar = 253 × (39.9 ÷ 4.0) = 2.52 × 10³ K\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Derive the expression P = ⅓ n m v̄² for the pressure exerted by an ideal gas.",
+            "Under what conditions of pressure and temperature does a real gas behave most closely like an ideal gas?",
+            "Explain kinetically why pushing a piston inward to compress a gas raises its temperature.",
+            "Estimate the average thermal energy of a helium atom at room temperature (27 °C)."
+          ],
+          "success_criteria": "Student derives P = ⅓ n m v̄² and computes average thermal energy and v_rms ratios across gases."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "12.5–12.7 Law of Equipartition of Energy, Specific Heats & Mean Free Path",
+          "description": "States Maxwell's Law of Equipartition of Energy and counts translational, rotational, and vibrational degrees of freedom to predict C_v, C_p, and γ for monatomic, diatomic, and polyatomic gases as well as solids (C = 3R). Derives the mean free path l = 1 ÷ (√2 n π d²).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Degrees of Freedom & Law of Equipartition of Energy (½ k_B T per mode)",
+            "Specific Heat Capacities of Monatomic, Diatomic, Polyatomic Gases & Solids",
+            "Mean Free Path (l = 1 ÷ √2 n π d²) & Collision Frequency"
+          ],
+          "subtopics": [
+            "12.5 Law of equipartition of energy",
+            "12.6 Specific heat capacity (12.6.1 Monatomic, 12.6.2 Diatomic, 12.6.3 Polyatomic, 12.6.4 Solids)",
+            "12.7 Mean free path (Example 12.9)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Degrees of Freedom & Law of Equipartition of Energy (½ k_B T per mode)",
+              "diagram_title": "Equipartition Predictions Across Gas & Solid Species",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Equipartition Specific Heats))\n    Monatomic Gas (f = 3)\n      U = (3÷2)RT, C_v = (3÷2)R, C_p = (5÷2)R, γ = 5÷3 = 1.67\n    Rigid Diatomic Gas (f = 5)\n      U = (5÷2)RT, C_v = (5÷2)R, C_p = (7÷2)R, γ = 7÷5 = 1.40\n    Polyatomic Gas (f_vib modes)\n      C_v = (3 + f_vib)R, C_p = (4 + f_vib)R, γ = (4+f_vib)÷(3+f_vib)\n    Crystalline Solid (1 mol)\n      U = 3RT -> Molar Specific Heat C = 3R",
+              "what_to_explain": "Drill every row of this equipartition table, emphasizing how each vibrational frequency adds 2 quadratic terms (k_B T) to U.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Specific Heat Capacities of Monatomic, Diatomic, Polyatomic Gases & Solids",
+              "diagram_title": "Why a Diatomic Molecule Has Only 2 Rotational Degrees of Freedom",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Diatomic Degrees of Freedom))\n    3 Translational Modes\n      Motion along x, y, z axes (½mvₓ², ½mvᵧ², ½mv_z²)\n    2 Rotational Modes\n      Two axes perpendicular to bond line (½I₁ω₁², ½I₂ω₂²)\n      Rotation along bond axis has negligible I (quantum excluded)\n    Vibrational Mode (High T / CO, Cl₂)\n      Oscillation along bond: KE ½m(dy÷dt)² + PE ½ky² = k_B T",
+              "what_to_explain": "Clarify why rotation along the internuclear axis is excluded and why chlorine (Cl₂) has higher C_v than N₂ or O₂ at room temperature.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Mean Free Path (l = 1 ÷ √2 n π d²) & Collision Frequency",
+              "diagram_title": "Collision Cylinder Geometry for Mean Free Path",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  M[\"Molecule of Diameter d Moves at Speed v̄\"] --> V[\"Collision Cylinder Volume in Δt = π d² v̄ Δt\"]\n  V --> C[\"Collisions in Δt = n π d² v̄ Δt (n = N ÷ V)\"]\n  C --> T[\"Mean Collision Time τ = 1 ÷ (n π d² v̄)\"]\n  T -->|\"Account for Relative Speed √2 v̄\"| L[\"Mean Free Path l = 1 ÷ (√2 n π d²)\"]",
+              "what_to_explain": "Walk through the swept cylinder volume πd²v̄Δt and note the √2 factor from relative molecular velocities.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Law of Equipartition of Energy",
+              "definition": "In thermal equilibrium at absolute temperature T, the total energy of a dynamical system is equally distributed among all degrees of freedom, with each quadratic energy mode having an average energy equal to ½ k_B T.",
+              "si_units": "joule (J)"
+            },
+            {
+              "concept": "Mean Free Path (l)",
+              "definition": "The average distance a gas molecule can travel between two successive collisions: l = 1 ÷ (√2 n π d²).",
+              "si_units": "m"
+            }
+          ],
+          "common_misconceptions": [
+            "Each vibrational frequency contributes TWO degrees of freedom (one kinetic, one potential), adding k_B T (not ½ k_B T) per molecule and R (not ½ R) per mole to C_v.",
+            "In Example 12.8, when a gas is heated in a rigid cylinder of FIXED volume, use C_v (not C_p) in Q = μ C_v ΔT."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 254,
+              "exact_heading": "Example 12.8",
+              "problem": "A cylinder of fixed capacity 44.8 litres contains helium gas at standard temperature and pressure. What is the amount of heat needed to raise the temperature of the gas in the cylinder by 15.0 °C? (R = 8.31 J mol⁻¹ K⁻¹).",
+              "given": "V = 44.8 L at STP (1 mol occupies 22.4 L at STP → μ = 44.8 ÷ 22.4 = 2 mol); helium is monatomic → C_v = (3 ÷ 2)R; fixed volume → isochoric heating; ΔT = 15.0 K.",
+              "formula": "Q = μ C_v ΔT = μ (3 ÷ 2) R ΔT",
+              "substitution": "Q = 2 × 1.5 × 8.31 × 15.0",
+              "calculation": "Q = 45 × 8.31 = 373.95 J ≈ 374 J.",
+              "finalAnswer": "374",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Finds number of moles from 22.4 L molar volume at STP and uses monatomic C_v = 1.5R.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  V[\"44.8 L at STP -> μ = 44.8 ÷ 22.4 = 2 mol\"] --> CV[\"He (Monatomic): C_v = (3/2)R\"]\n  CV --> Q[\"Q = μ C_v ΔT = 2 × 1.5R × 15 = 374 J\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 258,
+              "exact_heading": "Exercise 12.10",
+              "problem": "Estimate the mean free path and collision frequency of a nitrogen molecule in a cylinder containing nitrogen at 2.0 atm and temperature 17 °C. Take the radius of a nitrogen molecule to be roughly 1.0 Å. (Molecular mass of N₂ = 28.0 u, k_B = 1.38 × 10⁻²³ J K⁻¹).",
+              "given": "P = 2.0 atm = 2 × 1.013 × 10⁵ = 2.026 × 10⁵ Pa, T = 17 + 273 = 290 K, radius r = 1.0 Å → diameter d = 2r = 2.0 × 10⁻¹⁰ m, m = 28.0 × 1.66 × 10⁻²⁷ = 4.65 × 10⁻²⁶ kg.",
+              "formula": "n = P ÷ (k_B T); l = 1 ÷ (√2 n π d²); v_rms = √(3k_B T ÷ m); Collision frequency ν_coll = v_rms ÷ l",
+              "substitution": "n = (2.026 × 10⁵) ÷ (1.38 × 10⁻²³ × 290) = 5.06 × 10²⁵ m⁻³; l = 1 ÷ [1.414 × 5.06 × 10²⁵ × 3.1416 × (2.0 × 10⁻¹⁰)²]",
+              "calculation": "l = 1 ÷ (8.99 × 10⁶) = 1.11 × 10⁻⁷ m. v_rms = √[(3 × 1.38 × 10⁻²³ × 290) ÷ (4.65 × 10⁻²⁶)] = √(2.582 × 10⁵) = 508 m s⁻¹. Collision frequency ν_coll = 508 ÷ (1.11 × 10⁻⁷) = 4.58 × 10⁹ s⁻¹.",
+              "finalAnswer": "Mean free path = 1.11 × 10⁻⁷ m, Collision frequency = 4.58 × 10⁹ s⁻¹",
+              "unit": "m and s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Computes number density n from P = nk_B T, then evaluates mean free path l and collision rate v_rms ÷ l.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  P[\"P = 2 atm, T = 290 K\"] --> N[\"n = P ÷ (k_B T) = 5.06 × 10²⁵ m⁻³\"]\n  N --> L[\"l = 1 ÷ (√2 n π d²) = 1.11 × 10⁻⁷ m\"]\n  L --> F[\"ν_coll = v_rms ÷ l = 508 ÷ (1.11×10⁻⁷) = 4.58 × 10⁹ s⁻¹\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "State the Law of Equipartition of Energy and use it to find C_p, C_v, and γ for a rigid diatomic gas.",
+            "Why is the molar specific heat of most solids close to 3R ≈ 24.9 J mol⁻¹ K⁻¹ at room temperature?",
+            "How does the mean free path of a gas change if pressure is doubled at constant temperature?",
+            "Explain why gas leaking from a cylinder in a kitchen takes noticeable time to reach the other corner of the room despite molecular speeds of ~500 m s⁻¹."
+          ],
+          "success_criteria": "Student applies equipartition of energy to calculate C_v, C_p, γ and computes mean free path and collision frequency."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,796 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 6,
+      "chapter_title": "Systems of Particles and Rotational Motion",
+      "session_count": 4,
+      "ncert_pdf_filename": "keph106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-08-04",
+          "2026-08-06",
+          "2026-08-08",
+          "2026-08-11"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Centre of Mass & Motion of CM",
+          "Vector Cross Product, Torque & Angular Momentum",
+          "Equilibrium of Rigid Bodies & Couple",
+          "Moment of Inertia & Conservation of L"
+        ],
+        "summary_60s": [
+          "Centre of mass R = (∑ mᵢrᵢ) ÷ M moves as if all mass M were concentrated at CM and all external forces acted there: M A_CM = F_ext (internal forces cancel out).",
+          "Vector product a × b has magnitude ab sin θ perpendicular to plane of a and b (right-hand screw rule); it is anti-commutative (a × b = −b × a).",
+          "Torque τ = r × F (magnitude rF sin θ) and angular momentum l = r × p (magnitude rp sin θ) satisfy dL ÷ dt = τ_ext; when τ_ext = 0, L = Iω is conserved.",
+          "Mechanical equilibrium of a rigid body requires both translational equilibrium (∑F = 0) and rotational equilibrium (∑τ = 0); a couple produces pure rotation without translation.",
+          "Moment of inertia I = ∑ mᵢrᵢ² = Mk² (k = radius of gyration) plays the role of mass in fixed-axis rotation: τ = Iα, K_rot = ½Iω², P = τω, L = Iω."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Systems of Particles & Rotational Motion))\n    Centre of Mass\n      Discrete & Continuous CM R = ∑mᵢrᵢ ÷ M\n      Motion of CM M A = F_ext\n      Linear Momentum Conservation P = MV\n    Cross Product & Rotational Vectors\n      a × b = ab sin θ n̂ (Anti-commutative)\n      Linear-Angular Velocity v = ω × r\n      Torque τ = r × F & Angular Momentum l = r × p\n    Rigid Body Equilibrium\n      Translational ∑F = 0 & Rotational ∑τ = 0\n      Couple & Principle of Moments\n      Centre of Gravity vs Centre of Mass\n    Fixed-Axis Dynamics\n      Moment of Inertia I = ∑mᵢrᵢ² & Radius of Gyration k\n      Rotational Kinematics & τ = Iα\n      Conservation of Angular Momentum I₁ω₁ = I₂ω₂",
+        "exam_blitz_questions": [
+          {
+            "question": "A projectile explodes into fragments midway in air. What happens to the trajectory of the centre of mass of the fragments?",
+            "answer": "The centre of mass continues along the exact same parabolic trajectory because explosion forces are purely internal and the external gravitational force remains unchanged.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for parabolic trajectory unchanged",
+              "0.5m for internal forces causing zero change in CM acceleration"
+            ]
+          },
+          {
+            "question": "Why does a ballet dancer or skater on a swivel chair spin faster when she folds her outstretched arms closer to her body?",
+            "answer": "With zero external torque, angular momentum L = Iω is conserved; folding arms decreases moment of inertia I, so angular speed ω increases proportionally.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for conservation of angular momentum L = Iω",
+              "0.5m for decrease in I increasing ω"
+            ]
+          },
+          {
+            "question": "Write the moment of inertia of (a) a uniform thin rod of mass M and length L about a perpendicular axis through its midpoint, and (b) a solid sphere of mass M and radius R about its diameter.",
+            "answer": "(a) ML² ÷ 12; (b) (2 ÷ 5)MR².",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for ML² ÷ 12",
+              "0.5m for (2/5)MR²"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "6.1–6.4 Rigid Body Motion, Centre of Mass & Linear Momentum of a System",
+          "description": "Classifies pure translation, fixed-axis rotation, and combined rolling motion of rigid bodies. Defines the centre of mass for discrete particles and symmetric laminae, proving M A_CM = F_ext and momentum conservation.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Types of Rigid Body Motion (Translation, Rotation, Rolling)",
+            "Position of Centre of Mass (Two-Particle, Multi-Particle & Laminae)",
+            "Motion of Centre of Mass (M A = F_ext) & Momentum Conservation"
+          ],
+          "subtopics": [
+            "6.1.1 What kind of motion can a rigid body have?",
+            "6.2 Centre of mass (Discrete systems, thin rod, triangular & L-shaped laminae)",
+            "6.3 Motion of centre of mass",
+            "6.4 Linear momentum of a system of particles"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Types of Rigid Body Motion (Translation, Rotation, Rolling)",
+              "diagram_title": "Classification of Rigid Body Motions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Rigid Body Motion))\n    Not Pivoted or Fixed\n      Pure Translation (All particles have same velocity v)\n      Combination of Translation + Rotation (e.g. Rolling cylinder)\n    Pivoted or Fixed\n      Fixed Axis Rotation (e.g. Ceiling fan, potter's wheel)\n      Fixed Point Rotation (e.g. Spinning top precession)",
+              "what_to_explain": "Use this taxonomy to distinguish pure translation (equal velocity for every particle) from fixed-axis rotation (equal angular velocity ω).",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Position of Centre of Mass (Two-Particle, Multi-Particle & Laminae)",
+              "diagram_title": "Step-by-Step CM Calculation for Composite Bodies",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  O[\"Choose Convenient Origin (0, 0)\"] --> S[\"Subdivide Composite Body into Symmetric Parts\"]\n  S --> C[\"Locate Individual CMs (xᵢ, yᵢ) & Masses mᵢ\"]\n  C --> F[\"X = ∑mᵢxᵢ ÷ ∑mᵢ, Y = ∑mᵢyᵢ ÷ ∑mᵢ\"]",
+              "what_to_explain": "Show how composite laminae like an L-shaped plate reduce to three point masses at the geometric centres of constituent squares.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Motion of Centre of Mass (M A = F_ext) & Momentum Conservation",
+              "diagram_title": "Internal vs External Forces on a System of Particles",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant P1 as Particle 1 (m₁)\n  participant P2 as Particle 2 (m₂)\n  participant CM as Centre of Mass (M = m₁ + m₂)\n  P1->>P2: Internal force F₂₁\n  P2->>P1: Equal & opposite F₁₂ = -F₂₁ (Cancels in sum!)\n  Note over CM: Only External Forces Survive: M A_CM = F_ext\n  Note over CM: If F_ext = 0 -> P = M V_CM = Constant",
+              "what_to_explain": "Illustrate why internal forces cancel pairwise by Newton's third law, leaving CM motion governed strictly by F_ext.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Rigid Body",
+              "definition": "An ideal body with a perfectly definite and unchanging shape in which the distances between all pairs of constituent particles do not change.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Centre of Mass",
+              "definition": "The unique point whose position vector is the mass-weighted average of the position vectors of all particles in the system: R = (∑ mᵢrᵢ) ÷ M.",
+              "si_units": "m"
+            }
+          ],
+          "common_misconceptions": [
+            "The centre of mass of a body does NOT necessarily lie inside the material of the body (e.g., for a uniform ring, hollow sphere, or L-shaped lamina, the CM lies in empty space outside the material).",
+            "Internal forces can change the kinetic energy and individual trajectories of particles (as in a mid-air explosion or radioactive decay), but they CANNOT alter the velocity or trajectory of the centre of mass."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 97,
+              "exact_heading": "Example 6.1",
+              "problem": "Find the centre of mass of three particles at the vertices of an equilateral triangle. The masses of the particles are 100 g, 150 g, and 200 g respectively. Each side of the equilateral triangle is 0.5 m long.",
+              "given": "Place 100 g at O(0, 0), 150 g at A(0.5, 0), and 200 g at B(0.25, 0.25√3) m; total mass M = 100 + 150 + 200 = 450 g.",
+              "formula": "X = (m₁x₁ + m₂x₂ + m₃x₃) ÷ M; Y = (m₁y₁ + m₂y₂ + m₃y₃) ÷ M",
+              "substitution": "X = [100(0) + 150(0.5) + 200(0.25)] ÷ 450; Y = [100(0) + 150(0) + 200(0.25√3)] ÷ 450",
+              "calculation": "X = (0 + 75 + 50) ÷ 450 = 125 ÷ 450 = 5 ÷ 18 m (≈ 0.278 m). Y = 50√3 ÷ 450 = √3 ÷ 9 = 1 ÷ (3√3) m (≈ 0.192 m).",
+              "finalAnswer": "(5 ÷ 18 m, 1 ÷ (3√3) m)",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Computes mass-weighted X and Y coordinates from vertex coordinates.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  V[\"O(0,0):100g, A(0.5,0):150g, B(0.25,0.25√3):200g\"] --> X[\"X = (75 + 50) ÷ 450 = 5 ÷ 18 m\"]\n  V --> Y[\"Y = 50√3 ÷ 450 = 1 ÷ (3√3) m\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 98,
+              "exact_heading": "Example 6.3",
+              "problem": "Find the centre of mass of a uniform L-shaped lamina (a thin flat plate) of side lengths 2 m outer and 1 m inner cutout. The mass of the lamina is 3 kg.",
+              "given": "Divide the L-shaped lamina into three 1 m × 1 m uniform squares, each of mass 1 kg, with geometric centres at C₁(½, ½), C₂(3/2, ½), and C₃(½, 3/2) m.",
+              "formula": "X = (m₁x₁ + m₂x₂ + m₃x₃) ÷ M; Y = (m₁y₁ + m₂y₂ + m₃y₃) ÷ M",
+              "substitution": "X = [1(½) + 1(3/2) + 1(½)] ÷ 3; Y = [1(½) + 1(½) + 1(3/2)] ÷ 3",
+              "calculation": "X = (5/2) ÷ 3 = 5 ÷ 6 m; Y = (5/2) ÷ 3 = 5 ÷ 6 m.",
+              "finalAnswer": "(5/6 m, 5/6 m)",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Decomposes the L-lamina into three unit squares and averages their centres.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  L[\"3 kg L-Lamina\"] --> S1[\"Square 1 (1 kg): C₁(½, ½)\"]\n  L --> S2[\"Square 2 (1 kg): C₂(3/2, ½)\"]\n  L --> S3[\"Square 3 (1 kg): C₃(½, 3/2)\"]\n  S1 --> CM[\"CM = (5/6 m, 5/6 m)\"]\n  S2 --> CM\n  S3 --> CM",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 125,
+              "exact_heading": "Exercise 6.2",
+              "problem": "In the HCl molecule, the separation between the nuclei of the two atoms is about 1.27 Å (1 Å = 10⁻¹⁰ m). Find the approximate location of the CM of the molecule, given that a chlorine atom is about 35.5 times as massive as a hydrogen atom and nearly all the mass of an atom is concentrated in its nucleus.",
+              "given": "Place H nucleus (mass m) at x₁ = 0 and Cl nucleus (mass 35.5m) at x₂ = 1.27 Å.",
+              "formula": "X_CM = (m₁x₁ + m₂x₂) ÷ (m₁ + m₂)",
+              "substitution": "X_CM = [m(0) + 35.5m(1.27 Å)] ÷ (m + 35.5m)",
+              "calculation": "X_CM = (35.5 × 1.27) ÷ 36.5 = 45.085 ÷ 36.5 = 1.235 Å ≈ 1.24 Å from the H atom (0.035 Å from the Cl atom).",
+              "finalAnswer": "1.24 Å from the H nucleus (along the line joining H and Cl)",
+              "unit": "Å",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows how the CM lies very close to the much heavier chlorine nucleus.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  H[\"H (mass m at x=0)\"] --> CM[\"X_CM = (35.5 × 1.27) ÷ 36.5 = 1.24 Å\"]\n  CL[\"Cl (mass 35.5m at x=1.27 Å)\"] --> CM",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between pure translational motion and rotational motion of a rigid body.",
+            "Using reflection symmetry, explain why the centre of mass of a uniform thin rod lies at its geometric midpoint.",
+            "A child runs back and forth on a trolley moving uniformly on a frictionless floor. Does the speed of the CM of the (trolley + child) system change? Why?",
+            "Locate the centre of mass of a uniform triangular lamina."
+          ],
+          "success_criteria": "Student locates the CM of discrete and composite bodies and applies M A_CM = F_ext to isolated systems."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "6.5–6.7 Vector Product, Angular Velocity, Torque & Angular Momentum",
+          "description": "Defines the vector (cross) product a × b using right-hand rules and 3×3 determinants. Introduces angular velocity v = ω × r, torque τ = r × F, and angular momentum l = r × p, proving dL ÷ dt = τ_ext.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Vector (Cross) Product & Determinant Evaluation",
+            "Angular Velocity (v = ω × r) & Angular Acceleration (α = dω ÷ dt)",
+            "Torque (τ = r × F), Angular Momentum (l = r × p) & dL ÷ dt = τ_ext"
+          ],
+          "subtopics": [
+            "6.5 Vector product of two vectors",
+            "6.6 Angular velocity and its relation with linear velocity",
+            "6.7 Torque and angular momentum",
+            "Conservation of angular momentum for a system of particles"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Vector (Cross) Product & Determinant Evaluation",
+              "diagram_title": "Cross Product Properties & Cyclic Unit-Vector Rules",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Vector Product c = a × b))\n    Magnitude & Direction\n      |c| = ab sin θ (0° ≤ θ ≤ 180°)\n      Perpendicular to plane of a and b (Right-Hand Screw Rule)\n    Algebraic Properties\n      Anti-Commutative: a × b = -b × a\n      Distributive: a × (b + c) = a × b + a × c\n      Parallel Vectors: a × a = 0\n    Unit Vectors\n      î × î = ĵ × ĵ = k̂ × k̂ = 0\n      Cyclic Positive: î × ĵ = k̂, ĵ × k̂ = î, k̂ × î = ĵ\n      Anti-Cyclic Negative: ĵ × î = -k̂",
+              "what_to_explain": "Highlight anti-commutativity and the cyclic î → ĵ → k̂ wheel used in 3×3 determinant expansion.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Angular Velocity (v = ω × r) & Angular Acceleration (α = dω ÷ dt)",
+              "diagram_title": "Linear vs Rotational Vector Quantities",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "classDiagram",
+              "what_to_make": "classDiagram\n  class LinearVectors {\n    +Displacement dr\n    +Velocity v = dr ÷ dt\n    +Acceleration a = dv ÷ dt\n    +Force F = dp ÷ dt\n    +Momentum p = m v\n  }\n  class RotationalVectors {\n    +Angular Displacement dθ\n    +Angular Velocity ω (v = ω × r)\n    +Angular Acceleration α = dω ÷ dt\n    +Torque τ = r × F\n    +Angular Momentum l = r × p\n  }\n  LinearVectors <|-- RotationalVectors : Cross-Product Mapping (r ×)",
+              "what_to_explain": "Map every linear vector quantity to its rotational cross-product counterpart.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Torque (τ = r × F), Angular Momentum (l = r × p) & dL ÷ dt = τ_ext",
+              "diagram_title": "Proof of Rotational Newton's Second Law (dl ÷ dt = τ)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  L[\"Define l = r × p\"] -->|\"Differentiate w.r.t. t\"| P[\"dl ÷ dt = (dr ÷ dt) × p + r × (dp ÷ dt)\"]\n  P --> Z[\"Since dr ÷ dt = v and p = mv, v × (mv) = 0\"]\n  P --> F[\"Since dp ÷ dt = F, second term = r × F = τ\"]\n  Z --> R[\"Result: dl ÷ dt = τ (and ∑ dL ÷ dt = τ_ext)\"]\n  F --> R",
+              "what_to_explain": "Walk through the product-rule differentiation of r × p showing why (dr ÷ dt) × p vanishes identically.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Vector (Cross) Product",
+              "definition": "A vector c = a × b of magnitude ab sin θ directed perpendicular to the plane containing a and b according to the right-handed screw rule.",
+              "si_units": "Product of units of a and b"
+            },
+            {
+              "concept": "Torque (Moment of Force)",
+              "definition": "The vector product of position vector r and force vector F with respect to the origin: τ = r × F, having magnitude τ = rF sin θ = r_⊥ F.",
+              "si_units": "N m"
+            },
+            {
+              "concept": "Angular Momentum",
+              "definition": "The moment of linear momentum of a particle about the origin: l = r × p, having magnitude l = rp sin θ = r_⊥ p.",
+              "si_units": "J s or kg m² s⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "Torque and work share the same dimensions [M¹L²T⁻²], yet torque is a VECTOR measured in N m whereas work is a SCALAR measured in joules (J).",
+            "Cross product is NOT commutative: reversing the order reverses the sign (r × F = −F × r). Always write position vector r FIRST and force/momentum SECOND."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 103,
+              "exact_heading": "Example 6.4",
+              "problem": "Find the scalar and vector products of two vectors a = (3î − 4ĵ + 5k̂) and b = (−2î + ĵ − 3k̂).",
+              "given": "a = 3î − 4ĵ + 5k̂; b = −2î + ĵ − 3k̂.",
+              "formula": "a · b = aₓbₓ + aᵧbᵧ + a_zb_z; a × b = (aᵧb_z − a_zbᵧ)î + (a_zbₓ − aₓb_z)ĵ + (aₓbᵧ − aᵧbₓ)k̂",
+              "substitution": "a · b = (3)(−2) + (−4)(1) + (5)(−3); a × b = [(−4)(−3) − (5)(1)]î + [(5)(−2) − (3)(−3)]ĵ + [(3)(1) − (−4)(−2)]k̂",
+              "calculation": "a · b = −6 − 4 − 15 = −25. a × b = (12 − 5)î + (−10 + 9)ĵ + (3 − 8)k̂ = 7î − ĵ − 5k̂.",
+              "finalAnswer": "a · b = −25; a × b = 7î − ĵ − 5k̂",
+              "unit": "Vector product units",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Separates scalar dot-product sum from determinant cofactor expansion for cross product.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  V[\"a = (3, -4, 5), b = (-2, 1, -3)\"] --> D[\"Dot: 3(-2) + (-4)(1) + 5(-3) = -25\"]\n  V --> C[\"Cross: (12-5)î + (-10+9)ĵ + (3-8)k̂ = 7î - ĵ - 5k̂\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 108,
+              "exact_heading": "Example 6.5",
+              "problem": "Find the torque of a force 7î + 3ĵ − 5k̂ about the origin. The force acts on a particle whose position vector is î − ĵ + k̂.",
+              "given": "r = î − ĵ + k̂; F = 7î + 3ĵ − 5k̂.",
+              "formula": "τ = r × F = (yF_z − zFᵧ)î + (zFₓ − xF_z)ĵ + (xFᵧ − yFₓ)k̂",
+              "substitution": "τ = [(−1)(−5) − (1)(3)]î + [(1)(7) − (1)(−5)]ĵ + [(1)(3) − (−1)(7)]k̂",
+              "calculation": "τ = (5 − 3)î + (7 + 5)ĵ + (3 + 7)k̂ = 2î + 12ĵ + 10k̂.",
+              "finalAnswer": "2î + 12ĵ + 10k̂",
+              "unit": "N m",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Computes each Cartesian component of τ = r × F in cyclic order.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  RF[\"r = (1, -1, 1), F = (7, 3, -5)\"] --> X[\"τₓ = (-1)(-5) - (1)(3) = +2\"]\n  RF --> Y[\"τᵧ = (1)(7) - (1)(-5) = +12\"]\n  RF --> Z[\"τ_z = (1)(3) - (-1)(7) = +10\"]\n  X --> T[\"τ = 2î + 12ĵ + 10k̂\"]\n  Y --> T\n  Z --> T",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 108,
+              "exact_heading": "Example 6.6",
+              "problem": "Show that the angular momentum about any point of a single particle moving with constant velocity remains constant throughout the motion.",
+              "given": "Particle of mass m moves with constant velocity v along a straight line; arbitrary reference point O at perpendicular distance OM = r sin θ from line of motion.",
+              "formula": "l = r × p = r × (mv); |l| = mvr sin θ",
+              "substitution": "As particle moves along the straight line, r and θ vary, but perpendicular distance OM = r sin θ remains fixed.",
+              "calculation": "Since m, v, and r sin θ are all constant, magnitude |l| = mv(OM) is constant. Furthermore, the plane containing r and v never changes, so the direction of l (perpendicular to the plane) also remains fixed. Hence l is conserved.",
+              "finalAnswer": "Angular momentum l = mvr sin θ is constant in both magnitude and direction",
+              "unit": "kg m² s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows constant lever arm OM = r sin θ and invariant plane preserving vector l.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  M[\"Constant Velocity v along Straight Line\"] --> L[\"Lever Arm OM = r sin θ = Constant\"]\n  L --> MAG[\"Magnitude |l| = mv(OM) = Constant\"]\n  M --> DIR[\"Plane of r and v Fixed -> Direction of l Constant\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Prove that dL ÷ dt = τ_ext for a system of particles, stating clearly the assumption made about internal forces.",
+            "When does the torque of a non-zero force acting on a particle vanish?",
+            "How do you find the area of a triangle formed by two vectors a and b using the vector product?",
+            "Verify that (î × ĵ) · k̂ = 1."
+          ],
+          "success_criteria": "Student computes vector cross products, evaluates torque and angular momentum, and proves dL ÷ dt = τ_ext."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "6.8 Equilibrium of a Rigid Body, Principle of Moments & Centre of Gravity",
+          "description": "Establishes the dual conditions for mechanical equilibrium of rigid bodies (∑F = 0 and ∑τ = 0), analyzes couples, derives the Principle of Moments for levers, and contrasts Centre of Gravity with Centre of Mass.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Conditions for Mechanical Equilibrium & Partial Equilibrium (Couple)",
+            "Principle of Moments for an Ideal Lever & Mechanical Advantage",
+            "Centre of Gravity vs Centre of Mass"
+          ],
+          "subtopics": [
+            "6.8 Equilibrium of a rigid body (Translational & Rotational equilibrium, Couple)",
+            "6.8.1 Principle of moments (Lever, Load arm, Effort arm, Mechanical advantage)",
+            "6.8.2 Centre of gravity"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Conditions for Mechanical Equilibrium & Partial Equilibrium (Couple)",
+              "diagram_title": "4-Quadrant Classification of Rigid Body Equilibrium States",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Translational vs Rotational Equilibrium States\n  x-axis \"∑F ≠ 0 (Translational Accel)\" --> \"∑F = 0 (Translational Equil)\"\n  y-axis \"∑τ ≠ 0 (Rotational Accel)\" --> \"∑τ = 0 (Rotational Equil)\"\n  quadrant-1 \"Full Mechanical Equilibrium (a = 0, α = 0)\"\n  quadrant-2 \"Partial Equil: Pure Translation (∑F ≠ 0, ∑τ = 0)\"\n  quadrant-3 \"General Accelerated Motion (∑F ≠ 0, ∑τ ≠ 0)\"\n  quadrant-4 \"Partial Equil: Pure Rotation / Couple (∑F = 0, ∑τ ≠ 0)\"",
+              "what_to_explain": "Use this 2×2 matrix to show how a couple achieves translational equilibrium (∑F = 0) while causing pure rotation (∑τ ≠ 0).",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Principle of Moments for an Ideal Lever & Mechanical Advantage",
+              "diagram_title": "Lever Moment Balance & Mechanical Advantage Formula",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "render_svg_diagram",
+              "mermaid_kind": null,
+              "what_to_make": "Horizontal light rod AB pivoted at fulcrum O with upward reaction R; downward load F₁ at distance d₁ (load arm) on left producing anticlockwise moment d₁F₁; downward effort F₂ at distance d₂ (effort arm) on right producing clockwise moment d₂F₂; equilibrium condition d₁F₁ = d₂F₂ and M.A. = F₁ ÷ F₂ = d₂ ÷ d₁.",
+              "what_to_explain": "Walk through taking moments about the fulcrum so unknown reaction R drops out immediately.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Centre of Gravity vs Centre of Mass",
+              "diagram_title": "Centre of Mass vs Centre of Gravity",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "mermaid_kind": null,
+              "what_to_make": "| Feature | Centre of Mass (CM) | Centre of Gravity (CG) |\n|---|---|---|\n| Defining Concept | Mass-weighted average position (∑ mᵢrᵢ = 0) | Point where net gravitational torque is zero (∑ rᵢ × mᵢg = 0) |\n| Dependence on Gravity | Independent of gravity (exists in zero-g) | Depends on gravitational field g across the body |\n| When Do They Coincide? | Always coincide in uniform g (small bodies) | Differ if body is huge so g varies from part to part |",
+              "what_to_explain": "Explain why CM and CG coincide for everyday objects on Earth but differ for mountain-sized or planetary structures.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Mechanical Equilibrium of a Rigid Body",
+              "definition": "A state in which both linear momentum and angular momentum do not change with time, requiring both total external force ∑Fᵢ = 0 and total external torque ∑τᵢ = 0.",
+              "si_units": "N and N m"
+            },
+            {
+              "concept": "Couple",
+              "definition": "A pair of forces of equal magnitude acting in opposite directions along different lines of action, producing pure rotation without translation.",
+              "si_units": "N m"
+            },
+            {
+              "concept": "Principle of Moments",
+              "definition": "For a lever in rotational equilibrium, the sum of anticlockwise moments equals the sum of clockwise moments: load arm × load = effort arm × effort (d₁F₁ = d₂F₂).",
+              "si_units": "N m"
+            },
+            {
+              "concept": "Centre of Gravity",
+              "definition": "That point of an extended body where the total gravitational torque on the body is zero (τ_g = ∑ rᵢ × mᵢg = 0).",
+              "si_units": "m"
+            }
+          ],
+          "common_misconceptions": [
+            "Zero net external force (∑F = 0) does NOT guarantee equilibrium of an extended rigid body—two equal and opposite forces at opposite ends of a rod form a couple with ∑F = 0 yet ∑τ ≠ 0.",
+            "When writing rotational equilibrium equations, choose the pivot point at the line of action of an unknown reaction force so its torque vanishes and you solve directly for the remaining unknown."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 113,
+              "exact_heading": "Example 6.8",
+              "problem": "A metal bar 70 cm long and 4.00 kg in mass is supported on two knife-edges placed 10 cm from each end. A 6.00 kg load is suspended at 30 cm from one end. Find the reactions at the knife-edges. (Take g = 9.8 m s⁻²).",
+              "given": "Length AB = 70 cm, CG at midpoint G (35 cm from A), bar weight W = 4.00g N at G; knife-edges K₁ at 10 cm from A (K₁G = 25 cm) and K₂ at 10 cm from B (K₂G = 25 cm); load W₁ = 6.00g N at P (30 cm from A, so PG = 5 cm).",
+              "formula": "Translational equilibrium: R₁ + R₂ − W₁ − W = 0; Rotational equilibrium about G: −R₁(K₁G) + W₁(PG) + R₂(K₂G) = 0",
+              "substitution": "R₁ + R₂ = (4.00 + 6.00) × 9.8 = 98.00 N; −0.25 R₁ + 0.05(6.00 × 9.8) + 0.25 R₂ = 0",
+              "calculation": "From moment equation: 0.25(R₁ − R₂) = 0.05 × 58.8 = 2.94 → R₁ − R₂ = 11.76 N. Adding R₁ + R₂ = 98.00 N and R₁ − R₂ = 11.76 N gives 2R₁ = 109.76 → R₁ = 54.88 N ≈ 55 N, and R₂ = 98.00 − 54.88 = 43.12 N ≈ 43 N.",
+              "finalAnswer": "R₁ = 54.88 N (≈ 55 N), R₂ = 43.12 N (≈ 43 N)",
+              "unit": "N",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Solves simultaneous force-balance and moment-balance equations about the centre of gravity G.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  F[\"Vertical Force Balance: R₁ + R₂ = 98.00 N\"] --> S[\"Solve Linear System\"]\n  M[\"Moments about G: -0.25 R₁ + 0.05(58.8) + 0.25 R₂ = 0 -> R₁ - R₂ = 11.76 N\"] --> S\n  S --> R[\"R₁ = 54.88 N (≈ 55 N), R₂ = 43.12 N (≈ 43 N)\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 113,
+              "exact_heading": "Example 6.9",
+              "problem": "A 3 m long ladder weighing 20 kg leans on a frictionless wall. Its feet rest on the floor 1 m from the wall. Find the reaction forces of the wall and the floor. (Take g = 9.8 m s⁻²).",
+              "given": "Length AB = 3 m, base AC = 1 m → wall height BC = √(3² − 1²) = √8 = 2√2 m; weight W = 20 × 9.8 = 196.0 N acting vertically downward at midpoint D (horizontal distance from A = 0.5 m).",
+              "formula": "Vertical balance: N − W = 0; Horizontal balance: f − F₁ = 0; Moments about foot A: (2√2)F₁ − (0.5)W = 0",
+              "substitution": "N = 196.0 N; 2√2 F₁ = 0.5 × 196.0 = 98.0",
+              "calculation": "F₁ = 98.0 ÷ (2√2) = 49 ÷ √2 = 34.65 N ≈ 34.6 N (wall reaction). Floor friction f = F₁ = 34.6 N. Total floor reaction F₂ = √(f² + N²) = √(34.65² + 196.0²) = √(1200.5 + 38416) = 199.0 N at angle α = tan⁻¹(N ÷ f) = tan⁻¹(4√2) ≈ 80° to the horizontal.",
+              "finalAnswer": "Wall reaction F₁ = 34.6 N; Floor reaction F₂ = 199.0 N at 80° to horizontal",
+              "unit": "N and degrees",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Ladder leaning against vertical wall showing normal wall reaction F₁ at top, weight W = 196 N at midpoint, and floor normal N plus inward friction f at base.",
+                "mermaid_kind": null,
+                "mermaid_code": null,
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Right-triangle ladder setup: base AC = 1 m, wall BC = 2√2 m, ladder AB = 3 m; horizontal normal force F₁ rightwards at B, downward weight W = 196 N at midpoint D (0.5 m from wall), upward normal N = 196 N and leftward friction f = 34.6 N at foot A."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 125,
+              "exact_heading": "Exercise 6.8",
+              "problem": "A non-uniform bar of weight W is suspended at rest by two strings of negligible weight. The angles made by the strings with the vertical are 36.9° and 53.1° respectively. The bar is 2 m long. Calculate the distance d of the centre of gravity of the bar from its left end.",
+              "given": "Bar length L = 2 m, left string angle θ₁ = 36.9° (sin 36.9° = 0.6, cos 36.9° = 0.8), right string angle θ₂ = 53.1° (sin 53.1° = 0.8, cos 53.1° = 0.6).",
+              "formula": "Horizontal equilibrium: T₁ sin 36.9° = T₂ sin 53.1°; Rotational equilibrium about CG: T₁ cos 36.9° × d = T₂ cos 53.1° × (2 − d)",
+              "substitution": "0.6 T₁ = 0.8 T₂ → T₁ = (4 ÷ 3)T₂; (4 ÷ 3)T₂ (0.8) d = T₂ (0.6)(2 − d)",
+              "calculation": "(3.2 ÷ 3)d = 0.6(2 − d) → 3.2 d = 1.8(2 − d) = 3.6 − 1.8 d → 5.0 d = 3.6 → d = 3.6 ÷ 5.0 = 0.72 m.",
+              "finalAnswer": "0.72",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Uses horizontal tension ratio T₁ ÷ T₂ = 4/3 inside the torque balance equation about CG.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  H[\"∑Fₓ = 0: T₁ sin 36.9° = T₂ sin 53.1° -> T₁ = (4/3)T₂\"] --> M[\"∑τ_CG = 0: T₁ cos 36.9° d = T₂ cos 53.1° (2 - d)\"]\n  M --> D[\"3.2 d = 3.6 - 1.8 d -> d = 0.72 m\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Prove that the moment of a couple is independent of the choice of origin about which moments are taken.",
+            "Give an example of a body in translational equilibrium that is not in rotational equilibrium.",
+            "Why is it advantageous to take moments about a point where an unknown support reaction acts?",
+            "How can you locate the centre of gravity of an irregularly shaped cardboard sheet experimentally?"
+          ],
+          "success_criteria": "Student sets up force and torque equilibrium equations to solve beam, ladder, and suspended-bar problems."
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "6.9–6.12 Moment of Inertia, Fixed-Axis Dynamics & Conservation of Angular Momentum",
+          "description": "Defines moment of inertia I = ∑ mᵢrᵢ² and radius of gyration k, presenting standard NCERT values for rings, discs, rods, cylinders, and spheres. Develops fixed-axis rotational kinematics and dynamics (τ = Iα, K_rot = ½Iω²) and applies Conservation of Angular Momentum.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Moment of Inertia (I = ∑ mᵢrᵢ²), Radius of Gyration & Standard Bodies",
+            "Kinematics & Dynamics of Fixed-Axis Rotation (τ = Iα, K_rot = ½Iω², P = τω)",
+            "Conservation of Angular Momentum in Fixed-Axis Rotation (I₁ω₁ = I₂ω₂)"
+          ],
+          "subtopics": [
+            "6.9 Moment of inertia (Table 6.1 standard moments of inertia, Flywheel)",
+            "6.10 Kinematics of rotational motion about a fixed axis",
+            "6.11 Dynamics of rotational motion about a fixed axis (Work, Power, τ = Iα)",
+            "6.12 Angular momentum in case of rotation about a fixed axis & Conservation"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Moment of Inertia (I = ∑ mᵢrᵢ²), Radius of Gyration & Standard Bodies",
+              "diagram_title": "NCERT Table 6.1: Moments of Inertia of Regular Bodies",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Standard Moments of Inertia))\n    Ring & Hollow Cylinder (Radius R)\n      Central Axis: I = MR² (k = R)\n      Ring Diameter: I = MR² ÷ 2 (k = R ÷ √2)\n    Disc & Solid Cylinder (Radius R)\n      Central Axis: I = MR² ÷ 2 (k = R ÷ √2)\n      Disc Diameter: I = MR² ÷ 4 (k = R ÷ 2)\n    Thin Rod (Length L)\n      Midpoint Perpendicular: I = ML² ÷ 12 (k = L ÷ √12)\n    Solid Sphere (Radius R)\n      Diameter: I = (2 ÷ 5)MR² (k = √(2÷5) R)",
+              "what_to_explain": "Drill these 8 exact NCERT Table 6.1 expressions and emphasize that I depends on mass distribution and axis choice.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Kinematics & Dynamics of Fixed-Axis Rotation (τ = Iα, K_rot = ½Iω², P = τω)",
+              "diagram_title": "1-to-1 Translation-to-Rotation Formula Dictionary",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  subgraph Linear_Mechanics\n    L1[\"F = Ma\"] --- L2[\"W = ∫F ds\"] --- L3[\"K = ½Mv²\"] --- L4[\"P = Fv\"] --- L5[\"p = Mv\"]\n  end\n  subgraph Fixed_Axis_Rotation\n    R1[\"τ = Iα\"] --- R2[\"W = ∫τ dθ\"] --- R3[\"K = ½Iω²\"] --- R4[\"P = τω\"] --- R5[\"L = Iω\"]\n  end\n  Linear_Mechanics ==>|\"M -> I, v -> ω, a -> α, F -> τ\"| Fixed_Axis_Rotation",
+              "what_to_explain": "Show students that knowing linear mechanics immediately unlocks all 10 fixed-axis rotational equations via direct symbol substitution.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Conservation of Angular Momentum in Fixed-Axis Rotation (I₁ω₁ = I₂ω₂)",
+              "diagram_title": "Angular Momentum Conservation & Rotational KE Trade-off",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> ArmsOut: Arms Outstretched: Large I₁, Small ω₁ (L = I₁ω₁)\n  ArmsOut --> ArmsIn: Pull Arms In (τ_ext = 0 -> L Constant)\n  ArmsIn --> FastSpin: Small I₂ < I₁ -> Large ω₂ = (I₁ ÷ I₂)ω₁\n  FastSpin --> KEIncrease: K₂ = L² ÷ (2I₂) > K₁ (Internal muscular work adds KE)",
+              "what_to_explain": "Highlight the classic board conceptual question: L stays constant when arms fold in, while rotational KE increases because internal muscular work is performed.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Moment of Inertia",
+              "definition": "The rotational analogue of mass for rotation about a fixed axis, defined as I = ∑ mᵢrᵢ², where rᵢ is the perpendicular distance of the ith particle from the axis.",
+              "si_units": "kg m²"
+            },
+            {
+              "concept": "Radius of Gyration (k)",
+              "definition": "The distance from the axis of rotation of a mass point whose mass equals the total mass M of the body and whose moment of inertia equals that of the body about the axis (I = Mk²).",
+              "si_units": "m"
+            },
+            {
+              "concept": "Conservation of Angular Momentum",
+              "definition": "If the total external torque acting on a system is zero (τ_ext = 0), the total angular momentum of the system remains constant (L = Iω = constant).",
+              "si_units": "J s or kg m² s⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "Unlike mass, moment of inertia is NOT an intrinsic constant of a body—it changes whenever the position or orientation of the axis of rotation changes.",
+            "When a rotating person pulls their arms inward (Exercise 6.12), angular momentum is conserved (I₁ω₁ = I₂ω₂), but rotational kinetic energy K = L² ÷ (2I) INCREASES because the person performs internal muscular work."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 117,
+              "exact_heading": "Example 6.11",
+              "problem": "The angular speed of a motor wheel is increased from 1200 rpm to 3120 rpm in 16 seconds. (i) What is its angular acceleration, assuming the acceleration to be uniform? (ii) How many revolutions does the engine make during this time?",
+              "given": "Initial frequency ν₀ = 1200 rpm = 1200 ÷ 60 = 20 rev/s → ω₀ = 2π(20) = 40π rad/s; final frequency ν = 3120 rpm = 3120 ÷ 60 = 52 rev/s → ω = 2π(52) = 104π rad/s; time t = 16 s.",
+              "formula": "ω = ω₀ + αt; θ = ω₀t + ½αt²; Number of revolutions = θ ÷ (2π)",
+              "substitution": "α = (104π − 40π) ÷ 16; θ = (40π × 16) + ½(4π)(16)²",
+              "calculation": "(i) α = 64π ÷ 16 = 4π rad/s². (ii) θ = 640π + 512π = 1152π rad. Number of revolutions = 1152π ÷ (2π) = 576 revolutions.",
+              "finalAnswer": "(i) 4π rad s⁻², (ii) 576 revolutions",
+              "unit": "rad s⁻² and revolutions",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Converts rpm to rad/s, computes uniform α, and converts total angular displacement θ into revolutions.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  W[\"ω₀ = 40π rad/s, ω = 104π rad/s, t = 16 s\"] --> A[\"α = (104π - 40π) ÷ 16 = 4π rad/s²\"]\n  A --> TH[\"θ = 40π(16) + ½(4π)(256) = 1152π rad\"]\n  TH --> N[\"Revolutions = 1152π ÷ 2π = 576\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 120,
+              "exact_heading": "Example 6.12",
+              "problem": "A cord of negligible mass is wound round the rim of a flywheel of mass 20 kg and radius 20 cm. A steady pull of 25 N is applied on the cord. The flywheel is mounted on a horizontal axle with frictionless bearings. (a) Compute the angular acceleration of the wheel. (b) Find the work done by the pull, when 2 m of the cord is unwound. (c) Find also the kinetic energy of the wheel at this point. Assume that the wheel starts from rest.",
+              "given": "M = 20 kg, R = 20 cm = 0.20 m, tangential pull F = 25 N, unwound length s = 2 m, ω₀ = 0.",
+              "formula": "τ = FR; I = ½MR² (solid disc); α = τ ÷ I; W = Fs; θ = s ÷ R; ω² = ω₀² + 2αθ; K = ½Iω²",
+              "substitution": "τ = 25 × 0.20 = 5.0 N m; I = ½(20)(0.20)² = 0.4 kg m²; α = 5.0 ÷ 0.4",
+              "calculation": "(a) α = 12.5 rad s⁻². (b) W = 25 N × 2 m = 50 J. (c) θ = 2 ÷ 0.20 = 10 rad → ω² = 0 + 2(12.5)(10) = 250 (rad/s)² → K = ½(0.4)(250) = 50 J (equals work done by pull).",
+              "finalAnswer": "(a) 12.5 rad s⁻², (b) 50 J, (c) 50 J",
+              "unit": "rad s⁻², J, J",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Verifies work-energy equivalence in rotation: W_pull = 50 J equals K_rot = 50 J.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  G[\"M = 20 kg, R = 0.20 m, F = 25 N\"] --> I[\"I = ½MR² = 0.4 kg m², τ = FR = 5.0 N m\"]\n  I --> A[\"α = τ ÷ I = 12.5 rad s⁻²\"]\n  A --> K[\"θ = 2 ÷ 0.20 = 10 rad -> ω² = 250 -> K = ½Iω² = 50 J\"]\n  G --> W[\"Work W = F × s = 25 × 2 = 50 J\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 126,
+              "exact_heading": "Exercise 6.12",
+              "problem": "(a) A child stands at the centre of a turntable with his two arms outstretched. The turntable is set rotating with an angular speed of 40 rev/min. How much is the angular speed of the child if he folds his hands back and thereby reduces his moment of inertia to 2/5 times the initial value? Assume that the turntable rotates without friction. (b) Show that the child's new kinetic energy of rotation is more than the initial kinetic energy of rotation.",
+              "given": "Initial angular speed ω₁ = 40 rev/min; I₂ = (2/5)I₁; external torque τ_ext = 0.",
+              "formula": "Conservation of angular momentum: I₁ω₁ = I₂ω₂; Rotational KE: K = ½Iω²",
+              "substitution": "(a) I₁(40) = (2/5)I₁ ω₂; (b) K₂ ÷ K₁ = (½I₂ω₂²) ÷ (½I₁ω₁²)",
+              "calculation": "(a) ω₂ = 40 × (5 ÷ 2) = 100 rev/min. (b) K₂ ÷ K₁ = (I₂ ÷ I₁)(ω₂ ÷ ω₁)² = (2/5) × (5/2)² = 5 ÷ 2 = 2.5 (so K₂ = 2.5 K₁; internal muscular work done by the child increases kinetic energy).",
+              "finalAnswer": "(a) 100 rev/min, (b) K₂ = 2.5 K₁ (increases due to internal muscular work)",
+              "unit": "rev/min and dimensionless ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Demonstrates L conservation yielding 2.5× speed and 2.5× rotational kinetic energy.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  L[\"I₁ω₁ = I₂ω₂ with I₂ = 0.4 I₁\"] --> W[\"ω₂ = 40 ÷ 0.4 = 100 rev/min\"]\n  W --> K[\"K₂ ÷ K₁ = (0.4) × (2.5)² = 2.5\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why are flywheels built with heavy rims having a large moment of inertia?",
+            "Equal torques are applied to a hollow cylinder and a solid sphere of the same mass and radius. Which acquires greater angular speed after a given time?",
+            "In Exercise 6.12, where does the extra kinetic energy come from when the child folds his arms?",
+            "Write the rotational analogue of Newton's Second Law and derive τ = Iα using rate of work."
+          ],
+          "success_criteria": "Student recalls standard moments of inertia, applies τ = Iα and rotational kinematics, and solves I₁ω₁ = I₂ω₂ conservation problems."
+        }
+      ]
+    }
+  ]
+}

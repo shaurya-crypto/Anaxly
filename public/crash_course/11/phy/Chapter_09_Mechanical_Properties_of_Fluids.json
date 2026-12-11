@@ -1,0 +1,734 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Final-Term",
+      "chapter_number": 9,
+      "chapter_title": "Mechanical Properties of Fluids",
+      "session_count": 4,
+      "ncert_pdf_filename": "keph202.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-10-13",
+          "2026-10-15",
+          "2026-10-20",
+          "2026-10-22"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Pascal's Law & Hydraulic Lift",
+          "Continuity & Bernoulli's Principle",
+          "Viscosity, Stokes' Law & Terminal Velocity",
+          "Surface Tension, Excess Pressure & Capillary Rise"
+        ],
+        "summary_60s": [
+          "Hydrostatic pressure at depth h: P = P_a + ρgh (gauge pressure P_g = ρgh); by Pascal's Law, pressure applied to an enclosed fluid transmits undiminished (F₂ ÷ A₂ = F₁ ÷ A₁).",
+          "Equation of Continuity (mass conservation for incompressible steady flow): A₁v₁ = A₂v₂ = constant.",
+          "Bernoulli's Principle (energy conservation along a streamline): P + ½ρv² + ρgh = constant; yields Torricelli's efflux speed v = √(2gh) and dynamic lift (aerofoil & Magnus effect).",
+          "Viscosity η = (F ÷ A) ÷ (v ÷ l) (SI unit Pa s or poiseuille Pl); Stokes' viscous drag F = 6πηav gives terminal velocity v_t = 2a²(ρ − σ)g ÷ (9η).",
+          "Surface tension S = F ÷ l = surface energy per unit area; excess pressure inside a liquid drop = 2S ÷ r, inside a soap bubble = 4S ÷ r; capillary rise h = (2S cos θ) ÷ (aρg)."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Mechanical Properties of Fluids))\n    Hydrostatics\n      Pressure P = P_a + ρgh & Gauge Pressure\n      Pascal's Law & Hydraulic Machines F₂ = (A₂÷A₁)F₁\n      Mercury Barometer & Open Manometer\n    Fluid Dynamics\n      Streamline vs Turbulent Flow & Continuity Av = const\n      Bernoulli's Principle P + ½ρv² + ρgh = const\n      Torricelli's Law v = √(2gh) & Dynamic Lift\n    Viscosity\n      Coefficient of Viscosity η = Fl ÷ (vA)\n      Stokes' Law F = 6πηav & Terminal Velocity v_t\n    Surface Tension\n      Surface Energy & Force per Unit Length S\n      Angle of Contact θ (Acute vs Obtuse)\n      Excess Pressure: Drop 2S÷r, Bubble 4S÷r\n      Capillary Rise h = 2S cos θ ÷ (aρg)",
+        "exam_blitz_questions": [
+          {
+            "question": "Why is the excess pressure inside a soap bubble twice that inside a liquid drop of the same radius?",
+            "answer": "A soap bubble in air has TWO liquid-air free surfaces (inner and outer), whereas a liquid drop has only ONE free surface; hence ΔP_bubble = 4S ÷ r = 2 × (2S ÷ r).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for two free surfaces in a soap bubble",
+              "0.5m for 4S ÷ r vs 2S ÷ r"
+            ]
+          },
+          {
+            "question": "How does temperature affect the viscosity of (a) liquids and (b) gases?",
+            "answer": "(a) Viscosity of liquids decreases with rise in temperature; (b) viscosity of gases increases with rise in temperature.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for liquids decreasing",
+              "0.5m for gases increasing"
+            ]
+          },
+          {
+            "question": "Why does a spinning cricket ball deviate from its parabolic path in air?",
+            "answer": "Due to the Magnus effect (Bernoulli's principle): spin drags air faster on one side and slower on the opposite side, creating a pressure difference and net transverse dynamic lift.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for asymmetric air speed on opposite sides (Magnus effect)",
+              "0.5m for Bernoulli pressure difference causing lateral lift"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "9.1–9.2 Fluid Pressure, Pascal's Law, Barometer & Hydraulic Machines",
+          "description": "Establishes why fluids at rest exert strictly normal forces, proves Pascal's law, and derives hydrostatic pressure variation P = P_a + ρgh. Covers mercury barometers, open-tube manometers, and hydraulic lifts/brakes.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Fluid Pressure, Pascal's Law & Hydrostatic Paradox",
+            "Variation of Pressure with Depth (P = P_a + ρgh), Barometer & Manometer",
+            "Hydraulic Machines: Hydraulic Lift & Hydraulic Brakes"
+          ],
+          "subtopics": [
+            "9.1 Introduction",
+            "9.2 Pressure (Scalar nature)",
+            "9.2.1 Pascal's law",
+            "9.2.2 Variation of pressure with depth",
+            "9.2.3 Atmospheric pressure and gauge pressure",
+            "9.2.4 Hydraulic machines"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Fluid Pressure, Pascal's Law & Hydrostatic Paradox",
+              "diagram_title": "Two Forms of Pascal's Law & Hydrostatic Paradox",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Pascal's Law))\n    Equilibrium Form\n      Pressure at all points at same horizontal depth is equal\n      Hydrostatic Paradox: Same depth -> same base pressure regardless of vessel shape\n    Transmission Form\n      External pressure applied to enclosed fluid transmits undiminished in all directions\n      Hydraulic Lift: P = F₁ ÷ A₁ = F₂ ÷ A₂\n      Mechanical Advantage = A₂ ÷ A₁",
+              "what_to_explain": "Emphasize both formulations of Pascal's law and explain why base pressure depends only on vertical depth h, not container cross-section.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Variation of Pressure with Depth (P = P_a + ρgh), Barometer & Manometer",
+              "diagram_title": "Absolute Pressure vs Gauge Pressure Instruments",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Hydrostatic Pressure & Instruments))\n    Depth Pressure Laws\n      Absolute Pressure P = P_a + ρgh\n      Gauge Pressure P_g = P - P_a = ρgh\n    Mercury Barometer\n      Measures Atmospheric Pressure P_a = ρ_Hg g h\n      Sea Level: 76 cm Hg = 760 torr = 1.013 × 10⁵ Pa\n    Open-Tube Manometer\n      Measures Gauge Pressure P - P_a = ρgh\n      Oil for small ΔP, Mercury for large ΔP",
+              "what_to_explain": "Distinguish absolute pressure P from gauge pressure P − P_a and review barometer/manometer reading rules.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Hydraulic Machines: Hydraulic Lift & Hydraulic Brakes",
+              "diagram_title": "Force Multiplication & Volume Conservation in a Hydraulic Lift",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  P1[\"Small Piston (Area A₁): Apply Force F₁\"] --> PR[\"Fluid Pressure P = F₁ ÷ A₁ Transmitted Undiminished\"]\n  PR --> P2[\"Large Piston (Area A₂): Upward Force F₂ = F₁ (A₂ ÷ A₁)\"]\n  P1 -.->|\"Incompressible Volume A₁L₁ = A₂L₂\"| D[\"Displacement Scales Down: L₂ = L₁ (A₁ ÷ A₂)\"]",
+              "what_to_explain": "Highlight that force is multiplied by A₂ ÷ A₁ while displacement is divided by A₂ ÷ A₁ so work F₁L₁ = F₂L₂ is conserved.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Pressure",
+              "definition": "The normal force exerted by a fluid per unit area: P = lim(ΔA → 0) (ΔF ÷ ΔA); it is a scalar quantity.",
+              "si_units": "pascal (Pa = N m⁻²); 1 atm = 1.013 × 10⁵ Pa; 1 bar = 10⁵ Pa; 1 torr = 133 Pa"
+            },
+            {
+              "concept": "Pascal's Law",
+              "definition": "Pressure in a fluid at rest is the same at all points at the same height, and any change in pressure applied to an enclosed fluid is transmitted undiminished to every point of the fluid and the walls of the vessel.",
+              "si_units": "Pa"
+            },
+            {
+              "concept": "Gauge Pressure",
+              "definition": "The excess of actual pressure P over atmospheric pressure P_a at depth h: P_g = P − P_a = ρgh.",
+              "si_units": "Pa"
+            }
+          ],
+          "common_misconceptions": [
+            "Hydrostatic pressure is a SCALAR quantity—never assign it a vector direction; the force F = PA acts normal to whichever surface orientation is placed at that point.",
+            "In a submarine submerged at depth h (Example 9.4), if the cabin interior is maintained at atmospheric pressure P_a, the net outward-to-inward pressure across the window is the GAUGE pressure ρgh, NOT absolute pressure P_a + ρgh."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 184,
+              "exact_heading": "Example 9.4",
+              "problem": "At a depth of 1000 m in an ocean (a) what is the absolute pressure? (b) What is the gauge pressure? (c) Find the force acting on the window of area 20 cm × 20 cm of a submarine at this depth, the interior of which is maintained at sea-level atmospheric pressure. (Density of sea water = 1.03 × 10³ kg m⁻³, g = 10 m s⁻², P_a = 1.01 × 10⁵ Pa).",
+              "given": "h = 1000 m, ρ = 1.03 × 10³ kg m⁻³, g = 10 m s⁻², P_a = 1.01 × 10⁵ Pa, window area A = 0.20 m × 0.20 m = 0.04 m².",
+              "formula": "(a) P = P_a + ρgh; (b) P_g = P − P_a = ρgh; (c) F = P_g × A",
+              "substitution": "(a) P = 1.01 × 10⁵ + (1.03 × 10³ × 10 × 1000); (b) P_g = 1.03 × 10³ × 10 × 1000; (c) F = P_g × 0.04",
+              "calculation": "(a) P = 1.01 × 10⁵ + 103 × 10⁵ = 104.01 × 10⁵ Pa ≈ 104 atm. (b) P_g = 103 × 10⁵ Pa ≈ 103 atm. (c) F = (103 × 10⁵ Pa) × 0.04 m² = 4.12 × 10⁵ N.",
+              "finalAnswer": "(a) 1.04 × 10⁷ Pa (104 atm), (b) 1.03 × 10⁷ Pa (103 atm), (c) 4.12 × 10⁵ N",
+              "unit": "Pa and N",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Distinguishes total pressure outside the hull from net gauge pressure acting across the pressurized cabin window.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  G[\"h = 1000 m, ρ = 1030 kg m⁻³\"] --> PG[\"Gauge P_g = ρgh = 1.03 × 10⁷ Pa\"]\n  PG --> PA[\"Absolute P = P_a + P_g = 1.04 × 10⁷ Pa\"]\n  PG --> F[\"Net Force F = P_g × 0.04 m² = 4.12 × 10⁵ N\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 186,
+              "exact_heading": "Example 9.6",
+              "problem": "In a car lift compressed air exerts a force F₁ on a small piston having a radius of 5.0 cm. This pressure is transmitted to a second piston of radius 15 cm. If the mass of the car to be lifted is 1350 kg, calculate F₁. What is the pressure necessary to accomplish this task? (g = 9.8 m s⁻²).",
+              "given": "r₁ = 5.0 cm = 5 × 10⁻² m, r₂ = 15 cm = 15 × 10⁻² m, M = 1350 kg, F₂ = Mg = 1350 × 9.8 = 13230 N.",
+              "formula": "Pascal's Law: F₁ ÷ A₁ = F₂ ÷ A₂ → F₁ = (A₁ ÷ A₂)F₂ = (r₁ ÷ r₂)² F₂; P = F₁ ÷ A₁",
+              "substitution": "F₁ = (5 ÷ 15)² × (1350 × 9.8); P = F₁ ÷ [π(5 × 10⁻²)²]",
+              "calculation": "F₁ = (1 ÷ 9) × 13230 = 1470 N ≈ 1.5 × 10³ N. P = 1470 ÷ (3.1416 × 25 × 10⁻⁴) = 1.87 × 10⁵ Pa ≈ 1.9 × 10⁵ Pa.",
+              "finalAnswer": "F₁ = 1470 N (1.5 × 10³ N), Pressure = 1.9 × 10⁵ Pa",
+              "unit": "N and Pa",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Applies area ratio (r₁ ÷ r₂)² = 1/9 to find input force F₁ and operating air pressure P.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  F2[\"Load F₂ = 1350 × 9.8 = 13230 N\"] --> F1[\"F₁ = (5÷15)² × 13230 = 1470 N\"]\n  F1 --> P[\"P = 1470 ÷ (π × 0.05²) = 1.9 × 10⁵ Pa\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 200,
+              "exact_heading": "Exercise 9.9",
+              "problem": "A U-tube contains water and methylated spirit separated by mercury. The mercury columns in the two arms are in level with 10.0 cm of water in one arm and 12.5 cm of spirit in the other. What is the specific gravity of spirit?",
+              "given": "h_water = 10.0 cm, h_spirit = 12.5 cm, ρ_water = 1.0 g cm⁻³; mercury levels in both arms are at the same horizontal level.",
+              "formula": "Equal pressure at the common mercury interface: P_a + ρ_water g h_water = P_a + ρ_spirit g h_spirit",
+              "substitution": "1.0 × 10.0 = ρ_spirit × 12.5",
+              "calculation": "ρ_spirit = 10.0 ÷ 12.5 = 0.80 g cm⁻³ → Specific gravity = ρ_spirit ÷ ρ_water = 0.80.",
+              "finalAnswer": "0.80",
+              "unit": "Dimensionless",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Equates hydrostatic column pressures at the horizontal mercury-liquid interface.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  W[\"Water Column: h_w = 10.0 cm\"] --> EQ[\"h_w ρ_w g = h_s ρ_s g\"]\n  S[\"Spirit Column: h_s = 12.5 cm\"] --> EQ\n  EQ --> SG[\"Specific Gravity = 10.0 ÷ 12.5 = 0.80\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the blood pressure in humans greater at the feet than at the brain?",
+            "Explain the hydrostatic paradox with the help of three vessels of different shapes connected at the base.",
+            "Why is mercury preferred over water or wine in a Torricelli barometer?",
+            "How do hydraulic brakes in an automobile ensure equal braking effort on all four wheels?"
+          ],
+          "success_criteria": "Student applies P = P_a + ρgh and Pascal's law to barometers, U-tubes, and hydraulic lifts."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "9.3–9.4 Streamline Flow, Continuity & Bernoulli's Principle",
+          "description": "Distinguishes steady streamline flow from turbulent flow and derives the Equation of Continuity (Av = constant). Proves Bernoulli's Equation from the Work-Energy Theorem and applies it to Torricelli's efflux speed and dynamic lift.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Streamline vs Turbulent Flow & Equation of Continuity (A₁v₁ = A₂v₂)",
+            "Derivation of Bernoulli's Principle (P + ½ρv² + ρgh = constant)",
+            "Applications of Bernoulli's Principle: Torricelli's Law & Dynamic Lift"
+          ],
+          "subtopics": [
+            "9.3 Streamline flow & Equation of continuity",
+            "9.4 Bernoulli's principle (Derivation & limitations)",
+            "9.4.1 Speed of efflux: Torricelli's law",
+            "9.4.2 Dynamic lift (Magnus effect & Aerofoil wing)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Streamline vs Turbulent Flow & Equation of Continuity (A₁v₁ = A₂v₂)",
+              "diagram_title": "Mass Conservation in Steady Incompressible Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  S[\"Steady Flow (v < v_critical): Streamlines never cross\"] --> C[\"Mass Conservation: ρ₁A₁v₁Δt = ρ₂A₂v₂Δt\"]\n  C -->|\"Incompressible Fluid (ρ₁ = ρ₂)\"| E[\"Equation of Continuity: A₁v₁ = A₂v₂ = Volume Flux\"]\n  E --> N[\"Narrow Constriction (A₂ < A₁) -> Higher Speed (v₂ > v₁)\"]",
+              "what_to_explain": "Show why two streamlines can never cross in steady flow and how constriction forces fluid acceleration.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Derivation of Bernoulli's Principle (P + ½ρv² + ρgh = constant)",
+              "diagram_title": "Work-Energy Derivation of Bernoulli's Equation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  W[\"Net Pressure Work on Volume ΔV: W_net = (P₁ - P₂)ΔV\"] --> WE[\"Apply Work-Energy Theorem: W_net = ΔK + ΔU\"]\n  WE --> E[\" (P₁ - P₂)ΔV = ½ρΔV(v₂² - v₁²) + ρgΔV(h₂ - h₁)\"]\n  E -->|\"Divide by ΔV & Rearrange\"| B[\"P₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂ = Constant\"]",
+              "what_to_explain": "Walk through the three-line Work-Energy derivation, noting the four ideal assumptions: steady, incompressible, non-viscous, irrotational flow.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Applications of Bernoulli's Principle: Torricelli's Law & Dynamic Lift",
+              "diagram_title": "Bernoulli Applications: Efflux, Aerofoil & Spinning Ball",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Bernoulli's Applications))\n    Torricelli's Law (Efflux)\n      Open Tank (P = P_a): v₁ = √(2gh)\n      Pressurized Tank (P ≫ P_a): v₁ = √(2gh + 2(P - P_a) ÷ ρ)\n    Aerofoil (Aircraft Wing)\n      Streamlines crowd above wing -> v_top > v_bottom\n      P_bottom > P_top -> Upward Dynamic Lift ΔP × A\n    Magnus Effect (Spinning Ball)\n      Spin drags air faster on one side -> Lower pressure\n      Ball curves toward higher-speed side",
+              "what_to_explain": "Connect higher streamline crowding directly to higher speed and lower static pressure in every application.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Streamline",
+              "definition": "The path taken by a fluid particle under a steady flow, defined as a curve whose tangent at any point is in the direction of the fluid velocity at that point.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Equation of Continuity",
+              "definition": "For steady flow of an incompressible fluid, the volume flux Av remains constant throughout the tube of flow: A₁v₁ = A₂v₂.",
+              "si_units": "Volume flux in m³ s⁻¹"
+            },
+            {
+              "concept": "Bernoulli's Principle",
+              "definition": "As we move along a streamline in steady, incompressible, non-viscous flow, the sum of pressure (P), kinetic energy per unit volume (½ρv²), and gravitational potential energy per unit volume (ρgh) remains constant: P + ½ρv² + ρgh = constant.",
+              "si_units": "Pa or J m⁻³"
+            },
+            {
+              "concept": "Torricelli's Law",
+              "definition": "The speed of efflux of a liquid from an orifice at depth h below the free surface of an open tank equals that of a freely falling body: v = √(2gh).",
+              "si_units": "m s⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "In a horizontal Venturi constriction (Exercise 9.15), where the pipe narrows, fluid speed INCREASES (by continuity) and static pressure DECREASES (by Bernoulli's principle), so the vertical manometer column is LOWER above the constriction!",
+            "Bernoulli's equation CANNOT be applied across turbulent river rapids or when viscous energy losses are significant."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 190,
+              "exact_heading": "Example 9.7",
+              "problem": "A fully loaded Boeing aircraft has a mass of 3.3 × 10⁵ kg. Its total wing area is 500 m². It is in level flight with a speed of 960 km/h. (a) Estimate the pressure difference between the lower and upper surfaces of the wings. (b) Estimate the fractional increase in the speed of the air on the upper surface of the wing relative to the lower surface. (Density of air ρ = 1.2 kg m⁻³).",
+              "given": "M = 3.3 × 10⁵ kg, A = 500 m², v_av = 960 km/h = 960 × (5 ÷ 18) = 266.7 m s⁻¹ ≈ 267 m s⁻¹, ρ = 1.2 kg m⁻³, g = 9.8 m s⁻².",
+              "formula": "(a) ΔP × A = Mg → ΔP = Mg ÷ A; (b) ΔP = ½ρ(v₂² − v₁²) = ρ v_av (v₂ − v₁) → (v₂ − v₁) ÷ v_av = ΔP ÷ (ρ v_av²)",
+              "substitution": "(a) ΔP = (3.3 × 10⁵ × 9.8) ÷ 500; (b) (v₂ − v₁) ÷ v_av = 6468 ÷ [1.2 × (266.7)²]",
+              "calculation": "(a) ΔP = 3.234 × 10⁶ ÷ 500 = 6468 Pa ≈ 6.5 × 10³ N m⁻². (b) (v₂ − v₁) ÷ v_av = 6468 ÷ (1.2 × 71111) = 6468 ÷ 85333 = 0.0758 ≈ 0.08 (or 8%).",
+              "finalAnswer": "(a) 6.5 × 10³ N m⁻², (b) 0.08 (8%)",
+              "unit": "N m⁻² and dimensionless fraction",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Links aircraft weight support ΔP × A to the 8% airflow speed differential across the wing.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  W[\"Weight Mg = 3.234 × 10⁶ N\"] --> DP[\"ΔP = Mg ÷ A = 6.5 × 10³ Pa\"]\n  DP --> DV[\"(v₂ - v₁) ÷ v_av = ΔP ÷ (ρ v_av²) = 0.08 (8%)\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 201,
+              "exact_heading": "Exercise 9.16",
+              "problem": "The cylindrical tube of a spray pump has a cross-section of 8.0 cm² one end of which has 40 fine holes each of diameter 1.0 mm. If the liquid flow inside the tube is 1.5 m min⁻¹, what is the speed of ejection of the liquid through the holes?",
+              "given": "Tube area A₁ = 8.0 cm² = 8.0 × 10⁻⁴ m²; v₁ = 1.5 m min⁻¹ = 1.5 ÷ 60 = 0.025 m s⁻¹; 40 holes each of radius r = 0.5 mm = 5 × 10⁻⁴ m → total exit area A₂ = 40 × πr².",
+              "formula": "Equation of Continuity: A₁v₁ = A₂v₂",
+              "substitution": "A₂ = 40 × 3.1416 × (5 × 10⁻⁴)² = 3.1416 × 10⁻⁵ m²; v₂ = (8.0 × 10⁻⁴ × 0.025) ÷ (3.1416 × 10⁻⁵)",
+              "calculation": "v₂ = (2.0 × 10⁻⁵) ÷ (3.1416 × 10⁻⁵) = 0.6366 m s⁻¹ ≈ 0.64 m s⁻¹.",
+              "finalAnswer": "0.64",
+              "unit": "m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Conserves volume flow rate between the main barrel and the 40 combined nozzle holes.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  T[\"Tube: A₁ = 8×10⁻⁴ m², v₁ = 0.025 m s⁻¹\"] --> Q[\"Volume Flux Q = 2.0 × 10⁻⁵ m³ s⁻¹\"]\n  Q --> H[\"40 Holes: A₂ = 3.14×10⁻⁵ m² -> v₂ = Q ÷ A₂ = 0.64 m s⁻¹\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why can two streamlines never intersect in a steady fluid flow?",
+            "Derive Bernoulli's equation for the steady flow of an ideal incompressible fluid.",
+            "Why should you blow over, rather than under, a horizontal strip of paper to keep it horizontal?",
+            "Does it make any difference if we use gauge pressure instead of absolute pressure in Bernoulli's equation?"
+          ],
+          "success_criteria": "Student derives Bernoulli's theorem and applies continuity and Bernoulli equations to nozzles, wings, and efflux tanks."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "9.5 Viscosity, Stokes' Law & Terminal Velocity",
+          "description": "Defines viscosity as internal fluid friction proportional to velocity gradient (strain rate) and establishes parabolic pipe velocity profiles. Formulates Stokes' drag law F = 6πηav and derives terminal velocity v_t for spheres falling through viscous fluids.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Coefficient of Viscosity (η = Fl ÷ vA) & Velocity Gradient",
+            "Stokes' Law (F = 6πηav) & Derivation of Terminal Velocity v_t",
+            "Temperature Dependence of Viscosity in Liquids vs Gases"
+          ],
+          "subtopics": [
+            "9.5 Viscosity (Laminar layers, strain rate, coefficient η, Table 9.2)",
+            "9.5.1 Stokes' law and Terminal velocity"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Coefficient of Viscosity (η = Fl ÷ vA) & Velocity Gradient",
+              "diagram_title": "Solid Shear Modulus vs Fluid Coefficient of Viscosity",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "mermaid_kind": null,
+              "what_to_make": "| Feature | Elastic Solid (Shear Modulus G) | Viscous Fluid (Viscosity η) |\n|---|---|---|\n| Governing Relation | Shear stress ∝ shear strain (Δx ÷ l) | Shear stress ∝ strain rate (v ÷ l = dv ÷ dx) |\n| Formula | G = (F ÷ A) ÷ (Δx ÷ l) | η = (F ÷ A) ÷ (v ÷ l) = Fl ÷ (vA) |\n| SI Unit & Dimensions | Pa or N m⁻²; [M¹L⁻¹T⁻²] | Pa s or poiseuille (Pl); [M¹L⁻¹T⁻¹] |\n| Effect of Temperature | Generally decreases slightly with T | Liquids: η decreases with T; Gases: η increases with T |",
+              "what_to_explain": "Highlight the core distinction: solids resist static shear strain, whereas fluids resist rate of shear strain.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Stokes' Law (F = 6πηav) & Derivation of Terminal Velocity v_t",
+              "diagram_title": "Force Balance & Velocity Evolution to Terminal Speed v_t",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> Released: Sphere Released (v = 0): Downward Weight W = (4/3)πa³ρg > Upward Buoyancy F_b = (4/3)πa³σg\n  Released --> Accelerating: Speed v rises -> Viscous drag F_v = 6πηav grows linearly with v\n  Accelerating --> TerminalEquil: Net Force = 0 when 6πηav_t + F_b = W\n  TerminalEquil --> ConstantSpeed: v_t = 2a²(ρ - σ)g ÷ (9η) (Constant velocity, a = 0)",
+              "what_to_explain": "Walk through the three-force equilibrium (Weight = Buoyancy + Stokes Drag) to derive v_t ∝ a².",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Temperature Dependence of Viscosity in Liquids vs Gases",
+              "diagram_title": "Opposite Thermal Trends of Viscosity in Liquids and Gases",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  T[\"Temperature Increases (T ↑)\"] --> L[\"In Liquids: Cohesive bonds weaken -> Mobility ↑ -> Viscosity η DECREASES\"]\n  T --> G[\"In Gases: Random thermal speed ↑ -> Momentum exchange ↑ -> Viscosity η INCREASES\"]",
+              "what_to_explain": "Explain the microscopic reason why heating honey makes it runnier while heating air makes it more viscous.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Coefficient of Viscosity (η)",
+              "definition": "The ratio of shearing stress (F ÷ A) to the strain rate or velocity gradient (v ÷ l) in laminar fluid flow: η = (F × l) ÷ (v × A).",
+              "si_units": "poiseuille (Pl) or Pa s or N s m⁻²"
+            },
+            {
+              "concept": "Stokes' Law",
+              "definition": "The backward viscous drag force acting on a smooth sphere of radius a moving with velocity v through a fluid of viscosity η is F = 6πηav.",
+              "si_units": "N"
+            },
+            {
+              "concept": "Terminal Velocity (v_t)",
+              "definition": "The constant maximum velocity attained by a sphere falling through a viscous medium when gravitational pull is balanced by buoyant upthrust plus viscous drag: v_t = 2a²(ρ − σ)g ÷ (9η).",
+              "si_units": "m s⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "Do not forget buoyant upthrust (4/3)πa³σg when deriving terminal velocity—the effective downward driving force is (4/3)πa³(ρ − σ)g.",
+            "Terminal velocity scales with the SQUARE of radius (v_t ∝ a²), so doubling a raindrop's radius quadruples its terminal speed."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 191,
+              "exact_heading": "Example 9.8",
+              "problem": "A metal block of area 0.10 m² is connected to a 0.010 kg mass via a string that passes over an ideal pulley. A liquid with a film thickness of 0.30 mm is placed between the block and the table. When released the block moves to the right with a constant speed of 0.085 m s⁻¹. Find the coefficient of viscosity of the liquid. (g = 9.8 m s⁻²).",
+              "given": "Area A = 0.10 m², hanging mass m = 0.010 kg → shear force F = mg = 0.010 × 9.8 = 9.8 × 10⁻² N, film thickness l = 0.30 mm = 0.30 × 10⁻³ m, speed v = 0.085 m s⁻¹.",
+              "formula": "η = (F ÷ A) ÷ (v ÷ l) = (F × l) ÷ (v × A)",
+              "substitution": "η = (9.8 × 10⁻² N × 0.30 × 10⁻³ m) ÷ (0.085 m s⁻¹ × 0.10 m²)",
+              "calculation": "η = (2.94 × 10⁻⁵) ÷ (8.5 × 10⁻³) = 3.4588 × 10⁻³ Pa s ≈ 3.46 × 10⁻³ Pa s.",
+              "finalAnswer": "3.46 × 10⁻³",
+              "unit": "Pa s",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Evaluates shear stress F ÷ A and strain rate v ÷ l to determine viscosity η.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  S[\"Shear Stress F÷A = 0.098 ÷ 0.10 = 0.98 Pa\"] --> E[\"η = Stress ÷ Strain Rate\"]\n  R[\"Strain Rate v÷l = 0.085 ÷ (3×10⁻⁴) = 283.3 s⁻¹\"] --> E\n  E --> V[\"η = 3.46 × 10⁻³ Pa s\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 192,
+              "exact_heading": "Example 9.9",
+              "problem": "The terminal velocity of a copper ball of radius 2.0 mm falling through a tank of oil at 20 °C is 6.5 cm s⁻¹. Compute the viscosity of the oil at 20 °C. Density of oil is 1.5 × 10³ kg m⁻³, density of copper is 8.9 × 10³ kg m⁻³. (g = 9.8 m s⁻²).",
+              "given": "a = 2.0 mm = 2.0 × 10⁻³ m, v_t = 6.5 cm s⁻¹ = 6.5 × 10⁻² m s⁻¹, ρ = 8.9 × 10³ kg m⁻³, σ = 1.5 × 10³ kg m⁻³, ρ − σ = 7.4 × 10³ kg m⁻³, g = 9.8 m s⁻².",
+              "formula": "v_t = 2a²(ρ − σ)g ÷ (9η) → η = 2a²(ρ − σ)g ÷ (9v_t)",
+              "substitution": "η = [2 × (2.0 × 10⁻³)² × 7.4 × 10³ × 9.8] ÷ (9 × 6.5 × 10⁻²)",
+              "calculation": "Numerator = 2 × 4.0 × 10⁻⁶ × 7.4 × 10³ × 9.8 = 0.58016; Denominator = 0.585 → η = 0.58016 ÷ 0.585 = 0.9917 kg m⁻¹ s⁻¹ ≈ 0.99 Pa s.",
+              "finalAnswer": "0.99",
+              "unit": "Pa s (kg m⁻¹ s⁻¹)",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Rearranges Stokes' terminal velocity formula using density difference (ρ − σ).",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  D[\"ρ - σ = 8.9×10³ - 1.5×10³ = 7.4 × 10³ kg m⁻³\"] --> F[\"η = 2a²(ρ - σ)g ÷ (9v_t)\"]\n  F --> R[\"η = 0.5802 ÷ 0.585 = 0.99 Pa s\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Derive the expression for terminal velocity of a small sphere falling freely through a viscous fluid.",
+            "How does the velocity of a viscous liquid vary across the cross-section of a cylindrical pipe?",
+            "Write the dimensional formula of the coefficient of viscosity η.",
+            "If eight identical raindrops of radius r coalesce into one big drop, how does its terminal velocity compare with that of a single small drop?"
+          ],
+          "success_criteria": "Student computes viscosity from laminar shear setups and derives/applies Stokes' terminal velocity formula."
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "9.6 Surface Tension, Angle of Contact, Excess Pressure & Capillary Rise",
+          "description": "Explains surface tension and surface energy from unbalanced intermolecular attraction at liquid interfaces. Derives angle of contact equilibrium, excess pressure across curved drops/bubbles, and the capillary rise equation h = (2S cos θ) ÷ (aρg).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Surface Energy & Surface Tension (S = F ÷ 2l)",
+            "Angle of Contact (Acute vs Obtuse) & Wetting/Detergent Action",
+            "Excess Pressure in Drops/Bubbles & Capillary Rise Formula"
+          ],
+          "subtopics": [
+            "9.6.1 Surface energy & 9.6.2 Surface energy and surface tension",
+            "9.6.3 Angle of contact",
+            "9.6.4 Drops and bubbles (Excess pressure 2S ÷ r and 4S ÷ r)",
+            "9.6.5 Capillary rise (h = 2S cos θ ÷ aρg)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Surface Energy & Surface Tension (S = F ÷ 2l)",
+              "diagram_title": "Intermolecular Origin & Film-Stretching Derivation of S",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  M[\"Surface Molecule: Half-surrounded -> Net inward pull & extra PE\"] --> A[\"Liquid minimizes surface area (Sphere has min area for given volume)\"]\n  A --> F[\"Stretch 2-sided Film of width l by d: Extra Area ΔA = 2ld\"]\n  F --> S[\"Work F × d = S × (2ld) -> S = F ÷ (2l) = Surface Energy ÷ Area\"]",
+              "what_to_explain": "Show why a soap film on a wire frame has TWO free surfaces (factor of 2l) and why free drops take spherical shapes.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Angle of Contact (Acute vs Obtuse) & Wetting/Detergent Action",
+              "diagram_title": "Acute vs Obtuse Angle of Contact Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "mermaid_kind": null,
+              "what_to_make": "| Property | Acute Angle of Contact (θ < 90°) | Obtuse Angle of Contact (θ > 90°) |\n|---|---|---|\n| Intermolecular Forces | Adhesive (solid-liquid) > Cohesive (liquid-liquid) | Cohesive (liquid-liquid) > Adhesive (solid-liquid) |\n| Interfacial Tensions | S_sl < S_sa (cos θ > 0) | S_sl > S_sa (cos θ < 0) |\n| Wetting & Meniscus | Wets solid; concave meniscus in glass tube | Does NOT wet solid; convex meniscus in glass tube |\n| Capillary Behaviour | Liquid RISES in capillary (h > 0) | Liquid DEPRESSES in capillary (h < 0) |\n| Examples | Water on clean glass, kerosene on glass | Mercury on glass, water on lotus leaf / wax |",
+              "what_to_explain": "Compare water-glass vs mercury-glass using Young's interfacial equilibrium S_la cos θ + S_sl = S_sa.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Excess Pressure in Drops/Bubbles & Capillary Rise Formula",
+              "diagram_title": "Excess Pressure & Capillary Ascent Formulas",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Curved Interfaces & Capillarity))\n    Excess Pressure (Concave > Convex)\n      Liquid Drop in Air (1 interface): P_i - P_o = 2S ÷ r\n      Air Bubble in Liquid (1 interface): P_i - P_o = 2S ÷ r\n      Soap Bubble in Air (2 interfaces): P_i - P_o = 4S ÷ r\n    Capillary Rise\n      Meniscus Radius r = a ÷ cos θ\n      Pressure Deficit 2S cos θ ÷ a = hρg\n      Height h = (2S cos θ) ÷ (aρg) ∝ 1 ÷ a",
+              "what_to_explain": "Distinguish carefully between an air bubble submerged in water (1 interface: 2S ÷ r) and a soap bubble in air (2 interfaces: 4S ÷ r).",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Surface Tension (S)",
+              "definition": "The force per unit length acting in the plane of the interface perpendicular to an imaginary line drawn on the liquid surface; numerically equal to the surface energy per unit area.",
+              "si_units": "N m⁻¹ or J m⁻²"
+            },
+            {
+              "concept": "Angle of Contact (θ)",
+              "definition": "The angle between the tangent to the liquid surface at the point of contact and the solid surface inside the liquid.",
+              "si_units": "degrees or rad"
+            },
+            {
+              "concept": "Capillary Rise",
+              "definition": "The rise (or depression) of a liquid column inside a narrow tube of radius a due to pressure difference across the curved meniscus: h = (2S cos θ) ÷ (aρg).",
+              "si_units": "m"
+            }
+          ],
+          "common_misconceptions": [
+            "An air bubble inside water has only ONE liquid-air interface, so its excess pressure is 2S ÷ r (NOT 4S ÷ r, which applies only to a soap bubble in air with two surfaces).",
+            "In Exercise 9.18, the weight supported by a liquid film on a horizontal bar of fixed width l = 40 cm depends ONLY on 2Sl, NOT on the vertical height or shape of the film above it!"
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 197,
+              "exact_heading": "Example 9.10",
+              "problem": "The lower end of a capillary tube of diameter 2.00 mm is dipped 8.00 cm below the surface of water in a beaker. What is the pressure required in the tube in order to blow a hemispherical bubble at its end in water? The surface tension of water is 7.30 × 10⁻² N m⁻¹, 1 atm = 1.01 × 10⁵ Pa, ρ = 1000 kg m⁻³, g = 9.80 m s⁻². Also calculate the excess pressure.",
+              "given": "Diameter = 2.00 mm → radius r = 1.00 mm = 1.00 × 10⁻³ m, depth h = 8.00 cm = 0.08 m, S = 7.30 × 10⁻² N m⁻¹, P_a = 1.01 × 10⁵ Pa, ρ = 1000 kg m⁻³, g = 9.80 m s⁻².",
+              "formula": "Outside pressure P_o = P_a + hρg; Excess pressure ΔP = 2S ÷ r (single water-air interface); Inside pressure P_i = P_o + 2S ÷ r",
+              "substitution": "P_o = 1.01 × 10⁵ + (0.08 × 1000 × 9.80); ΔP = (2 × 7.30 × 10⁻²) ÷ (1.00 × 10⁻³)",
+              "calculation": "P_o = 1.01 × 10⁵ + 784 = 1.01784 × 10⁵ Pa. Excess pressure ΔP = 146 Pa. Inside pressure P_i = 1.01784 × 10⁵ + 146 = 1.0193 × 10⁵ Pa ≈ 1.02 × 10⁵ Pa.",
+              "finalAnswer": "Required pressure = 1.02 × 10⁵ Pa, Excess pressure = 146 Pa",
+              "unit": "Pa",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Adds hydrostatic depth pressure to atmospheric pressure, then adds single-surface excess pressure 2S ÷ r.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  PO[\"Outside P_o = P_a + hρg = 101784 Pa\"] --> PI[\"Inside P_i = P_o + 2S÷r = 101930 Pa ≈ 1.02 × 10⁵ Pa\"]\n  EP[\"Excess Pressure 2S÷r = 146 Pa\"] --> PI",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 201,
+              "exact_heading": "Exercise 9.17",
+              "problem": "A U-shaped wire is dipped in a soap solution, and removed. The thin soap film formed between the wire and the light slider supports a weight of 1.5 × 10⁻² N (which includes the small weight of the slider). The length of the slider is 30 cm. What is the surface tension of the film?",
+              "given": "Supported weight W = 1.5 × 10⁻² N, slider length l = 30 cm = 0.30 m; soap film has 2 free surfaces.",
+              "formula": "W = 2Sl → S = W ÷ (2l)",
+              "substitution": "S = (1.5 × 10⁻² N) ÷ (2 × 0.30 m)",
+              "calculation": "S = (1.5 × 10⁻²) ÷ 0.60 = 2.5 × 10⁻² N m⁻¹.",
+              "finalAnswer": "2.5 × 10⁻²",
+              "unit": "N m⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Uses effective wetted length 2l for a two-sided soap film.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  G[\"W = 1.5 × 10⁻² N, l = 0.30 m (2 surfaces)\"] --> F[\"S = W ÷ (2l)\"]\n  F --> R[\"S = 2.5 × 10⁻² N m⁻¹\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 201,
+              "exact_heading": "Exercise 9.20",
+              "problem": "What is the excess pressure inside a bubble of soap solution of radius 5.00 mm, given that the surface tension of soap solution at 20 °C is 2.50 × 10⁻² N m⁻¹? If an air bubble of the same dimension were formed at depth of 40.0 cm inside a container containing the soap solution (of relative density 1.20), what would be the pressure inside the bubble? (1 atm = 1.01 × 10⁵ Pa, g = 9.8 m s⁻²).",
+              "given": "r = 5.00 mm = 5.00 × 10⁻³ m, S = 2.50 × 10⁻² N m⁻¹, depth h = 40.0 cm = 0.40 m, ρ = 1.20 × 10³ kg m⁻³ = 1200 kg m⁻³.",
+              "formula": "(a) Soap bubble in air (2 surfaces): ΔP_soap = 4S ÷ r; (b) Air bubble in liquid (1 surface): P_inside = P_a + hρg + 2S ÷ r",
+              "substitution": "(a) ΔP_soap = (4 × 2.50 × 10⁻²) ÷ (5.00 × 10⁻³); (b) P_inside = 1.01 × 10⁵ + (0.40 × 1200 × 9.8) + (2 × 2.50 × 10⁻²) ÷ (5.00 × 10⁻³)",
+              "calculation": "(a) ΔP_soap = 0.10 ÷ (5.00 × 10⁻³) = 20.0 Pa. (b) Hydrostatic gauge pressure = 4704 Pa; single-surface excess pressure = 10.0 Pa → P_inside = 1.01 × 10⁵ + 4704 + 10 = 1.05714 × 10⁵ Pa ≈ 1.06 × 10⁵ Pa.",
+              "finalAnswer": "(a) 20.0 Pa, (b) 1.06 × 10⁵ Pa",
+              "unit": "Pa",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Contrasts 4S ÷ r for a soap bubble in air with P_a + hρg + 2S ÷ r for an air bubble in solution.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  A[\"Soap Bubble in Air (2 interfaces): ΔP = 4S÷r = 20.0 Pa\"]\n  B[\"Air Bubble at 40 cm Depth (1 interface): P = 101000 + 4704 + 10 = 1.06 × 10⁵ Pa\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Derive the expression h = (2S cos θ) ÷ (aρg) for the rise of a liquid in a capillary tube.",
+            "How do soaps and detergents help in cleaning clothes in terms of angle of contact and surface tension?",
+            "Why are small drops of liquid spherical in shape in the absence of gravity?",
+            "What happens if a capillary tube of insufficient length (shorter than h) is dipped into water?"
+          ],
+          "success_criteria": "Student derives excess pressure and capillary rise formulas and distinguishes 1-surface vs 2-surface bubbles."
+        }
+      ]
+    }
+  ]
+}

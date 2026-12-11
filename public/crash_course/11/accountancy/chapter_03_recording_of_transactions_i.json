@@ -1,0 +1,641 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Accountancy",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Recording of Transactions - I",
+      "session_count": 4,
+      "ncert_pdf_filename": "keac103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "board_weightage_marks": 12,
+        "high_yield_tags": [
+          "Source Documents vs Accounting Vouchers (Transaction, Debit, Credit, Journal Vouchers)",
+          "Accounting Equation: Assets = Liabilities + Capital",
+          "Five-Fold Classification & Rules of Debit and Credit",
+          "Simple, Compound & Opening Journal Entries",
+          "GST Journal Entries (Input vs Output CGST, SGST, IGST & Set-Off)",
+          "Ledger Posting & Permanent vs Temporary Accounts"
+        ],
+        "summary_60s": [
+          "Every business transaction has a reciprocal Give and Take aspect evidenced by a Source Document (Cash memo, Invoice, Cheque, Pay-in-slip) and recorded via serially numbered Accounting Vouchers.",
+          "Accounting Equation: Assets (A) = Liabilities (L) + Capital (C), with derivatives A − L = C and A − C = L; it remains balanced after every transaction.",
+          "Rules of Debit & Credit: Assets and Expenses/Losses increase with Debit (Dr.) and decrease with Credit (Cr.); Liabilities, Capital, and Revenues/Gains increase with Credit (Cr.) and decrease with Debit (Dr.).",
+          "Journal is the Book of Original Entry (chronological record); Goods account is split into five accounts: Purchases, Sales, Purchases Returns, Sales Returns, and Stock.",
+          "Under GST: Intra-state transactions attract CGST + SGST; Inter-state transactions attract IGST. Input IGST credit is set off first against Output IGST, then Output CGST, and remaining balance against Output SGST.",
+          "Ledger is the Principal Book of Entry (analytical record by account); Assets, Liabilities, and Capital are Permanent accounts (balanced and carried forward), while Revenues and Expenses are Temporary accounts (closed to Trading and Profit & Loss A/c)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Distinguish between a Source Document and an Accounting Voucher (any 3 points).",
+            "answer": "1. Basis: A source document (e.g., cash memo, invoice) is the primary documentary evidence of a transaction, whereas an accounting voucher is prepared on the basis of source documents for recording in the books. 2. Contents: A source document contains full commercial details (party names, quantity, rate, terms), whereas an accounting voucher specifies the exact accounts to be debited and credited with narration. 3. Purpose: Source documents serve as legal proof of the transaction, while accounting vouchers serve as internal authorisation for journalising.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark each for 3 clear points of distinction (origin/basis, content, and purpose)."
+          },
+          {
+            "question": "State the rules of Debit and Credit for all five categories of accounts.",
+            "answer": "1. Assets: Increase → Debit, Decrease → Credit. 2. Expenses/Losses: Increase → Debit, Decrease → Credit. 3. Liabilities: Increase → Credit, Decrease → Debit. 4. Capital: Increase → Credit, Decrease → Debit. 5. Revenues/Gains: Increase → Credit, Decrease → Debit.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Assets & Expenses rule; 1 mark for Liabilities, Capital & Revenues rule."
+          },
+          {
+            "question": "Why are the rules of debit and credit identical for both Liabilities and Capital?",
+            "answer": "In the accounting equation (Assets = Liabilities + Capital), both Liabilities (outsiders' claims) and Capital (owner's claim) represent claims against the business entity's assets on the same side of the balance sheet. Since both are claims of funds provided to the business, increases in both are credited and decreases in both are debited.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for identifying both as claims/sources on the right side of A = L + C; 1 mark for linking to identical Credit-increase / Debit-decrease treatment."
+          },
+          {
+            "question": "Which account is debited when: (a) Wages of ₹ 500 are paid for installation of a machine, and (b) Goods costing ₹ 2,000 are given as charity?",
+            "answer": "(a) Machinery Account is debited (₹ 500) because installation cost is capitalised into the cost of the asset, not Wages A/c. (b) Charity Account is debited (₹ 2,000) and Purchases Account is credited (₹ 2,000) because goods meant for resale are reduced at cost.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Machinery A/c Dr. in (a); 1 mark for Charity A/c Dr. and To Purchases A/c in (b)."
+          },
+          {
+            "question": "What is the prescribed order of utilising Input IGST Credit under GST?",
+            "answer": "Any Input IGST credit must first be applied to set off Output IGST liability. If any balance remains, it is applied to set off Output CGST liability, and any remaining balance thereafter is applied to set off Output SGST liability.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for IGST → IGST first; 1 mark for sequential set-off against CGST then SGST."
+          },
+          {
+            "question": "Classify the following into Permanent and Temporary accounts: Building, Salaries, Creditors, Sales, Capital, Rent Paid.",
+            "answer": "Permanent Accounts (carried forward to next period via Balance Sheet): Building (Asset), Creditors (Liability), Capital (Capital). Temporary Accounts (closed to Trading & Profit and Loss A/c): Salaries (Expense), Sales (Revenue), Rent Paid (Expense).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for each correct classification (3 Permanent + 3 Temporary = 3 marks)."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Business Transactions, Source Documents & Accounting Vouchers",
+          "description": "Covers the dual Give-and-Take nature of business transactions, types of source documents providing legal evidence, classification of accounting vouchers (Transaction, Debit, Credit, and Complex/Journal Vouchers), and essential elements of a valid voucher.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Business Transaction as reciprocal exchange (Give and Take aspect)",
+            "Source Documents (Cash memo, Invoice, Sales bill, Pay-in-slip, Cheque, Salary slip)",
+            "Simple Transaction Voucher (one debit and one credit)",
+            "Compound Vouchers: Debit Voucher (multiple debits, one credit) and Credit Voucher (multiple credits, one debit)",
+            "Complex / Journal Voucher (multiple debits and multiple credits) and essential voucher elements"
+          ],
+          "subtopics": [
+            "3.1 Business Transactions and Source Document",
+            "3.1.1 Preparation of Accounting Vouchers",
+            "Simple Transaction Voucher vs Compound Voucher (Debit & Credit)",
+            "Complex Voucher / Journal Voucher",
+            "Essential Elements of an Accounting Voucher"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Business Transaction",
+              "definition": "Exchanges of economic consideration between parties that involve a reciprocal Give and Take aspect and have two-fold effects recorded in at least two accounts.",
+              "si_units": "Measured in monetary terms (₹)"
+            },
+            {
+              "concept": "Source Document",
+              "definition": "An appropriate business document (such as Cash memo, Invoice, Sales bill, Pay-in-slip, Cheque, Salary slip) which provides documentary evidence of a transaction.",
+              "si_units": "Not applicable (documentary evidence)"
+            },
+            {
+              "concept": "Voucher",
+              "definition": "A document providing evidence of a business transaction on the basis of which recording in books of account is done; for petty expenses lacking external documents, an internal voucher is prepared and approved by appropriate authority.",
+              "si_units": "Measured in ₹ (Debit/Credit amount)"
+            },
+            {
+              "concept": "Transaction Voucher",
+              "definition": "An accounting voucher prepared for a simple transaction that has one debit and one credit.",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Compound Voucher",
+              "definition": "A voucher that records a transaction entailing multiple debits and one credit (Debit Voucher) or multiple credits and one debit (Credit Voucher).",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Debit Voucher",
+              "definition": "A compound voucher used when multiple accounts are debited and a single account is credited.",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Credit Voucher",
+              "definition": "A compound voucher used when multiple accounts are credited and a single account is debited.",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Complex Voucher (Journal Voucher)",
+              "definition": "An accounting voucher prepared for complex transactions involving multiple debits and multiple credits.",
+              "si_units": "Measured in ₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking Source Documents and Accounting Vouchers are identical: Source documents are primary commercial proofs (e.g., cash memo, invoice), whereas accounting vouchers are internal accounting slips prepared from source documents specifying Dr./Cr. accounts.",
+            "Using the date of recording on a voucher instead of the actual date of transaction: NCERT specifies that the date of transaction must be filled against the date field, not the date of recording.",
+            "Confusing Debit Voucher with a document for credit purchases: In NCERT classification, a Debit Voucher is a compound voucher with multiple debits and one credit, while a Credit Voucher has multiple credits and one debit.",
+            "Assuming vouchers can be discarded immediately after journalising: NCERT explicitly mandates preserving vouchers until the audit of accounts and tax assessments for the relevant period are completed."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Section 3.1 (Computer Purchase Example)",
+              "pdf_page": 1,
+              "exact_heading": "3.1 Business Transactions and Source Document",
+              "problem": "A father buys a computer for ₹ 35,000 from a dealer, pays cash, and receives a cash memo. Identify the Give and Take aspects, the source document, and the type of accounting voucher prepared.",
+              "given": "Purchase of computer for cash = ₹ 35,000; document received = Cash memo.",
+              "formula": "Simple Transaction = 1 Debit + 1 Credit → Transaction Voucher",
+              "substitution": "Take aspect (asset received) = Computer (Debit); Give aspect (asset paid) = Cash (Credit).",
+              "calculation": "Debit Account: Computer A/c = ₹ 35,000; Credit Account: Cash A/c = ₹ 35,000; Source Document: Cash Memo.",
+              "finalAnswer": "Source Document: Cash Memo; Voucher Type: Transaction Voucher (Dr. Computer ₹ 35,000, Cr. Cash ₹ 35,000)",
+              "unit": "₹",
+              "visual_cue": "Cash Memo (Source Document) → Transaction Voucher (1 Dr. : 1 Cr.) → Books of Account."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Section 3.1.1 (Fig. 3.2 — Compound Voucher)",
+              "pdf_page": 3,
+              "exact_heading": "3.1.1 Preparation of Accounting Vouchers — Fig. 3.2",
+              "problem": "A firm pays ₹ 12,000 for Office Salaries, ₹ 2,000 for Rent, and ₹ 1,000 for Stationery together in cash on 30.04.2017. Which type of accounting voucher should be prepared and how are the accounts structured on it?",
+              "given": "Cash payments: Salaries = ₹ 12,000; Rent = ₹ 2,000; Stationery = ₹ 1,000.",
+              "formula": "Multiple Debits + One Credit = Compound Voucher (Debit Voucher)",
+              "substitution": "Total Cash Credited = ₹ 12,000 + ₹ 2,000 + ₹ 1,000 = ₹ 15,000.",
+              "calculation": "Credit Account: Cash A/c (₹ 15,000). Debit Accounts: (1) Salaries A/c ₹ 12,000, (2) Rent A/c ₹ 2,000, (3) Stationery A/c ₹ 1,000.",
+              "finalAnswer": "Debit Voucher (Compound Voucher) with 3 Debit Accounts totalling ₹ 15,000 and 1 Credit Account (Cash A/c ₹ 15,000)",
+              "unit": "₹",
+              "visual_cue": "Debit Voucher format: Top shows Credit Account (Cash ₹ 15,000); Table lists S. No., Code, Debit Account Names, and Amounts."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Section 3.1.1 (Fig. 3.3 — Complex Voucher)",
+              "pdf_page": 4,
+              "exact_heading": "3.1.1 Preparation of Accounting Vouchers — Fig. 3.3",
+              "problem": "On purchasing Plant & Machinery of ₹ 1,25,000 and Office Furniture of ₹ 25,000, a firm pays ₹ 30,000 in cash and owes ₹ 1,20,000 to M/s Ramjee Lal. Identify the voucher type and show its Debit and Credit sections.",
+              "given": "Assets bought: Plant & Machinery = ₹ 1,25,000, Furniture = ₹ 25,000; Paid Cash = ₹ 30,000; Balance payable = ₹ 1,20,000.",
+              "formula": "Multiple Debits + Multiple Credits = Complex Voucher / Journal Voucher",
+              "substitution": "Total Debits = ₹ 1,25,000 + ₹ 25,000 = ₹ 1,50,000; Total Credits = ₹ 30,000 + ₹ 1,20,000 = ₹ 1,50,000.",
+              "calculation": "Debit Accounts: Plant & Machinery ₹ 1,25,000; Furniture ₹ 25,000. Credit Accounts: Cash ₹ 30,000; M/s Ramjee Lal ₹ 1,20,000.",
+              "finalAnswer": "Complex Voucher / Journal Voucher (Total Dr. ₹ 1,50,000 = Total Cr. ₹ 1,50,000)",
+              "unit": "₹",
+              "visual_cue": "Journal Voucher contains two separate tables: Debit Accounts (top) and Credit Accounts (bottom), both authorised and signed."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Test Your Understanding - V (Q1 & Q2)",
+              "pdf_page": 41,
+              "exact_heading": "Test Your Understanding - V",
+              "problem": "Answer the following NCERT objective questions: (1) Voucher is prepared for: (i) Cash received and paid, (ii) Cash/Credit sales, (iii) Cash/Credit purchase, (iv) All of the above. (2) Voucher is prepared from: (i) Documentary evidence, (ii) Journal entry, (iii) Ledger account, (iv) All of the above.",
+              "given": "Two NCERT multiple-choice questions on vouchers (Checklist answers on PDF page 53).",
+              "formula": "All recording in books of account is done on the basis of vouchers prepared from documentary evidence.",
+              "substitution": "Q1 covers cash receipts/payments, cash/credit sales, and cash/credit purchases. Q2 traces voucher origin to source documents.",
+              "calculation": "Q1 → (iv) All of the above; Q2 → (i) Documentary evidence.",
+              "finalAnswer": "Q1: (iv) All of the above; Q2: (i) Documentary evidence",
+              "unit": "Not applicable",
+              "visual_cue": "Source Document (Documentary Evidence) → Accounting Voucher → Journal Entry → Ledger."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Long Answers Q5",
+              "pdf_page": 43,
+              "exact_heading": "Questions for Practice — Long Answers Q5",
+              "problem": "Differentiate between source documents and vouchers.",
+              "given": "NCERT Long Answer Q5 on PDF page 43.",
+              "formula": "Comparison across Meaning, Preparation, Content, and Role.",
+              "substitution": "Source documents (cash memo, invoice, cheque) originate from the transaction; vouchers are prepared internally for accounting entry.",
+              "calculation": "1. Meaning: Source document is proof of transaction; Voucher is a recording document prepared from source document. 2. Format: Source documents have commercial formats; Vouchers have no fixed format and show Dr./Cr. accounts. 3. Legal vs Accounting role: Source document is legal evidence; Voucher is internal accounting authorisation.",
+              "finalAnswer": "Source documents provide primary commercial proof; Vouchers translate that proof into Debit/Credit accounting instructions.",
+              "unit": "Not applicable",
+              "visual_cue": "Commercial Proof (Source Document) → Accounting Authorisation (Voucher)."
+            }
+          ],
+          "concept_questions": [
+            "Why are source documents arranged in chronological order, serially numbered, and kept in a separate file?",
+            "How are petty expenses without external documentary evidence recorded in the books of account?",
+            "List any five essential elements that every accounting voucher must contain.",
+            "When is a Complex (Journal) Voucher used instead of a Debit or Credit Voucher?",
+            "Until when must accounting vouchers be preserved by a business firm?"
+          ],
+          "success_criteria": [
+            "Identify the Give and Take aspects and appropriate source document for any cash, credit, or banking transaction.",
+            "Classify any transaction into Transaction Voucher, Debit Voucher, Credit Voucher, or Journal Voucher.",
+            "Draft a complete accounting voucher including firm name, transaction date, serial number, Dr./Cr. accounts, narration, and signatures.",
+            "Explain the distinction between source documents and accounting vouchers in 3 clear points."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Accounting Equation & Rules of Debit and Credit",
+          "description": "Covers the Balance Sheet Equation (Assets = Liabilities + Capital) and its derivatives, transaction-by-transaction effect analysis, T-account structure, five-fold classification of accounts, and the fundamental rules of Debit and Credit.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Accounting Equation: Assets (A) = Liabilities (L) + Capital (C)",
+            "Derivatives: A − L = C and A − C = L",
+            "T-Account structure: Left side Debit (Dr.), Right side Credit (Cr.)",
+            "Five categories of accounts: Asset, Liability, Capital, Expenses/Losses, Revenues/Gains",
+            "Rules of Debit and Credit for increases and decreases across all 5 categories"
+          ],
+          "subtopics": [
+            "3.2 Accounting Equation (Balance Sheet Equation)",
+            "Effect of Business Transactions on Accounting Equation",
+            "3.3 Using Debit and Credit (T-Account)",
+            "3.3.1 Rules of Debit and Credit",
+            "Classification of Accounts into Five Categories"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Accounting Equation",
+              "definition": "Signifies that the assets of a business are always equal to the total of its liabilities and capital (owner's equity): A = L + C. Also called the Balance Sheet Equation.",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Assets",
+              "definition": "Resources owned by the business entity, listed on the asset side of the balance sheet.",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Liabilities",
+              "definition": "Claims of outsiders against the resources of the business (what the business entity owes to outsiders).",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Capital",
+              "definition": "The claim of the proprietor (owner's equity) against the resources of the business; increases with fresh capital and profits, decreases with drawings and losses.",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "T-Account",
+              "definition": "The simplest form of an account shaped like the letter T, having a left side (Debit / Dr.) and a right side (Credit / Cr.) for recording increases and decreases.",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Debit (Dr.) and Credit (Cr.)",
+              "definition": "Terms indicating whether a transaction is recorded on the left-hand side (Debit) or right-hand side (Credit) of an account; in double entry accounting, total debits must equal total credits.",
+              "si_units": "Measured in ₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Believing Debit always means increase and Credit always means decrease: Debit means increase only for Assets and Expenses/Losses, whereas Credit means increase for Liabilities, Capital, and Revenues/Gains.",
+            "Treating Cash paid in full settlement as reducing Capital by the discount: Paying ₹ 48,500 in full settlement of a ₹ 50,000 creditor reduces Cash by ₹ 48,500, reduces Creditors by ₹ 50,000, and increases Capital by ₹ 1,500 (discount received is a gain).",
+            "Ignoring cost vs. selling price in Accounting Equation for sales: When goods costing ₹ 25,000 are sold for ₹ 35,000, Stock decreases by ₹ 25,000 (cost), Cash/Debtors increase by ₹ 35,000 (selling price), and Capital increases by the profit of ₹ 10,000.",
+            "Confusing Prepaid Expenses and Outstanding Expenses: Prepaid expense (e.g., Prepaid Insurance) is an Asset, whereas Outstanding expense (e.g., Outstanding Salary) is a Liability."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Illustration 1",
+              "pdf_page": 12,
+              "exact_heading": "Illustration 1",
+              "problem": "Analyse the effect of each transaction on assets, liabilities, and capital and show that A = L + C remains equal: (i) Introduced ₹ 8,00,000 cash and ₹ 50,000 stock; (ii) Purchased plant for ₹ 3,00,000 paying ₹ 15,000 cash and balance later; (iii) Deposited ₹ 6,00,000 into bank; (iv) Purchased office furniture for ₹ 1,00,000 by cheque; (v) Purchased goods ₹ 80,000 for cash and ₹ 35,000 on credit; (vi) Sold goods costing ₹ 45,000 for ₹ 60,000 cash; (vii) Sold goods costing ₹ 80,000 for ₹ 1,25,000 on credit; (viii) Cheque issued to supplier ₹ 35,000; (ix) Cheque received from customer ₹ 75,000; (x) Withdrawn by owner for personal use ₹ 25,000.",
+              "given": "10 sequential transactions starting with Cash ₹ 8,00,000 and Inventory ₹ 50,000.",
+              "formula": "Assets (Cash + Inventory + Plant & Machinery + Bank + Furniture + Debtors) = Liabilities + Capital",
+              "substitution": "(i) Cash +8,00,000, Stock +50,000 = Cap +8,50,000. (ii) Cash −15,000, Plant +3,00,000 = Liab +2,85,000. (iii) Cash −6,00,000, Bank +6,00,000. (iv) Bank −1,00,000, Furniture +1,00,000. (v) Cash −80,000, Stock +1,15,000 = Liab +35,000. (vi) Cash +60,000, Stock −45,000 = Cap +15,000. (vii) Stock −80,000, Debtors +1,25,000 = Cap +45,000. (viii) Bank −35,000 = Liab −35,000. (ix) Bank +75,000, Debtors −75,000. (x) Cash −25,000 = Cap −25,000.",
+              "calculation": "Final Assets: Cash (1,40,000) + Inventory (40,000) + Plant & Machinery (3,00,000) + Bank (5,40,000) + Furniture (1,00,000) + Debtors (50,000) = ₹ 11,70,000. Final Liabilities (2,85,000) + Capital (8,85,000) = ₹ 11,70,000. (Note: NCERT p. 15 prints 11,95,000 due to a minor arithmetic carry, while exact sum of components 1,40,000 + 40,000 + 3,00,000 + 5,40,000 + 1,00,000 + 50,000 = 11,70,000 and 2,85,000 + 8,85,000 = 11,70,000).",
+              "finalAnswer": "Assets ₹ 11,70,000 = Liabilities ₹ 2,85,000 + Capital ₹ 8,85,000",
+              "unit": "₹",
+              "visual_cue": "Track each column step-by-step: Cash, Inventory, Plant, Bank, Furniture, Debtors on LHS; Liabilities and Capital on RHS."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Numerical Question 1",
+              "pdf_page": 43,
+              "exact_heading": "Numerical Questions — Analysis of Transactions Q1",
+              "problem": "Prepare accounting equation on the basis of: (a) Harsha started business with cash ₹ 2,00,000; (b) Purchased goods from Naman for cash ₹ 40,000; (c) Sold goods to Bhanu costing ₹ 10,000 for ₹ 12,000; (d) Bought furniture on credit ₹ 7,000.",
+              "given": "Initial cash = ₹ 2,00,000; cash purchase = ₹ 40,000; credit sale cost = ₹ 10,000, price = ₹ 12,000; credit furniture = ₹ 7,000.",
+              "formula": "Assets (Cash + Goods + Debtors + Furniture) = Liabilities (Creditors) + Capital",
+              "substitution": "(a) Cash +2,00,000 = Cap +2,00,000. (b) Cash −40,000, Goods +40,000. (c) Goods −10,000, Debtors +12,000 = Cap +2,000. (d) Furniture +7,000 = Creditors +7,000.",
+              "calculation": "Cash = 2,00,000 − 40,000 = ₹ 1,60,000; Goods = 40,000 − 10,000 = ₹ 30,000; Debtors = ₹ 12,000; Furniture = ₹ 7,000. Total Assets = ₹ 2,09,000. Creditors = ₹ 7,000; Capital = 2,00,000 + 2,000 = ₹ 2,02,000. Total L + C = ₹ 2,09,000.",
+              "finalAnswer": "Assets ₹ 2,09,000 (Cash ₹ 1,60,000 + Goods ₹ 30,000 + Debtors ₹ 12,000 + Furniture ₹ 7,000) = Creditors ₹ 7,000 + Capital ₹ 2,02,000",
+              "unit": "₹",
+              "visual_cue": "Profit on sale (₹ 12,000 − ₹ 10,000 = ₹ 2,000) is added directly to Capital."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Numerical Question 3",
+              "pdf_page": 44,
+              "exact_heading": "Numerical Questions — Analysis of Transactions Q3",
+              "problem": "Mohit has the following transactions, prepare accounting equation: (a) Business started with cash ₹ 1,75,000; (b) Purchased goods from Rohit ₹ 50,000; (c) Sold goods on credit to Manish (costing ₹ 17,500) ₹ 20,000; (d) Purchased furniture for office use ₹ 10,000; (e) Cash paid to Rohit in full settlement ₹ 48,500; (f) Cash received from Manish ₹ 20,000; (g) Rent paid ₹ 1,000; (h) Cash withdrew for personal use ₹ 3,000.",
+              "given": "8 transactions including full settlement discount (₹ 50,000 − ₹ 48,500 = ₹ 1,500), rent expense, and drawings.",
+              "formula": "Assets (Cash + Goods + Furniture + Debtors) = Liabilities (Creditors) + Capital",
+              "substitution": "(a) Cash +1,75,000 = Cap +1,75,000. (b) Goods +50,000 = Cred +50,000. (c) Goods −17,500, Debtors +20,000 = Cap +2,500. (d) Cash −10,000, Furniture +10,000. (e) Cash −48,500 = Cred −50,000, Cap +1,500. (f) Cash +20,000, Debtors −20,000. (g) Cash −1,000 = Cap −1,000. (h) Cash −3,000 = Cap −3,000.",
+              "calculation": "Cash = 1,75,000 − 10,000 − 48,500 + 20,000 − 1,000 − 3,000 = ₹ 1,32,500; Goods = 50,000 − 17,500 = ₹ 32,500; Furniture = ₹ 10,000; Debtors = ₹ 0. Total Assets = ₹ 1,75,000. Creditors = ₹ 0; Capital = 1,75,000 + 2,500 + 1,500 − 1,000 − 3,000 = ₹ 1,75,000.",
+              "finalAnswer": "Cash ₹ 1,32,500 + Goods ₹ 32,500 + Furniture ₹ 10,000 = ₹ 1,75,000; Capital = ₹ 1,75,000",
+              "unit": "₹",
+              "visual_cue": "Full settlement to Rohit extinguishes ₹ 50,000 liability for ₹ 48,500 cash; the ₹ 1,500 discount received increases Capital."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Numerical Question 6",
+              "pdf_page": 45,
+              "exact_heading": "Numerical Questions — Analysis of Transactions Q6",
+              "problem": "Show the accounting equation for Udit: (a) Started business with Cash ₹ 5,00,000 and Goods ₹ 1,00,000; (b) Purchased building for cash ₹ 2,00,000; (c) Purchased goods from Himani ₹ 50,000; (d) Sold goods to Ashu (Cost ₹ 25,000) ₹ 36,000; (e) Paid insurance premium ₹ 3,000; (f) Rent outstanding ₹ 5,000; (g) Depreciation on building ₹ 8,000; (h) Cash withdrawn for personal use ₹ 20,000; (i) Rent received in advance ₹ 5,000; (j) Cash paid to Himani on account ₹ 20,000; (k) Cash received from Ashu ₹ 30,000.",
+              "given": "11 transactions including depreciation, outstanding rent, and rent received in advance.",
+              "formula": "Assets (Cash + Goods + Building + Debtors) = Liabilities (Creditors + Outstanding Rent + Unearned Rent) + Capital",
+              "substitution": "Cash = 5,00,000 − 2,00,000 − 3,000 − 20,000 + 5,000 − 20,000 + 30,000 = ₹ 2,92,000. Goods = 1,00,000 + 50,000 − 25,000 = ₹ 1,25,000. Building = 2,00,000 − 8,000 = ₹ 1,92,000. Debtors = 36,000 − 30,000 = ₹ 6,000.",
+              "calculation": "Total Assets = 2,92,000 + 1,25,000 + 1,92,000 + 6,000 = ₹ 6,15,000. Liabilities = Creditors (50,000 − 20,000 = 30,000) + Outstanding Rent (5,000) + Rent Received in Advance (5,000) = ₹ 40,000. Capital = 6,00,000 + 11,000 − 3,000 − 5,000 − 8,000 − 20,000 = ₹ 5,75,000. Total L + C = ₹ 6,15,000.",
+              "finalAnswer": "Assets ₹ 6,15,000 = Liabilities ₹ 40,000 + Capital ₹ 5,75,000",
+              "unit": "₹",
+              "visual_cue": "Depreciation (₹ 8,000) reduces Building and Capital; Rent received in advance (₹ 5,000) increases Cash and creates a Liability."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Test Your Understanding - I (Q4)",
+              "pdf_page": 12,
+              "exact_heading": "Test Your Understanding - I",
+              "problem": "Classify the following 10 accounts into Assets, Liabilities, Capital, Revenue, and Expense: (1) Building, (2) Wages, (3) Credit sales, (4) Credit purchases, (5) Outstanding electricity bills, (6) Prepaid godown rent, (7) Sales, (8) Fresh capital introduced, (9) Drawings, (10) Discount paid.",
+              "given": "10 commonly used accounts from NCERT Test Your Understanding - I Q4.",
+              "formula": "Five-fold classification: Assets, Liabilities, Capital, Revenues/Gains, Expenses/Losses.",
+              "substitution": "Option (ii) in NCERT: Assets = (1) Building, (6) Prepaid godown rent; Liabilities = (4) Credit purchases (creditors), (5) Outstanding electricity bills; Capital = (8) Fresh capital introduced; Revenue = (7) Sales, (3) Credit sales; Expense = (2) Wages, (9) Drawings (reduces capital, grouped with expense/drawings in option ii), (10) Discount paid.",
+              "calculation": "Correct NCERT key (PDF p. 53) = Option (ii).",
+              "finalAnswer": "Option (ii): Assets (1, 6), Liabilities (4, 5), Capital (8), Revenue (7, 3), Expense/Drawings (2, 9, 10)",
+              "unit": "Not applicable",
+              "visual_cue": "Prepaid rent = Asset; Outstanding electricity = Liability; Credit sales = Revenue."
+            }
+          ],
+          "concept_questions": [
+            "Write the two derivatives of the Accounting Equation A = L + C used to find Capital and Liabilities.",
+            "How does the purchase of machinery for ₹ 1,25,000 with an advance cash payment of ₹ 10,000 affect the Accounting Equation?",
+            "State the Debit and Credit rule for an increase in (a) Prepaid Insurance, (b) Outstanding Salary, (c) Sales, and (d) Rent Expense.",
+            "Why is the Accounting Equation also called the Balance Sheet Equation?",
+            "Give two examples each of transactions that (a) increase Capital and (b) decrease Capital."
+          ],
+          "success_criteria": [
+            "Prove that Assets = Liabilities + Capital after every transaction in an Accounting Equation table.",
+            "Correctly handle profit/loss on sale of goods, full-settlement discounts, depreciation, prepaid expenses, and outstanding expenses in the equation.",
+            "Classify any business account into Asset, Liability, Capital, Expense/Loss, or Revenue/Gain.",
+            "Apply the Rules of Debit and Credit accurately without confusing Debit with increase."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Books of Original Entry: Journalising, Compound Entries & GST",
+          "description": "Covers the subdivision of Journal, standard Journal format and narration, simple vs. compound entries, division of Goods into five accounts, special adjustments (charity, drawings, depreciation, bad debts, insolvency), and GST accounting entries with Input Tax Credit set-off.",
+          "estimated_minutes": 55,
+          "key_concepts": [
+            "Journal as Book of Original Entry and its sub-division (Journal Proper, Cash Book, Day Books)",
+            "Journal Format (Date, Particulars, L.F., Debit Amount, Credit Amount), Narration, c/f and b/f totals",
+            "Division of Goods Account into Purchases, Sales, Purchases Returns, Sales Returns, and Stock",
+            "Simple vs. Compound Journal Entries & Opening Journal Entry",
+            "GST Accounting: Input vs Output CGST, SGST (intra-state) and IGST (inter-state), and ITC set-off order"
+          ],
+          "subtopics": [
+            "3.4 Books of Original Entry (Sub-division of Journal)",
+            "3.4.1 Journal Format, Narration & c/f – b/f",
+            "Simple and Compound Journal Entries",
+            "Special Journal Entries (Charity, Drawings, Depreciation, Interest on Capital, Insolvency)",
+            "Accounting Entries under Goods and Services Tax (GST)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Journal (Book of Original Entry)",
+              "definition": "The basic book of original entry in which business transactions are recorded for the first time in chronological order as and when they take place.",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Journalising",
+              "definition": "The process of recording transactions in the journal.",
+              "si_units": "Not applicable (process)"
+            },
+            {
+              "concept": "Narration",
+              "definition": "A brief description of the transaction written below the debited and credited account titles in the Particulars column of the journal.",
+              "si_units": "Not applicable (text)"
+            },
+            {
+              "concept": "Simple Journal Entry",
+              "definition": "A journal entry in which only two accounts are involved (one debited and one credited) to record a transaction.",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Compound Journal Entry",
+              "definition": "A journal entry in which the number of accounts to be debited or credited is more than one.",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Input GST vs Output GST",
+              "definition": "Input CGST/SGST/IGST is paid on purchases and expenses (asset/credit available for set-off), whereas Output CGST/SGST/IGST is collected on sales (liability payable to government after ITC set-off).",
+              "si_units": "Measured in ₹ (% of taxable value)"
+            }
+          ],
+          "common_misconceptions": [
+            "Debiting 'Goods A/c' instead of 'Purchases A/c': NCERT emphasises that Goods account is divided into five accounts (Purchases, Sales, Purchases Returns, Sales Returns, Stock), so purchases of goods for resale debit Purchases A/c.",
+            "Crediting Sales A/c when goods are given as charity or withdrawn by proprietor: Since goods are not sold at a profit, Purchases A/c is credited at cost (e.g., Charity A/c Dr. / Drawings A/c Dr. To Purchases A/c).",
+            "Filling L.F. (Ledger Folio) column at the time of journalising: The L.F. column is filled only at the time of posting into the ledger, not when passing the journal entry.",
+            "Applying Input SGST against Output CGST or vice versa: Under GST rules, Input CGST sets off Output CGST, Input SGST sets off Output SGST, while Input IGST sets off Output IGST first, then Output CGST, and then Output SGST."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Illustration 2 (Saroj Mart)",
+              "pdf_page": 19,
+              "exact_heading": "Illustration 2",
+              "problem": "Journalise key transactions of Saroj Mart (April 2017): Apr 01 Business started with cash ₹ 1,50,000; Apr 01 Goods purchased from Manisha ₹ 36,000; Apr 01 Stationery purchased for cash ₹ 2,200; Apr 02 Opened bank account with SBI ₹ 35,000; Apr 02 Goods sold to Priya ₹ 16,000; Apr 03 Cheque received from Priya ₹ 16,000; Apr 14 Insurance paid by cheque ₹ 6,000; Apr 20 Goods costing ₹ 1,500 given as charity; Apr 29 Cash withdrawn for household purposes ₹ 5,000; Apr 30 Salaries paid in cash ₹ 12,000.",
+              "given": "Selected representative transactions from Saroj Mart (total journal across all 19 entries = ₹ 3,49,400).",
+              "formula": "Apply Dr./Cr. rules in chronological order with narration and page totals (c/f and b/f).",
+              "substitution": "Apr 01: Cash A/c Dr. 1,50,000 To Capital A/c 1,50,000; Purchases A/c Dr. 36,000 To Manisha A/c 36,000; Stationery A/c Dr. 2,200 To Cash A/c 2,200. Apr 02: Bank A/c Dr. 35,000 To Cash A/c 35,000; Priya A/c Dr. 16,000 To Sales A/c 16,000. Apr 03: Bank A/c Dr. 16,000 To Priya A/c 16,000. Apr 14: Insurance Premium A/c Dr. 6,000 To Bank A/c 6,000. Apr 20: Charity A/c Dr. 1,500 To Purchases A/c 1,500. Apr 29: Drawings A/c Dr. 5,000 To Cash A/c 5,000. Apr 30: Salaries A/c Dr. 12,000 To Cash A/c 12,000.",
+              "calculation": "All 19 entries in NCERT Illustration 2 balance with Grand Total Dr. = Cr. = ₹ 3,49,400.",
+              "finalAnswer": "Journal Total = ₹ 3,49,400 (all debits equal credits)",
+              "unit": "₹",
+              "visual_cue": "Note Apr 20: Charity A/c Dr. ₹ 1,500 To Purchases A/c ₹ 1,500 (not To Sales A/c)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Illustration 4 (GST Intra-State — Shobit)",
+              "pdf_page": 24,
+              "exact_heading": "Illustration : 4 — Accounting Entries under Goods and Services Tax",
+              "problem": "Record Journal entries assuming CGST @ 5% and SGST @ 5% within Delhi: (i) Shobit bought goods ₹ 1,00,000 on credit; (ii) Sold them for ₹ 1,35,000 in the same state on credit; (iii) Paid for Railway transport ₹ 8,000; (iv) Bought computer printer for ₹ 10,000; (v) Paid postal charges ₹ 2,000. Also pass GST set-off and payment entry.",
+              "given": "All transactions intra-state (Delhi); CGST = 5%, SGST = 5%.",
+              "formula": "Input GST = 5% on purchases, transport, printer, postage; Output GST = 5% on sales; Net Payable = Output GST − Input GST.",
+              "substitution": "(i) Purchases A/c Dr. 1,00,000, Input CGST Dr. 5,000, Input SGST Dr. 5,000 To Creditors A/c 1,10,000. (ii) Debtors A/c Dr. 1,48,500 To Sales A/c 1,35,000, To Output CGST 6,750, To Output SGST 6,750. (iii) Transport Charges Dr. 8,000, Input CGST Dr. 400, Input SGST Dr. 400 To Bank 8,800. (iv) Computer Printer Dr. 10,000, Input CGST Dr. 500, Input SGST Dr. 500 To Bank 11,000. (v) Postal Charges Dr. 2,000, Input CGST Dr. 100, Input SGST Dr. 100 To Bank 2,200.",
+              "calculation": "Total Input CGST = 5,000 + 400 + 500 + 100 = ₹ 6,000; Total Input SGST = ₹ 6,000. Output CGST = ₹ 6,750; Output SGST = ₹ 6,750. Net CGST Payable = 6,750 − 6,000 = ₹ 750; Net SGST Payable = ₹ 750. Entry (vi): Output CGST A/c Dr. 6,750, Output SGST A/c Dr. 6,750 To Input CGST A/c 6,000, To Input SGST A/c 6,000, To Electronic Cash Ledger A/c 1,500.",
+              "finalAnswer": "Net GST paid via Electronic Cash Ledger = ₹ 1,500 (₹ 750 CGST + ₹ 750 SGST)",
+              "unit": "₹",
+              "visual_cue": "Intra-state supply splits GST equally into Input/Output CGST and SGST."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Illustration 5 (GST Inter-State & Set-Off — Suman of Bihar)",
+              "pdf_page": 25,
+              "exact_heading": "Illustration : 5",
+              "problem": "Record Journal entries in the books of Suman of Bihar assuming CGST @ 9% and SGST @ 9% (IGST @ 18%): (a) Bought goods ₹ 3,50,000 from Jharkhand; (b) Sold goods for ₹ 2,00,000 to Uttar Pradesh; (c) Sold goods for ₹ 4,00,000 locally; (d) Paid Insurance premium ₹ 30,000; (e) Bought furniture for office ₹ 50,000. Show GST set-off and final payment.",
+              "given": "Suman is in Bihar. (a) & (b) are inter-state (IGST 18%); (c), (d), (e) are intra-state (CGST 9%, SGST 9%).",
+              "formula": "Input IGST credit is set off first against Output IGST, then Output CGST, then Output SGST.",
+              "substitution": "(i) Purchases Dr. 3,50,000, Input IGST Dr. 63,000 To Bank 4,13,000. (ii) Bank Dr. 2,36,000 To Sales 2,00,000, To Output IGST 36,000. (iii) Debtors Dr. 4,72,000 To Sales 4,00,000, To Output CGST 36,000, To Output SGST 36,000. (iv) Insurance Premium Dr. 30,000, Input CGST Dr. 2,700, Input SGST Dr. 2,700 To Bank 35,400. (v) Furniture Dr. 50,000, Input CGST Dr. 4,500, Input SGST Dr. 4,500 To Bank 59,000.",
+              "calculation": "Input IGST = ₹ 63,000; Input CGST = 2,700 + 4,500 = ₹ 7,200; Input SGST = ₹ 7,200. Output IGST = ₹ 36,000; Output CGST = ₹ 36,000; Output SGST = ₹ 36,000. Set-off: Output IGST (36,000) settled by Input IGST (36,000), leaving Input IGST balance = 63,000 − 36,000 = ₹ 27,000. Output CGST (36,000) − Input CGST (7,200) − remaining Input IGST (27,000) = ₹ 1,800 payable. Output SGST (36,000) − Input SGST (7,200) = ₹ 28,800 payable. Final Payment: Output CGST Dr. 1,800, Output SGST Dr. 28,800 To Electronic Cash Ledger A/c 30,600.",
+              "finalAnswer": "Net GST Payable = ₹ 30,600 (CGST ₹ 1,800 + SGST ₹ 28,800; IGST Nil)",
+              "unit": "₹",
+              "visual_cue": "IGST Set-Off Ladder: Input IGST (₹ 63,000) → Output IGST (₹ 36,000) → Balance ₹ 27,000 → Output CGST."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Numerical Question 14 (Harpreet Bros.)",
+              "pdf_page": 48,
+              "exact_heading": "Numerical Questions — Journalising Q14",
+              "problem": "Journalise in the books of Harpreet Bros.: (a) ₹ 1,000 due from Rohit are now bad debts; (b) Goods worth ₹ 2,000 were used by the proprietor; (c) Charge depreciation @ 10% p.a. for two months on machine costing ₹ 30,000; (d) Provide interest on capital of ₹ 1,50,000 at 6% p.a. for 9 months; (e) Rahul became insolvent, who owed ₹ 2,000; a final dividend of 60 paise in a rupee is received from his estate.",
+              "given": "5 adjustment transactions involving bad debts, drawings in goods, pro-rata depreciation, interest on capital, and insolvency.",
+              "formula": "Depreciation = Cost × Rate × (Months ÷ 12); Interest on Capital = Capital × Rate × (Months ÷ 12); Cash recovered = Debt × 0.60.",
+              "substitution": "(c) Depreciation = ₹ 30,000 × (10 ÷ 100) × (2 ÷ 12) = ₹ 500. (d) Interest on Capital = ₹ 1,50,000 × (6 ÷ 100) × (9 ÷ 12) = ₹ 6,750. (e) Cash received = ₹ 2,000 × 0.60 = ₹ 1,200; Bad Debts = ₹ 2,000 − ₹ 1,200 = ₹ 800.",
+              "calculation": "(a) Bad Debts A/c Dr. 1,000 To Rohit A/c 1,000. (b) Drawings A/c Dr. 2,000 To Purchases A/c 2,000. (c) Depreciation A/c Dr. 500 To Machinery A/c 500. (d) Interest on Capital A/c Dr. 6,750 To Capital A/c 6,750. (e) Cash A/c Dr. 1,200, Bad Debts A/c Dr. 800 To Rahul A/c 2,000.",
+              "finalAnswer": "Total of all 5 journal entries: Dr. ₹ 12,250 = Cr. ₹ 12,250",
+              "unit": "₹",
+              "visual_cue": "Pro-rata time fractions: 2 ÷ 12 for depreciation and 9 ÷ 12 for interest on capital."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Numerical Question 15",
+              "pdf_page": 48,
+              "exact_heading": "Numerical Questions — Journalising Q15",
+              "problem": "Prepare Journal for: (a) Cash paid for installation of machine ₹ 500; (b) Goods given as charity ₹ 2,000; (c) Interest charged on capital @ 7% p.a. when total capital was ₹ 70,000; (d) Received ₹ 1,200 of a bad debt written off last year; (e) Goods destroyed by fire ₹ 2,000; (f) Rent outstanding ₹ 1,000; (g) Interest on drawings ₹ 900; (h) Sudhir Kumar who owed ₹ 3,000 pays 45 paise in a rupee; (i) Commission received in advance ₹ 7,000.",
+              "given": "9 special adjustment transactions.",
+              "formula": "Capitalise installation into Machinery A/c; credit Purchases A/c for charity/fire loss; credit Bad Debts Recovered A/c for past write-off recovery.",
+              "substitution": "(c) Interest on Capital = ₹ 70,000 × 7 ÷ 100 = ₹ 4,900. (h) Cash = ₹ 3,000 × 0.45 = ₹ 1,350; Bad Debts = ₹ 3,000 − ₹ 1,350 = ₹ 1,650.",
+              "calculation": "(a) Machinery A/c Dr. 500 To Cash A/c 500. (b) Charity A/c Dr. 2,000 To Purchases A/c 2,000. (c) Interest on Capital A/c Dr. 4,900 To Capital A/c 4,900. (d) Cash A/c Dr. 1,200 To Bad Debts Recovered A/c 1,200. (e) Loss by Fire A/c Dr. 2,000 To Purchases A/c 2,000. (f) Rent A/c Dr. 1,000 To Outstanding Rent A/c 1,000. (g) Drawings A/c Dr. 900 To Interest on Drawings A/c 900. (h) Cash A/c Dr. 1,350, Bad Debts A/c Dr. 1,650 To Sudhir Kumar A/c 3,000. (i) Cash A/c Dr. 7,000 To Commission Received in Advance A/c 7,000.",
+              "finalAnswer": "Total of all 9 journal entries: Dr. ₹ 22,500 = Cr. ₹ 22,500",
+              "unit": "₹",
+              "visual_cue": "Bad Debts Recovered (d) is credited to Bad Debts Recovered A/c (revenue/gain), never to the debtor's personal account."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Numerical Question 22 (Anudeep of Delhi — GST)",
+              "pdf_page": 52,
+              "exact_heading": "Numerical Questions — Q22",
+              "problem": "Record journal entries for Anudeep of Delhi: (a) Bought goods ₹ 2,00,000 from Kanta of Delhi (CGST 9%, SGST 9%); (b) Bought goods ₹ 1,00,000 for cash from Rajasthan (IGST 12%); (c) Sold goods ₹ 1,50,000 to Sudhir of Punjab (IGST 18%); (d) Paid Railway Transport ₹ 10,000 (CGST 5%, SGST 5%); (e) Sold goods ₹ 1,20,000 to Sidhu of Delhi (CGST 9%, SGST 9%); (f) Bought Air-Conditioner for office use ₹ 60,000 (CGST 9%, SGST 9%); (g) Sold goods ₹ 1,50,000 for cash to Sunil of Uttar Pradesh (IGST 18%); (h) Bought Motor Cycle for business use ₹ 50,000 (CGST 14%, SGST 14%); (i) Paid for Broadband services ₹ 4,000 (CGST 9%, SGST 9% — note: textbook prints SGST @ 0%, solved as CGST 9% and SGST 9% or per given rate); (j) Bought goods ₹ 50,000 from Rajesh, Delhi (CGST 9%, SGST 9%).",
+              "given": "10 GST transactions in the books of Anudeep of Delhi.",
+              "formula": "Intra-state (Delhi to Delhi) → CGST + SGST; Inter-state (Delhi to/from Rajasthan, Punjab, UP) → IGST.",
+              "substitution": "(a) Purchases Dr. 2,00,000, Input CGST Dr. 18,000, Input SGST Dr. 18,000 To Kanta 2,36,000. (b) Purchases Dr. 1,00,000, Input IGST Dr. 12,000 To Cash 1,12,000. (c) Sudhir Dr. 1,77,000 To Sales 1,50,000, To Output IGST 27,000. (d) Railway Transport Dr. 10,000, Input CGST Dr. 500, Input SGST Dr. 500 To Cash/Bank 11,000. (e) Sidhu Dr. 1,41,600 To Sales 1,20,000, To Output CGST 10,800, To Output SGST 10,800. (f) Office Equipment (AC) Dr. 60,000, Input CGST Dr. 5,400, Input SGST Dr. 5,400 To Bank/Cash 70,800. (g) Cash Dr. 1,77,000 To Sales 1,50,000, To Output IGST 27,000. (h) Vehicles (Motor Cycle) Dr. 50,000, Input CGST Dr. 7,000, Input SGST Dr. 7,000 To Bank/Cash 64,000. (i) Broadband Expenses Dr. 4,000, Input CGST Dr. 360 To Bank/Cash 4,360 (if SGST 0% as printed; or +360 SGST if 9%). (j) Purchases Dr. 50,000, Input CGST Dr. 4,500, Input SGST Dr. 4,500 To Rajesh 59,000.",
+              "calculation": "Each entry balances Debits = Credits with exact CGST/SGST for Delhi and IGST for Rajasthan, Punjab, and Uttar Pradesh.",
+              "finalAnswer": "All 10 GST journal entries recorded with exact CGST, SGST, and IGST splits",
+              "unit": "₹",
+              "visual_cue": "Same State (Delhi) = Input/Output CGST + SGST; Different State = Input/Output IGST."
+            }
+          ],
+          "concept_questions": [
+            "Name the six special day books into which the Journal is subdivided in large businesses.",
+            "Why are 'Total c/f' and 'Total b/f' written at the end and start of journal pages?",
+            "Distinguish between a Simple Journal Entry and a Compound Journal Entry with an example.",
+            "Why is Purchases A/c credited when goods are withdrawn by the owner for personal use or given as charity?",
+            "State the difference between Input GST and Output GST in terms of account nature (Asset vs Liability)."
+          ],
+          "success_criteria": [
+            "Draft clean Journal entries with Date, Particulars, L.F., Debit, Credit, and Narration.",
+            "Pass compound journal entries and special adjustment entries (bad debts, insolvency, depreciation, interest on capital, drawings in goods).",
+            "Compute Input and Output CGST, SGST, and IGST accurately for intra-state and inter-state transactions.",
+            "Execute the GST Input Tax Credit set-off sequence and record net payment via Electronic Cash Ledger."
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "The Ledger, Classification of Accounts & Posting from Journal",
+          "description": "Covers the Ledger as the Principal Book of accounting, its utility and standard 8-column format, five-point distinction between Journal and Ledger, Permanent vs. Temporary ledger accounts, and the 5-step process of posting from Journal (including Opening Entries) to Ledger.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Ledger as the Principal Book of Entry and its utility",
+            "Ledger Account Format (Dr. and Cr. sides: Date, Particulars, J.F., Amount)",
+            "Distinction between Journal and Ledger (5 NCERT points)",
+            "Permanent Accounts (Assets, Liabilities, Capital) vs Temporary Accounts (Revenues, Expenses)",
+            "5-Step Posting Process from Journal to Ledger & Opening Entry Posting"
+          ],
+          "subtopics": [
+            "3.5 The Ledger and Its Utility",
+            "Format of a Ledger Account",
+            "Distinction between Journal and Ledger",
+            "3.5.1 Classification of Ledger Accounts (Permanent vs Temporary)",
+            "3.6 Posting from Journal to Ledger"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Ledger",
+              "definition": "The principal book of accounting system containing all accounts (assets, liabilities, capital, revenues, expenses) debited or credited in the journal proper and various special journals.",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Posting",
+              "definition": "The process of transferring entries from the books of original entry (journal) to the respective individual accounts in the ledger.",
+              "si_units": "Not applicable (process)"
+            },
+            {
+              "concept": "Permanent Accounts",
+              "definition": "All assets, liabilities, and capital accounts, which are balanced and carried forward to the next accounting period and appear in the Balance Sheet.",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Temporary Accounts",
+              "definition": "All revenue and expense accounts, which are closed at the end of the accounting period by transferring them to the Trading and Profit and Loss Account.",
+              "si_units": "Measured in ₹"
+            },
+            {
+              "concept": "Journal Folio (J.F.)",
+              "definition": "The column in a ledger account that records the page number of the original book of entry (journal) on which the relevant transaction is recorded.",
+              "si_units": "Not applicable (page reference)"
+            }
+          ],
+          "common_misconceptions": [
+            "Writing the account's own name inside its Particulars column: When posting 'Cash A/c Dr. To Capital A/c', the Cash Account's debit side writes 'Capital' (the opposite account), never 'Cash'.",
+            "Thinking the Ledger has greater legal evidence value than the Journal: NCERT states that the Journal, as a book of source/original entry, gets greater importance as legal evidence than the Ledger.",
+            "Balancing Revenue and Expense (Temporary) accounts and carrying them forward to the next year: Only Permanent accounts (Assets, Liabilities, Capital) are balanced and carried forward; Temporary accounts are closed to Trading and Profit & Loss A/c.",
+            "Opening the same account multiple times in the ledger: NCERT specifies an account is opened only once in the ledger, and all entries relating to it are posted to its debit or credit side."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Illustration 4 (Mallika Fashion House — Journal & Ledger)",
+              "pdf_page": 33,
+              "exact_heading": "Illustration 4",
+              "problem": "Journalise and post to the Ledger for M/s Mallika Fashion House (June 2017): June 05 Business started with cash ₹ 2,00,000; June 08 Opened bank account ₹ 80,000; June 12 Credit purchases from Gulmohar Fashion House ₹ 30,000; June 12 Office machines bought by cheque ₹ 20,000; June 18 Rent paid by cheque ₹ 5,000; June 20 Credit sale to Mohit Bros ₹ 10,000; June 22 Cash sales ₹ 15,000; June 25 Cash paid to Gulmohar Fashion House ₹ 30,000; June 28 Cheque received from Mohit Bros ₹ 10,000; June 30 Salary paid in cash ₹ 6,000.",
+              "given": "10 transactions of Mallika Fashion House (June 2017).",
+              "formula": "Journal Total Dr. = Cr. = ₹ 4,06,000; post each Dr./Cr. line to its respective single Ledger account.",
+              "substitution": "Cash A/c Dr. postings: June 5 Capital ₹ 2,00,000, June 22 Sales ₹ 15,000 (Total Dr. ₹ 2,15,000). Cash A/c Cr. postings: June 8 Bank ₹ 80,000, June 25 Gulmohar Fashion House ₹ 30,000, June 30 Salary ₹ 6,000 (Total Cr. ₹ 1,16,000; Closing Debit Balance = ₹ 99,000). Bank A/c Dr. postings: June 8 Cash ₹ 80,000, June 28 Mohit Bros ₹ 10,000 (Total Dr. ₹ 90,000); Cr. postings: June 12 Office Machines ₹ 20,000, June 18 Rent ₹ 5,000 (Closing Debit Balance = ₹ 65,000).",
+              "calculation": "Gulmohar Fashion House A/c: Cr. June 12 Purchases ₹ 30,000, Dr. June 25 Cash ₹ 30,000 (Nil balance). Mohit Bros A/c: Dr. June 20 Sales ₹ 10,000, Cr. June 28 Bank ₹ 10,000 (Nil balance). Capital A/c: Cr. ₹ 2,00,000; Purchases A/c: Dr. ₹ 30,000; Office Machines A/c: Dr. ₹ 20,000; Rent A/c: Dr. ₹ 5,000; Sales A/c: Cr. ₹ 25,000; Salary A/c: Dr. ₹ 6,000.",
+              "finalAnswer": "Journal Total = ₹ 4,06,000; all 10 Ledger accounts posted (Cash balance ₹ 99,000 Dr., Bank balance ₹ 65,000 Dr.)",
+              "unit": "₹",
+              "visual_cue": "Each ledger account is opened once; personal accounts of Gulmohar Fashion House and Mohit Bros settle to zero."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Illustration 5 (Time Zone — Compound Entry Posting)",
+              "pdf_page": 36,
+              "exact_heading": "Illustration 5",
+              "problem": "Journalise and post M/s Time Zone (Dec 2017) focusing on returns and final settlement: Dec 01 Started with cash ₹ 1,20,000; Dec 12 Sold goods on credit to Lara India ₹ 25,000; Dec 14 Cash received from Lara India ₹ 10,000; Dec 16 Goods returned by Lara India ₹ 3,000; Dec 19 Purchased goods from Taranum ₹ 32,000; Dec 20 Cheque received from Lara India in final settlement ₹ 11,500 (deposited same day); Dec 22 Goods returned to Taranum ₹ 1,500; Dec 26 Cheque given to Taranum on account ₹ 20,000.",
+              "given": "Selected key entries from Time Zone (full 17-entry Journal Total = ₹ 3,14,900).",
+              "formula": "Compound entry on Dec 20: Bank A/c Dr. 11,500, Discount A/c Dr. 500 To Lara India A/c 12,000.",
+              "substitution": "Lara India A/c: Dr. Dec 12 Sales ₹ 25,000. Cr. Dec 14 Cash ₹ 10,000, Dec 16 Sales Return ₹ 3,000, Dec 20 Bank ₹ 11,500, Dec 20 Discount ₹ 500. Total Dr. = ₹ 25,000; Total Cr. = ₹ 25,000.",
+              "calculation": "Taranum A/c: Cr. Dec 19 Purchases ₹ 32,000; Dr. Dec 22 Purchase Return ₹ 1,500, Dec 26 Bank ₹ 20,000 (Closing Credit Balance payable = ₹ 32,000 − ₹ 21,500 = ₹ 10,500).",
+              "finalAnswer": "Lara India A/c settles to ₹ 0; Taranum A/c has Credit balance of ₹ 10,500; Discount Paid A/c Dr. ₹ 500",
+              "unit": "₹",
+              "visual_cue": "In Lara India A/c (Cr. side), post two separate lines on Dec 20: 'Bank ₹ 11,500' and 'Discount ₹ 500'."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Numerical Question 21 (Sanjana — Opening Entry & Posting)",
+              "pdf_page": 51,
+              "exact_heading": "Numerical Questions — Posting Q21",
+              "problem": "Pass the Opening Journal Entry for Sanjana on Jan 1, 2017 and show key ledger postings: Cash in hand ₹ 6,000; Cash at bank ₹ 55,000; Stock of goods ₹ 40,000; Due to Rohan ₹ 6,000; Due from Tarun ₹ 10,000. Also journalise: Jan 3 Sold goods to Karuna ₹ 15,000; Jan 10 Goods returned from Karuna ₹ 2,000; Jan 14 Cash received from Karuna ₹ 13,000; Jan 15 Cheque given to Rohan ₹ 6,000; Jan 30 Sanjana took goods for personal use ₹ 4,000.",
+              "given": "Opening Assets: Cash ₹ 6,000, Bank ₹ 55,000, Stock ₹ 40,000, Tarun (Debtor) ₹ 10,000. Opening Liability: Rohan (Creditor) ₹ 6,000.",
+              "formula": "Opening Capital = Total Opening Assets − Total Opening Liabilities",
+              "substitution": "Total Opening Assets = 6,000 + 55,000 + 40,000 + 10,000 = ₹ 1,11,000. Opening Capital = 1,11,000 − 6,000 = ₹ 1,05,000.",
+              "calculation": "Opening Entry (Jan 1): Cash A/c Dr. 6,000, Bank A/c Dr. 55,000, Stock A/c Dr. 40,000, Tarun A/c Dr. 10,000 To Rohan A/c 6,000, To Capital A/c 1,05,000. Subsequent entries: Jan 3 Karuna Dr. 15,000 To Sales 15,000; Jan 10 Sales Return Dr. 2,000 To Karuna 2,000; Jan 14 Cash Dr. 13,000 To Karuna 13,000; Jan 15 Rohan Dr. 6,000 To Bank 6,000; Jan 30 Drawings Dr. 4,000 To Purchases 4,000. In Ledger, opening balances appear as 'Balance b/d' (Cash Dr. 6,000; Bank Dr. 55,000; Rohan Cr. 6,000; Capital Cr. 1,05,000).",
+              "finalAnswer": "Opening Capital = ₹ 1,05,000; Karuna A/c and Rohan A/c settle to ₹ 0",
+              "unit": "₹",
+              "visual_cue": "Opening Assets − Opening Liabilities = Opening Capital (₹ 1,11,000 − ₹ 6,000 = ₹ 1,05,000)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 3, Test Your Understanding - III (Q1 to Q7)",
+              "pdf_page": 28,
+              "exact_heading": "Test Your Understanding - III",
+              "problem": "Solve NCERT MCQs on Journal and Ledger: (1) L.F. column in journal records: (d) Page number of ledger account. (2) Credit sale of services: (d) Debit debtors, Credit fees income. (3) Equipment bought for ₹ 2,00,000 cash and ₹ 8,00,000 due in 30 days: (b) Debit equipment ₹ 10,00,000, Credit cash ₹ 2,00,000 and creditors ₹ 8,00,000. (4) In journal, accounts to be debited are listed first: (b). (5) Total amount debited equals total amount credited: (d). (6) Payment of monthly bill: (c) Debit monthly bill, Credit cash. (7) Recording salaries: (a) Debit salaries, Credit cash.",
+              "given": "7 NCERT objective questions from Test Your Understanding - III.",
+              "formula": "Double Entry Rule: Total Debits = Total Credits; Debits listed first in Journal.",
+              "substitution": "Cross-checked with NCERT Checklist to Test Your Understanding (PDF p. 53).",
+              "calculation": "1(d), 2(d), 3(b), 4(b), 5(d), 6(c), 7(a).",
+              "finalAnswer": "1(d), 2(d), 3(b), 4(b), 5(d), 6(c), 7(a)",
+              "unit": "Not applicable",
+              "visual_cue": "Journal lists Debit first, Credit indented with 'To'; L.F. cross-references Ledger page."
+            }
+          ],
+          "concept_questions": [
+            "Give any four points of distinction between Journal and Ledger.",
+            "Why are Assets, Liabilities, and Capital called Permanent accounts while Revenues and Expenses are called Temporary accounts?",
+            "State the 5 steps involved in posting an entry from the Journal to the Ledger.",
+            "What is the purpose of entering J.F. numbers in the Ledger and L.F. numbers in the Journal?",
+            "How is an Opening Journal Entry posted into the Ledger accounts?"
+          ],
+          "success_criteria": [
+            "Draw the 8-column Ledger Account format with Dr. and Cr. headers.",
+            "Post simple, compound, and opening journal entries accurately into Ledger accounts without self-referencing account names.",
+            "Distinguish clearly between Journal and Ledger on 5 NCERT parameters.",
+            "Classify any ledger account as Permanent (Balance Sheet) or Temporary (Trading and Profit & Loss A/c)."
+          ]
+        }
+      ]
+    }
+  ]
+}

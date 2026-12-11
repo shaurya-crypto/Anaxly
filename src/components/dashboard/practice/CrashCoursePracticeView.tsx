@@ -21,6 +21,7 @@ import {
   getCrashCourseDays,
 } from '@/lib/schedule/crashCourseSchedule'
 import { getToolHref } from '@/lib/tools/toolsCatalog'
+import { evaluateCrashDayUnlock, type ProgramEntitlementSummary } from '@/lib/programAccess'
 
 interface CurriculumLite {
   id: string
@@ -35,6 +36,7 @@ interface CrashCoursePracticeViewProps {
   candidates: ModuleCandidate[]
   curriculums: CurriculumLite[]
   activeModuleId?: string | null
+  entitlement?: ProgramEntitlementSummary | null
 }
 
 type PracticeFilter = 'all' | 'crash-sets' | 'mock-tests' | 'pyq' | 'questions'
@@ -113,6 +115,7 @@ export function CrashCoursePracticeView({
   candidates,
   curriculums,
   activeModuleId,
+  entitlement = null,
 }: CrashCoursePracticeViewProps) {
   const [filter, setFilter] = useState<PracticeFilter>('all')
   const [showCompletedSets, setShowCompletedSets] = useState(false)
@@ -146,8 +149,12 @@ export function CrashCoursePracticeView({
   }, [crashDays])
 
   const today = todayISO()
-  // Before Dec 15 launch, show Week 1 (first 7 days) as upcoming/due preview so students immediately see their first practice sets
-  const horizonDate = today < CRASH_COURSE_START_ISO ? '2026-12-21' : today
+  // Before Dec 15 launch, show Week 1 (first 7 days) as upcoming/due preview; /test unlock opens all 45 days
+  const horizonDate = entitlement?.testUnlockAll
+    ? '2027-01-28'
+    : today < CRASH_COURSE_START_ISO
+      ? '2026-12-21'
+      : today
 
   const allPracticeTasks = useMemo(
     () => schedule.tasks.filter((t) => t.kind === 'practice' && t.id.startsWith('cc-')),
@@ -159,8 +166,14 @@ export function CrashCoursePracticeView({
   }, [allPracticeTasks, horizonDate, showCompletedSets])
 
   const mockTasks = useMemo(
-    () => schedule.tasks.filter((t) => t.kind === 'mock' && t.id.startsWith('cc-')),
-    [schedule.tasks]
+    () =>
+      schedule.tasks.filter(
+        (t) =>
+          t.kind === 'mock' &&
+          t.id.startsWith('cc-') &&
+          (today >= t.date || Boolean(entitlement?.testUnlockAll))
+      ),
+    [schedule.tasks, today, entitlement?.testUnlockAll]
   )
 
   // PYQ state
@@ -316,6 +329,15 @@ export function CrashCoursePracticeView({
               {duePracticeSets.map((task) => {
                 const dayNum = dayNumByDate.get(task.date)
                 const cleanTopic = task.title.replace(/^Daily Questions:\s*/i, '')
+                const isLocked = !evaluateCrashDayUnlock({
+                  dayNumber: dayNum ?? 1,
+                  date: task.date,
+                  hasCrashCourse: Boolean(entitlement?.hasCrashCourse || entitlement?.testUnlockAll),
+                  purchasedClassLevel: entitlement?.lockedClassLevel,
+                  targetClassLevel: classLevel,
+                  todayIso: today,
+                  unlockAllCrashDays: Boolean(entitlement?.testUnlockAll),
+                }).unlocked
                 return (
                   <DashCard
                     key={task.id}
@@ -327,10 +349,19 @@ export function CrashCoursePracticeView({
                     <div className="flex items-start gap-3">
                       <button
                         type="button"
-                        onClick={() => toggleTaskDone(task.id)}
+                        disabled={isLocked}
+                        onClick={() => {
+                          if (!isLocked) toggleTaskDone(task.id)
+                        }}
                         aria-pressed={task.done}
-                        aria-label={task.done ? `Mark "${cleanTopic}" not done` : `Mark "${cleanTopic}" done`}
-                        className={`mt-0.5 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                        aria-label={
+                          isLocked
+                            ? `"${cleanTopic}" is locked`
+                            : task.done
+                              ? `Mark "${cleanTopic}" not done`
+                              : `Mark "${cleanTopic}" done`
+                        }
+                        className={`mt-0.5 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm disabled:cursor-not-allowed disabled:opacity-40 ${
                           task.done
                             ? 'border-accent-sage bg-accent-sage text-white'
                             : 'border-border-strong bg-surface hover:border-accent-sage'
@@ -365,7 +396,7 @@ export function CrashCoursePracticeView({
                       </span>
                       <div className="flex items-center gap-3">
                         <Link
-                          href={getToolHref(userId, 'question-generator', null, {
+                          href={getToolHref(userId, 'practice-paper', null, {
                             topic: cleanTopic,
                             subject: task.subject,
                           })}
@@ -391,26 +422,17 @@ export function CrashCoursePracticeView({
         </section>
       )}
 
-      {/* SECTION 2: ASSIGNED 3-HOUR MOCK TESTS */}
-      {(filter === 'all' || filter === 'mock-tests') && (
+      {/* SECTION 2: FINAL 3-HOUR MOCK EXAM (only shown on/after its scheduled date) */}
+      {(filter === 'all' || filter === 'mock-tests') && mockTasks.length > 0 && (
         <section aria-labelledby="mocks-heading" className="space-y-4">
           <SectionHeader
-            title={<span id="mocks-heading">3-hour crash course mock tests</span>}
-            description="Six cumulative Sunday mocks and 80-mark papers."
-            action={
-              <Link
-                href={getToolHref(userId, 'mock-test')}
-                className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-              >
-                <span>Open 3-hour exam hall</span>
-                <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_forward</span>
-              </Link>
-            }
+            title={<span id="mocks-heading">3-hour crash course mock exam</span>}
+            description="Final Sunday 80-mark board-pattern paper with DB progress & timer resume."
           />
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {mockTasks.map((m, idx) => {
-              const dayNum = dayNumByDate.get(m.date) || (idx + 1) * 7 - 1
+            {mockTasks.map((m) => {
+              const dayNum = dayNumByDate.get(m.date) || 41
               return (
                 <DashCard
                   key={m.id}
@@ -427,26 +449,42 @@ export function CrashCoursePracticeView({
                       <span className="font-mono text-ink-muted tabular-nums">180 min · 80 marks</span>
                     </div>
                     <h3 className="text-base font-semibold text-ink-primary">
-                      Weekly Mock Test {idx + 1}
+                      Final Mock Exam
                     </h3>
                     <p className="text-xs leading-relaxed text-ink-secondary">
-                      {m.title.replace(/^3-Hour Weekly Mock Test \d+:\s*/i, '')}
+                      {m.title.replace(/^3-Hour (?:Final Mock Exam|Weekly Mock Test \d+):\s*/i, '')}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between border-t border-border-subtle pt-3">
-                    <button
-                      type="button"
-                      onClick={() => toggleTaskDone(m.id)}
-                      className="cursor-pointer text-xs font-medium text-ink-secondary hover:text-ink-primary"
-                    >
-                      {m.done ? 'Completed ✓' : 'Mark completed'}
-                    </button>
+                    {(() => {
+                      const mockLocked = !evaluateCrashDayUnlock({
+                        dayNumber: dayNum,
+                        date: m.date,
+                        hasCrashCourse: Boolean(entitlement?.hasCrashCourse || entitlement?.testUnlockAll),
+                        purchasedClassLevel: entitlement?.lockedClassLevel,
+                        targetClassLevel: classLevel,
+                        todayIso: today,
+                        unlockAllCrashDays: Boolean(entitlement?.testUnlockAll),
+                      }).unlocked
+                      return (
+                        <button
+                          type="button"
+                          disabled={mockLocked}
+                          onClick={() => {
+                            if (!mockLocked) toggleTaskDone(m.id)
+                          }}
+                          className="cursor-pointer text-xs font-medium text-ink-secondary hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-45"
+                        >
+                          {m.done ? 'Completed ✓' : mockLocked ? 'Coming soon' : 'Mark completed'}
+                        </button>
+                      )
+                    })()}
                     <Link
-                      href={getToolHref(userId, 'mock-test', null, { day: String(dayNum) })}
+                      href={`/dashboard/${userId}/exam/${encodeURIComponent(m.id)}`}
                       className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2"
                     >
-                      <span>{m.done ? 'Retake mock' : 'Start 3-hr test'}</span>
+                      <span>{m.done ? 'Review / Retake' : 'Start 3-hr exam'}</span>
                       <span aria-hidden="true" className="material-symbols-outlined text-sm">arrow_forward</span>
                     </Link>
                   </div>
@@ -474,12 +512,12 @@ export function CrashCoursePracticeView({
 
               <div className="space-y-2.5 pt-1">
                 <Link
-                  href={getToolHref(userId, 'question-generator')}
+                  href={getToolHref(userId, 'quick-practice-cards')}
                   className="flex items-center justify-between rounded-xl border border-border-subtle bg-canvas-soft/60 p-3.5 text-sm font-medium text-ink-primary transition-colors hover:bg-canvas-soft"
                 >
                   <span className="flex items-center gap-2.5">
-                    <span aria-hidden="true" className="material-symbols-outlined text-lg text-primary">quiz</span>
-                    <span>Question generator for selected chapter</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-lg text-primary">bolt</span>
+                    <span>Quick last minute question practice cards</span>
                   </span>
                   <span aria-hidden="true" className="material-symbols-outlined text-base text-ink-muted">arrow_forward</span>
                 </Link>

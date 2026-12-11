@@ -146,7 +146,6 @@ type TabType =
 
 const TABS: { id: TabType; label: string; icon: React.ElementType; group: string; desc: string }[] = [
   { id: 'account', label: 'Account', icon: User, group: 'You', desc: 'Name, class, board, password and sessions.' },
-  { id: 'goals', label: 'Study goals', icon: Target, group: 'You', desc: 'Exam date and daily study target.' },
   { id: 'avatars', label: 'Tutor avatar', icon: Sparkles, group: 'Classroom', desc: 'Choose who teaches you live.' },
   { id: 'audio', label: 'Voice & audio', icon: Volume2, group: 'Classroom', desc: 'Voice, speed, listening and captions.' },
   { id: 'teaching', label: 'Teaching style', icon: GraduationCap, group: 'Classroom', desc: 'Method, pacing, hints and notes.' },
@@ -165,7 +164,7 @@ function Section({ title, desc, children, action }: { title: string; desc?: stri
     <section className="rounded-2xl border border-border-subtle bg-surface shadow-xs transition-shadow hover:shadow-sm">
       <div className="flex items-start justify-between gap-4 border-b border-border-subtle px-5 py-4 sm:px-6">
         <div>
-          <h3 className="font-editorial text-lg text-ink-primary">{title}</h3>
+          <h3 className="font-editorial text-lg leading-[27px] text-ink-primary">{title}</h3>
           {desc && <p className="mt-0.5 text-xs text-ink-muted">{desc}</p>}
         </div>
         {action}
@@ -440,10 +439,10 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
   const memberSince = mounted && user.createdAt ? new Date(user.createdAt).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : null
 
   return (
-    <div className="min-h-screen bg-canvas text-ink-primary">
+    <div className="min-h-screen overflow-x-hidden bg-canvas text-ink-primary md:flex md:h-screen md:flex-col md:overflow-hidden">
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-border-subtle bg-canvas/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
+        <div className="flex w-full items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-10">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href={`/dashboard/${user.id}`}
@@ -453,16 +452,15 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div className="min-w-0">
-              <p className="text-xs text-ink-muted">Dashboard / Settings</p>
               <h1 className="truncate font-editorial text-2xl leading-tight">Settings</h1>
             </div>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-8 md:flex-row md:py-10">
+      <div className="flex w-full flex-col gap-6 px-4 py-6 sm:px-6 md:min-h-0 md:flex-1 md:flex-row md:gap-8 md:overflow-hidden md:py-0 lg:px-10">
         {/* Sidebar */}
-        <aside className="w-full shrink-0 md:sticky md:top-24 md:h-fit md:w-64">
+        <aside className="w-full shrink-0 overflow-x-hidden md:h-full md:w-72 md:overflow-y-auto md:overflow-x-hidden md:py-8 md:pr-2">
           {/* Identity */}
           <div className="mb-4 overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_1px_2px_rgba(31,56,82,0.04)]">
             <div className="h-14 border-b border-accent-primary/20 bg-accent-primary" />
@@ -486,7 +484,7 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
             />
           </div>
 
-          <nav className="flex gap-1 overflow-x-auto pb-1 md:flex-col md:overflow-visible">
+          <nav className="flex flex-wrap gap-1.5 pb-1 md:flex-col md:flex-nowrap md:gap-1 md:overflow-visible">
             {groups.map((g) => (
               <div key={g} className="contents md:block md:pb-3">
                 <p className="hidden px-3 pb-1 pt-2 text-xs font-semibold text-ink-hairline md:block">{g}</p>
@@ -500,7 +498,7 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
                         key={t.id}
                         type="button"
                         onClick={() => go(t.id)}
-                        className={`relative flex w-full shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2 text-left text-sm font-medium transition-[background-color,color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                        className={`relative flex w-auto shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-left text-xs font-medium transition-[background-color,color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm sm:text-sm md:w-full md:gap-3 ${
                           active ? 'bg-surface text-ink-primary shadow-xs ring-1 ring-border-subtle' : 'text-ink-secondary hover:bg-canvas-soft hover:text-ink-primary'
                         }`}
                       >
@@ -510,16 +508,6 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
                       </button>
                     )
                   })}
-                {g === 'You' && (
-                  <Link
-                    href={`/dashboard/${user.id}/progress`}
-                    className="flex w-full shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2 text-left text-sm font-medium text-ink-secondary transition-colors hover:bg-canvas-soft hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                  >
-                    <NotebookPen className="h-4 w-4 text-ink-muted" />
-                    <span className="flex-1">Progress & history</span>
-                    <ExternalLink className="hidden h-3.5 w-3.5 text-ink-hairline md:block" />
-                  </Link>
-                )}
               </div>
             ))}
             {filteredTabs.length === 0 && <p className="px-3 py-2 text-xs text-ink-muted">No settings match “{query}”.</p>}
@@ -533,17 +521,16 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
         </aside>
 
         {/* Content */}
-        <main key={activeTab} className="min-w-0 flex-1 animate-in fade-in-0 slide-in-from-bottom-2 duration-300 motion-reduce:animate-none">
+        <main key={activeTab} className="min-w-0 flex-1 overflow-x-hidden animate-in fade-in-0 slide-in-from-bottom-2 duration-300 motion-reduce:animate-none md:h-full md:overflow-y-auto md:overflow-x-hidden md:py-8 md:pr-1">
           <div className="mb-6">
             <h2 className="font-editorial text-3xl">{current.label}</h2>
-            <p className="mt-1 text-sm text-ink-muted">{current.desc}</p>
           </div>
 
           <div className="space-y-6">
             {/* ACCOUNT */}
             {activeTab === 'account' && (
               <>
-                <Section title="Student profile" desc="How the tutor addresses you and which syllabus it follows.">
+                <Section title="Student profile">
                   <form
                     onSubmit={(e) => {
                       e.preventDefault()
@@ -564,65 +551,20 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
                         </div>
                       </label>
                     </div>
-                    <div className="space-y-1.5">
-                      <span className="text-xs font-medium text-ink-secondary">Board</span>
-                      <div className="grid gap-2 sm:grid-cols-3">
-                        {BOARD_OPTIONS.map((b: any) => (
-                          <button
-                            key={b.id}
-                            type="button"
-                            disabled={b.disabled}
-                            onClick={() => setTargetBoard(b.id)}
-                            className={`relative overflow-hidden cursor-pointer rounded-xl border px-3 py-2.5 text-left transition-[border-color,background-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm disabled:cursor-not-allowed ${
-                              targetBoard === b.id ? 'border-accent-warm bg-accent-warm-soft ring-1 ring-accent-warm-border' : 'border-border-subtle hover:bg-canvas-soft'
-                            }`}
-                          >
-                            <div className={b.comingSoon ? 'blur-[1.5px] opacity-60' : ''}>
-                              <p className="text-sm font-semibold">{b.id}</p>
-                              <p className="text-xs text-ink-muted">{b.disabled ? 'International Baccalaureate' : b.name.split('(')[1]?.replace(')', '') || ''}</p>
-                            </div>
-                            {b.comingSoon && (
-                              <span className="absolute inset-0 flex items-center justify-center bg-surface/40 backdrop-blur-[2px]">
-                                <span className="rounded-md border border-border-subtle bg-surface/90 px-2.5 py-0.5 text-xs font-medium text-ink-primary shadow-xs">
-                                  Coming soon
-                                </span>
-                              </span>
-                            )}
-                          </button>
-                        ))}
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="space-y-1.5">
+                        <span className="text-xs font-medium text-ink-secondary">Board</span>
+                        <div className="flex h-11 items-center justify-between rounded-xl border border-border-subtle bg-canvas-soft/70 px-3.5 text-sm">
+                          <span className="font-semibold text-ink-primary">{targetBoard || 'CBSE'}</span>
+                          <span className="text-xs text-ink-muted">Enrolled board</span>
+                        </div>
                       </div>
-                    </div>
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="space-y-1.5">
                         <span className="text-xs font-medium text-ink-secondary">Class</span>
-                        {lockedClassLevel && (
-                          <span className="rounded-full border border-secondary/30 bg-secondary/10 px-2.5 py-0.5 text-[11px] font-medium text-secondary">
-                            Locked to {lockedClassLevel} (Crash Course)
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {CLASS_LEVEL_OPTIONS.map((c) => {
-                          const isLockedOther = Boolean(lockedClassLevel) && c.label !== lockedClassLevel
-                          const isActive = (lockedClassLevel || classLevel) === c.label
-                          return (
-                            <button
-                              key={c.id}
-                              type="button"
-                              disabled={isLockedOther}
-                              onClick={() => {
-                                if (!lockedClassLevel) setClassLevel(c.label)
-                              }}
-                              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
-                                isActive
-                                  ? 'border-accent-warm bg-accent-warm text-white'
-                                  : 'cursor-pointer border-border-subtle bg-surface hover:border-accent-warm-border'
-                              }`}
-                            >
-                              {c.label}
-                            </button>
-                          )
-                        })}
+                        <div className="flex h-11 items-center justify-between rounded-xl border border-border-subtle bg-canvas-soft/70 px-3.5 text-sm">
+                          <span className="font-semibold text-ink-primary">{(lockedClassLevel || classLevel || 'Class 9').replace('_', ' ')}</span>
+                          <span className="text-xs text-ink-muted">Enrolled class</span>
+                        </div>
                       </div>
                     </div>
                     <div className="flex justify-end">
@@ -817,7 +759,6 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
               <>
                 <Section
                   title="Tutor voice"
-                  desc="Saved to your account and used in every live class."
                   action={
                     <button
                       type="button"
@@ -855,7 +796,6 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
                         onClick={() => setPreferredVoice(v.id)}
                         title={`${v.name} · ${v.gender}`}
                         desc={v.desc}
-                        badge={v.isRecommended ? 'Recommended' : undefined}
                       />
                     ))}
                   </div>

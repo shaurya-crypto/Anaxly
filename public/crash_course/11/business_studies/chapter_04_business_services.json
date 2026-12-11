@@ -1,0 +1,658 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Business Studies",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Business Services",
+      "session_count": 4,
+      "ncert_pdf_filename": "kebs104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "board_weightage_marks": 10,
+        "high_yield_tags": [
+          "5 I's of Services",
+          "Services vs Goods",
+          "Functions of Commercial Banks",
+          "e-Banking (NEFT & RTGS)",
+          "7 Principles of Insurance",
+          "Life vs Fire vs Marine Insurance",
+          "Postal & Telecom Services",
+          "Types & Functions of Warehouses"
+        ],
+        "summary_60s": "Business services are intangible, heterogeneous, inseparable, non-storable activities involving customer participation (the 5 I's: Intangibility, Inconsistency, Inseparability, Inventory-less, Involvement) that support trade and industry. Commercial banks (governed by the Indian Banking Regulation Act, 1949) accept Current, Savings, and Fixed deposits, lend via overdrafts, cash credits, and term loans, clear bearer/crossed cheques, remit funds, and deliver 24 × 365 e-banking through ATMs, PoS, EDI, NEFT, and RTGS. Insurance pools risk against uncertain losses through a written policy and rests on 7 core principles—Utmost Good Faith (uberrimae fidei), Insurable Interest, Indemnity (not applicable to Life Insurance), Proximate Cause, Subrogation, Contribution, and Mitigation—across Life (Whole Life, Endowment, Joint Life, Annuity, Children's Endowment), Fire (strict indemnity; insurable interest at both inception and loss), and Marine (ship/hull, cargo, freight; insurable interest at time of loss). Communication services span India Post's 22 postal circles (financial, mail, and allied services like Speed Post and e-bill post) and telecom networks (Cellular, Fixed line, Cable, VSAT, DTH), while Transportation removes the hindrance of place and modern automated Warehouses (Private, Public, Bonded, Government, Cooperative) perform consolidation, break-the-bulk, stock piling, value-added services, price stabilisation, and financing.",
+        "exam_blitz_questions": [
+          {
+            "question": "Identify the principle of insurance violated if a factory owner conceals the presence of hazardous chemicals in a godown while taking a fire insurance policy, and state its legal consequence.",
+            "answer": "Principle of Utmost Good Faith (uberrimae fidei). Failure by the insured to voluntarily disclose all material facts makes the insurance contract voidable at the discretion of the insurer.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for naming Utmost Good Faith (uberrimae fidei); 1 mark for explaining duty to disclose material facts; 1 mark for stating the contract becomes voidable at the insurer's discretion."
+          },
+          {
+            "question": "Distinguish between 'Inventory' and 'Inseparability' as characteristics of services with one NCERT example each.",
+            "answer": "Inseparability means simultaneous production and consumption of a service (e.g., eating ice cream in a restaurant or interacting with an ATM), whereas Inventory (Less) means services are perishable and cannot be stored for future use (e.g., a railway ticket can be stored, but the railway journey cannot be stored).",
+            "time_limit_sec": 60,
+            "marking_key": "1.5 marks for Inseparability with example; 1.5 marks for Inventory (Less) with example."
+          },
+          {
+            "question": "A trader insures his warehouse worth ₹8,00,000 against fire for ₹5,00,000. Fire destroys goods worth ₹6,00,000. How much compensation can he claim and under which principle?",
+            "answer": "He can claim ₹5,00,000 (actual loss of ₹6,00,000 capped at the policy limit of ₹5,00,000) under the Principle of Indemnity (strict indemnity in fire insurance).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for ₹5,00,000; 1 mark for Principle of Indemnity; 1 mark for reasoning (insured cannot recover more than policy sum assured)."
+          },
+          {
+            "question": "State the two ways in which Electronic Fund Transfer (EFT) can be done under e-banking and mention two benefits of e-banking to customers.",
+            "answer": "The two EFT modes are NEFT (National Electronic Fund Transfer) and RTGS (Real Time Gross Settlement). Customer benefits: (1) 24 hours, 365 days a year access; (2) Greater security as customers avoid travelling with cash (or promotes transparency and financial discipline).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for NEFT & RTGS; 2 marks for any two NCERT customer benefits."
+          },
+          {
+            "question": "Which type of warehouse facilitates entrepot trade and why?",
+            "answer": "Bonded warehouses. Importers can store imported goods without paying customs duty immediately and may re-export those goods directly from the bonded warehouse without paying customs duty.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Bonded warehouses; 1 mark for duty-free re-export / entrepot trade explanation."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1",
+          "title": "Nature of Services (5 I's), Services vs Goods & Types of Services",
+          "description": "Master the NCERT definition of services, the Five I's distinguishing services from physical goods, the 7-point NCERT comparison table, and the classification into Business, Social, and Personal services.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Meaning of Services & Goods",
+            "Five I's of Services: Intangibility, Inconsistency, Inseparability, Inventory (Less), Involvement",
+            "Difference between Services and Goods",
+            "Types of Services: Business, Social, and Personal Services",
+            "Role of Business Services in Modern Enterprises"
+          ],
+          "subtopics": [
+            "4.1 Introduction: Experiencing a Service vs Purchasing a Good (PDF_PAGE 2)",
+            "4.2 Nature of Services — The Five I's (PDF_PAGE 3–4)",
+            "4.2.1 Difference between Services and Goods (PDF_PAGE 4)",
+            "4.3 Types of Services: Business, Social, and Personal Services (PDF_PAGE 4–5)",
+            "4.3.1 Business Services & Competitive Edge (PDF_PAGE 5)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Services",
+              "definition": "Services are those separately identifiable, essentially intangible activities that provide satisfaction of wants, and are not necessarily linked to the sale of a product or another service.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Goods",
+              "definition": "A good is a physical product capable of being delivered to a purchaser and involves the transfer of ownership from seller to customer.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Intangibility",
+              "definition": "Services are intangible, i.e., they cannot be touched; they are experiential in nature, so quality often cannot be determined before consumption and purchase.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Inconsistency",
+              "definition": "Since there is no standard tangible product, services have to be performed exclusively each time to meet different customer demands and expectations.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Inseparability",
+              "definition": "The simultaneous activity of production and consumption being performed, requiring customer presence and interaction at the point of delivery.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Inventory (Less)",
+              "definition": "Services have little or no tangible components, are perishable, and cannot be stored for future use; demand and supply must be managed as the service is performed when asked for.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Involvement",
+              "definition": "Participation of the customer in the service delivery process, giving the customer an opportunity to get services modified according to specific requirements.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Business Services",
+              "definition": "Those services which are used by business enterprises for the conduct of their activities, such as banking, insurance, transportation, warehousing, and communication services.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Social Services",
+              "definition": "Services generally provided voluntarily in pursuit of certain social goals (such as improving living standards, education, or healthcare in slum areas) by NGOs and government agencies, usually for some consideration to cover costs.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Personal Services",
+              "definition": "Services experienced differently by different customers depending on the service provider and customer preferences and demands, e.g., tourism, recreational services, restaurants.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing a physical ticket or ATM card with the service itself: a railway ticket can be stored as inventory, but the actual railway journey is a service and cannot be stored.",
+            "Assuming ATMs eliminate customer involvement/inseparability: ATMs replace the front-office clerk, yet customer presence and interaction with the process remain essential.",
+            "Thinking Social Services are always 100% free: NCERT notes they are provided voluntarily but often for some consideration to cover their costs.",
+            "Confusing Inconsistency (varying service performance per customer) with Intangibility (inability to touch or taste a service)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Business Studies Ch 4 (Section 4.1 & 4.2, Petrol Pump & 5 I's Case)",
+              "pdf_page": 2,
+              "exact_heading": "4.1 Introduction & 4.2 Nature of Services",
+              "problem": "A village petrol pump owner procures fuel from refineries, stores it at depots, borrows funds on advance-payment terms from a bank, coordinates with suppliers by phone, and insures staff and stock. Identify the five business services used and explain which 'I' of services prevents the owner from storing a doctor's consultation or a bank clerk's counter service for next month.",
+              "given": "Business activities at a petrol pump: (a) moving fuel via train/tankers, (b) storing at oil depots, (c) communicating via post/mail/telephone, (d) taking bank loans/advances, (e) insuring business, products, and workers.",
+              "formula": "Business Service Mapping + 5 I's Framework (Intangibility, Inconsistency, Inseparability, Inventory-less, Involvement)",
+              "substitution": "Train & tankers → Transportation; Oil depots → Warehousing; Post & telephone → Communication; Bank loans → Banking; Risk cover → Insurance. Non-storability of services → Inventory (Less).",
+              "calculation": "1. Transportation removes hindrance of place (refineries → petrol pump).\n2. Warehousing stores fuel at depots.\n3. Communication links owner with depots, banks, and customers.\n4. Banking funds advance payments via loans/advances.\n5. Insurance safeguards highly risky inflammable stock and life of workers.\n6. 'Inventory (Less)' means services are perishable and have no tangible component to store; only associated goods (like a ticket) can be stored, not the service act itself.",
+              "finalAnswer": "The five business services are Transportation, Warehousing, Communication, Banking, and Insurance; non-storability is explained by 'Inventory (Less)'.",
+              "unit": "5 services + 1 characteristic",
+              "visual_cue": "Flow: Refinery → [Transport] → [Warehouse Depot] → Petrol Pump, supported by [Banking], [Insurance], [Communication]."
+            },
+            {
+              "source": "NCERT Class 11 Business Studies Ch 4 (Long Answer Q1 & Section 4.2.1)",
+              "pdf_page": 4,
+              "exact_heading": "4.2.1 Difference between Services and Goods",
+              "problem": "Compare 'buying ice cream from a store' with 'eating ice cream in a restaurant' across the five I's and ownership transfer to distinguish Goods from Services.",
+              "given": "Case A: Purchasing packaged ice cream from a store (Good). Case B: Dining and being served ice cream in a restaurant (Service).",
+              "formula": "NCERT 7-Basis Distinction Table (Nature, Type, Intangibility, Inconsistency, Inseparability, Inventory, Involvement)",
+              "substitution": "Store ice cream = physical object, homogenous, tangible, standardised, separated production & consumption, storable stock, no delivery involvement. Restaurant dining = activity/process, heterogeneous, intangible experience, customised, simultaneous production & consumption, non-storable, customer participation.",
+              "calculation": "1. Ownership: Store purchase transfers ownership of physical good; restaurant service transfers only the experience/effect.\n2. Inseparability: Store ice cream is made earlier in a factory; restaurant service is produced and consumed simultaneously.\n3. Inventory: Store ice cream can be stocked in a freezer; the dining service experience cannot be kept in stock.\n4. Involvement: Customer participates at the restaurant (ordering, dining) to modify service.",
+              "finalAnswer": "Buying ice cream at a store is a Good (tangible, homogenous, storable, ownership transferred), whereas eating in a restaurant is a Service (intangible, heterogeneous, inseparable, non-storable, customer-involved).",
+              "unit": "7-point NCERT comparison",
+              "visual_cue": "2-column table: Goods (Store Ice Cream) vs Services (Restaurant Dining) across the 5 I's + Nature + Type."
+            },
+            {
+              "source": "NCERT Class 11 Business Studies Ch 4 (Section 4.3 Types of Services)",
+              "pdf_page": 5,
+              "exact_heading": "4.3 Types of Services",
+              "problem": "Classify the following into Business, Social, and Personal services with justification: (a) An NGO running free evening literacy classes in a slum for a nominal ₹20 registration fee, (b) A textile mill taking a marine policy for exported fabric, (c) A family booking a heritage tour in Rajasthan.",
+              "given": "(a) NGO literacy classes with ₹20 cost-recovery fee; (b) Textile mill marine insurance; (c) Family heritage tour.",
+              "formula": "Service Sector Classification: Business Services (used by enterprises) vs Social Services (voluntary social goals) vs Personal Services (individual customer preferences)",
+              "substitution": "(a) NGO social goal + nominal cost-covering fee → Social Service; (b) Textile enterprise risk cover → Business Service; (c) Individual recreation/tourism → Personal Service.",
+              "calculation": "1. (a) Social Service: Provided voluntarily by an NGO to improve education for weaker sections; nominal ₹20 fee covers costs.\n2. (b) Business Service: Used by a business enterprise (textile mill) to conduct commercial export activities.\n3. (c) Personal Service: Tourism varies with service provider and customer preferences.",
+              "finalAnswer": "(a) Social Service, (b) Business Service, (c) Personal Service.",
+              "unit": "3 classifications",
+              "visual_cue": "3-branch tree: Service Sector → Business | Social | Personal."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Define services and goods as stated in NCERT Class 11 Business Studies.",
+              "answer": "Services are separately identifiable, essentially intangible activities that provide satisfaction of wants and are not necessarily linked to the sale of a product or another service. A good is a physical product capable of being delivered to a purchaser involving transfer of ownership from seller to customer.",
+              "marking_key": "1 mark for definition of services; 1 mark for definition of goods (ownership transfer)."
+            },
+            {
+              "question": "Explain 'Inconsistency' and 'Involvement' as characteristics of services with one example each.",
+              "answer": "Inconsistency means services have no standard tangible product and must be performed exclusively each time to match different customer expectations (e.g., mobile telecom plans/services). Involvement means the customer participates in the service delivery process and can get the service modified to specific requirements (e.g., self-service in a fast-food joint).",
+              "marking_key": "1.5 marks each (1 mark explanation + 0.5 mark NCERT example)."
+            },
+            {
+              "question": "Why are business enterprises becoming increasingly dependent on specialised business services?",
+              "answer": "In tough global competition where 'survival of the fittest' applies, companies focus on their core competencies and rely on specialised business services for funds (banks), risk cover (insurance), movement of raw materials and finished goods (transport), storage (warehousing), and vendor/customer links (telecom and postal services).",
+              "marking_key": "1 mark for core-focus/competition reason; 2 marks for naming at least 4 business services and their roles."
+            },
+            {
+              "question": "Give two points of difference between Business Services and Personal Services.",
+              "answer": "1. Purpose: Business services are used by business enterprises to conduct their activities, whereas personal services are consumed by individuals for personal satisfaction. 2. Examples: Banking, insurance, warehousing (Business) vs tourism, restaurants, recreational services (Personal).",
+              "marking_key": "1 mark per valid point of distinction with examples."
+            }
+          ],
+          "success_criteria": [
+            "Recite the NCERT definitions of 'services' and 'goods' accurately.",
+            "Explain all Five I's of services (Intangibility, Inconsistency, Inseparability, Inventory-less, Involvement) with NCERT examples.",
+            "Construct the 7-basis comparison table between Services and Goods.",
+            "Classify any real-world example into Business, Social, or Personal service."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2",
+          "title": "Banking Services, Types of Banks, Commercial Bank Functions & e-Banking",
+          "description": "Cover the four types of banks, primary and allied functions of commercial banks, deposit account types (including Multiple Option Deposit, Demat, Escrow, RD, FDR), and e-Banking (NEFT, RTGS, ATM, PoS, EDI).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Definition of Banking (Indian Banking Regulation Act, 1949)",
+            "Types of Banks: Commercial (Public & Private), Cooperative, Specialised, Central Bank (RBI)",
+            "Functions of Commercial Banks: Deposits, Lending, Cheque Facility, Remittance, Allied Services",
+            "e-Banking: ATM, PoS, EDI, Credit Cards, Digital Cash, EFT (NEFT & RTGS)",
+            "Benefits of e-Banking to Customers and Banks",
+            "Special Bank Accounts: Multiple Option Deposit, Recurring Deposit, Demat, Escrow"
+          ],
+          "subtopics": [
+            "4.4 Banking & Banking Policy Shift (PDF_PAGE 5–6)",
+            "4.4.1 Types of Banks: Commercial, Cooperative, Specialised, Central (PDF_PAGE 6–7)",
+            "4.4.2 Functions of Commercial Banks: Primary & Allied (PDF_PAGE 7–8)",
+            "4.4.3 e-Banking: Virtual Banking, NEFT, RTGS & Benefits (PDF_PAGE 8–10)",
+            "NCERT Activity 3: Bank Account Types (MOD, Savings, Current, FD, Demat, Escrow, RD) (PDF_PAGE 33–34)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Banking (Indian Banking Regulation Act, 1949)",
+              "definition": "Accepting, for the purpose of lending or investment, of deposits of money from the public, repayable on demand or otherwise, and withdrawable by cheques, draft, order or otherwise.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Public Sector Banks",
+              "definition": "Commercial banks in which the government has a major stake and which usually emphasise social objectives more than profitability (e.g., SBI, PNB, IOB).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Private Sector Banks",
+              "definition": "Commercial banks owned, managed, and controlled by private promoters that are free to operate as per market forces (e.g., HDFC Bank, ICICI Bank, Kotak Mahindra Bank).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Cooperative Banks",
+              "definition": "Banks governed by the provisions of the State Cooperative Societies Act, meant essentially for providing cheap credit to their members and serving as an important source of rural/agricultural credit in India.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Central Bank (RBI)",
+              "definition": "The apex bank of a country that supervises, controls, and regulates all commercial banks, acts as a government banker, and controls and coordinates currency and credit policies (Reserve Bank of India).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Bearer Cheque vs Crossed Cheque",
+              "definition": "Bearer cheques are encashable immediately at bank counters, whereas crossed cheques are to be deposited only in the payee's account.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "e-Banking",
+              "definition": "Electronic banking or banking using electronic media over the internet, allowing customers to conduct banking transactions (managing savings, checking accounts, applying for loans, paying bills) via PC, mobile phone, or handheld computer.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Multiple Option Deposit (MOD) Account",
+              "definition": "A deposit scheme where excess balance in a savings bank account is automatically transferred to a fixed deposit account for higher interest, and transferred back if a cheque needs clearing.",
+              "si_units": "₹ / %"
+            },
+            {
+              "concept": "Escrow Account",
+              "definition": "A temporary pass-through account held by a third party during the process of a transaction between two parties until the transaction is completed.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Demat Account",
+              "definition": "An account offering stress-free electronic transactions on shares, opened by submitting an application form, photo, and ID proof (Voter ID/Passport/Aadhaar/Driving Licence).",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Bearer Cheques with Crossed Cheques: a bearer cheque can be encashed directly at the bank counter, while a crossed cheque must be credited to the payee's bank account.",
+            "Thinking Current Accounts earn high interest: Current accounts allow unlimited withdrawals without prior notice and offer overdraft, whereas Fixed Deposits pay higher interest than Savings accounts.",
+            "Confusing Cooperative Banks with Commercial Banks: Cooperative banks are governed by the State Cooperative Societies Act (not just the Banking Regulation Act) and focus on cheap credit to members/rural agriculture.",
+            "Treating e-banking as only internet browser login: NCERT explicitly includes ATM, PoS, EDI, Credit Cards, Digital Cash, and EFT (NEFT & RTGS) under e-banking."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Business Studies Ch 4 (Projects/Assignments Q3, Matching Account Types)",
+              "pdf_page": 33,
+              "exact_heading": "Projects/Assignments — Activity 3 (Column A & Column B)",
+              "problem": "Match the seven NCERT bank accounts—(1) Multiple Option Deposit, (2) Savings Account, (3) Current Account, (4) Fixed Deposit Account, (5) Demat Account, (6) Escrow Account, (7) Recurring Deposit Account—with their key operational rules and minimum deposit limits.",
+              "given": "NCERT Column B descriptions: temporary pass-through account; auto-sweep between savings & FD; cumulative 6–120 months monthly instalment; 2 free cheque books/year + zero balance for students; unlimited payments + overdraft; Short Deposit Receipt (7–179 days, min ₹5 lakh for 7–14 days) & FDR (min ₹10,000 metro/urban, ₹5,000 rural/senior citizens, +0.50% senior citizen interest for ≥ 1 year); stress-free share transactions.",
+              "formula": "Account Feature → Account Type Mapping",
+              "substitution": "1 → Auto-sweep Savings/FD; 2 → 2 free cheque books & student zero balance; 3 → Unlimited payments + overdraft; 4 → Short Deposit Receipt & FDR; 5 → Share transactions; 6 → Temporary third-party pass-through; 7 → Cumulative 6–120 month instalments.",
+              "calculation": "1. Multiple Option Deposit: Excess savings swept to FD; shortfall swept back to clear cheques.\n2. Savings Account: Modest credit, 2 free cheque books/year, free internet banking, zero balance for students.\n3. Current Account: Unlimited payments, country-wide remittance, overdraft facility.\n4. Fixed Deposit Account: 7 days to 10 years; Short Deposit (7–179 days; min ₹5,00,000 for 7–14 days); FDR (min ₹10,000 metro/urban; ₹5,000 rural/senior citizens; +0.50% extra for senior citizens on ≥ 1 year).\n5. Demat Account: Stress-free share transactions.\n6. Escrow Account: Temporary pass-through account held by a third party.\n7. Recurring Deposit Account: Cumulative deposit for 6 to 120 months; quarterly compounded interest.",
+              "finalAnswer": "1→Auto-sweep MOD, 2→Savings, 3→Current, 4→FD (SDR & FDR), 5→Demat, 6→Escrow, 7→RD.",
+              "unit": "7 accounts matched",
+              "visual_cue": "2-column NCERT matching table with ₹10,000 / ₹5,000 / ₹5,00,000 thresholds highlighted."
+            },
+            {
+              "source": "NCERT Class 11 Business Studies Ch 4 (Long Answer Q2 — Functions of Commercial Banks)",
+              "pdf_page": 7,
+              "exact_heading": "4.4.2 Functions of Commercial Banks",
+              "problem": "A business enterprise deposits ₹15,00,000 in a bank, uses an overdraft of ₹2,00,000, issues a crossed cheque to a supplier, buys a bank draft for an outstation vendor, and instructs the bank to pay its annual fire insurance premium. Identify each commercial bank function demonstrated.",
+              "given": "(a) ₹15,00,000 deposit; (b) ₹2,00,000 overdraft; (c) Crossed cheque; (d) Bank draft; (e) Paying insurance premium.",
+              "formula": "5 Functions of Commercial Banks (Acceptance of Deposits, Lending of Funds, Cheque Facility, Remittance of Funds, Allied Services)",
+              "substitution": "(a) Acceptance of deposits; (b) Lending of funds; (c) Cheque facility; (d) Remittance of funds; (e) Allied services.",
+              "calculation": "1. Acceptance of deposits: Bank acts as borrower and pays interest (Current/Savings/Fixed).\n2. Lending of funds: Overdrafts, cash credits, discounting trade bills, term loans.\n3. Cheque facility: Collecting/clearing cheques; crossed cheque ensures credit only to payee's account.\n4. Remittance of funds: Transferring funds across interconnected branches via bank drafts/pay orders on nominal commission.\n5. Allied services: Bill payments, lockers, underwriting, buying/selling shares, paying insurance premiums, collecting dividends.",
+              "finalAnswer": "(a) Acceptance of deposits, (b) Lending of funds, (c) Cheque facility, (d) Remittance of funds, (e) Allied services.",
+              "unit": "5 bank functions",
+              "visual_cue": "5-spoke wheel around 'Commercial Bank': Deposits | Lending | Cheques | Remittance | Allied Services."
+            },
+            {
+              "source": "NCERT Class 11 Business Studies Ch 4 (Short Answer Q2 — e-Banking)",
+              "pdf_page": 8,
+              "exact_heading": "4.4.3 e-Banking",
+              "problem": "A retail chain shifts from branch-based cash and paper drafts to e-banking using PoS terminals, NEFT, and RTGS. Explain three benefits to the customer and three benefits to the bank.",
+              "given": "Adoption of PoS, NEFT, and RTGS over branch banking.",
+              "formula": "NCERT e-Banking Benefits Matrix (Customer Gains vs Bank Gains)",
+              "substitution": "Customer gains: digital transparency, 24 × 365 access, anywhere mobile access, financial discipline, lower cash-carrying risk. Bank gains: competitive advantage, unlimited non-branch network, reduced branch load via centralised database.",
+              "calculation": "Customer Benefits:\n1. Facilitates digital payments and promotes transparency in financial statements.\n2. Provides 24 hours, 365 days a year services.\n3. Permits transactions from home, office, or while travelling, reducing cash-carrying risk.\nBank Benefits:\n1. Provides competitive advantage.\n2. Creates an unlimited network not restricted by physical branch count.\n3. Reduces branch load via centralised database and automated accounting functions.",
+              "finalAnswer": "Customers gain 24 × 365 access, transparency, and lower cash risk; banks gain competitive advantage, unlimited reach, and lower branch load.",
+              "unit": "3 + 3 benefits",
+              "visual_cue": "Split box: Left = 5 Customer Benefits | Right = 3 Bank Benefits."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Mention the four shifts in India's banking policy towards social objectives highlighted in NCERT.",
+              "answer": "1. Urban orientation → Rural orientation; 2. Class banking → Mass banking; 3. Traditional → Innovative practices; 4. Short-term objectives → Development objectives.",
+              "marking_key": "0.5 mark for each of the 4 policy shifts."
+            },
+            {
+              "question": "Distinguish between Current Account, Savings Account, and Fixed Deposit Account on withdrawal rules and interest.",
+              "answer": "Current Account: Withdrawals allowed anytime up to balance without prior notice (unlimited transactions). Savings Account: Encourages individual savings; interest rate decided by RBI; restrictions on withdrawal amount and frequency. Fixed Deposit Account: Time deposits with higher interest than savings; premature withdrawal allowed with forfeiture of a percentage of interest.",
+              "marking_key": "1 mark per account type covering both withdrawal rule and interest."
+            },
+            {
+              "question": "What are Specialised Banks? Give two examples of their focus areas.",
+              "answer": "Specialised banks are foreign exchange banks, industrial banks, development banks, and export-import banks catering to unique financial needs. They provide financial aid to industries, heavy turnkey projects, and foreign trade.",
+              "marking_key": "1 mark for definition/types; 1 mark for focus areas (industries, turnkey projects, foreign trade)."
+            },
+            {
+              "question": "List any four services included in the range of e-banking.",
+              "answer": "1. Automated Teller Machines (ATM), 2. Point of Sales (PoS), 3. Electronic Data Interchange (EDI), 4. Credit Cards / Electronic or Digital Cash / Electronic Fund Transfer (NEFT & RTGS).",
+              "marking_key": "0.5 mark for each valid e-banking service (any 4)."
+            }
+          ],
+          "success_criteria": [
+            "State the Indian Banking Regulation Act, 1949 definition of banking.",
+            "Classify banks into Commercial (Public/Private), Cooperative, Specialised, and Central Bank (RBI).",
+            "Explain all 5 functions of commercial banks with examples (including bearer vs crossed cheques).",
+            "Differentiate all 7 bank account types from NCERT Activity 3 and explain e-banking (NEFT/RTGS) benefits."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3",
+          "title": "Insurance: Fundamental Principle, 7 Principles, Types & Social Security",
+          "description": "Master the fundamental principle and 4 functions of insurance, all 7 Principles of Insurance with case applications, Life/Fire/Marine insurance comparison, and NCERT Social Security & General Insurance schemes.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Fundamental Principle & 4 Functions of Insurance",
+            "7 Principles of Insurance: Utmost Good Faith, Insurable Interest, Indemnity, Proximate Cause, Subrogation, Contribution, Mitigation",
+            "Life Insurance: Elements & 5 Policy Types (Whole Life, Endowment, Joint Life, Annuity, Children's Endowment)",
+            "Fire Insurance: Conditions, Elements & Strict Indemnity",
+            "Marine Insurance: Hull, Cargo, Freight & Commercial Indemnity",
+            "9-Basis Comparison: Life vs Fire vs Marine Insurance",
+            "Other Insurance Types & Social Security Schemes (APY, PMSBY, PMJDY, PMJJBY)"
+          ],
+          "subtopics": [
+            "4.5 Insurance, 4.5.1 Fundamental Principle & 4.5.2 Functions (PDF_PAGE 10–11)",
+            "4.5.3 Seven Principles of Insurance (PDF_PAGE 11–13)",
+            "4.5.4 Types of Insurance: Life, Fire & Marine (PDF_PAGE 13–20)",
+            "Comparison Table: Life vs Fire vs Marine Insurance (PDF_PAGE 19–20)",
+            "Different Types of Insurance & Social Security Schemes (PDF_PAGE 23–25)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Insurance",
+              "definition": "A device by which the loss likely to be caused by an uncertain event is spread over a number of persons exposed to it; a written contract (policy) where the insurer agrees for a consideration (premium) to compensate the insured for loss, damage, or injury to something of pecuniary value.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Principle of Utmost Good Faith (Uberrimae Fidei)",
+              "definition": "Both insurer and insured must display utmost good faith; the proposer must voluntarily make full, accurate disclosure of all material facts affecting risk or premium, else the contract is voidable at the insurer's discretion.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Principle of Insurable Interest",
+              "definition": "The insured must have a pecuniary interest in the preservation of the subject matter such that he/she suffers financially on the happening of the insured event.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Principle of Indemnity",
+              "definition": "The insurer undertakes to put the insured, in the event of loss, in the same financial position occupied immediately before the event; not applicable to life insurance.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Principle of Proximate Cause (Causa Proxima)",
+              "definition": "When loss results from two or more causes, the insurer compensates only if the direct, most dominant, and most effective cause is a peril stated in the policy.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Principle of Subrogation",
+              "definition": "After settling a claim, the right of ownership of the damaged property and recovery from alternative sources passes to the insurer so the insured cannot profit by selling damaged/recovered property.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Principle of Contribution",
+              "definition": "In double insurance, an insurer who has paid a claim can call upon other liable insurers to share the loss in proportion to the sum assured by each; the insured cannot recover more than the actual loss.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Principle of Mitigation",
+              "definition": "It is the duty of the insured to take reasonable steps like a prudent person to minimise loss or damage to the insured property; otherwise the claim may be lost.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking insurable interest timing is identical across all insurance types: in Life Insurance it must exist when the policy is effected (not necessarily at maturity); in Fire Insurance it must exist BOTH at inception AND at the time of loss; in Marine Insurance it must exist at the time of loss (not necessarily when taken).",
+            "Applying Indemnity to Life Insurance: human life cannot be measured in money, so Life Insurance is NOT a contract of indemnity—the pre-fixed sum assured is paid in full.",
+            "Thinking overheating without ignition is covered by Fire Insurance: NCERT specifies that overheating without ignition is NOT a fire loss, and fire must be accidental/non-intentional with actual loss.",
+            "Believing an insured with two policies can collect full compensation twice: Contribution caps total recovery at the actual loss."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Business Studies Ch 4 (Section 4.5.4 Fire Insurance — Strict Indemnity Example)",
+              "pdf_page": 18,
+              "exact_heading": "Fire insurance",
+              "problem": "A homeowner insures his house against fire for ₹4,00,000. The house is totally destroyed by an accidental fire. At the time of loss, the market/replacement value after deducting depreciation is ₹3,40,000. How much will the insurer pay, and what if the actual depreciated loss were ₹4,60,000?",
+              "given": "Policy Sum Insured = ₹4,00,000; Case A Actual Loss (after depreciation) = ₹3,40,000; Case B Actual Loss = ₹4,60,000.",
+              "formula": "Claim Payable = min(Actual Loss after Depreciation, Policy Sum Insured)",
+              "substitution": "Case A: min(₹3,40,000, ₹4,00,000); Case B: min(₹4,60,000, ₹4,00,000)",
+              "calculation": "1. Fire insurance is a contract of strict indemnity—the insured cannot gain from insurance.\n2. Case A: Actual loss ₹3,40,000 < ₹4,00,000 policy limit → Insurer pays ₹3,40,000.\n3. Case B: Actual loss ₹4,60,000 > ₹4,00,000 policy limit → Insurer's liability is capped at ₹4,00,000.",
+              "finalAnswer": "Case A: ₹3,40,000; Case B: ₹4,00,000 (maximum policy limit).",
+              "unit": "₹",
+              "visual_cue": "Strict Indemnity rule: Claim = min(Actual Depreciated Loss, Sum Insured)."
+            },
+            {
+              "source": "NCERT Class 11 Business Studies Ch 4 (Section 4.5.3 Principles of Insurance — Contribution)",
+              "pdf_page": 13,
+              "exact_heading": "(vi) Contribution",
+              "problem": "A trader insures his warehouse stock with Insurer A for ₹6,00,000 and Insurer B for ₹3,00,000 against fire. Fire causes an actual loss of ₹4,50,000. Calculate each insurer's liability under the Principle of Contribution.",
+              "given": "Policy A = ₹6,00,000; Policy B = ₹3,00,000; Total Sum Assured = ₹6,00,000 + ₹3,00,000 = ₹9,00,000; Actual Loss = ₹4,50,000.",
+              "formula": "Insurer's Liability = (Sum Assured by Insurer ÷ Total Sum Assured) × Actual Loss",
+              "substitution": "Insurer A = (₹6,00,000 ÷ ₹9,00,000) × ₹4,50,000; Insurer B = (₹3,00,000 ÷ ₹9,00,000) × ₹4,50,000",
+              "calculation": "1. Proportion of Insurer A = 6,00,000 ÷ 9,00,000 = 2 ÷ 3.\n2. Liability of A = (2 ÷ 3) × ₹4,50,000 = ₹3,00,000.\n3. Proportion of Insurer B = 3,00,000 ÷ 9,00,000 = 1 ÷ 3.\n4. Liability of B = (1 ÷ 3) × ₹4,50,000 = ₹1,50,000.\n5. Total recovery = ₹3,00,000 + ₹1,50,000 = ₹4,50,000 (equals actual loss, no profit).",
+              "finalAnswer": "Insurer A pays ₹3,00,000 and Insurer B pays ₹1,50,000 (total ₹4,50,000).",
+              "unit": "₹",
+              "visual_cue": "Ratio 2 : 1 (₹6,00,000 : ₹3,00,000) applied to ₹4,50,000 actual loss."
+            },
+            {
+              "source": "NCERT Class 11 Business Studies Ch 4 (Short Answer Q4 — 7 Principles Case)",
+              "pdf_page": 12,
+              "exact_heading": "4.5.3 Principles of Insurance",
+              "problem": "Identify the principle of insurance involved in each case: (a) A godown catches fire and the owner stands idle watching without calling the fire brigade because the stock is insured; (b) After paying ₹2,00,000 for a stolen car, the insurer claims ownership when police later recover the car; (c) A ship's cargo is damaged by seawater entering through a hole chewed by rats, and the policy covers perils of the sea.",
+              "given": "(a) Carelessness during fire; (b) Ownership of recovered stolen car after claim settlement; (c) Seawater damage due to rat-chewed hole.",
+              "formula": "7 Principles of Insurance (Mitigation, Subrogation, Proximate Cause)",
+              "substitution": "(a) Duty to minimise loss → Mitigation; (b) Insurer's right to recovered property → Subrogation; (c) Nearest/dominant cause of seawater entry → Proximate Cause (Causa Proxima).",
+              "calculation": "1. (a) Mitigation: Insured must act prudently to minimise loss; failing to do so forfeits the claim.\n2. (b) Subrogation: Once compensated, ownership of recovered property passes to the insurer so the insured cannot profit.\n3. (c) Proximate Cause: Direct/dominant cause is examined to see if the peril is covered by the policy.",
+              "finalAnswer": "(a) Mitigation, (b) Subrogation, (c) Proximate Cause.",
+              "unit": "3 principles",
+              "visual_cue": "Case → Principle mapping: Careless owner → Mitigation | Recovered asset → Subrogation | Chain of causes → Proximate Cause."
+            },
+            {
+              "source": "NCERT Class 11 Business Studies Ch 4 (Social Security Schemes Box)",
+              "pdf_page": 25,
+              "exact_heading": "Social Security Schemes",
+              "problem": "Compare the annual premium and cover of Pradhan Mantri Suraksha Bima Yojana (PMSBY), Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY), and Pradhan Mantri Jan Dhan Yojana (PMJDY) as given in NCERT.",
+              "given": "PMSBY: ₹12/year, ₹2,00,000 accidental/disability cover; PMJJBY: ₹330/year, ₹2,00,000 term life cover (ages 18–70); PMJDY: zero-balance savings account with ₹1,00,000 accident + ₹30,000 life cover via RuPay card.",
+              "formula": "Total Annual Outlay (PMSBY + PMJJBY) = ₹12 + ₹330",
+              "substitution": "Total Annual Premium = ₹12 + ₹330 = ₹342/year",
+              "calculation": "1. PMSBY provides ₹2,00,000 accidental/disability cover at ₹12/year.\n2. PMJJBY provides ₹2,00,000 life cover at ₹330/year for savings account holders aged 18–70 years.\n3. Combining both costs ₹342/year.\n4. PMJDY offers zero-balance savings with inbuilt RuPay card accident (₹1,00,000) and life (₹30,000) cover.",
+              "finalAnswer": "PMSBY: ₹12/yr (₹2,00,000); PMJJBY: ₹330/yr (₹2,00,000); Combined = ₹342/yr; PMJDY = ₹1,00,000 accident + ₹30,000 life cover.",
+              "unit": "₹",
+              "visual_cue": "Summary table of APY (18–40 yrs, pension at 60), PMSBY (₹12), PMJJBY (₹330), PMJDY (₹0 min balance)."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Distinguish between Life Insurance, Fire Insurance, and Marine Insurance on (i) Element, (ii) Insurable Interest timing, and (iii) Surrender Value.",
+              "answer": "(i) Element: Life has both protection and investment; Fire and Marine have only protection. (ii) Insurable Interest: Life = at inception; Fire = both at inception and at loss; Marine = at the time of loss. (iii) Surrender Value: Present in Life Insurance; absent in Fire and Marine Insurance.",
+              "marking_key": "1 mark for each of the 3 bases across all 3 insurance types."
+            },
+            {
+              "question": "Explain the 4 functions of insurance.",
+              "answer": "1. Providing certainty: Removes uncertainty of time and amount of loss by assuring payment. 2. Protection: Compensates losses (cannot stop the event itself). 3. Risk sharing: Loss is shared by all insured members via pooled premiums. 4. Assist in capital formation: Accumulated premium funds are invested in income-generating schemes.",
+              "marking_key": "1 mark for each function (4 marks total)."
+            },
+            {
+              "question": "Differentiate between Whole Life Policy, Endowment Life Assurance Policy, and Annuity Policy.",
+              "answer": "Whole Life Policy: Sum assured is paid only to beneficiaries/heirs on death of the assured. Endowment Policy: Sum assured is paid on attaining a particular age or on earlier death. Annuity Policy: Sum assured is paid after a certain age in monthly, quarterly, half-yearly, or annual instalments for regular post-retirement income.",
+              "marking_key": "1 mark per policy type."
+            },
+            {
+              "question": "What are the three components covered under Marine Insurance?",
+              "answer": "1. Ship or Hull Insurance (damage to the vessel), 2. Cargo Insurance (risks of theft or loss to goods at port or on voyage), and 3. Freight Insurance (reimbursing shipping company if cargo fails to reach destination and freight is unpaid).",
+              "marking_key": "1 mark for each component."
+            }
+          ],
+          "success_criteria": [
+            "Define insurance and state its 4 functions.",
+            "Explain and apply all 7 Principles of Insurance to case scenarios.",
+            "Reproduce the 9-basis comparison of Life, Fire, and Marine insurance.",
+            "Recall the 5 Life Insurance policy types, 8 general insurance policies (including Health/Mediclaim, Burglary, Crop, Sports), and 4 Social Security Schemes."
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4",
+          "title": "Communication Services (Postal & Telecom), Transportation & Warehousing",
+          "description": "Master India Post's financial, mail, and allied services, the 5 Telecom services (Cellular, Fixed line, Cable, VSAT, DTH), Transportation's role, and the 5 Types and 6 Functions of Warehouses.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Postal Services: 22 Postal Circles, Financial, Mail & 7 Allied Facilities",
+            "Telecom Services: Cellular, Fixed Line, Cable, VSAT, DTH",
+            "Transportation: Modes, Hindrance of Place, Golden Quadrilateral & Corridors",
+            "Warehousing: Evolution from Static Storage to Logistical Service Provider",
+            "5 Types of Warehouses: Private, Public, Bonded, Government, Cooperative",
+            "6 Functions of Warehousing: Consolidation, Break the Bulk, Stock Piling, Value Added Services, Price Stabilisation, Financing"
+          ],
+          "subtopics": [
+            "4.6 Communication Services: Postal Services (PDF_PAGE 20–21)",
+            "4.6 Telecom Services: Policy Frameworks & 5 Service Types (PDF_PAGE 21–22)",
+            "4.7 Transportation & Infrastructure (PDF_PAGE 23, 26)",
+            "Warehousing: Modern Automation & 5 Types of Warehouses (PDF_PAGE 25–27)",
+            "Functions of Warehousing (PDF_PAGE 27–28)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Communication Services",
+              "definition": "Services helpful to business for establishing links with the outside world (suppliers, customers, competitors) for efficient, accurate, and fast transmission of ideas and information, classified into postal and telecom services.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "VSAT (Very Small Aperture Terminal)",
+              "definition": "A satellite-based communication service offering businesses and government agencies reliable, uninterrupted communication in urban and rural areas for applications like tele-medicine, newspapers-on-line, market rates, and tele-education.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "DTH (Direct to Home)",
+              "definition": "A satellite-based media service provided by cellular companies where customers receive a bouquet of multiple TV channels directly via a small dish antenna and set-top box without depending on cable operators.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Transportation",
+              "definition": "Freight services together with supporting and auxiliary services by rail, road, air, and sea for movement of goods and international carriage of passengers, removing the hindrance of place.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Warehousing",
+              "definition": "Initially viewed as a static unit for scientific and systematic storage of goods to maintain original quality, value, and usefulness; modern warehouses act as cost-efficient logistical service providers.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Bonded Warehouses",
+              "definition": "Warehouses licensed by the government to accept imported goods prior to payment of tax and customs duty; goods remain 'in bond', can be inspected, graded, removed in parts, or re-exported duty-free (facilitating entrepot trade).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Consolidation (Warehousing)",
+              "definition": "The warehouse receives and consolidates materials/goods from different production plants and dispatches them to a particular customer in a single transportation shipment.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Break the Bulk (Warehousing)",
+              "definition": "Dividing bulk quantities of goods received from production plants into smaller quantities and transporting them according to the requirements of individual clients.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Consolidation with Break the Bulk: Consolidation combines shipments from multiple plants (Plant A, B, C) into one shipment for a customer; Break the Bulk splits one large shipment from Plant A into smaller lots for Customers A, B, C.",
+            "Thinking Bonded Warehouses only serve domestic manufacturers: Bonded warehouses specifically hold imported goods before customs duty is paid and facilitate entrepot (re-export) trade.",
+            "Confusing Media Post with Direct Post: Media Post is corporate branding on postcards, envelopes, aerograms, telegrams, and letterboxes; Direct Post is addressed or unaddressed direct advertising.",
+            "Assuming Cable services are satellite-based: Cable services use licensed terrestrial/cable linkages for one-way media (and emerging two-way voice/data), whereas VSAT and DTH are satellite-based."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Business Studies Ch 4 (Long Answer Q3 — Indian Postal Department)",
+              "pdf_page": 21,
+              "exact_heading": "Postal Services",
+              "problem": "A small-town entrepreneur wants to (a) invest surplus savings safely in a government-backed scheme at the post office, (b) send an urgent parcel to Germany, (c) receive money from a relative in the USA, and (d) pay a Bharti Airtel telephone bill over the counter. Identify the specific postal service for each need.",
+              "given": "India Post's 22 postal circles offering Financial, Mail, and 7 Allied facilities.",
+              "formula": "Postal Service Category → Specific Facility Mapping",
+              "substitution": "(a) Financial facility (PPF/KVP/NSC/MIS/RD/TD); (b) Mail/Allied facility (Speed Post / Registered & Insured Parcel); (c) Allied facility (International Money Transfer); (d) Allied facility (e-bill post).",
+              "calculation": "1. (a) Financial facilities: PPF, Kisan Vikas Patra (KVP), National Savings Certificates (NSC), Monthly Income Scheme, Recurring/Time Deposits.\n2. (b) Speed Post (links 1,000+ destinations in India and 97 countries globally) plus Registration/Insurance for security.\n3. (c) International Money Transfer: Collaboration with Western Union Financial Services (USA) enabling remittance from 185 countries to India.\n4. (d) e-bill post: Counter bill-payment collection for BSNL and Bharti Airtel.",
+              "finalAnswer": "(a) Financial facilities (PPF/KVP/NSC), (b) Speed Post / Insured Parcel, (c) International Money Transfer (Western Union), (d) e-bill post.",
+              "unit": "4 postal services",
+              "visual_cue": "3-pillar India Post map: Financial (PPF/KVP/NSC) | Mail (Parcel/Regd/Insured) | 7 Allied Services."
+            },
+            {
+              "source": "NCERT Class 11 Business Studies Ch 4 (Short Answer Q3 — Telecom Services)",
+              "pdf_page": 22,
+              "exact_heading": "Telecom Services",
+              "problem": "Recommend the most suitable NCERT telecom service for: (a) A rural hospital needing reliable tele-medicine and market-rate updates unaffected by land-line cuts, (b) A household wanting multi-channel TV directly via a dish antenna without cable dependency, and (c) Long-distance corporate voice and data traffic over optical fibre.",
+              "given": "5 NCERT Telecom Services: Cellular mobile, Fixed line, Cable, VSAT, DTH.",
+              "formula": "Business/User Need → Telecom Service Selection",
+              "substitution": "(a) Remote uninterrupted tele-medicine → VSAT; (b) Dish antenna TV without cable → DTH; (c) Optical fibre long-distance traffic → Fixed line services.",
+              "calculation": "1. VSAT (Very Small Aperture Terminal): Satellite-based, reliable and equal/better than land-based services; supports tele-medicine, newspapers-on-line, market rates, and tele-education in remote areas.\n2. DTH (Direct to Home): Satellite-based media received via small dish antenna and set-top box.\n3. Fixed line services: Connected primarily through fibre optic cables across the country for long-distance voice/data traffic.",
+              "finalAnswer": "(a) VSAT services, (b) DTH services, (c) Fixed line services.",
+              "unit": "3 telecom services",
+              "visual_cue": "Compare Land-based (Fixed line, Cable) vs Satellite-based (VSAT, DTH) vs Mobile (Cellular)."
+            },
+            {
+              "source": "NCERT Class 11 Business Studies Ch 4 (Long Answer Q5 — Types & Functions of Warehousing)",
+              "pdf_page": 26,
+              "exact_heading": "Types of Warehouses & Functions of Warehousing",
+              "problem": "An importer brings machinery parts into Mumbai port without ready cash to pay full customs duty and plans to inspect, repackage, and clear the goods in instalments (or re-export part of them). Identify the warehouse type needed and explain three warehousing functions illustrated when goods are also stored seasonally and divided for smaller buyers.",
+              "given": "Unpaid customs duty on imported goods; instalment clearance / re-export; seasonal storage; dividing bulk into smaller lots; repackaging/labelling.",
+              "formula": "Warehouse Type (Bonded) + Warehousing Functions (Stock Piling, Break the Bulk, Value Added Services)",
+              "substitution": "Unpaid duty + inspection/re-export → Bonded warehouse; Seasonal storage → Stock piling; Dividing bulk → Break the bulk; Inspection/repackaging/labelling → Value added services.",
+              "calculation": "1. Warehouse Type: Bonded Warehouse (licensed by government; goods held 'in bond' until duty is paid in instalments; facilitates entrepot trade if re-exported duty-free).\n2. Stock piling: Seasonal storage of goods/raw materials until customer demand arises.\n3. Break the bulk: Dividing bulk quantities into smaller client lots.\n4. Value added services: In-transit mixing, grading, repackaging, and labelling upon buyer inspection.",
+              "finalAnswer": "Bonded Warehouse; functions illustrated are Stock piling, Break the bulk, and Value added services.",
+              "unit": "1 warehouse type + 3 functions",
+              "visual_cue": "NCERT Diagram (PDF_PAGE 27): Consolidation (Plants A,B,C → 1 Customer) vs Break-Bulk (Plant A → Customers A,B,C)."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Distinguish between Public Warehouses, Government Warehouses, and Cooperative Warehouses.",
+              "answer": "Public Warehouses: Licensed by the government to private parties; open to any trader/manufacturer on paying storage fees; offer packaging/labelling and flexibility without fixed cost. Government Warehouses: Fully owned and managed by the government through public sector bodies like FCI, STC, and CWC. Cooperative Warehouses: Set up by marketing or agricultural cooperative societies exclusively for their members.",
+              "marking_key": "1 mark per warehouse type with example/key feature."
+            },
+            {
+              "question": "How does warehousing perform 'Price Stabilisation' and 'Financing'?",
+              "answer": "Price Stabilisation: By adjusting supply with demand—storing excess supply when demand is slack and releasing stock when demand rises—warehouses prevent sharp price fluctuations. Financing: Warehouse owners advance money to goods owners on the security of stored goods and also supply goods on credit terms to customers.",
+              "marking_key": "1.5 marks for Price Stabilisation; 1.5 marks for Financing."
+            },
+            {
+              "question": "Name the two major highway projects mentioned in NCERT under Transportation Infrastructure and state the hindrance removed by transportation.",
+              "answer": "Transportation removes the hindrance of place (making goods available from the place of production to consumers). The two NHAI projects mentioned are the Golden Quadrilateral (connecting Delhi-Kolkata-Chennai-Mumbai) and the North-South, East-West corridors (linking Srinagar to Kanyakumari and Silchar to Porbandar), covering 13,151 km of National Highways.",
+              "marking_key": "1 mark for hindrance of place; 2 marks for Golden Quadrilateral and North-South/East-West corridors."
+            },
+            {
+              "question": "List the 7 allied facilities offered by the Indian Postal Department.",
+              "answer": "1. Greeting post, 2. Media post, 3. Direct post, 4. International Money Transfer (Western Union), 5. Passport facilities (with Ministry of External Affairs), 6. Speed Post (1,000+ Indian destinations, 97 countries), and 7. e-bill post (BSNL & Bharti Airtel).",
+              "marking_key": "0.5 mark for each valid facility (max 3.5 or 3 marks for 6–7 items)."
+            }
+          ],
+          "success_criteria": [
+            "Categorise India Post facilities into Financial, Mail, and 7 Allied services across 22 postal circles.",
+            "Differentiate all 5 Telecom services (Cellular, Fixed line, Cable, VSAT, DTH) with business use cases.",
+            "Explain how Transportation removes the hindrance of place and cite NHAI's Golden Quadrilateral and Corridors.",
+            "Compare all 5 Types of Warehouses and explain all 6 Functions of Warehousing."
+          ]
+        }
+      ]
+    }
+  ]
+}

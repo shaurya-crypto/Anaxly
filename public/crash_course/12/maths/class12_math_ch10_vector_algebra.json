@@ -1,0 +1,473 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 10,
+      "chapter_title": "Vector Algebra",
+      "session_count": 3,
+      "ncert_pdf_filename": "lemh204.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-16",
+          "2027-01-18",
+          "2027-01-19"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Position Vector, Direction Cosines (l² + m² + n² = 1) & DRs",
+          "Types of Vectors, Triangle/Parallelogram Laws & Section Formula",
+          "Scalar (Dot) Product, Orthogonality (a⃗ · b⃗ = 0) & Projection",
+          "Magnitude Identities (|a⃗ ± b⃗|², |a⃗ + b⃗ + c⃗|²) & Cauchy-Schwarz",
+          "Vector (Cross) Product Determinant, Anti-Commutativity & Unit Normal",
+          "Area of Triangle (½|a⃗ × b⃗|) & Parallelogram (|a⃗ × b⃗|)"
+        ],
+        "summary_60s": [
+          "Position vector of P(x, y, z) is r⃗ = xî + yĵ + zk̂ with magnitude |r⃗| = √(x² + y² + z²); unit vector â = a⃗ ÷ |a⃗|; vector joining P₁ to P₂ is P₁P₂⃗ = (x₂ − x₁)î + (y₂ − y₁)ĵ + (z₂ − z₁)k̂. Direction cosines l = cos α = x ÷ r, m = y ÷ r, n = z ÷ r ALWAYS satisfy l² + m² + n² = 1.",
+          "Two vectors are collinear iff b⃗ = λa⃗ (proportional components b₁÷a₁ = b₂÷a₂ = b₃÷a₃). Section formula for R dividing PQ in ratio m : n: Internally r⃗ = (mb⃗ + na⃗) ÷ (m + n); Externally r⃗ = (mb⃗ − na⃗) ÷ (m − n); Midpoint (a⃗ + b⃗) ÷ 2.",
+          "Dot (Scalar) Product: a⃗ · b⃗ = |a⃗||b⃗| cos θ = a₁b₁ + a₂b₂ + a₃b₃ (commutative!). Non-zero a⃗ ⊥ b⃗ ⇔ a⃗ · b⃗ = 0; a⃗ · a⃗ = |a⃗|²; angle cos θ = (a⃗ · b⃗) ÷ (|a⃗||b⃗|).",
+          "Scalar Projection of a⃗ ON b⃗ = (a⃗ · b⃗) ÷ |b⃗| = a⃗ · b̂ (NOTE: divide by the magnitude of the vector you project ONTO!); Projection vector = [(a⃗ · b⃗) ÷ |b⃗|²] b⃗.",
+          "Cross (Vector) Product: a⃗ × b⃗ = |a⃗||b⃗| sin θ n̂ = det([[î, ĵ, k̂], [a₁, a₂, a₃], [b₁, b₂, b₃]]). ANTI-COMMUTATIVE: a⃗ × b⃗ = −(b⃗ × a⃗); non-zero a⃗ ∥ b⃗ ⇔ a⃗ × b⃗ = 0⃗; unit vectors perpendicular to BOTH a⃗ and b⃗ are ±(a⃗ × b⃗) ÷ |a⃗ × b⃗|.",
+          "Geometric Areas: Area of parallelogram with adjacent sides a⃗, b⃗ = |a⃗ × b⃗| (with diagonals d⃗₁, d⃗₂ = (1 ÷ 2)|d⃗₁ × d⃗₂|); Area of triangle with adjacent sides AB⃗, AC⃗ = (1 ÷ 2)|AB⃗ × AC⃗|."
+        ],
+        "flashcards": [
+          {
+            "front": "If a unit vector a⃗ makes angles π ÷ 3 with î, π ÷ 4 with ĵ, and acute angle θ with k̂, find θ and components of a⃗ (Ex 10.4 Q3).",
+            "back": "cos²(π ÷ 3) + cos²(π ÷ 4) + cos²θ = 1 ⇒ 1 ÷ 4 + 1 ÷ 2 + cos²θ = 1 ⇒ cos²θ = 1 ÷ 4 ⇒ cos θ = +1 ÷ 2 (acute!) ⇒ θ = π ÷ 3; components: (1 ÷ 2, 1 ÷ √2, 1 ÷ 2).",
+            "tag": "Direction Cosine Favorite"
+          },
+          {
+            "front": "If a⃗, b⃗, c⃗ are unit vectors with a⃗ + b⃗ + c⃗ = 0⃗, find a⃗ · b⃗ + b⃗ · c⃗ + c⃗ · a⃗ (Ex 10.3 Q13 & Example 29).",
+            "back": "Square |a⃗ + b⃗ + c⃗|² = 0 ⇒ |a⃗|² + |b⃗|² + |c⃗|² + 2(a⃗·b⃗ + b⃗·c⃗ + c⃗·a⃗) = 0 ⇒ 1 + 1 + 1 + 2μ = 0 ⇒ μ = −3 ÷ 2! (For |a⃗|=3, |b⃗|=4, |c⃗|=2: μ = −29 ÷ 2!)",
+            "tag": "Board 3-Marker"
+          },
+          {
+            "front": "If |a⃗| = 3, |b⃗| = 4, |c⃗| = 5 and each is perpendicular to the sum of the other two, find |a⃗ + b⃗ + c⃗| (Misc Example 28).",
+            "back": "|a⃗ + b⃗ + c⃗|² = |a⃗|² + |b⃗|² + |c⃗|² + a⃗·(b⃗+c⃗) + b⃗·(c⃗+a⃗) + c⃗·(a⃗+b⃗) = 9 + 16 + 25 + 0 = 50 ⇒ |a⃗ + b⃗ + c⃗| = √50 = 5√2!",
+            "tag": "Board Favorite"
+          },
+          {
+            "front": "If a⃗ and b⃗ are unit vectors and a⃗ + b⃗ is ALSO a unit vector, find the angle θ between them (Misc Ex Q17).",
+            "back": "|a⃗ + b⃗|² = 1 ⇒ 1 + 1 + 2(1)(1) cos θ = 1 ⇒ cos θ = −1 ÷ 2 ⇒ θ = 2π ÷ 3 (120°)!",
+            "tag": "Board MCQ Favorite"
+          },
+          {
+            "front": "What is the value of î · (ĵ × k̂) + ĵ · (î × k̂) + k̂ · (î × ĵ) (Misc Ex Q18)?",
+            "back": "î · î + ĵ · (−ĵ) + k̂ · k̂ = 1 − 1 + 1 = 1! (Watch the anti-cyclic î × k̂ = −ĵ!)",
+            "tag": "Cyclic Sign Trap"
+          },
+          {
+            "front": "If a⃗ · b⃗ = 0 AND a⃗ × b⃗ = 0⃗, what can you conclude about a⃗ and b⃗ (Ex 10.4 Q6)?",
+            "back": "At least one of a⃗ or b⃗ MUST be the zero vector 0⃗! (Because two non-zero vectors cannot be simultaneously perpendicular AND parallel!)",
+            "tag": "Conceptual Gem"
+          },
+          {
+            "front": "When does |a⃗ · b⃗| = |a⃗ × b⃗| for non-zero vectors a⃗, b⃗ (Misc Ex Q19)?",
+            "back": "|a⃗||b⃗||cos θ| = |a⃗||b⃗| sin θ ⇒ tan θ = 1 ⇒ θ = π ÷ 4 (or 3π ÷ 4, acute answer π ÷ 4).",
+            "tag": "Board MCQ"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find a vector of magnitude 8 units in the direction of 5î − ĵ + 2k̂ (Ex 10.2 Q10).",
+            "answer": "|a⃗| = √(25 + 1 + 4) = √30 ⇒ 8â = (40 ÷ √30)î − (8 ÷ √30)ĵ + (16 ÷ √30)k̂.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "|a⃗| = √30 (0.5m)",
+              "8(5î − ĵ + 2k̂) ÷ √30 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the projection of î + 3ĵ + 7k̂ on 7î − ĵ + 8k̂ (Ex 10.3 Q4).",
+            "answer": "(1(7) + 3(−1) + 7(8)) ÷ √(49 + 1 + 64) = (7 − 3 + 56) ÷ √114 = 60 ÷ √114.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Dot product = 60 (0.5m)",
+              "Divides by |b⃗| = √114 → 60 ÷ √114 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find λ if a⃗ + λb⃗ is perpendicular to c⃗, where a⃗ = 2î + 2ĵ + 3k̂, b⃗ = −î + 2ĵ + k̂, c⃗ = 3î + ĵ (Ex 10.3 Q10).",
+            "answer": "(2 − λ)(3) + (2 + 2λ)(1) + (3 + λ)(0) = 0 ⇒ 6 − 3λ + 2 + 2λ = 0 ⇒ λ = 8.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Sets (a⃗ + λb⃗) · c⃗ = 0 (0.5m)",
+              "λ = 8 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find λ and μ if (2î + 6ĵ + 27k̂) × (î + λĵ + μk̂) = 0⃗ (Ex 10.4 Q5).",
+            "answer": "Cross product zero ⇒ proportional components: 2 ÷ 1 = 6 ÷ λ = 27 ÷ μ ⇒ λ = 3, μ = 27 ÷ 2.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Uses collinearity ratio 2 : 1 (0.5m)",
+              "λ = 3, μ = 27 ÷ 2 (0.5m)"
+            ]
+          },
+          {
+            "question": "If |a⃗| = 3 and |b⃗| = √2 ÷ 3, find θ so that a⃗ × b⃗ is a unit vector (Ex 10.4 Q11).",
+            "answer": "|a⃗ × b⃗| = 3 · (√2 ÷ 3) sin θ = 1 ⇒ sin θ = 1 ÷ √2 ⇒ θ = π ÷ 4.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "√2 sin θ = 1 (0.5m)",
+              "θ = π ÷ 4 (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-16",
+          "title": "Session 1: Vector Fundamentals, Components, Direction Cosines & Section Formula",
+          "description": "Distinguishing types of vectors (Ex 10.1), applying triangle/parallelogram laws, computing unit vectors, direction ratios/cosines, vectors joining two points, collinearity, and internal/external section formulas (Ex 10.2).",
+          "subtopics": [
+            "10.1–10.3 Scalars vs Vectors, Position Vector, Direction Angles/Cosines (l² + m² + n² = 1) & Types of Vectors (Ex 10.1)",
+            "10.4–10.5 Triangle & Parallelogram Addition Laws, Scalar Multiplication & Unit Vector â = a⃗ ÷ |a⃗|",
+            "10.5.1–10.5.2 Components (î, ĵ, k̂), Vector Joining Two Points & Collinearity Test (Examples 4–10)",
+            "10.5.3 Internal & External Section Formula & Right-Angled Triangle Proofs (Examples 11–12, Ex 10.2)"
+          ],
+          "key_concepts": [
+            "Direction Cosines (l, m, n), Direction Ratios & Unit Vectors",
+            "Component Algebra, Two-Point Vectors & Collinearity Check",
+            "Internal & External Section Formula (Ex 10.2 Q15–Q16 & Misc Q8–Q9)"
+          ],
+          "success_criteria": "Student finds DCs of any vector/segment cleanly, constructs vectors of prescribed magnitude along a given direction, proves 3 points collinear and computes division ratios.",
+          "common_misconceptions": [
+            "Assuming two collinear vectors of equal magnitude MUST be equal (FALSE — they can point in OPPOSITE directions: a⃗ and −a⃗! Ex 10.1 Q5 iv).",
+            "Swapping m and n in the section formula: R dividing P(a⃗) to Q(b⃗) in ratio m : n puts m with b⃗ (far point) and n with a⃗ → (mb⃗ ± na⃗) ÷ (m ± n)!"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Direction Cosines (l, m, n)",
+              "definition": "The cosines of the angles α, β, γ that a directed vector r⃗ = xî + yĵ + zk̂ makes with the positive X, Y, Z axes: l = x ÷ |r⃗|, m = y ÷ |r⃗|, n = z ÷ |r⃗|, satisfying l² + m² + n² = 1.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 372,
+              "exact_heading": "Miscellaneous Exercise Q8 (Collinearity & Exact Division Ratio of B on AC)",
+              "problem": "Show that A(1, −2, −8), B(5, 0, −2), and C(11, 3, 7) are collinear, and find the ratio in which B divides AC.",
+              "given": "A(1, −2, −8), B(5, 0, −2), C(11, 3, 7).",
+              "formula": "Compute AB⃗ and BC⃗; show AB⃗ = λ BC⃗ (same ratio across x, y, z) and use |AB⃗| : |BC⃗|.",
+              "substitution": "AB⃗ = (5−1)î + (0+2)ĵ + (−2+8)k̂ = 4î + 2ĵ + 6k̂; BC⃗ = (11−5)î + (3−0)ĵ + (7+2)k̂ = 6î + 3ĵ + 9k̂.",
+              "calculation": "Notice AB⃗ = 2(2î + ĵ + 3k̂) and BC⃗ = 3(2î + ĵ + 3k̂) ⇒ AB⃗ = (2 ÷ 3) BC⃗ with common point B ⇒ A, B, C are collinear! Moreover, 3 AB⃗ = 2 BC⃗ ⇒ B divides AC internally in the ratio 2 : 3.",
+              "finalAnswer": "Collinear; B divides AC internally in ratio 2 : 3.",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Direction Cosines (l, m, n), Direction Ratios & Unit Vectors",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 354,
+                  "type": "proof",
+                  "question": "Prove î + ĵ + k̂ is equally inclined to OX, OY, OZ (Ex 10.2 Q14: cos α = cos β = cos γ = 1 ÷ √3) and show DCs of ANY equally inclined vector are ±(1 ÷ √3, 1 ÷ √3, 1 ÷ √3) (Misc Q11)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Component Algebra, Two-Point Vectors & Collinearity Check",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 355,
+                  "type": "numerical",
+                  "question": "Prove A(3î − 4ĵ − 4k̂), B(2î − ĵ + k̂), C(î − 3ĵ − 5k̂) form a right-angled triangle (Ex 10.2 Q17) and find the girl's net displacement in Misc Ex Q3 (−5÷2 î + 3√3÷2 ĵ)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Internal & External Section Formula (Ex 10.2 Q15–Q16 & Misc Q8–Q9)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 372,
+                  "type": "proof",
+                  "question": "Find R dividing P(2a⃗ + b⃗) and Q(a⃗ − 3b⃗) externally in ratio 1 : 2 (Misc Ex Q9: r⃗ = 3a⃗ + 5b⃗) and prove P is the midpoint of RQ."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Direction Cosines (l, m, n), Direction Ratios & Unit Vectors",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "3d position vector direction angles alpha",
+              "search_video_query": "animated short video direction cosines ratios vector 3d",
+              "diagram_type": "shape",
+              "what_to_make": "Reproduce Fig. 10.3: 3D cuboid from O to P(x, y, z) showing right triangle △OAP (∠OAP = 90°) where cos α = x ÷ r, cos β = y ÷ r, cos γ = z ÷ r and l² + m² + n² = 1."
+            },
+            {
+              "concept_title": "Component Algebra, Two-Point Vectors & Collinearity Check",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "triangle law parallelogram law vector addition",
+              "search_video_query": "animated short video triangle parallelogram law vectors",
+              "diagram_type": "shape",
+              "what_to_make": "Reproduce Figs. 10.8–10.9: Head-to-tail triangle sum a⃗ + b⃗, reversed −b⃗ giving a⃗ − b⃗, and parallelogram diagonal equivalence OA⃗ + OB⃗ = OC⃗."
+            },
+            {
+              "concept_title": "Internal & External Section Formula (Ex 10.2 Q15–Q16 & Misc Q8–Q9)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "vector section formula internal external division",
+              "search_video_query": "section formula in vectors internal external class 12",
+              "diagram_type": "shape",
+              "what_to_make": "Paired diagrams (Figs. 10.16–10.17): Origin O radiating a⃗, b⃗, r⃗ to P, Q, R with internal ratio m : n (r⃗ = (mb⃗ + na⃗) ÷ (m + n)) vs external ratio m : n (r⃗ = (mb⃗ − na⃗) ÷ (m − n))."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-18",
+          "title": "Session 2: Scalar (Dot) Product, Angles, Orthogonality, Projections & Vector Identities",
+          "description": "Computing scalar products algebraically and geometrically, finding angles between vectors and triangle vertices, evaluating scalar & vector projections, decomposing β⃗ = β⃗₁ + β⃗₂ (parallel + perpendicular), and proving magnitude identities (Ex 10.3).",
+          "subtopics": [
+            "10.6.1 Dot Product a⃗ · b⃗ = |a⃗||b⃗| cos θ = a₁b₁ + a₂b₂ + a₃b₃ & Orthogonality Test (Examples 13–15)",
+            "10.6.2 Scalar Projection (a⃗ · b̂) & Parallel + Perpendicular Decomposition (Example 16, Misc Example 30)",
+            "Magnitude Expansion Identities: |a⃗ ± b⃗|², (a⃗ + b⃗)·(a⃗ − b⃗) = |a⃗|² − |b⃗|², Cauchy-Schwarz & Triangle Inequality (Examples 17–20)",
+            "High-Yield Dot-Product Proofs & Word Problems (Ex 10.3 Q1–Q18, Misc Examples 27–29, Misc Ex Q13–Q17)"
+          ],
+          "key_concepts": [
+            "Dot Product, Angle Formula & Perpendicularity Condition (a⃗ · b⃗ = 0)",
+            "Scalar Projection & Orthogonal Decomposition (β⃗ = β⃗₁ + β⃗₂)",
+            "Dot-Product Magnitude Identities (|a⃗ + b⃗ + c⃗|² & |a⃗ ± b⃗|²)"
+          ],
+          "success_criteria": "Student computes angles and projections without swapping 'of' and 'on', decomposes any vector into parallel + perpendicular parts, and expands squared magnitudes effortlessly.",
+          "common_misconceptions": [
+            "Computing angle ∠ABC of triangle ABC using AB⃗ · BC⃗ instead of BA⃗ · BC⃗ (tails MUST meet at vertex B! Using AB⃗ gives the supplementary exterior angle π − ∠ABC — Ex 10.3 Q15!).",
+            "Dividing by |a⃗| instead of |b⃗| when finding the projection of a⃗ ON b⃗."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Scalar (Dot) Product & Projection",
+              "definition": "a⃗ · b⃗ = |a⃗||b⃗| cos θ = a₁b₁ + a₂b₂ + a₃b₃ (a real number); the scalar projection of a⃗ on b⃗ is (a⃗ · b⃗) ÷ |b⃗|.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 371,
+              "exact_heading": "Miscellaneous Example 30 (Decomposing β⃗ = β⃗₁ + β⃗₂ Parallel & Perpendicular to α⃗)",
+              "problem": "Given α⃗ = 3î − ĵ and β⃗ = 2î + ĵ − 3k̂, express β⃗ = β⃗₁ + β⃗₂ where β⃗₁ ∥ α⃗ and β⃗₂ ⊥ α⃗.",
+              "given": "α⃗ = 3î − ĵ, β⃗ = 2î + ĵ − 3k̂.",
+              "formula": "Set β⃗₁ = λα⃗, then β⃗₂ = β⃗ − λα⃗, and solve α⃗ · β⃗₂ = 0 for λ.",
+              "substitution": "β⃗₁ = 3λî − λĵ; β⃗₂ = (2 − 3λ)î + (1 + λ)ĵ − 3k̂. Dot with α⃗: 3(2 − 3λ) + (−1)(1 + λ) + 0 = 0.",
+              "calculation": "6 − 9λ − 1 − λ = 0 ⇒ 5 − 10λ = 0 ⇒ λ = 1 ÷ 2. Therefore β⃗₁ = (3 ÷ 2)î − (1 ÷ 2)ĵ and β⃗₂ = (1 ÷ 2)î + (3 ÷ 2)ĵ − 3k̂. Check sum: β⃗₁ + β⃗₂ = 2î + ĵ − 3k̂ = β⃗ ✓!",
+              "finalAnswer": "β⃗₁ = (3 ÷ 2)î − (1 ÷ 2)ĵ; β⃗₂ = (1 ÷ 2)î + (3 ÷ 2)ĵ − 3k̂",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 362,
+              "exact_heading": "Exercise 10.3 Q15 (Interior Angle ∠ABC of 3D Triangle)",
+              "problem": "Find ∠ABC for triangle with vertices A(1, 2, 3), B(−1, 0, 0), and C(0, 1, 2).",
+              "given": "A(1, 2, 3), B(−1, 0, 0), C(0, 1, 2); vertex is B, so both rays must originate at B: BA⃗ and BC⃗.",
+              "formula": "cos(∠ABC) = (BA⃗ · BC⃗) ÷ (|BA⃗| |BC⃗|).",
+              "substitution": "BA⃗ = (1 − (−1))î + (2 − 0)ĵ + (3 − 0)k̂ = 2î + 2ĵ + 3k̂; BC⃗ = (0 − (−1))î + (1 − 0)ĵ + (2 − 0)k̂ = î + ĵ + 2k̂.",
+              "calculation": "BA⃗ · BC⃗ = 2(1) + 2(1) + 3(2) = 10; |BA⃗| = √(4 + 4 + 9) = √17; |BC⃗| = √(1 + 1 + 4) = √6. Hence cos(∠ABC) = 10 ÷ √102 ⇒ ∠ABC = cos⁻¹(10 ÷ √102).",
+              "finalAnswer": "cos⁻¹(10 ÷ √102)",
+              "unit": "rad"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Dot Product, Angle Formula & Perpendicularity Condition (a⃗ · b⃗ = 0)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 362,
+                  "type": "proof",
+                  "question": "Prove |a⃗|b⃗ + |b⃗|a⃗ is perpendicular to |a⃗|b⃗ − |b⃗|a⃗ for any two non-zero vectors (Ex 10.3 Q11) and prove Misc Ex Q14 (a⃗ + b⃗ + c⃗ is equally inclined to mutually perpendicular equal-magnitude a⃗, b⃗, c⃗)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Scalar Projection & Orthogonal Decomposition (β⃗ = β⃗₁ + β⃗₂)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 372,
+                  "type": "numerical",
+                  "question": "If the dot product of î + ĵ + k̂ with the unit vector along (2î + 4ĵ − 5k̂) + (λî + 2ĵ + 3k̂) equals 1, find λ (Misc Ex Q13: λ = 1!)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Dot-Product Magnitude Identities (|a⃗ + b⃗ + c⃗|² & |a⃗ ± b⃗|²)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 362,
+                  "type": "numerical",
+                  "question": "Find |a⃗| and |b⃗| if (a⃗ + b⃗) · (a⃗ − b⃗) = 8 and |a⃗| = 8|b⃗| (Ex 10.3 Q6: |b⃗| = 2√2 ÷ 3√7, |a⃗| = 16√2 ÷ 3√7) and prove Cauchy-Schwarz & Triangle Inequality (Examples 19–20)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Dot Product, Angle Formula & Perpendicularity Condition (a⃗ · b⃗ = 0)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "angle between vectors tail to tail",
+              "search_video_query": "animated short video dot product angle perpendicular vectors",
+              "diagram_type": "shape",
+              "what_to_make": "Three angle regimes for a⃗ · b⃗: Acute (0 ≤ θ < π÷2 ⇒ a⃗·b⃗ > 0), Right (θ = π÷2 ⇒ a⃗·b⃗ = 0), Obtuse (π÷2 < θ ≤ π ⇒ a⃗·b⃗ < 0), highlighting tail-to-tail alignment at vertex B."
+            },
+            {
+              "concept_title": "Scalar Projection & Orthogonal Decomposition (β⃗ = β⃗₁ + β⃗₂)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "vector projection on line right triangle",
+              "search_video_query": "animated short video projection of vector on line",
+              "diagram_type": "shape",
+              "what_to_make": "Draw Fig. 10.20 + Example 30: Right triangle decomposing β⃗ into horizontal shadow β⃗₁ = λα⃗ along α⃗ and vertical drop β⃗₂ = β⃗ − β⃗₁ perpendicular to α⃗."
+            },
+            {
+              "concept_title": "Dot-Product Magnitude Identities (|a⃗ + b⃗ + c⃗|² & |a⃗ ± b⃗|²)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "vector magnitude dot product identities cheat",
+              "search_video_query": "vector dot product identities class 12 maths",
+              "diagram_type": "table",
+              "what_to_make": "Identity sheet: |a⃗ ± b⃗|² = |a⃗|² + |b⃗|² ± 2a⃗·b⃗; (a⃗ + b⃗)·(a⃗ − b⃗) = |a⃗|² − |b⃗|²; |a⃗ + b⃗ + c⃗|² = ∑|a⃗|² + 2∑a⃗·b⃗; |a⃗ · b⃗| ≤ |a⃗||b⃗|."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-19",
+          "title": "Session 3: Vector (Cross) Product, Perpendicular Unit Vectors & Geometric Areas",
+          "description": "Computing cross products via 3 × 3 determinants, applying right-hand screw rule & anti-commutativity, finding unit vectors perpendicular to two vectors, calculating triangle/parallelogram/rectangle areas, and solving Misc Ex Q10 & Q12.",
+          "subtopics": [
+            "10.6.3 Cross Product Definition (a⃗ × b⃗ = |a⃗||b⃗| sin θ n̂), Right-Hand Rule, Cyclic î, ĵ, k̂ & Anti-Commutativity",
+            "3 × 3 Determinant Formula & Parallelism Condition (a⃗ × b⃗ = 0⃗) (Example 22, Ex 10.4 Q1, Q4–Q8)",
+            "Unit Vector Perpendicular to Both a⃗ and b⃗: ±(a⃗ × b⃗) ÷ |a⃗ × b⃗| & Condition c⃗ · d⃗ = 15 (Example 23, Ex 10.4 Q2, Misc Q12)",
+            "Area of Triangle (½|AB⃗ × AC⃗|), Parallelogram (|a⃗ × b⃗|) & Rectangle (Examples 24–25, Ex 10.4 Q9–Q12, Misc Q10)"
+          ],
+          "key_concepts": [
+            "Cross Product Determinant, Right-Hand Rule & Anti-Commutativity",
+            "Finding Perpendicular Vectors & Scaling via Dot-Product Constraint (Misc Q12)",
+            "Areas of Triangles, Parallelograms & Rectangles Using Cross Product"
+          ],
+          "success_criteria": "Student evaluates 3 × 3 cross-product determinants with zero ĵ-sign slips, remembers ± when finding unit perpendicular vectors, and applies Misc Ex Q12 (d⃗ = λ(a⃗ × b⃗)) cleanly.",
+          "common_misconceptions": [
+            "Forgetting the MINUS sign on the middle ĵ-cofactor when expanding det([[î, ĵ, k̂], [a₁, a₂, a₃], [b₁, b₂, b₃]])!",
+            "Taking cross product of POSITION vectors OA⃗ × OB⃗ instead of EDGE vectors AB⃗ × AC⃗ when given triangle vertices A, B, C (Example 24 & Ex 10.4 Q9!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Vector (Cross) Product",
+              "definition": "For non-zero a⃗, b⃗ with angle θ ∈ [0, π], a⃗ × b⃗ = |a⃗||b⃗| sin θ n̂, where n̂ is the unit vector perpendicular to both a⃗ and b⃗ following the right-hand screw rule.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 372,
+              "exact_heading": "Miscellaneous Exercise Q12 (Board 3/5-Marker: d⃗ ⊥ a⃗, d⃗ ⊥ b⃗, c⃗ · d⃗ = 15)",
+              "problem": "Given a⃗ = î + 4ĵ + 2k̂, b⃗ = 3î − 2ĵ + 7k̂, and c⃗ = 2î − ĵ + 4k̂, find a vector d⃗ perpendicular to both a⃗ and b⃗ such that c⃗ · d⃗ = 15.",
+              "given": "d⃗ ⊥ a⃗ and d⃗ ⊥ b⃗ ⇒ d⃗ is parallel to a⃗ × b⃗, so d⃗ = λ(a⃗ × b⃗).",
+              "formula": "Compute a⃗ × b⃗ by 3 × 3 determinant, substitute d⃗ = λ(a⃗ × b⃗) into c⃗ · d⃗ = 15, solve for λ.",
+              "substitution": "a⃗ × b⃗ = det([[î, ĵ, k̂], [1, 4, 2], [3, −2, 7]]) = î(28 − (−4)) − ĵ(7 − 6) + k̂(−2 − 12) = 32î − ĵ − 14k̂.",
+              "calculation": "d⃗ = λ(32î − ĵ − 14k̂). Plug into c⃗ · d⃗ = 15: λ[2(32) + (−1)(−1) + 4(−14)] = 15 ⇒ λ[64 + 1 − 56] = 15 ⇒ 9λ = 15 ⇒ λ = 5 ÷ 3. Hence d⃗ = (1 ÷ 3)(160î − 5ĵ − 70k̂).",
+              "finalAnswer": "(1 ÷ 3)(160î − 5ĵ − 70k̂)",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 372,
+              "exact_heading": "Miscellaneous Exercise Q10 (Parallelogram Diagonal Unit Vector & Area)",
+              "problem": "Two adjacent sides of a parallelogram are a⃗ = 2î − 4ĵ + 5k̂ and b⃗ = î − 2ĵ − 3k̂. Find the unit vector parallel to its diagonal and its area.",
+              "given": "Adjacent sides a⃗ = 2î − 4ĵ + 5k̂, b⃗ = î − 2ĵ − 3k̂.",
+              "formula": "Diagonal d⃗ = a⃗ + b⃗ → unit vector d̂ = d⃗ ÷ |d⃗|; Area = |a⃗ × b⃗|.",
+              "substitution": "d⃗ = 3î − 6ĵ + 2k̂ ⇒ |d⃗| = √(9 + 36 + 4) = 7. a⃗ × b⃗ = det([[î, ĵ, k̂], [2, −4, 5], [1, −2, −3]]).",
+              "calculation": "Unit diagonal vector d̂ = (3 ÷ 7)î − (6 ÷ 7)ĵ + (2 ÷ 7)k̂. Cross product = î(12 − (−10)) − ĵ(−6 − 5) + k̂(−4 − (−4)) = 22î + 11ĵ + 0k̂ = 11(2î + ĵ) ⇒ Area = 11√(4 + 1) = 11√5 sq units.",
+              "finalAnswer": "d̂ = (3÷7)î − (6÷7)ĵ + (2÷7)k̂; Area = 11√5 sq units",
+              "unit": "sq units"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Cross Product Determinant, Right-Hand Rule & Anti-Commutativity",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 368,
+                  "type": "proof",
+                  "question": "Prove (a⃗ − b⃗) × (a⃗ + b⃗) = 2(a⃗ × b⃗) using distributivity & anti-commutativity (Ex 10.4 Q4), and give a non-zero counterexample showing a⃗ × b⃗ = 0⃗ does NOT force a⃗ = 0⃗ or b⃗ = 0⃗ (Q8)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Finding Perpendicular Vectors & Scaling via Dot-Product Constraint (Misc Q12)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 368,
+                  "type": "numerical",
+                  "question": "Find a unit vector perpendicular to both a⃗ + b⃗ and a⃗ − b⃗ for a⃗ = 3î + 2ĵ + 2k̂ and b⃗ = î + 2ĵ − 2k̂ (Ex 10.4 Q2: ±(2÷3 î − 2÷3 ĵ − 1÷3 k̂))."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Areas of Triangles, Parallelograms & Rectangles Using Cross Product",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 368,
+                  "type": "numerical",
+                  "question": "Find the area of △ABC with A(1, 1, 2), B(2, 3, 5), C(1, 5, 5) (Ex 10.4 Q9: √61 ÷ 2 sq units) and the rectangle ABCD in Ex 10.4 Q12 (Area = 2 sq units)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Cross Product Determinant, Right-Hand Rule & Anti-Commutativity",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "right hand rule cyclic cross product",
+              "search_video_query": "animated short video cross product right hand rule",
+              "diagram_type": "shape",
+              "what_to_make": "Cyclic circle î → ĵ → k̂ → î (clockwise = +, counterclockwise = −) beside Fig. 10.23 showing a⃗ × b⃗ pointing up along +n̂ and b⃗ × a⃗ pointing down along −n̂."
+            },
+            {
+              "concept_title": "Finding Perpendicular Vectors & Scaling via Dot-Product Constraint (Misc Q12)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "perpendicular vector cross product scalar constraint",
+              "search_video_query": "unit vector perpendicular to two vectors class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "3-step workflow: Compute n⃗ = a⃗ × b⃗ → If unit vector needed: ±n⃗ ÷ |n⃗| | If c⃗ · d⃗ = k given: set d⃗ = λn⃗, solve λ(c⃗ · n⃗) = k, multiply back!"
+            },
+            {
+              "concept_title": "Areas of Triangles, Parallelograms & Rectangles Using Cross Product",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "parallelogram triangle area cross product base",
+              "search_video_query": "area of triangle parallelogram cross product class 12",
+              "diagram_type": "shape",
+              "what_to_make": "Reproduce Figs. 10.26–10.27: Triangle ABC (height |a⃗| sin θ → Area = ½|a⃗ × b⃗|) beside Parallelogram ABCD (Area = |a⃗ × b⃗|)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -279,15 +279,6 @@ export function TokenStoreView({
         <DashCard tone="primary" size="lg" className="overflow-hidden">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-white/85">
-                <span className="rounded-md bg-white/15 px-2.5 py-1">
-                  {crashActive
-                    ? `${CRASH_COURSE_FREE_TOKENS} free tokens included with Crash Course`
-                    : `${CRASH_COURSE_FREE_TOKENS} tokens included on Crash Course enrollment`}
-                </span>
-                <span className="text-white/70">· Purchased tokens never expire</span>
-              </div>
-
               <div className="space-y-2.5">
                 <h2
                   id="token-store-heading"
@@ -295,14 +286,6 @@ export function TokenStoreView({
                 >
                   Pay only for what tools cost to run
                 </h2>
-                <p className="max-w-prose text-sm leading-relaxed text-white/80 sm:text-base">
-                  Light tools like flashcards and rapid revision use 1 token, full papers use 3 to 5 tokens,
-                  and asking the 1-on-1 AI tutor to teach any tool output live on the chalkboard costs{' '}
-                  <strong className="font-semibold text-white">
-                    {LIVE_TOOL_EXPLANATION_TOKENS_PER_MIN} token per minute
-                  </strong>
-                  . Daily scheduled Crash Course classes stay included with zero token burn.
-                </p>
               </div>
 
               {userId ? (
@@ -313,10 +296,6 @@ export function TokenStoreView({
                       {balance.toLocaleString('en-IN')} <span className="text-base font-sans font-normal text-white/80">tokens</span>
                     </p>
                   </div>
-                  <div className="h-8 w-px bg-white/20" aria-hidden="true" />
-                  <p className="text-xs leading-snug text-white/85 tabular-nums">
-                    Worth up to {balance.toLocaleString('en-IN')} mins of live tool explanation
-                  </p>
                 </div>
               ) : (
                 <Link
@@ -355,7 +334,6 @@ export function TokenStoreView({
         <SectionHeader
           as="h3"
           title={<span id="token-packs-heading">Study token packs</span>}
-          description="One-time INR top-ups powered by Razorpay (UPI, cards, and netbanking). Credited immediately to your account."
         />
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -375,9 +353,6 @@ export function TokenStoreView({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <h4 className="font-editorial text-xl text-ink-primary">{pack.name}</h4>
-                      <p className="mt-0.5 text-xs font-medium text-ink-muted tabular-nums">
-                        {pack.perTokenInr} / token
-                      </p>
                     </div>
                     {(pack.savingsBadge || pack.popular) && (
                       <span className="shrink-0 rounded-md bg-accent-warm-soft px-2 py-0.5 text-xs font-semibold text-accent-warm-hover">
@@ -397,8 +372,6 @@ export function TokenStoreView({
                       ₹{pack.priceInr.toLocaleString('en-IN')}
                     </span>
                   </div>
-
-                  <p className="text-xs leading-relaxed text-ink-secondary">{pack.summary}</p>
 
                   <ul className="space-y-1.5 text-xs text-ink-secondary">
                     {pack.studyEquivalents.map((item) => (
@@ -442,187 +415,6 @@ export function TokenStoreView({
         </div>
       </section>
 
-      {/* 3. INTERACTIVE WEEKLY STUDY TOKEN ESTIMATOR */}
-      <section aria-labelledby="token-estimator-heading">
-        <DashCard size="md" className="space-y-5">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-4">
-            <div>
-              <h3 id="token-estimator-heading" className="font-editorial text-2xl text-ink-primary">
-                Monthly revision &amp; live doubt estimator
-              </h3>
-              <p className="mt-1 text-sm text-ink-secondary">
-                Estimate tokens across your CBSE, ICSE, or IB Maths &amp; Science study routine.
-              </p>
-            </div>
-            <div className="rounded-xl border border-border-subtle bg-canvas px-4 py-2.5 text-right">
-              <p className="text-xs text-ink-muted">Estimated total</p>
-              <p className="font-editorial text-2xl font-semibold tabular-nums text-primary">
-                {estimatedNeededTokens} tokens · fits {recommendedPack.name}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                id: 'est-decks',
-                label: 'Flashcards / Revision decks',
-                rate: '1 token each',
-                value: estDecks,
-                min: 0,
-                max: 30,
-                onChange: setEstDecks,
-              },
-              {
-                id: 'est-papers',
-                label: 'Chapter practice papers',
-                rate: '3 tokens each',
-                value: estPapers,
-                min: 0,
-                max: 15,
-                onChange: setEstPapers,
-              },
-              {
-                id: 'est-mocks',
-                label: '3-hour full mock tests',
-                rate: '5 tokens each',
-                value: estMocks,
-                min: 0,
-                max: 8,
-                onChange: setEstMocks,
-              },
-              {
-                id: 'est-live',
-                label: 'Live tool explanation minutes',
-                rate: '1 token / min',
-                value: estLiveMins,
-                min: 0,
-                max: 120,
-                onChange: setEstLiveMins,
-              },
-            ].map((ctrl) => (
-              <div key={ctrl.id} className="space-y-2 rounded-xl border border-border-subtle bg-canvas p-4">
-                <div className="flex items-baseline justify-between gap-2">
-                  <label htmlFor={ctrl.id} className="text-xs font-medium text-ink-primary">
-                    {ctrl.label}
-                  </label>
-                  <span className="text-xs text-ink-muted tabular-nums">{ctrl.rate}</span>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <input
-                    id={ctrl.id}
-                    type="range"
-                    min={ctrl.min}
-                    max={ctrl.max}
-                    value={ctrl.value}
-                    onChange={(e) => ctrl.onChange(Number(e.target.value))}
-                    className="w-full cursor-pointer accent-primary"
-                  />
-                  <span className="w-9 text-right text-sm font-semibold tabular-nums text-ink-primary">
-                    {ctrl.value}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </DashCard>
-      </section>
-
-      {/* 4. TOOL RATE CARD + LIVE ACCOUNT LEDGER */}
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <DashCard size="md" className="space-y-4 lg:col-span-7">
-          <SectionHeader
-            as="h3"
-            title="Transparent token rates by tool level"
-            description="What each tool costs to create, plus 1 token per minute when the AI tutor explains it live."
-          />
-
-          <div className="divide-y divide-border-subtle">
-            <div className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
-              <div>
-                <p className="font-medium text-ink-primary">Scheduled Crash Course live classes</p>
-                <p className="text-xs text-ink-muted">45-day daily 1-on-1 syllabus classes &amp; whiteboard</p>
-              </div>
-              <span className="rounded-md bg-accent-sage-soft px-2.5 py-1 text-xs font-semibold text-accent-sage">
-                Included · 0 tokens
-              </span>
-            </div>
-
-            {STUDY_TOOLS_CATALOG.map((tool) => {
-              const rate = TOOL_TOKEN_COSTS[tool.slug]
-              return (
-                <div
-                  key={tool.slug}
-                  className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
-                >
-                  <div className="min-w-0">
-                    <p className="font-medium text-ink-primary">{tool.title}</p>
-                    <p className="text-xs text-ink-muted">{tool.metaLabel}</p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2 text-xs tabular-nums">
-                    <span className="rounded-md border border-border-subtle bg-canvas px-2 py-1 font-semibold text-ink-primary">
-                      {rate.slug === 'sketch-pad'
-                        ? 'Free · scan 1 token'
-                        : rate.generateTokens === 0
-                        ? 'Free'
-                        : `${rate.generateTokens} ${rate.generateTokens === 1 ? 'token' : 'tokens'}`}
-                    </span>
-                    <span className="rounded-md bg-canvas-soft px-2 py-1 text-ink-secondary">
-                      Live +{rate.liveTokensPerMin}/min
-                    </span>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </DashCard>
-
-        <DashCard size="md" className="space-y-4 lg:col-span-5">
-          <SectionHeader
-            as="h3"
-            title="Token account activity"
-            description="Verified credits and live tool deductions in your account database."
-          />
-
-          {!userId ? (
-            <div className="rounded-xl border border-border-subtle bg-canvas p-5 text-sm text-ink-secondary">
-              Sign in to view your token grants, Razorpay receipts, and live tool usage history.
-            </div>
-          ) : transactions.length === 0 ? (
-            <div className="rounded-xl border border-border-subtle bg-canvas p-5 text-sm text-ink-secondary">
-              No token transactions recorded yet. Use any study tool or buy a token pack above.
-            </div>
-          ) : (
-            <ul className="divide-y divide-border-subtle">
-              {transactions.map((tx) => {
-                const label = formatTransactionLabel(tx)
-                const positive = tx.token_delta > 0
-                return (
-                  <li key={tx.id} className="flex items-center justify-between gap-3 py-3 text-sm">
-                    <div className="min-w-0">
-                      <p className="truncate font-medium text-ink-primary">{label.title}</p>
-                      <p className="truncate text-xs text-ink-muted">
-                        {label.subtitle} ·{' '}
-                        {new Date(tx.created_at).toLocaleDateString('en-IN', {
-                          day: 'numeric',
-                          month: 'short',
-                        })}
-                      </p>
-                    </div>
-                    <span
-                      className={`shrink-0 font-mono text-sm font-semibold tabular-nums ${
-                        positive ? 'text-accent-sage' : 'text-ink-primary'
-                      }`}
-                    >
-                      {positive ? `+${tx.token_delta}` : tx.token_delta}
-                    </span>
-                  </li>
-                )
-              })}
-            </ul>
-          )}
-        </DashCard>
-      </section>
     </div>
   )
 }

@@ -20,6 +20,7 @@ export interface ProgramEntitlementSummary {
   crashCoursePlan?: string | null
   hasMainPaidPlan?: boolean
   mainPlan?: string | null
+  testUnlockAll?: boolean
 }
 
 export interface ModuleAccessResult {
@@ -100,9 +101,19 @@ export function evaluateCrashDayUnlock(opts: {
   purchasedClassLevel?: string | null
   targetClassLevel?: string | null
   todayIso?: string
+  unlockAllCrashDays?: boolean
 }): { unlocked: boolean; reason: AccessDeniedReason; isFreeDay1: boolean; message: string } {
   const todayIso = opts.todayIso || todayIST()
   const isFreeDay1 = opts.dayNumber === 1
+
+  if (opts.unlockAllCrashDays) {
+    return {
+      unlocked: true,
+      reason: 'ok',
+      isFreeDay1,
+      message: 'Test mode: all crash course classes unlocked',
+    }
+  }
 
   if (todayIso < opts.date) {
     return {
@@ -244,6 +255,7 @@ export function evaluateModuleClassAccess(opts: {
     purchasedClassLevel: opts.entitlement?.lockedClassLevel,
     targetClassLevel: effectiveClass,
     todayIso,
+    unlockAllCrashDays: Boolean(opts.entitlement?.testUnlockAll),
   })
 
   return {

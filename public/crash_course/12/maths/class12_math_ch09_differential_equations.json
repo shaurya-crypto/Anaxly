@@ -1,0 +1,486 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Mid-Term",
+      "chapter_number": 9,
+      "chapter_title": "Differential Equations",
+      "session_count": 3,
+      "ncert_pdf_filename": "lemh203.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-13",
+          "2027-01-14",
+          "2027-01-15"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Order & Degree (Polynomial-in-Derivatives Test)",
+          "General vs Particular Solution & Verification",
+          "Variable Separable Method & Growth/Curve Applications",
+          "Homogeneous DEs (y = vx & x = vy)",
+          "Linear DEs Type I: dy/dx + Py = Q (Integrating Factor exp(∫P dx))",
+          "Linear DEs Type II: dx/dy + P₁x = Q₁ & Exact Differential Forms"
+        ],
+        "summary_60s": [
+          "Order = order of highest derivative present (always a positive integer); Degree = highest power of the highest-order derivative ONLY when the DE is a polynomial equation in derivatives (degree is NOT DEFINED if any derivative sits inside sin(y′), exp(y′), log(y′), etc. — note sin y or eˣ is FINE!).",
+          "Number of arbitrary constants in the GENERAL solution of an n-th order DE = n; in ANY PARTICULAR solution = 0! (Ex 9.2 Q11–Q12.)",
+          "Method 1 — Variable Separable (9.4.1): Separate as [1 ÷ h(y)] dy = g(x) dx and integrate both sides (+ C). Models continuous compound interest (dP/dt = rP ÷ 100), bacterial growth, balloon inflation, and tangent-slope curves.",
+          "Method 2 — Homogeneous DE (9.4.2): When dy/dx = F(x, y) satisfies F(λx, λy) = λ⁰ F(x, y) (same total degree in every term, or function of y ÷ x), put y = vx ⇒ dy/dx = v + x(dv/dx), separate v and x, integrate, and restore v = y ÷ x. Use x = vy when exp(x ÷ y) or cos(x ÷ y) appears!",
+          "Method 3 — First-Order Linear DE (9.4.3): Standard form dy/dx + P(x)y = Q(x) → Integrating Factor IF = exp(∫P dx) → General Solution: y · (IF) = ∫(Q · IF) dx + C. Always make the coefficient of dy/dx equal to 1 FIRST!",
+          "Linear Type II (flipped): dx/dy + P₁(y)x = Q₁(y) → IF = exp(∫P₁ dy) → Solution: x · (IF) = ∫(Q₁ · IF) dy + C (life-saver whenever dy/dx is nonlinear in y yet dx/dy is linear in x, e.g., (tan⁻¹y − x) dy = (1 + y²) dx!)."
+        ],
+        "flashcards": [
+          {
+            "front": "Find Order and Degree of: (a) y‴ + 2(y″)² + sin y = 0 vs (b) (y″)³ + (y′)² + sin(y′) + 1 = 0 (Ex 9.1 Q10–Q11).",
+            "back": "(a) Order = 3, Degree = 1 (sin y is a function of y, NOT of a derivative!). (b) Order = 2, Degree = NOT DEFINED (sin(y′) makes it non-polynomial in derivatives!).",
+            "tag": "Board MCQ Favorite"
+          },
+          {
+            "front": "How many arbitrary constants appear in (a) the general solution of a 4th-order DE, and (b) a particular solution of a 3rd-order DE (Ex 9.2 Q11–Q12)?",
+            "back": "(a) 4 (equals order); (b) 0 (ALL particular solutions have ZERO arbitrary constants!).",
+            "tag": "Guaranteed 1-Marker"
+          },
+          {
+            "front": "When a homogeneous DE contains exp(x ÷ y) or log(x ÷ y), which substitution saves you from impossible integrals?",
+            "back": "Rewrite as dx/dy = h(x ÷ y) and substitute x = vy ⇒ dx/dy = v + y(dv/dy) (Example 12, Ex 9.4 Q10 & Q16)!",
+            "tag": "Homogeneous Trick"
+          },
+          {
+            "front": "Find the Integrating Factor (IF) of: (a) x(dy/dx) − y = 2x² (Ex 9.5 Q18) and (b) (1 − y²)(dx/dy) + yx = ay (Ex 9.5 Q19).",
+            "back": "(a) Divide by x: P = −1 ÷ x ⇒ IF = exp(−log x) = 1 ÷ x. (b) Divide by (1 − y²): P₁ = y ÷ (1 − y²) ⇒ ∫P₁ dy = −(1 ÷ 2) log(1 − y²) ⇒ IF = 1 ÷ √(1 − y²)!",
+            "tag": "IF Board MCQs"
+          },
+          {
+            "front": "Spot why (tan⁻¹y − x) dy = (1 + y²) dx (Misc Example 22) is EASY to solve.",
+            "back": "Divide by (1 + y²) dy to form Linear Type II in x: dx/dy + x ÷ (1 + y²) = tan⁻¹y ÷ (1 + y²) ⇒ IF = exp(tan⁻¹y) ⇒ x = tan⁻¹y − 1 + C exp(−tan⁻¹y)!",
+            "tag": "Linear Type II"
+          },
+          {
+            "front": "What is the general solution of dy/dx = exp(x + y) (Ex 9.3 Q23)?",
+            "back": "Separate: e⁻ʸ dy = eˣ dx ⇒ −e⁻ʸ = eˣ + C₁ ⇒ eˣ + e⁻ʸ = C.",
+            "tag": "Variable Separable MCQ"
+          },
+          {
+            "front": "Why must you divide out the leading coefficient before reading P(x) in a linear DE?",
+            "back": "In x(dy/dx) + 2y = x², P(x) is 2 ÷ x (NOT 2!). Using P = 2 gives the wrong IF e²ˣ instead of the true IF x² (Example 15).",
+            "tag": "Classic IF Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Find the order and degree of (ds/dt)⁴ + 3s(d²s/dt²) = 0 (Ex 9.1 Q3).",
+            "answer": "Highest derivative is d²s/dt² (order = 2); its power is 1 (degree = 1 — ignore power 4 on lower derivative ds/dt!).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Order = 2 (0.5m)",
+              "Degree = 1 (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the general solution of dy/dx = (1 + y²) ÷ (1 + x²) (Example 5).",
+            "answer": "∫ dy ÷ (1 + y²) = ∫ dx ÷ (1 + x²) ⇒ tan⁻¹y = tan⁻¹x + C.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Separates variables cleanly (0.5m)",
+              "tan⁻¹y = tan⁻¹x + C (0.5m)"
+            ]
+          },
+          {
+            "question": "Find the Integrating Factor of dy/dx + y cot x = 2x + x² cot x (Example 17).",
+            "answer": "P = cot x ⇒ ∫cot x dx = log|sin x| ⇒ IF = exp(log|sin x|) = sin x.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identifies P = cot x (0.5m)",
+              "IF = sin x (0.5m)"
+            ]
+          },
+          {
+            "question": "Solve (y dx − x dy) ÷ y = 0 (Misc Ex Q13).",
+            "answer": "y dx = x dy ⇒ dy ÷ y = dx ÷ x ⇒ log|y| = log|x| + log|C| ⇒ y = Cx.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Separates dy ÷ y = dx ÷ x (0.5m)",
+              "y = Cx (0.5m)"
+            ]
+          },
+          {
+            "question": "Solve eˣ dy + (y eˣ + 2x) dx = 0 (Misc Ex Q15).",
+            "answer": "Rewrite as d(y eˣ) + 2x dx = 0 (or linear dy/dx + y = −2x e⁻ˣ with IF = eˣ) ⇒ y eˣ + x² = C.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "IF = eˣ or exact differential d(y eˣ) (0.5m)",
+              "y eˣ + x² = C (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "scheduled_date": "2027-01-13",
+          "title": "Session 1: Order, Degree, Solution Verification & Variable Separable DEs",
+          "description": "Determining order and degree cleanly (Ex 9.1), verifying explicit and implicit general/particular solutions (Ex 9.2), and solving variable-separable equations including exponential growth and geometric curve problems (Ex 9.3).",
+          "subtopics": [
+            "9.1–9.2 Order & Degree (Polynomial-in-Derivatives Criterion, Example 1, Ex 9.1)",
+            "9.3 General Solution (n Constants) vs Particular Solution (0 Constants) & Verification (Examples 2–3, Ex 9.2)",
+            "9.4.1 Variable Separable Method: General & Particular Solutions (Examples 4–8, Ex 9.3 Q1–Q16)",
+            "Applied Variable-Separable Word Problems: Bank Interest, Bacteria Growth & Tangent Curves (Example 9, Ex 9.3 Q17–Q23)"
+          ],
+          "key_concepts": [
+            "Order, Degree & Arbitrary Constant Count Rules (Ex 9.1–9.2)",
+            "Variable Separable DEs: General & Particular Solutions (Ex 9.3 Q1–Q16)",
+            "Growth Models & Geometric Curve Differential Equations (Ex 9.3 Q17–Q22)"
+          ],
+          "success_criteria": "Student identifies order/degree without falling for sin(y′) vs sin(y) traps, verifies implicit solutions cleanly, separates variables, and computes C from initial conditions accurately.",
+          "common_misconceptions": [
+            "Reading the degree from the highest power anywhere in the equation instead of the power of the HIGHEST-ORDER derivative (in Ex 9.1 Q3, (ds/dt)⁴ has power 4, yet order is 2 and degree is 1!).",
+            "Forgetting to include arbitrary constant C BEFORE exponentiating (writing y = eˣ + C instead of y = C eˣ when log y = x + C₁!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Order & Degree of an ODE",
+              "definition": "Order is the order of the highest derivative present; degree (defined ONLY when the DE is a polynomial in derivatives) is the highest positive integer power of that highest-order derivative.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 308,
+              "exact_heading": "Example 6 & Exercise 9.3 Q16 (Particular Solution via Variable Separation)",
+              "problem": "For xy(dy/dx) = (x + 2)(y + 2), find the solution curve passing through (1, −1).",
+              "given": "xy(dy/dx) = (x + 2)(y + 2); initial point (1, −1).",
+              "formula": "Separate into [y ÷ (y + 2)] dy = [(x + 2) ÷ x] dx and split both fractions before integrating.",
+              "substitution": "[1 − 2 ÷ (y + 2)] dy = (1 + 2 ÷ x) dx.",
+              "calculation": "Integrate: y − 2 log|y + 2| = x + 2 log|x| + C ⇒ y − x − 2 = log[x²(y + 2)²] + C′ (let's plug (1, −1) directly into y − 2 log|y + 2| = x + 2 log|x| + C: −1 − 2 log(1) = 1 + 2 log(1) + C ⇒ C = −2). Thus y − x + 2 = log[x²(y + 2)²].",
+              "finalAnswer": "y − x + 2 = log[x²(y + 2)²]",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 312,
+              "exact_heading": "Exercise 9.3 Q22 (Bacterial Culture Exponential Growth Model)",
+              "problem": "A bacteria culture starts at 1,00,000 and increases by 10% in 2 hours. If growth rate is proportional to present count, find the time to reach 2,00,000.",
+              "given": "dN/dt = kN; N(0) = 1,00,000; N(2) = 1,10,000; target N(T) = 2,00,000.",
+              "formula": "∫ dN ÷ N = ∫ k dt ⇒ N(t) = N₀ eᵏᵗ.",
+              "substitution": "At t = 2: 1,10,000 = 1,00,000 e²ᵏ ⇒ e²ᵏ = 11 ÷ 10 ⇒ k = (1 ÷ 2) log(11 ÷ 10).",
+              "calculation": "At t = T: 2,00,000 = 1,00,000 eᵏᵀ ⇒ eᵏᵀ = 2 ⇒ kT = log 2 ⇒ T = log 2 ÷ [(1 ÷ 2) log(11 ÷ 10)] = 2 log 2 ÷ log(11 ÷ 10) hours.",
+              "finalAnswer": "2 log 2 ÷ log(11 ÷ 10)",
+              "unit": "hours"
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Order, Degree & Arbitrary Constant Count Rules (Ex 9.1–9.2)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 306,
+                  "type": "proof",
+                  "question": "Verify that xy = log y + C solves y′ = y² ÷ (1 − xy) (Ex 9.2 Q7) and x + y = tan⁻¹y solves y²y′ + y² + 1 = 0 (Q9)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Variable Separable DEs: General & Particular Solutions (Ex 9.3 Q1–Q16)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 311,
+                  "type": "numerical",
+                  "question": "Find particular solutions for (x³ + x² + x + 1)(dy/dx) = 2x² + x with y(0) = 1 (Ex 9.3 Q11 — factor denominator (x + 1)(x² + 1) & use partial fractions!) and Misc Example 20 (log(dy/dx) = 3x + 4y)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Growth Models & Geometric Curve Differential Equations (Ex 9.3 Q17–Q22)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 311,
+                  "type": "competency",
+                  "question": "A spherical balloon inflates at constant volume rate (r = 3 at t = 0, r = 6 at t = 3 s); find r(t) (Ex 9.3 Q19: (63t + 27)¹⁄³), and solve Ex 9.3 Q18 (curve through (−2, 1))."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Order, Degree & Arbitrary Constant Count Rules (Ex 9.1–9.2)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "order and degree of differential equation",
+              "search_video_query": "animated short video order and degree differential equations",
+              "diagram_type": "table",
+              "what_to_make": "Trap-busting table contrasting 5 classic DEs: (ds/dt)⁴ + 3s(d²s/dt²) = 0 (2, 1), y″ + 2y′ + sin y = 0 (2, 1), y′ + sin(y′) = 0 (1, Undefined), y‴ + y² + exp(y′) = 0 (3, Undefined)."
+            },
+            {
+              "concept_title": "Variable Separable DEs: General & Particular Solutions (Ex 9.3 Q1–Q16)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "family of integral curves particular solution",
+              "search_video_query": "general versus particular solution differential equation graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot family y = x² + log|x| + C (Example 7) for C = −2, 0, 2 (parallel vertical shifts), highlighting the unique particular curve C = 0 passing through (1, 1)."
+            },
+            {
+              "concept_title": "Growth Models & Geometric Curve Differential Equations (Ex 9.3 Q17–Q22)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "exponential growth curve doubling time bank",
+              "search_video_query": "variable separable exponential growth applications class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot Example 9 compound growth P(t) = 1000 exp(t ÷ 20) from t = 0 to 20 years, marking initial (0, 1000) and doubling point (20 log 2 ≈ 13.86 yr, 2000)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "scheduled_date": "2027-01-14",
+          "title": "Session 2: Homogeneous Differential Equations (y = vx & x = vy)",
+          "description": "Proving degree-0 homogeneity via F(λx, λy) = λ⁰F(x, y), converting homogeneous DEs into separable equations using y = vx or x = vy, and solving all trigonometric and exponential homogeneous DEs (Examples 10–13, Ex 9.4 & Misc Example 21).",
+          "subtopics": [
+            "9.4.2 Testing Homogeneity of Degree 0: F(λx, λy) = λ⁰ F(x, y) (or g(y ÷ x) / h(x ÷ y))",
+            "Standard Substitution y = vx ⇒ dy/dx = v + x(dv/dx) (Examples 10–11, 13, Ex 9.4 Q1–Q9, Q11–Q15)",
+            "Flipped Substitution x = vy ⇒ dx/dy = v + y(dv/dy) for exp(x ÷ y) Forms (Example 12, Ex 9.4 Q10, Q16)",
+            "High-Yield Miscellaneous Homogeneous DEs (Misc Example 21, Misc Ex Q3, Q8)"
+          ],
+          "key_concepts": [
+            "Proving Degree-0 Homogeneity & Choosing y = vx vs x = vy",
+            "Solving Algebraic & Trigonometric Homogeneous DEs (y = vx)",
+            "Solving Exponential Homogeneous DEs via Flipped x = vy (Example 12, Ex 9.4 Q10)"
+          ],
+          "success_criteria": "Student always writes the formal 1-line proof F(λx, λy) = λ⁰F(x, y) (earns 1 board mark!), chooses x = vy whenever x ÷ y sits inside exp(x ÷ y) or trig/log, and substitutes back v = y ÷ x (or x ÷ y) before finding C.",
+          "common_misconceptions": [
+            "Skipping the 'show that the DE is homogeneous' verification step when explicitly asked in the question (costs 1 board mark!).",
+            "Leaving the final answer in terms of v instead of restoring v = y ÷ x (or x ÷ y)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Homogeneous Differential Equation",
+              "definition": "A first-order DE dy/dx = F(x, y) (or dx/dy = F(x, y)) where F(λx, λy) = λ⁰ F(x, y) = F(x, y) for all λ ≠ 0.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 321,
+              "exact_heading": "Exercise 9.4 Q10 (Flipped Homogeneous DE with exp(x ÷ y))",
+              "problem": "Show that (1 + exp(x ÷ y)) dx + exp(x ÷ y)(1 − x ÷ y) dy = 0 is homogeneous and solve it.",
+              "given": "dx/dy = −exp(x ÷ y)(1 − x ÷ y) ÷ [1 + exp(x ÷ y)] = F(x, y).",
+              "formula": "F(λx, λy) = λ⁰ F(x, y) ⇒ homogeneous of degree 0; substitute x = vy ⇒ dx/dy = v + y(dv/dy).",
+              "substitution": "v + y(dv/dy) = [eᵛ(v − 1)] ÷ (1 + eᵛ) ⇒ y(dv/dy) = [v eᵛ − eᵛ − v − v eᵛ] ÷ (1 + eᵛ) = −(v + eᵛ) ÷ (1 + eᵛ).",
+              "calculation": "Separate: [(1 + eᵛ) ÷ (v + eᵛ)] dv = −dy ÷ y. Notice numerator (1 + eᵛ) is the EXACT derivative of denominator (v + eᵛ)! Integrate: log|v + eᵛ| = −log|y| + log|C| ⇒ |(v + eᵛ) · y| = C ⇒ x + y exp(x ÷ y) = C.",
+              "finalAnswer": "x + y exp(x ÷ y) = C",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 321,
+              "exact_heading": "Exercise 9.4 Q13 (Trigonometric Homogeneous Particular Solution)",
+              "problem": "Find the particular solution of [x sin²(y ÷ x) − y] dx + x dy = 0 given y = π ÷ 4 when x = 1.",
+              "given": "dy/dx = y ÷ x − sin²(y ÷ x) (clearly g(y ÷ x) ⇒ homogeneous of degree 0).",
+              "formula": "Put y = vx ⇒ v + x(dv/dx) = v − sin²v ⇒ x(dv/dx) = −sin²v.",
+              "substitution": "Separate: cosec²v dv = −dx ÷ x.",
+              "calculation": "Integrate: −cot v = −log|x| + C ⇒ cot(y ÷ x) = log|x| − C. Put x = 1, y = π ÷ 4: cot(π ÷ 4) = log 1 − C ⇒ 1 = 0 − C ⇒ C = −1. Thus cot(y ÷ x) = log|x| + 1.",
+              "finalAnswer": "cot(y ÷ x) = log|x| + 1",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Proving Degree-0 Homogeneity & Choosing y = vx vs x = vy",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 322,
+                  "type": "conceptual",
+                  "question": "Identify which DE in Ex 9.4 Q17 is homogeneous (Option D: y² dx + (x² − xy − y²) dy = 0, every term degree 2!) and explain why options A, B, C fail."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Solving Algebraic & Trigonometric Homogeneous DEs (y = vx)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 321,
+                  "type": "numerical",
+                  "question": "Solve x dy − y dx = √(x² + y²) dx (Ex 9.4 Q6: y + √(x² + y²) = Cx²) and Misc Example 21 (sec(y ÷ x) = Cxy)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Solving Exponential Homogeneous DEs via Flipped x = vy (Example 12, Ex 9.4 Q10)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 318,
+                  "type": "numerical",
+                  "question": "Solve Example 12 (2y exp(x ÷ y) dx + (y − 2x exp(x ÷ y)) dy = 0 with x = 0, y = 1 → 2 exp(x ÷ y) + log|y| = 2) and Ex 9.4 Q9."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Proving Degree-0 Homogeneity & Choosing y = vx vs x = vy",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "homogeneous differential equation y vx x",
+              "search_video_query": "animated short video homogeneous differential equations class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Decision flow: Check F(λx, λy) = λ⁰F(x, y) → Does x÷y sit inside exp/trig/log? (YES → dx/dy form & x = vy; NO → dy/dx form & y = vx) → Separate v and x (or y) → Integrate → Restore v!"
+            },
+            {
+              "concept_title": "Solving Algebraic & Trigonometric Homogeneous DEs (y = vx)",
+              "preferred_tool": "draw_table",
+              "search_image_query": "homogeneous de substitution algebra simplification examples",
+              "search_video_query": "solving homogeneous differential equations examples class 12",
+              "diagram_type": "table",
+              "what_to_make": "Worked comparison table of 3 classic y = vx integrals: Example 10 ((v − 1) ÷ (v² + v + 1)), Example 11 (cos v dv = dx ÷ x), and Ex 9.4 Q13 (cosec²v dv = −dx ÷ x)."
+            },
+            {
+              "concept_title": "Solving Exponential Homogeneous DEs via Flipped x = vy (Example 12, Ex 9.4 Q10)",
+              "preferred_tool": "draw_shape",
+              "search_image_query": "dx dy homogeneous substitution comparison card",
+              "search_video_query": "homogeneous differential equation x equals vy method",
+              "diagram_type": "shape",
+              "what_to_make": "Visual cue card highlighting red-flag terms exp(x ÷ y), cos(x ÷ y), log(x ÷ y) pointing straight to x = vy, dx/dy = v + y(dv/dy)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "scheduled_date": "2027-01-15",
+          "title": "Session 3: Linear Differential Equations (Type I & Type II) & Miscellaneous Strategy",
+          "description": "Deriving and applying the Integrating Factor formula for both Type I (dy/dx + Py = Q) and Type II (dx/dy + P₁x = Q₁) linear DEs (Examples 14–18, 22, Ex 9.5) and classifying mixed Misc DEs rapidly.",
+          "subtopics": [
+            "9.4.3 Derivation of Integrating Factor IF = exp(∫P dx) & Solution y(IF) = ∫(Q · IF) dx + C",
+            "Linear DEs Type I: Standardising Leading Coefficient to 1 & Solving (Examples 14–15, 17–18, Ex 9.5 Q1–Q9, Q13–Q17)",
+            "Linear DEs Type II: dx/dy + P₁x = Q₁ (Example 16, Misc Example 22, Ex 9.5 Q10–Q12, Q19)",
+            "Master DE Classifier & Miscellaneous Exercise Strategy (Misc Ex Q4–Q15)"
+          ],
+          "key_concepts": [
+            "Linear DE Type I (dy/dx + Py = Q) & Integrating Factor Mastery",
+            "Linear DE Type II (dx/dy + P₁x = Q₁) Flipping Strategy",
+            "3-Method Master Classifier (Separable vs Homogeneous vs Linear — Misc Ex)"
+          ],
+          "success_criteria": "Student standardises any linear DE to unit leading derivative coefficient, computes IF cleanly using exp(log f(x)) = f(x), knows instantly when to flip to dx/dy, and classifies any unseen 1st-order DE in 10 seconds.",
+          "common_misconceptions": [
+            "Forgetting to include the negative sign inside P(x) (in dy/dx − 3y cot x = sin 2x, P = −3 cot x ⇒ IF = cosec³x, NOT sin³x! — Ex 9.5 Q15!).",
+            "Writing + C BEFORE multiplying by IF instead of integrating Q · IF + C (dropping the C ÷ IF term completely!).",
+            "Sticking stubbornly to dy/dx on (x + 3y²)(dy/dx) = y instead of flipping immediately to dx/dy − x ÷ y = 3y (3-line linear DE!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Integrating Factor (IF)",
+              "definition": "The multiplier IF = exp(∫P dx) (for dy/dx + Py = Q) or exp(∫P₁ dy) (for dx/dy + P₁x = Q₁) that transforms the LHS into the exact product derivative d/dx[y · IF] (or d/dy[x · IF]).",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 329,
+              "exact_heading": "Exercise 9.5 Q14 (Particular Solution of Linear DE Type I)",
+              "problem": "Find the particular solution of (1 + x²)(dy/dx) + 2xy = 1 ÷ (1 + x²) given y = 0 when x = 1.",
+              "given": "Divide by (1 + x²): dy/dx + [2x ÷ (1 + x²)] y = 1 ÷ (1 + x²)²; P = 2x ÷ (1 + x²), Q = 1 ÷ (1 + x²)².",
+              "formula": "IF = exp(∫P dx); y · IF = ∫(Q · IF) dx + C.",
+              "substitution": "∫ [2x ÷ (1 + x²)] dx = log(1 + x²) ⇒ IF = 1 + x². Q · IF = 1 ÷ (1 + x²).",
+              "calculation": "y(1 + x²) = ∫ dx ÷ (1 + x²) + C = tan⁻¹x + C. Plug x = 1, y = 0: 0 = tan⁻¹(1) + C = π ÷ 4 + C ⇒ C = −π ÷ 4. Hence y(1 + x²) = tan⁻¹x − π ÷ 4.",
+              "finalAnswer": "y(1 + x²) = tan⁻¹x − π ÷ 4",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 335,
+              "exact_heading": "Miscellaneous Exercise Q10 & Q11 (Hidden Linear DE & Trig Linear Particular Solution)",
+              "problem": "(a) Solve [exp(−2√x) ÷ √x − y ÷ √x](dx/dy) = 1 (x ≠ 0). (b) Solve dy/dx + y cot x = 4x cosec x with y(π ÷ 2) = 0.",
+              "given": "(a) Invert dx/dy to get dy/dx + y ÷ √x = exp(−2√x) ÷ √x! (b) P = cot x, Q = 4x cosec x.",
+              "formula": "(a) IF = exp(∫ x⁻¹⁄² dx) = exp(2√x); (b) IF = exp(log sin x) = sin x.",
+              "substitution": "(a) y · exp(2√x) = ∫ [exp(−2√x) ÷ √x] · exp(2√x) dx + C = ∫ x⁻¹⁄² dx + C. (b) y sin x = ∫ (4x cosec x) sin x dx + C = ∫ 4x dx + C.",
+              "calculation": "(a) y exp(2√x) = 2√x + C. (b) y sin x = 2x² + C. Put x = π ÷ 2, y = 0: 0 = 2(π² ÷ 4) + C ⇒ C = −π² ÷ 2 ⇒ y sin x = 2x² − π² ÷ 2.",
+              "finalAnswer": "(a) y exp(2√x) = 2√x + C; (b) y sin x = 2x² − π² ÷ 2",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Linear DE Type I (dy/dx + Py = Q) & Integrating Factor Mastery",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 328,
+                  "type": "numerical",
+                  "question": "Solve cos²x (dy/dx) + y = tan x (Ex 9.5 Q5: IF = exp(tan x) → y = tan x − 1 + C exp(−tan x)) and x log x (dy/dx) + y = (2 ÷ x) log x (Q7: IF = log x!)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Linear DE Type II (dx/dy + P₁x = Q₁) Flipping Strategy",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 329,
+                  "type": "numerical",
+                  "question": "Solve (x + y)(dy/dx) = 1 (Ex 9.5 Q10: flip to dx/dy − x = y → x = −y − 1 + C eʸ) and (x + 3y²)(dy/dx) = y (Q12: flip to dx/dy − x ÷ y = 3y → x = 3y² + Cy)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "3-Method Master Classifier (Separable vs Homogeneous vs Linear — Misc Ex)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 334,
+                  "type": "competency",
+                  "question": "Classify and solve Misc Ex Q4 (separable → sin⁻¹y + sin⁻¹x = C), Q9 (substitute x − y = t!), and Q12 ((x + 1)(dy/dx) = 2e⁻ʸ − 1 → separable!)."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Linear DE Type I (dy/dx + Py = Q) & Integrating Factor Mastery",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "linear differential equation integrating factor step",
+              "search_video_query": "animated short video linear differential equation integrating factor",
+              "diagram_type": "flowchart",
+              "what_to_make": "4-step Linear DE recipe: (1) Divide leading coeff → dy/dx + P(x)y = Q(x) (keep P's sign!) → (2) IF = exp(∫P dx) (simplify exp(k log u) = uᵏ) → (3) y · IF = ∫(Q · IF) dx + C → (4) Plug (x₀, y₀) if particular solution."
+            },
+            {
+              "concept_title": "Linear DE Type II (dx/dy + P₁x = Q₁) Flipping Strategy",
+              "preferred_tool": "draw_table",
+              "search_image_query": "type 1 versus type 2 linear",
+              "search_video_query": "linear differential equation dx by dy form",
+              "diagram_type": "table",
+              "what_to_make": "Side-by-side comparison of Type I (linear in y: only ONE y term & dy/dx) vs Type II (linear in x: only ONE x term & dx/dy, e.g., (tan⁻¹y − x) dy = (1 + y²) dx, (x + 3y²)(dy/dx) = y)."
+            },
+            {
+              "concept_title": "3-Method Master Classifier (Separable vs Homogeneous vs Linear — Misc Ex)",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "first order differential equation method selection",
+              "search_video_query": "how to identify differential equation type class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Master 10-Second Classifier: (1) Can x & y factor apart? → Variable Separable! (2) Same total degree in every term or y÷x / x÷y? → Homogeneous! (3) Linear in y (or x)? → Linear IF! (4) ax + by repeated? → Put ax + by = t!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

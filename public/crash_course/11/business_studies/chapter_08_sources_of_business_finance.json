@@ -1,0 +1,454 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Business Studies",
+      "term": "Final-Term",
+      "chapter_number": 8,
+      "chapter_title": "Sources of Business Finance",
+      "session_count": 3,
+      "ncert_pdf_filename": "kebs108.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-03",
+          "2027-01-04",
+          "2027-01-05"
+        ],
+        "board_weightage_marks": 10,
+        "high_yield_tags": [
+          "Fixed Capital vs Working Capital Requirements",
+          "Classification: Period, Ownership (Owner's vs Borrowed) & Generation",
+          "Retained Earnings (Ploughing Back of Profits) & Trade Credit",
+          "Factoring (Recourse vs Non-Recourse) & Lease Financing",
+          "Public Deposits & Commercial Paper (CP)",
+          "Equity Shares vs Preference Shares (Types & Preferential Rights)",
+          "Debentures (Types, ZID, CRISIL Rating & Tax Deductibility)",
+          "Commercial Banks, Financial Institutions (Development Banks) & ICDs",
+          "International Financing: GDR, ADR, IDR & FCCB",
+          "Factors Affecting Choice of Source of Business Finance"
+        ],
+        "summary_60s": "Business finance is the life blood of any business, needed for fixed capital (long-term fixed assets like land, building, machinery) and working capital (day-to-day operations like stock, bills receivables, salaries, rent). Sources are classified on three bases: (1) Period: long-term (> 5 years), medium-term (> 1 year to < 5 years), short-term (≤ 1 year); (2) Ownership: owner's funds (equity shares, retained earnings; permanent, control-giving, no fixed interest burden) vs borrowed funds (debentures, bank/FI loans, public deposits, trade credit; fixed interest, repayable, often secured); and (3) Generation: internal (retained earnings, accelerating receivables, disposing surplus inventory) vs external. Key domestic instruments include retained earnings, trade credit, factoring, lease financing, public deposits (up to 3 years), commercial paper (7 days to 1 year, ₹5 lakh multiples), equity and preference shares, debentures (interest is tax-deductible), commercial bank loans, development banks, and Inter Corporate Deposits (ICDs: 7 days to 1 year). Internationally, companies raise funds via foreign commercial banks, international agencies (IFC, EXIM Bank, ADB), GDRs (USD-denominated, listed abroad), ADRs (USA only), IDRs (INR-denominated in India by foreign companies, first by Standard Chartered PLC in June 2010), and FCCBs. Choice of source depends on cost, financial strength, legal form, time period, risk, control, creditworthiness, flexibility, and tax benefits.",
+        "exam_blitz_questions": [
+          {
+            "question": "Distinguish between Owner's Funds and Borrowed Funds on any three bases.",
+            "answer": "(1) Meaning: Owner's funds are provided by owners (sole trader, partners, shareholders) and include reinvested profits; borrowed funds are raised through loans or borrowings. (2) Return & Burden: Owner's funds have no fixed compulsory return (dividends depend on profits); borrowed funds carry a fixed rate of interest payable even during low earnings or losses. (3) Repayment & Security: Owner's funds remain invested permanently and are not refunded during the life of the business (no asset charge); borrowed funds are for a specified period, must be repaid, and are generally secured against fixed assets.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark each for Meaning, Return/Interest Burden, and Repayment/Security."
+          },
+          {
+            "question": "State the two preferential rights enjoyed by preference shareholders over equity shareholders.",
+            "answer": "(1) Receiving a fixed rate of dividend out of the net profits of the company before any dividend is declared for equity shareholders; and (2) Receiving repayment of their capital after the claims of the company's creditors have been settled, at the time of liquidation.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for preferential dividend at fixed rate; 1 mark for preferential capital repayment at liquidation."
+          },
+          {
+            "question": "Why is debenture financing considered less costly than preference or equity share capital?",
+            "answer": "Interest paid on debentures is a tax-deductible expense from profits, which reduces the company's tax liability. In contrast, dividends paid on equity or preference shares are paid out of profit after tax and are not tax-deductible.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for tax deductibility of debenture interest; 1 mark for non-deductibility of dividends."
+          },
+          {
+            "question": "Differentiate between GDR, ADR, and IDR.",
+            "answer": "GDR (Global Depository Receipt) is a USD-denominated negotiable instrument issued abroad by an Indian company and listed/traded on a foreign stock exchange. ADR (American Depository Receipt) is similar to a GDR but can be issued only to American citizens and listed/traded only on a US stock exchange. IDR (Indian Depository Receipt) is an INR-denominated receipt created by an Indian Depository to enable a foreign company to raise funds from the Indian securities market.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark each for accurate distinction of GDR, ADR, and IDR (currency/issuer/market)."
+          },
+          {
+            "question": "What are Inter Corporate Deposits (ICDs)? State their minimum and maximum period as per RBI guidelines and their three types.",
+            "answer": "ICDs are unsecured short-term deposits made by one company with another company for short-term cash management. As per RBI guidelines, the minimum period is 7 days, extendable up to 1 year. The three types are: (i) Three months deposits, (ii) Six months deposits, and (iii) Call deposits.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for definition; 1 mark for 7 days to 1 year period; 1 mark for the three types."
+          },
+          {
+            "question": "A partnership firm wants to raise ₹50 lakh by issuing equity shares. Can it do so? Name the factor affecting choice of finance involved.",
+            "answer": "No, a partnership firm cannot raise money by issuing equity shares because equity shares can be issued only by a joint stock company. The factor involved is 'Form of organisation and legal status'.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for 'No' with reason (only joint stock company); 1 mark for naming the factor."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1",
+          "title": "Business Finance Needs, Classification & Short/Medium-Term Sources",
+          "description": "Covers meaning and significance of business finance (fixed and working capital), three-way classification of sources (period, ownership, source of generation), and internal/short-to-medium-term sources: Retained Earnings, Trade Credit, Factoring, Lease Financing, Public Deposits, and Commercial Paper.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Business finance is the requirement of funds by a business to carry out its activities and is called the life blood of any business.",
+            "Fixed capital requirements cover long-term fixed assets (land, building, plant and machinery, furniture and fixtures) and are higher in manufacturing and large enterprises than in trading or small concerns.",
+            "Working capital requirements cover day-to-day operations (stock of material, bills receivables, salaries, wages, taxes, rent) and increase with credit sales or slow sales turnover.",
+            "Period basis classification: Long-term (> 5 years), Medium-term (> 1 year and < 5 years), and Short-term (not exceeding 1 year).",
+            "Ownership basis classification: Owner's funds (equity shares, retained earnings) vs Borrowed funds (loans from banks/financial institutions, debentures, public deposits, trade credit).",
+            "Source of generation basis: Internal sources (accelerating collection of receivables, disposing surplus inventories, ploughing back profits) vs External sources (suppliers, lenders, investors).",
+            "Retained earnings ('ploughing back of profits') is a permanent, internal source with no explicit interest, dividend, or floatation cost, though excessive retention causes shareholder dissatisfaction.",
+            "Trade credit is short-term credit extended by one trader to another for purchasing supplies, recorded by the buyer as 'sundry creditors' or 'accounts payable'.",
+            "Factoring is a financial service where a factor discounts bills/receivables (recourse or non-recourse) and handles credit control, debt collection, and creditworthiness consultancy.",
+            "Lease financing is a contractual agreement where the lessor (owner) grants the lessee the right to use an asset for periodic lease rentals; lease rentals are tax-deductible and prevent obsolescence risk.",
+            "Public deposits are raised directly from the public (usually up to 3 years, regulated by RBI), offering higher interest to depositors than banks at a lower cost to the company than bank loans.",
+            "Commercial Paper (CP), introduced in India in 1990, is an unsecured promissory note issued by highly rated firms for 7 days to 1 year in denominations of ₹5 lakh or multiples thereof."
+          ],
+          "subtopics": [
+            "8.1 Introduction & 8.2 Meaning, Nature and Significance of Business Finance (Fixed & Working Capital)",
+            "8.3 Classification of Sources of Funds (8.3.1 Period, 8.3.2 Ownership, 8.3.3 Source of Generation)",
+            "8.4.1 Retained Earnings (Merits & Limitations)",
+            "8.4.2 Trade Credit (Merits & Limitations)",
+            "8.4.3 Factoring (Recourse vs Non-Recourse, Merits & Limitations)",
+            "8.4.4 Lease Financing & Box A (The Lessors & The Lessees)",
+            "8.4.5 Public Deposits (Merits & Limitations)",
+            "8.4.6 Commercial Paper (CP) (Merits & Limitations)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Business Finance",
+              "definition": "The requirements of funds by business to carry out its various activities is called business finance.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Fixed Capital Requirements",
+              "definition": "Funds required to purchase fixed assets like land and building, plant and machinery, and furniture and fixtures, which remain invested in the business for a long period of time.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Working Capital Requirements",
+              "definition": "Funds required by an enterprise for its day-to-day operations, used for holding current assets such as stock of material, bills receivables and for meeting current expenses like salaries, wages, taxes, and rent.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Owner's Funds",
+              "definition": "Funds that are provided by the owners of an enterprise (sole trader, partners, or shareholders of a company), including profits reinvested in the business, which remain invested for a longer duration and are not required to be refunded during the life of the business.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Borrowed Funds",
+              "definition": "Funds raised through loans or borrowings for a specified period on certain terms and conditions, which must be repaid after expiry of that period and carry a fixed rate of interest.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Retained Earnings",
+              "definition": "A portion of the net earnings of a company not distributed amongst shareholders as dividends but retained in the business for use in the future; also called internal financing, self-financing, or 'ploughing back of profits'.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Trade Credit",
+              "definition": "The credit extended by one trader to another for the purchase of goods and services, facilitating purchase of supplies without immediate payment and appearing in the buyer's records as 'sundry creditors' or 'accounts payable'.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Factoring",
+              "definition": "A financial service under which the 'factor' renders services including discounting of bills (with or without recourse), collection of client's debts, credit control, protection against bad debts, and providing creditworthiness information.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Lease Financing",
+              "definition": "A contractual agreement whereby one party (the owner of an asset, called 'lessor') grants the other party (called 'lessee') the right to use the asset in return for a periodic payment called lease rental.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Public Deposits",
+              "definition": "Deposits raised by organisations directly from the public for medium and short-term requirements (generally up to three years), regulated by the Reserve Bank of India.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Commercial Paper (CP)",
+              "definition": "An unsecured money market instrument issued in the form of a promissory note (introduced in India in 1990) by highly rated corporate borrowers, primary dealers, and all-India financial institutions for maturities between 7 days and 1 year in denominations of ₹5 lakh or multiples thereof.",
+              "si_units": "Monetary units (₹)"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming retained earnings are completely free of cost: while they involve no explicit interest, dividend, or floatation cost, they carry an opportunity cost that many firms fail to recognise, leading to sub-optimal use of funds.",
+            "Confusing recourse factoring with non-recourse factoring: under recourse factoring the client is NOT protected against bad debt risk, whereas under non-recourse factoring the factor assumes the entire credit risk and pays the full invoice amount even if the debt becomes bad.",
+            "Thinking lease financing transfers ownership at the end of the lease period: the lessee never becomes the owner of the asset (depriving the lessee of residual value), and at the end of the lease period the asset goes back to the lessor.",
+            "Believing any new or small company can issue Commercial Paper: only financially sound and highly rated firms can raise money through CP, and extending CP maturity when facing financial difficulty is not possible."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Business Studies, Chapter 8, Section 8.2 & 8.4.1",
+              "pdf_page": 6,
+              "exact_heading": "8.4.1 Retained Earnings",
+              "problem": "A manufacturing company earns a net profit of ₹40,00,000 in a year. Its dividend policy is to distribute 60% of net earnings as dividends and retain the balance for future expansion. Calculate the amount of retained earnings available for ploughing back, and state two merits of using this internal source.",
+              "given": "Net profit = ₹40,00,000; Dividend payout ratio = 60%.",
+              "formula": "Retained Earnings = Net Profit × (1 − Dividend Payout Ratio)",
+              "substitution": "Retained Earnings = ₹40,00,000 × (1 − 0.60)",
+              "calculation": "Dividend distributed = ₹40,00,000 × 0.60 = ₹24,00,000; Retained Earnings = ₹40,00,000 − ₹24,00,000 = ₹16,00,000",
+              "finalAnswer": "₹16,00,000 is available as retained earnings. Merits: (1) Permanent source with no explicit interest, dividend, or floatation cost; (2) Greater operational freedom and flexibility.",
+              "unit": "₹",
+              "visual_cue": "Net Profit ₹40,00,000 → 60% Dividends (₹24,00,000) + 40% Retained Earnings (₹16,00,000)"
+            },
+            {
+              "source": "NCERT Class 11 Business Studies, Chapter 8, Section 8.4.6",
+              "pdf_page": 11,
+              "exact_heading": "8.4.6 Commercial Paper",
+              "problem": "A highly rated corporate borrower wants to raise ₹35,00,000 for 90 days through Commercial Paper (CP). Determine the minimum number of CP units required if each denomination is ₹5,00,000, and verify whether the 90-day tenure satisfies RBI norms.",
+              "given": "Target funds = ₹35,00,000; Minimum CP denomination = ₹5,00,000; Maturity = 90 days; Permissible CP maturity range = 7 days to 1 year.",
+              "formula": "Number of CP Units = Target Funds ÷ Denomination per Unit",
+              "substitution": "Number of CP Units = ₹35,00,000 ÷ ₹5,00,000",
+              "calculation": "₹35,00,000 ÷ ₹5,00,000 = 7 units; 7 days ≤ 90 days ≤ 365 days (1 year)",
+              "finalAnswer": "7 CP units of ₹5,00,000 each are required, and the 90-day tenure complies with the 7-day to 1-year maturity rule.",
+              "unit": "CP units",
+              "visual_cue": "₹35,00,000 ÷ ₹5,00,000 = 7 CP units (Tenure: 90 days within 7 days to 1 year)"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What is business finance? Why do businesses need funds? Explain. (NCERT Short Answer Q1)",
+              "answer": "Business finance refers to the requirements of funds by a business to carry out its various activities. Businesses need funds for: (1) Fixed capital requirements — purchasing fixed assets such as land, building, plant and machinery, and furniture and fixtures which remain invested for a long period; (2) Working capital requirements — meeting day-to-day operations such as holding stock of material, bills receivables, and paying salaries, wages, taxes, and rent; and (3) Growth, expansion, and modernisation — upgrading technology, building festive inventories, or shifting to a new location.",
+              "marking_key": "1 mark for definition of business finance; 2 marks for fixed capital, working capital, and expansion needs."
+            },
+            {
+              "question": "What is the difference between internal and external sources of raising funds? Explain. (NCERT Short Answer Q3)",
+              "answer": "Internal sources of funds are generated from within the organisation (e.g., accelerating collection of receivables, disposing of surplus inventories, and ploughing back profits/retained earnings). They can fulfil only limited needs and do not require mortgaging assets. External sources lie outside the organisation (e.g., suppliers, lenders, investors via debentures, bank/FI loans, public deposits). They are used when large amounts of money are needed, may be costlier than internal sources, and sometimes require mortgaging assets as security.",
+              "marking_key": "1.5 marks for internal sources (meaning, examples, scope); 1.5 marks for external sources (meaning, examples, cost/security)."
+            },
+            {
+              "question": "State the merits and demerits of public deposits and retained earnings as methods of business finance. (NCERT Long Answer Q4)",
+              "answer": "Public Deposits — Merits: (i) Simple procedure without restrictive loan conditions; (ii) Lower cost than bank/FI borrowings; (iii) No charge created on company assets; (iv) No dilution of control as depositors lack voting rights. Demerits: (i) Difficult for new companies to raise; (ii) Unreliable as public may not respond when needed; (iii) Difficult to collect when large sums are required. Retained Earnings — Merits: (i) Permanent source; (ii) No explicit interest, dividend, or floatation cost; (iii) Greater operational freedom; (iv) Absorbs unexpected losses; (v) May raise equity share market price. Demerits: (i) Excessive retention causes shareholder dissatisfaction over lower dividends; (ii) Uncertain as profits fluctuate; (iii) Opportunity cost is often ignored.",
+              "marking_key": "3 marks for Public Deposits (merits + demerits); 3 marks for Retained Earnings (merits + demerits)."
+            },
+            {
+              "question": "Explain trade credit as a source of short-term finance, highlighting its merits and limitations. (NCERT Long Answer Q1 part)",
+              "answer": "Trade credit is credit extended by one trader to another for purchasing goods and services without immediate payment, recorded by the buyer as 'sundry creditors' or 'accounts payable'. Merits: (i) Convenient and continuous source; (ii) Readily available when buyer's creditworthiness is known; (iii) Promotes sales; (iv) Helps finance higher inventory for expected sales rise; (v) Creates no charge on assets. Limitations: (i) Easy availability may induce overtrading and add risk; (ii) Generates only limited funds; (iii) Generally costly compared to most other sources.",
+              "marking_key": "1 mark for meaning; 2 marks for merits; 1 mark for limitations."
+            }
+          ],
+          "success_criteria": [
+            "Distinguish clearly between fixed capital and working capital requirements with textbook examples.",
+            "Classify any given source of finance by period, ownership (owner's vs borrowed), and source of generation (internal vs external).",
+            "Explain merits and limitations of retained earnings, trade credit, factoring (recourse vs non-recourse), lease financing, public deposits, and commercial paper."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2",
+          "title": "Long-Term Capital & Institutional Sources: Shares, Debentures, Banks & Financial Institutions",
+          "description": "Covers Issue of Shares (Equity Shares and Preference Shares with Box B types), Debentures (Box C types, Zero Interest Debentures, CRISIL), Commercial Banks (cash credits, overdrafts, term loans, bill discounting, letter of credit), Financial Institutions (Development Banks), and Inter Corporate Deposits (Box D).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Share capital is divided into small units called shares, each having a nominal value; companies normally issue equity shares and preference shares.",
+            "Equity shareholders are 'residual owners' who bear ownership risk, have limited liability, receive fluctuating dividends based on earnings, and exercise voting rights for democratic control.",
+            "Equity share capital is permanent (repaid only at liquidation), creates no charge on assets, provides a cushion for creditors, and enhances creditworthiness.",
+            "Preference shareholders enjoy two preferential rights over equity shareholders: (i) fixed rate of dividend before equity dividend, and (ii) capital repayment after creditors at liquidation.",
+            "Preference shares combine features of debentures (fixed rate of return) and equity shares (dividend paid only out of profit after tax at directors' discretion, not tax-deductible), without voting rights.",
+            "Box B types of preference shares: Cumulative vs Non-Cumulative, Participating vs Non-Participating, and Convertible vs Non-Convertible.",
+            "Debentures represent long-term debt capital; debenture holders are creditors paid a fixed rate of interest (tax-deductible) at specified intervals (e.g., 6 months or 1 year).",
+            "Public issue of debentures requires credit rating by an agency like CRISIL; Zero Interest Debentures (ZID) carry no explicit interest, with return equal to face value minus purchase price.",
+            "Box C types of debentures: Secured vs Unsecured, Registered vs Bearer, Convertible vs Non-Convertible, and First vs Second debentures.",
+            "Commercial banks provide short and medium-term funds via cash credits, overdrafts, term loans, purchase/discounting of bills, and letter of credit, maintaining borrower secrecy.",
+            "Financial institutions ('development banks') established by central and state governments provide long and medium-term finance, market surveys, and technical/managerial consultancy.",
+            "Inter Corporate Deposits (ICDs) are unsecured short-term deposits (7 days to 1 year under RBI guidelines) made by one company with another in three forms: 3-month, 6-month, and call deposits."
+          ],
+          "subtopics": [
+            "8.4.7 Issue of Shares — (a) Equity Shares (Merits & Limitations)",
+            "8.4.7 Issue of Shares — (b) Preference Shares & Box B (Types of Preference Shares)",
+            "8.4.8 Debentures (ZID, CRISIL, Merits, Limitations & Box C Types of Debentures)",
+            "8.4.9 Commercial Banks (Modes of Credit, Merits & Limitations)",
+            "8.4.10 Financial Institutions / Development Banks (Merits & Limitations)",
+            "Box D: Inter Corporate Deposits (ICD)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Equity Shares",
+              "definition": "Shares representing the ownership of a company (ownership capital or owner's funds), whose holders are 'residual owners' receiving fluctuating dividends after all other claims are settled and enjoying voting rights.",
+              "si_units": "Number of shares / Monetary units (₹)"
+            },
+            {
+              "concept": "Preference Shares",
+              "definition": "Shares whose holders enjoy a preferential position over equity shareholders in receiving a fixed rate of dividend out of net profits before equity dividends and receiving capital repayment after creditors at liquidation.",
+              "si_units": "Number of shares / Monetary units (₹)"
+            },
+            {
+              "concept": "Debentures",
+              "definition": "An instrument for raising long-term debt capital, serving as an acknowledgment that the company has borrowed a certain amount of money promised to be repaid at a future date with a fixed stated rate of interest.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Zero Interest Debentures (ZID)",
+              "definition": "Debentures that do not carry any explicit rate of interest; the difference between the face value of the debenture and its purchase price is the return to the investor.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Financial Institutions (Development Banks)",
+              "definition": "Institutions established by central and state governments to provide both owned capital and loan capital for long and medium-term requirements, along with market surveys, technical assistance, and managerial services to promote industrial development.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Inter Corporate Deposits (ICD)",
+              "definition": "Unsecured short-term deposits made by a company with another company (minimum 7 days extendable to 1 year as per RBI guidelines) for short-term cash management, carrying higher interest than banks.",
+              "si_units": "Monetary units (₹)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking preference shareholders have an assured dividend every year like debenture holders: preference dividend is payable only when the company earns profits and at the discretion of the directors, unlike debenture interest which is a compulsory fixed charge.",
+            "Assuming preference dividend is tax-deductible: like equity dividends, preference dividend is paid out of profit after tax and provides no tax saving, whereas debenture interest is tax-deductible.",
+            "Believing bearer debentures require a formal transfer deed: registered debentures require a regular instrument of transfer and recording in the company's register, whereas bearer debentures are transferable by mere delivery.",
+            "Assuming commercial banks never impose restrictions: banks may impose difficult terms and conditions, such as restrictions on the sale of mortgaged goods, making normal business working difficult."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Business Studies, Chapter 8, Section 8.4.7",
+              "pdf_page": 12,
+              "exact_heading": "8.4.7 Issue of Shares",
+              "problem": "Using the textbook illustration, a company issues 1,00,000 equity shares of nominal value ₹10 each. Calculate the total equity share capital raised, and state why this capital is called permanent capital.",
+              "given": "Number of shares = 1,00,000; Nominal value per share = ₹10.",
+              "formula": "Total Share Capital = Number of Shares × Nominal Value per Share",
+              "substitution": "Total Share Capital = 1,00,000 × ₹10",
+              "calculation": "1,00,000 × ₹10 = ₹10,00,000",
+              "finalAnswer": "Total equity share capital raised is ₹10,00,000. It is permanent capital because it is repaid only at the time of liquidation of the company.",
+              "unit": "₹",
+              "visual_cue": "1,00,000 shares × ₹10 nominal value = ₹10,00,000 equity share capital"
+            },
+            {
+              "source": "NCERT Class 11 Business Studies, Chapter 8, Section 8.4.8",
+              "pdf_page": 15,
+              "exact_heading": "8.4.8 Debentures",
+              "problem": "An investor purchases a Zero Interest Debenture (ZID) with a face value of ₹1,000 at an issue/purchase price of ₹720. Compute the absolute return to the investor on maturity, and explain how debenture interest differs from preference dividend in tax treatment.",
+              "given": "Face value = ₹1,000; Purchase price = ₹720; Explicit interest rate = 0%.",
+              "formula": "Return on ZID = Face Value − Purchase Price",
+              "substitution": "Return on ZID = ₹1,000 − ₹720",
+              "calculation": "₹1,000 − ₹720 = ₹280",
+              "finalAnswer": "The return to the investor is ₹280 per debenture. Unlike preference dividend (not tax-deductible), interest on debentures is tax-deductible from company profits.",
+              "unit": "₹",
+              "visual_cue": "Face Value ₹1,000 − Purchase Price ₹720 = ₹280 ZID return"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What preferential rights are enjoyed by preference shareholders? Explain. (NCERT Short Answer Q4)",
+              "answer": "Preference shareholders enjoy two preferential rights over equity shareholders: (1) Right to receive a fixed rate of dividend out of the net profits of the company before any dividend is declared for equity shareholders; and (2) Right to receive repayment of their capital after the claims of the company's creditors have been settled, at the time of liquidation.",
+              "marking_key": "1.5 marks for preferential dividend right; 1.5 marks for preferential capital repayment right at liquidation."
+            },
+            {
+              "question": "What advantages does issue of debentures provide over the issue of equity shares? (NCERT Long Answer Q3)",
+              "answer": "Debentures offer the following advantages over equity shares: (1) No dilution of control: debenture holders have no voting rights, so management control of equity shareholders is not diluted; (2) Tax benefit & lower cost: interest on debentures is tax-deductible, making debt financing less costly than equity capital; (3) No profit sharing: debentures are fixed-charge funds and do not participate in excess profits of the company; (4) Suitable for steady-income investors: attracts risk-averse investors seeking fixed returns, enabling the company to trade on equity when earnings are stable.",
+              "marking_key": "1.5 marks each for any four well-explained points (control, tax deductibility/cost, fixed charge/no profit sharing, investor suitability)."
+            },
+            {
+              "question": "Explain bank credit as a source of short-term finance for business enterprises, stating its merits and limitations. (NCERT Long Answer Q1 part)",
+              "answer": "Commercial banks provide short and medium-term finance through cash credits, overdrafts, term loans, purchase/discounting of bills, and letters of credit. Merits: (i) Timely assistance when needed; (ii) Secrecy of business information is maintained; (iii) Fewer formalities (no prospectus or underwriting needed); (iv) Flexible (loan amount can be increased or repaid in advance). Limitations: (i) Funds are generally for short periods and renewal is uncertain; (ii) Detailed investigation and security/personal sureties are required; (iii) Restrictive terms (e.g., on sale of mortgaged goods) may hinder normal working.",
+              "marking_key": "1 mark for modes of bank credit; 2 marks for merits; 2 marks for limitations."
+            },
+            {
+              "question": "Why are financial institutions called 'development banks'? State three merits and three limitations of raising funds from them. (NCERT Short Answer Q5 & Long Answer Q2 context)",
+              "answer": "Financial institutions established by central and state governments aim at promoting the industrial development of the country by providing long/medium-term finance, market surveys, and technical/managerial consultancy, hence they are called 'development banks'. Merits: (i) Provide long-term finance; (ii) Offer financial, managerial, and technical consultancy; (iii) Enhance company's goodwill in the capital market (plus easy instalments and availability even during depression). Limitations: (i) Rigid criteria and time-consuming, expensive formalities; (ii) Restrictions such as limits on dividend payment; (iii) Nominees on the Board of Directors restrict company powers.",
+              "marking_key": "1 mark for 'development banks' reason; 2 marks for merits; 2 marks for limitations."
+            }
+          ],
+          "success_criteria": [
+            "Compare equity shares, preference shares, and debentures on voting rights, return, tax deductibility, risk, and liquidation priority.",
+            "Classify types of preference shares (Box B) and types of debentures (Box C).",
+            "Explain commercial bank credit modes, development bank functions, and RBI rules/types of Inter Corporate Deposits (ICDs)."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3",
+          "title": "International Financing & Factors Affecting Choice of Source of Funds",
+          "description": "Covers International Financing avenues — foreign commercial banks, international agencies and development banks (IFC, EXIM Bank, ADB), and international capital market instruments (GDRs, ADRs, IDRs, FCCBs) — plus all nine factors affecting the choice of source of funds and comprehensive NCERT exercise synthesis.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "International commercial banks (e.g., Standard Chartered) extend foreign currency loans for non-trade international operations.",
+            "International agencies and development banks (IFC, EXIM Bank, Asian Development Bank) set up by developed-country governments provide long/medium-term loans and grants to promote economically backward areas.",
+            "Global Depository Receipts (GDRs) are USD-denominated negotiable instruments issued abroad by an Indian company against local currency shares held by a depository bank, listed and traded on foreign stock exchanges; holders get dividend and capital appreciation rights and can convert GDRs into shares.",
+            "Indian companies such as Infosys, Reliance, Wipro, and ICICI have raised funds through GDRs.",
+            "American Depository Receipts (ADRs) are depository receipts issued in the USA, bought and sold in American markets like regular stocks, issued only to American citizens and listed/traded on US stock exchanges.",
+            "Indian Depository Receipts (IDRs) are INR-denominated receipts created by an Indian Depository (SEBI-registered custodian) enabling a foreign company to raise funds from Indian residents; Standard Chartered PLC was the first company to issue an IDR in June 2010.",
+            "Foreign Currency Convertible Bonds (FCCBs) are equity-linked debt securities in foreign currency carrying a fixed interest rate (lower than non-convertible debt), convertible into equity/depository receipts at a predetermined price or exchange rate; they resemble convertible debentures in India.",
+            "No single source of finance is devoid of limitations; businesses use a combination of sources based on nine key factors.",
+            "The nine factors affecting choice of source of funds are: (i) Cost (procurement + utilisation), (ii) Financial strength and stability of operations, (iii) Form of organisation and legal status, (iv) Purpose and time period, (v) Risk profile, (vi) Control, (vii) Effect on creditworthiness, (viii) Flexibility and ease, and (ix) Tax benefits."
+          ],
+          "subtopics": [
+            "8.5 International Financing — (i) Commercial Banks & (ii) International Agencies and Development Banks (IFC, EXIM Bank, ADB)",
+            "8.5 (iii) International Capital Markets: (a) GDRs, (b) ADRs, (c) IDRs, (d) FCCBs & Box E",
+            "8.6 Factors Affecting the Choice of the Source of Funds (Factors i to ix)",
+            "Comprehensive NCERT Exercises & Case-Based Source Selection (Mr. Anil Singh's Expansion Case)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Global Depository Receipts (GDRs)",
+              "definition": "Negotiable depository receipts denominated in US dollars issued abroad by an Indian company (via a depository bank against local currency shares) to raise funds in foreign currency, listed and traded on a foreign stock exchange.",
+              "si_units": "US Dollars ($) / Shares"
+            },
+            {
+              "concept": "American Depository Receipts (ADRs)",
+              "definition": "Depository receipts issued by a company in the USA, bought and sold in American markets like regular stocks; similar to a GDR except issued only to American citizens and listed/traded on a US stock exchange.",
+              "si_units": "US Dollars ($) / Shares"
+            },
+            {
+              "concept": "Indian Depository Receipt (IDR)",
+              "definition": "A financial instrument denominated in Indian Rupees created by an Indian Depository (SEBI-registered custodian) to enable a foreign company to raise funds from the Indian securities market.",
+              "si_units": "Indian Rupees (₹)"
+            },
+            {
+              "concept": "Foreign Currency Convertible Bonds (FCCBs)",
+              "definition": "Equity-linked debt securities issued in a foreign currency carrying a fixed interest rate (lower than non-convertible debt), giving the holder an option to convert them into equity shares or depository receipts at a predetermined price or exchange rate after a specific period.",
+              "si_units": "Foreign currency ($)"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing GDRs with ADRs: GDRs can be traded on foreign stock exchanges globally, whereas ADRs can be issued only to American citizens and listed/traded only on a US stock exchange.",
+            "Thinking Indian companies issue IDRs: IDRs are issued by a foreign company through an Indian Depository to raise funds in Indian Rupees from Indian residents (e.g., Standard Chartered PLC in June 2010), whereas Indian companies issue GDRs/ADRs abroad.",
+            "Using short-term bank overdrafts for long-term expansion: purpose and time period must match — long-term expansion should be financed via shares, debentures, or development banks, not short-term overdrafts.",
+            "Assuming secured debentures have no downside for future borrowing: issuing secured debentures mortgages company assets and may adversely affect the willingness of unsecured creditors to extend further credit."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Business Studies, Chapter 8, Box E & Section 8.5(iii)(a)",
+              "pdf_page": 20,
+              "exact_heading": "Box E: Companies rush to float GDR issues",
+              "problem": "As cited in Box E, Opto Circuits decided on a GDR issue of $20 million with a green-shoe option of $5 million, and its share price rose from ₹34 to ₹160 on the BSE. Calculate (a) the maximum GDR proceeds including the green-shoe option, and (b) the percentage increase in share price (verifying the ~370% rise).",
+              "given": "Base GDR issue = $20 million; Green-shoe option = $5 million; Initial share price = ₹34; New share price = ₹160.",
+              "formula": "Maximum GDR Proceeds = Base Issue + Green-Shoe Option; % Price Increase = [(New Price − Old Price) ÷ Old Price] × 100",
+              "substitution": "Proceeds = $20M + $5M; % Increase = [(₹160 − ₹34) ÷ ₹34] × 100",
+              "calculation": "Proceeds = $25 million; % Increase = (₹126 ÷ ₹34) × 100 ≈ 370.59%",
+              "finalAnswer": "(a) Maximum GDR proceeds = $25 million; (b) Share price increased by ≈ 370.6% (matching the ~370% cited in Box E).",
+              "unit": "$ million / %",
+              "visual_cue": "Base $20M + Green-shoe $5M = $25M GDR; ₹34 → ₹160 (+370.6%)"
+            },
+            {
+              "source": "NCERT Class 11 Business Studies, Chapter 8, Section 8.6",
+              "pdf_page": 22,
+              "exact_heading": "8.6 Factors Affecting the Choice of the Source of Funds",
+              "problem": "A joint stock company needs ₹1,00,00,000 for 8 years to modernise its plant. Its earnings are stable, and existing promoters want no dilution of voting control while minimising tax outflow. Evaluate Equity Shares vs 10% Debentures for this need (assume 30% corporate tax rate to illustrate tax deductibility).",
+              "given": "Amount = ₹1,00,00,000; Period = 8 years (> 5 years); Stable earnings; Control priority = No dilution; Debenture interest = 10% p.a.; Tax rate = 30%.",
+              "formula": "Annual Debenture Interest = Principal × Rate; Tax Shield = Interest × Tax Rate; Net After-Tax Interest Cost = Interest − Tax Shield",
+              "substitution": "Interest = ₹1,00,00,000 × 10%; Tax Shield = Interest × 30%",
+              "calculation": "Annual Interest = ₹10,00,000; Tax Shield = ₹10,00,000 × 0.30 = ₹3,00,000; Net After-Tax Interest Cost = ₹10,00,000 − ₹3,00,000 = ₹7,00,000 (7% effective cost)",
+              "finalAnswer": "10% Debentures are more suitable than Equity Shares because: (1) Period > 5 years matches long-term debt; (2) Stable earnings support fixed interest; (3) No voting rights preserve promoter control; and (4) Interest is tax-deductible, saving ₹3,00,000 in tax annually (unlike equity dividends).",
+              "unit": "₹ per year",
+              "visual_cue": "10% Debenture Interest ₹10,00,000 − 30% Tax Shield ₹3,00,000 = ₹7,00,000 net cost + Zero control dilution"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What is the difference between GDR and ADR? Explain. (NCERT Short Answer Q6)",
+              "answer": "A Global Depository Receipt (GDR) is a negotiable instrument denominated in US dollars issued abroad by an Indian company (via a depository bank against local shares) and listed and traded on a foreign stock exchange worldwide. An American Depository Receipt (ADR) is similar to a GDR, except that it can be issued only to American citizens and can be listed and traded only on a stock exchange of the USA.",
+              "marking_key": "1.5 marks for GDR (global foreign exchange listing); 1.5 marks for ADR (US citizens and US stock exchange only)."
+            },
+            {
+              "question": "Discuss the sources from which a large industrial enterprise can raise capital for financing modernisation and expansion. (NCERT Long Answer Q2)",
+              "answer": "For long-term modernisation and expansion (> 5 years), a large industrial enterprise can use: (1) Issue of Equity Shares — permanent ownership capital with no fixed dividend burden or asset charge; (2) Issue of Preference Shares — fixed dividend without diluting voting control; (3) Retained Earnings — internal ploughing back of profits with zero floatation cost; (4) Issue of Debentures — long-term debt with tax-deductible interest and no control dilution; (5) Loans from Financial Institutions (Development Banks) — large long-term funds plus technical/managerial consultancy; and (6) International Financing — GDRs, ADRs, FCCBs, or foreign currency loans from international commercial banks/agencies.",
+              "marking_key": "1 mark each for explaining 5–6 appropriate long-term sources."
+            },
+            {
+              "question": "Explain any five factors that affect the choice of an appropriate source of business finance.",
+              "answer": "(1) Cost: Both procurement cost and utilisation cost must be evaluated. (2) Financial strength and stability of operations: Firms with unstable earnings should avoid fixed-charge funds like debentures or preference shares. (3) Form of organisation and legal status: Only a joint stock company can issue shares/debentures; a partnership or sole proprietorship cannot. (4) Purpose and time period: Match source tenure with use (short-term trade credit/CP for working capital; shares/debentures for long-term assets). (5) Risk profile & Control: Equity has least repayment risk but dilutes voting control; debt carries fixed interest risk without diluting control (plus tax benefits, flexibility, and creditworthiness impact).",
+              "marking_key": "1 mark each for any five factors clearly explained."
+            },
+            {
+              "question": "On the basis of sources discussed in the chapter, suggest suitable options to solve the financial problem of Mr. Anil Singh's restaurant chain expansion. (NCERT Case Study / Project Q3)",
+              "answer": "Currently running a restaurant as a sole proprietor, Mr. Anil Singh cannot issue shares or debentures unless he converts into a company. Suitable options: (1) Reinvest business profits (retained earnings) for partial funding; (2) Take a term loan from a commercial bank or financial institution against assets; (3) Use lease financing for kitchen equipment/furniture to reduce upfront fixed capital; (4) Tap trade credit from food/ingredient suppliers for working capital; or (5) Form a partnership or incorporate a company if he is willing to share profits/control for larger equity capital.",
+              "marking_key": "1 mark for identifying legal-status constraint; 3 marks for 3–4 practical, chapter-grounded financing options."
+            }
+          ],
+          "success_criteria": [
+            "Distinguish accurately between GDRs, ADRs, IDRs (including Standard Chartered PLC June 2010), and FCCBs.",
+            "Identify international banks and development agencies (IFC, EXIM Bank, Asian Development Bank).",
+            "Evaluate any business financing scenario using all nine factors in Section 8.6 and recommend an appropriate mix of sources."
+          ]
+        }
+      ]
+    }
+  ]
+}

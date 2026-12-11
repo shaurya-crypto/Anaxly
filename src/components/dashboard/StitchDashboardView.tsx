@@ -20,7 +20,6 @@ import { ScheduleView } from './schedule/ScheduleView'
 import { HomeExtras } from './HomeExtras'
 import { ToolsHubView } from './tools/ToolsHubView'
 import { CrashCoursePracticeView } from './practice/CrashCoursePracticeView'
-import { WeakConceptsReviewCard } from './WeakConceptsReviewCard'
 import { pyqCacheStore } from '@/lib/cache/dataCache'
 import { VOICE_OPTIONS } from '@/lib/voiceAndLanguageConfig'
 import { DashboardNav, NavItem } from './DashboardNav'
@@ -159,7 +158,7 @@ const VIEW_META: Record<DashboardViewId, { title: string; subtitle: string }> = 
   schedule: { title: 'Schedule', subtitle: '' },
   practice: { title: 'Practice', subtitle: '' },
   tools: { title: 'Tools', subtitle: '' },
-  tokens: { title: 'Study Tokens', subtitle: 'Tool credits, Razorpay top-ups & live usage' },
+  tokens: { title: 'Study Tokens', subtitle: '' },
   progress: { title: 'Progress', subtitle: '' },
   learn: { title: 'Syllabus', subtitle: '' },
 }
@@ -458,6 +457,8 @@ export function StitchDashboardView({
           moduleId: m.id,
           title: m.title,
           subject: c.title,
+          chapterTitle: c.title,
+          orderIndex: m.order_index,
           completed: doneSet.has(m.id),
           courseMode: getCurriculumCourseMode(c, m),
         }))
@@ -693,17 +694,18 @@ export function StitchDashboardView({
   const todayHeroModuleId = nextTodayTask?.moduleId || activeModule?.id || null
   const todayHeroHref =
     nextTodayTask?.kind === 'mock'
-      ? `/dashboard/${user.id}/tool/mock-test?day=${todayCrashDayNumber}`
+      ? `/dashboard/${user.id}/exam/${encodeURIComponent(nextTodayTask.id)}`
       : todayHeroModuleId
       ? `/dashboard/${user.id}/class/${todayHeroModuleId}?crashcourse&day=${todayCrashDayNumber}`
       : `/dashboard/${user.id}/class?crashcourse&day=${todayCrashDayNumber}`
   const todayHeroUnlock = evaluateCrashDayUnlock({
     dayNumber: todayCrashDayNumber,
     date: focusCrashDate,
-    hasCrashCourse: Boolean(entitlement?.hasCrashCourse),
+    hasCrashCourse: Boolean(entitlement?.hasCrashCourse || entitlement?.testUnlockAll),
     purchasedClassLevel: entitlement?.lockedClassLevel,
     targetClassLevel: effectiveClassLevel,
     todayIso: todayIsoDate,
+    unlockAllCrashDays: Boolean(entitlement?.testUnlockAll),
   })
 
   const navItems: NavItem[] = [
@@ -971,27 +973,12 @@ export function StitchDashboardView({
             </DashCard>
           </section>
 
-          <section id="lesson-history-section" aria-labelledby="lesson-history-heading" className="space-y-5">
-            <SectionHeader
-              title={<span id="lesson-history-heading">Lesson history</span>}
-              description="Your completed lessons, scores, notes, and what your tutor remembers."
-            />
-            <HistoryPanel
-              userId={user.id}
-              modules={modules}
-              progressRecords={progressRecords}
-              curriculums={allCurriculums.length ? allCurriculums : enrolledCurriculums}
-              memories={memories}
-            />
-          </section>
-
           </>)}
           {(view === 'progress') && (<>
           {/* SECTION 2: STUDY RHYTHM (stats, activity chart, weekly streak) */}
           <section id="consistency-section" aria-labelledby="rhythm-heading" className="space-y-5">
             <SectionHeader
               title={<span id="rhythm-heading">Your study rhythm</span>}
-              description="How consistently you have studied over the last two weeks."
             />
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -1027,7 +1014,6 @@ export function StitchDashboardView({
                   label="Chapters completed"
                   value={`${completedChaptersCount} of ${totalChaptersCount}`}
                   unit="done"
-                  icon={<span aria-hidden="true" className="material-symbols-outlined text-lg text-ink-muted">school</span>}
                   hint={completedChaptersCount > 0 ? `${completedChaptersCount} chapters done · View history below` : 'Finish every lesson in a chapter to complete it'}
                 />
                 <StatTile
@@ -1066,18 +1052,11 @@ export function StitchDashboardView({
                   })}
                 </ul>
               </div>
-              <p className="flex items-center gap-2 text-sm text-ink-secondary">
-                <span aria-hidden="true" className="material-symbols-outlined text-lg text-accent-sage">verified</span>
-                <span>
-                  {currentStreak > 0 ? 'On track for your exams' : 'Complete a study session to start your week'}
-                </span>
-              </p>
             </DashCard>
 
             {/* Crash Course Milestone Strip grounded in live Day status */}
             <DashCard size="md" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-1">
-                <p className="text-xs font-medium text-ink-muted">45-Day Crash Course · {effectiveClassLevel}</p>
                 <h3 className="font-editorial text-xl text-ink-primary">
                   Day {todayCrashDayNumber} of 45
                 </h3>
@@ -1106,20 +1085,6 @@ export function StitchDashboardView({
                 </button>
               </div>
             </DashCard>
-          </section>
-
-          <section id="lesson-history-section" aria-labelledby="lesson-history-heading" className="space-y-5">
-            <SectionHeader
-              title={<span id="lesson-history-heading">Lesson history</span>}
-              description="Your completed lessons, scores, notes, and what your tutor remembers."
-            />
-            <HistoryPanel
-              userId={user.id}
-              modules={modules}
-              progressRecords={progressRecords}
-              curriculums={allCurriculums.length ? allCurriculums : enrolledCurriculums}
-              memories={memories}
-            />
           </section>
 
           </>)}
@@ -1171,18 +1136,9 @@ export function StitchDashboardView({
               candidates={scheduleChapters}
               curriculums={allAvailableCurriculums}
               activeModuleId={activeModule?.id || null}
+              entitlement={entitlement}
             />
           )}
-          {(view === 'home' || view === 'practice') && (<>
-          {/* SECTION 3B: WEAK-CONCEPT REVISION SPOTLIGHT */}
-          <WeakConceptsReviewCard
-            userId={user.id}
-            modules={modules}
-            progressRecords={progressRecords}
-            onModuleClick={handleModuleClick}
-          />
-
-          </>)}
           {(view === 'learn') && (<>
           {/* SECTION 4: ENROLLED SUBJECTS & SCHOLAR TRACKS */}
           <section id="enrolled-subjects-section" className="space-y-5">
@@ -1294,15 +1250,9 @@ export function StitchDashboardView({
           <div className="p-6 md:p-7 border-b border-border-subtle bg-surface/95 flex flex-col gap-3">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="mb-1.5 text-sm text-ink-muted">
-                  {activeSyllabusChapter?.board || 'CBSE'} · {entitlement?.lockedClassLevel || activeSyllabusChapter?.class_level || profile.class_level || 'Class 9'} · {activeSyllabusCategory}
-                </p>
                 <h2 className="font-headline-md text-2xl md:text-3xl text-ink-primary tracking-tight">
                   Syllabus
                 </h2>
-                <p className="font-body-md text-ink-secondary text-sm mt-1">
-                  Chapters for your class, split into short lessons.
-                </p>
               </div>
               {!mainLaunched && (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-canvas-soft/80 px-3 py-1.5 text-xs font-medium text-ink-secondary backdrop-blur-xs">

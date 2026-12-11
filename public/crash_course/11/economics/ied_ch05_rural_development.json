@@ -1,0 +1,236 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics",
+      "term": "Final-Term",
+      "chapter_number": 5,
+      "chapter_title": "Rural Development",
+      "session_count": 2,
+      "ncert_pdf_filename": "keec105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": ["2027-01-13", "2027-01-14"],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Rural Credit & NABARD",
+          "SHGs & Micro-Credit",
+          "Agricultural Marketing & MSP",
+          "Diversification & Golden Revolution",
+          "Organic Farming"
+        ],
+        "summary_60s": [
+          "Rural development covers human resource development (literacy, health), land reforms, infrastructure (electricity, irrigation, credit, roads), and poverty alleviation.",
+          "NABARD (National Bank for Agriculture and Rural Development), set up in 1982, is the apex body coordinating all rural financing institutions; SHGs (like Kudumbashree in Kerala) provide collateral-free micro-credit.",
+          "Four government measures to improve agricultural marketing: (1) Regulation of markets, (2) Physical infrastructure (roads, warehouses, cold storages), (3) Cooperative marketing (e.g., Milk Cooperatives in Gujarat), and (4) Policy instruments (MSP, buffer stocks via FCI, PDS).",
+          "Alternative marketing channels: Apni Mandi (Punjab, Haryana, Rajasthan), Hadaspar Mandi (Pune), Rythu Bazars (Andhra Pradesh & Telangana), Uzhavar Sandies (Tamil Nadu).",
+          "Golden Revolution (1991–2003) boosted horticulture (fruits, vegetables, flowers, spices), making India the second-largest producer of fruits and vegetables; Operation Flood scaled dairy cooperatives."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "When was NABARD established and what is its primary role?",
+            "answer": "Established in 1982 as the apex body to coordinate the activities of all institutions involved in the rural financing system.",
+            "time_limit_sec": 45,
+            "marking_key": ["0.5m year 1982", "0.5m apex coordinator for rural credit"]
+          },
+          {
+            "question": "Distinguish between Green Revolution and Golden Revolution.",
+            "answer": "Green Revolution refers to rapid rise in foodgrain (wheat/rice) production via HYV seeds, whereas Golden Revolution (1991–2003) refers to rapid growth in horticulture (fruits, vegetables, honey).",
+            "time_limit_sec": 45,
+            "marking_key": ["0.5m Green = foodgrains", "0.5m Golden = horticulture"]
+          },
+          {
+            "question": "Name two farmer-to-consumer direct agricultural marketing channels in India.",
+            "answer": "Apni Mandi (Punjab/Haryana/Rajasthan) and Rythu Bazars (Andhra Pradesh/Telangana) [or Hadaspar Mandi / Uzhavar Sandies].",
+            "time_limit_sec": 45,
+            "marking_key": ["0.5m first channel", "0.5m second channel"]
+          },
+          {
+            "question": "Why are Self-Help Groups (SHGs) effective in providing micro-credit to the rural poor?",
+            "answer": "SHGs pool small savings among members and lend at reasonable interest rates without requiring physical collateral.",
+            "time_limit_sec": 45,
+            "marking_key": ["0.5m thrift/pooled savings", "0.5m collateral-free micro-credit"]
+          },
+          {
+            "question": "State one major limitation of organic farming in India.",
+            "answer": "Initial yields are lower than modern chemical farming, and organic produce often has a shorter shelf life with limited marketing infrastructure.",
+            "time_limit_sec": 45,
+            "marking_key": ["1m lower initial yield / shorter shelf life / marketing constraint"]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "5.1 Introduction, 5.2 What is Rural Development?, 5.3 Credit and Marketing & 5.4 Agricultural Market System",
+          "description": "This session outlines the core dimensions of rural development and examines the shift from exploitative moneylenders to institutional rural credit led by NABARD and SHGs. It also explains agricultural marketing bottlenecks, government policy instruments (MSP, FCI, PDS), and direct farmer-consumer markets.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Key Issues in Rural Development",
+            "Institutional vs Non-Institutional Rural Credit & NABARD",
+            "Self-Help Groups (SHGs) & Kudumbashree",
+            "Agricultural Marketing Reforms & Emerging Channels"
+          ],
+          "subtopics": [
+            "5.1 Introduction",
+            "5.2 What is Rural Development?",
+            "5.3 Credit and Marketing in Rural Areas",
+            "Box 5.1: The Poor Women's Bank (Kudumbashree)",
+            "5.4 Agricultural Market System",
+            "Emerging Alternate Marketing Channels"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Rural Development",
+              "definition": "A comprehensive term focusing on action for the development of areas lagging behind in the overall development of the village economy, including human resources, land reforms, infrastructure, and poverty alleviation.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Agricultural Marketing",
+              "definition": "A process that involves assembling, storage, processing, transportation, packaging, grading, and distribution of different agricultural commodities across the country.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Self-Help Groups (SHGs)",
+              "definition": "Voluntary thrift-and-credit associations of rural poor (mostly women) that promote small savings and provide collateral-free micro-credit at reasonable interest rates.",
+              "si_units": "₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Equating agricultural marketing with just selling crops at a mandi; it encompasses assembling, storage, processing, grading, packaging, and transport.",
+            "Ignoring the problems of rural banking: NCERT notes that while institutional credit expanded after 1969, commercial banks suffered from high loan default rates and inadequate deposit mobilisation."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Exercises Q.3 & Q.6",
+              "problem": "Explain the role of micro-credit in meeting credit requirements of the poor. Critically evaluate the role of the rural banking system in the process of rural development in India.",
+              "given": "NCERT Section 5.3 & Box 5.1 (pp. 77–79).",
+              "formula": "Credit Access + Evaluation of Institutional Banking",
+              "substitution": "Micro-credit via SHGs (e.g., Kudumbashree in Kerala): Pools small savings, offers collateral-free loans at low interest, and empowers rural women. Rural Banking Achievements: (1) Expansion of bank branches after 1969 social banking policy and NABARD (1982). (2) Increased farm/non-farm output and food security.",
+              "calculation": "Rural Banking Limitations: (1) High agricultural loan default rates. (2) Failure to develop a culture of deposit mobilisation. (3) Collateral requirements still exclude the poorest.",
+              "finalAnswer": "SHG micro-credit fills the collateral gap for the poor, while rural banking expanded credit access and food security despite high default rates and weak deposit mobilisation.",
+              "unit": "Institutional evaluation",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "svg_spec": "Two-column scorecard for Rural Banking: Achievements (Branch expansion, NABARD 1982, Green Revolution credit) vs Failures (High defaults, Collateral barrier, Low deposit culture)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Exercises Q.4 & Q.9",
+              "problem": "Explain the steps taken by the government in developing rural markets. What are the alternative channels available for agricultural marketing? Give some examples.",
+              "given": "NCERT Section 5.4 (pp. 80–82).",
+              "formula": "4-Pillar Marketing Reform + Direct Farm-to-Consumer Channels",
+              "substitution": "Four Government Steps: (1) Regulation of markets for orderly and transparent transactions. (2) Physical infrastructure (roads, railways, warehouses, cold storages). (3) Cooperative marketing (e.g., Gujarat milk cooperatives). (4) Policy instruments (MSP, buffer stocks, PDS).",
+              "calculation": "Alternative Direct Channels: Apni Mandi (Punjab, Haryana, Rajasthan), Hadaspar Mandi (Pune), Rythu Bazars (Andhra Pradesh & Telangana), Uzhavar Sandies (Tamil Nadu), plus contracts with national/MNC retail chains.",
+              "finalAnswer": "Government supports rural markets through regulated mandis, storage/transport infrastructure, cooperatives, and MSP/PDS, complemented by direct farmers' markets like Apni Mandi and Rythu Bazars.",
+              "unit": "Marketing structure",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "svg_spec": "Flowchart comparing Traditional Mandi (Farmer → Middlemen → Consumer) vs Alternate Channels (Farmer → Apni Mandi / Rythu Bazar / Cooperative → Consumer)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why did distress sales occur immediately after harvest before regulated markets?",
+            "How does Jan-Dhan Yojana support rural financial inclusion and reduce leakages?",
+            "Give two examples of non-institutional credit sources in rural India.",
+            "What is the difference between Minimum Support Price (MSP) and Public Distribution System (PDS)?"
+          ],
+          "success_criteria": "Students can explain rural credit reforms (NABARD, SHGs) and list all four government measures plus alternate channels for agricultural marketing."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "5.5 Diversification into Productive Activities & 5.6 Sustainable Development and Organic Farming",
+          "description": "This session explores why agricultural diversification into livestock, fisheries, horticulture, and IT-enabled rural services is vital to absorb surplus rural labour. It concludes with organic farming as a sustainable alternative to chemical agriculture, weighing its ecological benefits against initial yield and marketing challenges.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Crop vs Non-Farm Diversification",
+            "Animal Husbandry (Operation Flood), Fisheries & Horticulture",
+            "Role of Information Technology in Rural Development",
+            "Organic Farming: Benefits & Limitations"
+          ],
+          "subtopics": [
+            "5.5 Diversification into Productive Activities",
+            "Animal Husbandry, Fisheries, Horticulture (Golden Revolution)",
+            "Other Alternate Livelihood Options (IT)",
+            "5.6 Sustainable Development and Organic Farming",
+            "Benefits and Limitations of Organic Farming"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Agricultural Diversification",
+              "definition": "Two-fold shift: (1) change in cropping pattern, and (2) shift of workforce from agriculture to allied activities (livestock, poultry, fisheries) and non-farm sectors.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Operation Flood",
+              "definition": "A dairy cooperative movement started in 1970 (led by Gujarat milk cooperatives/AMUL) where farmers pool milk by grades and market it through urban cooperatives, ensuring fair prices.",
+              "si_units": "Litres / Tonnes"
+            },
+            {
+              "concept": "Organic Farming",
+              "definition": "A whole system of farming that restores, maintains, and enhances ecological balance by avoiding synthetic chemical fertilisers and pesticides in favour of organic inputs.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking diversification only means growing multiple crops; NCERT emphasises non-farm allied activities (animal husbandry, fisheries, horticulture, agro-processing) to reduce seasonal unemployment.",
+            "Assuming organic farming always gives higher yields immediately; in the initial years, yields from organic farming are lower than modern chemical farming."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercises Q.12 & Q.13",
+              "problem": "Explain the role of non-farm employment in promoting rural diversification. Bring out the importance of animal husbandry, fisheries and horticulture as a source of diversification.",
+              "given": "NCERT Section 5.5 (pp. 82–85).",
+              "formula": "Risk Reduction + Year-Round Income Generation",
+              "substitution": "1. Animal Husbandry: Provides stability in income, food security, transport, and nutrition for over 70 million small/marginal farmers; milk output rose massively under Operation Flood. 2. Fisheries: Inland sources (~65%) and marine sources (~35%) support fishing communities. 3. Horticulture: Contributes nearly one-third of agricultural output and 6% of GDP; Golden Revolution (1991–2003) made India a top producer of fruits, vegetables, and spices.",
+              "calculation": "Non-farm activities (agro-processing, leather, tourism, crafts) absorb surplus labour during off-seasons and reduce over-dependence on monsoon-fed cropping.",
+              "finalAnswer": "Animal husbandry, fisheries, horticulture, and non-farm enterprises stabilise rural incomes year-round, empower women (e.g., TANWA), and reduce monsoon risk.",
+              "unit": "Sectoral contribution",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "svg_spec": "Table of Rural Diversification Pillars: Animal Husbandry (Operation Flood), Fisheries (65% inland / 35% marine), Horticulture (Golden Revolution, 6% GDP), and IT."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercises Q.15, Q.16 & Q.17",
+              "problem": "What is organic farming and how does it promote sustainable development? Identify the benefits and limitations of organic farming. Enlist problems faced by farmers during the initial years.",
+              "given": "NCERT Section 5.6 & Boxes 5.4–5.5 (pp. 86–88).",
+              "formula": "Ecological Sustainability vs Transition Constraints",
+              "substitution": "Benefits: (1) Substitutes costlier chemical inputs with locally produced organic inputs. (2) Generates higher export income. (3) Provides pesticide-free, nutritious food. (4) Requires more labour, creating rural employment. (5) Sustains soil fertility and ecological balance.",
+              "calculation": "Limitations & Initial Problems: (1) Lower yield in initial transition years. (2) Shorter shelf life and more blemishes on produce. (3) Inadequate marketing infrastructure and lack of farmer awareness. (4) Limited choice in off-season cropping.",
+              "finalAnswer": "Organic farming restores soil and ecological balance while generating rural jobs and export value, though farmers initially face lower yields, shorter shelf life, and weak marketing infrastructure.",
+              "unit": "Sustainability analysis",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "svg_spec": "Pros vs Cons table for Organic Farming covering input costs, export potential, nutrition, initial yields, shelf life, and marketing."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How did Tamil Nadu Women in Agriculture (TANWA) empower rural women?",
+            "Why do inland sources contribute more to India's fish production than marine sources?",
+            "How can Information Technology help prevent food insecurity in rural India?",
+            "Why is there a need to balance lower initial organic yields with long-term soil health?"
+          ],
+          "success_criteria": "Students can explain rural diversification (animal husbandry, fisheries, horticulture, IT) and evaluate organic farming's benefits and limitations."
+        }
+      ]
+    }
+  ]
+}

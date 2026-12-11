@@ -1,0 +1,356 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Mathematics",
+      "term": "Final-Term",
+      "chapter_number": 12,
+      "chapter_title": "Linear Programming",
+      "session_count": 2,
+      "ncert_pdf_filename": "lemh206.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-22",
+          "2027-01-23"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Decision Variables, Objective Function & Non-Negative Constraints",
+          "Feasible Region, Convex Polygon & Corner Point Method",
+          "Bounded Feasible Region (Guaranteed Max & Min — Theorem 2)",
+          "Multiple Optimal Solutions (Entire Boundary Edge)",
+          "Unbounded Feasible Region & Open Half-Plane Verification Test",
+          "Infeasible Systems (Empty Feasible Region)"
+        ],
+        "summary_60s": [
+          "An LPP optimises (maximises or minimises) a linear Objective Function Z = ax + by subject to linear inequality Constraints and non-negativity x ≥ 0, y ≥ 0 (confining the Feasible Region strictly to Quadrant I).",
+          "Corner Point Theorems (Theorems 1–2): Every feasible region is a convex polygon. Whenever an optimal value of Z exists, it MUST occur at a corner point (vertex). If the region is BOUNDED, BOTH maximum and minimum values are guaranteed to exist at vertices!",
+          "Multiple Optimal Solutions: If two adjacent corner points C and D yield the SAME optimal value M (or m) (e.g., Z = 3x + 9y parallel to constraint x + 3y = 60 in Example 3), then EVERY point on the entire line segment CD is an optimal solution!",
+          "Unbounded Feasible Region Verification (CRITICAL 5-MARK STEP!): After finding largest vertex value M (for Max) or smallest m (for Min), graph the STRICT open half-plane ax + by > M (for Max) or ax + by < m (for Min) with a DASHED line. If it has NO point in common with the feasible region → M/m IS optimal; if ANY overlap exists → NO optimal value exists!",
+          "Infeasible LPP (Example 5, Ex 12.1 Q10): When constraint half-planes share zero common points (e.g., x + y ≥ 8 and 3x + 5y ≤ 15 in Q-I), the feasible region is EMPTY and NO feasible solution exists."
+        ],
+        "flashcards": [
+          {
+            "front": "What is the #1 mark-losing mistake students make on UNBOUNDED LPP problems (Example 4 & Ex 12.1 Q4, Q6, Q9)?",
+            "back": "Stopping right after the corner-point table! On an unbounded region, you MUST draw the dashed open half-plane ax + by > M (for Max) or ax + by < m (for Min) and explicitly check whether it overlaps the feasible region!",
+            "tag": "5-Mark Board Rule"
+          },
+          {
+            "front": "How do you decide which side of a line through the ORIGIN (like x − 2y ≥ 0 or 2x − y ≤ 0) to shade?",
+            "back": "Never test (0, 0) since it lies ON the line! Pick an off-line test point like (10, 0) or (0, 10) instead: for x − 2y ≥ 0, (10, 0) gives 10 ≥ 0 (TRUE → shade below/right toward x-axis!).",
+            "tag": "Origin-Line Trap"
+          },
+          {
+            "front": "If Z = x + 2y attains its minimum 6 at BOTH (0, 3) and (6, 0) on an unbounded region (Ex 12.1 Q6), how many optimal solutions exist?",
+            "back": "INFINITELY MANY! Every point on the entire boundary segment joining (0, 3) and (6, 0) yields Z = 6 (and x + 2y < 6 does not enter the region x + 2y ≥ 6!).",
+            "tag": "Multiple Optima"
+          },
+          {
+            "front": "Why does Maximise Z = x + y subject to x − y ≤ −1, −x + y ≤ 0, x, y ≥ 0 have NO solution (Ex 12.1 Q10)?",
+            "back": "Constraint 1 demands y ≥ x + 1 while Constraint 2 demands y ≤ x — impossible simultaneously! The two half-planes are strictly parallel and disjoint (empty feasible region).",
+            "tag": "Infeasible LPP"
+          },
+          {
+            "front": "In the Furniture Dealer LPP (₹50,000 capital, ≤ 60 pieces, table ₹2500 / profit ₹250, chair ₹500 / profit ₹75), what strategy maximises profit?",
+            "back": "Corner points (0, 0), (20, 0), (10, 50), (0, 60) give Z = 0, ₹5000, ₹6250, ₹4500 → Optimal strategy = 10 tables & 50 chairs (max profit ₹6250).",
+            "tag": "Intro Model"
+          },
+          {
+            "front": "Does an unbounded feasible region ALWAYS mean there is no minimum or no maximum?",
+            "back": "NO! In Ex 12.1 Q4 (Minimise Z = 3x + 5y with x + 3y ≥ 3, x + y ≥ 2, x, y ≥ 0), the region IS unbounded in Q-I, yet Z = 3x + 5y DOES have a valid minimum 7 at (3÷2, 1÷2) because 3x + 5y < 7 never enters the region! (It just has NO maximum!)",
+            "tag": "Conceptual Trap"
+          }
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Maximise Z = 3x + 4y subject to x + y ≤ 4, x ≥ 0, y ≥ 0 (Ex 12.1 Q1).",
+            "answer": "Corner points (0,0)→0, (4,0)→12, (0,4)→16 (bounded) ⇒ Max Z = 16 at (0, 4).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Vertices (0,0), (4,0), (0,4) (0.5m)",
+              "Max Z = 16 at (0, 4) (0.5m)"
+            ]
+          },
+          {
+            "question": "Minimise Z = −3x + 4y subject to x + 2y ≤ 8, 3x + 2y ≤ 12, x, y ≥ 0 (Ex 12.1 Q2).",
+            "answer": "Bounded vertices (0,0)→0, (4,0)→−12, (2,3)→6, (0,4)→16 ⇒ Min Z = −12 at (4, 0).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Intersection (2, 3) & boundary vertices (0.5m)",
+              "Min Z = −12 at (4, 0) (0.5m)"
+            ]
+          },
+          {
+            "question": "Maximise Z = 3x + 2y subject to x + 2y ≤ 10, 3x + y ≤ 15, x, y ≥ 0 (Ex 12.1 Q5).",
+            "answer": "Vertices (0,0)→0, (5,0)→15, (4,3)→18, (0,5)→10 ⇒ Max Z = 18 at (4, 3).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Intersection (4, 3) (0.5m)",
+              "Max Z = 18 at (4, 3) (0.5m)"
+            ]
+          },
+          {
+            "question": "Maximise Z = −x + 2y subject to x ≥ 3, x + y ≥ 5, x + 2y ≥ 6, y ≥ 0 (Ex 12.1 Q9).",
+            "answer": "Unbounded region with corners (6,0)→−6, (4,1)→−2, (3,2)→1; open half-plane −x + 2y > 1 enters the unbounded region (e.g. (3, 10) gives 17 > 1!) ⇒ NO maximum value exists!",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Identifies unbounded region & largest corner Z = 1 (0.5m)",
+              "Open half-plane −x + 2y > 1 overlaps ⇒ No maximum (0.5m)"
+            ]
+          },
+          {
+            "question": "State the two exact conditions for a point (x₀, y₀) to be a 'feasible solution' of an LPP.",
+            "answer": "It must satisfy ALL linear constraints AND the non-negativity restrictions x₀ ≥ 0, y₀ ≥ 0 (lying inside or on the boundary of the feasible region).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "Satisfies all linear constraints (0.5m)",
+              "Satisfies x ≥ 0, y ≥ 0 (inside/boundary) (0.5m)"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "scheduled_date": "2027-01-22",
+          "title": "Session 1: LPP Terminology, Bounded Feasible Regions & Multiple Optimal Solutions",
+          "description": "Understanding LPP formulation vocabulary, graphing systems of linear inequalities cleanly in Quadrant I, locating corner points algebraically, and applying the Corner Point Method to bounded regions including multiple-optima edges (Examples 1–3, Ex 12.1 Q1–Q3, Q5, Q7–Q8).",
+          "subtopics": [
+            "12.1–12.2 Objective Function, Decision Variables, Constraints, Feasible vs Infeasible Regions (Furniture Dealer Model)",
+            "12.2.2 Corner Point Method & Theorems 1–2 for Bounded Convex Polygons (Examples 1–2, Ex 12.1 Q1–Q3, Q5)",
+            "Handling Lines Through the Origin (x ≤ y, x − 2y ≥ 0) & Multiple Optimal Solutions Along an Edge (Example 3, Ex 12.1 Q7–Q8)"
+          ],
+          "key_concepts": [
+            "Graphing Constraints, Quadrant-I Shading & Algebraic Vertex Finding",
+            "Corner Point Table Evaluation for Bounded Regions (Examples 1–2)",
+            "Multiple Optimal Solutions Along a Parallel Boundary Edge (Example 3 & Ex 12.1 Q7–Q8)"
+          ],
+          "success_criteria": "Student plots boundary intercepts with crisp scales, solves exact intersections algebraically, evaluates Z in a clean table, and correctly identifies entire optimal edges when two vertices tie.",
+          "common_misconceptions": [
+            "Reading intersection coordinates visually off a rough sketch instead of solving the two boundary line equations algebraically (causes rounding/fraction errors like (20÷19, 45÷19) in Ex 12.1 Q3!).",
+            "Forgetting to include the origin (0, 0) or axis intercepts in the corner-point table when they form vertices of the bounded polygon."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Feasible Region & Optimal Solution",
+              "definition": "The feasible region is the common convex region satisfying all constraints including x ≥ 0, y ≥ 0; an optimal solution is a feasible point achieving the maximum or minimum of Z = ax + by.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 401,
+              "exact_heading": "Example 3 (Bounded Region with Multiple Optimal Solutions)",
+              "problem": "Minimise and Maximise Z = 3x + 9y subject to x + 3y ≤ 60, x + y ≥ 10, x ≤ y, x ≥ 0, y ≥ 0.",
+              "given": "Boundary lines: L₁: x + 3y = 60, L₂: x + y = 10, L₃: x = y, and y-axis x = 0.",
+              "formula": "Shade bounded polygon ABCD, find exact intersections, and evaluate Z = 3x + 9y at all 4 vertices.",
+              "substitution": "A = L₂ ∩ (x=0) = (0, 10); B = L₂ ∩ L₃ ⇒ 2x = 10 ⇒ (5, 5); C = L₁ ∩ L₃ ⇒ 4x = 60 ⇒ (15, 15); D = L₁ ∩ (x=0) = (0, 20).",
+              "calculation": "Z(0, 10) = 90; Z(5, 5) = 15 + 45 = 60 (Minimum!); Z(15, 15) = 45 + 135 = 180 (Maximum!); Z(0, 20) = 0 + 180 = 180 (Maximum!). Since C and D both yield 180, every point on segment CD gives maximum 180!",
+              "finalAnswer": "Min Z = 60 at (5, 5); Max Z = 180 at every point on line segment joining (15, 15) and (0, 20).",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 404,
+              "exact_heading": "Exercise 12.1 Q7 (Three-Constraint Bounded Polygon with Origin Line x − 2y ≥ 0)",
+              "problem": "Minimise and Maximise Z = 5x + 10y subject to x + 2y ≤ 120, x + y ≥ 60, x − 2y ≥ 0, x, y ≥ 0.",
+              "given": "L₁: x + 2y = 120; L₂: x + y = 60; L₃: x = 2y (test (60, 0) ⇒ 60 ≥ 0 TRUE → below L₃).",
+              "formula": "Compute all 4 vertices of bounded quadrilateral and test Z = 5x + 10y.",
+              "substitution": "A = L₂ ∩ (y=0) = (60, 0); B = L₁ ∩ (y=0) = (120, 0); C = L₁ ∩ L₃ (4y = 120 ⇒ y = 30, x = 60) = (60, 30); D = L₂ ∩ L₃ (3y = 60 ⇒ y = 20, x = 40) = (40, 20).",
+              "calculation": "Z(60, 0) = 300 (Min!); Z(120, 0) = 600 (Max!); Z(60, 30) = 300 + 300 = 600 (Max!); Z(40, 20) = 200 + 200 = 400. Max occurs along entire segment BC!",
+              "finalAnswer": "Min Z = 300 at (60, 0); Max Z = 600 at all points on segment joining (120, 0) and (60, 30).",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Graphing Constraints, Quadrant-I Shading & Algebraic Vertex Finding",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 404,
+                  "type": "numerical",
+                  "question": "Solve Ex 12.1 Q3 (Maximise Z = 5x + 3y with 3x + 5y ≤ 15, 5x + 2y ≤ 10, x, y ≥ 0 → Max = 235 ÷ 19 at (20 ÷ 19, 45 ÷ 19))."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Corner Point Table Evaluation for Bounded Regions (Examples 1–2)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 400,
+                  "type": "numerical",
+                  "question": "Verify Example 2 (Minimise Z = 200x + 500y with x + 2y ≥ 10, 3x + 4y ≤ 24, x, y ≥ 0 → bounded triangle vertices (0, 5), (4, 3), (0, 6); Min = 2300 at (4, 3))."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Multiple Optimal Solutions Along a Parallel Boundary Edge (Example 3 & Ex 12.1 Q7–Q8)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 404,
+                  "type": "numerical",
+                  "question": "Solve Ex 12.1 Q8 (Minimise & Maximise Z = x + 2y with x + 2y ≥ 100, 2x − y ≤ 0, 2x + y ≤ 200, x, y ≥ 0 → Min = 100 on segment (0, 50)–(20, 40), Max = 400 at (0, 200))."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Graphing Constraints, Quadrant-I Shading & Algebraic Vertex Finding",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "bounded feasible region polygon corner points",
+              "search_video_query": "animated short video graphical method linear programming",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 12.1 (Furniture Dealer): Lines 5x + y = 100 and x + y = 60 in Q-I enclosing shaded bounded polygon O(0,0), A(20,0), B(10,50), C(0,60)."
+            },
+            {
+              "concept_title": "Corner Point Table Evaluation for Bounded Regions (Examples 1–2)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "bounded triangle feasible region minimum cost",
+              "search_video_query": "corner point method linear programming class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 12.3: Lines x + 2y = 10 and 3x + 4y = 24 shading bounded triangle A(0, 5), B(4, 3), C(0, 6) with Z = 2300 minimum callout at B(4, 3)."
+            },
+            {
+              "concept_title": "Multiple Optimal Solutions Along a Parallel Boundary Edge (Example 3 & Ex 12.1 Q7–Q8)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "multiple optimal solutions feasible region edge",
+              "search_video_query": "multiple optimal solutions linear programming class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 12.4: Shaded quadrilateral A(0,10), B(5,5), C(15,15), D(0,20) with bold highlighted top edge CD (x + 3y = 60) where Z = 3x + 9y = 180 everywhere."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "scheduled_date": "2027-01-23",
+          "title": "Session 2: Unbounded Feasible Regions, Open Half-Plane Test & Infeasible LPPs",
+          "description": "Mastering the dashed open half-plane verification test for unbounded feasible regions (both existing optima and non-existent optima — Example 4, Ex 12.1 Q4, Q6, Q9) and diagnosing empty/infeasible systems (Example 5, Ex 12.1 Q10).",
+          "subtopics": [
+            "Unbounded Feasible Region with Valid Minimum (Ex 12.1 Q4 & Q6: Open Half-Plane Disjoint from Region)",
+            "Unbounded Feasible Region with NO Optimal Value (Example 4 & Ex 12.1 Q9: Open Half-Plane Overlaps Region)",
+            "Infeasible Systems with Empty Feasible Region (Example 5 & Ex 12.1 Q10)"
+          ],
+          "key_concepts": [
+            "Open Half-Plane Test (ax + by > M / < m) on Unbounded Regions",
+            "Distinguishing Valid vs Non-Existent Extrema on Unbounded Regions",
+            "Diagnosing Infeasible LPP Constraints Graphically (Example 5 & Q10)"
+          ],
+          "success_criteria": "Student draws the dashed test line ax + by = M (or m) passing through the candidate corner point, checks overlap explicitly, and writes the exact CBSE justification sentence for full marks.",
+          "common_misconceptions": [
+            "Drawing the open half-plane test line as a SOLID line instead of a DASHED line (strict inequalities > or < exclude boundary points!).",
+            "Thinking 'touching ONLY at the corner point' counts as overlapping the open half-plane (an OPEN half-plane strictly excludes the boundary line, so touching only at the vertex means NO common points → optimum EXISTS!)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Unbounded Feasible Region Optimality Test",
+              "definition": "For an unbounded region, candidate max M (or min m) is optimal iff the open half-plane ax + by > M (or ax + by < m) shares NO point with the feasible region.",
+              "si_units": ""
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 402,
+              "exact_heading": "Example 4 (Unbounded Region — Open Half-Plane Overlaps ⇒ NO Minimum)",
+              "problem": "Determine graphically the minimum value of Z = −50x + 20y subject to 2x − y ≥ −5, 3x + y ≥ 3, 2x − 3y ≤ 12, x, y ≥ 0.",
+              "given": "Unbounded feasible region in Q-I with corners (0, 5), (0, 3), (1, 0), and (6, 0).",
+              "formula": "Evaluate Z at all 4 vertices to get smallest m = −300 at (6, 0); test open half-plane −50x + 20y < −300 (i.e., −5x + 2y < −30).",
+              "substitution": "Z(0, 5) = 100; Z(0, 3) = 60; Z(1, 0) = −50; Z(6, 0) = −300 (smallest). Dashed line −5x + 2y = −30 passes through (6, 0) and (8, 5).",
+              "calculation": "Test point (9, 2) inside the feasible region (check: 18 − 2 = 16 ≥ −5, 27 + 2 = 29 ≥ 3, 18 − 6 = 12 ≤ 12 ✓): −5(9) + 2(2) = −41 < −30 (Z = −410 < −300!). Thus the open half-plane shares common points with the feasible region ⇒ NO minimum value exists!",
+              "finalAnswer": "Z has NO minimum value.",
+              "unit": ""
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 404,
+              "exact_heading": "Exercise 12.1 Q4 (Unbounded Region — Open Half-Plane Disjoint ⇒ Valid Minimum)",
+              "problem": "Minimise Z = 3x + 5y subject to x + 3y ≥ 3, x + y ≥ 2, x, y ≥ 0.",
+              "given": "Unbounded region above both lines in Q-I.",
+              "formula": "Find vertices, compute smallest m, and verify dashed open half-plane 3x + 5y < m stays completely below the feasible region.",
+              "substitution": "Vertices: (0, 2) → Z = 10; intersection (x + 3y = 3, x + y = 2 ⇒ y = 1 ÷ 2, x = 3 ÷ 2) → Z(3÷2, 1÷2) = 9÷2 + 5÷2 = 7 (smallest!); (3, 0) → Z = 9.",
+              "calculation": "Draw dashed line 3x + 5y = 7 passing through (3÷2, 1÷2), (7÷3, 0), (0, 7÷5). Since (0, 0) satisfies 0 < 7, the open half-plane 3x + 5y < 7 lies strictly BELOW the feasible region with ZERO common points ⇒ Minimum value Z = 7 at (3 ÷ 2, 1 ÷ 2)!",
+              "finalAnswer": "Minimum Z = 7 at (3 ÷ 2, 1 ÷ 2)",
+              "unit": ""
+            }
+          ],
+          "concept_questions": [
+            {
+              "concept_index": 0,
+              "concept_title": "Open Half-Plane Test (ax + by > M / < m) on Unbounded Regions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 404,
+                  "type": "numerical",
+                  "question": "Solve Ex 12.1 Q6 (Minimise Z = x + 2y with 2x + y ≥ 3, x + 2y ≥ 6, x, y ≥ 0) and prove Z attains its minimum 6 at infinitely many points along the segment joining (0, 3) and (6, 0)."
+                }
+              ]
+            },
+            {
+              "concept_index": 1,
+              "concept_title": "Distinguishing Valid vs Non-Existent Extrema on Unbounded Regions",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 404,
+                  "type": "competency",
+                  "question": "In Example 4 (p. 403), test whether Z = −50x + 20y has a MAXIMUM value of 100 at (0, 5) by graphing −50x + 20y > 100 (overlaps at e.g. (1, 8)? Wait: 2(1) − 8 = −6 < −5 outside! Check slope of 2x − y = −5 [m = 2] vs −5x + 2y = 10 [m = 2.5 > 2] ⇒ −5x + 2y > 10 stays strictly LEFT of 2x − y = −5 in Q-I ⇒ Max = 100 DOES exist at (0, 5)!)."
+                }
+              ]
+            },
+            {
+              "concept_index": 2,
+              "concept_title": "Diagnosing Infeasible LPP Constraints Graphically (Example 5 & Q10)",
+              "questions": [
+                {
+                  "source": "textbook",
+                  "pdf_page": 404,
+                  "type": "conceptual",
+                  "question": "Graph Example 5 (x + y ≥ 8 and 3x + 5y ≤ 15) and Ex 12.1 Q10 (x − y ≤ −1 and −x + y ≤ 0) in Q-I to demonstrate empty feasible regions."
+                }
+              ]
+            }
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Open Half-Plane Test (ax + by > M / < m) on Unbounded Regions",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "unbounded feasible region dashed open half",
+              "search_video_query": "animated short video unbounded feasible region linear programming",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 12.5 (Example 4): Unbounded region bounded by 2x − y = −5, 3x + y = 3, 2x − 3y = 12 with dashed line −5x + 2y = −30 slicing RIGHT THROUGH the feasible region (darker overlap proving NO minimum!)."
+            },
+            {
+              "concept_title": "Distinguishing Valid vs Non-Existent Extrema on Unbounded Regions",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "bounded versus unbounded lpp corner point",
+              "search_video_query": "corner point method bounded unbounded cases class 12",
+              "diagram_type": "flowchart",
+              "what_to_make": "Complete Corner-Point Decision Tree: Region Empty? → Infeasible | Bounded? → M & m guaranteed optimal | Unbounded? → Plot dashed ax + by > M (or < m) → Overlap? (YES → No Optimum; NO → M/m IS Optimal!)."
+            },
+            {
+              "concept_title": "Diagnosing Infeasible LPP Constraints Graphically (Example 5 & Q10)",
+              "preferred_tool": "plot_mathematical_graph",
+              "search_image_query": "infeasible linear programming disjoint parallel half",
+              "search_video_query": "infeasible solution linear programming graph class 12",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Reproduce Fig. 12.6: Line 3x + 5y = 15 shaded downward to origin and line x + y = 8 shaded upward/outward with a clear white empty gap between them proving zero common points."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

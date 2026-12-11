@@ -1,0 +1,515 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Presentation of Data",
+      "session_count": 3,
+      "ncert_pdf_filename": "kest104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Parts of a Statistical Table (8 Essential Components)",
+          "Fourfold Classification (Qualitative, Quantitative, Temporal, Spatial)",
+          "Bar Diagrams (Simple, Multiple, Component) vs Histogram",
+          "Pie Diagram Angular Component (Percentage × 3.6°)",
+          "Histogram with Equal vs Unequal Widths (Frequency Density)",
+          "Frequency Polygon & Frequency Curve",
+          "Less Than & More Than Ogives (Graphical Median)",
+          "Arithmetic Line Graph (Time Series Graph)"
+        ],
+        "summary_60s": [
+          "Data presentation condenses voluminous statistical data into three main forms: Textual (suitable for small datasets to emphasise specific points), Tabular (rows and columns for further statistical treatment), and Diagrammatic (quickest visual comprehension).",
+          "Tabulation uses four types of classification: Qualitative (attributes like gender, location), Quantitative (measurable numbers like age, income), Temporal (time like years, months), and Spatial (geographical place like state, country).",
+          "Every good statistical table has 8 essential parts: Table Number, Title, Captions (column headings), Stubs (row headings), Body of the Table, Unit of Measurement, Source, and Note.",
+          "Geometric diagrams include Bar Diagrams (1-dimensional: Simple, Multiple, and Component bar diagrams) and Pie Diagrams (2-dimensional circle where each percentage is multiplied by 3.6° to obtain the central angle).",
+          "Frequency diagrams represent grouped continuous frequency distributions: Histogram (adjacent rectangles with area proportional to frequency; unequal widths require Frequency Density = Class Frequency ÷ Class Width; gives Mode graphically), Frequency Polygon (joins midpoints of rectangle tops and closes to baseline at adjacent zero-frequency midpoints), and Frequency Curve (smooth freehand curve).",
+          "Ogives (cumulative frequency curves) plot 'Less than' cumulative frequencies against upper class limits (never decreasing) and 'More than' cumulative frequencies against lower class limits (never increasing); their intersection point gives the Median.",
+          "An Arithmetic Line Graph (Time Series Graph) plots time on the X-axis and variable values on the Y-axis to reveal long-term trends, periodicity, and cyclicity."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Distinguish between a Bar Diagram and a Histogram on any three bases.",
+            "answer": "(1) Dimensionality: A bar diagram is one-dimensional (only height matters, width is arbitrary), whereas a histogram is two-dimensional (both width and height matter so area is proportional to frequency). (2) Spacing: Space is left between consecutive bars in a simple bar diagram, whereas rectangles in a histogram are adjacent with no gap. (3) Data type: Bar diagrams can represent both discrete and continuous variables/attributes, whereas a histogram is drawn only for continuous frequency distributions.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark each for dimensionality/area, spacing between bars/rectangles, and discrete vs continuous variable applicability."
+          },
+          {
+            "question": "How is the angular component calculated for a Pie Diagram? Illustrate with a category having 25 per cent share.",
+            "answer": "A circle has 360°, which corresponds to 100 per cent, so 1 per cent equals 3.6° (360° ÷ 100). Each category's value is first converted into a percentage of the total, and then multiplied by 3.6°. For 25 per cent: 25 × 3.6° = 90°.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for formula (Percentage × 3.6° or Value ÷ Total × 360°); 1 mark for correct calculation (90°)."
+          },
+          {
+            "question": "What adjustment is required when drawing a Histogram for a frequency distribution with unequal class intervals?",
+            "answer": "When class intervals have unequal widths, rectangle heights cannot be taken equal to absolute frequencies because area must remain proportional to class frequency. Instead, we calculate Frequency Density = Class Frequency ÷ Width of the Class Interval, and plot Frequency Density on the Y-axis.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for stating unequal widths distort area comparison; 1 mark for Frequency Density = Frequency ÷ Class Width."
+          },
+          {
+            "question": "Which measure of central tendency is located graphically by (a) a Histogram, and (b) the intersection of 'Less than' and 'More than' Ogives?",
+            "answer": "(a) Histogram locates Mode graphically (via the x-coordinate of the vertical line from the intersection of diagonals inside the modal rectangle). (b) The intersection of 'Less than' and 'More than' Ogives gives the Median on the X-axis.",
+            "time_limit_sec": 30,
+            "marking_key": "1 mark for Mode (Histogram); 1 mark for Median (Ogives)."
+          },
+          {
+            "question": "Explain why the two end-points of a Frequency Polygon are joined to the baseline.",
+            "answer": "Joining the midpoints of consecutive rectangle tops leaves the two ends hanging above the baseline, preventing calculation of the area under the curve. Joining the two end-points by broken lines to the baseline at the mid-values of two hypothetical classes with zero frequency immediately before the first class and after the last class ensures the total area under the frequency polygon equals the area of the histogram (representing total frequency).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for mentioning equalising area under the curve to total frequency/histogram area; 1 mark for specifying mid-values of adjacent zero-frequency classes."
+          },
+          {
+            "question": "Name the eight essential parts of a good statistical table.",
+            "answer": "The eight essential parts are: (1) Table Number, (2) Title, (3) Captions or Column Headings, (4) Stubs or Row Headings, (5) Body of the Table, (6) Unit of Measurement, (7) Source, and (8) Note.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for each two correct parts (total 4 marks for all 8 parts)."
+          },
+          {
+            "question": "Against which class limits are 'Less than' and 'More than' cumulative frequencies plotted in an Ogive, and what are their respective slopes?",
+            "answer": "'Less than' cumulative frequencies are plotted against upper class limits and form a never-decreasing (upward-sloping) curve. 'More than' cumulative frequencies are plotted against lower class limits and form a never-increasing (downward-sloping) curve.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for 'Less than' → upper limits & never decreasing; 1 mark for 'More than' → lower limits & never increasing."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Textual & Tabular Presentation, Classification & Parts of a Table",
+          "description": "Covers the need for presenting voluminous data, textual presentation (merits and limitations), tabular presentation, the four types of classification (qualitative, quantitative, temporal, spatial), and the eight essential parts of a statistical table.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Three Forms of Data Presentation: Textual, Tabular, and Diagrammatic",
+            "Textual Presentation: suitable for small datasets; enables emphasis on specific points but requires reading the entire text",
+            "Tabular Presentation: rows (horizontal) and columns (vertical) forming cells; organises data for further statistical treatment and decision-making",
+            "Four Kinds of Classification: Qualitative (attributes), Quantitative (numerical limits), Temporal (time), and Spatial (geographical place)",
+            "Parts of a Good Table: Table Number, Title, Captions, Stubs, Body, Unit of Measurement, Source, and Note"
+          ],
+          "subtopics": [
+            "1. Introduction: Three Forms of Presentation of Data",
+            "2. Textual Presentation of Data (Case 1 & Case 2)",
+            "3. Tabular Presentation of Data: Qualitative, Quantitative, Temporal & Spatial Classification",
+            "4. Tabulation of Data and Eight Parts of a Table (Table 4.5)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Textual Presentation",
+              "definition": "A form of presentation in which data are described within the text; most suitable when the quantity of data is not too large and when specific points need emphasis.",
+              "si_units": "Count / contextual units (e.g., number of petrol pumps, population in crores)"
+            },
+            {
+              "concept": "Tabular Presentation",
+              "definition": "A systematic presentation of data in horizontal rows and vertical columns, where each intersection box is called a 'cell' relating an attribute or class to a numerical value.",
+              "si_units": "Depends on variable (e.g., per cent, ₹ in lakhs, crores)"
+            },
+            {
+              "concept": "Qualitative Classification",
+              "definition": "Classification of data according to attributes such as social status, physical status, gender, location, or nationality that cannot be measured numerically.",
+              "si_units": "Dimensionless attributes / percentages (e.g., literacy per cent)"
+            },
+            {
+              "concept": "Quantitative Classification",
+              "definition": "Classification of data on the basis of characteristics that can be measured quantitatively (such as age, height, production, or income) by assigning class limits.",
+              "si_units": "Measured units (e.g., years, cm, kg, ₹)"
+            },
+            {
+              "concept": "Temporal Classification",
+              "definition": "Classification in which time (hours, days, weeks, months, or years) becomes the classifying variable and data are categorised according to time.",
+              "si_units": "Time units (hours, days, months, years)"
+            },
+            {
+              "concept": "Spatial Classification",
+              "definition": "Classification done on the basis of geographical place such as a village, town, block, district, state, or country.",
+              "si_units": "Percentage share or monetary value (e.g., USD billion)"
+            },
+            {
+              "concept": "Captions (Column Headings)",
+              "definition": "Designations given at the top of each column in a table to explain the figures contained in that column.",
+              "si_units": "Not applicable (structural label)"
+            },
+            {
+              "concept": "Stubs (Row Headings)",
+              "definition": "Designations given to each row of a table; the complete left-hand column containing these row headings is known as the stub column.",
+              "si_units": "Not applicable (structural label)"
+            },
+            {
+              "concept": "Body of the Table",
+              "definition": "The main part of a statistical table containing the actual numerical data, where each figure's location is fixed by its row and column.",
+              "si_units": "Specified in the Unit of Measurement (e.g., crores, per cent)"
+            },
+            {
+              "concept": "Source and Note",
+              "definition": "Source is a brief statement at the bottom of a table indicating the origin of the data; Note is the last part explaining any specific feature of the data not self-explanatory.",
+              "si_units": "Not applicable (metadata)"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Stubs with Captions: Stubs are row headings in the leftmost column (read horizontally across rows), whereas Captions are column headings at the top of each column (read vertically).",
+            "Assuming tabular totals in a percentage table (like Table 4.1 Literacy Rates) are simple arithmetic sums or averages of rows/columns: the 'Total' literacy rate is a weighted average based on actual population sizes, not the simple mean of rural and urban percentages.",
+            "Omitting the Unit of Measurement, Source, or Note when constructing a table in board exams: CBSE marking schemes deduct marks if the title lacks units or if Source/Note are missing when provided in the prompt.",
+            "Using textual presentation for large multi-variable datasets: textual form becomes tedious for large data because the reader must read every sentence to extract comparisons."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Table 4.2",
+              "pdf_page": 3,
+              "exact_heading": "TABLE 4.2 Distribution of 542 respondents by their age in an election study in Bihar",
+              "problem": "In Table 4.2, the distribution of 542 respondents by age group is given: 20–30 (3; 0.55%), 30–40 (61; 11.25%), 40–50 (132; 24.35%), 50–60 (153; 28.24%), 60–70 (?, ?), 70–80 (51; 9.41%), 80–90 (2; 0.37%), All (?, 100.00%). Calculate the missing figures.",
+              "given": "Total respondents (All) = 542; Known frequencies: 3, 61, 132, 153, 51, 2; Known percentages: 0.55%, 11.25%, 24.35%, 28.24%, 9.41%, 0.37%.",
+              "formula": "Missing Frequency (60–70) = Total Respondents − Sum of Known Frequencies; Percentage = (Class Frequency ÷ Total Respondents) × 100",
+              "substitution": "Sum of known frequencies = 3 + 61 + 132 + 153 + 51 + 2 = 402; Missing Frequency = 542 − 402",
+              "calculation": "Missing Frequency (60–70) = 542 − 402 = 140. Percentage for 60–70 = (140 ÷ 542) × 100 = 25.83%. Check sum of percentages: 0.55 + 11.25 + 24.35 + 28.24 + 25.83 + 9.41 + 0.37 = 100.00%.",
+              "finalAnswer": "Age group 60–70: 140 respondents (25.83%); All: 542 respondents",
+              "unit": "respondents and per cent",
+              "visual_cue": "Verify both the frequency column sums to 542 and the percentage column sums to 100.00%."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Case 2 & Table 4.5 / Exercise 12",
+              "pdf_page": 5,
+              "exact_heading": "Table 4.5 Population of India according to workers and non-workers by gender and location, 2001 / EXERCISES — 12",
+              "problem": "Suppose you want to emphasise the increase in the share of urban non-workers and lower level of urbanisation in India as shown in Case 2 (Census of India 2001: total population 102 crore, rural 74 crore with 31 crore workers, urban 28 crore with 9 crore workers and 19 crore non-workers). How would you present this in tabular form?",
+              "given": "Total population = 102 crore; Rural population = 74 crore (Workers = 31 crore, Non-workers = 43 crore); Urban population = 28 crore (Workers = 9 crore, Non-workers = 19 crore).",
+              "formula": "Share (per cent) = (Component Value ÷ Group Total) × 100",
+              "substitution": "Rural share of total population = (74 ÷ 102) × 100; Urban share of total population = (28 ÷ 102) × 100; Urban non-workers share = (19 ÷ 28) × 100; Rural non-workers share = (43 ÷ 74) × 100",
+              "calculation": "Rural population share = 72.55%, Urban population share = 27.45% (showing lower level of urbanisation). Urban non-workers = (19 ÷ 28) × 100 = 67.86% vs Rural non-workers = (43 ÷ 74) × 100 = 58.11% (showing higher share of non-workers in urban areas).",
+              "finalAnswer": "Construct a 2 × 3 percentage-and-absolute table with Location (Rural, Urban, All) as stubs and Workers, Non-workers, Total (in crore and %) as captions, highlighting 27.45% urbanisation and 67.86% urban non-workers.",
+              "unit": "crore and per cent",
+              "visual_cue": "Include Table Number, Title, Unit (Crore and %), Stubs (Rural, Urban, All), Captions (Workers, Non-workers, Total), Source (Census of India 2001), and Note."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Exercise 14(i)",
+              "pdf_page": 18,
+              "exact_heading": "EXERCISES — 14(i)",
+              "problem": "The Indian Sugar Mills Association reported that, 'Sugar production during the first fortnight of December 2001 was about 3,87,000 tonnes, as against 3,78,000 tonnes during the same fortnight last year (2000). The off-take of sugar from factories during the first fortnight of December 2001 was 2,83,000 tonnes for internal consumption and 41,000 tonnes for exports as against 1,54,000 tonnes for internal consumption and nil for exports during the same fortnight last season.' Present the data in tabular form.",
+              "given": "December 2000 (First Fortnight): Production = 3,78,000 tonnes; Off-take for internal consumption = 1,54,000 tonnes; Off-take for exports = 0 (Nil). December 2001 (First Fortnight): Production = 3,87,000 tonnes; Off-take for internal consumption = 2,83,000 tonnes; Off-take for exports = 41,000 tonnes.",
+              "formula": "Total Off-take = Internal Consumption + Exports",
+              "substitution": "Total Off-take (Dec 2000) = 1,54,000 + 0; Total Off-take (Dec 2001) = 2,83,000 + 41,000",
+              "calculation": "Total Off-take (Dec 2000) = 1,54,000 tonnes; Total Off-take (Dec 2001) = 3,24,000 tonnes. Arrange in a table with Title: 'Production and Off-take of Sugar in India (First Fortnight of December 2000 and 2001)', Unit: 'in thousand tonnes' (or tonnes), Stubs: 'Production', 'Off-take: Internal Consumption', 'Off-take: Exports', 'Total Off-take', Captions: 'Dec 2000', 'Dec 2001', Source: 'Indian Sugar Mills Association'.",
+              "finalAnswer": "Dec 2000: Production 3,78,000; Internal Consumption 1,54,000; Exports Nil; Total Off-take 1,54,000. Dec 2001: Production 3,87,000; Internal Consumption 2,83,000; Exports 41,000; Total Off-take 3,24,000.",
+              "unit": "tonnes",
+              "visual_cue": "Include all 8 parts of a good statistical table: Table No., Title, Captions, Stubs, Body, Unit (tonnes), Source (Indian Sugar Mills Association), and Note."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Table 4.1",
+              "pdf_page": 2,
+              "exact_heading": "TABLE 4.1 Literacy in India by sex and location (per cent)",
+              "problem": "Examine Table 4.1 (Male: Rural 79%, Urban 90%, Total 82%; Female: Rural 59%, Urban 80%, Total 65%; Total: Rural 68%, Urban 84%, Total 74%). Identify the dimension of the table, the number of cells, and the type of classification used.",
+              "given": "Rows (Sex): Male, Female, Total (3 rows); Columns (Location): Rural, Urban, Total (3 columns).",
+              "formula": "Number of Cells = Number of Rows × Number of Columns",
+              "substitution": "Number of Cells = 3 × 3",
+              "calculation": "3 × 3 = 9 cells. Both classifying characteristics (sex and location) are attributes rather than numerical measurements, so the classification is Qualitative.",
+              "finalAnswer": "3 × 3 Table with 9 cells; Qualitative classification.",
+              "unit": "per cent",
+              "visual_cue": "Each cell links one row attribute (Sex) with one column attribute (Location) to give a literacy percentage."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Table 4.4",
+              "pdf_page": 4,
+              "exact_heading": "TABLE 4.4 Export from India to rest of the world in 2013-14 as share of total export (per cent)",
+              "problem": "From Table 4.4, India's total exports in 2013-14 were USD 314.40 billion, and West Asia - Gulf Coop. Council had an export share of 15.3%. Identify the type of classification and calculate the approximate export value to West Asia - GCC.",
+              "given": "Total Exports = USD 314.40 billion; West Asia - GCC share = 15.3%; Classifying variable = Destination country/region.",
+              "formula": "Export Value = (Percentage Share ÷ 100) × Total Exports",
+              "substitution": "Export Value = (15.3 ÷ 100) × 314.40",
+              "calculation": "0.153 × 314.40 = 48.1032 ≈ USD 48.10 billion. Because data are classified by geographical destination, it is Spatial classification.",
+              "finalAnswer": "Spatial classification; USD 48.10 billion",
+              "unit": "USD billion",
+              "visual_cue": "Spatial classification organises data by place (country, state, district, or region)."
+            }
+          ],
+          "concept_questions": [
+            "What are the advantages and limitations of textual presentation of data?",
+            "Distinguish between temporal classification and spatial classification with one example each from NCERT.",
+            "Why is tabulation considered essential before conducting statistical analysis?",
+            "Explain the difference between Captions and Stubs in a statistical table.",
+            "What is the purpose of adding a 'Source' and a 'Note' at the bottom of a statistical table?"
+          ],
+          "success_criteria": [
+            "Convert any paragraph of numerical facts (such as Case 2 or Exercise 14) into a neat, complete statistical table.",
+            "Identify and label all 8 essential parts of a good statistical table.",
+            "Classify any given dataset as Qualitative, Quantitative, Temporal, or Spatial.",
+            "Compute missing frequencies and percentages in a quantitative classification table."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Diagrammatic Presentation: Geometric Diagrams (Bar & Pie Diagrams)",
+          "description": "Covers the advantages of diagrammatic presentation over tables and text, and focuses on Geometric Diagrams: Simple Bar Diagrams, Multiple Bar Diagrams, Component Bar Diagrams (sub-diagrams), and Pie Diagrams (angular component calculations).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Diagrammatic Presentation translates abstract numbers into concrete, easily comprehensible visual forms",
+            "Simple Bar Diagram: equispaced, equiwidth rectangular bars starting from zero baseline; one-dimensional (height represents magnitude)",
+            "Multiple Bar Diagram: compares two or more sets of related data side-by-side (e.g., 2001 vs 2011 literacy, imports vs exports)",
+            "Component Bar Diagram (Sub-diagram): divides a single bar into component parts (for percentages, total bar height = 100 units; smaller components given priority in parting)",
+            "Pie Diagram (Pie Chart): circular component diagram where 100% = 360°, so each 1% = 3.6°; Central Angle = Percentage × 3.6°"
+          ],
+          "subtopics": [
+            "5. Diagrammatic Presentation of Data: Overview & Three Categories",
+            "5.1 Geometric Diagram: Simple Bar Diagram (Table 4.6, Fig. 4.1)",
+            "5.2 Multiple Bar Diagram (Fig. 4.2)",
+            "5.3 Component Bar Diagram / Sub-diagram (Table 4.7, Fig. 4.3)",
+            "5.4 Pie Diagram / Pie Chart (Table 4.8, Fig. 4.4)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Simple Bar Diagram",
+              "definition": "A geometric diagram comprising a group of equispaced and equiwidth rectangular bars for each class or category of data, where the lower end touches the zero baseline and height represents magnitude.",
+              "si_units": "One-dimensional (height in data units; width is arbitrary)"
+            },
+            {
+              "concept": "Multiple Bar Diagram",
+              "definition": "A bar diagram used for comparing two or more sets of data simultaneously (such as income and expenditure, imports and exports, or literacy rates across two census years).",
+              "si_units": "Data units (e.g., per cent, ₹ crores)"
+            },
+            {
+              "concept": "Component Bar Diagram",
+              "definition": "Also called a sub-diagram, a bar diagram that shows the total value of a category by bar height and divides the bar into two or more shaded or coloured sub-divisions representing component parts.",
+              "si_units": "100 units (for percentage data) or total absolute units"
+            },
+            {
+              "concept": "Pie Diagram (Pie Chart)",
+              "definition": "A two-dimensional circular component diagram whose area is proportionally divided among components by drawing straight lines from the centre to the circumference, with each 1 per cent equal to 3.6°.",
+              "si_units": "Degrees (°) out of 360°"
+            }
+          ],
+          "common_misconceptions": [
+            "Drawing a Pie Diagram directly with absolute values without converting them to percentages or degrees: absolute values must first be expressed as percentages of the total (or fractions of 360°) before computing central angles.",
+            "Thinking the radius or area of a Pie Chart represents the total magnitude of data: NCERT Activity explicitly highlights that the circle represents 100 equal parts of 3.6° irrespective of the value of its radius.",
+            "Starting a bar diagram from a non-zero baseline or using unequal widths: the lower end of every bar must touch the zero baseline and all bars must have equal width and equal spacing.",
+            "Confusing Multiple Bar Diagrams with Component Bar Diagrams: Multiple bar diagrams place bars side-by-side to compare separate series, whereas Component bar diagrams stack components within a single bar to show part-to-whole relationships."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Table 4.8 & Fig. 4.4",
+              "pdf_page": 10,
+              "exact_heading": "TABLE 4.8 Distribution of Indian population (2011) by their working status (crores)",
+              "problem": "Convert the data in Table 4.8 (Marginal Worker: 12 crore, Main Worker: 36 crore, Non-worker: 73 crore; Total shown as 102 crore in NCERT Table 4.8 with percentages 9.9%, 29.8%, 60.3%) into angular components for a Pie Diagram.",
+              "given": "Percentages given in Table 4.8: Marginal Worker = 9.9%, Main Worker = 29.8%, Non-worker = 60.3% (Total = 100.0%).",
+              "formula": "Angular Component (degrees) = Percentage × 3.6° (since 360° ÷ 100 = 3.6°)",
+              "substitution": "Marginal Worker = 9.9 × 3.6°; Main Worker = 29.8 × 3.6°; Non-worker = 60.3 × 3.6°",
+              "calculation": "Marginal Worker = 35.64° ≈ 36°; Main Worker = 107.28° ≈ 107°; Non-worker = 217.08° ≈ 217°. Sum = 36° + 107° + 217° = 360°.",
+              "finalAnswer": "Marginal Worker: 36°, Main Worker: 107°, Non-worker: 217° (Total = 360°)",
+              "unit": "degrees (°)",
+              "visual_cue": "Draw a circle of convenient radius, mark angles clockwise using a protractor (36°, 107°, 217°), shade/colour each sector, and add a legend."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Table 4.7 & Fig. 4.3",
+              "pdf_page": 9,
+              "exact_heading": "TABLE 4.7 Enrolment by gender at schools (per cent) of children aged 6–14 years in a district of Bihar",
+              "problem": "Represent the data from Table 4.7 (Boy: Enrolled 91.5%, Out of school 8.5%; Girl: Enrolled 58.6%, Out of school 41.4%; All: Enrolled 78.0%, Out of school 22.0%) as a Component Bar Diagram.",
+              "given": "Categories on X-axis: Boy, Girl, All. For each bar, total percentage = 100%.",
+              "formula": "Total Bar Height = 100 units; Component 1 (Enrolled) + Component 2 (Out of school) = 100%",
+              "substitution": "Boy bar: 91.5 + 8.5 = 100; Girl bar: 58.6 + 41.4 = 100; All bar: 78.0 + 22.0 = 100",
+              "calculation": "Construct three equispaced bars of equal width and height 100 units. Mark the lower segment for 'Enrolled' (or smaller component first as noted in NCERT) at 91.5, 58.6, and 78.0, and the remaining upper segment for 'Out of school' at 8.5, 41.4, and 22.0.",
+              "finalAnswer": "Three component bars of height 100 units each, partitioned at 91.5% (Boy), 58.6% (Girl), and 78.0% (All).",
+              "unit": "per cent",
+              "visual_cue": "Shade 'Enrolled' and 'Out of school' differently and provide a clear key/legend."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Exercise 11",
+              "pdf_page": 18,
+              "exact_heading": "EXERCISES — 11",
+              "problem": "What kind of diagrams are more effective in representing the following? (i) Monthly rainfall in a year (ii) Composition of the population of Delhi by religion (iii) Components of cost in a factory",
+              "given": "Three distinct statistical datasets: (i) time-based single-variable data (12 months), (ii) categorical composition of a whole (religions), (iii) component breakdown of total factory cost.",
+              "formula": "Diagram Selection Rule: Single time/category series → Simple Bar Diagram; Part-to-whole composition → Pie Diagram or Component Bar Diagram",
+              "substitution": "(i) Monthly rainfall → 12 discrete months with one value each; (ii) Population by religion → percentage shares of a total population; (iii) Cost components → parts (raw material, wages, rent, etc.) of total cost",
+              "calculation": "(i) Simple Bar Diagram (or Arithmetic Line Graph); (ii) Pie Diagram (or Component Bar Diagram); (iii) Component Bar Diagram (or Pie Diagram).",
+              "finalAnswer": "(i) Simple Bar Diagram; (ii) Pie Diagram; (iii) Component Bar Diagram (or Pie Diagram)",
+              "unit": "Not applicable (diagram selection)",
+              "visual_cue": "State the reason briefly in exams: simple bar compares monthly magnitudes, while pie/component bar shows parts of a whole."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Exercise 14(ii) & (iii)",
+              "pdf_page": 18,
+              "exact_heading": "EXERCISES — 14(ii) and 14(iii)",
+              "problem": "Using the Indian Sugar Mills Association data (Dec 2000: Production 3,78,000 t, Internal consumption 1,54,000 t, Exports 0 t; Dec 2001: Production 3,87,000 t, Internal consumption 2,83,000 t, Exports 41,000 t), state which diagram you would use to present these data and why, and describe how to construct it.",
+              "given": "Two time periods (Dec 2000 and Dec 2001) with three comparable attributes each (Production, Internal Consumption, Exports).",
+              "formula": "Multiple Bar Diagram: group adjacent bars for each category across the two years on the same X-axis scale.",
+              "substitution": "X-axis categories: Production, Internal Consumption, Exports (or Years 2000 and 2001); Y-axis scale: Sugar quantity in thousand tonnes (0 to 400).",
+              "calculation": "Draw three pairs of adjacent bars: Production (378 vs 387 thousand tonnes), Internal Consumption (154 vs 283 thousand tonnes), Exports (0 vs 41 thousand tonnes), using distinct shading for Dec 2000 and Dec 2001.",
+              "finalAnswer": "Multiple Bar Diagram, because it allows direct side-by-side comparison of two or more sets of data (2000 vs 2001) across multiple variables.",
+              "unit": "thousand tonnes",
+              "visual_cue": "Leave equal space between pairs of bars, keep bar widths uniform, and include a legend for Dec 2000 vs Dec 2001."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Table 4.6 & Activity",
+              "pdf_page": 8,
+              "exact_heading": "Activity (based on Table 4.6 Literacy Rates of Major States of India)",
+              "problem": "From Table 4.6, check whether the gap between maximum and minimum female literacy rates across major Indian states declined between 2001 and 2011.",
+              "given": "2001 Female Literacy: Maximum = Kerala (87.7%), Minimum = Bihar (33.1%). 2011 Female Literacy: Maximum = Kerala (92.0%), Minimum = Rajasthan (52.7%) [Bihar is 53.3%].",
+              "formula": "Gap (Range) = Maximum Female Literacy − Minimum Female Literacy",
+              "substitution": "2001 Gap = 87.7 − 33.1; 2011 Gap = 92.0 − 52.7",
+              "calculation": "2001 Gap = 54.6 percentage points. 2011 Gap = 39.3 percentage points. Difference = 54.6 − 39.3 = 15.3 percentage points decrease.",
+              "finalAnswer": "Yes, the gap declined from 54.6 percentage points in 2001 to 39.3 percentage points in 2011.",
+              "unit": "percentage points",
+              "visual_cue": "In Fig. 4.2 (Multiple Bar Diagram), Bihar, Jharkhand, and UP show the sharpest rise in female literacy."
+            }
+          ],
+          "concept_questions": [
+            "Why is a Simple Bar Diagram called a one-dimensional diagram?",
+            "When should a Multiple Bar Diagram be preferred over a Simple Bar Diagram?",
+            "Explain the steps to convert absolute component values into a Pie Diagram.",
+            "Can data shown by a Component Bar Diagram also be represented by a Pie Chart? What condition is required?",
+            "What types of variables and attributes are suitable for representation by Bar Diagrams?"
+          ],
+          "success_criteria": [
+            "Select the appropriate geometric diagram (Simple Bar, Multiple Bar, Component Bar, or Pie Diagram) for any given dataset.",
+            "Calculate percentages and central angles (Percentage × 3.6°) accurately so angles sum to 360°.",
+            "Construct a Component Bar Diagram using proportional heights (or 100-unit scale for percentage data).",
+            "Interpret trends and comparisons from Multiple Bar Diagrams such as Table 4.6 / Fig. 4.2."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Frequency Diagrams (Histogram, Frequency Polygon, Curve, Ogive) & Arithmetic Line Graph",
+          "description": "Covers frequency diagrams for grouped continuous distributions—Histogram (including unequal class widths and graphical Mode), Frequency Polygon, Frequency Curve, 'Less than' and 'More than' Ogives (graphical Median)—and Arithmetic Line Graphs (Time Series Graphs), plus NCERT back-exercise MCQs and True/False items.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Histogram: two-dimensional diagram of adjacent rectangles for continuous variables; area is proportional to frequency; locates Mode graphically",
+            "Unequal Class Intervals in Histogram: plot Frequency Density = Class Frequency ÷ Class Width on the Y-axis",
+            "Frequency Polygon: joins midpoints of consecutive rectangle tops (or plots frequencies against class marks) and closes to baseline at midpoints of adjacent zero-frequency classes",
+            "Frequency Curve: smooth freehand curve drawn as closely as possible through frequency polygon points",
+            "Ogive (Cumulative Frequency Curve): 'Less than' (plotted against upper limits, never decreasing) and 'More than' (plotted against lower limits, never increasing); intersection gives Median",
+            "Arithmetic Line Graph (Time Series Graph): time on X-axis and variable on Y-axis to study long-term trend, periodicity, and cyclicity"
+          ],
+          "subtopics": [
+            "5.5 Frequency Diagrams: Histogram (Table 4.9, Fig. 4.5) & Comparison with Bar Diagram",
+            "5.6 Frequency Polygon (Fig. 4.6) & Frequency Curve (Fig. 4.7)",
+            "5.7 Ogives: 'Less than' and 'More than' Cumulative Frequency Curves (Table 4.10, Fig. 4.8)",
+            "5.8 Arithmetic Line Graph / Time Series Graph (Table 4.11, Fig. 4.9) & NCERT Exercises"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Histogram",
+              "definition": "A two-dimensional frequency diagram consisting of a set of adjacent rectangles with bases as continuous class boundaries along the X-axis and areas proportional to the respective class frequencies.",
+              "si_units": "Two-dimensional area (Base = class width, Height = frequency or frequency density)"
+            },
+            {
+              "concept": "Frequency Density",
+              "definition": "The quotient of class frequency divided by the width of the class interval, used as the height of histogram rectangles when class intervals have unequal widths.",
+              "si_units": "Frequency per unit class width"
+            },
+            {
+              "concept": "Frequency Polygon",
+              "definition": "A plane figure bounded by straight lines formed by joining the midpoints of the topside of consecutive histogram rectangles (or plotting frequencies against class-marks) and closing both ends to the baseline at mid-values of adjacent zero-frequency classes.",
+              "si_units": "Frequency on Y-axis; class boundaries or class-marks on X-axis"
+            },
+            {
+              "concept": "Frequency Curve",
+              "definition": "A smooth freehand curve drawn passing as closely as possible through the plotted points of a frequency polygon.",
+              "si_units": "Frequency on Y-axis; class-marks on X-axis"
+            },
+            {
+              "concept": "Ogive (Cumulative Frequency Curve)",
+              "definition": "A curve obtained by plotting cumulative frequencies along the Y-axis against class limits along the X-axis: 'less than' ogive against upper limits (never decreasing) and 'more than' ogive against lower limits (never increasing).",
+              "si_units": "Cumulative frequency on Y-axis; class limits on X-axis"
+            },
+            {
+              "concept": "Arithmetic Line Graph (Time Series Graph)",
+              "definition": "A line graph in which time (hour, day, week, month, or year) is plotted along the X-axis and the value of the variable along the Y-axis, joined by straight line segments to show trend and periodicity.",
+              "si_units": "Time on X-axis; variable units (e.g., ₹ in 100 crores, per cent) on Y-axis"
+            }
+          ],
+          "common_misconceptions": [
+            "Drawing a Histogram directly for inclusive classes (like 45–49, 50–54 in Table 4.9) without converting them to continuous class boundaries (44.5–49.5, 49.5–54.5): inclusive classes leave gaps, violating the continuity requirement of a histogram.",
+            "Using absolute frequencies as rectangle heights when class intervals have unequal widths: this distorts visual comparison because rectangle area equals base × height; Frequency Density (Frequency ÷ Width) must be used.",
+            "Plotting 'Less than' Ogive against lower limits or 'More than' Ogive against upper limits: 'Less than' always uses upper limits, and 'More than' always uses lower limits.",
+            "Assuming a Frequency Curve must pass through every single point of the frequency polygon: NCERT states it passes through the points as closely as possible, not necessarily through all of them."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Table 4.9 & Fig. 4.5–4.6",
+              "pdf_page": 11,
+              "exact_heading": "TABLE 4.9 Distribution of daily wage earners in a locality of a town",
+              "problem": "For Table 4.9, the first three inclusive classes of daily earnings (₹) are 45–49 (f = 2), 50–54 (f = 3), and 55–59 (f = 5). Convert them into continuous class boundaries for a Histogram, and compute their class-marks (midpoints) for a Frequency Polygon.",
+              "given": "Inclusive classes: 45–49 (f = 2), 50–54 (f = 3), 55–59 (f = 5). Gap between upper limit of one class and lower limit of next = 50 − 49 = 1.",
+              "formula": "Adjustment factor = Gap ÷ 2 = 0.5; Continuous Lower Limit = L − 0.5, Continuous Upper Limit = U + 0.5; Class-mark = (Lower Limit + Upper Limit) ÷ 2",
+              "substitution": "45–49 → (45 − 0.5) to (49 + 0.5); 50–54 → (50 − 0.5) to (54 + 0.5); 55–59 → (55 − 0.5) to (59 + 0.5)",
+              "calculation": "Continuous boundaries: 44.5–49.5 (midpoint 47), 49.5–54.5 (midpoint 52), 54.5–59.5 (midpoint 57). Also, to close the left end of the frequency polygon on the baseline, connect (47, 2) to the midpoint of the preceding zero-frequency class 39.5–44.5, which is (42, 0).",
+              "finalAnswer": "Continuous classes: 44.5–49.5, 49.5–54.5, 54.5–59.5; Class-marks: 47, 52, 57; Left baseline closing point: (42, 0)",
+              "unit": "₹ (daily earnings)",
+              "visual_cue": "Adjacent rectangles touch at 49.5 and 54.5; dashed line connects (42, 0) to (47, 2) for the frequency polygon."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Exercise 13",
+              "pdf_page": 18,
+              "exact_heading": "EXERCISES — 13",
+              "problem": "How does the procedure of drawing a histogram differ when class intervals are unequal in comparison to equal class intervals in a frequency table? Illustrate with a numerical example.",
+              "given": "Equal intervals example: 0–10 (f = 4), 10–20 (f = 8). Unequal intervals example: 0–10 (f = 4, width = 10), 10–30 (f = 12, width = 20).",
+              "formula": "Frequency Density = Class Frequency ÷ Width of the Class Interval",
+              "substitution": "For 0–10: Frequency Density = 4 ÷ 10; For 10–30: Frequency Density = 12 ÷ 20",
+              "calculation": "For equal widths, heights are proportional to frequencies (4 and 8). For unequal widths: 0–10 has Frequency Density = 0.4, while 10–30 has Frequency Density = 0.6. Plotting 0.4 and 0.6 on the Y-axis keeps rectangle areas (10 × 0.4 = 4 and 20 × 0.6 = 12) proportional to actual frequencies.",
+              "finalAnswer": "When class widths are unequal, plot Frequency Density (Frequency ÷ Class Width) instead of absolute frequency on the Y-axis so rectangle area remains proportional to frequency.",
+              "unit": "frequency per unit width",
+              "visual_cue": "Rectangle area = Class Width × Frequency Density = Class Frequency."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Table 4.10 & Fig. 4.8",
+              "pdf_page": 15,
+              "exact_heading": "TABLE 4.10 Frequency distribution of marks obtained in mathematics",
+              "problem": "Using Table 4.10(a) (Marks: 0–20: 6, 20–40: 5, 40–60: 33, 60–80: 14, 80–100: 6; Total = 64), verify the 'Less than' and 'More than' cumulative frequency distributions and explain how Median is located from the two Ogives.",
+              "given": "Class intervals: 0–20, 20–40, 40–60, 60–80, 80–100; Frequencies: 6, 5, 33, 14, 6; Total N = 64.",
+              "formula": "'Less than' CF accumulates downward from first class against upper limits; 'More than' CF accumulates upward from last class against lower limits; Intersection X-coordinate = Median (corresponding to N ÷ 2 = 32).",
+              "substitution": "Less than: <20: 6; <40: 6+5=11; <60: 11+33=44; <80: 44+14=58; <100: 58+6=64. More than: >0: 64; >20: 64−6=58; >40: 58−5=53; >60: 53−33=20; >80: 20−14=6.",
+              "calculation": "Plot 'Less than' points (20,6), (40,11), (60,44), (80,58), (100,64) and 'More than' points (0,64), (20,58), (40,53), (60,20), (80,6). They intersect at Y = N ÷ 2 = 32. Dropping a perpendicular to the X-axis gives Median ≈ 52.7 marks [40 + ((32 − 11) ÷ 33) × 20 = 52.73].",
+              "finalAnswer": "Less than CF: 6, 11, 44, 58, 64; More than CF: 64, 58, 53, 20, 6; Intersection at Y = 32 locates Median ≈ 52.7 marks on X-axis.",
+              "unit": "marks and students",
+              "visual_cue": "Plot 'Less than' rising left-to-right and 'More than' falling left-to-right; mark the vertical drop from their intersection to the X-axis as Median."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Exercise 15",
+              "pdf_page": 18,
+              "exact_heading": "EXERCISES — 15",
+              "problem": "Represent the estimated sectoral real growth rates (% change over previous year) in GDP at factor cost as multiple time series graphs: 1994–95 (Agri 5.0, Ind 9.2, Serv 7.0), 1995–96 (Agri −0.9, Ind 11.8, Serv 10.3), 1996–97 (Agri 9.6, Ind 6.0, Serv 7.1), 1997–98 (Agri −1.9, Ind 5.9, Serv 9.0), 1998–99 (Agri 7.2, Ind 4.0, Serv 8.3), 1999–2000 (Agri 0.8, Ind 6.9, Serv 8.2).",
+              "given": "6 years (1994–95 to 1999–2000); 3 sectors (Agriculture & allied, Industry, Services); Range of values: −1.9% to 11.8%.",
+              "formula": "Arithmetic Line Graph (Multiple Time Series): X-axis = Year; Y-axis = Growth Rate (per cent), including negative values below 0.",
+              "substitution": "Choose Y-axis scale from −4% to +14% (with 0 baseline clearly marked); plot three separate series using distinct line styles (solid, dashed, dotted).",
+              "calculation": "Plot Agriculture (5.0, −0.9, 9.6, −1.9, 7.2, 0.8), Industry (9.2, 11.8, 6.0, 5.9, 4.0, 6.9), and Services (7.0, 10.3, 7.1, 9.0, 8.3, 8.2) across the 6 years and join consecutive points in each series with straight line segments.",
+              "finalAnswer": "Three line graphs on common axes showing Agriculture as highly volatile (dipping below 0% in 1995–96 and 1997–98) and Services as steady (7.0%–10.3%).",
+              "unit": "per cent",
+              "visual_cue": "Draw a horizontal zero-line prominently so negative growth rates (−0.9% and −1.9%) plot clearly below zero."
+            },
+            {
+              "source": "NCERT Class 11 Statistics for Economics, Chapter 4, Exercises 1–10",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES — 1 to 10 (MCQs and True/False)",
+              "problem": "Solve NCERT Exercises 1–4 (MCQs) and 5–10 (True/False) with exact NCERT reasoning.",
+              "given": "Q1: Dimension of bar diagram; Q2: Graphic measure from histogram; Q3: Graphic measure from ogives; Q4: What arithmetic line graph shows; Q5–10: True/False statements on bar width, histogram width, continuity, column diagram, mode, and median.",
+              "formula": "Apply NCERT definitions from Sections 5.1–5.8.",
+              "substitution": "Match each statement directly against textbook properties.",
+              "calculation": "Q1: (i) one-dimensional diagram. Q2: (ii) mode. Q3: (iii) median. Q4: (iv) all the above (long term trend, cyclicity, seasonality). Q5: False (bars must have equal width). Q6: False (unequal widths are allowed using frequency density). Q7: True (continuous classification is required). Q8: False (histogram has adjacent rectangles for continuous data; column/bar diagram has gaps and arbitrary width). Q9: True (mode is found graphically from histogram). Q10: False (median is found from the intersection of ogives).",
+              "finalAnswer": "1:(i), 2:(ii), 3:(iii), 4:(iv), 5:False, 6:False, 7:True, 8:False, 9:True, 10:False",
+              "unit": "Not applicable",
+              "visual_cue": "Remember: Histogram ≠ Column Diagram, and unequal widths ARE valid in a histogram via frequency density."
+            }
+          ],
+          "concept_questions": [
+            "Why must inclusive class intervals be converted to continuous class boundaries before drawing a Histogram?",
+            "Why is a Frequency Polygon preferred over a Histogram when comparing two or more frequency distributions on the same axes?",
+            "How is a Frequency Curve different from a Frequency Polygon?",
+            "Explain why a 'Less than' Ogive is never decreasing while a 'More than' Ogive is never increasing.",
+            "What patterns can be studied using an Arithmetic Line Graph (Time Series Graph)?"
+          ],
+          "success_criteria": [
+            "Convert inclusive class intervals to continuous class boundaries and construct a Histogram.",
+            "Compute Frequency Density (Class Frequency ÷ Class Width) for unequal class intervals.",
+            "Plot a Frequency Polygon (properly closed to the baseline) and smooth it into a Frequency Curve.",
+            "Construct 'Less than' and 'More than' cumulative frequency tables and locate the Median from their Ogives.",
+            "Plot and interpret an Arithmetic Line Graph (including negative values such as −0.9% and −1.9%)."
+          ]
+        }
+      ]
+    }
+  ]
+}

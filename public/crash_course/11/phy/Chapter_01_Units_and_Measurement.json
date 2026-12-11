@@ -1,0 +1,543 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Units and Measurement",
+      "session_count": 2,
+      "ncert_pdf_filename": "keph101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-07-02",
+          "2026-07-04"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "SI Base & Supplementary Units",
+          "Significant Figures & Rounding",
+          "Dimensional Homogeneity",
+          "Deriving Physical Relations"
+        ],
+        "summary_60s": [
+          "SI has 7 base units (m, kg, s, A, K, mol, cd) plus 2 dimensionless supplementary units: plane angle dθ = ds ÷ r (rad) and solid angle dΩ = dA ÷ r² (sr).",
+          "Significant figures preserve measurement precision: all non-zero digits and trapped zeros are significant; trailing zeros are significant only when a decimal point is present.",
+          "In addition/subtraction, retain the least number of decimal places; in multiplication/division, retain the least number of significant figures.",
+          "Principle of Homogeneity: Only physical quantities with identical dimensions [MᵃLᵇTᶜ] can be added, subtracted, or equated.",
+          "Dimensional analysis checks equation consistency and deduces power-law relations up to 3 independent variables, but cannot determine dimensionless constants like 2π or ½."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Units and Measurement))\n    SI Unit System\n      7 Base Units m kg s A K mol cd\n      2 Supplementary Units rad and sr\n      Derived Units and Practical Units\n    Significant Figures\n      Counting Rules and Scientific Notation\n      Rounding Off Even-Odd Rule\n      Arithmetic Precision Rules\n    Dimensional Analysis\n      7 Fundamental Dimensions\n      Principle of Homogeneity\n      Checking Formula Consistency\n      Deducing Physical Relations",
+        "exam_blitz_questions": [
+          {
+            "question": "State the number of significant figures in (a) 0.007 m² and (b) 0.2370 g cm⁻³.",
+            "answer": "(a) 1 significant figure; (b) 4 significant figures.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for leading zeros rule giving 1",
+              "0.5m for trailing zero after decimal giving 4"
+            ]
+          },
+          {
+            "question": "Assertion (A): A dimensionally correct equation may still be physically incorrect. Reason (R): Dimensional analysis cannot determine dimensionless numerical constants.",
+            "answer": "Both A and R are true, and R is the correct explanation of A.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m identifying both A and R true",
+              "0.5m confirming R correctly explains A"
+            ]
+          },
+          {
+            "question": "Write the dimensional formula of (a) Planck constant h and (b) Universal gravitational constant G.",
+            "answer": "(a) [M¹L²T⁻¹]; (b) [M⁻¹L³T⁻²].",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for [M¹L²T⁻¹]",
+              "0.5m for [M⁻¹L³T⁻²]"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "1.1–1.3 International System of Units & Significant Figures",
+          "description": "Builds foundational fluency in the 7 SI base units, supplementary radian/steradian definitions, and practical conversions. Masters significant-figure rules, rounding conventions, and precision limits in arithmetic operations.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "SI Base Quantities, Units, and Supplementary Angles",
+            "Rules for Counting Significant Figures & Scientific Notation",
+            "Arithmetic Operations & Rounding Off Uncertain Digits"
+          ],
+          "subtopics": [
+            "1.1 Introduction",
+            "1.2 The international system of units",
+            "1.3 Significant figures",
+            "1.3.1 Rules for Arithmetic Operations with Significant Figures",
+            "1.3.2 Rounding off the Uncertain Digits",
+            "1.3.3 Rules for Determining the Uncertainty in Results"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "SI Base Quantities, Units, and Supplementary Angles",
+              "diagram_title": "Architecture of the SI Measurement System",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((SI System))\n    7 Base Quantities\n      Length metre m\n      Mass kilogram kg\n      Time second s\n      Electric Current ampere A\n      Temperature kelvin K\n      Amount of Substance mole mol\n      Luminous Intensity candela cd\n    2 Supplementary Units\n      Plane Angle dθ = ds ÷ r rad\n      Solid Angle dΩ = dA ÷ r² sr\n    Retained Non-SI Units\n      Litre 10⁻³ m³\n      Tonne 10³ kg\n      Bar 10⁵ Pa and atm 1.013 × 10⁵ Pa",
+              "what_to_explain": "Walk through the 7 base units first, then emphasize that radian and steradian are dimensionless ratios.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Rules for Counting Significant Figures & Scientific Notation",
+              "diagram_title": "Decision Tree for Counting Significant Digits",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  S[\"Inspect Measured Number\"] --> NZ[\"All Non-Zero Digits: ALWAYS Significant\"]\n  S --> Z{\"Where is the Zero?\"}\n  Z -->|\"Between non-zero digits\"| T[\"Trapped Zero: SIGNIFICANT\"]\n  Z -->|\"Left of first non-zero digit\"| L[\"Leading Zero: NEVER Significant\"]\n  Z -->|\"Right end of number\"| D{\"Decimal Point Present?\"}\n  D -->|\"Yes e.g. 3.500\"| TY[\"Trailing Zero with Decimal: SIGNIFICANT\"]\n  D -->|\"No e.g. 12300\"| TN[\"Trailing Zero without Decimal: NOT Significant\"]\n  TY --> SN[\"Best Practice: Write as a × 10ᵇ\"]\n  TN --> SN",
+              "what_to_explain": "Trace each type of zero using this decision tree and show why scientific notation a × 10ᵇ eliminates trailing-zero ambiguity.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Arithmetic Operations & Rounding Off Uncertain Digits",
+              "diagram_title": "Precision Rules in Calculation & Rounding",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Arithmetic Precision and Rounding Matrix\n  x-axis \"Addition or Subtraction\" --> \"Multiplication or Division\"\n  y-axis \"Preceding Digit Even\" --> \"Preceding Digit Odd\"\n  quadrant-1 \"Least Sig Figs + Raise by 1 if digit = 5\"\n  quadrant-2 \"Least Decimal Places + Raise by 1 if digit = 5\"\n  quadrant-3 \"Least Decimal Places + Drop 5 unchanged\"\n  quadrant-4 \"Least Sig Figs + Drop 5 unchanged\"",
+              "what_to_explain": "Contrast decimal-place locking in addition/subtraction against significant-figure locking in multiplication/division, alongside the even-odd rule for dropping 5.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Unit",
+              "definition": "A certain basic, arbitrarily chosen, internationally accepted reference standard used for comparison in the measurement of a physical quantity.",
+              "si_units": "Base and derived SI units"
+            },
+            {
+              "concept": "Plane Angle (radian)",
+              "definition": "The ratio of length of arc ds to the radius r of a circle (dθ = ds ÷ r).",
+              "si_units": "rad (dimensionless)"
+            },
+            {
+              "concept": "Solid Angle (steradian)",
+              "definition": "The ratio of the intercepted area dA of the spherical surface described about the apex as centre to the square of its radius r (dΩ = dA ÷ r²).",
+              "si_units": "sr (dimensionless)"
+            },
+            {
+              "concept": "Significant Figures",
+              "definition": "All digits in a reported measurement that are known reliably plus the first digit that is uncertain.",
+              "si_units": "Dimensionless count"
+            }
+          ],
+          "common_misconceptions": [
+            "Changing units (e.g., 4.700 m to 4700 mm) does NOT change the number of significant figures; write in scientific notation 4.700 × 10³ mm to preserve all 4 significant figures.",
+            "Never apply the least-significant-figures rule to addition or subtraction; use the least number of decimal places instead (e.g., 436.32 + 227.2 + 0.301 = 663.8, not 664).",
+            "When dropping an insignificant digit equal to 5, do not always round up: leave the preceding digit unchanged if it is even (2.745 → 2.74) and raise it by 1 if it is odd (2.735 → 2.74)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 1.1",
+              "problem": "Each side of a cube is measured to be 7.203 m. What are the total surface area and the volume of the cube to appropriate significant figures?",
+              "given": "Side of cube l = 7.203 m (4 significant figures); exact factor 6 has infinite significant figures.",
+              "formula": "Total surface area A = 6l²; Volume V = l³",
+              "substitution": "A = 6 × (7.203 m)²; V = (7.203 m)³",
+              "calculation": "A = 6 × 51.883209 = 311.299254 m² → rounded to 4 sig figs = 311.3 m²; V = 373.714754 m³ → rounded to 4 sig figs = 373.7 m³",
+              "finalAnswer": "Surface area = 311.3 m², Volume = 373.7 m³",
+              "unit": "m² and m³",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows how exact constants retain infinite precision while measured length caps output at 4 significant figures.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  L[\"Measured Side l = 7.203 m (4 SF)\"] --> A[\"Area = 6 × l² = 311.299 m²\"]\n  L --> V[\"Volume = l³ = 373.715 m³\"]\n  A --> R1[\"Round to 4 SF: 311.3 m²\"]\n  V --> R2[\"Round to 4 SF: 373.7 m³\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 1.2",
+              "problem": "5.74 g of a substance occupies 1.2 cm³. Express its density by keeping the significant figures in view.",
+              "given": "Mass m = 5.74 g (3 significant figures); Volume V = 1.2 cm³ (2 significant figures).",
+              "formula": "Density ρ = m ÷ V",
+              "substitution": "ρ = 5.74 g ÷ 1.2 cm³",
+              "calculation": "ρ = 4.7833... g cm⁻³; since V has only 2 significant figures, round off 4.7833 to 2 significant figures → 4.8 g cm⁻³.",
+              "finalAnswer": "4.8",
+              "unit": "g cm⁻³",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Illustrates minimum significant-figure selection in division.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  M[\"Mass m = 5.74 g (3 SF)\"] --> D[\"Divide: 5.74 ÷ 1.2 = 4.7833 g cm⁻³\"]\n  V[\"Volume V = 1.2 cm³ (2 SF)\"] --> D\n  D --> C[\"Min SF = min(3, 2) = 2 SF\"]\n  C --> F[\"Final Density = 4.8 g cm⁻³\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercise 1.11",
+              "problem": "The length, breadth and thickness of a rectangular sheet of metal are 4.234 m, 1.005 m, and 2.01 cm respectively. Give the area and volume of the sheet to correct significant figures.",
+              "given": "Length l = 4.234 m (4 SF); breadth b = 1.005 m (4 SF); thickness t = 2.01 cm = 0.0201 m (3 SF).",
+              "formula": "Total surface area A = 2(lb + bt + tl); Volume V = l × b × t",
+              "substitution": "A = 2 × (4.234 × 1.005 + 1.005 × 0.0201 + 0.0201 × 4.234); V = 4.234 × 1.005 × 0.0201",
+              "calculation": "lb = 4.25517 m², bt = 0.0202005 m², tl = 0.0851034 m²; Sum = 4.3604739 m²; A = 2 × 4.3604739 = 8.7209478 m² → 3 SF = 8.72 m². V = 0.0855289 m³ → 3 SF = 0.0855 m³.",
+              "finalAnswer": "Area = 8.72 m², Volume = 0.0855 m³",
+              "unit": "m² and m³",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Maps unit conversion and 3-significant-figure bottleneck across area and volume.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  T[\"t = 2.01 cm = 0.0201 m (3 SF)\"] --> S[\"Products with l (4 SF) and b (4 SF)\"]\n  S --> A[\"Area = 8.7209 m² -> 8.72 m² (3 SF)\"]\n  S --> V[\"Volume = 0.085529 m³ -> 0.0855 m³ (3 SF)\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercise 1.12",
+              "problem": "The mass of a box measured by a grocer's balance is 2.30 kg. Two gold pieces of masses 20.15 g and 20.17 g are added to the box. What is (a) the total mass of the box, (b) the difference in the masses of the pieces to correct significant figures?",
+              "given": "Mass of box M = 2.30 kg (2 decimal places in kg); m₁ = 20.15 g = 0.02015 kg; m₂ = 20.17 g = 0.02017 kg.",
+              "formula": "Total mass M_total = M + m₁ + m₂; Difference Δm = m₂ − m₁",
+              "substitution": "(a) M_total = 2.30 kg + 0.02015 kg + 0.02017 kg; (b) Δm = 20.17 g − 20.15 g",
+              "calculation": "(a) M_total = 2.34032 kg → least decimal places in kg is 2 (from 2.30 kg), so M_total = 2.34 kg. (b) Δm = 0.02 g (2 decimal places in g).",
+              "finalAnswer": "(a) 2.34 kg, (b) 0.02 g",
+              "unit": "kg and g",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Contrasts decimal-place precision in kg vs g during addition and subtraction.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  A[\"Convert g to kg: 0.02015 kg and 0.02017 kg\"] --> B[\"Add to 2.30 kg (2 decimal places)\"]\n  B --> C[\"Raw Sum = 2.34032 kg -> 2.34 kg\"]\n  D[\"Subtract in g: 20.17 g - 20.15 g\"] --> E[\"Exact Difference = 0.02 g (2 decimal places)\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why are radian and steradian treated as dimensionless supplementary units in SI?",
+            "How many significant figures are present in 0.0006032 m² and why are the first four zeros excluded?",
+            "Why is scientific notation preferred over standard decimal notation when reporting 4.700 m in millimetres?",
+            "Explain why 0.307 m − 0.304 m is reported as 3 × 10⁻³ m rather than 3.00 × 10⁻³ m."
+          ],
+          "success_criteria": "Student accurately counts significant figures, converts non-SI units, and applies distinct decimal-place and significant-figure rounding rules in board numericals."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "1.4–1.6 Dimensions and Dimensional Analysis",
+          "description": "Establishes dimensional formulas of physical quantities using the 7 fundamental dimensions [M], [L], [T], [A], [K], [mol], [cd]. Applies the Principle of Homogeneity to verify equation consistency, convert unit systems, and derive physical relations.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Dimensional Formulae and Dimensional Equations",
+            "Principle of Homogeneity & Consistency Verification",
+            "Deducing Relations & Limitations of Dimensional Analysis"
+          ],
+          "subtopics": [
+            "1.4 Dimensions of physical quantities",
+            "1.5 Dimensional formulae and dimensional equations",
+            "1.6 Dimensional analysis and its applications",
+            "1.6.1 Checking the Dimensional Consistency of Equations",
+            "1.6.2 Deducing Relation among the Physical Quantities"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Dimensional Formulae and Dimensional Equations",
+              "diagram_title": "Building Derived Dimensions from Base Dimensions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  M[\"[M] Mass\"] --> F[\"Force [M¹L¹T⁻²]\"]\n  L[\"[L] Length\"] --> V[\"Velocity [L¹T⁻¹]\"]\n  T[\"[T] Time\"] --> V\n  V --> A[\"Acceleration [L¹T⁻²]\"]\n  A --> F\n  F --> W[\"Work / Energy [M¹L²T⁻²]\"]\n  W --> P[\"Power [M¹L²T⁻³]\"]\n  F --> PR[\"Pressure / Stress [M¹L⁻¹T⁻²]\"]",
+              "what_to_explain": "Trace how mechanics dimensions cascade systematically from [M], [L], and [T] to force, energy, power, and pressure.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Principle of Homogeneity & Consistency Verification",
+              "diagram_title": "Diagnostic Flow for Checking Equation Validity",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> CheckTerms: Write dimensions of every additive term\n  CheckTerms --> CompareDims: Compare LHS and each RHS term\n  CompareDims --> Inconsistent: Any term differs in [MᵃLᵇTᶜ]\n  CompareDims --> Consistent: All terms match & function arguments dimensionless\n  Inconsistent --> DefinitelyWrong: Equation is 100% INCORRECT\n  Consistent --> Plausible: Dimensionally valid (check numerical constants separately)",
+              "what_to_explain": "Emphasize the asymmetric logic: failing dimensional homogeneity proves an equation wrong, whereas passing does not guarantee numerical constants are right.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Deducing Relations & Limitations of Dimensional Analysis",
+              "diagram_title": "5-Step Dimensional Derivation & Method Boundaries",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant Q as Target Quantity Q\n  participant V as Variables A, B, C\n  participant E as Exponent Solver\n  Q->>V: Assume Q = k × Aˣ × Bʸ × Cᶻ\n  V->>E: Substitute [M], [L], [T] on both sides\n  E->>E: Equate powers of M, L, T to get 3 linear equations\n  E-->>Q: Solve x, y, z (note k remains undetermined)",
+              "what_to_explain": "Walk through the 4-step interaction between the target quantity, independent variables, and exponent equations, highlighting why k cannot be found.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Dimensions of a Physical Quantity",
+              "definition": "The powers (or exponents) to which the base quantities are raised to represent that quantity.",
+              "si_units": "Denoted in square brackets [MᵃLᵇTᶜ]"
+            },
+            {
+              "concept": "Principle of Homogeneity of Dimensions",
+              "definition": "Only those physical quantities can be added to, subtracted from, or equated with one another which have the same dimensions.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Dimensional Formula",
+              "definition": "The expression which shows how and which of the base quantities represent the dimensions of a physical quantity.",
+              "si_units": "e.g., Force = [M¹L¹T⁻²]"
+            }
+          ],
+          "common_misconceptions": [
+            "Passing the dimensional consistency test does NOT prove an equation is exact (e.g., K = (3/16)mv² is dimensionally consistent with energy [M¹L²T⁻²] yet physically wrong).",
+            "Arguments of trigonometric, logarithmic, and exponential functions (sin θ, log x, eˣ) MUST be dimensionless.",
+            "Dimensional derivation fails when a physical quantity depends on more than three independent mechanical variables or involves sums/differences of multiple terms."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Example 1.3",
+              "problem": "Consider an equation ½mv² = mgh, where m is the mass of the body, v its velocity, g is the acceleration due to gravity and h is the height. Check whether this equation is dimensionally correct.",
+              "given": "Dimensions: [m] = [M], [v] = [LT⁻¹], [g] = [LT⁻²], [h] = [L]; ½ is dimensionless.",
+              "formula": "Principle of Homogeneity: [LHS] = [RHS]",
+              "substitution": "[LHS] = [M][LT⁻¹]²; [RHS] = [M][LT⁻²][L]",
+              "calculation": "[LHS] = [M][L²T⁻²] = [M¹L²T⁻²]; [RHS] = [M][L²T⁻²] = [M¹L²T⁻²]. Since [LHS] = [RHS], the equation is dimensionally consistent.",
+              "finalAnswer": "Dimensionally correct ([M¹L²T⁻²] = [M¹L²T⁻²])",
+              "unit": "Dimensionless verification",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Compares LHS kinetic energy dimensions against RHS potential energy dimensions.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  LHS[\"LHS: ½mv² -> [M][LT⁻¹]² = [M¹L²T⁻²]\"] --> EQ{\"Match?\"}\n  RHS[\"RHS: mgh -> [M][LT⁻²][L] = [M¹L²T⁻²]\"] --> EQ\n  EQ -->|\"Yes\"| OK[\"Dimensionally Correct\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 1.4",
+              "problem": "The SI unit of energy is J = kg m² s⁻², that of speed v is m s⁻¹ and of acceleration a is m s⁻². Which of the formulae for kinetic energy (K) given below can you rule out on the basis of dimensional arguments (m stands for the mass of the body): (a) K = m²v³, (b) K = (½)mv², (c) K = ma, (d) K = (3/16)mv², (e) K = (½)mv² + ma?",
+              "given": "Target [K] = [M¹L²T⁻²]; [m] = [M]; [v] = [LT⁻¹]; [a] = [LT⁻²].",
+              "formula": "Principle of Homogeneity of Dimensions",
+              "substitution": "(a) [m²v³] = [M²][LT⁻¹]³; (b) [(½)mv²] = [M][LT⁻¹]²; (c) [ma] = [M][LT⁻²]; (d) [(3/16)mv²] = [M][LT⁻¹]²; (e) [(½)mv²] + [ma]",
+              "calculation": "(a) [M²L³T⁻³] ≠ [ML²T⁻²] (ruled out); (b) [ML²T⁻²] (valid); (c) [MLT⁻²] ≠ [ML²T⁻²] (ruled out); (d) [ML²T⁻²] (dimensionally valid); (e) adds [ML²T⁻²] and [MLT⁻²] which have different dimensions (ruled out).",
+              "finalAnswer": "Formulas (a), (c), and (e) are ruled out",
+              "unit": "Dimensionless classification",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Classifies each candidate kinetic energy formula by dimensional validity.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  K[\"Target [K] = [M¹L²T⁻²]\"] --> A[\"(a) m²v³ -> [M²L³T⁻³]: RULED OUT\"]\n  K --> B[\"(b) ½mv² -> [M¹L²T⁻²]: VALID\"]\n  K --> C[\"(c) ma -> [M¹L¹T⁻²]: RULED OUT\"]\n  K --> D[\"(d) 3/16 mv² -> [M¹L²T⁻²]: VALID\"]\n  K --> E[\"(e) ½mv² + ma -> Mixed dims: RULED OUT\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 1.5",
+              "problem": "Consider a simple pendulum, having a bob attached to a string, that oscillates under the action of the force of gravity. Suppose that the period of oscillation of the simple pendulum depends on its length (l), mass of the bob (m) and acceleration due to gravity (g). Derive the expression for its time period using method of dimensions.",
+              "given": "[T] = [M⁰L⁰T¹]; [l] = [L]; [g] = [LT⁻²]; [m] = [M].",
+              "formula": "T = k lˣ gʸ mᶻ (where k is a dimensionless constant)",
+              "substitution": "[M⁰L⁰T¹] = [L]ˣ [LT⁻²]ʸ [M]ᶻ = [Mᶻ Lˣ⁺ʸ T⁻²ʸ]",
+              "calculation": "Equating exponents: z = 0; −2y = 1 → y = −½; x + y = 0 → x − ½ = 0 → x = ½. Substituting back: T = k √l ÷ √g m⁰ = k √(l ÷ g).",
+              "finalAnswer": "T = k √(l ÷ g) (experimentally k = 2π)",
+              "unit": "s",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows exponent matching for mass, length, and time to deduce the pendulum period formula.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  P[\"T = k × lˣ × gʸ × mᶻ\"] --> D[\"[M⁰L⁰T¹] = [Mᶻ Lˣ⁺ʸ T⁻²ʸ]\"]\n  D --> E1[\"Mass: z = 0\"]\n  D --> E2[\"Time: -2y = 1 -> y = -½\"]\n  D --> E3[\"Length: x + y = 0 -> x = +½\"]\n  E1 --> R[\"T = k × √(l ÷ g)\"]\n  E2 --> R\n  E3 --> R",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercise 1.3",
+              "problem": "A calorie is a unit of heat (energy in transit) and it equals about 4.2 J where 1 J = 1 kg m² s⁻². Suppose we employ a system of units in which the unit of mass equals α kg, the unit of length equals β m, the unit of time is γ s. Show that a calorie has a magnitude 4.2 α⁻¹ β⁻² γ² in terms of the new units.",
+              "given": "n₁ = 4.2; M₁ = 1 kg, L₁ = 1 m, T₁ = 1 s; M₂ = α kg, L₂ = β m, T₂ = γ s; Dimensions of energy = [M¹L²T⁻²] (a = 1, b = 2, c = −2).",
+              "formula": "n₂ = n₁ (M₁ ÷ M₂)ᵃ (L₁ ÷ L₂)ᵇ (T₁ ÷ T₂)ᶜ",
+              "substitution": "n₂ = 4.2 × (1 kg ÷ α kg)¹ × (1 m ÷ β m)² × (1 s ÷ γ s)⁻²",
+              "calculation": "n₂ = 4.2 × α⁻¹ × β⁻² × γ² = 4.2 α⁻¹ β⁻² γ².",
+              "finalAnswer": "4.2 α⁻¹ β⁻² γ²",
+              "unit": "new energy units",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Converts energy magnitude across unit systems using dimensional exponents.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  E[\"1 cal = 4.2 J [M¹L²T⁻²]\"] --> F[\"n₂ = n₁ (M₁÷M₂)¹ (L₁÷L₂)² (T₁÷T₂)⁻²\"]\n  F --> S[\"4.2 × (1÷α)¹ × (1÷β)² × (1÷γ)⁻²\"]\n  S --> R[\"4.2 α⁻¹ β⁻² γ²\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercise 1.13",
+              "problem": "A famous relation in physics relates 'moving mass' m to the 'rest mass' m₀ of a particle in terms of its speed v and the speed of light, c. A boy recalls the relation almost correctly but forgets where to put the constant c. He writes: m = m₀ ÷ (1 − v²)¹⁄₂. Guess where to put the missing c.",
+              "given": "[m] = [M]; [m₀] = [M]; [v] = [LT⁻¹]; [c] = [LT⁻¹].",
+              "formula": "Principle of Homogeneity: inside (1 − v²), the term subtracted from dimensionless 1 must also be dimensionless.",
+              "substitution": "Since [v²] = [L²T⁻²] and [c²] = [L²T⁻²], the ratio v² ÷ c² is dimensionless [M⁰L⁰T⁰].",
+              "calculation": "Replacing v² with v² ÷ c² gives m = m₀ ÷ √(1 − v² ÷ c²), where both sides have dimension [M].",
+              "finalAnswer": "m = m₀ ÷ √(1 − v² ÷ c²)",
+              "unit": "kg",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Uses dimensionless ratio requirement to place c² in the denominator under v².",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  W[\"Wrong: (1 - v²)¹⁄₂ mixes [1] and [L²T⁻²]\"] --> R[\"Divide v² by c² so [v² ÷ c²] = [1]\"]\n  R --> C[\"Correct: m = m₀ ÷ √(1 - v² ÷ c²)\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Can an equation be dimensionally correct yet physically false? Illustrate with two formulas for kinetic energy.",
+            "Why can the method of dimensions not be used to derive the relation s = v₀t + ½at²?",
+            "How do we verify that the argument inside sin(ωt − kx) is dimensionless?",
+            "Identify two pairs of distinct physical quantities that share the same dimensional formula."
+          ],
+          "success_criteria": "Student derives dimensional formulas, validates equations using homogeneity, converts units across systems, and derives power-law expressions in board exams."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,627 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Accountancy",
+      "term": "Final-Term",
+      "chapter_number": 7,
+      "chapter_title": "Depreciation, Provisions and Reserves",
+      "session_count": 4,
+      "ncert_pdf_filename": "keac107.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-02",
+          "2027-01-03",
+          "2027-01-04",
+          "2027-01-05"
+        ],
+        "board_weightage_marks": 10,
+        "high_yield_tags": [
+          "Straight Line Method (SLM) vs Written Down Value (WDV) Method",
+          "Machinery A/c & Provision for Depreciation A/c",
+          "Asset Disposal A/c & Part-Sale Profit or Loss",
+          "Provision for Doubtful Debts Adjustment",
+          "Provision vs Reserve & Revenue vs Capital Reserve",
+          "AS-6 (Revised) Rules on Cost & Asset Additions"
+        ],
+        "summary_60s": [
+          "Depreciation is a permanent, continuing, gradual shrinkage in the book value of tangible fixed assets (non-cash expired cost) charged to Statement of Profit & Loss under the Matching Principle.",
+          "Depreciable Cost = Original Cost (Purchase Price + Freight + Installation + Initial Overhaul on second-hand assets) − Estimated Net Residual (Scrap) Value.",
+          "Straight Line Method (SLM) charges a fixed annual depreciation on original cost; Written Down Value (WDV) applies a fixed percentage to the reducing book value and is recognised by the Income Tax Act.",
+          "Depreciation may be recorded by crediting the Asset A/c directly (Asset shown at Net Book Value) or by crediting Provision for Depreciation A/c (Asset stays at Original Cost).",
+          "On disposal of an asset when Provision for Depreciation A/c is maintained, transfer Original Cost (Dr.) and Accumulated Depreciation (Cr.) to Asset Disposal A/c along with Bank proceeds (Cr.) to find Profit or Loss.",
+          "A Provision is a charge against profit for a known liability/loss of uncertain amount (reduces taxable profit, mandatory even in loss), whereas a Reserve is an appropriation of profit to strengthen financial position (created only out of profits)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A machine is purchased for ₹ 1,80,000 and ₹ 20,000 is spent on installation. Depreciation is charged @ 10% p.a. on original cost. What is the depreciation for 6 months in the year of purchase?",
+            "answer": "Original Cost = ₹ 1,80,000 + ₹ 20,000 = ₹ 2,00,000. Annual Depreciation = 10% of ₹ 2,00,000 = ₹ 20,000. For 6 months = ₹ 20,000 × (6 ÷ 12) = ₹ 10,000.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for original cost (₹ 2,00,000); 0.5 mark for pro-rata 6-month calculation (₹ 10,000)."
+          },
+          {
+            "question": "Which method of depreciation is suitable for a long-term asset where repair and maintenance expenses rise in later years, so that total annual burden on Profit & Loss A/c remains almost uniform?",
+            "answer": "Written Down Value (WDV) Method, because annual depreciation declines in later years while repair expenses increase, keeping the combined charge against Profit & Loss A/c nearly equal.",
+            "time_limit_sec": 30,
+            "marking_key": "0.5 mark for naming Written Down Value Method; 0.5 mark for reasoning on declining depreciation vs rising repairs."
+          },
+          {
+            "question": "Distinguish between Depreciation, Depletion, and Amortisation.",
+            "answer": "Depreciation applies to tangible fixed assets (e.g., machinery, building) due to usage, time, or obsolescence; Depletion applies to extraction of wasting natural resources (e.g., mines, quarries); Amortisation is writing off the cost of intangible assets (e.g., patents, copyrights, trademarks).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark each for correctly linking Depreciation (tangible), Depletion (natural resources), and Amortisation (intangible assets)."
+          },
+          {
+            "question": "State two key differences between a Provision and a Reserve.",
+            "answer": "1. Nature: Provision is a charge against profit (debited to P&L A/c before net profit), whereas Reserve is an appropriation of profit (created after net profit). 2. Compulsion: Provision must be created even if there are no profits (Prudence concept), whereas Reserve is discretionary and cannot be created without profits.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for nature (charge vs appropriation); 1 mark for compulsion/profit requirement."
+          },
+          {
+            "question": "Give two examples of Capital Reserve and explain whether Capital Reserve can be distributed as dividend.",
+            "answer": "Examples: Profit on sale of fixed assets, Premium on issue of shares/debentures. No, Capital Reserves are created out of capital profits (non-operating activities) and are not available for distribution as dividend; they are used to write off capital losses or issue bonus shares.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for two valid examples; 1 mark for stating it cannot be distributed as dividend."
+          },
+          {
+            "question": "How is Secret Reserve created? Give any two ways.",
+            "answer": "Secret Reserve is a reserve not disclosed in the Balance Sheet. It can be created by: (i) charging higher depreciation than required, (ii) undervaluation of inventories/stock, (iii) charging capital expenditure to Profit & Loss A/c, or (iv) making excessive provision for doubtful debts.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark each for any two valid methods from NCERT Section 7.13."
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Meaning, Features, Causes, Need & Factors of Depreciation",
+          "description": "Covers the accounting concept of depreciation as an expired cost under the Matching Principle, AS-6 (Revised) definition of depreciable assets, features of depreciation, related terms (depletion and amortisation), causes and need for depreciation, and the three factors determining depreciation amount.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Depreciation as permanent, continuing, and gradual shrinkage in book value of tangible fixed assets",
+            "AS-6 (Revised) criteria for depreciable assets (used > 1 period, limited useful life, not held for resale)",
+            "Depreciation vs Depletion (natural resources) vs Amortisation (intangible assets)",
+            "Four causes: Wear & Tear, Expiration of Legal Rights, Obsolescence, and Abnormal Factors",
+            "Four needs: Matching Costs & Revenue, Tax Consideration, True & Fair Financial Position, Legal Compliance",
+            "Three determinants: Cost of Asset, Estimated Net Residual Value, and Estimated Useful Life"
+          ],
+          "subtopics": [
+            "7.1 Meaning and Features of Depreciation",
+            "7.2 Depreciation, Depletion, and Amortisation",
+            "7.3 Causes of Depreciation",
+            "7.4 Need for Depreciation",
+            "7.5 Factors Affecting the Amount of Depreciation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Depreciation",
+              "definition": "A permanent, continuing and gradual shrinkage in the book value of fixed assets, based on historical cost consumed in business and not on market value. Under AS-6 (Revised), it is a measure of wearing out, consumption or other loss of value of a depreciable asset arising from use, effluxion of time or obsolescence.",
+              "si_units": "Monetary amount in ₹ per accounting period (non-cash expense debited to Statement of Profit & Loss)"
+            },
+            {
+              "concept": "Depletion",
+              "definition": "Decline in the value of wasting natural resources (such as coal mines, quarries, oil wells) due to continuous extraction reducing the available quantity of the material.",
+              "si_units": "Monetary amount in ₹ based on quantity extracted"
+            },
+            {
+              "concept": "Amortisation",
+              "definition": "Periodic writing-off of the cost of intangible assets (such as patents, copyrights, trademarks, franchises, goodwill) that have utility for a specified period of time.",
+              "si_units": "Monetary amount in ₹ over pre-determined useful life"
+            },
+            {
+              "concept": "Obsolescence",
+              "definition": "An existing asset becoming out-of-date due to availability of a better asset arising from technological changes, improvements in production methods, change in market demand, or legal restrictions.",
+              "si_units": "Qualitative cause measured as loss in ₹"
+            },
+            {
+              "concept": "Cost of Asset (Original / Historical Cost)",
+              "definition": "Total cost spent in connection with acquisition, installation, and commissioning of a fixed asset, including invoice price, freight, transit insurance, installation, registration, commission, software add-ons, and initial repairs on second-hand assets.",
+              "si_units": "Monetary amount in ₹"
+            },
+            {
+              "concept": "Estimated Net Residual Value (Scrap / Salvage Value)",
+              "definition": "Estimated net realisable (sale) value of the asset at the end of its useful life after deducting expenses necessary for disposal.",
+              "si_units": "Monetary amount in ₹"
+            },
+            {
+              "concept": "Depreciable Cost",
+              "definition": "Original cost of an asset less its estimated net residual value, which is distributed as depreciation expense over its estimated useful life.",
+              "si_units": "Monetary amount in ₹"
+            },
+            {
+              "concept": "Estimated Useful Life",
+              "definition": "Estimated economic or commercial period over which an asset is expected to be used by the enterprise (or number of production units expected); normally shorter than physical life.",
+              "si_units": "Years, working hours, or units of output"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking depreciation is a decline in market value: Depreciation allocates historical book cost over useful life; even if market value rises above book value, depreciation must still be charged.",
+            "Thinking depreciation is a cash expense: Depreciation is a non-cash expense involving no cash outflow; it writes off capital expenditure already incurred.",
+            "Skipping depreciation when adequate maintenance/repairs are incurred or during a loss year: Repairs maintain working condition, not prevent expiry of useful life; omitting depreciation overstates assets and violates true and fair view.",
+            "Confusing Depletion with Amortisation: Depletion applies to extractive natural resources (coal mines), whereas Amortisation applies to intangible assets (patents, copyrights)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Section 7.5.1–7.5.3",
+              "pdf_page": 8,
+              "exact_heading": "7.5.1 Cost of Asset, 7.5.2 Estimated Net Residual Value & 7.5.3 Depreciable Cost",
+              "problem": "Case A: A photocopy machine is purchased for ₹ 50,000 and ₹ 5,000 is spent on its transportation and installation. Find its original cost. Case B: A machine purchased for ₹ 50,000 has a useful life of 10 years, expected sale value of ₹ 6,000 at the end of 10th year, and estimated disposal expenses of ₹ 1,000. Find its Net Residual Value and Depreciable Cost.",
+              "given": "Case A: Purchase price = ₹ 50,000; Transportation & installation = ₹ 5,000. Case B: Cost = ₹ 50,000; Expected sale value = ₹ 6,000; Disposal expenses = ₹ 1,000; Useful life = 10 years.",
+              "formula": "Original Cost = Purchase Price + Incidental Expenses (freight, installation); Net Residual Value = Expected Sale Value − Disposal Expenses; Depreciable Cost = Original Cost − Net Residual Value.",
+              "substitution": "Case A: Original Cost = ₹ 50,000 + ₹ 5,000. Case B: Net Residual Value = ₹ 6,000 − ₹ 1,000; Depreciable Cost = ₹ 50,000 − ₹ 5,000.",
+              "calculation": "Case A: Original Cost = ₹ 55,000. Case B: Net Residual Value = ₹ 5,000; Depreciable Cost = ₹ 45,000 (to be written off over 10 years).",
+              "finalAnswer": "Case A: ₹ 55,000; Case B: Net Residual Value = ₹ 5,000, Depreciable Cost = ₹ 45,000",
+              "unit": "₹",
+              "visual_cue": "Box 1: Acquisition + Freight + Installation = Original Cost. Box 2: Expected Scrap − Disposal Cost = Net Residual Value."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Section 7.1.2",
+              "pdf_page": 4,
+              "exact_heading": "7.1.2 Features of Depreciation",
+              "problem": "If a firm's Profit before depreciation and tax is ₹ 50,000 and annual depreciation is ₹ 10,000, compute Profit before tax and state why depreciation is deducted.",
+              "given": "Profit before depreciation & tax = ₹ 50,000; Depreciation = ₹ 10,000.",
+              "formula": "Profit before tax = Profit before depreciation & tax − Depreciation.",
+              "substitution": "Profit before tax = ₹ 50,000 − ₹ 10,000.",
+              "calculation": "₹ 50,000 − ₹ 10,000 = ₹ 40,000. Depreciation is an expired operating cost and must be deducted before arriving at taxable profits.",
+              "finalAnswer": "₹ 40,000",
+              "unit": "₹",
+              "visual_cue": "Income statement snippet: PBDT (₹ 50,000) − Depreciation (₹ 10,000) = PBT (₹ 40,000)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Section 7.2.1–7.2.2",
+              "pdf_page": 5,
+              "exact_heading": "7.2.1 Depletion & 7.2.2 Amortisation",
+              "problem": "A business firm buys a patent for ₹ 10,00,000 and estimates its useful life to be 10 years. Calculate the annual amortisation amount and explain how it differs from depletion of a ₹ 10,00,000 coal mine.",
+              "given": "Cost of patent = ₹ 10,00,000; Useful life = 10 years.",
+              "formula": "Annual Amortisation = Cost of Intangible Asset ÷ Estimated Useful Life.",
+              "substitution": "Annual Amortisation = ₹ 10,00,000 ÷ 10 years.",
+              "calculation": "₹ 10,00,000 ÷ 10 = ₹ 1,00,000 per year. Amortisation writes off the cost of an intangible asset over its legal/useful life, whereas depletion measures the exhaustion of physical natural resources (coal) as they are extracted.",
+              "finalAnswer": "₹ 1,00,000 per year (Amortisation)",
+              "unit": "₹",
+              "visual_cue": "Three-column comparison: Tangible Asset → Depreciation | Natural Resource → Depletion | Intangible Asset → Amortisation."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Numerical Problem 3 (Cost & Depreciable Cost Step)",
+              "pdf_page": 46,
+              "exact_heading": "Numerical Problems — Q.3",
+              "problem": "Reliance Ltd. purchased a second-hand machine for ₹ 56,000 on October 01, 2011 and spent ₹ 28,000 on its overhaul and installation before putting it to operation. Expected sale value at the end of 15 years is ₹ 6,000 with estimated recovery/disposal cost of ₹ 1,000. Compute Original Cost, Net Residual Value, and Annual Depreciation under Fixed Installment Method.",
+              "given": "Purchase price = ₹ 56,000; Overhaul & installation = ₹ 28,000; Useful life = 15 years; Gross salvage = ₹ 6,000; Disposal cost = ₹ 1,000.",
+              "formula": "Original Cost = Purchase Price + Initial Overhaul & Installation; Net Residual Value = Gross Salvage − Disposal Cost; Annual Depreciation = (Original Cost − Net Residual Value) ÷ Useful Life.",
+              "substitution": "Original Cost = ₹ 56,000 + ₹ 28,000; Net Residual Value = ₹ 6,000 − ₹ 1,000; Annual Depreciation = (₹ 84,000 − ₹ 5,000) ÷ 15.",
+              "calculation": "Original Cost = ₹ 84,000; Net Residual Value = ₹ 5,000; Depreciable Cost = ₹ 79,000; Annual Depreciation = ₹ 79,000 ÷ 15 = ₹ 5,266.67 (for 6 months in 2011-12: ₹ 2,633; full years 2012-13 & 2013-14: ₹ 5,267 each; 2014-15: ₹ 5,267; total 3.5 years = ₹ 18,434 or per NCERT key ₹ 18,200 when rounded to ₹ 5,200 p.a.).",
+              "finalAnswer": "Original Cost = ₹ 84,000; Net Residual Value = ₹ 5,000; Depreciable Cost = ₹ 79,000",
+              "unit": "₹",
+              "visual_cue": "Highlight that initial overhaul on a second-hand machine before putting it to use is capitalised into Original Cost."
+            }
+          ],
+          "concept_questions": [
+            "Why is depreciation considered an expired cost rather than a cash expense?",
+            "State any four causes of depreciation as per Accounting Standard-6.",
+            "Explain why initial repair expenditure on a second-hand machine is added to the cost of the asset, whereas routine annual repairs are debited to Profit & Loss A/c.",
+            "If an enterprise incurs a heavy net loss during the year, can it skip charging depreciation on fixed assets? Give reasons.",
+            "Distinguish between physical life and estimated useful life of a depreciable asset."
+          ],
+          "success_criteria": [
+            "Define depreciation, depletion, and amortisation accurately and identify assets belonging to each.",
+            "Compute Original Cost, Net Residual Value, and Depreciable Cost from purchase and incidental expense data.",
+            "Explain the four causes and four needs of charging depreciation in accordance with AS-6 (Revised) and Matching Principle.",
+            "Answer True/False conceptual questions on depreciation (Test Your Understanding - I) with clear accounting reasoning."
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Methods of Calculating & Recording Depreciation (SLM vs WDV)",
+          "description": "Covers Straight Line Method (SLM) and Written Down Value (WDV) Method, their formulas, advantages, limitations, and 5-point comparison, plus the two methods of recording depreciation (charging to Asset A/c vs Provision for Depreciation A/c) with full NCERT Illustrations.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Straight Line Method (Fixed Installment / Original Cost Method): constant annual depreciation",
+            "Written Down Value Method (Reducing Balance / Diminishing Value Method): fixed percentage on reducing book value",
+            "5-point comparison between SLM and WDV (Basis, Annual Charge, Total P&L Burden with Repairs, Income Tax Recognition, Suitability)",
+            "Method 1 of Recording: Charging Depreciation directly to Asset A/c (Asset shown at Net Book Value)",
+            "Method 2 of Recording: Creating Provision for Depreciation / Accumulated Depreciation A/c (Asset stays at Original Cost)",
+            "Pro-rata depreciation for partial-year asset acquisitions"
+          ],
+          "subtopics": [
+            "7.6.1 Straight Line Method (Formula, Rate, Advantages & Limitations)",
+            "7.6.2 Written Down Value Method (Formula, Rate, Advantages & Limitations)",
+            "7.7 Comparative Analysis: SLM vs WDV (Figure 7.3)",
+            "7.8.1 Charging Depreciation to Asset Account",
+            "7.8.2 Creating Provision for Depreciation / Accumulated Depreciation Account"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Straight Line Method (SLM)",
+              "definition": "A method of depreciation where a fixed and equal amount is charged as depreciation in every accounting period during the asset's useful life, reducing original cost to scrap value. Also called Fixed Installment Method or Fixed Percentage on Original Cost Method.",
+              "si_units": "Annual Depreciation = (Original Cost − Net Residual Value) ÷ Estimated Useful Life; Rate (%) = (Annual Depreciation ÷ Acquisition Cost) × 100"
+            },
+            {
+              "concept": "Written Down Value Method (WDV)",
+              "definition": "A method where a pre-determined fixed percentage is applied to the net book value (original cost minus accumulated depreciation) at the beginning of each accounting period, resulting in diminishing annual depreciation. Also called Reducing Balance or Diminishing Value Method.",
+              "si_units": "Rate R = [1 − ⁿ√(s ÷ c)] × 100, where s = scrap value, c = cost, n = useful life"
+            },
+            {
+              "concept": "Provision for Depreciation / Accumulated Depreciation Account",
+              "definition": "A separate account used to accumulate annual depreciation provided on an asset so that the Asset Account continues to appear at its original (historical) cost throughout its useful life.",
+              "si_units": "Credit balance account shown as deduction from Asset on Assets side or on Liabilities side of Balance Sheet"
+            }
+          ],
+          "common_misconceptions": [
+            "Applying SLM rate to reducing balance or WDV rate to original cost: SLM always uses Original Cost; WDV always uses opening Book Value (WDV) of that year.",
+            "Forgetting pro-rata time calculation on mid-year purchases: An asset bought on October 01 (books closing March 31) is depreciated for 6 months in Year 1, not a full 12 months.",
+            "Confusing Rate of Depreciation formula under SLM: Rate is (Annual Depreciation ÷ Acquisition Cost) × 100, using Acquisition Cost in the denominator, not Depreciable Cost.",
+            "Expecting WDV to reduce an asset's value to zero: Under WDV, a fixed percentage of a positive balance can never reach zero."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Section 7.6.1",
+              "pdf_page": 10,
+              "exact_heading": "7.6.1 Straight Line Method",
+              "problem": "Original cost of an asset is ₹ 2,50,000, useful life is 10 years, and net residual value is estimated at ₹ 50,000. Compute the annual depreciation amount and the rate of depreciation under Straight Line Method.",
+              "given": "Acquisition Cost = ₹ 2,50,000; Net Residual Value = ₹ 50,000; Useful Life = 10 years.",
+              "formula": "Annual Depreciation = (Acquisition Cost − Estimated Net Residual Value) ÷ Estimated Life; Rate of Depreciation = (Annual Depreciation ÷ Acquisition Cost) × 100.",
+              "substitution": "Annual Depreciation = (₹ 2,50,000 − ₹ 50,000) ÷ 10; Rate = (Annual Depreciation ÷ ₹ 2,50,000) × 100.",
+              "calculation": "Annual Depreciation = ₹ 2,00,000 ÷ 10 = ₹ 20,000 p.a. Rate of Depreciation = (₹ 20,000 ÷ ₹ 2,50,000) × 100 = 8%.",
+              "finalAnswer": "Annual Depreciation = ₹ 20,000; Rate = 8% p.a.",
+              "unit": "₹ / %",
+              "visual_cue": "Horizontal straight line at ₹ 20,000 across Years 1 to 10 (Figure 7.1)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Section 7.6.2",
+              "pdf_page": 12,
+              "exact_heading": "7.6.2 Written Down Value Method",
+              "problem": "An asset has an original cost of ₹ 2,00,000 and depreciation is charged @ 10% p.a. on Written Down Value. Calculate depreciation and closing WDV for the first three years.",
+              "given": "Original Cost = ₹ 2,00,000; WDV Depreciation Rate = 10% p.a.",
+              "formula": "Depreciation (Year t) = 10% × Opening WDV (Year t); Closing WDV = Opening WDV − Depreciation.",
+              "substitution": "Year 1: 10% × ₹ 2,00,000; Year 2: 10% × ₹ 1,80,000; Year 3: 10% × ₹ 1,62,000.",
+              "calculation": "Year 1: Dep = ₹ 20,000, Closing WDV = ₹ 2,00,000 − ₹ 20,000 = ₹ 1,80,000. Year 2: Dep = ₹ 18,000, Closing WDV = ₹ 1,80,000 − ₹ 18,000 = ₹ 1,62,000. Year 3: Dep = ₹ 16,200, Closing WDV = ₹ 1,62,000 − ₹ 16,200 = ₹ 1,45,800.",
+              "finalAnswer": "Depreciation: ₹ 20,000 (Y1), ₹ 18,000 (Y2), ₹ 16,200 (Y3); Closing WDV after Y3 = ₹ 1,45,800",
+              "unit": "₹",
+              "visual_cue": "Downward sloping curve (Figure 7.2) showing diminishing annual depreciation."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Illustration 1",
+              "pdf_page": 16,
+              "exact_heading": "Illustration 1",
+              "problem": "M/s Singhania and Bros. purchased a plant for ₹ 5,00,000 on April 01, 2016 and spent ₹ 50,000 for its installation. Salvage value after 10 years of useful life is ₹ 10,000. Record journal entries for 2016-17 and prepare Plant A/c and Depreciation A/c for the first three years under Straight Line Method.",
+              "given": "Purchase price = ₹ 5,00,000; Installation = ₹ 50,000; Salvage value = ₹ 10,000; Useful life = 10 years.",
+              "formula": "Original Cost = ₹ 5,00,000 + ₹ 50,000 = ₹ 5,50,000; Annual Depreciation = (Original Cost − Salvage Value) ÷ Useful Life.",
+              "substitution": "Annual Depreciation = (₹ 5,50,000 − ₹ 10,000) ÷ 10.",
+              "calculation": "Annual Depreciation = ₹ 5,40,000 ÷ 10 = ₹ 54,000 p.a. Journal (2016-17): Apr 01 Plant A/c Dr. ₹ 5,00,000 To Bank A/c ₹ 5,00,000; Apr 01 Plant A/c Dr. ₹ 50,000 To Bank A/c ₹ 50,000; Mar 31 Depreciation A/c Dr. ₹ 54,000 To Plant A/c ₹ 54,000; Mar 31 P&L A/c Dr. ₹ 54,000 To Depreciation A/c ₹ 54,000. Plant A/c Closing Balances: Mar 31, 2017 = ₹ 4,96,000; Mar 31, 2018 = ₹ 4,42,000; Mar 31, 2019 = ₹ 3,88,000.",
+              "finalAnswer": "Annual Depreciation = ₹ 54,000; Plant A/c Balance on Apr 01, 2019 = ₹ 3,88,000",
+              "unit": "₹",
+              "visual_cue": "Ledger flow: Bank (₹ 5,50,000 Dr.) − 3 × ₹ 54,000 Cr. = ₹ 3,88,000 Balance b/d."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Illustration 2 & Illustration 3",
+              "pdf_page": 18,
+              "exact_heading": "Illustration 2 & Illustration 3",
+              "problem": "M/s Mehra and Sons acquired a machine for ₹ 1,80,000 on October 01, 2016 and spent ₹ 20,000 on installation. Depreciation is 10% p.a. on original cost; books close March 31. Show Machine A/c and Provision for Depreciation A/c balances for the first 3 years under (a) Asset A/c method (Illus. 2) and (b) Provision for Depreciation A/c method (Illus. 3).",
+              "given": "Purchase = ₹ 1,80,000; Installation = ₹ 20,000; Date = Oct 01, 2016; Rate = 10% SLM; Closing = Mar 31.",
+              "formula": "Original Cost = ₹ 1,80,000 + ₹ 20,000 = ₹ 2,00,000; Full-year Dep = 10% × ₹ 2,00,000 = ₹ 20,000; Year 1 (6 months) = ₹ 20,000 × (6 ÷ 12).",
+              "substitution": "2016-17 Dep = ₹ 10,000; 2017-18 Dep = ₹ 20,000; 2018-19 Dep = ₹ 20,000.",
+              "calculation": "(a) Asset A/c Method: Machine A/c balance on Mar 31, 2017 = ₹ 1,90,000; Mar 31, 2018 = ₹ 1,70,000; Mar 31, 2019 = ₹ 1,50,000. (b) Provision for Depreciation Method: Machine A/c stays at ₹ 2,00,000 each year; Provision for Depreciation A/c balance = ₹ 10,000 (Y1), ₹ 30,000 (Y2), ₹ 50,000 (Y3). Net Book Value in both = ₹ 2,00,000 − ₹ 50,000 = ₹ 1,50,000.",
+              "finalAnswer": "Asset Method Closing = ₹ 1,50,000; Provision Method: Machine = ₹ 2,00,000 & Provision = ₹ 50,000",
+              "unit": "₹",
+              "visual_cue": "Side-by-side T-accounts proving Net Book Value (₹ 1,50,000) is identical under both recording methods."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Illustration 5",
+              "pdf_page": 22,
+              "exact_heading": "Illustration 5",
+              "problem": "M/s Sahani Enterprises acquired a printing machine for ₹ 40,000 on July 01, 2014 and spent ₹ 5,000 on transport and installation. Another machine for ₹ 35,000 was purchased on January 01, 2016. Depreciation is 20% p.a. on WDV (books close March 31). Prepare Printing Machine A/c for 3 years.",
+              "given": "M1 (Jul 01, 2014) = ₹ 40,000 + ₹ 5,000 = ₹ 45,000; M2 (Jan 01, 2016) = ₹ 35,000; Rate = 20% WDV; Closing = Mar 31.",
+              "formula": "WDV Depreciation = 20% × Opening Book Value × (Months used ÷ 12).",
+              "substitution": "2014-15 (M1 for 9m): ₹ 45,000 × 20% × (9 ÷ 12); 2015-16: (₹ 38,250 × 20%) + (₹ 35,000 × 20% × 3 ÷ 12); 2016-17: ₹ 63,850 × 20%.",
+              "calculation": "2014-15: Dep = ₹ 6,750, Closing = ₹ 38,250. 2015-16: Dep = ₹ 7,650 + ₹ 1,750 = ₹ 9,400; Closing = ₹ 38,250 + ₹ 35,000 − ₹ 9,400 = ₹ 63,850. 2016-17: Dep = ₹ 12,770; Closing Balance on Apr 01, 2017 = ₹ 51,080.",
+              "finalAnswer": "Closing Balance on Apr 01, 2017 = ₹ 51,080",
+              "unit": "₹",
+              "visual_cue": "Timeline tracking M1 (9 months in Y1) and M2 (3 months in Y2) separately before combining into ₹ 63,850 WDV."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Numerical Problem 1",
+              "pdf_page": 46,
+              "exact_heading": "Numerical Problems — Q.1",
+              "problem": "On April 01, 2010, Bajrang Marbles purchased a Machine for ₹ 1,80,000 and spent ₹ 10,000 on carriage and ₹ 10,000 on installation. Working life = 10 years, scrap value = ₹ 20,000. Find the closing balances after 4 years (on April 1, 2014) under SLM by (a) Machine A/c method and (b) Provision for Depreciation A/c method.",
+              "given": "Purchase = ₹ 1,80,000; Carriage = ₹ 10,000; Installation = ₹ 10,000; Life = 10 years; Scrap = ₹ 20,000.",
+              "formula": "Original Cost = ₹ 1,80,000 + ₹ 10,000 + ₹ 10,000 = ₹ 2,00,000; Annual Depreciation = (Original Cost − Scrap) ÷ Life.",
+              "substitution": "Annual Depreciation = (₹ 2,00,000 − ₹ 20,000) ÷ 10.",
+              "calculation": "Annual Depreciation = ₹ 18,000 p.a. Over 4 years (2010-11 to 2013-14), total depreciation = 4 × ₹ 18,000 = ₹ 72,000. (a) Machine A/c balance on Apr 01, 2014 = ₹ 2,00,000 − ₹ 72,000 = ₹ 1,28,000. (b) Provision for Depreciation A/c balance on Apr 01, 2014 = ₹ 72,000 (while Machine A/c stays at ₹ 2,00,000).",
+              "finalAnswer": "(a) Machine A/c = ₹ 1,28,000; (b) Provision for Depreciation A/c = ₹ 72,000",
+              "unit": "₹",
+              "visual_cue": "4-year ledger progression: ₹ 2,00,000 − 4 × ₹ 18,000 = ₹ 1,28,000."
+            }
+          ],
+          "concept_questions": [
+            "Give five points of difference between Straight Line Method and Written Down Value Method.",
+            "Why is the total charge against Profit & Loss Account (depreciation + repairs) unequal under SLM but almost equal under WDV?",
+            "Write the journal entries for recording depreciation when Provision for Depreciation Account is maintained.",
+            "How is the balance of Provision for Depreciation Account shown in the Balance Sheet?",
+            "Which method of depreciation is recognised by the Income Tax Act in India and why?"
+          ],
+          "success_criteria": [
+            "Compute annual depreciation and rate of depreciation under both SLM and WDV, including mid-year acquisitions.",
+            "Prepare Asset Account, Depreciation Account, and Provision for Depreciation Account for multiple years.",
+            "Compare SLM and WDV across all five NCERT bases (basis, annual charge, total P&L burden, tax recognition, suitability)."
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Disposal of Asset, Asset Disposal A/c & Asset Additions",
+          "description": "Covers accounting for sale or accidental destruction of fixed assets (either at end of useful life or during useful life), preparation of Asset Disposal Account when Provision for Depreciation A/c is maintained, insurance claim settlement, and AS-6 (Revised) treatment of additions or extensions to existing assets.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Journal entries for asset disposal under Asset A/c method vs Provision for Depreciation A/c method",
+            "Asset Disposal Account: consolidating Original Cost (Dr.), Accumulated Depreciation (Cr.), Sale/Insurance Proceeds (Cr.), and Profit/Loss transfer to P&L A/c",
+            "Calculating depreciation up to the date of sale/destruction on the disposed portion only",
+            "Part-sale of an asset: separating sold portion from continuing portion",
+            "Accidental destruction & insurance claim admitted (Insurance Co. A/c Dr. To Asset Disposal A/c)",
+            "AS-6 (Revised) on additions/extensions: integral additions depreciated at existing asset rate/life vs independent additions depreciated over own useful life"
+          ],
+          "subtopics": [
+            "7.9 Disposal of Asset (End of Life & During Useful Life)",
+            "7.9.1 Use of Asset Disposal Account",
+            "7.10 Effect of Addition or Extension to Existing Asset (AS-6 Revised)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Asset Disposal Account",
+              "definition": "A temporary nominal-cum-real clearing account opened when an asset (or part of an asset) is sold and Provision for Depreciation Account is maintained, providing a complete view of original cost, accumulated depreciation, sale proceeds, and profit or loss on disposal in one place.",
+              "si_units": "Debit: Original Cost; Credit: Accumulated Depreciation + Sale Proceeds; Balancing figure → Profit (Dr.) or Loss (Cr.) transferred to P&L A/c"
+            },
+            {
+              "concept": "Addition or Extension to Existing Asset (AS-6 Revised)",
+              "definition": "Capital expenditure incurred to make an existing asset more suitable or efficient (beyond routine repairs). If integral to the asset, it is depreciated over the remaining useful life (or at the rate) of the existing asset; if it retains a separate identity, it is depreciated independently over its own useful life.",
+              "si_units": "Capitalised to Asset A/c in ₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Transferring only Book Value instead of Original Cost to Asset Disposal A/c: When Provision for Depreciation A/c is maintained, Asset A/c holds Original Cost, so Original Cost must be credited to Asset A/c and debited to Asset Disposal A/c.",
+            "Forgetting to charge current-year depreciation up to the date of sale (unless problem states 'no depreciation in year of sale'): Always charge depreciation from the start of the year up to the exact disposal date before transferring accumulated depreciation.",
+            "Capitalising routine repairs and maintenance: Routine maintenance (e.g., ₹ 2,000 or ₹ 5,000) is revenue expenditure debited to P&L A/c, never added to Asset A/c.",
+            "Calculating year-end depreciation on the entire opening balance including the sold part: Deduct the sold asset's cost/WDV first, then calculate year-end depreciation on the remaining assets plus new additions."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Section 7.9.1",
+              "pdf_page": 27,
+              "exact_heading": "7.9.1 Use of Asset Disposal Account (Karan Enterprises)",
+              "problem": "Karan Enterprises has Machinery (gross value) ₹ 6,00,000 and Provision for Depreciation ₹ 2,50,000 on March 31, 2017. A machine purchased for ₹ 1,00,000 on Nov 01, 2013 having accumulated depreciation of ₹ 60,000 was sold on April 01, 2017 for ₹ 35,000. Prepare Machinery Disposal A/c and Machinery A/c.",
+              "given": "Gross Machinery = ₹ 6,00,000; Sold Machine Cost = ₹ 1,00,000; Accumulated Depreciation = ₹ 60,000; Sale Proceeds = ₹ 35,000.",
+              "formula": "Book Value on Disposal = Original Cost − Accumulated Depreciation; Profit/Loss = Sale Proceeds − Book Value.",
+              "substitution": "Book Value = ₹ 1,00,000 − ₹ 60,000 = ₹ 40,000; Loss = ₹ 40,000 − ₹ 35,000.",
+              "calculation": "Machinery Disposal A/c: Dr. Machinery ₹ 1,00,000; Cr. Provision for Depreciation ₹ 60,000; Cr. Bank ₹ 35,000; Cr. Profit & Loss (Loss on sale) ₹ 5,000. Machinery A/c closing balance = ₹ 6,00,000 − ₹ 1,00,000 = ₹ 5,00,000.",
+              "finalAnswer": "Loss on sale = ₹ 5,000; Closing Machinery A/c = ₹ 5,00,000",
+              "unit": "₹",
+              "visual_cue": "Asset Disposal T-Account: Dr. ₹ 1,00,000 | Cr. ₹ 60,000 (Prov.) + ₹ 35,000 (Bank) + ₹ 5,000 (P&L Loss)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Illustration 6",
+              "pdf_page": 28,
+              "exact_heading": "Illustration 6",
+              "problem": "On Jan 01, 2015, Khosla Transport Co. purchased 5 trucks for ₹ 20,000 each (SLM 10% p.a., Provision for Depreciation A/c maintained, books close Dec 31). On Jan 01, 2016, one truck was sold for ₹ 15,000. On Oct 01, 2016, a new truck costing ₹ 30,000 was purchased. On July 01, 2017, another original truck was sold for ₹ 18,000. Prepare Trucks A/c, Provision for Depreciation A/c, and Truck Disposal A/c for 2015, 2016, and 2017.",
+              "given": "5 trucks × ₹ 20,000 = ₹ 1,00,000; Rate = 10% SLM; Sale 1 (Jan 01, 2016) = ₹ 15,000; New purchase (Oct 01, 2016) = ₹ 30,000; Sale 2 (Jul 01, 2017) = ₹ 18,000.",
+              "formula": "Book Value = Cost − Accumulated Depreciation till disposal; Profit/Loss = Sale Price − Book Value.",
+              "substitution": "Truck 1 (Jan 01, 2016): Cost ₹ 20,000, Dep (2015) ₹ 2,000 → BV ₹ 18,000 vs Sale ₹ 15,000. Truck 2 (Jul 01, 2017): Cost ₹ 20,000, Dep (2015: ₹ 2,000 + 2016: ₹ 2,000 + 2017 6m: ₹ 1,000) = ₹ 5,000 → BV ₹ 15,000 vs Sale ₹ 18,000.",
+              "calculation": "Truck 1: Loss on sale = ₹ 3,000. Truck 2: Profit on sale = ₹ 3,000. Annual Depreciation in Provision A/c: 2015 = ₹ 10,000; 2016 = ₹ 8,000 (on 4 trucks); 2017 = ₹ 6,000 (3 trucks) + ₹ 1,000 (sold truck 6m) + ₹ 750 (new truck ₹ 30,000 for 3m) = ₹ 7,750. Closing Balances (Dec 31, 2017): Trucks A/c = ₹ 90,000; Provision for Depreciation A/c = ₹ 18,750.",
+              "finalAnswer": "Truck 1 Loss = ₹ 3,000; Truck 2 Profit = ₹ 3,000; Closing Trucks = ₹ 90,000; Closing Provision = ₹ 18,750",
+              "unit": "₹",
+              "visual_cue": "Separate Disposal A/c entries for Jan 01, 2016 (Loss ₹ 3,000) and Jul 01, 2017 (Profit ₹ 3,000)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Illustration 7 & Illustration 8",
+              "pdf_page": 30,
+              "exact_heading": "Illustration 7 & Illustration 8",
+              "problem": "On April 01, 2015: Furniture A/c ₹ 50,000, Provision for Depreciation ₹ 22,000. On October 01, 2015, furniture costing ₹ 20,000 (bought April 01, 2011) was sold for ₹ 5,000, and new furniture costing ₹ 25,000 was bought. Depreciation is 10% p.a. on original cost with NO depreciation in the year of sale. Prepare Furniture A/c, Provision for Depreciation A/c, and Furniture Disposal A/c for 2015-16.",
+              "given": "Opening Furniture = ₹ 50,000; Opening Provision = ₹ 22,000; Sold cost = ₹ 20,000; Sale price = ₹ 5,000; New purchase = ₹ 25,000; Rate = 10% SLM (0 dep in year of sale).",
+              "formula": "Accumulated Dep on Sold Part = ₹ 20,000 × 10% × 4 years (Apr 2011 to Mar 2015); Loss = (Cost − Acc. Dep) − Sale Price.",
+              "substitution": "Acc. Dep on sold part = ₹ 8,000; BV = ₹ 20,000 − ₹ 8,000 = ₹ 12,000; Loss = ₹ 12,000 − ₹ 5,000 = ₹ 7,000. 2015-16 Dep = (10% × ₹ 30,000) + (10% × ₹ 25,000 × 6 ÷ 12).",
+              "calculation": "2015-16 Dep = ₹ 3,000 + ₹ 1,250 = ₹ 4,250. Furniture A/c closing = ₹ 50,000 + ₹ 25,000 − ₹ 20,000 = ₹ 55,000. Provision A/c closing = ₹ 22,000 − ₹ 8,000 + ₹ 4,250 = ₹ 18,250. Furniture Disposal A/c shows Loss = ₹ 7,000.",
+              "finalAnswer": "Loss on sale = ₹ 7,000; Closing Furniture = ₹ 55,000; Closing Provision = ₹ 18,250",
+              "unit": "₹",
+              "visual_cue": "Verify Provision A/c flow: ₹ 22,000 (b/d) − ₹ 8,000 (to Disposal) + ₹ 4,250 (current dep) = ₹ 18,250 (c/d)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Illustration 9",
+              "pdf_page": 32,
+              "exact_heading": "Illustration 9",
+              "problem": "On Jan 01, 2012, Jain & Sons purchased a second-hand plant for ₹ 2,00,000 and spent ₹ 10,000 on overhauling and ₹ 5,000 on transport & installation. Depreciation is 20% p.a. on WDV (books close Dec 31). The plant was destroyed by fire on July 31, 2015 and an insurance claim of ₹ 50,000 was admitted. Prepare Plant A/c, Accumulated Depreciation A/c, and Plant Disposal A/c.",
+              "given": "Cost = ₹ 2,00,000 + ₹ 10,000 + ₹ 5,000 = ₹ 2,15,000; Rate = 20% WDV; Fire date = Jul 31, 2015 (7 months); Insurance claim = ₹ 50,000.",
+              "formula": "WDV Dep (2012–2014) = 20% × Opening WDV; 2015 Dep (7m) = 20% × Opening WDV × (7 ÷ 12); Loss = WDV on Jul 31, 2015 − Insurance Claim.",
+              "substitution": "2012: 20% × ₹ 2,15,000 = ₹ 43,000 (WDV ₹ 1,72,000); 2013: 20% × ₹ 1,72,000 = ₹ 34,400 (WDV ₹ 1,37,600); 2014: 20% × ₹ 1,37,600 = ₹ 27,520 (WDV ₹ 1,10,080); 2015 (7m): 20% × ₹ 1,10,080 × (7 ÷ 12).",
+              "calculation": "2015 Dep (7m) = ₹ 12,843 (rounded). Total Accumulated Dep = ₹ 43,000 + ₹ 34,400 + ₹ 27,520 + ₹ 12,843 = ₹ 1,17,763. WDV on Jul 31, 2015 = ₹ 2,15,000 − ₹ 1,17,763 = ₹ 97,237. Loss on disposal = ₹ 97,237 − ₹ 50,000 = ₹ 47,237.",
+              "finalAnswer": "Accumulated Depreciation = ₹ 1,17,763; Loss by Fire = ₹ 47,237",
+              "unit": "₹",
+              "visual_cue": "Plant Disposal A/c credits Insurance Co. (₹ 50,000) instead of Bank when claim is admitted."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Illustration 10",
+              "pdf_page": 34,
+              "exact_heading": "Illustration 10",
+              "problem": "M/s Digital Studio bought a machine for ₹ 8,00,000 on April 01, 2013 (SLM 20% p.a.). On April 01, 2015, a substantial modification costing ₹ 80,000 was made to increase efficiency (depreciated @ 20% SLM). Routine maintenance in 2013-14 was ₹ 2,000. Prepare Machine A/c, Provision for Depreciation A/c, and show P&L charge for 2015-16.",
+              "given": "Original Machine (Apr 01, 2013) = ₹ 8,00,000; Modification (Apr 01, 2015) = ₹ 80,000; Rate = 20% SLM; Routine maintenance = ₹ 2,000.",
+              "formula": "Capitalised Cost = ₹ 8,00,000 + ₹ 80,000; Annual Dep (2015-16) = 20% × ₹ 8,00,000 + 20% × ₹ 80,000.",
+              "substitution": "Prior Provision (2013-14 & 2014-15) = 2 × 20% × ₹ 8,00,000 = ₹ 3,20,000. 2015-16 Dep = ₹ 1,60,000 + ₹ 16,000.",
+              "calculation": "Machine A/c Closing (Mar 31, 2016) = ₹ 8,80,000. 2015-16 Depreciation = ₹ 1,76,000. Provision for Depreciation Closing = ₹ 3,20,000 + ₹ 1,76,000 = ₹ 4,96,000. P&L charge = Depreciation ₹ 1,76,000 (plus routine maintenance ₹ 2,000 as revenue expense).",
+              "finalAnswer": "Closing Machine = ₹ 8,80,000; Closing Provision = ₹ 4,96,000; 2015-16 Dep = ₹ 1,76,000",
+              "unit": "₹",
+              "visual_cue": "Distinguish Capital Expenditure (₹ 80,000 modification → Machine A/c) from Revenue Expenditure (₹ 2,000 maintenance → P&L A/c)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Numerical Problem 8",
+              "pdf_page": 47,
+              "exact_heading": "Numerical Problems — Q.8",
+              "problem": "On Jan 01, 2015, Crystal Ltd. had Machinery ₹ 15,00,000 and Provision for Depreciation ₹ 5,50,000. On April 01, 2015, machinery bought on Jan 01, 2012 for ₹ 2,00,000 was sold for ₹ 75,000. On July 01, 2015, a new machine was bought for ₹ 6,00,000. Depreciation is 20% p.a. SLM (books close Dec 31). Prepare Machinery A/c and Provision for Depreciation A/c for 2015.",
+              "given": "Opening Machinery = ₹ 15,00,000; Opening Provision = ₹ 5,50,000; Sold cost = ₹ 2,00,000 (bought Jan 01, 2012, sold Apr 01, 2015 for ₹ 75,000); New machine (Jul 01, 2015) = ₹ 6,00,000; Rate = 20% SLM.",
+              "formula": "Accumulated Dep on sold machine = (3 years 3 months) × 20% × ₹ 2,00,000; Profit/Loss = Sale Proceeds − (Cost − Acc. Dep).",
+              "substitution": "Acc. Dep on sold machine: 2012–2014 (3 yrs) = ₹ 1,20,000 + 2015 (3m: Jan–Mar) = ₹ 10,000 → Total = ₹ 1,30,000. Book Value = ₹ 2,00,000 − ₹ 1,30,000 = ₹ 70,000.",
+              "calculation": "Profit on sale = ₹ 75,000 − ₹ 70,000 = ₹ 5,000. Remaining Machinery Dep (2015) = 20% × ₹ 13,00,000 = ₹ 2,60,000; New Machine Dep (6m) = 20% × ₹ 6,00,000 × (6 ÷ 12) = ₹ 60,000. Total 2015 Dep = ₹ 10,000 + ₹ 2,60,000 + ₹ 60,000 = ₹ 3,30,000. Closing Machinery = ₹ 15,00,000 + ₹ 6,00,000 − ₹ 2,00,000 = ₹ 19,00,000. Closing Provision = ₹ 5,50,000 + ₹ 3,30,000 − ₹ 1,30,000 = ₹ 7,50,000 (Note: NCERT printed answer states ₹ 4,90,000 due to omitting ₹ 2,60,000 on remaining machinery, whereas full calculation yields ₹ 7,50,000; Profit on sale = ₹ 5,000 and Closing Machinery = ₹ 19,00,000).",
+              "finalAnswer": "Profit on sale = ₹ 5,000; Closing Machinery = ₹ 19,00,000; Closing Provision = ₹ 7,50,000",
+              "unit": "₹",
+              "visual_cue": "Break 2015 depreciation into 3 parts: Sold machine (3m: ₹ 10,000) + Continuing machines (12m: ₹ 2,60,000) + New machine (6m: ₹ 60,000)."
+            }
+          ],
+          "concept_questions": [
+            "Write the four journal entries passed when an asset is sold through an Asset Disposal Account.",
+            "Why is an Asset Disposal Account preferred when a part of a fixed asset is sold and Provision for Depreciation Account is maintained?",
+            "How is an integral addition to an existing machine depreciated differently from an independent extension under AS-6 (Revised)?",
+            "Explain the accounting treatment when a fixed asset is destroyed by fire and an insurance claim is admitted for part of its book value."
+          ],
+          "success_criteria": [
+            "Prepare Asset Disposal Account accurately by transferring Original Cost, Accumulated Depreciation, Sale/Insurance Proceeds, and Profit/Loss.",
+            "Handle part-sale of assets with pro-rata current-year depreciation up to the date of sale.",
+            "Distinguish capitalised asset modifications from routine revenue maintenance expenses under AS-6 (Revised)."
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Provisions, Reserves, Types of Reserves & Secret Reserve",
+          "description": "Covers Section II of the chapter: meaning, examples, Balance Sheet presentation, and accounting treatment of Provisions (including Provision for Doubtful Debts); meaning and importance of Reserves; 6-point distinction between Provision and Reserve; General vs Specific Reserves; Revenue vs Capital Reserves; and Secret Reserves.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Provisions: charge against profit for known liability/expected loss of uncertain amount (Prudence & Matching principles)",
+            "Accounting treatment of Bad Debts & Provision for Doubtful Debts (calculated on Debtors after writing off further bad debts)",
+            "Reserves: appropriation of profit to strengthen financial position, meet contingencies, or fund expansion",
+            "6-point distinction between Provision and Reserve (Nature, Purpose, Balance Sheet Presentation, Taxable Profit, Compulsion, Dividend)",
+            "Classification of Reserves: General vs Specific; Revenue vs Capital Reserves",
+            "Secret Reserve: undisclosed reserve created by excess depreciation, stock undervaluation, or excessive provisions"
+          ],
+          "subtopics": [
+            "7.11 Provisions & 7.11.1 Accounting Treatment for Provisions",
+            "7.12 Reserves & 7.12.1 Difference between Reserve and Provision",
+            "7.12.2 Types of Reserves (General, Specific, Revenue, Capital)",
+            "7.12.3 Difference between Revenue and Capital Reserve",
+            "7.12.4 Importance of Reserves & 7.13 Secret Reserve"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Provision",
+              "definition": "An amount set aside by charging against profit (debiting Profit & Loss A/c) to meet a known liability or expected loss pertaining to the current accounting period, the exact amount of which cannot be ascertained with certainty.",
+              "si_units": "Shown either as deduction from concerned asset (e.g., Provision for Doubtful Debts from Debtors) or under Current Liabilities (e.g., Provision for Taxation)"
+            },
+            {
+              "concept": "Reserve",
+              "definition": "A part of profit set aside and retained in the business (appropriation of profit) to strengthen financial position, provide for growth/expansion, or meet future contingencies.",
+              "si_units": "Shown under 'Reserves and Surpluses' on the Liabilities side after Capital"
+            },
+            {
+              "concept": "General Reserve",
+              "definition": "A reserve created without any specified purpose; also called a free reserve because management can freely utilise it for any purpose including dividend distribution.",
+              "si_units": "Revenue Reserve shown on Liabilities side"
+            },
+            {
+              "concept": "Specific Reserve",
+              "definition": "A reserve created for a specific purpose and utilisable only for that earmarked purpose (e.g., Dividend Equalisation Reserve, Workmen Compensation Fund, Investment Fluctuation Fund, Debenture Redemption Reserve).",
+              "si_units": "Shown on Liabilities side under Reserves and Surpluses"
+            },
+            {
+              "concept": "Revenue Reserve",
+              "definition": "A reserve created out of revenue profits arising from normal operating activities of the business, available for strengthening financial position or dividend distribution.",
+              "si_units": "Shown on Liabilities side under Reserves and Surpluses"
+            },
+            {
+              "concept": "Capital Reserve",
+              "definition": "A reserve created primarily out of capital profits not arising from normal operating activities (e.g., profit on sale of fixed assets, premium on issue of shares/debentures); not available for dividend distribution.",
+              "si_units": "Shown on Liabilities side; used to write off capital losses or issue bonus shares"
+            },
+            {
+              "concept": "Secret Reserve",
+              "definition": "A reserve that does not appear in the Balance Sheet, created by understating profits or assets (e.g., charging excess depreciation, undervaluing stock, charging capital expenditure to P&L, or making excessive provision for doubtful debts).",
+              "si_units": "Hidden reserve not disclosed on Balance Sheet"
+            }
+          ],
+          "common_misconceptions": [
+            "Calculating Provision for Doubtful Debts before deducting further (unrecorded) bad debts: Always subtract unrecorded bad debts from Sundry Debtors first, then apply the provision percentage on the remaining good/doubtful debtors.",
+            "Thinking Reserves reduce taxable profits: Provisions reduce taxable profits because they are charges against profit; Reserves are appropriations of profit after tax and have zero effect on taxable profit.",
+            "Treating Dividend Equalisation Reserve as a General Reserve: Dividend Equalisation Reserve is a Specific Reserve (created specifically to stabilise dividend rate), though it is a Revenue Reserve.",
+            "Assuming Capital Reserve can be freely distributed as cash dividend: Capital Reserves cannot be distributed as dividends; they are governed by law for writing off capital losses or issuing bonus shares."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Section 7.11.1",
+              "pdf_page": 38,
+              "exact_heading": "7.11.1 Accounting Treatment for Provisions (Trehan Traders)",
+              "problem": "Trial Balance extract of Trehan Traders on March 31, 2014 shows Sundry Debtors ₹ 68,000. Additional Information: Bad debts proved bad but not recorded ₹ 8,000; Provision for doubtful debts to be maintained at 10% of debtors. Pass necessary journal entries.",
+              "given": "Sundry Debtors = ₹ 68,000; Further Bad Debts = ₹ 8,000; Required Provision = 10%.",
+              "formula": "Net Debtors for Provision = Sundry Debtors − Further Bad Debts; Provision for Doubtful Debts = 10% × Net Debtors.",
+              "substitution": "Net Debtors = ₹ 68,000 − ₹ 8,000 = ₹ 60,000; Provision = 10% × ₹ 60,000.",
+              "calculation": "1. Bad Debts A/c Dr. ₹ 8,000 To Sundry Debtors A/c ₹ 8,000. 2. Profit & Loss A/c Dr. ₹ 8,000 To Bad Debts A/c ₹ 8,000. 3. Profit & Loss A/c Dr. ₹ 6,000 To Provision for Doubtful Debts A/c ₹ 6,000.",
+              "finalAnswer": "Bad Debts written off = ₹ 8,000; Provision for Doubtful Debts = ₹ 6,000",
+              "unit": "₹",
+              "visual_cue": "Step 1: Debtors (₹ 68,000) − Further Bad Debts (₹ 8,000) = ₹ 60,000 → Step 2: 10% × ₹ 60,000 = ₹ 6,000."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Numerical Problem 21",
+              "pdf_page": 50,
+              "exact_heading": "Numerical Problems — Q.21",
+              "problem": "Trial Balance extract of Tahiliani and Sons Enterprises on March 31, 2017: Sundry Debtors ₹ 50,000; Bad Debts ₹ 6,000; Provision for Doubtful Debts ₹ 4,000. Additional Information: Further Bad Debts ₹ 2,000; Provision to be maintained at 8% of Debtors. Pass entries and compute net debit to Profit & Loss A/c.",
+              "given": "Debtors = ₹ 50,000; Old Bad Debts = ₹ 6,000; Old Provision = ₹ 4,000; Further Bad Debts = ₹ 2,000; New Provision Rate = 8%.",
+              "formula": "Net Debtors = ₹ 50,000 − ₹ 2,000 = ₹ 48,000; New Provision = 8% × ₹ 48,000; Net P&L Charge = Old Bad Debts + Further Bad Debts + New Provision − Old Provision.",
+              "substitution": "New Provision = 8% × ₹ 48,000 = ₹ 3,840; Net P&L Charge = ₹ 6,000 + ₹ 2,000 + ₹ 3,840 − ₹ 4,000.",
+              "calculation": "Total Bad Debts = ₹ 6,000 + ₹ 2,000 = ₹ 8,000. Add New Provision ₹ 3,840 = ₹ 11,840. Less Old Provision ₹ 4,000 = ₹ 7,840 debited to Profit & Loss A/c.",
+              "finalAnswer": "New Provision = ₹ 3,840; Profit & Loss A/c (Dr.) = ₹ 7,840",
+              "unit": "₹",
+              "visual_cue": "P&L Debit formula: (Old BD + New BD + New Prov.) − Old Prov. = (6,000 + 2,000 + 3,840) − 4,000 = ₹ 7,840."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Numerical Problem 22",
+              "pdf_page": 50,
+              "exact_heading": "Numerical Problems — Q.22",
+              "problem": "Trial Balance extract of M/s Nisha Traders on March 31, 2017: Sundry Debtors ₹ 80,500; Bad Debts ₹ 1,000; Provision for Bad Debts ₹ 5,000. Additional Information: Further Bad Debts ₹ 500; Provision to be maintained at 2% of Debtors. Prepare Bad Debts A/c, Provision for Bad Debts A/c, and Profit & Loss A/c extract.",
+              "given": "Debtors = ₹ 80,500; Old Bad Debts = ₹ 1,000; Old Provision = ₹ 5,000; Further Bad Debts = ₹ 500; New Provision Rate = 2%.",
+              "formula": "Net Debtors = ₹ 80,500 − ₹ 500 = ₹ 80,000; New Provision = 2% × ₹ 80,000; Net P&L Effect = Old Provision − (Old BD + Further BD + New Provision).",
+              "substitution": "New Provision = 2% × ₹ 80,000 = ₹ 1,600; Net P&L Effect = ₹ 5,000 − (₹ 1,000 + ₹ 500 + ₹ 1,600).",
+              "calculation": "Total Bad Debts = ₹ 1,000 + ₹ 500 = ₹ 1,500. Total requirement = ₹ 1,500 + ₹ 1,600 = ₹ 3,100. Since Old Provision (₹ 5,000) exceeds ₹ 3,100, the excess ₹ 5,000 − ₹ 3,100 = ₹ 1,900 is credited to Profit & Loss A/c.",
+              "finalAnswer": "New Provision = ₹ 1,600; Profit & Loss A/c (Cr.) = ₹ 1,900",
+              "unit": "₹",
+              "visual_cue": "When Old Provision (₹ 5,000) > Total Bad Debts + New Provision (₹ 3,100), surplus ₹ 1,900 is credited to P&L A/c."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Section 7.12.2–7.12.3",
+              "pdf_page": 41,
+              "exact_heading": "7.12.2 Types of Reserves & 7.12.3 Difference between Revenue and Capital Reserve",
+              "problem": "Classify the following into Revenue Reserve (General/Specific) or Capital Reserve: (a) Premium on issue of shares, (b) Dividend Equalisation Reserve, (c) Profit on sale of fixed assets, (d) Workmen Compensation Fund, (e) General Reserve, (f) Profit on reissue of forfeited shares.",
+              "given": "Six reserve items from NCERT Section 7.12.2.",
+              "formula": "Classification Rule: Operating profits → Revenue Reserve (earmarked → Specific; unearmarked → General); Non-operating capital profits → Capital Reserve.",
+              "substitution": "Check source and purpose of each item.",
+              "calculation": "(a) Premium on issue of shares → Capital Reserve; (b) Dividend Equalisation Reserve → Specific Revenue Reserve; (c) Profit on sale of fixed assets → Capital Reserve; (d) Workmen Compensation Fund → Specific Revenue Reserve; (e) General Reserve → General Revenue Reserve; (f) Profit on reissue of forfeited shares → Capital Reserve.",
+              "finalAnswer": "Capital Reserves: (a), (c), (f); Specific Revenue Reserves: (b), (d); General Revenue Reserve: (e)",
+              "unit": "Classification",
+              "visual_cue": "Two-branch tree: Reserves → Revenue (General / Specific) vs Capital (non-operating profits)."
+            },
+            {
+              "source": "NCERT Class 11 Accountancy, Chapter 7, Test Your Understanding - III",
+              "pdf_page": 44,
+              "exact_heading": "Test Your Understanding - III",
+              "problem": "State with reasons whether True or False: (i) Making excessive provision for doubtful debts builds up secret reserve; (ii) Capital reserves are normally created out of free/distributable profits; (iii) Dividend equalisation reserve is a general reserve; (iv) Creation of reserve reduces taxable profits.",
+              "given": "Four conceptual statements from Test Your Understanding - III (Page 44 & Page 51).",
+              "formula": "Apply NCERT definitions of Secret Reserve, Capital Reserve, Specific Reserve, and Reserve vs Provision.",
+              "substitution": "Evaluate each statement against NCERT Section 7.12–7.13.",
+              "calculation": "(i) True — excessive provision understates profit and creates undisclosed Secret Reserve. (ii) False — Capital reserves are created out of capital profits (non-operating), not free revenue profits. (iii) False — Dividend equalisation reserve is a Specific Reserve created to stabilise dividend rates. (iv) False — Reserves are appropriations of profit after tax and do not reduce taxable profits.",
+              "finalAnswer": "(i) True; (ii) False; (iii) False; (iv) False",
+              "unit": "True / False",
+              "visual_cue": "Checklist aligned with NCERT Page 51 answer key."
+            }
+          ],
+          "concept_questions": [
+            "Give four examples each of Provisions and Reserves.",
+            "Distinguish between Provision and Reserve on any five bases.",
+            "Differentiate between Revenue Reserve and Capital Reserve on the basis of source of creation, purpose, and usage.",
+            "Explain why creating a provision is mandatory even in a year of loss, whereas creating a reserve requires profits.",
+            "What is a Secret Reserve? State three ways in which management can create a Secret Reserve."
+          ],
+          "success_criteria": [
+            "Pass journal entries and prepare Bad Debts A/c and Provision for Doubtful Debts A/c with Trial Balance and additional adjustment items.",
+            "Distinguish clearly between Provision and Reserve, Revenue and Capital Reserve, and General and Specific Reserve.",
+            "Identify Secret Reserve creation methods and evaluate conceptual True/False statements accurately."
+          ]
+        }
+      ]
+    }
+  ]
+}

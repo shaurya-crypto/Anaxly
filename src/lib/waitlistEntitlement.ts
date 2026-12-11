@@ -16,6 +16,7 @@ export interface WaitlistEntitlement {
   mainPlan: WaitlistMainPlan | null
   approvedFreeOrBeta: boolean
   source: 'waitlist_orders' | 'waitlist' | 'none'
+  testUnlockAll?: boolean
 }
 
 const CRASH_PLAN_TO_CLASS: Record<WaitlistCrashPlan, LockedClassLevel> = {

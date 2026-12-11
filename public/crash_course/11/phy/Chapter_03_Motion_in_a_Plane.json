@@ -1,0 +1,627 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Motion in a Plane",
+      "session_count": 3,
+      "ncert_pdf_filename": "keph103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-07-14",
+          "2026-07-16",
+          "2026-07-18"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Parallelogram Law of Vector Addition",
+          "Rectangular Resolution & Unit Vectors",
+          "Projectile Trajectory, H, T, R",
+          "Centripetal Acceleration"
+        ],
+        "summary_60s": [
+          "Scalars have magnitude only; vectors have magnitude and direction and obey triangle/parallelogram laws: R = √(A² + B² + 2AB cos θ) and tan α = (B sin θ) ÷ (A + B cos θ).",
+          "Any 2D vector resolves into orthogonal components A = Aₓ î + Aᵧ ĵ = (A cos θ) î + (A sin θ) ĵ, with magnitude A = √(Aₓ² + Aᵧ²).",
+          "2D motion with constant acceleration superposes two independent 1D motions along x and y: r = r₀ + v₀t + ½at².",
+          "Projectile motion follows a parabola y = (tan θ₀)x − [g ÷ (2v₀² cos² θ₀)]x², with time of flight T_f = (2v₀ sin θ₀) ÷ g, max height h_m = (v₀² sin² θ₀) ÷ (2g), and range R = (v₀² sin 2θ₀) ÷ g (maximum at θ₀ = 45°).",
+          "In uniform circular motion of radius R at constant speed v, centripetal acceleration has constant magnitude a_c = v² ÷ R = ω²R = 4π²ν²R directed radially towards the centre."
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Motion in a Plane))\n    Vector Algebra\n      Scalars vs Vectors & Null Vector\n      Triangle & Parallelogram Laws\n      Unit Vectors î ĵ k̂ & Resolution\n      Analytical Component Addition\n    2D Kinematics\n      Position r = xî + yĵ & Velocity v = dr ÷ dt\n      Independent x and y Motions\n    Projectile Motion\n      Parabolic Trajectory Equation\n      Time of Flight T_f = 2v₀ sin θ₀ ÷ g\n      Max Height h_m & Range R = v₀² sin 2θ₀ ÷ g\n      Complementary Angles 45° ± α\n    Uniform Circular Motion\n      Angular Speed ω = 2π ÷ T = 2πν\n      Centripetal Acceleration a_c = v² ÷ R = ω²R",
+        "exam_blitz_questions": [
+          {
+            "question": "At what angle of projection does a projectile achieve maximum horizontal range, and what is the relation between R_max and maximum height attained at that angle?",
+            "answer": "Maximum range occurs at θ₀ = 45°, where R_max = v₀² ÷ g and h_m = v₀² ÷ (4g), so R_max = 4 h_m.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for θ₀ = 45°",
+              "0.5m for R_max = v₀² ÷ g or R_max = 4h_m"
+            ]
+          },
+          {
+            "question": "Is the centripetal acceleration vector of a particle in uniform circular motion a constant vector? Give reason.",
+            "answer": "No. Although its magnitude v² ÷ R is constant, its direction changes continuously at every point as it always points towards the centre of the circle.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for No",
+              "0.5m for continuously changing direction toward centre"
+            ]
+          },
+          {
+            "question": "What are the velocity and acceleration of a projectile at the highest point of its trajectory?",
+            "answer": "Velocity is purely horizontal v = (v₀ cos θ₀) î (vertical component vᵧ = 0), while acceleration remains a = −g ĵ vertically downwards.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m for horizontal velocity v₀ cos θ₀",
+              "0.5m for downward acceleration g"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "3.1–3.6 Vector Algebra, Resolution & Analytical Addition",
+          "description": "Distinguishes scalars from vectors, establishes graphical triangle/parallelogram addition and subtraction, and introduces orthogonal unit vectors î, ĵ, k̂. Derives the Law of Cosines and Law of Sines for analytical vector addition.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Scalars, Vectors, Equality, Null Vector & Scalar Multiplication",
+            "Graphical Addition & Subtraction (Triangle & Parallelogram Laws)",
+            "Rectangular Resolution & Analytical Vector Addition (Law of Cosines)"
+          ],
+          "subtopics": [
+            "3.2 Scalars and vectors",
+            "3.3 Multiplication of vectors by real numbers",
+            "3.4 Addition and subtraction of vectors — graphical method",
+            "3.5 Resolution of vectors",
+            "3.6 Vector addition — analytical method"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Scalars, Vectors, Equality, Null Vector & Scalar Multiplication",
+              "diagram_title": "Classification & Properties of Scalars vs Vectors",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Physical Quantities))\n    Scalars\n      Magnitude and Unit Only\n      Ordinary Algebra Rules\n      Distance Speed Mass Temperature Work\n    Vectors\n      Magnitude and Direction\n      Obey Triangle Law of Addition\n      Displacement Velocity Acceleration Force\n      Equal Vectors Same Magnitude & Direction\n      Null Vector Zero Magnitude Arbitrary Direction",
+              "what_to_explain": "Contrast ordinary algebraic rules for scalars against geometric/component rules required for vectors.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Graphical Addition & Subtraction (Triangle & Parallelogram Laws)",
+              "diagram_title": "Head-to-Tail Triangle vs Common-Origin Parallelogram",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart LR",
+              "what_to_make": "flowchart LR\n  V[\"Given Vectors A and B\"] --> M1[\"Triangle Method: Place Tail of B at Head of A\"]\n  V --> M2[\"Parallelogram Method: Place Tails of A and B at Origin O\"]\n  M1 --> R[\"Resultant R = A + B\"]\n  M2 --> R\n  V --> SUB[\"Subtraction: Reverse B to -B, then R₂ = A + (-B)\"]",
+              "what_to_explain": "Show that both graphical constructions yield the exact same resultant vector R, and subtraction is simply adding the reversed vector −B.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Rectangular Resolution & Analytical Vector Addition (Law of Cosines)",
+              "diagram_title": "Component-to-Resultant Analytical Pipeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Vector A (A, θ₁) and Vector B (B, θ₂)\"] --> C[\"Resolve: Aₓ = A cos θ₁, Aᵧ = A sin θ₁\"]\n  C --> S[\"Sum Components: Rₓ = Aₓ + Bₓ, Rᵧ = Aᵧ + Bᵧ\"]\n  S --> M[\"Magnitude: R = √(Rₓ² + Rᵧ²) = √(A² + B² + 2AB cos θ)\"]\n  S --> D[\"Direction: tan α = Rᵧ ÷ Rₓ = (B sin θ) ÷ (A + B cos θ)\"]",
+              "what_to_explain": "Connect rectangular component summation directly to the Law of Cosines magnitude and direction formulas.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Vector Quantity",
+              "definition": "A physical quantity that has both a magnitude and a direction and obeys the triangle law of addition or equivalently the parallelogram law of addition.",
+              "si_units": "Depends on physical quantity"
+            },
+            {
+              "concept": "Unit Vector",
+              "definition": "A vector of unit magnitude pointing in a particular direction, having no dimension and no unit: n̂ = A ÷ |A|.",
+              "si_units": "Dimensionless, unitless"
+            },
+            {
+              "concept": "Null (Zero) Vector",
+              "definition": "A vector with zero magnitude whose direction cannot be specified, obtained by adding two equal and opposite vectors (A − A = 0).",
+              "si_units": "Zero magnitude"
+            }
+          ],
+          "common_misconceptions": [
+            "Having magnitude and direction alone is NOT sufficient to make a quantity a vector: electric current has both magnitude and direction yet is a scalar because it obeys ordinary scalar addition rather than the triangle law.",
+            "Each scalar component Aₓ = A cos θ of a vector is a real number (scalar), whereas Aₓ î is a component vector.",
+            "In R = √(A² + B² + 2AB cos θ), θ is the angle between the tails of A and B when placed at a common origin, NOT the interior angle of the head-to-tail triangle."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 31,
+              "exact_heading": "Example 3.1",
+              "problem": "Rain is falling vertically with a speed of 35 m s⁻¹. Winds start blowing after sometime with a speed of 12 m s⁻¹ in east to west direction. In which direction should a boy waiting at a bus stop hold his umbrella?",
+              "given": "Vertical rain velocity v_r = 35 m s⁻¹ (downward); horizontal wind velocity v_w = 12 m s⁻¹ (east to west); angle between v_r and v_w is 90°.",
+              "formula": "Resultant magnitude R = √(v_r² + v_w²); Angle with vertical tan θ = v_w ÷ v_r",
+              "substitution": "R = √(35² + 12²); tan θ = 12 ÷ 35",
+              "calculation": "R = √(1225 + 144) = √1369 = 37 m s⁻¹. tan θ = 12 ÷ 35 = 0.343 → θ = tan⁻¹(0.343) ≈ 19° towards the west (so umbrella points towards the east to block incoming rain).",
+              "finalAnswer": "At an angle of 19° with the vertical towards the east (resultant speed 37 m s⁻¹)",
+              "unit": "degrees and m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "purpose": "Shows vertical downward rain vector v_r, westward wind vector v_w, and resultant diagonal vector R at 19° to the vertical.",
+                "mermaid_kind": null,
+                "mermaid_code": null,
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Right-angled vector diagram with vertical downward arrow v_r = 35 m s⁻¹, leftward arrow v_w = 12 m s⁻¹ from the tip of v_r, and diagonal resultant arrow R = 37 m s⁻¹ making angle θ = 19° with the vertical; boy tilts umbrella 19° toward East against R."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 34,
+              "exact_heading": "Example 3.3",
+              "problem": "A motorboat is racing towards north at 25 km/h and the water current in that region is 10 km/h in the direction of 60° east of south. Find the resultant velocity of the boat.",
+              "given": "Boat velocity v_b = 25 km/h due North; current velocity v_c = 10 km/h at 60° East of South; angle between North and 60° East of South is θ = 180° − 60° = 120°.",
+              "formula": "Law of Cosines: R = √(v_b² + v_c² + 2v_b v_c cos θ); Law of Sines: sin φ = (v_c ÷ R) sin θ",
+              "substitution": "R = √(25² + 10² + 2 × 25 × 10 × cos 120°); sin φ = (10 × sin 120°) ÷ 21.8",
+              "calculation": "cos 120° = −½ → R = √(625 + 100 − 250) = √475 ≈ 21.8 km/h ≈ 22 km/h. sin φ = (10 × √3 ÷ 2) ÷ 21.8 = 8.66 ÷ 21.8 = 0.397 → φ ≈ 23.4° east of north.",
+              "finalAnswer": "22 km/h at 23.4° east of north",
+              "unit": "km/h and degrees",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Breaks down angle determination (120°) followed by Law of Cosines and Law of Sines.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  A[\"v_b = 25 km/h (N), v_c = 10 km/h (60° E of S)\"] --> B[\"Angle θ = 180° - 60° = 120°\"]\n  B --> C[\"R = √(25² + 10² + 2×25×10×(-0.5)) = 21.8 km/h\"]\n  C --> D[\"sin φ = (10 sin 120°) ÷ 21.8 -> φ = 23.4° E of N\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is electric current a scalar even though it has both magnitude and direction?",
+            "When is the magnitude of the resultant of two vectors A and B equal to |A − B|?",
+            "How do you prove that vector addition is commutative using the parallelogram method?",
+            "What are the rectangular components of a vector of magnitude 10 units making an angle of 30° with the positive x-axis?"
+          ],
+          "success_criteria": "Student resolves vectors into î, ĵ, k̂ components and computes resultant magnitude and angle using the Law of Cosines and Sines."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "3.7–3.9 Motion in a Plane & Projectile Motion",
+          "description": "Extends kinematics to 2D via position, velocity, and acceleration vectors, demonstrating that perpendicular x and y motions are mutually independent. Derives the parabolic equation of path, time of flight, maximum height, and horizontal range of a projectile.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "2D Kinematics & Independence of Perpendicular Motions",
+            "Projectile Motion: Parabolic Trajectory Proof",
+            "Time of Flight, Maximum Height & Horizontal Range (Complementary Angles)"
+          ],
+          "subtopics": [
+            "3.7 Motion in a plane (Position, Velocity, Acceleration vectors)",
+            "3.8 Motion in a plane with constant acceleration",
+            "3.9 Projectile motion (Equation of path, T_f, h_m, R)"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "2D Kinematics & Independence of Perpendicular Motions",
+              "diagram_title": "Superposition of Orthogonal x and y Motions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  P[\"2D Motion: r(t) = x(t)î + y(t)ĵ\"] --> X[\"Horizontal Axis (x): x = x₀ + v₀ₓt + ½aₓt²\"]\n  P --> Y[\"Vertical Axis (y): y = y₀ + v₀ᵧt + ½aᵧt²\"]\n  X --> T[\"Shared Parameter: Time t links x and y\"]\n  Y --> T\n  T --> V[\"Speed v = √(vₓ² + vᵧ²), Angle tan θ = vᵧ ÷ vₓ\"]",
+              "what_to_explain": "Show how any 2D constant-acceleration problem splits into two independent 1D equations coupled solely by time t.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Projectile Motion: Parabolic Trajectory Proof",
+              "diagram_title": "Projectile Trajectory & Velocity Vector Evolution",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "plot_mathematical_graph",
+              "mermaid_kind": null,
+              "what_to_make": "Plots the parabolic trajectory y = x tan 45° − [9.8 ÷ (2 × 20² cos² 45°)]x² = x − 0.0245x² from x = 0 to R = 40.8 m, marking launch, peak (20.4 m, 10.2 m), and landing.",
+              "what_to_explain": "Walk through how horizontal velocity vₓ = v₀ cos θ₀ stays constant while vertical velocity vᵧ = v₀ sin θ₀ − gt drops to zero at the vertex.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  45
+                ],
+                "range": [
+                  0,
+                  15
+                ],
+                "formulas": [
+                  {
+                    "latex": "x - 0.0245 * x^2",
+                    "color": "#2563eb"
+                  }
+                ],
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0,
+                    "label": "Launch (0,0)"
+                  },
+                  {
+                    "x": 20.41,
+                    "y": 10.2,
+                    "label": "Peak (vᵧ=0, hₘ=10.2m)"
+                  },
+                  {
+                    "x": 40.82,
+                    "y": 0,
+                    "label": "Range R=40.8m"
+                  }
+                ],
+                "segments": [],
+                "vectors": [
+                  {
+                    "from": [
+                      20.41,
+                      10.2
+                    ],
+                    "to": [
+                      27,
+                      10.2
+                    ],
+                    "color": "#dc2626"
+                  }
+                ],
+                "bars": []
+              }
+            },
+            {
+              "concept_title": "Time of Flight, Maximum Height & Horizontal Range (Complementary Angles)",
+              "diagram_title": "Projectile Formula Matrix & Complementary Angle Symmetry",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Projectile Formula Matrix))\n    Time of Max Height\n      t_m = v₀ sin θ₀ ÷ g (where vᵧ = 0)\n    Total Time of Flight\n      T_f = 2v₀ sin θ₀ ÷ g = 2 t_m\n    Maximum Height\n      h_m = v₀² sin² θ₀ ÷ (2g) (Max at 90°)\n    Horizontal Range\n      R = v₀² sin 2θ₀ ÷ g (Max at 45°)\n      Equal Range for Complementary Angles (45° ± α)",
+              "what_to_explain": "Compare the four projectile formulas side by side, highlighting why complementary angles (45° + α) and (45° − α) give identical ranges.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Projectile",
+              "definition": "An object that is in flight after being thrown or projected, moving simultaneously with constant horizontal velocity and constant downward vertical acceleration due to gravity.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Equation of Path of a Projectile",
+              "definition": "y = (tan θ₀)x − [g ÷ (2v₀² cos² θ₀)]x², which is of the form y = ax + bx², proving the trajectory is a parabola.",
+              "si_units": "x, y in m"
+            },
+            {
+              "concept": "Horizontal Range (R)",
+              "definition": "The horizontal distance travelled by a projectile from its initial position (x = y = 0) to the position where it passes y = 0 during its fall: R = (v₀² sin 2θ₀) ÷ g.",
+              "si_units": "m"
+            }
+          ],
+          "common_misconceptions": [
+            "At the highest point of a projectile's flight, speed is NOT zero (unless launched vertically at 90°); its minimum speed is v₀ cos θ₀ horizontally.",
+            "In horizontal projection from a cliff of height H (Example 3.7), initial vertical velocity v₀ᵧ = 0, so time to hit the ground t = √(2H ÷ g) is completely independent of the horizontal throw speed v₀ₓ."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 37,
+              "exact_heading": "Example 3.4",
+              "problem": "The position of a particle is given by r = 3.0t î + 2.0t² ĵ + 5.0 k̂ where t is in seconds and the coefficients have the proper units for r to be in metres. (a) Find v(t) and a(t) of the particle. (b) Find the magnitude and direction of v(t) at t = 1.0 s.",
+              "given": "r(t) = 3.0t î + 2.0t² ĵ + 5.0 k̂ m.",
+              "formula": "v(t) = dr ÷ dt; a(t) = dv ÷ dt; v = √(vₓ² + vᵧ²); tan θ = vᵧ ÷ vₓ",
+              "substitution": "v(t) = d(3.0t î + 2.0t² ĵ + 5.0 k̂) ÷ dt; a(t) = dv ÷ dt",
+              "calculation": "(a) v(t) = 3.0 î + 4.0t ĵ m s⁻¹; a(t) = +4.0 ĵ m s⁻² (4.0 m s⁻² along +y-direction). (b) At t = 1.0 s, v = 3.0 î + 4.0 ĵ m s⁻¹ → v = √(3² + 4²) = 5.0 m s⁻¹; θ = tan⁻¹(4 ÷ 3) ≈ 53° with x-axis.",
+              "finalAnswer": "(a) v(t) = 3.0 î + 4.0t ĵ m s⁻¹, a(t) = 4.0 ĵ m s⁻²; (b) 5.0 m s⁻¹ at 53° with x-axis",
+              "unit": "m s⁻¹, m s⁻², degrees",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Shows component-wise differentiation of r(t) and magnitude/angle calculation at t = 1.0 s.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  R[\"r = 3.0t î + 2.0t² ĵ + 5.0 k̂\"] -->|\"d/dt\"| V[\"v(t) = 3.0 î + 4.0t ĵ\"]\n  V -->|\"d/dt\"| A[\"a(t) = 4.0 ĵ m s⁻²\"]\n  V -->|\"t = 1.0 s\"| V1[\"v = 3î + 4ĵ -> |v| = 5.0 m s⁻¹, θ = 53°\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 40,
+              "exact_heading": "Example 3.7",
+              "problem": "A hiker stands on the edge of a cliff 490 m above the ground and throws a stone horizontally with an initial speed of 15 m s⁻¹. Neglecting air resistance, find the time taken by the stone to reach the ground, and the speed with which it hits the ground. (Take g = 9.8 m s⁻²).",
+              "given": "Origin at cliff edge (x₀ = 0, y₀ = 0), +y upward: v₀ₓ = 15 m s⁻¹, v₀ᵧ = 0, aₓ = 0, aᵧ = −9.8 m s⁻², ground coordinate y = −490 m.",
+              "formula": "y(t) = y₀ + v₀ᵧt + ½aᵧt²; vₓ = v₀ₓ; vᵧ = v₀ᵧ − gt; v = √(vₓ² + vᵧ²)",
+              "substitution": "−490 = 0 + 0 − ½(9.8)t²; vᵧ = 0 − 9.8 × 10",
+              "calculation": "4.9t² = 490 → t² = 100 → t = 10 s. At t = 10 s: vₓ = 15 m s⁻¹, vᵧ = −98 m s⁻¹ → v = √(15² + 98²) = √(225 + 9604) = √9829 ≈ 99 m s⁻¹.",
+              "finalAnswer": "Time = 10 s, Speed = 99 m s⁻¹",
+              "unit": "s and m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Separates vertical free fall (finding t = 10 s) from constant horizontal motion to compute impact speed.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  Y[\"Vertical: -490 = -½(9.8)t²\"] --> T[\"t = 10 s\"]\n  T --> VY[\"vᵧ = -9.8 × 10 = -98 m s⁻¹\"]\n  VX[\"Horizontal: vₓ = 15 m s⁻¹ (constant)\"] --> S[\"Impact Speed v = √(15² + 98²) = 99 m s⁻¹\"]\n  VY --> S",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 40,
+              "exact_heading": "Example 3.8",
+              "problem": "A cricket ball is thrown at a speed of 28 m s⁻¹ in a direction 30° above the horizontal. Calculate (a) the maximum height, (b) the time taken by the ball to return to the same level, and (c) the distance from the thrower to the point where the ball returns to the same level.",
+              "given": "v₀ = 28 m s⁻¹, θ₀ = 30°, g = 9.8 m s⁻².",
+              "formula": "(a) h_m = (v₀ sin θ₀)² ÷ (2g); (b) T_f = (2v₀ sin θ₀) ÷ g; (c) R = (v₀² sin 2θ₀) ÷ g",
+              "substitution": "(a) h_m = (28 × sin 30°)² ÷ (2 × 9.8); (b) T_f = (2 × 28 × sin 30°) ÷ 9.8; (c) R = (28² × sin 60°) ÷ 9.8",
+              "calculation": "(a) h_m = 14² ÷ 19.6 = 196 ÷ 19.6 = 10.0 m. (b) T_f = 28 ÷ 9.8 = 2.857 s ≈ 2.9 s. (c) R = (784 × 0.8660) ÷ 9.8 = 678.96 ÷ 9.8 ≈ 69 m.",
+              "finalAnswer": "(a) 10.0 m, (b) 2.9 s, (c) 69 m",
+              "unit": "m, s, m",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Computes h_m, T_f, and R directly from v₀ = 28 m s⁻¹ and θ₀ = 30°.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  G[\"v₀ = 28 m s⁻¹, θ₀ = 30°\"] --> H[\"hₘ = 14² ÷ 19.6 = 10.0 m\"]\n  G --> T[\"T_f = 28 ÷ 9.8 = 2.9 s\"]\n  G --> R[\"R = (28² sin 60°) ÷ 9.8 = 69 m\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 47,
+              "exact_heading": "Exercise 3.12",
+              "problem": "The ceiling of a long hall is 25 m high. What is the maximum horizontal distance that a ball thrown with a speed of 40 m s⁻¹ can go without hitting the ceiling of the hall?",
+              "given": "Maximum height allowed h_m = 25 m, launch speed v₀ = 40 m s⁻¹, g = 9.8 m s⁻².",
+              "formula": "h_m = (v₀² sin² θ₀) ÷ (2g); R = (v₀² sin 2θ₀) ÷ g",
+              "substitution": "25 = (40² × sin² θ₀) ÷ (2 × 9.8)",
+              "calculation": "sin² θ₀ = (25 × 19.6) ÷ 1600 = 490 ÷ 1600 = 0.30625 → sin θ₀ = √0.30625 = 0.5534 → θ₀ = 33.60°. Then 2θ₀ = 67.20° → R = (1600 × sin 67.20°) ÷ 9.8 = (1600 × 0.9219) ÷ 9.8 = 150.5 m.",
+              "finalAnswer": "150.5",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Uses ceiling height constraint h_m = 25 m to fix launch angle θ₀ before computing horizontal range.",
+                "mermaid_kind": "flowchart TD",
+                "mermaid_code": "flowchart TD\n  H[\"Ceiling Limit hₘ = 25 m\"] --> A[\"sin² θ₀ = (2 × 9.8 × 25) ÷ 40² = 0.30625\"]\n  A --> T[\"θ₀ = 33.6°, 2θ₀ = 67.2°\"]\n  T --> R[\"R = (40² sin 67.2°) ÷ 9.8 = 150.5 m\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Prove that the trajectory of a projectile launched at angle θ₀ with speed v₀ is a parabola.",
+            "Show mathematically that horizontal ranges are equal for projection angles (45° + α) and (45° − α).",
+            "A cricketer throws a ball to a maximum horizontal distance of 100 m. How high above the ground can he throw the same ball?",
+            "At what angle between velocity and acceleration vectors does a projectile move at its highest point?"
+          ],
+          "success_criteria": "Student derives parabolic trajectory, T_f, h_m, and R and solves constrained projectile problems accurately."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "3.10 Uniform Circular Motion",
+          "description": "Analyzes uniform circular motion where speed is constant but velocity direction changes continuously, giving rise to inward centripetal acceleration. Derives a_c = v² ÷ R using similar triangles and links linear speed to angular speed ω and frequency ν.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Kinematics of Uniform Circular Motion (v = ωR, ω = 2πν)",
+            "Derivation of Centripetal Acceleration a_c = v² ÷ R = ω²R",
+            "Vector Nature of Velocity and Centripetal Acceleration in UCM"
+          ],
+          "subtopics": [
+            "3.10 Uniform circular motion",
+            "Derivation of centripetal acceleration a_c = v² ÷ R",
+            "Angular speed ω, time period T, and frequency ν"
+          ],
+          "concept_visuals": [
+            {
+              "concept_title": "Kinematics of Uniform Circular Motion (v = ωR, ω = 2πν)",
+              "diagram_title": "Angular-to-Linear Relations in Uniform Circular Motion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "mindmap",
+              "what_to_make": "mindmap\n  root((Uniform Circular Motion))\n    Angular Quantities\n      Angular Speed ω = Δθ ÷ Δt (rad s⁻¹)\n      Time Period T = 2π ÷ ω (s)\n      Frequency ν = 1 ÷ T = ω ÷ (2π) (Hz)\n    Linear Relations\n      Linear Speed v = ωR = 2πRν (m s⁻¹)\n      Direction Tangential to Circle\n    Centripetal Acceleration\n      a_c = v² ÷ R = ω²R = 4π²ν²R\n      Direction Always Radially Inward",
+              "what_to_explain": "Connect angular frequency ω and frequency ν directly to linear speed v and centripetal acceleration a_c.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Derivation of Centripetal Acceleration a_c = v² ÷ R = ω²R",
+              "diagram_title": "Similar-Triangles Geometric Derivation of a_c",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\n  G[\"Position Triangle CPP' (sides R, R, Δr) & Velocity Triangle GHI (sides v, v, Δv)\"] --> S[\"Both isosceles triangles share angle Δθ -> Similar Triangles\"]\n  S --> R[\"|Δv| ÷ v = |Δr| ÷ R -> |Δv| = (v ÷ R)|Δr|\"]\n  R --> L[\"Divide by Δt and take limit Δt -> 0: |a| = (v ÷ R) lim(|Δr| ÷ Δt)\"]\n  L --> F[\"Since lim(|Δr| ÷ Δt) = v, a_c = v² ÷ R = ω²R (directed towards centre)\"]",
+              "what_to_explain": "Walk through the similarity of position triangle CPP' and velocity triangle GHI to derive a_c = v² ÷ R without calculus.",
+              "mafs_graph_config": null
+            },
+            {
+              "concept_title": "Vector Nature of Velocity and Centripetal Acceleration in UCM",
+              "diagram_title": "Constant vs Changing Quantities in Uniform Circular Motion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "mermaid_kind": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Magnitude vs Direction Behaviour in Uniform Circular Motion\n  x-axis \"Direction Changes Continuously\" --> \"Direction Fixed\"\n  y-axis \"Magnitude Varies\" --> \"Magnitude Constant\"\n  quadrant-1 \"Speed v & Angular Velocity ω (Constant Scalar / Axial Vector)\"\n  quadrant-2 \"Velocity v & Centripetal Accel a_c (Changing Vectors)\"\n  quadrant-3 \"Non-Uniform Circular Tangential Accel\"\n  quadrant-4 \"Rectilinear Uniform Acceleration\"",
+              "what_to_explain": "Clarify why uniform circular motion is accelerated motion even though speed is constant, and why kinematic equations for constant acceleration do NOT apply.",
+              "mafs_graph_config": null
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Uniform Circular Motion",
+              "definition": "The motion of an object following a circular path at a constant speed.",
+              "si_units": "Speed in m s⁻¹"
+            },
+            {
+              "concept": "Centripetal Acceleration",
+              "definition": "The acceleration of an object moving with constant speed v in a circle of radius R, having magnitude a_c = v² ÷ R = ω²R and always directed towards the centre of the circle.",
+              "si_units": "m s⁻²"
+            },
+            {
+              "concept": "Angular Speed (ω)",
+              "definition": "The time rate of change of angular displacement: ω = Δθ ÷ Δt = 2π ÷ T = 2πν.",
+              "si_units": "rad s⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "Constant-acceleration kinematic equations (v = v₀ + at, etc.) DO NOT apply to uniform circular motion because the direction of centripetal acceleration changes continuously.",
+            "The net acceleration of an object in circular motion points strictly towards the centre ONLY when its speed is uniform; if speed changes, there is also a tangential acceleration component."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 42,
+              "exact_heading": "Example 3.9",
+              "problem": "An insect trapped in a circular groove of radius 12 cm moves along the groove steadily and completes 7 revolutions in 100 s. (a) What is the angular speed, and the linear speed of the motion? (b) Is the acceleration vector a constant vector? What is its magnitude?",
+              "given": "Radius R = 12 cm = 0.12 m; 7 revolutions in 100 s → frequency ν = 7 ÷ 100 s⁻¹ = 0.07 Hz.",
+              "formula": "ω = 2πν; v = ωR; a_c = ω²R",
+              "substitution": "ω = 2 × (22 ÷ 7) × (7 ÷ 100); v = ω × 12 cm; a_c = ω² × 12 cm",
+              "calculation": "(a) ω = 44 ÷ 100 = 0.44 rad s⁻¹; v = 0.44 × 12 = 5.28 cm s⁻¹ ≈ 5.3 cm s⁻¹. (b) No, the acceleration vector is NOT constant because its direction always points towards the centre and changes continuously; its magnitude is constant: a_c = (0.44)² × 12 = 0.1936 × 12 = 2.32 cm s⁻² ≈ 2.3 cm s⁻².",
+              "finalAnswer": "(a) ω = 0.44 rad s⁻¹, v = 5.3 cm s⁻¹; (b) Not a constant vector, magnitude = 2.3 cm s⁻²",
+              "unit": "rad s⁻¹, cm s⁻¹, cm s⁻²",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Connects revolution count to angular speed ω, linear speed v, and centripetal acceleration a_c.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  N[\"7 rev in 100 s\"] --> W[\"ω = 2π × (7÷100) = 0.44 rad s⁻¹\"]\n  W --> V[\"v = ωR = 0.44 × 12 = 5.3 cm s⁻¹\"]\n  W --> A[\"a_c = ω²R = (0.44)² × 12 = 2.3 cm s⁻²\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 48,
+              "exact_heading": "Exercise 3.15",
+              "problem": "An aircraft executes a horizontal loop of radius 1.00 km with a steady speed of 900 km/h. Compare its centripetal acceleration with the acceleration due to gravity.",
+              "given": "Radius R = 1.00 km = 1000 m; speed v = 900 km/h = 900 × (5 ÷ 18) = 250 m s⁻¹; g = 9.8 m s⁻².",
+              "formula": "a_c = v² ÷ R",
+              "substitution": "a_c = (250 m s⁻¹)² ÷ 1000 m",
+              "calculation": "a_c = 62500 ÷ 1000 = 62.5 m s⁻². Ratio a_c ÷ g = 62.5 ÷ 9.8 = 6.38.",
+              "finalAnswer": "a_c = 62.5 m s⁻², which is 6.38 times g",
+              "unit": "m s⁻² and dimensionless ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "purpose": "Converts km/h to m s⁻¹ and compares centripetal acceleration against g.",
+                "mermaid_kind": "flowchart LR",
+                "mermaid_code": "flowchart LR\n  S[\"v = 900 km/h = 250 m s⁻¹\"] --> AC[\"a_c = 250² ÷ 1000 = 62.5 m s⁻²\"]\n  AC --> R[\"Ratio a_c ÷ g = 62.5 ÷ 9.8 = 6.38\"]",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": null
+              }
+            }
+          ],
+          "concept_questions": [
+            "Derive the expression a_c = v² ÷ R for centripetal acceleration using similar triangles.",
+            "What is the acceleration vector of a particle in uniform circular motion averaged over one complete revolution?",
+            "If the radius of a circular path is doubled while keeping angular speed constant, how does centripetal acceleration change?",
+            "Why do the kinematic equations of uniform acceleration fail for uniform circular motion?"
+          ],
+          "success_criteria": "Student derives a_c = v² ÷ R and computes ω, v, and a_c in uniform circular motion problems."
+        }
+      ]
+    }
+  ]
+}
