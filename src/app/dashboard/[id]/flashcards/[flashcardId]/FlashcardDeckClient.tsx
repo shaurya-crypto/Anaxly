@@ -99,9 +99,6 @@ export function FlashcardDeckClient({
               <span>All decks</span>
             </Link>
             <div className="min-w-0">
-              <p className="text-xs text-ink-muted capitalize">
-                {subject} · {detailing} detail · {cards.length} cards
-              </p>
               <h1 className="truncate font-editorial text-lg text-ink-primary">{chapterTitle}</h1>
             </div>
           </div>

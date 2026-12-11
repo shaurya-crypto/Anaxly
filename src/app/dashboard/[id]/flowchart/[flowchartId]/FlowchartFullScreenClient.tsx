@@ -227,13 +227,6 @@ export function FlowchartFullScreenClient({
             <span>Flowcharts</span>
           </Link>
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs text-ink-muted">
-              <span>{subject}</span>
-              <span>·</span>
-              <span className="capitalize">{complexity} detail</span>
-              <span>·</span>
-              <span className="tabular-nums">{nodes.length} nodes</span>
-            </div>
             <h1 className="truncate font-editorial text-lg text-ink-primary">{chapterTitle}</h1>
           </div>
         </div>
@@ -302,7 +295,7 @@ export function FlowchartFullScreenClient({
 
           <Link
             href={openClassroomHref}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-semibold text-white hover:bg-accent-hover"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-semibold text-[#f4f9f6] hover:bg-accent-hover"
           >
             <span aria-hidden="true" className="material-symbols-outlined text-base">cast_for_education</span>
             <span>Open in classroom</span>

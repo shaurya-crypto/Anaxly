@@ -2,12 +2,17 @@
 
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
+import { usePathname } from 'next/navigation'
 import { PREFS_CHANGE_EVENT, readLocalPrefs, type LocalPrefs } from '@/lib/localPrefs'
 
 const Mascot = dynamic(() => import('./Mascot').then((m) => m.Mascot), { ssr: false })
 
+const TOOL_ROUTE_RE = /\/(?:tools?|flowchart|flashcards|quick-practice-cards|exam)(?:\/|$)/
+
 /** Mounts the mascot only once the browser is idle so it never delays the first paint. */
 export function MascotLazy() {
+  const pathname = usePathname()
+  const hiddenOnToolPage = Boolean(pathname && TOOL_ROUTE_RE.test(pathname))
   const [ready, setReady] = useState(false)
   // Settings → Teaching style → "Sobi companion" turns the mascot off app-wide.
   const [enabled, setEnabled] = useState(true)
@@ -36,5 +41,5 @@ export function MascotLazy() {
     const t = setTimeout(() => { stopCapture(); setReady(true) }, 600)
     return () => { stopCapture(); clearTimeout(t) }
   }, [])
-  return ready && enabled ? <Mascot /> : null
+  return ready && enabled && !hiddenOnToolPage ? <Mascot /> : null
 }

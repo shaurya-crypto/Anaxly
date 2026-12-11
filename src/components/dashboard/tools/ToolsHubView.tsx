@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import {
   CanonicalToolSlug,
   PersistedToolArtifact,
@@ -253,11 +254,13 @@ function ToolCard({
             : 'aspect-[16/9]'
         }`}
       >
-        <img
+        <Image
           src={tool.imageSrc}
           alt={tool.imageAlt}
-          loading={featured ? 'eager' : 'lazy'}
-          className={`h-full w-full object-cover transition-transform duration-300 ease-out ${
+          fill
+          sizes={featured ? '(max-width: 1024px) 100vw, 45vw' : wide ? '(max-width: 1024px) 100vw, 38vw' : '(max-width: 768px) 100vw, 33vw'}
+          priority={Boolean(featured)}
+          className={`object-cover transition-transform duration-300 ease-out ${
             tool.comingSoon ? 'opacity-80 grayscale-[20%]' : 'group-hover:scale-[1.025]'
           }`}
         />
